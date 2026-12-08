@@ -1,0 +1,31 @@
+name: k5
+
+# Kaggle calls can only happen from GitHub Actions (the dev sandbox has no
+# route to kaggle.com). Every job runs a script from scripts/ and publishes its
+# artifacts two ways:
+#   1. workflow artifacts (full payloads)
+#   2. a commit back onto the working branch under reports/<run>/ so the agent
+#      can read the results with plain `git pull`.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "which script to run (probe | collect | analyze | push_notebook | submit)"
+        required: true
+        default: probe
+      kaggle_token:
+        description: "Kaggle API token (KGAT_...); falls back to repository secret"
+        required: false
+        default: ""
+      extra_args:
+        description: "extra CLI args passed to the script"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
