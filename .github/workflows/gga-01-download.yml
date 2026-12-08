@@ -29,14 +29,19 @@ jobs:
         with: {python-version: "3.11"}
       - run: pip install -q requests
       - name: Download
+        env:
+          TOP_N: ${{ inputs.top_n || '10' }}
+          ONLY: ${{ inputs.only || '' }}
+          SKIP_OUTPUT: ${{ inputs.skip_output || 'false' }}
+          SKIP_COMP: ${{ inputs.skip_competition || 'false' }}
         run: |
           set +e
           mkdir -p reports
           EXTRA=""
-          if [ "${{ inputs.skip_output }}" = "true" ]; then EXTRA="$EXTRA --skip-output"; fi
-          if [ "${{ inputs.skip_competition }}" = "true" ]; then EXTRA="$EXTRA --skip-competition"; fi
-          python ops/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 \
-            --only "${{ inputs.only }}" $EXTRA > reports/gga-01-download.log 2>&1
+          if [ "$SKIP_OUTPUT" = "true" ]; then EXTRA="$EXTRA --skip-output"; fi
+          if [ "$SKIP_COMP" = "true" ]; then EXTRA="$EXTRA --skip-competition"; fi
+          python ops/download_top10.py --top-n "$TOP_N" --out top10 \
+            --only "$ONLY" $EXTRA > reports/gga-01-download.log 2>&1
           echo "exit=$?" >> reports/gga-01-download.log
           tail -c 15000 reports/gga-01-download.log
       - name: Commit
