@@ -1,0 +1,88 @@
+name: Complete top-10 Kaggle source bundle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-top10-completion
+  cancel-in-progress: false
+
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle SDK
+        run: python -m pip install --disable-pip-version-check kaggle==1.8.4 six requests
+
+      - name: Pull missing notebook sources with paced retries
+        run: |
+          set -o pipefail
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::KAGGLE_API_TOKEN missing; set the repository secret"
+            exit 1
+          fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
+          RC=0
+          python scripts/complete_top10_bundle.py --root top10 2>&1 | tee top10-completion.log || RC=$?
+          sed "s/${KAGGLE_API_TOKEN}/[REDACTED]/g" top10-completion.log > top10-completion.redacted.log
+          mv top10-completion.redacted.log top10-completion.log
+          tail -80 top10-completion.log
+          echo "completion script exit: $RC"
+          exit "$RC"
+
+      - name: Publish completeness summary
+        if: always()
+        run: |
+          if [ -f top10/COMPLETENESS.md ]; then
+            cat top10/COMPLETENESS.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f top10-completion.log ]; then
+            tail -80 top10-completion.log >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload completed bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-top10-completed-${{ github.run_id }}
+          path: |
+            top10
+            top10-completion.log
+          if-no-files-found: warn
+          compression-level: 9
+          retention-days: 30
+
+      - name: Commit completed bundle to branch
+        if: always()
+        run: |
+          git config user.name "gga-research-bot"
+          git config user.email "gga-research-bot@users.noreply.github.com"
+          git add -f top10 top10-completion.log
+          if git diff --cached --quiet; then
+            echo "No bundle changes to commit"
+            exit 0
+          fi
+          git commit -m "Complete top-10 Kaggle source bundle [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            sleep 5
+          done
+          echo "::warning::Could not push completed bundle; use the Actions artifact."

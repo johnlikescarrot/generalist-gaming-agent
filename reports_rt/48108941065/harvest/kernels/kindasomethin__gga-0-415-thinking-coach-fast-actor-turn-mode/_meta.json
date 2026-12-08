@@ -1,0 +1,50 @@
+{
+ "languageNullable": "python",
+ "kernelTypeNullable": "notebook",
+ "isPrivateNullable": false,
+ "enableGpuNullable": true,
+ "enableTpuNullable": false,
+ "enableInternetNullable": false,
+ "currentVersionNumberNullable": 2,
+ "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+ "machineShapeNullable": "NvidiaRtxPro6000",
+ "id": 148647810,
+ "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+ "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+ "author": "Pratham Jain",
+ "slug": "gga-0-415-thinking-coach-fast-actor-turn-mode",
+ "lastRunTime": "2026-12-05T16:41:03.4346221Z",
+ "language": "python",
+ "hasLanguage": true,
+ "kernelType": "notebook",
+ "hasKernelType": true,
+ "isPrivate": false,
+ "hasIsPrivate": true,
+ "enableGpu": true,
+ "hasEnableGpu": true,
+ "enableTpu": false,
+ "hasEnableTpu": true,
+ "enableInternet": false,
+ "hasEnableInternet": true,
+ "categoryIds": [],
+ "datasetDataSources": [
+  "dfranzen/pennyroyal-v253"
+ ],
+ "kernelDataSources": [
+  "ozertuu/gga-sglang-cache-builder"
+ ],
+ "competitionDataSources": [
+  "generalist-gaming-agent"
+ ],
+ "modelDataSources": [
+  "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+ ],
+ "totalVotes": 86,
+ "currentVersionNumber": 2,
+ "hasCurrentVersionNumber": true,
+ "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+ "hasDockerImage": true,
+ "machineShape": "NvidiaRtxPro6000",
+ "hasMachineShape": true
+}

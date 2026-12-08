@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-v34-kindred",
+  "rank": 20,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 4784
+  },
+  "files": [
+    "gga-v34-kindred.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

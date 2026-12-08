@@ -1,0 +1,20 @@
+{
+  "ref": "liuzewen123/gga-coach-actor-0388",
+  "title": "gga coach actor 0388",
+  "author": "liuzewen123",
+  "slug": "",
+  "votes": 1,
+  "version": 0,
+  "last_run": "2026-12-04 13:53:10.797000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 44
+}

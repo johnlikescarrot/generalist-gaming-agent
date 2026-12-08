@@ -1,0 +1,20 @@
+{
+  "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v5-feedback",
+  "title": "Hybrid Gemma 4 31B Public Solvers V5 Feedback",
+  "author": "kriptmwan",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-11-27 23:58:04.197000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 50
+}

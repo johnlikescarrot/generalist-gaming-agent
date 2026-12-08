@@ -11,7 +11,19 @@ from pathlib import Path
 
 COMPETITION = "generalist-gaming-agent"
 API = "https://www.kaggle.com/api/v1"
+ROOT = Path(__file__).resolve().parents[1]
 TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+
+
+def repository_path(value, label):
+    """Resolve an input path and refuse absolute paths or escapes via `..`/symlinks."""
+    candidate = Path(value)
+    if candidate.is_absolute():
+        raise SystemExit(f"{label} must be a repository-relative path")
+    resolved = (ROOT / candidate).resolve()
+    if not resolved.is_relative_to(ROOT):
+        raise SystemExit(f"{label} must stay inside the repository")
+    return resolved
 
 
 def run(cmd, timeout=600):
@@ -122,7 +134,17 @@ def main():
     ap.add_argument("--allow-no-run-fallback", action="store_true", help="allow --no-run fallback when GPU sessions exhausted")
     args = ap.parse_args()
 
-    kdir = Path(args.dir)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", args.slug):
+        raise SystemExit("Kernel slug must contain only letters, digits, dots, underscores, or hyphens.")
+    if args.wait_min < 1 or args.wait_min > 180:
+        raise SystemExit("--wait-min must be between 1 and 180.")
+
+    kdir = repository_path(args.dir, "--dir")
+    submissions_root = (ROOT / "submissions").resolve()
+    if not kdir.is_relative_to(submissions_root):
+        raise SystemExit("--dir must point to a directory inside submissions/.")
+    if not kdir.is_dir():
+        raise SystemExit(f"Kernel directory does not exist: {kdir}")
     ipynbs = sorted(kdir.glob("*.ipynb"))
     if not ipynbs:
         raise SystemExit(f"No .ipynb in {kdir}")
@@ -131,6 +153,8 @@ def main():
     username = args.username or os.environ.get("KAGGLE_USERNAME", "").strip() or probe_username()
     if not username:
         raise SystemExit("Could not determine Kaggle username. Pass --username or set KAGGLE_USERNAME.")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", username):
+        raise SystemExit("Kaggle username contains unsupported characters.")
 
     meta = {
         "id": f"{username}/{args.slug}", "title": args.title, "code_file": code_file,

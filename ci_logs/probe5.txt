@@ -1,0 +1,110 @@
+### https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernels?competition=generalist-gaming-agent&sortBy=scoreDescending&pageSize=3 -> 404 0.16s
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce="PM8RkMZBOLb1iehGtqD&#x2B;iA==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796742344552;
+    window["pageRequestEndTime"] = 1796742344554;
+    window["initialPageLoadStartTime"] = new Date().getTime();
+  </script>
+  <script nonce="PM8RkMZBOLb1iehGtqD&#x2B;iA==" id="gsi-clien
+### https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernels?competition=generalist-gaming-agent&pageSize=3&sortBy=6 -> 404 0.12s
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce="xhJCsduLbPY2SldV8iOfhg==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796742345668;
+    window["pageRequestEndTime"] = 1796742345671;
+    window["initialPageLoadStartTime"] = new Date().getTime();
+  </script>
+  <script nonce="xhJCsduLbPY2SldV8iOfhg==" id="gsi-client" src="ht
+### https://www.kaggle.com/api/v1/kernels/list/ozertuu/gga-agent-0-429 -> 404 0.13s
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce
+### https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernelFiles?userName=ozertuu&kernelSlug=gga-agent-0-429 -> 404 0.11s
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce
+### https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernelSessionOutput?userName=ozertuu&kernelSlug=gga-agent-0-429&pageSize=50 -> 404 0.13s
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce
+### https://www.kaggle.com/api/v1/kernels/output?userName=ozertuu&kernelSlug=gga-agent-0-429 -> 200 0.20s
+{"logNullable":"[{\u0022stream_name\u0022:\u0022stderr\u0022,\u0022time\u0022:4.763064774,\u0022data\u0022:\u0022/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence \u0027\\\\|\u0027\\n\u0022}\n,{\u0022stream_name\u0022:\u0022stderr\u0022,\u0022time\u0022:4.7631450189999995,\u0022data\u0022:\u0022  cells[i][c] = re.sub(\u0027\\\\\\\\\\\\\\\\\\\\|\u0027, \u0027|\u0027, cell)\\n\u0022}\n,{\u0022stream_name\u0022:\u0022stderr\u0022,\u0022time\u0022:5.386231469,\u0022data\u0022:\u0022/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.p
+### https://www.kaggle.com/api/v1/kernels/output/ozertuu/gga-agent-0-429 -> 404 0.12s
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce
+### https://www.kaggle.com/api/i/kernels.KernelsApiService/GetKernel?userName=ozertuu&kernelSlug=gga-agent-0-429 -> 404 0.12s
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce

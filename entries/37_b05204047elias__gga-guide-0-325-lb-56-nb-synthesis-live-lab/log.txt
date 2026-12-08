@@ -1,0 +1,90 @@
+[{"stream_name":"stderr","time":4.976368673,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.976394483,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.976396343,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.976397403,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":5.271449641,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":5.271468831,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":5.271470481,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":5.271471711,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":6.171322356,"data":"Mode:        SAVE \u0026 RUN ALL (Tutorial + Verification)\n"}
+,{"stream_name":"stdout","time":6.171338836,"data":"Harness:     /kaggle/input/competitions/generalist-gaming-agent\n"}
+,{"stream_name":"stdout","time":6.171340536,"data":"Wheelhouse:  /kaggle/input/datasets/dfranzen/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":6.171341626,"data":"Flash model: /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":6.171351036,"data":"MTP drafter: /kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":9.317047389,"data":"Common setup complete in 3.3s\n"}
+,{"stream_name":"stdout","time":9.737632967,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":9.737651177,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":13.222114068,"data":"Precaching: loaded 211 files (6.70 GB) in 3.47 seconds.\n"}
+,{"stream_name":"stdout","time":13.222132428,"data":"\n"}
+,{"stream_name":"stdout","time":13.222134138,"data":"=== extracting prebuilt SGLang + SM120 cache from /kaggle/input/notebooks/ozertuu/gga-sglang-cache-builder/sgl-intel-prebuilt.tar ===\n"}
+,{"stream_name":"stdout","time":47.639338091,"data":"=== extracted in 34.4s ===\n"}
+,{"stream_name":"stdout","time":47.639367461,"data":"Matching offline bundle already installed at /tmp/sgl-intel/venv\n"}
+,{"stream_name":"stdout","time":47.639369311,"data":"$ /tmp/sgl-intel/venv/lib/python3.12/site-packages/nvidia/cu13/bin/nvcc --version\n"}
+,{"stream_name":"stdout","time":47.639370611,"data":"nvcc: NVIDIA (R) Cuda compiler driver\n"}
+,{"stream_name":"stdout","time":47.639371831,"data":"Copyright (c) 2005-2025 NVIDIA Corporation\n"}
+,{"stream_name":"stdout","time":47.639372781,"data":"Built on Wed_Aug_20_01:58:59_PM_PDT_2025\n"}
+,{"stream_name":"stdout","time":47.639373791,"data":"Cuda compilation tools, release 13.0, V13.0.88\n"}
+,{"stream_name":"stdout","time":47.639374741,"data":"Build cuda_13.0.r13.0/compiler.36424714_0\n"}
+,{"stream_name":"stdout","time":47.639375761,"data":"Host compiler: g++-13\n"}
+,{"stream_name":"stdout","time":47.639376891,"data":"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
+,{"stream_name":"stdout","time":52.480765795,"data":"sglang 0.5.19+gd00d88efc8d6 | torch 2.13.0+cu130\n"}
+,{"stream_name":"stdout","time":52.480802135,"data":"GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition capability: (12, 0)\n"}
+,{"stream_name":"stdout","time":52.728823793,"data":"Target: /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1 | shards: 38 | PLE dtype: checkpoint default (typically BF16)\n"}
+,{"stream_name":"stdout","time":52.728835583,"data":"Draft source: /kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":52.728837323,"data":"SGLang draft view: /tmp/sgl-intel/draft-view-746747f37bf36968 (2 linked weight shards)\n"}
+,{"stream_name":"stdout","time":52.822525723,"data":"\n"}
+,{"stream_name":"stdout","time":52.822535963,"data":"/tmp/sgl-intel/venv/bin/sglang serve --model-path /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1 --load-format safetensors --model-loader-extra-config '{\"enable_multithread_load\":false}' --served-model-name flashnext --host 127.0.0.1 --port 8001 --tensor-parallel-size 1 --dtype bfloat16 --quantization auto-round --kv-cache-dtype fp8_e4m3 --mem-fraction-static 0.94 --context-length 32768 --page-size 64 --max-running-requests 2 --chunked-prefill-size 8192 --max-prefill-tokens 16384 --cuda-graph-max-bs-decode 2 --cuda-graph-bs-decode 1 2 --mamba-ssm-dtype bfloat16 --max-mamba-cache-size 16 --mamba-radix-cache-strategy extra_buffer --mamba-track-interval 64 --mamba-backend flashinfer --linear-attn-decode-backend flashinfer --linear-attn-prefill-backend flashinfer --moe-runner-backend auto --ple-offload-embedding --trust-remote-code --mm-feature-transport cpu --image-processor-backend pil --reasoning-parser qwen3 --tool-call-parser qwen3_coder --default-chat-template-kwargs '{\"preserve_thinking\":true}' --watchdog-timeout 1800 --schedule-policy lpm --warmups structured_output --enable-cache-report --enable-metrics --enable-request-time-stats-logging --weight-loader-prefetch-checkpoints --weight-loader-drop-cache-after-load --chat-template /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1/chat_template.jinja --gdn-mtp-cache-mode none --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --speculative-draft-model-path /tmp/sgl-intel/draft-view-746747f37bf36968 --speculative-draft-model-quantization compressed-tensors --speculative-moe-runner-backend auto --speculative-draft-kv-cache-dtype fp8_e4m3 --speculative-accept-threshold-single 1.0 --speculative-accept-threshold-acc 1.0 --speculative-token-map /kaggle/input/datasets/dfranzen/pennyroyal-v253/hot_tokens_64k.pt\n"}
+,{"stream_name":"stdout","time":52.822541023,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":52.822541943,"data":"\n"}
+,{"stream_name":"stdout","time":52.822542783,"data":"SGLang pid 437 -\u003e /kaggle/working/serve.log (launched at 47s)\n"}
+,{"stream_name":"stdout","time":54.414312574,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":54.431881414,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":54.447730604,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":54.464799694,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":54.533252923,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":54.548810253,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":54.566414733,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":54.583676733,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":54.601363663,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":54.616311773,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":54.633767893,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":54.649662733,"data":"Unified 5-Layer Agent class ready.\n"}
+,{"stream_name":"stdout","time":191.257122725,"data":"=== Live 15-Second Practice-Game Benchmark (Chromium + Local Ground-Truth Readers) ===\n"}
+,{"stream_name":"stdout","time":191.784807121,"data":"Protocol contract audit PASSED: 45/45 DSL compilations valid across 3 viewports!\n"}
+,{"stream_name":"stdout","time":191.784827351,"data":"Damped-lead reflex clamp verified: raw vel (+420,-350) -\u003e safe target (620, 360)\n"}
+,{"stream_name":"stdout","time":191.784829471,"data":"Safe UNSTICK probes (12 items, zero destructive r/Escape) + epoch isolation verified.\n"}
+,{"stream_name":"stdout","time":675.414029456,"data":"Precaching: loaded 62 files (185.40 GB) in 622.35 seconds.\n"}
+,{"stream_name":"stdout","time":675.416082766,"data":"\n"}
+,{"stream_name":"stdout","time":706.568369057,"data":"Flash-Next ready at notebook 700s\n"}
+,{"stream_name":"stdout","time":706.568391427,"data":"Serving ready at notebook t=700s | model=ready\n"}
+,{"stream_name":"stdout","time":708.062871823,"data":"\n"}
+,{"stream_name":"stdout","time":708.062890013,"data":"================ LIVE QWEN3.8-FLASH-NEXT INFERENCE TRACE ================\n"}
+,{"stream_name":"stdout","time":708.062891933,"data":"Genre Classified: general | Salient Targets: [(857, 270), (960, 371), (136, 578)]\n"}
+,{"stream_name":"stdout","time":708.062893133,"data":"[Fast 768px Actor | 268 ms] Raw DSL:    aim_motion d 1000\n"}
+,{"stream_name":"stdout","time":708.062894223,"data":"[Fast 768px Actor | 268 ms] Parsed Ops: hold d+Mouse 857 270 1000\n"}
+,{"stream_name":"stdout","time":708.062895243,"data":"[1024px Coach     | 1164 ms]\n"}
+,{"stream_name":"stdout","time":708.062896283,"data":"SCREEN: My green ship is at center-left (~450,450). Red enemy ships are clustered on the right side (~800-950, 250-500). Brown and grey asteroids are scattered around.\n"}
+,{"stream_name":"stdout","time":708.062897383,"data":"SCORE: $20\n"}
+,{"stream_name":"stdout","time":708.062898403,"data":"RULES: WASD/Arrows to fly, mouse to aim, hold left click to fire. Score is dollars from kills.\n"}
+,{"stream_name":"stdout","time":708.062899433,"data":"LEARNED: The cluster of red ships on the right is a high-value target group.\n"}
+,{"stream_name":"stdout","time":708.062900433,"data":"PLAN: Move towards the cluster of red ships on the right while firing. Keep moving to avoid collisions.\n"}
+,{"stream_name":"stdout","time":708.062901473,"data":"ACT: hold d+Mouse 850 350 1000\n"}
+,{"stream_name":"stdout","time":708.062902453,"data":"=========================================================================\n"}
+,{"stream_name":"stdout","time":708.062903453,"data":"\n"}
+,{"stream_name":"stdout","time":708.062904413,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":708.275361234,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stdout","time":713.696140784,"data":"Background SGLang process stopped cleanly after generating submission.parquet.\n"}
+,{"stream_name":"stderr","time":718.019630581,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":718.019646221,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":718.171365532,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":718.171378552,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":718.696978694,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":718.757189124,"data":"[NbConvertApp] Writing 3330870 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":719.980360819,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":720.826547282,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":720.826559172,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":720.826700952,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":720.826750622,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":720.826800792,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":720.827005932,"data":"[NbConvertApp] Writing 1618645 bytes to __results__.html\n"}
+]

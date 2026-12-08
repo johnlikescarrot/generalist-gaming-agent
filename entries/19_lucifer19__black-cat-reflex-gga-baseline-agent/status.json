@@ -1,0 +1,13 @@
+{
+  "ref": "lucifer19/black-cat-reflex-gga-baseline-agent",
+  "rank": 19,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 5502
+  },
+  "files": [
+    "black-cat-reflex-gga-baseline-agent.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

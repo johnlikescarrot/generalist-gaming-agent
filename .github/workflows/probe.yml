@@ -1,0 +1,25 @@
+name: probe
+# Diagnostic only: checks whether workflow_dispatch inputs are stored anywhere
+# publicly readable. Always uses a FAKE value - never a real credential.
+on:
+  workflow_dispatch:
+    inputs:
+      probe_token:
+        description: "Fake probe value (never a real credential)"
+        required: false
+        default: "PROBE_SECRET_XYZ_123"
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report non-reversible facts about the input
+        env:
+          IN: ${{ inputs.probe_token }}
+        run: |
+          set +x
+          if [ -n "$IN" ]; then echo "::add-mask::$IN"; fi
+          echo "input_length=${#IN}"
+          echo "input_sha16=$(printf '%s' "$IN" | sha256sum | cut -c1-16)"

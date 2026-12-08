@@ -1,0 +1,96 @@
+api fail https://www.kaggle.com/api/v1/kernels/list?competitionId=165501&sortBy=scoreDescending&pageSize=100 HTTP Error 400: Bad Request
+v1_competition: 100 kernels
+top: ['ozertuu/gga-agent-0-429', 'kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode', 'shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin', 'dosjannazirbayev/notebook47bfca4f36', 'flexonafft/qwen-you-have-10-minutes-gga', 'kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor', 'goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388', 'ozertuu/gga-sglang-cache-builder', 'areebbb/gga-0-387-when-should-an-agent-ignore-its-coach', 'dennis6886/gga-agent-qwen-actor-and-background-coach']
+1 ozertuu/gga-agent-0-429 {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+2 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+3 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+4 dosjannazirbayev/notebook47bfca4f36 {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+5 flexonafft/qwen-you-have-10-minutes-gga {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+6 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+7 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+8 ozertuu/gga-sglang-cache-builder {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+9 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+10 dennis6886/gga-agent-qwen-actor-and-background-coach {'pull': 1, 'meta': 1, 'files': 1, 'logs': 1, 'output': 1}
+--- tree ---
+research
+research/notebooks.json
+research/entries
+research/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388
+research/entries/01_ozertuu__gga-agent-0-429
+research/entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach
+research/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin
+research/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor
+research/entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode
+research/entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach
+research/entries/04_dosjannazirbayev__notebook47bfca4f36
+research/entries/05_flexonafft__qwen-you-have-10-minutes-gga
+research/entries/08_ozertuu__gga-sglang-cache-builder
+research/listing
+research/listing/v1_compdata.json
+research/listing/cli.csv
+research/listing/v1_competition.json
+research/listing/v1_competition_id.json
+research/listing/leaderboard.log
+research/top_entries.json
+research/collection_report.json
+collection
+collection/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach
+collection/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/meta.log
+collection/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/pull.log
+collection/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/execution.log
+collection/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/files.log
+collection/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/output.log
+collection/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388
+collection/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/meta.log
+collection/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/pull.log
+collection/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/execution.log
+collection/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/files.log
+collection/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output.log
+collection/shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin
+collection/shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/meta.log
+collection/shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/pull.log
+collection/shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/execution.log
+collection/shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/files.log
+collection/shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output.log
+collection/kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor
+collection/kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/meta.log
+collection/kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/pull.log
+collection/kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/execution.log
+collection/kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/files.log
+collection/kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output.log
+collection/dennis6886__gga-agent-qwen-actor-and-background-coach
+collection/dennis6886__gga-agent-qwen-actor-and-background-coach/meta.log
+collection/dennis6886__gga-agent-qwen-actor-and-background-coach/pull.log
+collection/dennis6886__gga-agent-qwen-actor-and-background-coach/execution.log
+collection/dennis6886__gga-agent-qwen-actor-and-background-coach/files.log
+collection/dennis6886__gga-agent-qwen-actor-and-background-coach/output.log
+collection/ozertuu__gga-sglang-cache-builder
+collection/ozertuu__gga-sglang-cache-builder/meta.log
+collection/ozertuu__gga-sglang-cache-builder/pull.log
+collection/ozertuu__gga-sglang-cache-builder/execution.log
+collection/ozertuu__gga-sglang-cache-builder/files.log
+collection/ozertuu__gga-sglang-cache-builder/output.log
+collection/dosjannazirbayev__notebook47bfca4f36
+collection/dosjannazirbayev__notebook47bfca4f36/meta.log
+collection/dosjannazirbayev__notebook47bfca4f36/pull.log
+collection/dosjannazirbayev__notebook47bfca4f36/execution.log
+collection/dosjannazirbayev__notebook47bfca4f36/files.log
+collection/dosjannazirbayev__notebook47bfca4f36/output.log
+collection/ozertuu__gga-agent-0-429
+collection/ozertuu__gga-agent-0-429/meta.log
+collection/ozertuu__gga-agent-0-429/pull.log
+collection/ozertuu__gga-agent-0-429/execution.log
+collection/ozertuu__gga-agent-0-429/files.log
+collection/ozertuu__gga-agent-0-429/output.log
+collection/flexonafft__qwen-you-have-10-minutes-gga
+collection/flexonafft__qwen-you-have-10-minutes-gga/meta.log
+collection/flexonafft__qwen-you-have-10-minutes-gga/pull.log
+collection/flexonafft__qwen-you-have-10-minutes-gga/execution.log
+collection/flexonafft__qwen-you-have-10-minutes-gga/files.log
+collection/flexonafft__qwen-you-have-10-minutes-gga/output.log
+collection/kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode
+collection/kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/meta.log
+collection/kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/pull.log
+collection/kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/execution.log
+collection/kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/files.log
+collection/kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/output.log

@@ -26,5 +26,5 @@ jobs:
         run: |
           gh workflow run submit-candidate.yml \
             --repo "${{ github.repository }}" \
-            --ref arena/d248a655-generalist-gaming-agent \
+            --ref arena/f27b8b45-generalist-gaming-agent \
             -f mode=submit

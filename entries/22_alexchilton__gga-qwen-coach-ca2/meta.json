@@ -1,0 +1,20 @@
+{
+  "ref": "alexchilton/gga-qwen-coach-ca2",
+  "title": "GGA Qwen Coach CA2",
+  "author": "alex chilton",
+  "slug": "",
+  "votes": 24,
+  "version": 0,
+  "last_run": "2026-11-27 13:01:20.917000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 22
+}

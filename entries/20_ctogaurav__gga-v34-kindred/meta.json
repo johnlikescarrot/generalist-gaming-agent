@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-v34-kindred",
+  "title": "GGA v34 kindred",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-12-05 02:52:48.187000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 20
+}

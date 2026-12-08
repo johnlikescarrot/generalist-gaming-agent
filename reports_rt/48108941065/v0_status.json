@@ -1,0 +1,7 @@
+{
+  "variant": "v0",
+  "kernel": "sonnguyen10/gga-hpa-v0",
+  "state": "error",
+  "raw": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.",
+  "checked_at": "2026-12-08T15:28:33Z"
+}

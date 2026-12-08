@@ -1,0 +1,803 @@
+[
+  {
+    "ref": "ozertuu/gga-agent-0-429",
+    "rank": 1,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "__init__.py",
+      "asteroid_capitalist.py",
+      "blarglike.py",
+      "cavebots.py",
+      "dispatch.py",
+      "generic.py",
+      "gga-agent-0-429.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "o1_actions.py",
+      "o1_agent.py",
+      "o1_perception.py",
+      "o1_pickers.py",
+      "off_line.py",
+      "scripted_agent.py",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "rank": 2,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+    "rank": 3,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "gga-rebuild-0-399-credited-kindasomethin.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "dosjannazirbayev/notebook47bfca4f36",
+    "rank": 4,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "notebook47bfca4f36.ipynb",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+    "rank": 5,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "qwen-you-have-10-minutes-gga.ipynb",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+    "rank": 6,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "gga-0-388-stateful-thinking-coach-fast-actor.ipynb",
+      "log.txt",
+      "meta.json",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+    "rank": 7,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "ozertuu/gga-sglang-cache-builder",
+    "rank": 8,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "gga-sglang-cache-builder.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+    "rank": 9,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "gga-0-387-when-should-an-agent-ignore-its-coach.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+    "rank": 10,
+    "steps": {
+      "code_rc": "already"
+    },
+    "files": [
+      "gga-agent-qwen-actor-and-background-coach.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
+    ]
+  },
+  {
+    "ref": "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local",
+    "rank": 11,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9818
+    },
+    "files": [
+      "gga-glitched-15-3-15-terraform-0-0-831-local.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "salemali7/gga-v7-hud-3min-video-check-the-output",
+    "rank": 12,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 11883
+    },
+    "files": [
+      "gga-v7-hud-3min-video-check-the-output.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob",
+    "rank": 13,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 14287
+    },
+    "files": [
+      "gga-0-371-0-344-coach-actor-one-line-knob.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-v39-fresh-stall",
+    "rank": 14,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 5108
+    },
+    "files": [
+      "gga-v39-fresh-stall.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "asteriospanoras/gga-best-public-agents-explained-in-pictures",
+    "rank": 15,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9855
+    },
+    "files": [
+      "gga-best-public-agents-explained-in-pictures.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "alexchilton/gga-0-369-failure-notes-two-frames-measured",
+    "rank": 16,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 4778
+    },
+    "files": [
+      "gga-0-369-failure-notes-two-frames-measured.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "kozykappa/gga-lb-0-360",
+    "rank": 17,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9924
+    },
+    "files": [
+      "gga-lb-0-360.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "huikang/gga-public-solver",
+    "rank": 18,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 4055
+    },
+    "files": [
+      "gga-public-solver.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "lucifer19/black-cat-reflex-gga-baseline-agent",
+    "rank": 19,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 5502
+    },
+    "files": [
+      "black-cat-reflex-gga-baseline-agent.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-v34-kindred",
+    "rank": 20,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 4784
+    },
+    "files": [
+      "gga-v34-kindred.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers",
+    "rank": 21,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10611
+    },
+    "files": [
+      "0-354-qwen3-8-flash-next-writes-game-controllers.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "alexchilton/gga-qwen-coach-ca2",
+    "rank": 22,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 90873
+    },
+    "files": [
+      "gga-qwen-coach-ca2.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "hohohozzz/gga-qwen3-8-flash-next-baseline",
+    "rank": 23,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 4811
+    },
+    "files": [
+      "gga-qwen3-8-flash-next-baseline.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "nihilisticneuralnet/gga-qwen3-8-flash-next-agent",
+    "rank": 24,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 4796
+    },
+    "files": [
+      "gga-qwen3-8-flash-next-agent.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "masumhuq/gga-v1-fork-0360",
+    "rank": 25,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10034
+    },
+    "files": [
+      "gga-v1-fork-0360.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "mobeenfatimah/gga-lb-0-36",
+    "rank": 26,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9931
+    },
+    "files": [
+      "gga-lb-0-36.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-v11-commit",
+    "rank": 27,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9913
+    },
+    "files": [
+      "gga-v11-commit.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "rishabhbafnaiiitd/gga-adaptive-vla-fast-reflex-solver",
+    "rank": 28,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 13632
+    },
+    "files": [
+      "gga-adaptive-vla-fast-reflex-solver.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-v6-qwen-coach-start",
+    "rank": 29,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10028
+    },
+    "files": [
+      "gga-v6-qwen-coach-start.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "emreobanmm/gga-qwen-v360q",
+    "rank": 30,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10020
+    },
+    "files": [
+      "gga-qwen-v360q.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "salemali7/gga-v2",
+    "rank": 31,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9697
+    },
+    "files": [
+      "gga-v2.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "avazaku/relay-arcade-qwen-and-visual-specialists",
+    "rank": 32,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 8919
+    },
+    "files": [
+      "kernel-metadata.json",
+      "meta.json",
+      "relay-arcade-qwen-and-visual-specialists.ipynb"
+    ]
+  },
+  {
+    "ref": "samanyu1808/gga-agent",
+    "rank": 33,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 19494
+    },
+    "files": [
+      "gga-agent.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "arizalfirdaus123/gga-score-anatomy-and-qwen-stack-explained",
+    "rank": 34,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10458
+    },
+    "files": [
+      "gga-score-anatomy-and-qwen-stack-explained.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-v13-motion",
+    "rank": 35,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10020
+    },
+    "files": [
+      "gga-v13-motion.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "swx7ppj/gga-agent-339",
+    "rank": 36,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9575
+    },
+    "files": [
+      "gga-agent-339.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab",
+    "rank": 37,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 12704
+    },
+    "files": [
+      "gga-guide-0-325-lb-56-nb-synthesis-live-lab.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "orel1986/gga-0339-fork",
+    "rank": 38,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 14641
+    },
+    "files": [
+      "gga-0339-fork.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "masumhuq/gga-v2",
+    "rank": 39,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10049
+    },
+    "files": [
+      "gga-v2.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "orel1986/gga-0326-fork",
+    "rank": 40,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9930
+    },
+    "files": [
+      "gga-0326-fork.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "swx7ppj/gga-agent-327",
+    "rank": 41,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10025
+    },
+    "files": [
+      "gga-agent-327.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "orel1986/gga-autopilot-fork",
+    "rank": 42,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9693
+    },
+    "files": [
+      "gga-autopilot-fork.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "raj0321/gga-badge-fork-kozykappa-0-327-lb",
+    "rank": 43,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10037
+    },
+    "files": [
+      "gga-badge-fork-kozykappa-0-327-lb.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "liuzewen123/gga-coach-actor-0388",
+    "rank": 44,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 4806
+    },
+    "files": [
+      "gga-coach-actor-0388.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v3-fast-replies",
+    "rank": 45,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 12895
+    },
+    "files": [
+      "hybrid-gemma-4-31b-public-solvers-v3-fast-replies.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-v14-score",
+    "rank": 46,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 9643
+    },
+    "files": [
+      "gga-v14-score.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v2",
+    "rank": 47,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 12817
+    },
+    "files": [
+      "hybrid-gemma-4-31b-public-solvers-v2.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt",
+    "rank": 48,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 13003
+    },
+    "files": [
+      "hybrid-gemma-4-31b-public-solvers-v4-play-prompt.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "swx7ppj/gga-gemma4-solver",
+    "rank": 49,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 18006
+    },
+    "files": [
+      "gga-gemma4-solver.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v5-feedback",
+    "rank": 50,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 21917
+    },
+    "files": [
+      "hybrid-gemma-4-31b-public-solvers-v5-feedback.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "sheroleg/gga-gemma-4-background-planner-cpu-reflex",
+    "rank": 51,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 13640
+    },
+    "files": [
+      "gga-gemma-4-background-planner-cpu-reflex.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "salemali7/gga-fast-vllm-agent",
+    "rank": 52,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 12599
+    },
+    "files": [
+      "gga-fast-vllm-agent.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-v8-controller-reflex14",
+    "rank": 53,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 10133
+    },
+    "files": [
+      "gga-v8-controller-reflex14.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "arsen123/gemma-4-game-agent-start-step-sustained-fire",
+    "rank": 54,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 21712
+    },
+    "files": [
+      "gemma-4-game-agent-start-step-sustained-fire.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "hohohozzz/gga-modular-v1-coach-actor-scoreproxy",
+    "rank": 55,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 4154
+    },
+    "files": [
+      "gga-modular-v1-coach-actor-scoreproxy.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "sheroleg/gga-cpu-specialists-adaptive-explorer-no-gpu",
+    "rank": 56,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 3850
+    },
+    "files": [
+      "gga-cpu-specialists-adaptive-explorer-no-gpu.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v38-wasd",
+    "rank": 57,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 3949
+    },
+    "files": [
+      "gga-cpu-v38-wasd.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v29-mash",
+    "rank": 58,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 3939
+    },
+    "files": [
+      "gga-cpu-v29-mash.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v10-hold-release",
+    "rank": 59,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 3939
+    },
+    "files": [
+      "gga-cpu-v10-hold-release.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v26-menu",
+    "rank": 60,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 3942
+    },
+    "files": [
+      "gga-cpu-v26-menu.ipynb",
+      "kernel-metadata.json",
+      "meta.json"
+    ]
+  }
+]

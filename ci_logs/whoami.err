@@ -1,0 +1,9 @@
+probe /kernels/list?mine=true&pageSize=10 failed: HTTP Error 429: Too Many Requests
+probe /kernels/list?pageSize=10 failed: HTTP Error 429: Too Many Requests
+probe /datasets/list?mine=true&pageSize=5 failed: HTTP Error 429: Too Many Requests
+probe /competitions/list?pageSize=1 failed: HTTP Error 429: Too Many Requests
+ 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+UNRESOLVED

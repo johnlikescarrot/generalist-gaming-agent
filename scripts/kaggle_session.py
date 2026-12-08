@@ -14,15 +14,18 @@ from typing import Any
 
 import requests
 
-from kaggle_utils import KaggleAuthError, require_token
+from kaggle_utils import KaggleAuthError, require_token, retry_call
+
+
+def _request_json(session: requests.Session, path: str, params: dict[str, Any] | None = None, *, timeout: int = 20) -> Any:
+    def call():
+        response = session.get(f"{API_BASE}{path}", params=params, timeout=timeout)
+        response.raise_for_status()
+        return response.json()
+
+    return retry_call(call, attempts=3, base_delay=1.0)
 
 API_BASE = "https://www.kaggle.com/api/v1"
-
-
-def _get_json(session: requests.Session, path: str, params: dict[str, Any] | None = None) -> Any:
-    response = session.get(f"{API_BASE}{path}", params=params, timeout=45)
-    response.raise_for_status()
-    return response.json()
 
 
 def probe_username(token: str | None = None, session: requests.Session | None = None) -> str:
@@ -31,7 +34,7 @@ def probe_username(token: str | None = None, session: requests.Session | None = 
     session = session or requests.Session()
     session.headers.update({"Authorization": f"Bearer {token}", "User-Agent": "gga-actions/1.0"})
     try:
-        data = _get_json(session, "/kernels/list", {"mine": "true", "page": 1, "page_size": 1})
+        data = _request_json(session, "/kernels/list", {"mine": "true", "page": 1, "page_size": 1})
         items = data if isinstance(data, list) else data.get("kernels") or data.get("items") or []
         for item in items:
             ref = item.get("ref") or ""
@@ -41,7 +44,7 @@ def probe_username(token: str | None = None, session: requests.Session | None = 
         # Fallback for accounts with no public/visible kernel refs.
         for path in ("/users/account", "/user/account", "/account"):
             try:
-                account = _get_json(session, path)
+                account = _request_json(session, path)
                 text = str(account)
                 match = re.search(r"[\"']?(?:userName|username|user_name)[\"']?\s*:\s*[\"']([^\"']+)[\"']", text)
                 if match:
@@ -54,10 +57,20 @@ def probe_username(token: str | None = None, session: requests.Session | None = 
             session.close()
 
 
-def manual_api(username: str | None = None, token: str | None = None):
-    """Return an authenticated official SDK client without calling authenticate()."""
+def manual_api(username: str | None = None, token: str | None = None, *, discover_username: bool = True):
+    """Return an authenticated official SDK client without calling authenticate().
+
+    ``probe_username`` is best-effort: authenticated SDK calls already carry
+    the token, so a rate-limited public profile probe must not block them.
+    """
     token = token or require_token()
-    username = username or probe_username(token)
+    username = username or os.environ.get("KAGGLE_USERNAME", "").strip()
+    if not username and discover_username:
+        try:
+            username = probe_username(token)
+        except Exception as exc:
+            print(f"Username probe skipped: {sanitize_error(exc, token)}", flush=True)
+            username = ""
     from kaggle.api.kaggle_api_extended import KaggleApi
 
     api = KaggleApi()

@@ -1,0 +1,1 @@
+{"ts": "2026-12-08T15:20:05Z", "candidate": "c01_baseline_0429", "ref": "johnlikescarrot/gga-6d9c-c01-baseline-0429", "action": "push", "version": 0, "error": "Maximum batch GPU session count of 2 reached."}

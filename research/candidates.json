@@ -1,10 +1,18 @@
 [
   {
+    "candidate": "v1",
+    "dir": "submissions/v1",
+    "slug": "gga-improved-v1",
+    "title": "GGA improved v1 — top-10 synthesis",
+    "priority": 1,
+    "message": "GGA v1: top-10 synthesis on the 0.429 backbone with guarded coach/controller/reload/drag fixes; target >0.588"
+  },
+  {
     "candidate": "v2",
     "dir": "submissions/v2",
     "slug": "gga-high-performance-v2",
     "title": "GGA high performance v2",
-    "priority": 1,
+    "priority": 2,
     "message": "GGA v2: public 0.429 baseline plus deterministic environment and action guard"
   }
 ]

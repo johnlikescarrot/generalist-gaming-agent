@@ -1,0 +1,13 @@
+{
+  "ref": "lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers",
+  "rank": 21,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 10611
+  },
+  "files": [
+    "0-354-qwen3-8-flash-next-writes-game-controllers.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

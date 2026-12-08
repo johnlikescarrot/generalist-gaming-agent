@@ -1,0 +1,20 @@
+{
+  "ref": "salemali7/gga-v2",
+  "title": "GGA v2",
+  "author": "Salem Ali",
+  "slug": "",
+  "votes": 8,
+  "version": 0,
+  "last_run": "2026-11-27 18:21:00.283000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 31
+}

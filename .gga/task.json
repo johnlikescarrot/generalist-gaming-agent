@@ -1,0 +1,8 @@
+{
+  "commands": [
+    "echo '=== competition submissions ==='",
+    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -10",
+    "sleep 3; echo '=== statuses ==='",
+    "for r in sonnguyen10/generalist-agent-solution sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-v1-baseline-0429 sonnguyen10/gga-arena-submission; do echo -n \"$r : \"; kaggle kernels status $r 2>&1 | tail -1; sleep 4; done"
+  ]
+}

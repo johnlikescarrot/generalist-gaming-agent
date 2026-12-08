@@ -1,0 +1,11 @@
+{
+  "base": "ozertuu__gga-sglang-cache-builder",
+  "id": "johnlikescarrot/gga-6d9c-c03-lived-tuned",
+  "title": "GGA 6d9c c03 live-tuned",
+  "notes": "The 0.429 backbone served from the prebuilt SGLang cache, plus the structural guards that several top entries added independently (V34_DRAG_FIX: native drag(x,y,x2,y2) with a distance-scaled commit window, scroll(dy=0) guard; TURN_LIVE_FRAMES=3 auto-exit from turn mode back to the fast actor when unprompted motion persists; guarded COACH_THINK_FAST). On top of that, a tighter turn loop: shorter settle (0.7 s / 2.5 s cap) and a shorter resend period (0.8 s) so more turns fit into a 10-minute episode and continuous holds do not lapse between replies.",
+  "knobs": {
+    "TURN_SETTLE_S": "0.7",
+    "TURN_SETTLE_MAX_S": "2.5",
+    "CTL_RESEND_S": "0.8"
+  }
+}

@@ -1,0 +1,6 @@
+Configuration values from /home/runner/.config/kaggle
+- username: sonnguyen10
+- auth_method: ACCESS_TOKEN
+- path: None
+- proxy: None
+- competition: None

@@ -5,7 +5,6 @@ out/tmp/
 artifacts/
 data/
 .kaggle/
-top10/
 
 # Python and notebook working files
 .venv/
@@ -16,3 +15,5 @@ __pycache__/
 
 # Large generated outputs
 entries/**/output/*.mp4
+# per-job work areas
+.gga/logs/

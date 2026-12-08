@@ -57,7 +57,7 @@ jobs:
           TOP_N: ${{ inputs.top_n }}
           FULL_SOURCE_N: ${{ inputs.full_source_n }}
           KAGGLE_PACE_SECONDS: '8'
-          KAGGLE_429_SLEEPS: '45,90,180,300,300'
+          KAGGLE_429_SLEEPS: '20,45,90'
         run: |
           set -uo pipefail
           git config user.name  'gga-research-bot'

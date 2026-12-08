@@ -1,0 +1,11 @@
+== arena task: probe11 {}
+rc=0
+
+### https://www.kaggle.com/api/v1/kernels/sessions?userName=sonnguyen10&kernelSlug=gga-arena-submission -> 404 5573
+    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in '
+### https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernelSessions?userName=sonnguyen10 -> 404 5571
+    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in '
+### https://www.kaggle.com/api/v1/kernels/list?user=sonnguyen10&pageSize=20 -> 200 11331
+    b'[{"id":0,"ref":"","title":"[Private Notebook]","author":"","slug":"","lastRunTime":"2010-04-01T00:00:00Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":'
+### https://www.kaggle.com/api/v1/kernels/output?userName=sonnguyen10&kernelSlug=gga-arena-submission -> 200 65392
+    b'{"logNullable":"[{\\u0022stream_name\\u0022:\\u0022stderr\\u0022,\\u0022time\\u0022:4.439101208,\\u0022data\\u0022:\\u00220.00s - Debugger warning: It seems that frozen modules are being used, which may\\\\n\\u0022}\\n,{\\u0022stream_name\\u0022:\\u0022stderr\\u0022,'

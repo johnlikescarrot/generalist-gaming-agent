@@ -1,0 +1,47 @@
+name: analyze-entries
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/fetch_entry_sources.py'
+      - 'scripts/analyze_entries.py'
+      - '.github/workflows/analyze_entries.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0091c3d9-generalist-gaming-agent
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet kaggle six python-dateutil
+      - name: fetch sources
+        run: |
+          mkdir -p logs
+          source scripts/kaggle_env.sh
+          set -o pipefail
+          python scripts/fetch_entry_sources.py --entries entries 2>&1 | tee logs/fetch_entry_sources.log
+          python scripts/analyze_entries.py --entries entries 2>&1 | tee logs/analyze.log
+      - name: shrink bundles (keep only source + logs + small json)
+        run: |
+          find entries -type d -name __pycache__ -prune -exec rm -rf {} + || true
+          find entries -name '*.parquet' -size -20k -delete || true
+      - name: analyse
+        run: python scripts/analyze_entries.py --entries entries
+      - name: commit
+        run: |
+          git config user.name "gga-agent-bot"
+          git config user.email "gga-agent-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data: entry sources + analysis report [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:arena/0091c3d9-generalist-gaming-agent || echo "push skipped"

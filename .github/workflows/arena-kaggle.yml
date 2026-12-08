@@ -1,0 +1,160 @@
+name: Arena Kaggle pipeline
+
+# Consolidated dispatch channel: submit / refresh / dev-run in one workflow.
+# (Earlier per-mode workflows were disabled from the Actions UI by another
+# session; this single registration keeps this branch's pipeline alive.)
+
+on:
+  schedule:
+    # continuous submission cadence: every 2 hours at :17
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "submit | refresh | dev"
+        required: true
+        default: "dev"
+        type: choice
+        options: [submit, refresh, dev]
+      wait_run_min:
+        description: "dev mode: minutes to wait for the kernel run"
+        required: false
+        default: "40"
+      force:
+        description: "submit mode: submit even while another is pending"
+        required: false
+        default: "false"
+      kaggle_token:
+        description: "optional KAGGLE_API_TOKEN override"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: arena-kaggle-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      # scheduled runs (no inputs) default to submit; submit mode self-gates
+      # on pending/quota so an empty slot just no-ops
+      MODE: ${{ inputs.mode || 'submit' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -q "kaggle==2.2.5" six requests
+      - name: Resolve Kaggle token
+        env:
+          SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
+          INPUT_TOKEN: ${{ inputs.kaggle_token }}
+        run: |
+          set +x
+          TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"
+          if [ -n "$TOK" ]; then
+            echo "::add-mask::$TOK"
+            mkdir -p "$HOME/.kaggle"
+            printf '%s' "$TOK" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No Kaggle token available"
+            exit 1
+          fi
+          if [ -n "${SECRET_USER:-}" ]; then
+            echo "KAGGLE_USERNAME=$SECRET_USER" >> "$GITHUB_ENV"
+            echo "username secret present (len ${#SECRET_USER})"
+          else
+            echo "username secret not set"
+          fi
+      - name: Run mode
+        env:
+          WAIT_MIN: ${{ inputs.wait_run_min || '40' }}
+          FORCE: ${{ inputs.force || 'false' }}
+        run: |
+          set +e
+          mkdir -p scores devlogs downloads
+          case "$MODE" in
+            dev)
+              python -u scripts/dev_run.py --wait-run-min "$WAIT_MIN" 2>&1 | tee /tmp/mode.log
+              rc=${PIPESTATUS[0]}
+              if [ ! -f scores/dev_state.json ]; then
+                python3 - <<'PY'
+          import json, pathlib, datetime
+          tail = pathlib.Path('/tmp/mode.log').read_text(errors='replace')[-3500:]
+          pathlib.Path('scores').mkdir(exist_ok=True)
+          pathlib.Path('scores/dev_state.json').write_text(json.dumps({
+              "at": datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+              "action": "script-exit-no-state", "run_state": "failed",
+              "run_detail": "dev_run exited without writing state",
+              "log_tail": tail}, indent=2) + "\n")
+          PY
+              fi
+              ;;
+            refresh)
+              python -u scripts/download_refresh.py --out downloads 2>&1 | tee /tmp/mode.log
+              rc=${PIPESTATUS[0]}
+              if [ $rc -ne 0 ]; then
+                { echo "download_refresh failed (exit $rc) at $(date -u +%FT%TZ)"; echo '--- log tail ---'; tail -c 3500 /tmp/mode.log; } > downloads/FAILURE.txt
+              fi
+              ;;
+            submit)
+              EXTRA=""
+              if [ "$FORCE" = "true" ]; then EXTRA="--force"; fi
+              python -u scripts/submit_notebook.py --mode poll --wait-run-min 45 --poll-min 12 $EXTRA 2>&1 | tee /tmp/mode.log
+              rc=${PIPESTATUS[0]}
+              if [ ! -f scores/pr_title.txt ]; then
+                python3 - <<'PY'
+          import pathlib, datetime
+          log = pathlib.Path('/tmp/mode.log').read_text(errors='replace')[-3500:]
+          pathlib.Path('scores').mkdir(exist_ok=True)
+          pathlib.Path('scores/pr_title.txt').write_text('submit failed before writing state\n')
+          pathlib.Path('scores/pr_body.md').write_text('```\\n' + log + '\\n```\\n')
+          PY
+              fi
+              ;;
+            *)
+              echo "unknown mode: $MODE"; rc=2
+              ;;
+          esac
+          echo "mode=$MODE exit=$rc" >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - name: Open pull request with results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          TITLE="arena pipeline: $MODE failed (see state files)"
+          if [ "$MODE" = "dev" ] && [ -f scores/dev_state.json ]; then
+            TITLE="dev run: $(python -c "import json;d=json.load(open('scores/dev_state.json'));print(d.get('run_state','?'), d.get('run_detail','')[:60])")"
+          elif [ "$MODE" = "submit" ] && [ -f scores/pr_title.txt ]; then
+            TITLE=$(cat scores/pr_title.txt)
+          elif [ "$MODE" = "refresh" ] && [ -f downloads/manifest.json ]; then
+            TITLE="refresh: top-10 starters refreshed"
+          fi
+          BR="arena/run-${MODE}-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BR"
+          git add scores/ devlogs/ downloads/ notebook/notebook.ipynb || true
+          if git diff --cached --quiet; then
+            echo "No state to PR."
+            exit 0
+          fi
+          git commit -m "$TITLE"
+          git push origin "$BR"
+          if gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BR" \
+               --title "$TITLE" --body "Automated result of workflow run ${{ github.run_id }} ($MODE)." 2>/dev/null; then
+            gh pr merge --merge --delete-branch || true
+          fi

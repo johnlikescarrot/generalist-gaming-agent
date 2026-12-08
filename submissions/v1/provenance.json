@@ -1,0 +1,19 @@
+{
+  "candidate": "v1",
+  "baseline_ref": "ozertuu/gga-agent-0-429",
+  "baseline_public_score": 0.429,
+  "baseline_sha256": "db9f3f0561d5f506b87dc6c257cc3241f180c9913b980fa34e1f8606a985671d",
+  "notebook_sha256": "62bd1c4a6e9037e82ddfb444801ed4f2762ed9eb02adb252fd91daea30b74a64",
+  "source_corpus": "top10/",
+  "source_corpus_run": 48090181668,
+  "source_corpus_commit": "6e13c0bbc44f3e672ee2195d5e0fabf01aa2a74c",
+  "transplants": [
+    "goodpjw2008 #7 OURS fixes and guarded stall recovery",
+    "flexonafft #5 / dennis6886 #10 / ozertuu #8 turn-live handoff",
+    "dosjannazirbayev #4 / ozertuu #8 drag and adaptive-think fixes",
+    "ozertuu #8 cache fallback, robust parsing, reload handling, and stale-plan replan with NameError fixes"
+  ],
+  "policy_changed": true,
+  "official_score": null,
+  "score_status": "not submitted"
+}

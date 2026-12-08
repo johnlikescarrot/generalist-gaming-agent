@@ -1,0 +1,14 @@
+{
+  "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+  "rank": 3,
+  "steps": {
+    "code_rc": "already"
+  },
+  "files": [
+    "gga-rebuild-0-399-credited-kindasomethin.ipynb",
+    "kernel-metadata.json",
+    "log.txt",
+    "meta.json",
+    "status.json"
+  ]
+}

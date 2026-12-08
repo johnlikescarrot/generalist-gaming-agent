@@ -1,0 +1,20 @@
+{
+  "ref": "b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab",
+  "title": "GGA Guide [0.325 LB] | 56-NB Synthesis & Live Lab",
+  "author": "Elias T.-H. Shieh",
+  "slug": "",
+  "votes": 3,
+  "version": 0,
+  "last_run": "2026-11-27 02:08:13.767000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 37
+}

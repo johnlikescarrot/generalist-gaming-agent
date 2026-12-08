@@ -1,0 +1,27 @@
+{
+  "title": "GGA improved v1 — top-10 synthesis (target > 0.588)",
+  "code_file": "gga-improved-v1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "model_sources": [
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "machine_shape": "NvidiaRtxPro6000"
+}

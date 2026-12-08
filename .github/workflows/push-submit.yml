@@ -1,22 +1,22 @@
-name: Push Kaggle notebook and optionally submit
+name: Push kernel and optionally submit
 
 on:
   workflow_dispatch:
     inputs:
       kernel_dir:
-        description: "Repository directory containing the .ipynb to push"
+        description: "Repository directory containing the reviewed .ipynb"
         required: true
-        default: "submissions/v1"
+        default: "notebook"
         type: string
       slug:
-        description: "Kaggle kernel slug (the part after username/)"
+        description: "Kernel slug (URL part after your Kaggle username/)"
         required: true
-        default: "gga-improved-v1"
+        default: "gga-exploration-bandit"
         type: string
       title:
         description: "Kaggle notebook title"
         required: true
-        default: "GGA Improved Agent v1"
+        default: "GGA Experimental Exploration Bandit"
         type: string
       username:
         description: "Kaggle username (optional; otherwise detected)"
@@ -24,28 +24,32 @@ on:
         default: ""
         type: string
       metadata_from:
-        description: "Optional kernel-metadata.json path to copy attached sources from"
+        description: "Path to a reviewed kernel-metadata.json to copy source references from (optional)"
         required: false
         default: ""
         type: string
       submit:
-        description: "Submit the completed notebook version to the competition"
-        required: true
+        description: "Submit only after reviewing the candidate, rules, and remaining daily quota"
+        required: false
         default: false
         type: boolean
       message:
         description: "Submission message"
-        required: true
-        default: "GGA improved agent"
+        required: false
+        default: "Reviewed GGA agent candidate"
         type: string
       wait_min:
         description: "Minutes to wait for the Kaggle notebook run"
-        required: true
+        required: false
         default: "45"
         type: string
 
 permissions:
   contents: read
+
+concurrency:
+  group: push-submit-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   push-submit:
@@ -56,30 +60,39 @@ jobs:
       KERNEL_DIR: ${{ inputs.kernel_dir }}
       KERNEL_SLUG: ${{ inputs.slug }}
       KERNEL_TITLE: ${{ inputs.title }}
-      KERNEL_USERNAME: ${{ inputs.username }}
+      KAGGLE_USERNAME_INPUT: ${{ inputs.username }}
       METADATA_FROM: ${{ inputs.metadata_from }}
-      SUBMIT_NOTEBOOK: ${{ inputs.submit }}
+      SUBMIT_CANDIDATE: ${{ inputs.submit }}
       SUBMISSION_MESSAGE: ${{ inputs.message }}
       WAIT_MINUTES: ${{ inputs.wait_min }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install Kaggle CLI
-        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six requests
+        run: python -m pip install --disable-pip-version-check 'kaggle==2.2.5' requests
       - name: Push notebook and optionally submit
+        shell: bash
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::Add a fresh KAGGLE_API_TOKEN repository Actions secret"; exit 1; fi
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Configure the KAGGLE_API_TOKEN repository Actions secret."
+            exit 1
+          fi
           args=(--dir "$KERNEL_DIR" --title "$KERNEL_TITLE" --slug "$KERNEL_SLUG" --message "$SUBMISSION_MESSAGE" --wait-min "$WAIT_MINUTES")
-          if [ -n "$KERNEL_USERNAME" ]; then args+=(--username "$KERNEL_USERNAME"); fi
+          if [ -n "$KAGGLE_USERNAME_INPUT" ]; then args+=(--username "$KAGGLE_USERNAME_INPUT"); fi
           if [ -n "$METADATA_FROM" ]; then args+=(--metadata-from "$METADATA_FROM"); fi
-          if [ "$SUBMIT_NOTEBOOK" = "true" ]; then args+=(--submit); else args+=(--no-submit); fi
+          if [ "$SUBMIT_CANDIDATE" = "true" ]; then args+=(--submit); else args+=(--no-submit); fi
           python scripts/push_and_submit.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: push-submit-result-${{ github.run_id }}
-          path: ${{ inputs.kernel_dir }}/push_submit_result.json
-          retention-days: 7
+          name: push-submit-result
+          path: "**/push_submit_result.json"
+          retention-days: 14
           if-no-files-found: warn

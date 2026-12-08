@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
-"""Download and statically analyze the top 10 public GGA Kaggle notebooks.
+"""Download the top-scoring public code entries for the Generalist Gaming Agent
+competition (165501) via the Kaggle API: notebooks, metadata (input sources),
+outputs and logs where available, plus a text-only extract of the competition
+data (harness/protocol + inventory). Writes top10/INDEX.md + index.json.
 
-The downloader intentionally uses Kaggle's official SDK rather than scraping the
-leaderboard.  For every kernel it saves:
-
-* the notebook/script source and kernel metadata;
-* a manifest of every attached competition/dataset/model/kernel input;
-* every paginated output file; and
-* the persisted execution log returned by Kaggle.
-
-Failures are isolated per kernel and recorded in errors.json so the research
-artifact is still useful when a private/deleted output cannot be fetched.
+Auth: env KAGGLE_API_TOKEN (KGAT_...) as Bearer, or KAGGLE_USERNAME/KAGGLE_KEY.
 """
 from __future__ import annotations
 
@@ -31,7 +25,12 @@ from typing import Any, Iterable
 import requests
 
 COMPETITION = "generalist-gaming-agent"
-TOP_N = 10
+COMP_ID = 165501
+API = "https://www.kaggle.com/api/v1"
+TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+USER = os.environ.get("KAGGLE_USERNAME", "").strip()
+KEY = os.environ.get("KAGGLE_KEY", "").strip()
+TEXT_EXTS = {".py", ".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".html", ".htm", ".js", ".css", ".csv", ".parquet"}
 
 
 @dataclass
@@ -218,164 +217,100 @@ def extract_scores(text: str) -> list[float]:
     values: list[float] = []
     for match in re.findall(r"(?<!\d)(0(?:\.\d+)?|1(?:\.0+)?)(?!\d)", text):
         try:
-            value = float(match)
-        except ValueError:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < 5:
+                wait = 20 * (2 ** attempt)
+                print(f"HTTP {e.code} on {path}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            raise
+
+
+def api_json(path, params=None):
+    return json.loads(api_get(path, params).decode("utf-8", "replace"))
+
+
+def run(cmd, timeout=600, cwd=None):
+    print("+", " ".join(cmd), flush=True)
+    for attempt in range(4):
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
+            print((p.stdout or "")[-4000:]); print((p.stderr or "")[-2000:], file=sys.stderr)
+            out = (p.stdout or "") + (p.stderr or "")
+            if p.returncode != 0 and ("429" in out or "TooManyRequests" in out or "rate limit" in out.lower()) and attempt < 3:
+                wait = 30 * (2 ** attempt)
+                print(f"rate-limited on {cmd[:3]}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            return p.returncode, out
+        except subprocess.TimeoutExpired as e:
+            print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
+            return 124, str(e)
+
+
+MAX_KERNEL_ARCHIVE_FILE_BYTES = 100 * 1024 * 1024
+MAX_KERNEL_ARCHIVE_TOTAL_BYTES = 512 * 1024 * 1024
+
+
+def safe_archive_target(root: Path, name: str) -> Path:
+    """Map a ZIP member name below root and reject POSIX/Windows traversal."""
+    posix_name = PurePosixPath(name)
+    windows_name = PureWindowsPath(name)
+    if (
+        not name
+        or not posix_name.parts
+        or "\\" in name
+        or posix_name.is_absolute()
+        or windows_name.is_absolute()
+        or windows_name.drive
+        or any(part == ".." for part in posix_name.parts)
+    ):
+        raise ValueError(f"Unsafe path in archive: {name!r}")
+    target = (root / Path(*posix_name.parts)).resolve()
+    if not target.is_relative_to(root):
+        raise ValueError(f"Archive member escapes destination: {name!r}")
+    return target
+
+
+def safe_extract_kernel_zip(archive: zipfile.ZipFile, destination: Path) -> None:
+    """Extract a downloaded kernel archive without path traversal or symlinks."""
+    root = destination.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    total_actual = 0
+    for member in archive.infolist():
+        name = member.filename
+        target = safe_archive_target(root, name)
+        mode = member.external_attr >> 16
+        if stat.S_ISLNK(mode):
+            raise ValueError(f"Symlink in Kaggle kernel archive is not allowed: {name!r}")
+        if member.file_size > MAX_KERNEL_ARCHIVE_FILE_BYTES:
+            raise ValueError(f"Kernel archive member exceeds size limit: {name!r}")
+        if member.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
             continue
-        if 0.0 <= value <= 1.0:
-            values.append(value)
-    return values
+
+        target.parent.mkdir(parents=True, exist_ok=True)
+        file_actual = 0
+        with archive.open(member) as source, target.open("wb") as output:
+            while True:
+                chunk = source.read(1024 * 1024)
+                if not chunk:
+                    break
+                file_actual += len(chunk)
+                total_actual += len(chunk)
+                if file_actual > MAX_KERNEL_ARCHIVE_FILE_BYTES or total_actual > MAX_KERNEL_ARCHIVE_TOTAL_BYTES:
+                    target.unlink(missing_ok=True)
+                    raise ValueError("Kernel archive exceeds decompressed size limit")
+                output.write(chunk)
 
 
-def file_stats(paths: Iterable[Path]) -> dict[str, Any]:
-    files = list(paths)
-    sizes = [path.stat().st_size for path in files if path.exists()]
-    return {
-        "count": len(files),
-        "bytes": sum(sizes),
-        "largest_bytes": max(sizes, default=0),
-        "extensions": dict(Counter(path.suffix.lower() or "<none>" for path in files).most_common()),
-    }
-
-
-def analyze_kernel(record: KernelRecord, analysis_dir: Path) -> dict[str, Any]:
-    code_parts: list[str] = []
-    markdown_parts: list[str] = []
-    code_cells = 0
-    markdown_cells = 0
-    per_file: list[dict[str, Any]] = []
-
-    for path in record.source_files:
-        if path.suffix.lower() not in {".py", ".ipynb"}:
-            continue
-        code, markdown, n_code, n_markdown = extract_notebook_text(path)
-        code_parts.append(code)
-        markdown_parts.append(markdown)
-        code_cells += n_code
-        markdown_cells += n_markdown
-        per_file.append(
-            {
-                "path": str(path.relative_to(record.entry_dir)),
-                "bytes": path.stat().st_size,
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                "code_cells": n_code,
-                "markdown_cells": n_markdown,
-            }
-        )
-
-    code = "\n\n".join(code_parts)
-    markdown = "\n\n".join(markdown_parts)
-    combined = code + "\n" + markdown
-    logs = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in record.log_files)
-
-    imports = sorted(set(re.findall(r"^\s*(?:from|import)\s+([A-Za-z_][\w.]*)", code, flags=re.MULTILINE)))
-    tools = {
-        tool: count_pattern(code, rf"\b{tool}\b")
-        for tool in ["click", "move", "drag", "scroll", "press_key", "hold_keys", "key_down", "key_up", "wait", "sequence", "skip"]
-    }
-    architecture = {
-        "agent_class": count_pattern(code, r"class\s+Agent\b"),
-        "step_method": count_pattern(code, r"def\s+step\s*\("),
-        "async_coach": count_pattern(code, r"async|threading|coach"),
-        "vlm_actor": count_pattern(code, r"vlm|vision|image|sglang|vllm|transformers"),
-        "controller_codegen": count_pattern(code, r"controller|sandbox|compile\(|exec\("),
-        "motion_frames": count_pattern(code, r"obs\.frames|obs\.history|frame_diff|motion"),
-        "stall_recovery": count_pattern(code, r"stall|stuck|frozen|restart|reload|launch"),
-        "sequence_actions": tools["sequence"],
-        "sample_game_ids": sorted(set(re.findall(r"\b(?:asteroid_capitalist|blarglike|cavebots|off_line)\b", combined))),
-    }
-    model_mentions = sorted(
-        set(
-            re.findall(
-                r"\b(?:Qwen[\w.-]*|Gemma[\w.-]*|Drex[\w.-]*|SGLang|Pennyroyal|AutoRound|MTP|NEXTN)\b",
-                combined,
-                flags=re.IGNORECASE,
-            )
-        )
-    )
-    score_mentions = extract_scores(record.title + "\n" + markdown[:12000])
-    error_markers = {
-        "traceback": count_pattern(logs, r"traceback \(most recent call last\)"),
-        "error": count_pattern(logs, r"\berror\b"),
-        "exception": count_pattern(logs, r"\bexception\b"),
-        "timeout": count_pattern(logs, r"\btimeout\b"),
-        "refused": count_pattern(logs, r"\brefused\b"),
-        "complete": count_pattern(logs, r"\bcomplete(?:d)?\b"),
-    }
-
-    result = {
-        "rank": record.rank,
-        "ref": record.ref,
-        "title": record.title,
-        "author": record.author,
-        "language": record.language,
-        "kernel_type": record.kernel_type,
-        "votes": record.votes,
-        "last_run_time": record.last_run_time,
-        "version": record.version,
-        "url": f"https://www.kaggle.com/code/{record.ref}",
-        "source": file_stats(record.source_files),
-        "outputs": file_stats(record.output_files),
-        "logs": file_stats(record.log_files),
-        "code_cells": code_cells,
-        "markdown_cells": markdown_cells,
-        "code_lines": len(code.splitlines()),
-        "imports": imports,
-        "tools": tools,
-        "architecture": architecture,
-        "model_mentions": model_mentions,
-        "score_mentions": score_mentions[:30],
-        "log_markers": error_markers,
-        "source_files": per_file,
-        "errors": record.errors,
-    }
-    json_dump(analysis_dir / f"{record.rank:02d}-{safe_component(record.ref)}.json", result)
-    return result
-
-
-def write_reports(records: list[KernelRecord], analyses: list[dict[str, Any]], analysis_dir: Path) -> None:
-    analysis_dir.mkdir(parents=True, exist_ok=True)
-    summary = {
-        "generated_at": utc_now(),
-        "competition": COMPETITION,
-        "source_url": "https://www.kaggle.com/competitions/generalist-gaming-agent/code?competitionId=165501&sortBy=scoreDescending&excludeNonAccessedDatasources=true",
-        "requested": TOP_N,
-        "downloaded": len(records),
-        "kernels": analyses,
-    }
-    json_dump(analysis_dir / "summary.json", summary)
-
-    csv_path = analysis_dir / "top10_manifest.csv"
-    with csv_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
-        writer.writerow(
-            [
-                "rank", "ref", "title", "votes", "version", "source_files", "output_files", "log_files",
-                "output_bytes", "code_lines", "sequence_mentions", "async_coach_mentions", "motion_mentions",
-                "sample_game_ids", "errors",
-            ]
-        )
-        for item in analyses:
-            writer.writerow(
-                [
-                    item["rank"], item["ref"], item["title"], item["votes"], item["version"],
-                    item["source"]["count"], item["outputs"]["count"], item["logs"]["count"],
-                    item["outputs"]["bytes"], item["code_lines"], item["tools"]["sequence"],
-                    item["architecture"]["async_coach"], item["architecture"]["motion_frames"],
-                    "|".join(item["architecture"]["sample_game_ids"]), " | ".join(item["errors"]),
-                ]
-            )
-
-    lines = [
-        "# Generalist Gaming Agent — Top 10 Code Audit",
-        "",
-        f"Generated: `{summary['generated_at']}`",
-        "",
-        "Source: Kaggle public Code tab sorted by public score descending. The downloader uses the official Kaggle API and saves source, input-source manifests, every paginated output, and persisted logs for each entry.",
-        "",
-        "## Ranked entries",
-        "",
-        "| Rank | Kernel | Public score signals | Votes | Source | Outputs | Architecture signals |",
-        "|---:|---|---:|---:|---:|---:|---|",
+def list_kernels():
+    attempts = [
+        ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending", "page": 1, "page_size": 30}),
+        ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending", "page": 1, "page_size": 30, "excludeNonAccessedDatasources": "true"}),
+        ("/kernels/list", {"sort_by": "scoreDescending", "page": 1, "page_size": 50, "search": COMPETITION}),
     ]
     for item in analyses:
         scores = ", ".join(f"{score:.3f}" for score in item["score_mentions"][:3]) or "not in title/markdown"
@@ -561,4 +496,15 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        main()
+    except Exception:
+        import traceback
+        tb = traceback.format_exc()
+        print(tb, file=sys.stderr)
+        try:
+            Path("top10").mkdir(parents=True, exist_ok=True)
+            Path("top10/ERROR.txt").write_text(tb)
+        except Exception:
+            pass
+        raise

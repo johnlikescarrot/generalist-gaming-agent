@@ -1,0 +1,102 @@
+https://www.kaggle.com/api/v1/users/list?userName= -> 404 b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and la'
+https://www.kaggle.com/api/v1/kernels/list?group=profile&pageSize=5 -> 200 b'[{"id":0,"ref":"sonnguyen10/gga-v1-baseline-0429","title":"GGA v1 baseline 0429","author":"S\xc6\xa1n Nguy\xe1\xbb\x85n","slug":"","lastRunTime":"2026-12-08T15:13:37.14Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":'
+https://www.kaggle.com/api/i/users.UsersApiService/GetCurrentUser -> 404 b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and la'
+
+== top_01__ozertuu__gga-agent-0-429
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e
+   currentVersionNumberNullable 22
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_02__kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435
+   currentVersionNumberNullable 2
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_04__dosjannazirbayev__notebook47bfca4f36
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf
+   currentVersionNumberNullable 33
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253', 'carsonrodrigues/py312-portable']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_05__flexonafft__qwen-you-have-10-minutes-gga
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435
+   currentVersionNumberNullable 45
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_06__kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435
+   currentVersionNumberNullable 2
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_07__goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435
+   currentVersionNumberNullable 9
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_08__ozertuu__gga-sglang-cache-builder
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435
+   currentVersionNumberNullable 7
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253']
+   kernelDataSources None
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_09__areebbb__gga-0-387-when-should-an-agent-ignore-its-coach
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf
+   currentVersionNumberNullable 37
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['alexchilton/gga-open-jam-games-test-set', 'dfranzen/pennyroyal-v253']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+
+== top_10__dennis6886__gga-agent-qwen-actor-and-background-coach
+   enableGpu True
+   machineShape NvidiaRtxPro6000
+   enableInternet False
+   dockerImageNullable gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435
+   currentVersionNumberNullable 50
+   competitionDataSources ['generalist-gaming-agent']
+   datasetDataSources ['dfranzen/pennyroyal-v253']
+   kernelDataSources ['ozertuu/gga-sglang-cache-builder']
+   modelDataSources ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']

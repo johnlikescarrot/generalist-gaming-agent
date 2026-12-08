@@ -1,0 +1,13 @@
+{
+  "ref": "hohohozzz/gga-qwen3-8-flash-next-baseline",
+  "rank": 23,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 4811
+  },
+  "files": [
+    "gga-qwen3-8-flash-next-baseline.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

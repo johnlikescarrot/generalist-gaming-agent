@@ -1,0 +1,20 @@
+{
+  "ref": "swx7ppj/gga-gemma4-solver",
+  "title": "GGA gemma4 solver",
+  "author": "SW/X7PPJ",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-11-26 18:02:12.833000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 49
+}

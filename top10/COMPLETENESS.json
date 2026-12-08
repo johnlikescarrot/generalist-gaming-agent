@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-08T15:34:02.337694+00:00",
+  "competition": "generalist-gaming-agent",
+  "requested": 10,
+  "source_complete": 10,
+  "all_sources_complete": true,
+  "entries": [
+    {
+      "rank": 1,
+      "ref": "ozertuu/gga-agent-0-429",
+      "public_score": 0.429,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 1,
+      "log_count": 1,
+      "source_complete": true,
+      "notebooks": [
+        "top10/01_ozertuu_gga-agent-0-429/gga-agent-0-429.ipynb"
+      ],
+      "metadata": [
+        "top10/01_ozertuu_gga-agent-0-429/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 2,
+      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "public_score": 0.415,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 1,
+      "log_count": 1,
+      "source_complete": true,
+      "notebooks": [
+        "top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode/gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb"
+      ],
+      "metadata": [
+        "top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 3,
+      "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "public_score": 0.41,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 21,
+      "log_count": 1,
+      "source_complete": true,
+      "notebooks": [
+        "top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/gga-rebuild-0-399-credited-kindasomethin.ipynb"
+      ],
+      "metadata": [
+        "top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 4,
+      "ref": "dosjannazirbayev/notebook47bfca4f36",
+      "public_score": 0.401,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 26,
+      "log_count": 2,
+      "source_complete": true,
+      "notebooks": [
+        "top10/04_dosjannazirbayev_notebook47bfca4f36/notebook47bfca4f36.ipynb"
+      ],
+      "metadata": [
+        "top10/04_dosjannazirbayev_notebook47bfca4f36/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 5,
+      "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+      "public_score": 0.392,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 22,
+      "log_count": 2,
+      "source_complete": true,
+      "notebooks": [
+        "top10/05_flexonafft_qwen-you-have-10-minutes-gga/qwen-you-have-10-minutes-gga.ipynb"
+      ],
+      "metadata": [
+        "top10/05_flexonafft_qwen-you-have-10-minutes-gga/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 6,
+      "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "public_score": 0.388,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 21,
+      "log_count": 1,
+      "source_complete": true,
+      "notebooks": [
+        "top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/gga-0-388-stateful-thinking-coach-fast-actor.ipynb"
+      ],
+      "metadata": [
+        "top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 7,
+      "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "public_score": 0.388,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 21,
+      "log_count": 1,
+      "source_complete": true,
+      "notebooks": [
+        "top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb"
+      ],
+      "metadata": [
+        "top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 8,
+      "ref": "ozertuu/gga-sglang-cache-builder",
+      "public_score": 0.387,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 22,
+      "log_count": 2,
+      "source_complete": true,
+      "notebooks": [
+        "top10/08_ozertuu_gga-sglang-cache-builder/gga-sglang-cache-builder.ipynb"
+      ],
+      "metadata": [
+        "top10/08_ozertuu_gga-sglang-cache-builder/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 9,
+      "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "public_score": 0.387,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 22,
+      "log_count": 2,
+      "source_complete": true,
+      "notebooks": [
+        "top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/gga-0-387-when-should-an-agent-ignore-its-coach.ipynb"
+      ],
+      "metadata": [
+        "top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/kernel-metadata.json"
+      ],
+      "errors": []
+    },
+    {
+      "rank": 10,
+      "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "public_score": 0.386,
+      "notebook_count": 1,
+      "metadata_count": 1,
+      "output_count": 23,
+      "log_count": 2,
+      "source_complete": true,
+      "notebooks": [
+        "top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/gga-agent-qwen-actor-and-background-coach.ipynb"
+      ],
+      "metadata": [
+        "top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/kernel-metadata.json"
+      ],
+      "errors": []
+    }
+  ]
+}

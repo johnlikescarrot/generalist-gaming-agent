@@ -4,7 +4,7 @@
       "rank": 1,
       "ref": "ozertuu/gga-agent-0-429",
       "title": "GGA Agent 0.429+",
-      "author": "Ertu\u011frul \u00d6zer",
+      "author": "Ertuğrul Özer",
       "public_score": 0.429,
       "total_votes": 177,
       "last_run_time": "2026-12-08T00:02:38.287Z",
@@ -12,7 +12,7 @@
         "id": 0,
         "ref": "ozertuu/gga-agent-0-429",
         "title": "GGA Agent 0.429+",
-        "author": "Ertu\u011frul \u00d6zer",
+        "author": "Ertuğrul Özer",
         "slug": "",
         "lastRunTime": "2026-12-08T00:02:38.287Z",
         "language": "",
@@ -1552,7 +1552,7 @@
       "rank": 8,
       "ref": "ozertuu/gga-sglang-cache-builder",
       "title": "GGA SGLang Cache Builder",
-      "author": "Ertu\u011frul \u00d6zer",
+      "author": "Ertuğrul Özer",
       "public_score": 0.387,
       "total_votes": 10,
       "last_run_time": "2026-12-08T12:46:57.797Z",
@@ -1560,7 +1560,7 @@
         "id": 0,
         "ref": "ozertuu/gga-sglang-cache-builder",
         "title": "GGA SGLang Cache Builder",
-        "author": "Ertu\u011frul \u00d6zer",
+        "author": "Ertuğrul Özer",
         "slug": "",
         "lastRunTime": "2026-12-08T12:46:57.797Z",
         "language": "",
@@ -2044,7 +2044,7 @@
       "rank": 10,
       "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
       "title": "GGA Agent | Qwen actor and background coach",
-      "author": "\u5976\u9f99",
+      "author": "奶龙",
       "public_score": 0.386,
       "total_votes": 66,
       "last_run_time": "2026-12-08T14:04:43.38Z",
@@ -2052,7 +2052,7 @@
         "id": 0,
         "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
         "title": "GGA Agent | Qwen actor and background coach",
-        "author": "\u5976\u9f99",
+        "author": "奶龙",
         "slug": "",
         "lastRunTime": "2026-12-08T14:04:43.38Z",
         "language": "",
@@ -2360,5 +2360,11 @@
       "submission/agent.py"
     ],
     "error": null
+  },
+  "completeness": {
+    "generated_at": "2026-12-08T15:34:02.337694+00:00",
+    "source_complete": 10,
+    "requested": 10,
+    "all_sources_complete": true
   }
 }

@@ -1,0 +1,13 @@
+{
+  "ref": "nihilisticneuralnet/gga-qwen3-8-flash-next-agent",
+  "rank": 24,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 4796
+  },
+  "files": [
+    "gga-qwen3-8-flash-next-agent.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

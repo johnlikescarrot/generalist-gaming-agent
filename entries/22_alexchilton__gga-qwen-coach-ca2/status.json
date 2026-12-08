@@ -1,0 +1,13 @@
+{
+  "ref": "alexchilton/gga-qwen-coach-ca2",
+  "rank": 22,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 90873
+  },
+  "files": [
+    "gga-qwen-coach-ca2.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

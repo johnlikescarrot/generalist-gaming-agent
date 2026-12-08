@@ -1,0 +1,13 @@
+{
+  "ref": "salemali7/gga-v7-hud-3min-video-check-the-output",
+  "rank": 12,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 11883
+  },
+  "files": [
+    "gga-v7-hud-3min-video-check-the-output.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

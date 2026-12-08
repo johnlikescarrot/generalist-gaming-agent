@@ -1,0 +1,29 @@
+{
+  "ref": "ozertuu/gga-sglang-cache-builder",
+  "title": "GGA SGLang Cache Builder",
+  "author": "Ertu\u011frul \u00d6zer",
+  "language": "python",
+  "kernelType": "notebook",
+  "enableGpu": true,
+  "enableTpu": false,
+  "enableInternet": false,
+  "machineShape": "NvidiaRtxPro6000",
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "currentVersionNumberNullable": 7,
+  "datasetDataSources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "datasetDataSourcesNullable": null,
+  "kernelDataSources": [],
+  "kernelDataSourcesNullable": null,
+  "competitionDataSources": [
+    "generalist-gaming-agent"
+  ],
+  "competitionDataSourcesNullable": null,
+  "modelDataSources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "modelDataSourcesNullable": null,
+  "dockerImagePinningType": null
+}

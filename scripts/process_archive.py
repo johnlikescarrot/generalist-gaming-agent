@@ -7,6 +7,7 @@ Git.  The raw artifact stays under the ignored ``artifacts/`` directory.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import shutil
@@ -90,6 +91,10 @@ def match_ref(path: Path, notebook: dict[str, Any], ref: str) -> int:
         score += 120
     elif slug in path_text:
         score += 60
+    # Archive bundles contain both the best-scoring and latest version. Prefer
+    # the exact public-score version when metadata IDs otherwise tie.
+    if "source_best" in path_text:
+        score += 50
     if owner in title and slug in title:
         score += 30
     return score
@@ -171,6 +176,46 @@ def select_entries(paths: list[Path], snapshot: list[dict[str, Any]]) -> tuple[l
             selected.append({"ref": ref, "score": expected.get("score"), "missing": True})
     unmatched = [summary for path, summary in zip(paths, summaries) if str(path) not in used]
     return selected, unmatched
+
+
+def write_notebook_diffs(selected: list[dict[str, Any]], output_root: Path) -> list[dict[str, Any]]:
+    """Write compact public-code diffs against the top-scoring notebook."""
+    output_root.mkdir(parents=True, exist_ok=True)
+    usable = [row for row in selected if not row.get("missing")]
+    if not usable:
+        return []
+    baseline = usable[0]
+    baseline_code = code_of(read_json(Path(baseline["path"]), {})).splitlines()
+    index = []
+    for row in usable[1:]:
+        other_code = code_of(read_json(Path(row["path"]), {})).splitlines()
+        lines = list(
+            difflib.unified_diff(
+                baseline_code,
+                other_code,
+                fromfile=baseline["ref"],
+                tofile=row["ref"],
+                n=3,
+                lineterm="",
+            )
+        )
+        truncated = len(lines) > 8000
+        if truncated:
+            lines = lines[:8000] + ["... diff truncated at 8000 lines ..."]
+        path = output_root / f"{int(row['rank']):02d}-{row['ref'].replace('/', '-')}.diff"
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        index.append(
+            {
+                "rank": row["rank"],
+                "ref": row["ref"],
+                "score": row.get("score"),
+                "path": str(path.relative_to(ROOT)),
+                "diff_lines": len(lines),
+                "truncated": truncated,
+            }
+        )
+    write_json(output_root / "index.json", index)
+    return index
 
 
 def render_report(selected: list[dict[str, Any]], unmatched: list[dict[str, Any]], candidate: dict[str, Any]) -> str:
@@ -470,6 +515,8 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, default=ROOT / "submissions" / "v2")
     parser.add_argument("--report", type=Path, default=ROOT / "research" / "top10_analysis.md")
     parser.add_argument("--metrics", type=Path, default=ROOT / "research" / "top10_metrics.json")
+    parser.add_argument("--research-only", action="store_true", help="Refresh analysis/diffs without writing the candidate")
+    parser.add_argument("--diff-dir", type=Path, default=ROOT / "research" / "notebook_diffs")
     args = parser.parse_args()
 
     paths = discover(args.input)
@@ -481,15 +528,19 @@ def main() -> int:
         }
         for path in paths
     ]
-    write_json(ROOT / "research" / "artifact_inventory.json", {"count": len(paths), "files": inventory})
+    write_json(args.metrics.parent / "artifact_inventory.json", {"count": len(paths), "files": inventory})
     if not paths:
         raise SystemExit(f"No .ipynb files found under {args.input}")
     snapshot = read_json(ROOT / "research" / "notebooks.json", [])
     selected, unmatched = select_entries(paths, snapshot)
-    candidate = build_candidate(selected, args.output_dir)
-    validate_candidate(args.output_dir)
+    candidate = None
+    if not args.research_only:
+        candidate = build_candidate(selected, args.output_dir)
+        validate_candidate(args.output_dir)
+    diffs = write_notebook_diffs(selected, args.diff_dir)
+    baseline = candidate["baseline"] if candidate else next((row for row in selected if not row.get("missing")), None)
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(render_report(selected, unmatched, candidate["baseline"]), encoding="utf-8")
+    args.report.write_text(render_report(selected, unmatched, baseline), encoding="utf-8")
     write_json(
         args.metrics,
         {
@@ -497,11 +548,11 @@ def main() -> int:
             "ranked_entries": selected,
             "unmatched_notebooks": unmatched,
             "candidate": candidate,
+            "diffs": diffs,
         },
     )
     print(f"Analyzed {len(paths)} notebooks; matched {sum(not row.get('missing') for row in selected)}/{len(selected)} ranked refs")
-    print(f"Candidate baseline: {candidate['baseline']['ref']} ({candidate['baseline'].get('score')})")
-    print(f"Wrote {args.report} and {args.output_dir}")
+    print(f"Wrote {args.report}, {args.diff_dir}, and {args.output_dir if candidate else '(candidate unchanged)'}")
     return 0
 
 

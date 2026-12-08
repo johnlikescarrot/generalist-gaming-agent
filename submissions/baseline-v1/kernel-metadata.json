@@ -1,6 +1,6 @@
 {
-  "id": "johnlikescarrot/gga-agent",
-  "title": "GGA agent (baseline v1: 0.429 reproduction, credited)",
+  "id": "sonnguyen10/gga-agent",
+  "title": "Gga Agent",
   "code_file": "gga-agent-0-429.ipynb",
   "language": "python",
   "kernel_type": "notebook",

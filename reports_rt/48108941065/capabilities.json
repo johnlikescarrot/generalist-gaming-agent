@@ -1,0 +1,35 @@
+{
+  "api": "https://www.kaggle.com/api/v1",
+  "probes": [
+    {
+      "request": "GET /kernels/list",
+      "status": 429,
+      "content_type": "application/json",
+      "body": "{\"code\":429,\"message\":\"TooManyRequests\"}"
+    },
+    {
+      "request": "GET /competitions/list",
+      "status": 429,
+      "content_type": "application/json",
+      "body": "{\"code\":429,\"message\":\"TooManyRequests\"}"
+    },
+    {
+      "request": "GET /competitions/submissions/list/generalist-gaming-agent",
+      "status": 429,
+      "content_type": "application/json",
+      "body": "{\"code\":429,\"message\":\"TooManyRequests\"}"
+    },
+    {
+      "request": "GET /competitions/list/generalist-gaming-agent/leaderboard/view",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "body": "\r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"description\" content=\"Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons.\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0\">\r\n  <meta name=\"theme-color\" content=\"#008ABC\" />\r\n  <script nonce=\"DFv9JfqIzFLTxu0F66W01Q==\" type=\"text/javascript\">\r\n    window[\"pageRequestStartTime\"] = 1796743981314;\r\n    window[\"pageRequestEndTime\"] = 1796743981318;\r\n    window[\"initialPageLoadStartTime\"] = new Date().getTime();\r\n  </script>\r\n  <script nonce=\"DFv9JfqIzFLTxu0F66W01Q==\" id=\"gsi-client\" src=\"https://accounts.google.com/gsi/client\" async defer></script>\r\n  <script nonce=\"DFv9JfqIzFLTxu0F66W01Q==\">window.KAGGLE_JUPYTERLAB_PATH = \"/static/assets/jupyterlab-v4/jupyterlab-index-01dc42ee72b215f4.html\";</script>\r\n  <link rel=\"preconnect\" href=\"https://www.google-analytics.com\" crossorigin=\"anonymous\" /><link rel=\"preconnect\" href=\"https://stats.g.doubleclick.net\" /><link rel=\"preconnect\" href=\"https://storage.googleapis.com\" /><link rel=\"preconnect\" href=\"https://apis.google.com\" />\r\n  <link href=\"/static/images/favicon-new.ico\" rel=\"shortcut icon\" type=\"image/x-icon\" id=\"dynamic-favicon\" "
+    },
+    {
+      "request": "GET /datasets/list",
+      "status": 429,
+      "content_type": "application/json",
+      "body": "{\"code\":429,\"message\":\"TooManyRequests\"}"
+    }
+  ]
+}

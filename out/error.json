@@ -1,0 +1,4 @@
+{
+  "mode": "mine",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/gga_job.py\", line 674, in main\n    MODES[ns.mode](ns.args)\n  File \"/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/gga_job.py\", line 640, in mode_mine\n    r = kaggle_api_get(f\"/kernels/pull/{ns.ref}\")\n        ^^^^^^^^^^^^^^\nNameError: name 'kaggle_api_get' is not defined\n"
+}

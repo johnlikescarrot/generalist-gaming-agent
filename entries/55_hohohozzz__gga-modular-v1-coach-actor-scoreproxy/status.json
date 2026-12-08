@@ -1,0 +1,13 @@
+{
+  "ref": "hohohozzz/gga-modular-v1-coach-actor-scoreproxy",
+  "rank": 55,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 4154
+  },
+  "files": [
+    "gga-modular-v1-coach-actor-scoreproxy.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

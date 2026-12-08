@@ -4,9 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       source_run_id:
-        description: Successful GitHub Actions run containing the raw notebook artifact
+        description: Successful Archive top 10 GGA notebooks run ID containing the raw artifact
         required: true
-        default: "48088878760"
       artifact_name:
         description: Artifact name downloaded by gh run download
         required: true
@@ -41,11 +40,22 @@ jobs:
       - name: Download raw notebook artifact from Actions
         env:
           GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          RAW_ARTIFACT: ${{ inputs.artifact_name }}
         run: |
+          set -euo pipefail
+          if [[ ! "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo 'source_run_id must be numeric.' >&2
+            exit 1
+          fi
+          if [[ ! "$RAW_ARTIFACT" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo 'artifact_name contains unsupported characters.' >&2
+            exit 1
+          fi
           mkdir -p artifacts/top10-notebooks
-          gh run download "${{ inputs.source_run_id }}" \
-            --repo "${{ github.repository }}" \
-            --name "${{ inputs.artifact_name }}" \
+          gh run download "$SOURCE_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "$RAW_ARTIFACT" \
             --dir artifacts/top10-notebooks
           find artifacts/top10-notebooks -type f | head -80
 

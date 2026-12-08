@@ -1,0 +1,13 @@
+{
+  "ref": "arsen123/gemma-4-game-agent-start-step-sustained-fire",
+  "rank": 54,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 21712
+  },
+  "files": [
+    "gemma-4-game-agent-start-step-sustained-fire.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

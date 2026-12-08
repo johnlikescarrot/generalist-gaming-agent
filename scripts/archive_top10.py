@@ -14,17 +14,18 @@ import shutil
 import sys
 from pathlib import Path
 
+from kaggle_session import manual_api
 from kaggle_utils import (
     CODE_URL,
     COMPETITION,
     data_sources,
     fetch_public_score,
     file_inventory,
-    make_api,
     read_json,
     require_token,
     safe_ref,
     source_list,
+    retry_call,
     utc_now,
     write_json,
 )
@@ -49,7 +50,8 @@ def list_ranked(api, count: int, page_size: int):
     collected = []
     seen = set()
     for page in range(1, 11):
-        kernels = api.kernels_list(
+        kernels = retry_call(
+            api.kernels_list,
             competition=COMPETITION,
             sort_by="scoreDescending",
             page=page,
@@ -130,7 +132,7 @@ def archive_entry(
                     "listed_files": files,
                     "listed_bytes": total_bytes,
                 }
-                if total_bytes > max_output_bytes:
+                if max_output_bytes > 0 and total_bytes > max_output_bytes:
                     record["downloads"][f"output_{label}"].update(
                         {"ok": False, "skipped": "output exceeds --max-output-mib safety limit"}
                     )
@@ -173,7 +175,7 @@ def main() -> int:
     require_token()
     output_root: Path = args.output.resolve()
     output_root.mkdir(parents=True, exist_ok=True)
-    api = make_api()
+    api, _ = manual_api()
     import requests
 
     records = []

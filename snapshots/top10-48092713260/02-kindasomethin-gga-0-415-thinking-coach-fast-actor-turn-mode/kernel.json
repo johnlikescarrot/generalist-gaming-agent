@@ -1,0 +1,53 @@
+{
+  "author": "Pratham Jain",
+  "category_ids": [],
+  "competition_data_sources": [],
+  "current_version_number": 0,
+  "dataset_data_sources": [],
+  "docker_image": "",
+  "enable_gpu": false,
+  "enable_internet": false,
+  "enable_tpu": false,
+  "id": 0,
+  "is_private": false,
+  "kernel_data_sources": [],
+  "kernel_type": "",
+  "language": "",
+  "lastRunTime": "2026-12-05T05:11:03.110Z",
+  "last_run_time": "2026-12-05 05:11:03.110000",
+  "machine_shape": "",
+  "model_data_sources": [],
+  "pulled_metadata": {
+    "code_file": "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+    "enable_gpu": true,
+    "enable_internet": false,
+    "enable_tpu": false,
+    "id": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "id_no": 148647810,
+    "is_private": false,
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "kernel_type": "notebook",
+    "keywords": [],
+    "language": "python",
+    "machine_shape": "NvidiaRtxPro6000",
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode"
+  },
+  "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "slug": "",
+  "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+  "totalVotes": 84,
+  "total_votes": 84
+}
