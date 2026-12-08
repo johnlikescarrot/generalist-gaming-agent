@@ -1,2 +1,5 @@
-# Kaggle research downloads are stored as Actions artifacts, not in Git.
+# Build scratch space; downloaded research bundles stay out of Git.
+build/
 research/
+__pycache__/
+*.pyc
