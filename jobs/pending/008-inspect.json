@@ -1,1 +1,0 @@
-{"id":"008-inspect","mode":"shell","shell_cmd":"set -x; ls -la; ls -la out entries 2>&1 | head -60; find . -name '*.ipynb' -not -path './.git/*' | head -20; du -sh out entries 2>/dev/null"}
