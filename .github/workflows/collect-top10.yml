@@ -5,12 +5,7 @@ on:
     inputs:
       top_n:
         description: "How many top-scoring entries"
-        required: false
         default: "10"
-      ref:
-        description: "Branch to commit the snapshot to (defaults to the dispatched ref)"
-        required: false
-        default: ""
   push:
     branches: [ 'arena/**' ]
     paths:
@@ -27,46 +22,33 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      TARGET_REF: ${{ inputs.ref || github.ref_name }}
-      TOP_N: ${{ inputs.top_n || '10' }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 0 }
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -q kaggle==2.2.5 requests
+        with: { python-version: '3.11' }
       - name: Collect
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN secret missing"; exit 1; fi
-          python scripts/collect_top10.py --top-n "$TOP_N" --out collection
+          test -n "$KAGGLE_API_TOKEN" || { echo '::error::secret missing'; exit 1; }
+          python scripts/collect_top10.py --top-n "${{ inputs.top_n || '10' }}" --out collection
       - name: Commit snapshot
         if: always()
         run: |
-          git config user.name "arena-agent"
-          git config user.email "arena-agent@users.noreply.github.com"
+          git config user.name arena-agent
+          git config user.email arena-agent@users.noreply.github.com
           git add -A collection
           if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "collection: top-$TOP_N Kaggle code snapshot [skip ci]"
+            git commit -m "collection: top-N Kaggle code snapshot [skip ci]"
             for i in 1 2 3; do
-              git pull --rebase --autostash origin "$TARGET_REF" && git push origin "HEAD:$TARGET_REF" && break
+              git pull --rebase --autostash origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break
               sleep 5
             done
           fi
       - name: Summary
         if: always()
         run: |
-          if [ -f collection/INDEX.md ]; then cat collection/INDEX.md >> "$GITHUB_STEP_SUMMARY"; fi
+          [ -f collection/INDEX.md ] && cat collection/INDEX.md >> "$GITHUB_STEP_SUMMARY"
           du -sh collection >> "$GITHUB_STEP_SUMMARY" || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: top10-collection
-          path: collection
-          retention-days: 14
-          if-no-files-found: warn
