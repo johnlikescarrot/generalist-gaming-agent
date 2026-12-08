@@ -1,4 +1,1 @@
-ops/push.py me
-ops/push.py subs
-ops/push.py notebook entries/01_ozertuu__gga-agent-0-429/notebook.py gga-base-0429 "GGA base 0.429 turn mode v2"
-ops/push.py push gga-base-0429
+ops/push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline base-0429" "gga v1 base 0.429 stack" 120

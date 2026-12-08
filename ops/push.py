@@ -103,6 +103,12 @@ def build_meta(nb_id: str, title: str, source_nb: dict, gpu: bool = True) -> dic
     return meta
 
 
+def slugify(t: str) -> str:
+    t = t.lower()
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    return t
+
+
 def cmd_notebook(src: str, nb_id: str, title: str) -> None:
     src_path = Path(src)
     if not src_path.is_absolute():
@@ -120,9 +126,14 @@ def cmd_notebook(src: str, nb_id: str, title: str) -> None:
         "accelerator": "nvidiaRtxPro6000", "isGpuEnabled": True, "isInternetEnabled": False,
         "language": "python", "sourceType": "notebook",
     }
+    want = slugify(title)
+    if nb_id != want:
+        print(f"note: slug must equal slugify(title); using {want!r} instead of {nb_id!r}")
+        nb_id = want
     (out_dir / f"{nb_id}.ipynb").write_text(json.dumps(nb, indent=1))
     meta = build_meta(nb_id, title, json.loads(src_path.read_text()))
     (out_dir / f"{nb_id}.json").write_text(json.dumps(meta, indent=2))
+    (out_dir / "current_id.txt").write_text(nb_id)
     print(f"wrote content/{nb_id}.ipynb ({len(nb['cells'])} cells) and metadata")
     print(json.dumps(meta, indent=1))
 
@@ -213,6 +224,43 @@ def cmd_waitfor(kernel: str, version: str, max_min: str = "60") -> None:
     print("timeout waiting")
 
 
+def kernel_status(owner: str, slug: str) -> dict:
+    r, j = api("GET", "/kernels/status", params={"userName": owner, "kernelSlug": slug})
+    return j if isinstance(j, dict) else {}
+
+
+def cmd_pipeline(src: str, title: str, msg: str = "gga auto", max_min: str = "150") -> None:
+    """build -> push+run -> wait -> submit, recording everything in artifacts/."""
+    cmd_notebook(src, slugify(title), title)
+    nb_id = (ROOT / "content" / "current_id.txt").read_text().strip()
+    cmd_push(nb_id)
+    vf = ROOT / "artifacts" / f"version_{nb_id}.txt"
+    if not vf.exists():
+        print("PIPELINE: push failed, stopping"); return
+    ver = int(vf.read_text().strip())
+    owner = os.environ.get("KAGGLE_OWNER", "johnlikescarrot")
+    print(f"PIPELINE: version {ver} pushed; waiting for run")
+    final = "timeout"
+    deadline = time.time() + float(max_min) * 60
+    last = None
+    while time.time() < deadline:
+        st = kernel_status(owner, nb_id)
+        s_ = st.get("status")
+        if s_ != last:
+            print(f"[{time.strftime('%H:%M:%S')}] {s_} {str(st.get('failureMessage') or '')[:200]}", flush=True)
+            last = s_
+        if s_ in ("complete", "error", "cancelAcknowledged", "cancelled"):
+            final = s_
+            break
+        time.sleep(40)
+    (ROOT / "artifacts" / f"status_{nb_id}.json").write_text(json.dumps({"status": final, "last": last}, indent=1))
+    print(f"PIPELINE: run finished with {final}")
+    if final == "complete" and ver:
+        cmd_submit(f"{owner}/{nb_id}", str(ver), msg)
+    else:
+        print("PIPELINE: not submitting (run did not complete cleanly)")
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
@@ -227,6 +275,8 @@ def main() -> None:
         cmd_subs()
     elif c == "me":
         cmd_me()
+    elif c == "pipeline":
+        cmd_pipeline(*a)
     elif c == "waitfor":
         cmd_waitfor(a[0], a[1], a[2] if len(a) > 2 else "60")
     else:
