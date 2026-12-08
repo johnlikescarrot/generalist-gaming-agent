@@ -54,6 +54,7 @@ def main() -> int:
         "kernel_version_number": version,
         "submission_description": desc,
         "description": desc,
+        "message": desc,
     }
     kwargs = {}
     for n in names:
