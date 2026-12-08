@@ -24,7 +24,10 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         print("competitions_list failed:", exc, flush=True)
         comps = []
-    for c in comps or []:
+    items = comps
+    if not isinstance(items, (list, tuple)):
+        items = getattr(comps, "competitions", None) or []
+    for c in items:
         d = getattr(c, "to_dict", lambda: getattr(c, "__dict__", {}))()
         print(json.dumps(d, default=str, indent=1)[:4000], flush=True)
 
