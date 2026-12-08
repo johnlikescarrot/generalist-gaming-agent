@@ -1,4 +1,4 @@
-.ci/
-out/
+out/tmp/
 __pycache__/
 *.pyc
+entries/**/output/*.mp4
