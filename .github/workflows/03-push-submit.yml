@@ -1,43 +1,38 @@
-# GGA push+submit pipeline (candidate -> Kaggle -> competition)
-name: "02 Push + submit candidate"
+name: push-submit
+run-name: "push/submit ${{ inputs.candidate || 'c01_baseline_0429' }}"
 
 on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: "candidate folder under kernels/"
-        required: true
-        default: "c01_baseline_0429"
+        description: candidate folder under kernels
+        required: false
+        default: c01_baseline_0429
       action:
-        description: "push | submit | status | submissions"
-        default: "push"
+        description: push or submit or status or submissions
+        required: false
+        default: push
       wait:
-        description: "wait for the Kaggle run to finish"
-        default: "true"
+        description: wait for the kaggle run
+        required: false
+        default: "false"
       version:
-        description: "kernel version for submit (0 = latest recorded)"
+        description: kernel version for submit (0 = recorded)
+        required: false
         default: "0"
   push:
-    branches: ["arena/6d9ca348-generalist-gaming-agent"]
-    paths: [".gga/submit"]
-
-concurrency:
-  group: gga-push-${{ github.ref }}
-  cancel-in-progress: false
+    branches:
+      - arena/6d9ca348-generalist-gaming-agent
+    paths:
+      - .gga/submit
 
 permissions:
   contents: write
 
 jobs:
-  push:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    env:
-      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      CANDIDATE: ${{ inputs.candidate || 'c01_baseline_0429' }}
-      ACTION: ${{ inputs.action || 'push' }}
-      WAIT: ${{ inputs.wait || 'true' }}
-      VERSION: ${{ inputs.version || '0' }}
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,42 +43,33 @@ jobs:
         with:
           python-version: "3.11"
 
-      - run: python -m pip install -q --upgrade "kaggle>=2.2" six kagglesdk requests
+      - name: install
+        run: python -m pip install -q --upgrade "kaggle>=2.2" six kagglesdk requests
 
-      - name: Push / submit
+      - name: push or submit
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          CANDIDATE: ${{ inputs.candidate || 'c01_baseline_0429' }}
+          ACTION: ${{ inputs.action || 'push' }}
+          WAIT: ${{ inputs.wait || 'false' }}
+          VERSION: ${{ inputs.version || '0' }}
         run: |
-          set -u
-          if [ "$ACTION" = "push" ]; then
-            if [ "$WAIT" = "true" ]; then W="--wait"; else W=""; fi
-            python scripts/push_submit.py push "$CANDIDATE" $W || true
-          elif [ "$ACTION" = "submit" ]; then
-            python scripts/push_submit.py submit "$CANDIDATE" --version "$VERSION" || true
-          elif [ "$ACTION" = "status" ]; then
-            python scripts/push_submit.py status "$CANDIDATE" || true
-          else
-            python scripts/push_submit.py submissions || true
-          fi
+          set -x
+          mkdir -p research/runs
+          case "$ACTION" in
+            push) if [ "$WAIT" = "true" ]; then python scripts/push_submit.py push "$CANDIDATE" --wait; else python scripts/push_submit.py push "$CANDIDATE"; fi ;;
+            submit) python scripts/push_submit.py submit "$CANDIDATE" --version "$VERSION" ;;
+            status) python scripts/push_submit.py status "$CANDIDATE" ;;
+            *) python scripts/push_submit.py submissions ;;
+          esac
+          python scripts/push_submit.py outputs "$CANDIDATE" || true
 
-      - name: Save run output
-        if: always()
-        run: python scripts/push_submit.py outputs "$CANDIDATE" || true
-
-      - name: Upload run artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: run-${{ inputs.candidate || 'c01_baseline_0429' }}
-          path: research/runs
-          retention-days: 30
-          if-no-files-found: warn
-
-      - name: Commit log
+      - name: commit log
         if: always()
         run: |
-          set -euo pipefail
-          git config user.name "gga-bot"
-          git config user.email "gga-bot@users.noreply.github.com"
-          git add -f research/submission_log.jsonl research/my_submissions.json 2>/dev/null || true
-          find kernels -name VERSION -print0 2>/dev/null | xargs -0 -r git add -f
-          git commit -q -m "ci: push/submit $CANDIDATE [skip ci]" || echo "nothing to commit"
-          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "push skipped"
+          git config user.name gga-bot
+          git config user.email gga-bot@users.noreply.github.com
+          git add -f research/submission_log.jsonl research/my_submissions.json || true
+          find kernels -name VERSION | xargs -r git add -f
+          git commit -q -m "ci: push/submit $CANDIDATE [skip ci]" || true
+          git push origin HEAD:${GITHUB_REF_NAME} || true
