@@ -38,11 +38,12 @@ def main() -> int:
                 req.owner_slug, req.model_slug, req.page_size = owner, slug, 50
                 resp = svc.list_model_instances(req)
                 insts = []
-                for i in (resp.model_instances or []):
+                for i in (resp.instances or []):
                     insts.append({"slug": i.slug, "framework": str(i.framework),
                                   "bytes": i.total_uncompressed_bytes,
                                   "version": i.version_number, "id": i.id,
                                   "type": str(i.model_instance_type)})
+                rec["count"] = len(insts)
                 rec["instances"] = insts
             except Exception as e:
                 rec["instances_error"] = f"{type(e).__name__}: {e}"
