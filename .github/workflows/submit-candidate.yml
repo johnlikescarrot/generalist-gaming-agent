@@ -57,11 +57,14 @@ jobs:
       - name: Verify Kaggle credential
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then
             echo "::error::Add the repository Actions secret KAGGLE_API_TOKEN, then dispatch again."
             exit 1
           fi
+          echo "Kaggle credential is present"
+          if [ -n "$KAGGLE_USERNAME" ]; then echo "KAGGLE_USERNAME is configured"; fi
 
       - name: Run tests
         run: PYTHONPATH=scripts python -m unittest discover -s tests -v
