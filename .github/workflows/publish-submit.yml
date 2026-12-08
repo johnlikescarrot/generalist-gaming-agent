@@ -108,7 +108,7 @@ jobs:
           set -uo pipefail
           git config user.name  'gga-research-bot'
           git config user.email 'gga-research-bot@users.noreply.github.com'
-          git add -A submissions 2>/dev/null || true
+          git add -A submissions SUBMISSIONS.md 2>/dev/null || true
           git commit -q -m "Push diagnostics (run ${{ github.run_id }})" 2>/dev/null || true
           git push -q origin HEAD:${{ github.ref_name }} 2>/dev/null || true
 
@@ -122,13 +122,17 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: python scripts/kaggle_publish.py status || true
 
+      - name: Render the score-ordered ledger
+        if: always()
+        run: python scripts/render_ledger.py || true
+
       - name: Commit records
         if: always()
         run: |
           set -euo pipefail
           git config user.name  'gga-research-bot'
           git config user.email 'gga-research-bot@users.noreply.github.com'
-          git add -A submissions 2>/dev/null || true
+          git add -A submissions SUBMISSIONS.md 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
