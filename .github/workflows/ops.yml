@@ -43,7 +43,11 @@ jobs:
         run: |
           git config user.name arena-agent
           git config user.email arena-agent@users.noreply.github.com
-          git add -A results collection push SUBMISSIONS.md submissions 2>/dev/null || true
+          echo "--- workspace after run ---"; ls -la; ls -la results 2>/dev/null || echo "no results dir"
+          git status --porcelain | head -50
+          git add -A -f results 2>/dev/null || true
+          git add -A collection push SUBMISSIONS.md submissions 2>/dev/null || true
+          git status --porcelain | head -50
           if git diff --cached --quiet; then echo "nothing to commit"; else
             git commit -m "ops: results for $(python -c "import json;print(json.load(open('ops/job.json'))['action'])") [skip ci]"
             for i in 1 2 3; do
