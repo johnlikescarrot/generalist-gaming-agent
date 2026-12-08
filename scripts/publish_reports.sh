@@ -1,30 +1,34 @@
 #!/usr/bin/env bash
-# Publish reports/harvest/runs to a dedicated report branch so the working
-# branch is never polluted by CI commits (avoids rebase conflicts).
+# Commit the outputs of a pipeline run back to the working branch.
+# Only bot-owned directories (reports/, harvest/, out/, submissions/) are written,
+# so rebasing against human commits never conflicts.
 set -u
-BRANCH="reports/a65"
 REPO="${GITHUB_REPOSITORY:-johnlikescarrot/generalist-gaming-agent}"
+BRANCH="${GITHUB_REF_NAME:-main}"
 TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
-WORK=/tmp/repopush
-rm -rf "$WORK"; mkdir -p "$WORK"
-cd "$WORK"
-git init -q .
-git checkout -qb "$BRANCH"
-for d in reports harvest runs out artifacts; do
-  if [ -d "/home/runner/work/${REPO##*/}/${REPO##*/}/$d" ]; then :; fi
-done
-SRC="$(dirname "$0")/.."
-SRC="$(cd "$SRC" && pwd)"
-for d in reports harvest runs out artifacts submissions; do
-  if [ -d "$SRC/$d" ]; then cp -r "$SRC/$d" "$WORK/" 2>/dev/null; fi
-done
-cp "$SRC/pipeline/task.txt" "$WORK/TASK_LAST.txt" 2>/dev/null
+SRC="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$SRC" || exit 1
+
 git config user.name "gga-bot"
 git config user.email "gga-bot@users.noreply.github.com"
-git add -A
-git commit -q -m "reports: run ${GGA_RUN_ID:-local} task $(cat "$SRC/pipeline/task.txt" 2>/dev/null)" || echo "nothing to commit"
-if [ -n "$TOKEN" ]; then
-  git push -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "HEAD:${BRANCH}" 2>&1 | sed 's/ghs_[A-Za-z0-9_]*/REDACTED/g' | tail -5
-else
-  echo "no token; skip push"
+
+git add -A reports harvest out submissions 2>/dev/null
+if git diff --cached --quiet; then
+  echo "nothing staged"
+  exit 0
 fi
+git commit -q -m "run ${GGA_RUN_ID:-local}: $(cat pipeline/task.txt 2>/dev/null) [skip ci]"
+
+if [ -z "$TOKEN" ]; then echo "no token"; exit 0; fi
+URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
+for i in 1 2 3; do
+  if git push "$URL" "HEAD:${BRANCH}" 2>/tmp/push.err; then
+    echo "PUSH OK (attempt $i)"
+    exit 0
+  fi
+  echo "push attempt $i failed:"; sed 's/ghs_[A-Za-z0-9_]*/REDACTED/g' /tmp/push.err | tail -4
+  git fetch -q "$URL" "$BRANCH" 2>/dev/null
+  git rebase -q "FETCH_HEAD" 2>/tmp/rebase.err || { echo "rebase failed"; tail -4 /tmp/rebase.err; git rebase --abort; sleep 3; continue; }
+  sleep 3
+done
+echo "PUSH FAILED after retries"

@@ -35,7 +35,9 @@ jobs:
           python3 scripts/run_stage.py "$TASK" > "reports/stage_${TASK}.log" 2>&1
           rc=$?
           echo "stage rc=$rc"
-          tail -c 4000 "reports/stage_${TASK}.log"
+          echo "===== BEGIN LOG ====="
+          cat "reports/stage_${TASK}.log"
+          echo "===== END LOG ====="
           exit 0
 
       - name: Publish (annotations)
