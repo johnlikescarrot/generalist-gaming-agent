@@ -186,19 +186,37 @@ def main():
 
     ref = meta["id"]
     result = {"ref": ref, "metadata": meta, "push_attempts": []}
-    rc, out = run(["kaggle", "kernels", "list", "--user", username, "--page-size", "10", "-v"], timeout=180)
-    result["pre_push_user_kernels"] = out[-3000:]
-    rc, out = run(["kaggle", "kernels", "status", ref], timeout=120)
-    result["pre_push_status"] = {"rc": rc, "tail": out[-1000:]}
-    pushed = False
-    no_run = False
 
-    def status_ok():
+    def status_text():
         rc, out = run(["kaggle", "kernels", "status", ref], timeout=120)
-        low = out.lower()
-        return rc == 0 and any(w in low for w in ("queued", "running", "complete", "incomplete"))
+        return rc, out
 
-    for attempt in range(1, 7):
+    def status_state(out):
+        low = out.lower()
+        if "complete" in low and "incomplete" not in low:
+            return "complete"
+        if any(w in low for w in ("queued", "running", "pending", "started")):
+            return "queued_or_running"
+        if any(w in low for w in ("error", "failed", "cancelled")):
+            return "error"
+        return "unknown"
+
+    def save():
+        (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
+
+    # If a previous dispatch already saved this kernel (e.g. version saved but GPU
+    # session denied -> queued), reuse it instead of re-pushing (re-push returns 409).
+    rc, out = status_text()
+    state = status_state(out)
+    result["pre_push_status"] = {"rc": rc, "state": state, "tail": out[-1000:]}
+    pushed = state in ("complete", "queued_or_running")
+    no_run_clean = False
+    if pushed:
+        print(f"kernel already exists (state={state}); reusing, skipping push", flush=True)
+
+    for attempt in range(1, 4):
+        if pushed:
+            break
         rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
         result["push_attempts"].append({"attempt": attempt, "rc": rc, "tail": out[-800:]})
         result["push_output_tail"] = out[-3000:]
@@ -206,43 +224,58 @@ def main():
         if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
             pushed = True
             break
-        if "409" in low or "kernel push error" in low:
-            # A previous attempt may have saved the version (e.g. saved but GPU session denied,
-            # or a save is already in flight). If the kernel exists, proceed to wait/submit.
-            if status_ok():
-                print("kernel exists after push error; proceeding via status check", flush=True)
-                pushed = True
-                break
-        wait = 240 if "maximum batch gpu" in low or "gpu session" in low else 60
-        print(f"push attempt {attempt} failed (rc={rc}); retry in {wait}s", flush=True)
-        if attempt < 6:
+        rc2, out2 = status_text()
+        st2 = status_state(out2)
+        result[f"post_push_{attempt}_status"] = {"rc": rc2, "state": st2, "tail": out2[-1000:]}
+        if st2 in ("complete", "queued_or_running"):
+            print(f"kernel saved by push attempt {attempt} (state={st2}); proceeding to wait", flush=True)
+            pushed = True
+            break
+        wait = 240 if "maximum batch gpu" in low or "gpu session" in low else 90
+        print(f"push attempt {attempt} failed (rc={rc}, state={st2}); retry in {wait}s", flush=True)
+        if attempt < 3:
             time.sleep(wait)
+
     if not pushed:
-        # Fallback: save the version without running it (no GPU session needed);
-        # the competition rerun executes it for scoring.
-        print("falling back to push --no-run", flush=True)
+        print("falling back to push --no-run (save version without GPU session)", flush=True)
         rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir), "--no-run"], timeout=600)
         result["push_attempts"].append({"attempt": "no-run", "rc": rc, "tail": out[-800:]})
         result["push_output_tail"] = out[-3000:]
         low = out.lower()
-        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low:
-            pushed, no_run = True, True
-        elif status_ok():
-            pushed, no_run = True, True
-    result["no_run"] = no_run
-    (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
+        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
+            pushed, no_run_clean = True, True
+        else:
+            rc2, out2 = status_text()
+            if status_state(out2) in ("complete", "queued_or_running"):
+                pushed = True
+    result["no_run_clean"] = no_run_clean
+    save()
     if not pushed:
         raise SystemExit("kaggle kernels push failed after retries (see push_attempts in result json)")
 
-    if no_run:
-        ok, status_out = True, "skipped wait: version saved with --no-run"
+    if no_run_clean:
+        ok, status_out, final_state = True, "skipped wait: version saved with --no-run", "complete"
     else:
-        ok, status_out = wait_complete(ref, args.wait_min)
+        deadline = time.time() + args.wait_min * 60
+        ok, status_out, final_state = False, "", "unknown"
+        while time.time() < deadline:
+            rc, out = status_text()
+            status_out = out
+            final_state = status_state(out)
+            if final_state == "complete":
+                ok = True
+                break
+            if final_state == "error":
+                break
+            print(f"... kernel state={final_state}, waiting 60s", flush=True)
+            time.sleep(60)
     result["kernel_complete"] = ok
+    result["final_state"] = final_state
     result["status_tail"] = status_out[-2000:]
+    save()
     if not ok:
-        (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
-        raise SystemExit("Kernel did not complete successfully; not submitting. See status tail in result json.")
+        print(f"KERNEL NOT COMPLETE (state={final_state}). Re-dispatch this workflow to poll + submit without re-pushing.", flush=True)
+        return
 
     if args.submit and not args.no_submit:
         version = find_version(ref, args.slug)
