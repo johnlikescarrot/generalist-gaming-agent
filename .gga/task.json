@@ -1,10 +1,10 @@
 {
   "commands": [
-    "mkdir -p research/listing",
-    "python3 scripts/kg.py whoami 2>&1 | tee research/account.txt",
-    "kaggle competitions leaderboard -c generalist-gaming-agent --download -p research/listing 2>&1 | tail -3",
-    "cd research/listing && unzip -o generalist-gaming-agent.zip >/dev/null 2>&1; ls; head -30 generalist-gaming-agent.csv 2>/dev/null",
-    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -20",
-    "kaggle kernels list --mine --page-size 100 --csv 2>&1 | head -20"
+    "mkdir -p research/kaggle",
+    "kaggle kernels status sonnguyen10/gga-v1-baseline-0429 2>&1 | tee research/kaggle/status_v1.txt",
+    "kaggle kernels list --mine --page-size 100 --csv 2>&1 | tee research/kaggle/mine.csv",
+    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | tee research/kaggle/subs.csv",
+    "kaggle kernels output sonnguyen10/gga-v1-baseline-0429 -p /tmp/out_v1 2>&1 | tail -5; ls -la /tmp/out_v1 2>/dev/null | head",
+    "kaggle kernels logs sonnguyen10/gga-v1-baseline-0429 2>&1 | tail -80 | tee research/kaggle/logs_v1_tail.txt"
   ]
 }
