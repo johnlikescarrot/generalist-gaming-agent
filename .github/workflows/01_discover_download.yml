@@ -157,6 +157,7 @@ jobs:
           git config user.name gga-bot
           git config user.email gga-bot@users.noreply.github.com
           git add -f research/submission_log.jsonl research/my_submissions.json || true
+          find research/runs -type f -size -200k -print0 2>/dev/null | xargs -0 -r git add -f
           find kernels -name VERSION | xargs -r git add -f
           git commit -q -m "ci: push/submit $CANDIDATE [skip ci]" || true
           git push origin HEAD:${GITHUB_REF_NAME} || true

@@ -1,6 +1,6 @@
 # downloaded artifacts are kept as workflow artifacts, not in git
 research/entries/*/output/
-research/runs/
+# research/runs kept: small text diagnostics
 __pycache__/
 *.pyc
 .venv/
