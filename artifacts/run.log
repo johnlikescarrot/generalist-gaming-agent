@@ -1,15 +1,37 @@
-=== RUN ops/push.py me
---- limits: HTTP 200
+SKIP # run 20261208T153201790029806
+=== RUN ops/cli_push.py build entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
+built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/gga-v1-baseline-0429 (34 cells)
 {
- "numToday": 0,
- "numTotal": 0,
- "numAllowedNow": 5,
- "limitedByTotal": false
+ "id": "sonnguyen10/gga-v1-baseline-0429",
+ "title": "GGA v1 baseline 0429",
+ "code_file": "gga-v1-baseline-0429.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_internet": "false",
+ "machine_shape": "nvidiaRtxPro6000",
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "keywords": [
+  "agentic",
+  "games"
+ ],
+ "docker_image_pinning_type": "original",
+ "dataset_sources": [
+  "dfranzen/pennyroyal-v253"
+ ],
+ "model_sources": [
+  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+  "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
+ ]
 }
---- mykernels: HTTP 200
-[]
-=== EXIT=0 for: ops/push.py me
-=== RUN ops/cli_push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429" "gga v1 baseline 0.429 stack" 120
+=== EXIT=0 for: ops/cli_push.py build entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
+=== RUN cat kernels/gga-v1-baseline-0429/kernel-metadata.json
+python3: can't open file '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/cat': [Errno 2] No such file or directory
+=== EXIT=2 for: cat kernels/gga-v1-baseline-0429/kernel-metadata.json
+=== RUN ops/cli_push.py push entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
 built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/gga-v1-baseline-0429 (34 cells)
 {
  "id": "sonnguyen10/gga-v1-baseline-0429",
@@ -38,6 +60,6 @@ built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/
  ]
 }
 username: sonnguyen10 auth: ACCESS_TOKEN
-PUSH_RESPONSE: {"ref": "/code/sonnguyen10/gga-v1-baseline-0429", "url": "https://www.kaggle.com/code/sonnguyen10/gga-v1-baseline-0429", "versionNumber": 1, "invalidTags": ["games"], "kernelId": 150534345}
-VERSION: 1
-[15:13:38] KernelWorkerStatus.QUEUED
+PUSH_RESPONSE: {"error": "Maximum batch GPU session count of 2 reached.", "invalidTags": ["games"]}
+VERSION: 0
+=== EXIT=0 for: ops/cli_push.py push entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
