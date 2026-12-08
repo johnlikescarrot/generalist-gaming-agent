@@ -1,7 +1,7 @@
 {
-  "ref": "johnlikescarrot/gga-v1-top10-synthesis",
+  "ref": "sonnguyen10/gga-v1-top10-synthesis",
   "metadata": {
-    "id": "johnlikescarrot/gga-v1-top10-synthesis",
+    "id": "sonnguyen10/gga-v1-top10-synthesis",
     "title": "GGA V1 Top10 Synthesis",
     "code_file": "gga-improved-v1.ipynb",
     "language": "python",
@@ -28,45 +28,51 @@
   "push_attempts": [
     {
       "attempt": 1,
-      "rc": 1,
-      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
       "attempt": 2,
-      "rc": 1,
-      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
       "attempt": 3,
-      "rc": 1,
-      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
       "attempt": "no-run",
-      "rc": 1,
-      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+      "rc": 0,
+      "tail": "Kernel version 1 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-v1-top10-synthesis\n"
     }
   ],
   "pre_push_status": {
     "rc": 1,
-    "state": "unknown",
-    "tail": "Cannot access kernel 'johnlikescarrot/gga-v1-top10-synthesis' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\n"
+    "state": "error",
+    "tail": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n"
   },
-  "push_output_tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n",
+  "push_output_tail": "Kernel version 1 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-v1-top10-synthesis\n",
   "post_push_1_status": {
     "rc": 1,
-    "state": "unknown",
-    "tail": "Cannot access kernel 'johnlikescarrot/gga-v1-top10-synthesis' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\n"
+    "state": "error",
+    "tail": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n"
   },
   "post_push_2_status": {
     "rc": 1,
-    "state": "unknown",
-    "tail": "Cannot access kernel 'johnlikescarrot/gga-v1-top10-synthesis' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\n"
+    "state": "error",
+    "tail": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n"
   },
   "post_push_3_status": {
     "rc": 1,
-    "state": "unknown",
-    "tail": "Cannot access kernel 'johnlikescarrot/gga-v1-top10-synthesis' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\n"
+    "state": "error",
+    "tail": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n"
   },
-  "no_run_clean": false
+  "no_run_clean": true,
+  "kernel_complete": true,
+  "final_state": "complete",
+  "status_tail": "skipped wait: version saved with --no-run",
+  "version": 1,
+  "submitted": false,
+  "submit_output_tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
 }
