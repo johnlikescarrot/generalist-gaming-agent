@@ -51,11 +51,14 @@ jobs:
           echo "--- files staged/committed ---"; git show --stat --oneline HEAD | head -30
           for i in 1 2 3 4 5 6 8; do
             git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
-            if git push origin HEAD:arena/956d7299-generalist-gaming-agent; then echo "PUSH OK"; break; fi
+            if git push origin HEAD:arena/956d7299-generalist-gaming-agent 2>reports/push.err; then
+              echo "PUSH OK"; break
+            fi
+            cat reports/push.err
             sleep 8
           done
           echo "--- remote head ---"
-          git ls-remote origin refs/heads/arena/956d7299-generalist-gaming-agent
+          git ls-remote origin refs/heads/arena/956d7299-generalist-gaming-agent | tee reports/remote_head.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: top10-bundle, path: top10, retention-days: 14}
