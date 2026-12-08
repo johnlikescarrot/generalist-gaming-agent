@@ -1,15 +1,19 @@
 # Generalist Gaming Agent research
 
-## Collect the current top 10 public code entries
+Work toward the Kaggle [Generalist Gaming Agent (165501)](https://www.kaggle.com/competitions/generalist-gaming-agent). The initial public-code snapshot and observations are recorded in [`research/notebooks.json`](research/notebooks.json) and [`docs/initial-research.md`](docs/initial-research.md). The public top score at that snapshot was 0.429; it is not a private leaderboard score and does not establish a >0.588 result.
 
-Run **Actions → Collect public notebook snapshot → Run workflow** on a branch containing the workflow. It queries Kaggle's score-descending competition code listing at run time and attempts to collect the top 10 source/metadata bundles, available outputs and execution logs. It also attempts to download competition inputs and any attached dataset/competition sources named by notebook metadata. The workflow produces a static report and manifest; it never executes competitor code. Its output is uploaded as an expiring Actions artifact, not committed to Git.
+## Collect and inspect the top 10 code entries
 
-Configure a fresh Kaggle API token as the repository Actions secret `KAGGLE_API_TOKEN`. The account must have accepted the competition rules and must be allowed to access each notebook and data source. Kaggle can restrict access or output availability, and large sources may exceed runner/artifact limits. Review each artifact's report and logs; a failed or partial collection is not complete. The workflow is manual-only and does not submit any notebook.
+Use **Actions → Collect public notebook snapshot → Run workflow**. It queries the live score-descending competition code listing, attempts to retrieve up to 10 notebooks and metadata, output files, and execution logs, and attempts to download competition inputs plus attached dataset/competition sources. It creates a static report and manifest; downloaded code is never executed. The result is an expiring GitHub Actions artifact, not committed data.
 
-**Security:** a Kaggle API token was exposed in the original request. Revoke it immediately, generate a replacement in Kaggle Settings → API, and store the replacement only as the GitHub Actions secret. Never put credentials in source, notebooks, or logs.
+Configure a fresh Kaggle token as the repository Actions secret `KAGGLE_API_TOKEN`; the Kaggle account must have accepted the competition rules and have access to the requested resources. Access restrictions, missing outputs, or artifact/runner size limits can yield partial results, so inspect the report and logs. The workflow is manual-only.
 
-## Initial public snapshot and findings
+The separate **Download top-10 Kaggle notebooks** workflow creates a more competition-specific summary (scores, notebook constants, available outputs/logs, and a text-only harness extract). It is also manual-only and best-effort; use the collector above when you specifically need attached dataset/competition inputs.
 
-[`research/notebooks.json`](research/notebooks.json) and [`docs/initial-research.md`](docs/initial-research.md) record a public-page snapshot observed on 2026-12-08. These scores and versions can change; the page's public score is not a private leaderboard score. The initial survey noted families of Qwen/agent-coach approaches and potential gains from actor/coach orchestration and stateful game handling, but these are hypotheses, not verified improvements. See the research note for sources, constraints, and attribution context.
+**Credential safety:** a Kaggle API token was exposed in the original request. Revoke it now and create a replacement in Kaggle Settings → API. Store it only as the Actions secret. Workflows must not accept the token as a dispatch input, and the token must never be committed or placed in notebook files.
 
-No candidate notebook has been developed, evaluated, or submitted by this repository. A score above 0.588 cannot be guaranteed. Repeated submissions are not automated: Kaggle's rules and daily limits apply, and unvalidated continuous submissions risk exhausting quota or violating competition terms. Create a candidate only after reviewing the downloaded entries and current rules, evaluate it through the permitted process, and submit deliberately.
+## Candidate and submission status
+
+No candidate notebook has been created, evaluated, or submitted by this repository, so a score above 0.588 cannot be promised. The optional push/submit workflow is manual and must only be used after a candidate has been reviewed, evaluated, and checked against the current competition rules and daily quota. It is not scheduled or continuously submitting; repeated unvalidated submissions can exhaust Kaggle's limit or violate competition terms.
+
+Downloaded notebooks and their outputs are untrusted; review code and licensing before reusing ideas. The themes noted in the initial research are hypotheses, not verified score improvements. Preserve attribution and competition compliance.

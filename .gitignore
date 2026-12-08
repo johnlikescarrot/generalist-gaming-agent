@@ -1,3 +1,5 @@
-# Kaggle collection bundles stay in Actions artifacts, not Git.
+# Downloaded Kaggle bundles are kept as Actions artifacts, not committed.
 collection/
+top10/
 __pycache__/
+*.pyc
