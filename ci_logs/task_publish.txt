@@ -1,0 +1,6 @@
+== arena task: publish {}
+rc=2
+
+existing kernel: 0 'GGA Arena Submission'
+push -> 409 {"code": 409, "message": "The requested title \"GGA Arena Submission\" is already in use by a notebook. Please choose another title."}
+PUSH FAILED

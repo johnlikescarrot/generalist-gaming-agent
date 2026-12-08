@@ -1,12 +1,11 @@
 {
-  "pushed_utc": "2026-12-08T15:21:26Z",
-  "owner": "sonnguyen10",
-  "slug": "gga-arena-submission",
-  "title": "GGA Arena Submission",
+  "utc": "2026-12-08T16:33:00Z",
   "status": 409,
+  "kernel_id": 0,
+  "title": "GGA Arena Submission",
+  "nb_bytes": 305080,
   "response": {
     "code": 409,
     "message": "The requested title \"GGA Arena Submission\" is already in use by a notebook. Please choose another title."
-  },
-  "nb_bytes": 304374
+  }
 }

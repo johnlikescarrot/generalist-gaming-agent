@@ -1,53 +1,43 @@
 ===== debug =====
-Tue Dec  8 16:17:58 UTC 2026
+Tue Dec  8 16:33:00 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-e529001 ci: trigger status
+9daeff1 ci: trigger publish
 arena/bb024b4e-generalist-gaming-agent
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
 --- status:
  M ci_debug.txt
- M ci_logs/task_status.txt
- M ci_state/status.log
- M ci_state/submissions.json
+ M ci_state/publish.json
  M ci_state/task_history.jsonl
+?? ci/__pycache__/kg.cpython-314.pyc
+?? ci_logs/task_publish.txt
+?? ci_state/publish_history.jsonl
 --- ls ci_logs ci_state:
 ci_logs:
-total 64
-drwxr-xr-x 2 runner runner 4096 Dec  8 16:17 .
-drwxr-xr-x 9 runner runner 4096 Dec  8 16:17 ..
--rw-r--r-- 1 runner runner  381 Dec  8 16:17 download_entries.txt
--rw-r--r-- 1 runner runner 6357 Dec  8 16:17 fetch_entries.txt
--rw-r--r-- 1 runner runner 1384 Dec  8 16:17 probe3.txt
--rw-r--r-- 1 runner runner 5295 Dec  8 16:17 probe4.txt
--rw-r--r-- 1 runner runner 6388 Dec  8 16:17 probe5.txt
--rw-r--r-- 1 runner runner 6865 Dec  8 16:17 probe6.txt
--rw-r--r-- 1 runner runner 2611 Dec  8 16:17 probe7.txt
--rw-r--r-- 1 runner runner 1621 Dec  8 16:17 probe8.txt
--rw-r--r-- 1 runner runner  523 Dec  8 16:17 probe9.txt
--rw-r--r-- 1 runner runner  342 Dec  8 16:17 task_status.txt
+total 68
+drwxr-xr-x 2 runner runner 4096 Dec  8 16:33 .
+drwxr-xr-x 9 runner runner 4096 Dec  8 16:32 ..
+-rw-r--r-- 1 runner runner  381 Dec  8 16:32 download_entries.txt
+-rw-r--r-- 1 runner runner 6357 Dec  8 16:32 fetch_entries.txt
+-rw-r--r-- 1 runner runner 1384 Dec  8 16:32 probe3.txt
+-rw-r--r-- 1 runner runner 5295 Dec  8 16:32 probe4.txt
+-rw-r--r-- 1 runner runner 6388 Dec  8 16:32 probe5.txt
+-rw-r--r-- 1 runner runner 6865 Dec  8 16:32 probe6.txt
+-rw-r--r-- 1 runner runner 2611 Dec  8 16:32 probe7.txt
+-rw-r--r-- 1 runner runner 1621 Dec  8 16:32 probe8.txt
+-rw-r--r-- 1 runner runner  523 Dec  8 16:32 probe9.txt
+-rw-r--r-- 1 runner runner  233 Dec  8 16:33 task_publish.txt
+-rw-r--r-- 1 runner runner  342 Dec  8 16:32 task_status.txt
 
 ci_state:
-total 40
-drwxr-xr-x 2 runner runner 4096 Dec  8 16:17 .
-drwxr-xr-x 9 runner runner 4096 Dec  8 16:17 ..
--rw-r--r-- 1 runner runner  338 Dec  8 16:17 publish.json
+total 44
+drwxr-xr-x 2 runner runner 4096 Dec  8 16:33 .
+drwxr-xr-x 9 runner runner 4096 Dec  8 16:32 ..
 --- task output:
-== arena task: status {'what': 'all'}
-kernel status -> 200 b'{"status":"complete","failureMessage":"","hasFailureMessage":false}'
-kernel output -> 429 bytes=40
-log parse: JSONDecodeError Expecting value: line 1 column 1 (char 0) b'{"code":429,"message":"TooManyRequests"}'
-submissions -> 429 b'{"code":429,"message":"TooManyRequests"}'
+== arena task: publish {}
+existing kernel: 0 'GGA Arena Submission'
+push -> 409 {"code": 409, "message": "The requested title \"GGA Arena Submission\" is already in use by a notebook. Please choose another title."}
+PUSH FAILED
 
 rc=0
 ===== push =====
-M  ci_debug.txt
-M  ci_logs/task_status.txt
-M  ci_state/status.log
-M  ci_state/submissions.json
-M  ci_state/task_history.jsonl
-[arena/bb024b4e-generalist-gaming-agent b54820f] ci: arena task () [skip ci]
- 5 files changed, 39 insertions(+), 43 deletions(-)
-To https://github.com/johnlikescarrot/generalist-gaming-agent
-   e529001..b54820f  HEAD -> arena/bb024b4e-generalist-gaming-agent
-push rc=0
