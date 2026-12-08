@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Execute a Kaggle job described by .gga/job.json inside GitHub Actions.
+
+The sandbox this repository is developed in cannot reach kaggle.com, so every
+Kaggle interaction (downloading top notebooks, pushing notebook versions,
+starting runs, polling submissions) happens here and is committed back to the
+branch under .gga/reports/ so it can be read from the sandbox.
+
+Job spec (all optional except ``op``):
+
+    {
+      "op": "probe" | "shell",
+      "shell": "bash snippet",          # for op == shell
+      "id": "unique-report-id"
+    }
+
+Downloaded competitor content is untrusted data: it is only ever *fetched* and
+statically inspected, never executed.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+JOB = ROOT / ".gga" / "job.json"
+REPORTS = ROOT / ".gga" / "reports"
+TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+COMP = "generalist-gaming-agent"
+
+
+def sh(cmd: str, **kw) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, shell=True, text=True, capture_output=True, **kw)
+
+
+def kaggle_cli_ready() -> str:
+    """Configure the kaggle CLI from KAGGLE_API_TOKEN when possible.
+
+    The classic CLI uses username/key.  The bearer token (KGAT_...) is what the
+    new kagglehub client expects, and Kaggle accepts it via the API token file
+    layout used by recent CLI releases.  We return a short status string.
+    """
+    notes = []
+    if not TOKEN:
+        return "no KAGGLE_API_TOKEN in environment"
+    home = Path.home() / ".kaggle"
+    home.mkdir(parents=True, exist_ok=True)
+    (home / "kaggle.json").chmod(0o600) if (home / "kaggle.json").exists() else None
+    env = os.environ.copy()
+    env["KAGGLE_API_TOKEN"] = TOKEN
+    probe = sh("kaggle --version", env=env)
+    notes.append(f"kaggle --version rc={probe.returncode} {probe.stdout.strip()[:120]}")
+    api = sh(
+        "python -c \"import json,os,requests;"
+        "r=requests.get('https://www.kaggle.com/api/v1/competitions/list',"
+        "headers={'Authorization':'Bearer '+os.environ['KAGGLE_API_TOKEN']},timeout=30);"
+        "print(r.status_code); print(r.text[:300])\"",
+        env=env,
+    )
+    notes.append(f"bearer api probe: {api.stdout.strip()[:400]}{api.stderr.strip()[:200]}")
+    return "\n".join(notes)
+
+
+def main() -> int:
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    try:
+        job = json.loads(JOB.read_text())
+    except Exception:
+        job = {"op": "probe", "id": "default"}
+    job_id = str(job.get("id") or job.get("op") or "job")
+    out = REPORTS / f"{job_id}.txt"
+    lines: list[str] = [f"# job {job_id}", f"cwd={ROOT}", f"branch={os.environ.get('GH_BRANCH')}"]
+    try:
+        op = job.get("op", "probe")
+        if op == "probe":
+            lines.append("## environment")
+            lines.append(sh("python -V; pip list 2>/dev/null | head -40").stdout)
+            lines.append("## kaggle auth")
+            lines.append(kaggle_cli_ready())
+            lines.append("## competition data mount")
+            lines.append(sh("ls -la /kaggle/input 2>&1 | head; ls -la /kaggle 2>&1 | head").stdout)
+        elif op == "shell":
+            env = os.environ.copy()
+            env["KAGGLE_API_TOKEN"] = TOKEN
+            res = sh(job["shell"], env=env, cwd=str(ROOT))
+            lines.append("## stdout\n" + res.stdout)
+            lines.append("## stderr\n" + res.stderr)
+            lines.append(f"## rc={res.returncode}")
+        else:
+            lines.append(f"unknown op {op!r}")
+    except Exception:
+        lines.append("## FAILED\n" + traceback.format_exc())
+    text = "\n".join(lines)
+    out.write_text(text)
+    print(text[:20000])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

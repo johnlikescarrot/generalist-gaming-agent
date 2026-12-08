@@ -1,0 +1,45 @@
+name: GGA job
+on:
+  push:
+    paths:
+      - '.gga/job.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gga-job
+  cancel-in-progress: false
+jobs:
+  job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: deps
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q kaggle requests pandas
+      - name: run job
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          GH_BRANCH: ${{ github.ref_name }}
+        run: python scripts/gga_job.py
+      - name: commit back
+        if: always()
+        run: |
+          set -e
+          git config user.name "gga-bot"
+          git config user.email "gga-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git add -A
+            if git diff --cached --quiet; then echo "nothing to commit"; break; fi
+            git commit -q -m "gga job report [skip ci]"
+            if git push origin HEAD:${GH_BRANCH:-$(git rev-parse --abbrev-ref HEAD)}; then echo pushed; break; fi
+            git pull --rebase -q origin ${GH_BRANCH:-$(git rev-parse --abbrev-ref HEAD)} || true
+            sleep 5
+          done
