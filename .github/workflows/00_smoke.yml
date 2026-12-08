@@ -1,0 +1,134 @@
+name: "00 Smoke Test"
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: "Harvest top-10 entries"
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          RUNID: ${{ github.run_id }}
+        run: |
+          set +e
+          mkdir -p reports
+          { echo "# Harvest"; echo; echo "run_id=$RUNID"; echo "date=$(date -u)"; } > reports/harvest.md
+          cat > /tmp/harvest.py <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error, base64, pathlib
+          tok = os.environ.get("KAGGLE_API_TOKEN","")
+          H = {"Authorization": f"Bearer {tok}", "User-Agent": "kaggle-api/1.7.4",
+               "Content-Type": "application/json"}
+          COMP = "generalist-gaming-agent"
+
+          def api(path, params=None, post=None):
+              url = "https://www.kaggle.com/api/v1/" + path
+              if params: url += "?" + urllib.parse.urlencode(params)
+              data = json.dumps(post).encode() if post is not None else None
+              req = urllib.request.Request(url, headers=H, data=data,
+                                           method="POST" if post is not None else "GET")
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+              except Exception as e:
+                  return -1, str(e).encode()
+
+          # --- 1. Get scored list from the internal (v2) web API, which includes scores
+          def internal(path, body):
+              url = "https://www.kaggle.com/api/i/" + path
+              req = urllib.request.Request(url, headers=H, data=json.dumps(body).encode(), method="POST")
+              try:
+                  with urllib.request.urlopen(req, timeout=120) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+              except Exception as e:
+                  return -1, str(e).encode()
+
+          st, body = internal("kernels.KernelsService/ListKernels", {
+              "competitionId": 165501, "sortBy": "SCORE_DESC", "pageSize": 25,
+              "excludeNonAccessedDatasources": False, "selection": "SELECTION_ALL"})
+          print("### ListKernels status", st, "len", len(body))
+          kernels = []
+          if st == 200:
+              d = json.loads(body)
+              kernels = d.get("kernels", [])
+              print("count", len(kernels))
+              for k in kernels[:25]:
+                  print(json.dumps({kk: k.get(kk) for kk in ("ref","title","author","score","voteCount","lastRunTime","slug","ownerRef") if kk in k}))
+          else:
+              print(body[:800].decode("utf-8","replace"))
+
+          # --- 2. Fallback: public list sorted by score
+          if not kernels:
+              st, body = api("kernels/list", {"competition": COMP, "sortBy":"scoreDescending",
+                                              "pageSize":25, "page":1})
+              print("fallback list status", st)
+              kernels = json.loads(body) if st == 200 else []
+
+          pathlib.Path("/tmp/kernels.json").write_text(json.dumps(kernels, indent=1))
+
+          # --- 3. Download files for top 10
+          outdir = pathlib.Path("harvest/top10")
+          outdir.mkdir(parents=True, exist_ok=True)
+          summary = []
+          for i, k in enumerate(kernels[:10]):
+              ref = k.get("ref") or f"{k.get('author')}/{k.get('slug')}"
+              owner, slug = ref.split("/", 1)
+              st, body = api("kernels/pull", {"userName": owner, "kernelSlug": slug})
+              rec = {"rank": i+1, "ref": ref, "title": k.get("title"), "score": k.get("score"),
+                     "votes": k.get("totalVotes") or k.get("voteCount"), "pull_status": st}
+              if st == 200:
+                  d = json.loads(body)
+                  files = d.get("files", [])
+                  rec["files"] = [f.get("name") for f in files]
+                  safe = ref.replace("/", "__")
+                  kdir = outdir / f"{i+1:02d}__{safe}"
+                  kdir.mkdir(parents=True, exist_ok=True)
+                  for f in files:
+                      name = f.get("name","file")
+                      content = f.get("content","")
+                      p = kdir / name
+                      p.parent.mkdir(parents=True, exist_ok=True)
+                      try:
+                          p.write_text(content)
+                      except Exception as e:
+                          rec.setdefault("errors", []).append(f"{name}: {e}")
+                  rec["n_files"] = len(files)
+                  rec["bytes"] = sum(len(f.get("content","")) for f in files)
+                  print(f"[{i+1}] {ref} score={rec['score']} files={rec['n_files']} bytes={rec['bytes']}")
+              else:
+                  rec["error"] = body[:300].decode("utf-8","replace")
+                  print(f"[{i+1}] {ref} FAILED {st} {rec['error'][:200]}")
+              summary.append(rec)
+
+          pathlib.Path("harvest/top10_index.json").write_text(json.dumps(summary, indent=1))
+          print("\n=== SUMMARY ===")
+          print(json.dumps(summary, indent=1)[:4000])
+          PY
+          python3 /tmp/harvest.py >> reports/harvest.md 2>&1
+          tail -40 reports/harvest.md
+          echo "=== size ==="; du -sh harvest 2>/dev/null
+          exit 0
+
+      - name: push report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "gga-bot"
+          git config user.email "gga-bot@users.noreply.github.com"
+          git add -A reports/ harvest/ || true
+          git commit -q -m "harvest: top10 kernel sources [skip ci]" || echo "no changes"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "PUSH FAILED"
