@@ -1,0 +1,84 @@
+submitting ozertuu/gga-agent-0-429 v22: hpa: top public stack v22 (0.429)
+  post /competitions/submit HTTP 404 
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce="Orblrzqs6JJ8f3aUUUFC2A==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796750383015;
+    window["pageRequestEndTime"] = 1796750383027;
+    window["initialPageLoadStartTime"] = new Date().getTime();
+  </script>
+  <script nonce="Orblrzqs6JJ8f3aUUUFC2A==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="Orblrzqs6JJ8f3aUUUFC2A==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-01dc42ee72b215f4.html";</script>
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
+  <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" 
+status 404
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce="Orblrzqs6JJ8f3aUUUFC2A==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796750383015;
+    window["pageRequestEndTime"] = 1796750383027;
+    window["initialPageLoadStartTime"] = new Date().getTime();
+  </script>
+  <script nonce="Orblrzqs6JJ8f3aUUUFC2A==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="Orblrzqs6JJ8f3aUUUFC2A==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-01dc42ee72b215f4.html";</script>
+  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
+  <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" 
+exit=1
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+2 submissions of sonnguyen10
+  2026-12-08T16:11:14.737Z pending      public=''       /code/ozertuu/gga-agent-0-429?scriptVersionId=378721190
+  2026-12-08T16:35:18.197Z pending      public=''       /code/ozertuu/gga-agent-0-429?scriptVersionId=374126166
