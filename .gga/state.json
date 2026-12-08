@@ -195,6 +195,20 @@
         "sonnguyen10/gga-arena-ci-selftest": "2026-12-08 15:17:36.413000",
         "sonnguyen10/gga-v1-baseline-0429": "2026-12-08 15:13:37.140000"
       }
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T16:40:50Z",
+      "message": "APEX v1 (0.429 reference stack + knob overlay)",
+      "events": [
+        {
+          "t": "2026-12-08T16:40:52Z",
+          "event": "push",
+          "rc": 0,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        }
+      ]
     }
   ]
 }

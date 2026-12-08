@@ -3,7 +3,10 @@ ref,title,author,lastRunTime,totalVotes
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:34:56.423000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
@@ -18,45 +21,7 @@ sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay
 sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
 sonnguyen10/gga-arena-ci-selftest,GGA Arena CI selftest,Sơn Nguyễn,2026-12-08 15:17:36.413000,0
 sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
---- my kernels ---
-ref,title,author,lastRunTime,totalVotes
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:34:56.423000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 16:06:27.987000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-sonnguyen10/gga-arena-ci-selftest,GGA Arena CI selftest,Sơn Nguyễn,2026-12-08 15:17:36.413000,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
-$ kaggle kernels list --mine --page-size 100 --csv
-ref,title,author,lastRunTime,totalVotes
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:34:56.423000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 16:06:27.987000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-sonnguyen10/gga-arena-ci-selftest,GGA Arena CI selftest,Sơn Nguyễn,2026-12-08 15:17:36.413000,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
-existing kernels: {'sonnguyen10/generalist-agent-solution': '2026-12-08 16:34:56.423000', 'sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns': '2026-12-08 16:06:27.987000', 'sonnguyen10/gga-arena-submission': '2026-12-08 15:52:39.237000', 'sonnguyen10/gga-arena-ci-selftest': '2026-12-08 15:17:36.413000', 'sonnguyen10/gga-v1-baseline-0429': '2026-12-08 15:13:37.140000'}
-GPU session quota (5 sessions held) not released yet; stopping
+{'sonnguyen10/generalist-agent-solution': '2026-12-08 16:40:02.510000', 'sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns': '2026-12-08 16:06:27.987000', 'sonnguyen10/gga-arena-submission': '2026-12-08 15:52:39.237000', 'sonnguyen10/gga-arena-ci-selftest': '2026-12-08 15:17:36.413000', 'sonnguyen10/gga-v1-baseline-0429': '2026-12-08 15:13:37.140000'}
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+could not parse the pushed version; skipping sonnguyen10/gga-apex
