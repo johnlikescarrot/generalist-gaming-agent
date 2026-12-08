@@ -1,0 +1,23 @@
+token_len=37
+token_prefix=KGAT_
+kaggle_version=2.2.5
+--- competitions list ---
+ref                                                                                deadline             category         reward  teamCount  userHasEntered  userRank  
+---------------------------------------------------------------------------------  -------------------  --------  -------------  ---------  --------------  --------  
+https://www.kaggle.com/competitions/passenger-screening-algorithm-challenge        2017-12-15 23:59:00  Featured  1,500,000 Usd        518           False         0  
+https://www.kaggle.com/competitions/zillow-prize-1                                 2018-01-10 15:59:00  Featured  1,200,000 Usd       3770           False         0  
+https://www.kaggle.com/competitions/data-science-bowl-2017                         2017-04-12 23:59:00  Featured  1,000,000 Usd       1972           False         0  
+https://www.kaggle.com/competitions/vesuvius-challenge-ink-detection               2023-06-14 23:59:00  Featured  1,000,000 Usd       1249           False         0  
+https://www.kaggle.com/competitions/gemini-3                                       2025-12-12 23:59:00  Featured    500,000 Usd       4077           False         0  
+https://www.kaggle.com/competitions/openai-gpt-oss-20b-red-teaming                 2025-08-26 23:59:00  Featured    500,000 Usd        601           False         0  
+https://www.kaggle.com/competitions/openai-to-z-challenge                          2025-06-29 23:59:00  Featured    500,000 Usd        225           False         0  
+https://www.kaggle.com/competitions/arc-prize-2026-paper-track                     2026-11-09 23:59:00  Featured    450,000 Usd        676           False         0  
+--- kernels list (competition) ---
+ref                                                          title                                              author              lastRunTime                 totalVotes  
+-----------------------------------------------------------  -------------------------------------------------  ------------------  --------------------------  ----------  
+ozertuu/gga-agent-0-429                                      GGA Agent 0.429+                                   Ertuğrul Özer       2026-12-08 00:02:38.287000         177  
+kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode  GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode  Pratham Jain        2026-12-05 05:11:03.110000          84  
+shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin   GGA rebuild 0.399 credited (kindasomethin)         shoryakumar mishra  2026-12-05 08:51:40.573000          12  
+dosjannazirbayev/notebook47bfca4f36                          notebook47bfca4f36                                 dosjan nazirbayev   2026-12-06 04:13:46.760000          28  
+flexonafft/qwen-you-have-10-minutes-gga                      Qwen, You Have 10 Minutes | GGA                    Igor Zharov         2026-12-08 13:14:49.957000          70  
+--- kernel files ---
