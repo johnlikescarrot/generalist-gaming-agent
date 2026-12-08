@@ -1,0 +1,90 @@
+[{"stream_name":"stderr","time":5.740325648,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":5.741122521,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":5.741136427,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":5.741142018,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":5.741147828,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 89, in execute_notebook\n"}
+,{"stream_name":"stderr","time":5.741155115,"data":"    nb = load_notebook_node(input_path)\n"}
+,{"stream_name":"stderr","time":5.74115747,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/iorw.py\", line 499, in load_notebook_node\n"}
+,{"stream_name":"stderr","time":5.741159821,"data":"    nb = nbformat.reads(papermill_io.read(notebook_path), as_version=4)\n"}
+,{"stream_name":"stderr","time":5.741162237,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/__init__.py\", line 92, in reads\n"}
+,{"stream_name":"stderr","time":5.741164692,"data":"    nb = reader.reads(s, **kwargs)\n"}
+,{"stream_name":"stderr","time":5.741166959,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/reader.py\", line 82, in reads\n"}
+,{"stream_name":"stderr","time":5.741169277,"data":"    raise ValidationError(msg) from None\n"}
+,{"stream_name":"stderr","time":5.741171503,"data":"jsonschema.exceptions.ValidationError: The notebook is invalid and is missing an expected key: metadata\n"}
+,{"stream_name":"stderr","time":7.66190101,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7.661929934,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7.827961165,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7.827984999,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8.600944622,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8.604478884,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":8.605820263,"data":"  File \"/usr/local/bin/jupyter-nbconvert\", line 10, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":8.605836415,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":8.605840496,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":8.605843837,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jupyter_core/application.py\", line 284, in launch_instance\n"}
+,{"stream_name":"stderr","time":8.605847558,"data":"    super().launch_instance(argv=argv, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.605850757,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.605854168,"data":"  File \"/usr/local/lib/python3.13/dist-packages/traitlets/config/application.py\", line 1080, in launch_instance\n"}
+,{"stream_name":"stderr","time":8.605857748,"data":"    app.start()\n"}
+,{"stream_name":"stderr","time":8.605861121,"data":"    ~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":8.605864178000001,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 369, in start\n"}
+,{"stream_name":"stderr","time":8.60587957,"data":"    self.convert_notebooks()\n"}
+,{"stream_name":"stderr","time":8.605882985000001,"data":"    ~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":8.605886115,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 541, in convert_notebooks\n"}
+,{"stream_name":"stderr","time":8.605889562,"data":"    self.convert_single_notebook(notebook_filename)\n"}
+,{"stream_name":"stderr","time":8.60589281,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.605896278,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 506, in convert_single_notebook\n"}
+,{"stream_name":"stderr","time":8.605900172,"data":"    output, resources = self.export_single_notebook(notebook_filename, resources, input_buffer=input_buffer)\n"}
+,{"stream_name":"stderr","time":8.60590401,"data":"                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.605907872,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 435, in export_single_notebook\n"}
+,{"stream_name":"stderr","time":8.605911687,"data":"    output, resources = self.exporter.from_filename(notebook_filename, resources=resources)\n"}
+,{"stream_name":"stderr","time":8.60591537,"data":"                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.605919027,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/exporters/exporter.py\", line 190, in from_filename\n"}
+,{"stream_name":"stderr","time":8.605923298,"data":"    return self.from_file(f, resources=resources, **kw)\n"}
+,{"stream_name":"stderr","time":8.605926963,"data":"           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.605931098,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/exporters/exporter.py\", line 208, in from_file\n"}
+,{"stream_name":"stderr","time":8.605935249,"data":"    return self.from_notebook_node(nbformat.read(file_stream, as_version=4), resources=resources, **kw)\n"}
+,{"stream_name":"stderr","time":8.605938962,"data":"                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":8.605942648,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/__init__.py\", line 174, in read\n"}
+,{"stream_name":"stderr","time":8.605948033,"data":"    return reads(buf, as_version, capture_validation_error, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.60595189,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/__init__.py\", line 92, in reads\n"}
+,{"stream_name":"stderr","time":8.605956023,"data":"    nb = reader.reads(s, **kwargs)\n"}
+,{"stream_name":"stderr","time":8.605960295,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/reader.py\", line 82, in reads\n"}
+,{"stream_name":"stderr","time":8.605964139,"data":"    raise ValidationError(msg) from None\n"}
+,{"stream_name":"stderr","time":8.605967639,"data":"jsonschema.exceptions.ValidationError: The notebook is invalid and is missing an expected key: metadata\n"}
+,{"stream_name":"stderr","time":11.068198054,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11.072404855,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":11.074296557,"data":"  File \"/usr/local/bin/jupyter-nbconvert\", line 10, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":11.074322638,"data":"    sys.exit(main())\n"}
+,{"stream_name":"stderr","time":11.074348397,"data":"             ~~~~^^\n"}
+,{"stream_name":"stderr","time":11.074352371,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jupyter_core/application.py\", line 284, in launch_instance\n"}
+,{"stream_name":"stderr","time":11.074356116,"data":"    super().launch_instance(argv=argv, **kwargs)\n"}
+,{"stream_name":"stderr","time":11.074359569,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.074362734,"data":"  File \"/usr/local/lib/python3.13/dist-packages/traitlets/config/application.py\", line 1080, in launch_instance\n"}
+,{"stream_name":"stderr","time":11.074365907,"data":"    app.start()\n"}
+,{"stream_name":"stderr","time":11.074369049,"data":"    ~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":11.074372171,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 369, in start\n"}
+,{"stream_name":"stderr","time":11.074375664,"data":"    self.convert_notebooks()\n"}
+,{"stream_name":"stderr","time":11.074378701,"data":"    ~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":11.074381646,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 541, in convert_notebooks\n"}
+,{"stream_name":"stderr","time":11.074385338,"data":"    self.convert_single_notebook(notebook_filename)\n"}
+,{"stream_name":"stderr","time":11.074388579,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.074473209,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 506, in convert_single_notebook\n"}
+,{"stream_name":"stderr","time":11.074502626,"data":"    output, resources = self.export_single_notebook(notebook_filename, resources, input_buffer=input_buffer)\n"}
+,{"stream_name":"stderr","time":11.074506811,"data":"                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.074510892,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/nbconvertapp.py\", line 435, in export_single_notebook\n"}
+,{"stream_name":"stderr","time":11.074514902,"data":"    output, resources = self.exporter.from_filename(notebook_filename, resources=resources)\n"}
+,{"stream_name":"stderr","time":11.074518664,"data":"                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.074522376000001,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/exporters/exporter.py\", line 190, in from_filename\n"}
+,{"stream_name":"stderr","time":11.074526229,"data":"    return self.from_file(f, resources=resources, **kw)\n"}
+,{"stream_name":"stderr","time":11.074529762,"data":"           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.074533578,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbconvert/exporters/exporter.py\", line 208, in from_file\n"}
+,{"stream_name":"stderr","time":11.074537568,"data":"    return self.from_notebook_node(nbformat.read(file_stream, as_version=4), resources=resources, **kw)\n"}
+,{"stream_name":"stderr","time":11.074541279,"data":"                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":11.074544994,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/__init__.py\", line 174, in read\n"}
+,{"stream_name":"stderr","time":11.074548781,"data":"    return reads(buf, as_version, capture_validation_error, **kwargs)\n"}
+,{"stream_name":"stderr","time":11.074552445,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/__init__.py\", line 92, in reads\n"}
+,{"stream_name":"stderr","time":11.074584706,"data":"    nb = reader.reads(s, **kwargs)\n"}
+,{"stream_name":"stderr","time":11.074588702,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbformat/reader.py\", line 82, in reads\n"}
+,{"stream_name":"stderr","time":11.074592275,"data":"    raise ValidationError(msg) from None\n"}
+,{"stream_name":"stderr","time":11.07460051,"data":"jsonschema.exceptions.ValidationError: The notebook is invalid and is missing an expected key: metadata\n"}
+]
