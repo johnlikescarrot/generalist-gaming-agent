@@ -115,6 +115,16 @@ def main() -> int:
             return 0
         except Exception as exc:  # noqa: BLE001
             msg = str(exc)
+            resp = getattr(exc, "response", None)
+            if resp is not None:
+                try:
+                    msg = f"{msg}\nSERVER BODY: {resp.text[:3000]}"
+                except Exception:  # noqa: BLE001
+                    pass
+            for attr in ("args", "__cause__", "__context__"):
+                val = getattr(exc, attr, None)
+                if val and attr == "args":
+                    msg += f"\nargs={val!r}"[:1500]
             errors.append(msg)
             print(f"competition_submit_code failed ({attempt + 1}): {msg[:2500]}", flush=True)
             if "429" in msg:
