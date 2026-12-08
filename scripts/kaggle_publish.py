@@ -179,12 +179,25 @@ def cmd_push() -> int:
     sidecar = os.environ.get("KERNEL_METADATA") or str(nb.parent / "kernel-metadata.json")
     meta = default_metadata(ref, nb.name, title, sidecar)
     save_json(work / "kernel-metadata.json", meta)
-    code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
+    attempts = []
+    code, out = 1, ""
+    for attempt in range(1, 4):
+        code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
+        attempts.append({"attempt": attempt, "exit": code, "tail": out[-2000:]})
+        if code == 0:
+            break
+        # A refused model/dataset source aborts the push; retry without them so the
+        # notebook still runs (it will report the missing weights itself).
+        if re.search(r"model|dataset|source", out, flags=re.IGNORECASE) and meta.get("model_sources"):
+            log("push refused a source; retrying without model_sources")
+            meta["model_sources"] = []
+            save_json(work / "kernel-metadata.json", meta)
     match = re.search(r"Kernel version (\d+) successfully pushed", out)
     version = int(match.group(1)) if match else None
     record = {"pushed_at": now(), "version": version, "exit": code,
-              "metadata": meta, "notebook": str(nb),
-              "output_tail": out[-3000:]}
+              "metadata": meta, "notebook": str(nb), "attempts": attempts,
+              "output_tail": out[-4000:]}
+    save_json(SUB_DIR / f"last_push_{re.sub(r'[^A-Za-z0-9]+', '_', Path(nb).stem)[:40]}.json", record)
     save_json(SUB_DIR / "last_push.json", record)
     ledger = load_json(LEDGER, {})
     entry = ledger.setdefault(ref, {"pushes": [], "attempts": []})
