@@ -1,1 +1,1 @@
-pull ozertuu/gga-agent-0-429 kozykappa/gga-lb-0-360 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor areebbb/gga-0-387-when-should-an-agent-ignore-its-coach evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local flexonafft/qwen-you-have-10-minutes-gga dennis6886/gga-agent-qwen-actor-and-background-coach
+pull ozertuu/gga-agent-0-429

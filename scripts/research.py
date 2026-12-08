@@ -190,7 +190,13 @@ def cmd_pull(refs: list[str]) -> int:
             lines.append(brief(body.decode("utf-8", "replace"), 500))
             continue
         d = js(body, {})
-        files = d.get("files") or []
+        print("DEBUG top-level keys:", list(d)[:20])
+        files = d.get("files") or d.get("kernelFiles") or []
+        if not files:
+            snap = d.get("blob") or d.get("source") or d.get("script")
+            print("DEBUG blob type:", type(snap).__name__, "len:", len(snap) if hasattr(snap, "__len__") else "?")
+            for kk, vv in list(d.items())[:12]:
+                print("   ", kk, type(vv).__name__, (len(vv) if hasattr(vv, "__len__") else vv))
         ddir = ROOT / "harvest" / "kernels" / ref.replace("/", "__")
         ddir.mkdir(parents=True, exist_ok=True)
         total = 0
