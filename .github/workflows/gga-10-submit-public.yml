@@ -1,0 +1,42 @@
+name: gga-10-submit-public
+on:
+  push:
+    paths: ["triggers/submitpublic.json"]
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: gga-submitpublic, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/956d7299-generalist-gaming-agent, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q kaggle six requests
+      - name: Submit public kernel
+        run: |
+          set +e
+          mkdir -p reports submissions
+          python ops/submit_public.py > reports/gga-10-submitpublic.log 2>&1
+          echo "exit=$?" >> reports/gga-10-submitpublic.log
+          cat reports/gga-10-submitpublic.log
+      - name: Submissions table
+        run: |
+          set +e
+          kaggle competitions submissions -c generalist-gaming-agent 2>&1 | tee -a reports/gga-10-submitpublic.log
+          python ops/poll_submissions.py 2>&1 | tee -a reports/gga-10-submitpublic.log
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "arena-agent-bot"
+          git config user.email "arena-agent-bot@users.noreply.github.com"
+          git add -A reports submissions triggers || true
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "submit: public kernel submission + status [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
+            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
+            sleep 8
+          done
