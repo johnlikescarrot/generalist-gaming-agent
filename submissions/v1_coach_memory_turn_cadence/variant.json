@@ -1,0 +1,49 @@
+{
+  "name": "v1_coach_memory_turn_cadence",
+  "slug": "gga-agent-v1-coach-memory-turn",
+  "title": "GGA Agent v1 | 64k Coach Journal + Faster Turn Cadence",
+  "base_ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "base_dir": "research/top10/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "base_meta": {
+    "id": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "id_no": 148647810,
+    "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+    "code_file": "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": false,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "keywords": [],
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+    "machine_shape": "NvidiaRtxPro6000"
+  },
+  "patches": [
+    "coach_journal_64k",
+    "coach_journal_keep_pairs",
+    "turn_settle_tighter",
+    "turn_settle_max_tighter",
+    "commit_window_verified"
+  ],
+  "inject": [
+    "variant_banner"
+  ],
+  "hypothesis": "The coach's cross-turn memory and the turn-mode settle cadence are the two highest-leverage levers on the ~0.4 plateau: a bigger trimmed journal keeps multi-minute plans alive, and a tighter settle window converts dead waiting into decisions.",
+  "expected": ">= 0.415, targeting 0.44+",
+  "kernel_id": "sonnguyen10/gga-agent-v1-coach-memory-turn",
+  "notebook_bytes": 315756
+}
