@@ -91,6 +91,97 @@ def obj_to_dict(o, keep=40):
 # --------------------------------------------------------------------------- #
 # modes
 # --------------------------------------------------------------------------- #
+
+# --------------------------------------------------------------------------- #
+# resilient kernel listing (Kaggle rate-limits shared runner IPs -> 429)
+# --------------------------------------------------------------------------- #
+def _sleep_backoff(attempt: int, base: float = 12.0) -> None:
+    import random, time as _t
+
+    delay = min(base * (attempt + 1) + random.uniform(0, 5), 120)
+    log(f"backoff {delay:.1f}s")
+    _t.sleep(delay)
+
+
+def list_competition_kernels(page_size: int = 100, retries: int = 6):
+    """Return a list of dicts for competition kernels sorted by score descending.
+
+    Tries the public API with exponential backoff, then falls back to scraping
+    the code page (which embeds the same listing in its Next.js payload).
+    """
+    import time as _t
+
+    a = None
+    last_err = None
+    for attempt in range(retries):
+        try:
+            a = a or api()
+            resp = a.kernels_list_with_response(
+                competition=COMP, sort_by="scoreDescending", page_size=page_size, page=1
+            )
+            kerns = resp.kernels or []
+            if kerns:
+                rows = []
+                for k in kerns:
+                    rows.append(
+                        {
+                            "ref": k.ref,
+                            "title": k.title,
+                            "author": k.author,
+                            "slug": k.slug,
+                            "votes": k.total_votes,
+                            "version": k.current_version_number,
+                            "last_run": str(k.last_run_time),
+                            "gpu": k.enable_gpu,
+                            "tpu": k.enable_tpu,
+                            "internet": k.enable_internet,
+                            "machine": k.machine_shape,
+                            "datasets": list(k.dataset_data_sources or []),
+                            "competitions": list(k.competition_data_sources or []),
+                            "models": list(k.model_data_sources or []),
+                            "kernels": list(k.kernel_data_sources or []),
+                            "docker": k.docker_image,
+                            "source": "api",
+                        }
+                    )
+                log(f"api listing ok: {len(rows)} kernels")
+                return rows
+            log("api listing returned 0 kernels")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            log(f"api listing attempt {attempt + 1} failed: {type(e).__name__}: {e}")
+        _t.sleep(min(15 * (attempt + 1), 90))
+    log(f"falling back to page scrape after API failures ({last_err})")
+    rows = scrape_code_page()
+    if rows:
+        return rows
+    raise RuntimeError(f"could not list kernels: {last_err}")
+
+
+def scrape_code_page(limit: int = 60):
+    """Scrape the competition code page for scored kernels (fallback)."""
+    import requests
+
+    url = f"https://www.kaggle.com/competitions/{COMP}/code?sortBy=scoreDescending&excludeNonAccessedDatasources=true"
+    try:
+        r = requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0"})
+        html = r.text
+        log(f"scrape status={r.status_code} bytes={len(html)}")
+    except Exception as e:  # noqa: BLE001
+        log(f"scrape failed: {e}")
+        return []
+    refs = []
+    seen = set()
+    for m in re.finditer(r'/code/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)', html):
+        ref = f"{m.group(1)}/{m.group(2)}"
+        if ref not in seen:
+            seen.add(ref)
+            refs.append(ref)
+    rows = [{"ref": r, "source": "scrape"} for r in refs[:limit]]
+    log(f"scraped {len(rows)} refs")
+    return rows
+
+
 def mode_doctor(args):
     info = {"env": {k: bool(os.environ.get(k)) for k in ("KAGGLE_API_TOKEN", "GH_PAT", "HF_TOKEN")}}
     a = api()
@@ -125,14 +216,12 @@ def mode_probe(args):
     a = api()
     res = {}
     try:
-        k = a.kernels_list_with_response(
-            competition=COMP, sort_by="scoreDescending", page_size=100, page=1
-        )
-        kerns = k.kernels or []
-        res["fetch_page"] = len(kerns)
-        res["next_page_token"] = getattr(k, "next_page_token", None)
-        res["kernels"] = [obj_to_dict(x) for x in kerns]
-        write_json(OUT / "probe_kernels.json", res["kernels"])
+        rows = list_competition_kernels(page_size=100)
+        res["kernels_n"] = len(rows)
+        res["kernels"] = rows
+        write_json(OUT / "probe_kernels.json", rows)
+        # how many carry a datasets/competition signature
+        res["with_datasets"] = sum(1 for r in rows if r.get("datasets"))
     except Exception as e:
         res["kernels_error"] = traceback.format_exc()
     try:
@@ -160,34 +249,9 @@ def mode_collect(args):
     p.add_argument("--no-logs", dest="with_logs", action="store_false", default=True)
     ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
 
-    a = api()
-    resp = a.kernels_list_with_response(
-        competition=COMP, sort_by="scoreDescending", page_size=min(ns.page_size, 100), page=1
-    )
-    kerns = resp.kernels or []
-    log(f"api returned {len(kerns)} kernels")
-    rows = []
-    for k in kerns:
-        rows.append(
-            {
-                "ref": k.ref,
-                "title": k.title,
-                "author": k.author,
-                "slug": k.slug,
-                "votes": k.total_votes,
-                "version": k.current_version_number,
-                "last_run": str(k.last_run_time),
-                "gpu": k.enable_gpu,
-                "tpu": k.enable_tpu,
-                "internet": k.enable_internet,
-                "machine": k.machine_shape,
-                "datasets": list(k.dataset_data_sources or []),
-                "competitions": list(k.competition_data_sources or []),
-                "models": list(k.model_data_sources or []),
-                "kernels": list(k.kernel_data_sources or []),
-                "docker": k.docker_image,
-            }
-        )
+    rows = list_competition_kernels(page_size=min(ns.page_size, 100))
+    for i, r in enumerate(rows):
+        r.setdefault("rank", i + 1)
     write_json(OUT / "collected_index.json", rows)
 
     summary_path = OUT / "collect_summary.md"
@@ -199,8 +263,8 @@ def mode_collect(args):
     ]
     for i, r in enumerate(rows, 1):
         lines.append(
-            f"| {i} | `{r['ref']}` | {r['votes']} | {r['version']} | {r['gpu']} | "
-            f"{r['internet']} | {', '.join(r['datasets'])[:160]} |"
+            f"| {i} | `{r.get('ref')}` | {r.get('votes')} | {r.get('version')} | {r.get('gpu')} | "
+            f"{r.get('internet')} | {', '.join(r.get('datasets') or [])[:160]} |"
         )
     summary_path.write_text("\n".join(lines) + "\n")
 
