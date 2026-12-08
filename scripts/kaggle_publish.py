@@ -229,6 +229,11 @@ def kernel_version(ref: str) -> int | None:
 
 
 def cmd_submit() -> int:
+    if not os.environ.get("KAGGLE_USERNAME") and not os.environ.get("KERNEL_REF"):
+        found = discover_username()
+        if found:
+            os.environ["KAGGLE_USERNAME"] = found
+            log(f"credential owner: {found}")
     ref = resolve_kernel_ref()
     max_wait = float(os.environ.get("MAX_WAIT_MINUTES", "150"))
     message = os.environ.get("SUBMIT_MESSAGE", "gga agent")
@@ -292,6 +297,14 @@ def cmd_status() -> int:
     code, out = run(["kaggle", "competitions", "leaderboard", "-c", COMPETITION, "--show"])
     status["leaderboard_exit"] = code
     status["leaderboard_tail"] = out[-4000:]
+    rows = []
+    for line in (status.get("leaderboard_tail") or "").splitlines():
+        parts = [p for p in line.split() if p]
+        if len(parts) >= 5 and parts[0].isdigit() and re.fullmatch(r"0\.\d{3,6}", parts[-1]):
+            rows.append({"team_id": parts[0], "team": " ".join(parts[1:-3]) or parts[1],
+                         "score": float(parts[-1])})
+    status["leaderboard_top"] = rows[:25]
+    status["leaderboard_best"] = rows[0]["score"] if rows else None
     scores = []
     for line in status["submissions_csv"].splitlines():
         parts = line.split(",")
