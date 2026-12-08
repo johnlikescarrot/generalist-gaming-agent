@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -31,12 +32,28 @@ def log(*a):
     print(*a, flush=True)
 
 
-def api(path, timeout=120):
-    req = urllib.request.Request(API + path, headers={"Accept": "application/json"})
-    if TOKEN:
-        req.add_header("Authorization", f"Bearer {TOKEN}")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def api(path, timeout=120, retries=6):
+    """GET with retry/backoff: the Kaggle list endpoint answers 429 under bursts."""
+    last = None
+    for attempt in range(retries):
+        req = urllib.request.Request(API + path, headers={"Accept": "application/json"})
+        if TOKEN:
+            req.add_header("Authorization", f"Bearer {TOKEN}")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code in (429, 500, 502, 503, 504):
+                wait = min(60, 5 * (2 ** attempt))
+                log(f"  {path} -> {e.code}, retry in {wait}s")
+                time.sleep(wait)
+                continue
+            raise
+        except Exception as e:
+            last = e
+            time.sleep(min(30, 3 * (attempt + 1)))
+    raise last
 
 
 def api_json(path, timeout=120):
@@ -54,6 +71,7 @@ def list_entries(sort_by="scoreDescending", pages=2, page_size=50):
             break
         if not isinstance(items, list) or not items:
             break
+        time.sleep(2)
         for it in items:
             ref = it.get("ref")
             if ref and ref not in seen:
