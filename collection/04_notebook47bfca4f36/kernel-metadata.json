@@ -1,0 +1,31 @@
+{
+  "ref": "dosjannazirbayev/notebook47bfca4f36",
+  "title": "notebook47bfca4f36",
+  "language": "python",
+  "kernelType": "notebook",
+  "isPrivate": false,
+  "enableGpu": true,
+  "enableTpu": false,
+  "enableInternet": false,
+  "currentVersionNumber": 33,
+  "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machineShape": "NvidiaRtxPro6000",
+  "datasetDataSources": [
+    "dfranzen/pennyroyal-v253",
+    "carsonrodrigues/py312-portable"
+  ],
+  "kernelDataSources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competitionDataSources": [
+    "generalist-gaming-agent"
+  ],
+  "modelDataSources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "categoryIds": [
+    "gpu"
+  ],
+  "lastRunTime": "2026-12-05T15:12:55.9298542Z"
+}

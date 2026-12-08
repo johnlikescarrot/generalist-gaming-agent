@@ -1,0 +1,30 @@
+{
+  "ref": "ozertuu/gga-agent-0-429",
+  "title": "GGA Agent 0.429+",
+  "language": "python",
+  "kernelType": "notebook",
+  "isPrivate": false,
+  "enableGpu": true,
+  "enableTpu": false,
+  "enableInternet": false,
+  "currentVersionNumber": 22,
+  "dockerImage": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+  "machineShape": "NvidiaRtxPro6000",
+  "datasetDataSources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "kernelDataSources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competitionDataSources": [
+    "generalist-gaming-agent"
+  ],
+  "modelDataSources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "categoryIds": [
+    "gpu"
+  ],
+  "lastRunTime": "2026-12-05T15:12:53.1560386Z"
+}
