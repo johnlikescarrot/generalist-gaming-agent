@@ -5,7 +5,6 @@
     "HF_TOKEN": false
   },
   "username": "sonnguyen10",
-  "limits": "{\"numToday\": 0, \"numTotal\": 0, \"numAllowedNow\": 5, \"limitedByTotal\": false}",
-  "n_submissions": 0,
-  "submissions": []
+  "limits_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/GetSubmissionLimits",
+  "subs_error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions"
 }
