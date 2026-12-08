@@ -16,6 +16,7 @@ Polling is deliberately conservative because Kaggle rate-limits the API: one
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -50,13 +51,32 @@ def save_state(state):
     STATE.write_text(json.dumps(state, indent=2) + "\n")
 
 
+def creds_env():
+    """kaggle 1.7 reads only KAGGLE_USERNAME/KAGGLE_KEY; the KGAT token doubles as the key."""
+    env = dict(os.environ)
+    token = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+    if token:
+        env.setdefault("KAGGLE_KEY", token)
+        env.setdefault("KAGGLE_USERNAME", os.environ.get("KAGGLE_USERNAME", "sonnguyen10"))
+    return env
+
+
+def kg(args, check=False):
+    r = subprocess.run(args, text=True, capture_output=True, env=creds_env())
+    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    print(f"$ {' '.join(args)}\n{out[-3000:]}", flush=True)
+    if check and r.returncode:
+        raise SystemExit(f"command failed ({r.returncode})")
+    return r.returncode, out
+
+
 def push(kernel):
-    return run(["kaggle", "kernels", "push", "-p", kernel["dir"],
-                "--accelerator", "NvidiaRtxPro6000"])
+    return kg(["kaggle", "kernels", "push", "-p", kernel["dir"],
+               "--accelerator", "NvidiaRtxPro6000"])
 
 
 def status(ref):
-    _, out = run(["kaggle", "kernels", "status", ref])
+    _, out = kg(["kaggle", "kernels", "status", ref])
     for token in ("complete", "running", "queued", "error", "cancel"):
         if token in out.lower():
             return token
@@ -95,9 +115,9 @@ def main() -> int:
                 break
         record["final_status"] = final
         # kernel versions are 1-based and increment by one per push; use the API to be safe
-        _, versions = run(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"])
+        _, versions = kg(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"])
         if kernel.get("submit"):
-            rc, out = run(["kaggle", "competitions", "submit", "-c", "generalist-gaming-agent",
+            rc, out = kg(["kaggle", "competitions", "submit", "-c", "generalist-gaming-agent",
                            "-k", ref, "-f", "submission.parquet",
                            "-m", kernel.get("message", "auto") + f" [{now()}]"])
             record["submit"] = {"rc": rc, "out": out[-1500:]}

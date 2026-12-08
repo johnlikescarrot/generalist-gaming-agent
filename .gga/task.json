@@ -1,10 +1,10 @@
 {
   "commands": [
-    "mkdir -p research/kaggle collection",
+    "mkdir -p research/kaggle",
+    "export KAGGLE_USERNAME=sonnguyen10 KAGGLE_KEY=$KAGGLE_API_TOKEN",
+    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -10 | tee research/kaggle/subs.csv",
     "kaggle kernels status sonnguyen10/gga-v1-baseline-0429 2>&1 | tee research/kaggle/status_v1.txt",
-    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | tee research/kaggle/subs.csv",
-    "kaggle kernels output sonnguyen10/gga-v1-baseline-0429 -p collection/v1_out 2>&1 | tail -3",
-    "kaggle kernels logs sonnguyen10/gga-v1-baseline-0429 2>&1 | tail -60 | tee research/kaggle/logs_v1_tail.txt",
-    "python3 scripts/fetch_top.py 2>&1 | tail -30"
+    "kaggle kernels logs sonnguyen10/gga-v1-baseline-0429 2>&1 | tail -40 | tee research/kaggle/logs_v1_tail.txt",
+    "kaggle kernels output sonnguyen10/gga-v1-baseline-0429 -p collection/v1_out 2>&1 | tail -3"
   ]
 }
