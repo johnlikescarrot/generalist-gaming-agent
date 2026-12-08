@@ -68,11 +68,18 @@ jobs:
       - name: Push kernel (+ submit)
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
           ARGS="--dir '${{ inputs.kernel_dir }}' --title '${{ inputs.title }}' --slug '${{ inputs.slug }}' --message '${{ inputs.message }}' --wait-min '${{ inputs.wait_min }}'"
           if [ -n "${{ inputs.username }}" ]; then ARGS="$ARGS --username '${{ inputs.username }}'"; fi
           if [ -n "${{ inputs.metadata_from }}" ]; then ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"; fi
           if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; else ARGS="$ARGS --no-submit"; fi
-          eval "python scripts/push_and_submit.py $ARGS"
+          RC=0
+          eval "python scripts/push_and_submit.py $ARGS" > push-submit.raw.log 2>&1 || RC=$?
+          sed "s/${KAGGLE_API_TOKEN}/[REDACTED]/g" push-submit.raw.log > push-submit.log || cp push-submit.raw.log push-submit.log
+          rm -f push-submit.raw.log
+          tail -n 60 push-submit.log
+          echo "push/submit script exit: $RC"
+          exit $RC
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -86,7 +93,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f "**/push_submit_result.json" || true
+          [ -f push-submit.log ] && git add -f push-submit.log || true
+          find . -name push_submit_result.json -not -path "./.git/*" -exec git add -f {} + || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Record push/submit result via GH Actions [skip ci]"
           git push origin HEAD:${{ github.ref_name }}

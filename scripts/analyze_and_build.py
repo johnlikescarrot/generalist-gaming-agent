@@ -20,6 +20,8 @@ def load_entries():
     if idx.exists():
         try:
             data = json.loads(idx.read_text())
+            if isinstance(data, dict):
+                data = data.get("kernels", [])
             for e in data:
                 s = e.get("summary") or {}
                 entries.append({
