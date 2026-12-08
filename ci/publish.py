@@ -22,16 +22,16 @@ COMPETITIONS = json.loads(os.environ.get("COMPETITIONS") or '["generalist-gaming
 
 
 def upsert():
-    """Return (kernel_id, current_title) for our slug, or (None, None) if it does not exist yet."""
-    for page in (1, 2):
-        st, j = jcall(f"https://www.kaggle.com/api/v1/kernels/list?group=profile&pageSize=100&page={page}")
-        if st != 200 or not isinstance(j, list):
-            break
-        for k in j:
-            if k["ref"] == f"{OWNER}/{SLUG}":
-                return k.get("id"), k.get("title")
-        if len(j) < 100:
-            break
+    """Return (kernel_id, current_title) for our slug, or (None, None) if it does not exist yet.
+
+    The list endpoint reports id 0, so the real numeric id comes from kernels/pull.
+    """
+    st, j = jcall(f"https://www.kaggle.com/api/v1/kernels/pull/{OWNER}/{SLUG}")
+    if st == 200 and isinstance(j, dict):
+        md = j.get("metadata") or {}
+        kid = md.get("id") or md.get("idNullable")
+        if kid:
+            return int(kid), md.get("title")
     return None, None
 
 
