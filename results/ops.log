@@ -1,10 +1,1 @@
-job={"action": "cancel", "refs": ["sonnguyen10/gga-arena-submission", "sonnguyen10/gga-arena-ci-selftest", "sonnguyen10/gga-v1-baseline-0429"], "n": 4}
-+ kaggle kernels status sonnguyen10/gga-arena-submission
-sonnguyen10/gga-arena-submission has status "KernelWorkerStatus.QUEUED"
-
-+ kaggle kernels status sonnguyen10/gga-arena-ci-selftest
-sonnguyen10/gga-arena-ci-selftest has status "KernelWorkerStatus.ERROR"
-
-+ kaggle kernels status sonnguyen10/gga-v1-baseline-0429
-sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
-
+job={"action": "api", "paths": ["/kernels/list?user=sonnguyen10&page_size=50", "/kernels/list?user=sonnguyen10&page_size=50&mine=true"], "n": 5}

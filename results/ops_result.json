@@ -1,26 +1,21 @@
 {
  "job": {
-  "action": "cancel",
-  "refs": [
-   "sonnguyen10/gga-arena-submission",
-   "sonnguyen10/gga-arena-ci-selftest",
-   "sonnguyen10/gga-v1-baseline-0429"
+  "action": "api",
+  "paths": [
+   "/kernels/list?user=sonnguyen10&page_size=50",
+   "/kernels/list?user=sonnguyen10&page_size=50&mine=true"
   ],
-  "n": 4
+  "n": 5
  },
- "at": "2026-12-08T15:32:38Z",
- "cancel": {
-  "sonnguyen10/gga-arena-submission": {
-   "rc": 0,
-   "status": "sonnguyen10/gga-arena-submission has status \"KernelWorkerStatus.QUEUED\"\n"
+ "at": "2026-12-08T15:34:26Z",
+ "api": {
+  "/kernels/list?user=sonnguyen10&page_size=50": {
+   "status": 429,
+   "body": "retries exhausted"
   },
-  "sonnguyen10/gga-arena-ci-selftest": {
-   "rc": 0,
-   "status": "sonnguyen10/gga-arena-ci-selftest has status \"KernelWorkerStatus.ERROR\"\n"
-  },
-  "sonnguyen10/gga-v1-baseline-0429": {
-   "rc": 0,
-   "status": "sonnguyen10/gga-v1-baseline-0429 has status \"KernelWorkerStatus.QUEUED\"\n"
+  "/kernels/list?user=sonnguyen10&page_size=50&mine=true": {
+   "status": 429,
+   "body": "retries exhausted"
   }
  },
  "rc": 0
