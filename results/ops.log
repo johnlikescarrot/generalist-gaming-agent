@@ -1,122 +1,7 @@
-job={"action": "session", "notebook": "submissions/v1/notebook.ipynb", "slug": "gga-v1-429-turnmode", "title": "GGA v1 429 TurnMode", "message": "v1: public 0.429 turn-mode stack, clean rebuild", "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json", "user": "sonnguyen10", "submit": true, "wait_min": 300, "timeout_s": 18000, "n": 15}
+job={"action": "session", "notebook": "submissions/v1/notebook.ipynb", "slug": "gga-v1-429-turnmode", "title": "GGA v1 429 TurnMode", "message": "v1: public 0.429 turn-mode stack, clean rebuild", "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json", "user": "sonnguyen10", "submit": true, "wait_min": 240, "timeout_s": 16200, "n": 16}
 + kaggle kernels list --user sonnguyen10 --page-size 100 --sort-by dateRun
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
-
-You have been rate limited. Wait a little while before retrying.
-
-+ kaggle competitions submissions generalist-gaming-agent
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions
-
-You have been rate limited. Wait a little while before retrying.
-
-+ python scripts/push_submit.py --notebook submissions/v1/notebook.ipynb --slug gga-v1-429-turnmode --title GGA v1 429 TurnMode --wait-min 300 --message v1: public 0.429 turn-mode stack, clean rebuild --metadata-from collection/01_gga-agent-0-429/kernel-metadata.json --submit
- kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
-
-+ kaggle kernels status cananervaaydn/yemekhane-yemek-tan-ma-ve-alerjen-uyar-s
-cananervaaydn/yemekhane-yemek-tan-ma-ve-alerjen-uyar-s has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status leoprovorov/a-song-of-ice-and-fire
-leoprovorov/a-song-of-ice-and-fire has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status zinarath/p-mix-fbm-so-live-predict-so-mix-3-7n
-zinarath/p-mix-fbm-so-live-predict-so-mix-3-7n has status "KernelWorkerStatus.ERROR"
-
-+ kaggle kernels status icoupde/numerai-data-5-2
-icoupde/numerai-data-5-2 has status "KernelWorkerStatus.ERROR"
-
-+ kaggle kernels status zinarath/p-mix-fbm-so-live-predict-fbm-4-7n-so-3-7n
-zinarath/p-mix-fbm-so-live-predict-fbm-4-7n-so-3-7n has status "KernelWorkerStatus.ERROR"
-
-+ kaggle kernels status zinarath/p-mix-fbm-so-live-predict-fbm-mix-4-7n
-zinarath/p-mix-fbm-so-live-predict-fbm-mix-4-7n has status "KernelWorkerStatus.ERROR"
-
-+ kaggle kernels status lucifer19/santa-2026-the-elf-calculator-x-ray
-lucifer19/santa-2026-the-elf-calculator-x-ray has status "KernelWorkerStatus.RUNNING"
-
-+ kaggle kernels status romanrozen/santa-2026-polaris-frontier-merge
-romanrozen/santa-2026-polaris-frontier-merge has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status wakizashe/distilroberta-toxiccomments
-wakizashe/distilroberta-toxiccomments has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status selukarlak/ksmanagernotebook
-selukarlak/ksmanagernotebook has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status mohiadiy/3dfy-fixed
-mohiadiy/3dfy-fixed has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
-
-+ kaggle kernels status gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-973
-gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-973 has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status olegshutko/t2-gmemory-kaggle
-olegshutko/t2-gmemory-kaggle has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
-
-+ kaggle kernels status mohammed2khalid/notebook194b5a3e34
-mohammed2khalid/notebook194b5a3e34 has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status eldlabl0/santa-likes-elfs
-eldlabl0/santa-likes-elfs has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status mohamedramadan2040/notebook-hr-job-emails
-mohamedramadan2040/notebook-hr-job-emails has status "KernelWorkerStatus.RUNNING"
-
-+ kaggle kernels status dipauhuy/eyesn12okawjwo3
-dipauhuy/eyesn12okawjwo3 has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status mohamedramadan2040/saudi-arabia-projects
-mohamedramadan2040/saudi-arabia-projects has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status masumhuq/s6e12-v34-fork-1207
-masumhuq/s6e12-v34-fork-1207 has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status adityarizqiqa/project-akhir-pcvk-kelompok-2-pneumonia
-adityarizqiqa/project-akhir-pcvk-kelompok-2-pneumonia has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status anupbarman117/brain-tumor-preprocess-and-features
-anupbarman117/brain-tumor-preprocess-and-features has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status amrashraf13/house-price-prediction
-amrashraf13/house-price-prediction has status "KernelWorkerStatus.ERROR"
-
-+ kaggle kernels status maleehanasirkhan/ai-project
-maleehanasirkhan/ai-project has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status abazaaa/training-nlp
-404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
-
-The resource was not found. Check the spelling of the reference you passed.
-References are usually '<owner>/<slug>', which you can find in the resource's URL.
-To search for one, try 'kaggle search <query>'.
-
-+ kaggle kernels status argebmunt/qplex-actionheads-h50self50
-argebmunt/qplex-actionheads-h50self50 has status "KernelWorkerStatus.RUNNING"
-
-+ kaggle kernels status priyangshumukherjee/high-res-detection-tradeoffs-and-failure-analysis
-priyangshumukherjee/high-res-detection-tradeoffs-and-failure-analysis has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status postman198/ohota-issledovaniya
-postman198/ohota-issledovaniya has status "KernelWorkerStatus.COMPLETE"
-
-+ kaggle kernels status zuhri2025/zuhri3skintype
-zuhri2025/zuhri3skintype has status "KernelWorkerStatus.QUEUED"
-
-deleting long-queued kernel to free a GPU slot: zuhri2025/zuhri3skintype
-+ kaggle kernels delete zuhri2025/zuhri3skintype -y
-403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/DeleteKernel
-
-You don't have access to this resource.
-If this is a competition, you may need to accept its rules first at
-  https://www.kaggle.com/competitions/<competition>/rules
-
-GPU session limit hit (attempt 39); waiting 120s
-+ kaggle kernels push -p push/gga-v1-429-turnmode
-Kernel push error: Maximum batch GPU session count of 2 reached.
-
-push failed (3)
-
-+ kaggle kernels list --user sonnguyen10 --page-size 100 --sort-by dateRun
-                                title                                           author      lastRunTime                 totalVotes  
-------------------------------------------------------  ----------------------------------------------  ----------  --------------------------  ----------  
+------------------------------  ----------------------------------------------  ----------  --------------------------  ----------  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
@@ -146,6 +31,106 @@ sonnguyen10/gga-arena-submission                        GGA Arena Submission    
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
 sonnguyen10/gga-arena-ci-selftest                       GGA Arena CI selftest                           Sơn Nguyễn  2026-12-08 15:17:36.413000           0  
+sonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            Sơn Nguyễn  2026-12-08 15:13:37.140000           0  
+
++ kaggle competitions submissions generalist-gaming-agent
+     ref  fileName            date                        description                                        status                    publicScore  privateScore  
+--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  
+59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             
+59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             
+
++ python scripts/push_submit.py --notebook submissions/v1/notebook.ipynb --slug gga-v1-429-turnmode --title GGA v1 429 TurnMode --wait-min 240 --message v1: public 0.429 turn-mode stack, clean rebuild --metadata-from collection/01_gga-agent-0-429/kernel-metadata.json --submit
+                                                [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-generalist-agent                        GGA Generalist Agent                            Sơn Nguyễn  2026-12-08 18:07:42.603000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/a65-probe-script                            a65 probe script                                Sơn Nguyễn  2026-12-08 17:14:25.687000           0  
+sonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          Sơn Nguyễn  2026-12-08 17:12:19.127000           0  
+sonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             Sơn Nguyễn  2026-12-08 17:05:45.923000           0  
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  Sơn Nguyễn  2026-12-08 17:04:42.370000           0  
+sonnguyen10/gga-quick-save-probe-1601                   GGA quick save probe 1601                       Sơn Nguyễn  2026-12-08 16:54:04.860000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/generalist-agent-solution                   Generalist Agent Solution                       Sơn Nguyễn  2026-12-08 16:40:02.510000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-arena-submission                        GGA Arena Submission                            Sơn Nguyễn  2026-12-08 15:52:39.237000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            Sơn Nguyễn  2026-12-08 15:13:37.140000           0  
+
++ kaggle kernels status sonnguyen10/gga-a65-cognita-cpu
+sonnguyen10/gga-a65-cognita-cpu has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/gga-generalist-agent
+sonnguyen10/gga-generalist-agent has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/a65-probe-script
+sonnguyen10/a65-probe-script has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/gga-v1-top10-synthesis
+sonnguyen10/gga-v1-top10-synthesis has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/gga-v3-opener-guard
+sonnguyen10/gga-v3-opener-guard has status "KernelWorkerStatus.QUEUED"
+
++ kaggle kernels status sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/gga-quick-save-probe-1601
+sonnguyen10/gga-quick-save-probe-1601 has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/generalist-agent-solution
+sonnguyen10/generalist-agent-solution has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/gga-arena-submission
+sonnguyen10/gga-arena-submission has status "KernelWorkerStatus.COMPLETE"
+
++ kaggle kernels status sonnguyen10/gga-v1-baseline-0429
+sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
+
+GPU session limit hit (attempt 43); waiting 120s
++ kaggle kernels push -p push/gga-v1-429-turnmode
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+push failed (3)
+
++ kaggle kernels list --user sonnguyen10 --page-size 100 --sort-by dateRun
+------------------------------  ----------------------------------------------  ----------  --------------------------  ----------  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-a65-cognita-cpu                         GGA A65 Cognita CPU                             Sơn Nguyễn  2026-12-08 18:33:21.120000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-generalist-agent                        GGA Generalist Agent                            Sơn Nguyễn  2026-12-08 18:07:42.603000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/a65-probe-script                            a65 probe script                                Sơn Nguyễn  2026-12-08 17:14:25.687000           0  
+sonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          Sơn Nguyễn  2026-12-08 17:12:19.127000           0  
+sonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             Sơn Nguyễn  2026-12-08 17:05:45.923000           0  
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  Sơn Nguyễn  2026-12-08 17:04:42.370000           0  
+sonnguyen10/gga-quick-save-probe-1601                   GGA quick save probe 1601                       Sơn Nguyễn  2026-12-08 16:54:04.860000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/generalist-agent-solution                   Generalist Agent Solution                       Sơn Nguyễn  2026-12-08 16:40:02.510000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-arena-submission                        GGA Arena Submission                            Sơn Nguyễn  2026-12-08 15:52:39.237000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
 sonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            Sơn Nguyễn  2026-12-08 15:13:37.140000           0  
 
 + kaggle competitions submissions generalist-gaming-agent
