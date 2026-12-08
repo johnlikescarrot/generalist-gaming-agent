@@ -1,0 +1,490 @@
+2-Layer Drex Agent + Bandit RL ,Hande Akin,2026-12-01 11:39:00.977000,1
+maduakoprince/gga-starter-gemma-4-31b-on-transformers-30353c,GGA Starter: Gemma 4 31B on Transformers 30353c,Maduako Prince,2026-12-06 00:39:43.960000,0
+martynaplomecka/gga-starter-gemma-4-31b-on-transformers,GGA Starter: Gemma 4 31B on Transformers,MartynaPlomecka,2026-11-18 18:12:30.660000,468
+orel1986/gga-fork-0202,gga fork 0202,ML_Orlov_Dmitry,2026-11-24 17:17:35.110000,0
+nabinpatra/gga-agent-action-memory-loop-breaking,GGA Agent: Action Memory & Loop Breaking,Nabin Patra,2026-12-08 05:15:39.357000,0
+abh001/gga-gemma-4-visual-baseline,GGA Gemma 4 Visual Baseline,AbhilashVJ,2026-11-24 03:44:35.093000,0
+mizeroluckygall/gga-planner-actor-that-never-stops-to-think,GGA |  Planner/Actor That Never Stops to Think,Mizero Lucky Gall,2026-11-24 14:24:02.747000,1
+denpugovkin/gga-goal-aware-planner-and-learned-probes,GGA | Goal-Aware Planner and Learned Probes,Den Pugovkin,2026-11-27 07:32:29.680000,0
+scarttish/gga-hybrid-public-warmstart-v3,gga-hybrid-public-warmstart-v3,Scarttish,2026-12-04 23:56:07.207000,0
+abh001/gga-drex-feedback-baseline,GGA Drex Feedback Baseline,AbhilashVJ,2026-11-24 03:44:33.637000,0
+avazaku/drex-max-with-adaptive-controls-and-stall-recovery,Drex Max with Adaptive Controls and Stall Recovery,Sargis Khachatryan,2026-11-23 23:19:18.963000,5
+arsen123/browser-game-agent-drex-actions-sustained-fire,Browser Game Agent | Drex Actions & Sustained Fire,Arsen Zakaryan,2026-11-24 19:28:50.063000,3
+
+listing rows=100
+===== 1/10 ozertuu/gga-agent-0-429 =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/01_ozertuu__gga-agent-0-429/gga-agent-0-429.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/01_ozertuu__gga-agent-0-429/_meta
+
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/01_ozertuu__gga-agent-0-429/outputs/gga-agent-0-429.log 
+
+===== 2/10 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/_meta
+
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/outputs/gga-0-415-thinking-coach-fast-actor-turn-mode.log 
+
+===== 3/10 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/gga-rebuild-0-399-credited-kindasomethin.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/_meta
+
+B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 8.39MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 9.00MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 8.19MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 35.6MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 36.2MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.67MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 543kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.20MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 22.3MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.10MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 4.36MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.08MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 14.4MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.35MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.10MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.44MB/s]
+
+===== 4/10 dosjannazirbayev/notebook47bfca4f36 =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/04_dosjannazirbayev__notebook47bfca4f36/notebook47bfca4f36.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/04_dosjannazirbayev__notebook47bfca4f36/_meta
+
+, ?B/s]
+100%|██████████| 14.7k/14.7k [00:00<00:00, 5.67MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 38.5MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 31.7MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.72MB/s]
+
+  0%|          | 0.00/101k [00:00<?, ?B/s]
+100%|██████████| 101k/101k [00:00<00:00, 2.20MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 585kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.56MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 22.3MB/s]
+
+  0%|          | 0.00/26.8k [00:00<?, ?B/s]
+100%|██████████| 26.8k/26.8k [00:00<00:00, 1.44MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.42MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 7.11MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.09MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 14.1MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.15MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.03MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.83MB/s]
+
+===== 5/10 flexonafft/qwen-you-have-10-minutes-gga =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/05_flexonafft__qwen-you-have-10-minutes-gga/qwen-you-have-10-minutes-gga.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/05_flexonafft__qwen-you-have-10-minutes-gga/_meta
+
+?B/s]
+100%|██████████| 13.2k/13.2k [00:00<00:00, 8.16MB/s]
+
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]
+100%|██████████| 12.0k/12.0k [00:00<00:00, 31.1MB/s]
+
+  0%|          | 0.00/6.83k [00:00<?, ?B/s]
+100%|██████████| 6.83k/6.83k [00:00<00:00, 31.8MB/s]
+
+  0%|          | 0.00/6.12k [00:00<?, ?B/s]
+100%|██████████| 6.12k/6.12k [00:00<00:00, 29.9MB/s]
+
+  0%|          | 0.00/226 [00:00<?, ?B/s]
+100%|██████████| 226/226 [00:00<00:00, 1.57MB/s]
+
+  0%|          | 0.00/37.0k [00:00<?, ?B/s]
+100%|██████████| 37.0k/37.0k [00:00<00:00, 1.47MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 593kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.57MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 24.3MB/s]
+
+  0%|          | 0.00/15.8k [00:00<?, ?B/s]
+100%|██████████| 15.8k/15.8k [00:00<00:00, 5.19MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 4.07MB/s]
+
+  0%|          | 0.00/17.3k [00:00<?, ?B/s]
+100%|██████████| 17.3k/17.3k [00:00<00:00, 1.14MB/s]
+
+  0%|          | 0.00/2.31k [00:00<?, ?B/s]
+100%|██████████| 2.31k/2.31k [00:00<00:00, 11.2MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 3.63MB/s]
+
+  0%|          | 0.00/15.3k [00:00<?, ?B/s]
+100%|██████████| 15.3k/15.3k [00:00<00:00, 7.71MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 902kB/s]
+
+===== 6/10 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/gga-0-388-stateful-thinking-coach-fast-actor.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/_meta
+
+B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 9.11MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 7.12MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 3.22MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 36.4MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 34.8MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.63MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 480kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.63MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 19.7MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.21MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 5.05MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.28MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 15.2MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 3.78MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.37MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.78MB/s]
+
+===== 7/10 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/_meta
+
+B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 4.96MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 8.38MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 4.51MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 40.1MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 33.7MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.63MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 566kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.46MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 23.5MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.19MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 7.00MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.19MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 14.3MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.21MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.11MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.35MB/s]
+
+===== 8/10 ozertuu/gga-sglang-cache-builder =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/08_ozertuu__gga-sglang-cache-builder/gga-sglang-cache-builder.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/08_ozertuu__gga-sglang-cache-builder/_meta
+
+, 100MB/s] 
+ 99%|█████████▊| 6.63G/6.72G [00:05<00:00, 97.6MB/s]
+ 99%|█████████▉| 6.64G/6.72G [00:06<00:00, 89.6MB/s]
+ 99%|█████████▉| 6.65G/6.72G [00:06<00:00, 90.5MB/s]
+ 99%|█████████▉| 6.66G/6.72G [00:06<00:00, 90.7MB/s]
+ 99%|█████████▉| 6.67G/6.72G [00:06<00:00, 92.6MB/s]
+ 99%|█████████▉| 6.68G/6.72G [00:06<00:00, 95.8MB/s]
+100%|█████████▉| 6.69G/6.72G [00:06<00:00, 97.6MB/s]
+100%|█████████▉| 6.70G/6.72G [00:06<00:00, 97.2MB/s]
+100%|█████████▉| 6.71G/6.72G [00:06<00:00, 99.5MB/s]
+100%|██████████| 6.72G/6.72G [00:06<00:00, 93.2MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 493kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.49MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 20.7MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.15MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 9.79MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.11MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 14.7MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.19MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.02MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.19MB/s]
+
+===== 9/10 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/gga-0-387-when-should-an-agent-ignore-its-coach.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/_meta
+
+, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 5.74MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 34.6MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 33.9MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.73MB/s]
+
+  0%|          | 0.00/284k [00:00<?, ?B/s]
+100%|██████████| 284k/284k [00:00<00:00, 3.65MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 576kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.63MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 24.5MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.34MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 7.87MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.35MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 14.2MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.21MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.02MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.48MB/s]
+
+  0%|          | 0.00/1.82k [00:00<?, ?B/s]
+100%|██████████| 1.82k/1.82k [00:00<00:00, 11.1MB/s]
+
+===== 10/10 dennis6886/gga-agent-qwen-actor-and-background-coach =====
+Source code downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/10_dennis6886__gga-agent-qwen-actor-and-background-coach/gga-agent-qwen-actor-and-background-coach.ipynb
+
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries_top/10_dennis6886__gga-agent-qwen-actor-and-background-coach/_meta
+
+B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 10.2MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 1.98MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 40.1MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 31.0MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.78MB/s]
+
+  0%|          | 0.00/37.0k [00:00<?, ?B/s]
+100%|██████████| 37.0k/37.0k [00:00<00:00, 1.74MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 607kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.71MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 24.5MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.13MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 5.28MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.07MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 15.4MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.48MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.08MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.94MB/s]
+
+Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg                              78273  2026-11-16 13:38:20.937000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg               1730976  2026-11-16 13:38:21.030000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png                   2760  2026-11-16 13:38:21.012000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png                 2923  2026-11-16 13:38:21.010000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png              274  2026-11-16 13:38:21.018000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png             278  2026-11-16 13:38:21.025000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png               275  2026-11-16 13:38:21.020000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png         781  2026-11-16 13:38:21.019000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png           565  2026-11-16 13:38:21.034000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png            918  2026-11-16 13:38:21.037000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png             624  2026-11-16 13:38:21.067000  
+
+01:36, 3.62MB/s]
+  6%|▋         | 23.0M/354M [00:11<00:53, 6.46MB/s]
+  8%|▊         | 29.0M/354M [00:11<00:25, 13.6MB/s]
+  9%|▉         | 33.0M/354M [00:11<00:18, 17.9MB/s]
+ 12%|█▏        | 41.0M/354M [00:11<00:11, 28.2MB/s]
+ 14%|█▍        | 49.0M/354M [00:11<00:08, 39.0MB/s]
+ 16%|█▌        | 57.0M/354M [00:11<00:06, 48.0MB/s]
+ 19%|█▉        | 68.0M/354M [00:11<00:04, 62.4MB/s]
+ 22%|██▏       | 79.0M/354M [00:12<00:03, 73.7MB/s]
+ 25%|██▍       | 87.0M/354M [00:12<00:04, 61.7MB/s]
+ 27%|██▋       | 95.0M/354M [00:12<00:04, 63.0MB/s]
+ 30%|██▉       | 106M/354M [00:12<00:03, 75.1MB/s] 
+ 32%|███▏      | 115M/354M [00:12<00:03, 79.0MB/s]
+ 36%|███▌      | 127M/354M [00:12<00:02, 89.6MB/s]
+ 39%|███▊      | 137M/354M [00:12<00:02, 85.9MB/s]
+ 42%|████▏     | 149M/354M [00:12<00:02, 95.1MB/s]
+ 45%|████▌     | 161M/354M [00:13<00:02, 92.1MB/s]
+ 49%|████▉     | 174M/354M [00:13<00:01, 102MB/s] 
+ 52%|█████▏    | 185M/354M [00:13<00:01, 90.4MB/s]
+ 56%|█████▌    | 198M/354M [00:13<00:01, 100MB/s] 
+ 59%|█████▉    | 209M/354M [00:13<00:01, 76.3MB/s]
+ 64%|██████▍   | 228M/354M [00:13<00:01, 102MB/s] 
+ 69%|██████▉   | 244M/354M [00:13<00:00, 116MB/s]
+ 76%|███████▌  | 268M/354M [00:14<00:00, 148MB/s]
+ 80%|████████  | 284M/354M [00:14<00:00, 152MB/s]
+ 85%|████████▍ | 300M/354M [00:14<00:00, 133MB/s]
+ 90%|█████████ | 319M/354M [00:14<00:00, 149MB/s]
+ 95%|█████████▍| 335M/354M [00:14<00:00, 148MB/s]
+ 99%|█████████▉| 350M/354M [00:14<00:00, 134MB/s]
+100%|██████████| 354M/354M [00:14<00:00, 25.3MB/s]
+
+DONE{"zips": ["generalist-gaming-agent.zip"], "files": 725}

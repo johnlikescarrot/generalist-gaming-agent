@@ -1,0 +1,102 @@
+[
+  {
+    "game": "lazer_car",
+    "repeat": 301,
+    "minutes": 1.15,
+    "candidate": {
+      "score": 0.5565476190476191,
+      "raw": 374.0,
+      "modes": {
+        "wrapper": 50,
+        "act": 97,
+        "commit": 16
+      },
+      "diag": {
+        "calls": 3,
+        "fallbacks": 0,
+        "errors": 0,
+        "activations": 0
+      },
+      "events": [],
+      "seconds": 91.7
+    }
+  },
+  {
+    "game": "gauntlet_13c",
+    "repeat": 302,
+    "minutes": 1.15,
+    "candidate": {
+      "score": 0.5,
+      "raw": 5.0,
+      "modes": {
+        "wrapper": 3,
+        "act": 50,
+        "commit": 85,
+        "repeat": 1,
+        "ctl": 90
+      },
+      "diag": {
+        "calls": 5,
+        "fallbacks": 0,
+        "errors": 0,
+        "activations": 1
+      },
+      "events": [
+        "start 18.2s:",
+        "stop 36.4s after 90 calls: the coach said none"
+      ],
+      "seconds": 86.6
+    }
+  },
+  {
+    "game": "starship_toggle",
+    "repeat": 303,
+    "minutes": 1.15,
+    "candidate": {
+      "score": 0.488031914893617,
+      "raw": 1468.0,
+      "modes": {
+        "wrapper": 2,
+        "act": 95,
+        "commit": 31,
+        "unstick": 9,
+        "repeat": 1
+      },
+      "diag": {
+        "calls": 9,
+        "fallbacks": 0,
+        "errors": 0,
+        "activations": 0
+      },
+      "events": [],
+      "seconds": 85.3
+    }
+  },
+  {
+    "game": "lovely_drive",
+    "repeat": 304,
+    "minutes": 1.15,
+    "candidate": {
+      "score": 0.35294117647058826,
+      "raw": 18.0,
+      "modes": {
+        "wrapper": 30,
+        "act": 26,
+        "commit": 39,
+        "ctl": 206
+      },
+      "diag": {
+        "calls": 5,
+        "fallbacks": 1,
+        "errors": 0,
+        "activations": 3
+      },
+      "events": [
+        "start 27.0s:",
+        "start 51.2s:",
+        "start 61.8s:"
+      ],
+      "seconds": 88.0
+    }
+  }
+]

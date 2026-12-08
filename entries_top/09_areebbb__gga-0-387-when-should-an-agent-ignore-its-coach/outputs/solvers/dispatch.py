@@ -54,6 +54,8 @@ class Agent:
                     or (obs.elapsed_s == self.last_elapsed and not obs.last_action))
         if new_game or (restarted and self.solver is not self.fallback):
             self.solver = self._new_solver(obs)
+            if hasattr(self.solver, 'reset_game'):
+                self.solver.reset_game()
         self.last_elapsed = obs.elapsed_s
         try:
             return self.solver.step(obs, tools)

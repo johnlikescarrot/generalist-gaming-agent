@@ -455,8 +455,33 @@
       "machine_shape": "NvidiaRtxPro6000"
     },
     "output_rc": 0,
-    "outputs_kept": [],
-    "outputs_skipped": [],
+    "outputs_kept": [
+      "agent.py",
+      "gga-sglang-cache-builder.log",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "scripted_agent.py",
+      "serve.log",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "sgl-intel-prebuilt.tar.gz",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc"
+    ],
     "notebooks": [
       "gga-sglang-cache-builder.ipynb"
     ],
@@ -517,7 +542,7 @@
       "solvers/generic.py",
       "solvers/off_line.py",
       "submission.parquet",
-      "v51_matched_scores.json"
+      "v52_matched_scores.json"
     ],
     "outputs_skipped": [
       "__pycache__/agent.cpython-313.pyc",
@@ -530,7 +555,7 @@
     "notebooks": [
       "gga-0-387-when-should-an-agent-ignore-its-coach.ipynb"
     ],
-    "code_chars": 277225
+    "code_chars": 284669
   },
   {
     "rank": 10,
