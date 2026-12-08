@@ -1,0 +1,78 @@
+[{"stream_name":"stderr","time":4.287229257,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.287253007,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.287254847,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.2872560570000005,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":4.576754124,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.576773304,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.576775064,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.576776514,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":6.372160658,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":6.3721777379999995,"data":"wheelhouse=/kaggle/input/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":6.372179438,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":6.372180778,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":9.536534536,"data":"common setup done at 4s\n"}
+,{"stream_name":"stdout","time":9.743251051,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":9.743270331,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":13.127345103,"data":"Precaching: loaded 211 files (6.70 GB) in 3.24 seconds.\n"}
+,{"stream_name":"stdout","time":13.127365813,"data":"\n"}
+,{"stream_name":"stdout","time":13.127367603,"data":"=== extracting prebuilt SGLang + SM120 cache from /kaggle/input/gga-sglang-cache-builder/sgl-intel-prebuilt.tar.gz ===\n"}
+,{"stream_name":"stdout","time":94.606999846,"data":"=== extracted in 81.5s ===\n"}
+,{"stream_name":"stdout","time":100.394648768,"data":"Matching offline bundle already installed at /tmp/sgl-intel/venv\n"}
+,{"stream_name":"stdout","time":100.394665788,"data":"$ /tmp/sgl-intel/venv/lib/python3.12/site-packages/nvidia/cu13/bin/nvcc --version\n"}
+,{"stream_name":"stdout","time":100.394667578,"data":"nvcc: NVIDIA (R) Cuda compiler driver\n"}
+,{"stream_name":"stdout","time":100.394668928,"data":"Copyright (c) 2005-2025 NVIDIA Corporation\n"}
+,{"stream_name":"stdout","time":100.394670038,"data":"Built on Wed_Aug_20_01:58:59_PM_PDT_2025\n"}
+,{"stream_name":"stdout","time":100.394671038,"data":"Cuda compilation tools, release 13.0, V13.0.88\n"}
+,{"stream_name":"stdout","time":100.394672028,"data":"Build cuda_13.0.r13.0/compiler.36424714_0\n"}
+,{"stream_name":"stdout","time":100.394673028,"data":"Host compiler: g++-13\n"}
+,{"stream_name":"stdout","time":100.394674248,"data":"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
+,{"stream_name":"stdout","time":112.875979927,"data":"sglang 0.5.19+gd00d88efc8d6 | torch 2.13.0+cu130\n"}
+,{"stream_name":"stdout","time":112.875997217,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":112.875999217,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":112.876008447,"data":"AssertionError: CUDA unavailable\n"}
+,{"stream_name":"stderr","time":115.502087958,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":115.502370978,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":115.502376038,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":115.502378218,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":115.502379308,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":115.502380228,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":115.502380978,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":115.502381768,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":115.502382588,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":115.502398978,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":115.502399808,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":115.502400598,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":115.502401398,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":115.502402268,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":115.502403028,"data":"/tmp/ipykernel_64/3480619960.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":115.502403888,"data":"    495 else:\n"}
+,{"stream_name":"stderr","time":115.502404648,"data":"    496     precache(str(WHEELHOUSE_DIR))   # wheels first (the install reads them), weights stream in meanwhile\n"}
+,{"stream_name":"stderr","time":115.502405538,"data":"--\u003e 497     FLASH_ARGS, FLASH_ENV = _prepare_flashnext(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or \"\"), str(WHEELHOUSE_DIR))\n"}
+,{"stream_name":"stderr","time":115.502406428,"data":"    498     threading.Thread(target=precache, args=(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or FLASH_MODEL_DIR)),\n"}
+,{"stream_name":"stderr","time":115.502407278,"data":"    499                      kwargs={\"threads\": 8}, daemon=True).start()\n"}
+,{"stream_name":"stderr","time":115.502408068,"data":"\n"}
+,{"stream_name":"stderr","time":115.502408778,"data":"/tmp/ipykernel_64/3480619960.py in _prepare_flashnext(MODEL_DIR, DRAFT_MODEL_DIR, WHEELHOUSE_DIR)\n"}
+,{"stream_name":"stderr","time":115.502409548,"data":"    392     print(\"Host compiler:\", CXX)\n"}
+,{"stream_name":"stderr","time":115.502410368,"data":"    393     # Report the optional later caching patch. This cell does not modify wheel code.\n"}
+,{"stream_name":"stderr","time":115.502411138,"data":"--\u003e 394     run([PYTHON, \"-c\", \"import sglang, torch; \"\n"}
+,{"stream_name":"stderr","time":115.502411978,"data":"    395          \"print('sglang', sglang.__version__, '| torch', torch.__version__); \"\n"}
+,{"stream_name":"stderr","time":115.502413008,"data":"    396          \"assert torch.cuda.is_available(), 'CUDA unavailable'; \"\n"}
+,{"stream_name":"stderr","time":115.502417108,"data":"\n"}
+,{"stream_name":"stderr","time":115.50241818800001,"data":"/tmp/ipykernel_64/3480619960.py in run(cmd, check, env)\n"}
+,{"stream_name":"stderr","time":115.502418978,"data":"     52     if result.stderr.strip() and result.returncode: print(result.stderr.strip()[-6000:])\n"}
+,{"stream_name":"stderr","time":115.502419738,"data":"     53     if check and result.returncode:\n"}
+,{"stream_name":"stderr","time":115.502420458,"data":"---\u003e 54         raise RuntimeError(f\"Command failed ({result.returncode}): {shlex.join(cmd)}\")\n"}
+,{"stream_name":"stderr","time":115.502421338,"data":"     55     return result\n"}
+,{"stream_name":"stderr","time":115.502422088,"data":"     56 \n"}
+,{"stream_name":"stderr","time":115.502422808,"data":"\n"}
+,{"stream_name":"stderr","time":115.502423688,"data":"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
+,{"stream_name":"stderr","time":115.502425138,"data":"\n"}
+,{"stream_name":"stderr","time":116.603031359,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":116.603049319,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":116.685316487,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":116.685329187,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":117.012490821,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":117.054741681,"data":"[NbConvertApp] Writing 370308 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":118.188741308,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":118.947677339,"data":"[NbConvertApp] Writing 1778293 bytes to __results__.html\n"}
+]
