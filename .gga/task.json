@@ -1,10 +1,13 @@
 {
   "commands": [
     "mkdir -p research/kaggle",
-    "kaggle kernels status sonnguyen10/gga-v1-baseline-0429 2>&1 | tee research/kaggle/status_v1.txt",
-    "kaggle kernels status sonnguyen10/gga-arena-submission 2>&1 | tee research/kaggle/status_arena.txt",
-    "kaggle kernels output sonnguyen10/gga-v1-baseline-0429 -p collection/v1_out 2>&1 | tail -5",
-    "kaggle kernels logs sonnguyen10/gga-v1-baseline-0429 2>&1 | tail -60 | tee research/kaggle/logs_v1_tail.txt",
-    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | tee research/kaggle/subs.csv"
+    "echo '--- my kernels (all pages) ---'",
+    "for p in 1 2 3; do kaggle kernels list --mine --page $p --page-size 50 --csv 2>&1 | tail -n +2; sleep 2; done | sort -u | tee research/kaggle/mine_all.csv",
+    "echo '--- status of each ---'",
+    "cut -d, -f1 research/kaggle/mine_all.csv | grep '/' | while read r; do echo -n \"$r : \"; kaggle kernels status $r 2>&1 | tail -1; sleep 2; done | tee research/kaggle/statuses.txt",
+    "echo '--- competition submissions ---'",
+    "sleep 3; kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | tee research/kaggle/subs.csv",
+    "echo '--- submissions (all lists) ---'",
+    "sleep 3; kaggle kernels list --mine --search gga --page-size 100 --csv 2>&1 | tee research/kaggle/mine_gga.csv"
   ]
 }
