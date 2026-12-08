@@ -1,8 +1,5 @@
 {
-  "action": "submit",
-  "ref": "sonnguyen10/gga-v1-429-turnmode",
-  "version": 2,
-  "message": "v1: public 0.429 turn-mode stack (entry #1)",
-  "n": 26,
-  "note": "retry the submit only; kernel v2 is COMPLETE"
+  "action": "status",
+  "n": 27,
+  "note": "verify whether KAGGLE_API_TOKEN is still valid in Actions"
 }
