@@ -1,0 +1,72 @@
+{
+  "name": "v4_deterministic_actor",
+  "slug": "gga-agent-v4-deterministic-fast-actor",
+  "title": "GGA Agent v4 | Deterministic Fast Actor",
+  "base_ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "base_dir": "research/top10/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "username": "sonnguyen10",
+  "hypothesis": "The actor already runs greedy (temperature 0.0), but its 0.25 s slot makes the reply land on an unpredictable grid point; giving the actor one extra grid point and a wider token budget makes the same pick at a stable latency, cutting run-to-run noise that currently swamps every A/B.",
+  "expected": "same mean, lower variance - makes later A/B readable",
+  "notes": "Credits all upstream authors (kindasomethin, ozertuu, kozykappa, lightningv08, nihilisticneuralnet, dfranzen, huikang, areebbb, dennis6886, dosjannazirbayev, flexonafft).",
+  "patches": [
+    {
+      "name": "coach_journal_64k",
+      "find": "^CONVO_TRIM_AT = 44000",
+      "replace": "CONVO_TRIM_AT = 60000",
+      "expect": 1,
+      "why": "the 64k-context coach can hold ~36% more history before trimming, so plans survive a whole multi-turn level"
+    },
+    {
+      "name": "coach_journal_keep_pairs",
+      "find": "^CONVO_KEEP_PAIRS = 3",
+      "replace": "CONVO_KEEP_PAIRS = 4",
+      "expect": 1,
+      "why": "keep one extra exchange when the trim does fire, so a fresh trim never drops the plan being executed"
+    },
+    {
+      "name": "turn_settle_tighter",
+      "find": "^TURN_SETTLE_S = 1\\.2",
+      "replace": "TURN_SETTLE_S = 0.8",
+      "expect": 1,
+      "why": "0.8 s settle was verified at 0.429; 1.2 s wasted a grid point per turn on the 0.415 set"
+    },
+    {
+      "name": "turn_settle_max_tighter",
+      "find": "^TURN_SETTLE_MAX_S = 4\\.0",
+      "replace": "TURN_SETTLE_MAX_S = 3.0",
+      "expect": 1,
+      "why": "cap the worst-case wait for a still screen at 3 s, matching the verified stack"
+    },
+    {
+      "name": "commit_window_verified",
+      "find": "^COMMIT_MAX_S = 1\\.5",
+      "replace": "COMMIT_MAX_S = 1.5   # verified 0.360 stack value, kept explicit",
+      "expect": 1,
+      "why": "pin the program-commit window so a base update cannot silently change it"
+    },
+    {
+      "name": "actor_slot_one_grid",
+      "find": "ACT_SECONDS=0\\.25, PLAN_SECONDS=2\\.5",
+      "replace": "ACT_SECONDS=0.45, PLAN_SECONDS=2.5",
+      "expect": 1,
+      "why": "0.45 s (the pre-0.327 value) is comfortably inside one 200 ms grid point pair and removes the actor's own latency jitter"
+    },
+    {
+      "name": "actor_tokens_up",
+      "find": "ACT_MAX_TOKENS=56, PLAN_MAX_TOKENS=1000",
+      "replace": "ACT_MAX_TOKENS=72, PLAN_MAX_TOKENS=1000",
+      "expect": 1,
+      "why": "an ACT line truncated at 56 tokens is an unusable reply, which plays skip; 72 removes truncation without changing the pick"
+    }
+  ],
+  "inject": [
+    {
+      "name": "variant_banner",
+      "anchor": "NOTEBOOK_START_TIME = time\\.time\\(\\)",
+      "where": "after",
+      "why": "self-identifying run log",
+      "code": "VARIANT = {'name': 'v4_deterministic_actor', 'base': 'v1', 'changes': ['ACT_SECONDS=0.45', 'ACT_MAX_TOKENS=72']}\nprint('GGA variant:', VARIANT, flush=True)\n"
+    }
+  ],
+  "public": true
+}

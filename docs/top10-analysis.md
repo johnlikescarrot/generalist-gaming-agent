@@ -245,8 +245,8 @@ delta is attributable.
 |---:|---|---|---|---|---|
 | 1 | `v1_coach_memory_turn_cadence` | #2 (0.415) | journal 44k→60k, keep 3→4 pairs, `TURN_SETTLE_S` 1.2→0.8, `TURN_SETTLE_MAX_S` 4.0→3.0 | adopt the 0.429 stack's verified settle cadence and give the 64k coach its full window | ±0.01 |
 | 2 | `v2_commit_window_sweep` | v1 | `COMMIT_MAX_S` 1.5→2.5 | 1.5 s was set for a 0.45 s actor slot; with 0.25 s replies the plan can be longer | ±0.01 |
-| 3 | `v3_coach_cadence_tight` | best of 1–2 | `PLAN_EVERY_S` 15→10, `PLAN_MIN_GAP_S` 6→4, `COACH_THINK` 2000→3000 | more coach turns on the long tail of games where the actor loops | ±0.01 |
-| 4 | `v4_deterministic_actor` | best | coach `temperature=0`, actor fixed 56 tokens, `GRID_OVERLAY` off | kill 0.001–0.01 of variance so the next experiments are readable | ±0.002 |
+| 3 | `v3_coach_cadence` | best of 1–2 | `PLAN_EVERY_S` 15→10, `PLAN_MIN_GAP_S` 6→4, `COACH_THINK` 2000→3000 | more coach turns on the long tail of games where the actor loops | ±0.01 |
+| 4 | `v4_deterministic_actor` | v1 | `ACT_SECONDS` 0.25→0.45, `ACT_MAX_TOKENS` 56→72 | the actor is already greedy (temperature 0.0, top_k 1); its remaining variance is *latency jitter* deciding which grid point a reply lands on, plus ACT lines truncated at 56 tokens becoming unusable replies (=skip). Both are pure loss | ±0.002 |
 | 5 | `v5_genre_perception_agents` | best | add genre-classified scripted controllers in front of the model for {paddle/catcher, lane runner, shooter} | the mechanism that closed 0.138→0.317 on the public board, applied to unseen games | ±0.02 |
 
 Ordering rule: cheapest, lowest-risk knob first; the variance reduction (4) is
