@@ -84,6 +84,15 @@ def main() -> int:
             lines.append(kaggle_cli_ready())
             lines.append("## competition data mount")
             lines.append(sh("ls -la /kaggle/input 2>&1 | head; ls -la /kaggle 2>&1 | head").stdout)
+        elif op == "collect":
+            res = sh("python scripts/kaggle_collect.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN},
+                     cwd=str(ROOT))
+            lines.append("## stdout\n" + res.stdout[-8000:])
+            lines.append("## stderr\n" + res.stderr[-4000:])
+            lines.append(f"## rc={res.returncode}")
+            if TOKEN:
+                home = Path.home() / ".kaggle"
+                home.mkdir(parents=True, exist_ok=True)
         elif op == "shell":
             env = os.environ.copy()
             env["KAGGLE_API_TOKEN"] = TOKEN
