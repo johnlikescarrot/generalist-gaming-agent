@@ -207,7 +207,11 @@ def main() -> int:
         "notebook_bytes": nb_out.stat().st_size,
     }
     (out_dir / "variant.json").write_text(json.dumps(sidecar, indent=2) + "\n")
-    print(f"wrote {nb_out.relative_to(ROOT)} ({nb_out.stat().st_size} bytes)")
+    try:
+        shown = nb_out.relative_to(ROOT)
+    except ValueError:
+        shown = nb_out
+    print(f"wrote {shown} ({nb_out.stat().st_size} bytes)")
     print(f"kernel id: {meta['id']}")
     return 0
 

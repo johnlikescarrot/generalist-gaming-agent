@@ -1,0 +1,71 @@
+{
+  "name": "v3_coach_cadence",
+  "slug": "gga-agent-v3-tighter-coach-cadence",
+  "title": "GGA Agent v3 | Tighter Coach Cadence",
+  "base_ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "base_dir": "research/top10/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "username": "sonnguyen10",
+  "hypothesis": "PLAN_EVERY_S=15 s and PLAN_MIN_GAP_S=6 s starve the coach on games where the actor loops; 10 s / 4 s gives ~50% more coach turns without touching stall detection.",
+  "expected": "one-factor read against v1",
+  "notes": "Credits all upstream authors (kindasomethin, ozertuu, kozykappa, lightningv08, nihilisticneuralnet, dfranzen, huikang, areebbb, dennis6886, dosjannazirbayev, flexonafft).",
+  "patches": [
+    {
+      "name": "coach_journal_64k",
+      "find": "^CONVO_TRIM_AT = 44000",
+      "replace": "CONVO_TRIM_AT = 60000",
+      "expect": 1,
+      "why": "the 64k-context coach can hold ~36% more history before trimming, so plans survive a whole multi-turn level"
+    },
+    {
+      "name": "coach_journal_keep_pairs",
+      "find": "^CONVO_KEEP_PAIRS = 3",
+      "replace": "CONVO_KEEP_PAIRS = 4",
+      "expect": 1,
+      "why": "keep one extra exchange when the trim does fire, so a fresh trim never drops the plan being executed"
+    },
+    {
+      "name": "turn_settle_tighter",
+      "find": "^TURN_SETTLE_S = 1\\.2",
+      "replace": "TURN_SETTLE_S = 0.8",
+      "expect": 1,
+      "why": "0.8 s settle was verified at 0.429; 1.2 s wasted a grid point per turn on the 0.415 set"
+    },
+    {
+      "name": "turn_settle_max_tighter",
+      "find": "^TURN_SETTLE_MAX_S = 4\\.0",
+      "replace": "TURN_SETTLE_MAX_S = 3.0",
+      "expect": 1,
+      "why": "cap the worst-case wait for a still screen at 3 s, matching the verified stack"
+    },
+    {
+      "name": "commit_window_verified",
+      "find": "^COMMIT_MAX_S = 1\\.5",
+      "replace": "COMMIT_MAX_S = 1.5   # verified 0.360 stack value, kept explicit",
+      "expect": 1,
+      "why": "pin the program-commit window so a base update cannot silently change it"
+    },
+    {
+      "name": "plan_every_10",
+      "find": "PLAN_EVERY_S=15\\.0",
+      "replace": "PLAN_EVERY_S=10.0",
+      "expect": 1,
+      "why": "more coach refreshes per 10-minute game"
+    },
+    {
+      "name": "plan_min_gap_4",
+      "find": "PLAN_MIN_GAP_S=6\\.0",
+      "replace": "PLAN_MIN_GAP_S=4.0",
+      "expect": 1,
+      "why": "allow a fast re-plan after a stall / big change without raising the steady rate"
+    }
+  ],
+  "inject": [
+    {
+      "name": "variant_banner",
+      "anchor": "NOTEBOOK_START_TIME = time\\.time\\(\\)",
+      "where": "after",
+      "why": "self-identifying run log",
+      "code": "VARIANT = {'name': 'v3_coach_cadence', 'base': 'v1', 'changes': ['PLAN_EVERY_S=10.0', 'PLAN_MIN_GAP_S=4.0']}\nprint('GGA variant:', VARIANT, flush=True)\n"
+    }
+  ]
+}
