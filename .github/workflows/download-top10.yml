@@ -2,12 +2,6 @@ name: Download and audit top-10 Kaggle notebooks
 
 on:
   workflow_dispatch:
-    inputs:
-      kaggle_api_token:
-        description: Kaggle API token (leave empty if the repository secret is set)
-        required: false
-        default: ""
-        type: string
 
 permissions:
   contents: write
@@ -17,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       PYTHONUNBUFFERED: "1"
     steps:
       - name: Check out repository
@@ -34,19 +28,38 @@ jobs:
 
       - name: Download top 10 code entries, outputs, and logs
         run: |
+          set -o pipefail
           if [ -z "$KAGGLE_API_TOKEN" ]; then
-            echo "::error::KAGGLE_API_TOKEN missing; set the repository secret or pass the dispatch input"
+            echo "::error::KAGGLE_API_TOKEN missing; set the repository secret"
             exit 1
           fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
+          mkdir -p research/analysis
+          RC=0
           python scripts/download_top10.py \
             --out research/top10 \
-            --analysis research/analysis
+            --analysis research/analysis 2>&1 | tee research/download.log || RC=$?
+          sed "s/${KAGGLE_API_TOKEN}/[REDACTED]/g" research/download.log > research/download.redacted.log
+          mv research/download.redacted.log research/download.log
+          tail -80 research/download.log
+          exit "$RC"
+
+      - name: Preserve download diagnostics
+        if: always()
+        run: |
+          mkdir -p research/analysis
+          if [ -f research/download.log ]; then
+            cp research/download.log research/analysis/download.log
+          fi
 
       - name: Publish audit summary
         if: always()
         run: |
           if [ -f research/analysis/report.md ]; then
             cat research/analysis/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f research/analysis/download.log ]; then
+            tail -80 research/analysis/download.log >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Upload complete research artifact

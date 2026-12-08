@@ -151,8 +151,12 @@ def fetch_public_score(ref: str, session: requests.Session | None = None) -> dic
             session.close()
 
 
-def retry_call(func, attempts: int = 4, base_delay: float = 2.0, **kwargs):
-    """Retry transient API failures without leaking authentication headers."""
+def retry_call(func, attempts: int = 5, base_delay: float = 2.0, **kwargs):
+    """Retry transient API failures, including Kaggle's rate limiting.
+
+    A ``Retry-After`` header is honored when available.  Failed calls are
+    spaced out so a runner's repeated probes do not look like a scrape.
+    """
     last: Exception | None = None
     for attempt in range(attempts):
         try:
@@ -161,7 +165,18 @@ def retry_call(func, attempts: int = 4, base_delay: float = 2.0, **kwargs):
             last = exc
             if attempt + 1 >= attempts:
                 break
-            time.sleep(base_delay * (2**attempt))
+            response = getattr(exc, "response", None)
+            delay = base_delay * (2**attempt)
+            if response is not None:
+                retry_after = response.headers.get("Retry-After")
+                if retry_after:
+                    try:
+                        delay = max(delay, float(retry_after))
+                    except ValueError:
+                        pass
+                if response.status_code not in {408, 409, 425, 429} and response.status_code < 500:
+                    break
+            time.sleep(delay)
     assert last is not None
     raise last
 

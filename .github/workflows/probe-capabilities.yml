@@ -1,0 +1,64 @@
+name: Probe Kaggle token capabilities
+
+# Records, in reports/capabilities.md, exactly which Kaggle REST endpoints this
+# token may call. Kaggle log downloads are not reachable from the dev sandbox,
+# so a committed report is the only way to see why a push/submit was refused.
+on:
+  workflow_dispatch:
+    inputs:
+      push_test:
+        description: 'Also try a throwaway private kernel push (proves write access)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: python -m pip install --disable-pip-version-check requests
+
+      - name: Probe
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          PUSH_TEST: ${{ inputs.push_test }}
+        run: |
+          set -uo pipefail
+          if [ -z "${KAGGLE_API_TOKEN:-}" ]; then
+            mkdir -p reports
+            echo "KAGGLE_API_TOKEN secret is not configured" > reports/capabilities.md
+          elif [ "${PUSH_TEST}" = "true" ]; then
+            python scripts/probe_capabilities.py --push-test || true
+          else
+            python scripts/probe_capabilities.py || true
+          fi
+
+      - name: Commit report
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  'gga-research-bot'
+          git config user.email 'gga-research-bot@users.noreply.github.com'
+          git add -A reports 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+          else
+            git commit -m "Probe Kaggle token capabilities (run ${{ github.run_id }})"
+            for i in 1 2 3; do
+              if git push origin HEAD:${{ github.ref_name }}; then break; fi
+              sleep 5
+              git pull --rebase --no-edit origin ${{ github.ref_name }} || true
+            done
+          fi

@@ -36,6 +36,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kaggle_client import run as paced_run  # noqa: E402
+
 COMPETITION = "generalist-gaming-agent"
 ROOT = Path(__file__).resolve().parents[1]
 SUB_DIR = ROOT / "submissions"
@@ -65,16 +68,10 @@ def write_credentials() -> None:
         (cfg / "kaggle.json").chmod(0o600)
 
 
-def run(args: list[str], check: bool = False, timeout: int = 600) -> tuple[int, str]:
-    log(f"$ {' '.join(args)}")
-    try:
-        proc = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                              text=True, errors="replace", timeout=timeout, check=False)
-        out = proc.stdout or ""
-        code = proc.returncode
-    except subprocess.TimeoutExpired:
-        out, code = f"TIMEOUT after {timeout}s", 124
-    log(out)
+def run(args: list[str], check: bool = False, timeout: int = 600,
+        wait_before: bool = True) -> tuple[int, str]:
+    """Paced Kaggle CLI call with 429 backoff (scripts/kaggle_client.py)."""
+    code, out = paced_run(args, timeout=timeout, wait_before=wait_before)
     if check and code:
         raise SystemExit(f"command failed ({code}): {' '.join(args)}")
     return code, out
@@ -93,7 +90,7 @@ def save_json(path: Path, data) -> None:
 
 
 # --------------------------------------------------------------------------- push
-def default_metadata(ref: str, code_file: str, title: str) -> dict:
+def default_metadata(ref: str, code_file: str, title: str, sidecar: str | None = None) -> dict:
     meta = {
         "id": ref,
         "title": title,
@@ -109,9 +106,8 @@ def default_metadata(ref: str, code_file: str, title: str) -> dict:
         "kernel_sources": [],
         "model_sources": [],
     }
-    override = os.environ.get("KERNEL_METADATA")
-    if override and Path(override).exists():
-        base = load_json(Path(override), {})
+    if sidecar and Path(sidecar).exists():
+        base = load_json(Path(sidecar), {})
         base.pop("id", None)
         base.pop("code_file", None)
         meta.update(base)
@@ -125,16 +121,63 @@ def default_metadata(ref: str, code_file: str, title: str) -> dict:
     return meta
 
 
+def my_username() -> str | None:
+    for var in ("KAGGLE_USERNAME", "KAGGLE_OWNER"):
+        if os.environ.get(var):
+            return os.environ[var].strip()
+    return None
+
+
+def resolve_kernel_ref() -> str:
+    """Kernel ref to publish: explicit input, else <credential owner>/<slug>."""
+    ref = os.environ.get("KERNEL_REF", "").strip()
+    slug = os.environ.get("KERNEL_SLUG", "").strip()
+    if ref and "/" in ref:
+        return ref
+    owner = my_username()
+    if owner and slug:
+        return f"{owner}/{slug}"
+    if ref:
+        return ref
+    raise SystemExit("cannot resolve kernel ref: set KERNEL_REF or KERNEL_SLUG + KAGGLE_USERNAME")
+
+
+def discover_username() -> str | None:
+    """The account behind the token, from the CLI's own kernel listing."""
+    code, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "1", "--csv"], timeout=120)
+    if code == 0:
+        for line in out.splitlines()[1:]:
+            first = line.split(",")[0].strip()
+            if "/" in first:
+                return first.split("/")[0]
+            if first and not first.lower().startswith("ref"):
+                return first
+    code, out = run(["kaggle", "kernels", "list", "--group", "mine", "--page-size", "1", "--csv"],
+                    timeout=120)
+    if code == 0:
+        for line in out.splitlines()[1:]:
+            first = line.split(",")[0].strip()
+            if "/" in first:
+                return first.split("/")[0]
+    return None
+
+
 def cmd_push() -> int:
-    ref = os.environ["KERNEL_REF"]
+    if not os.environ.get("KAGGLE_USERNAME") and not os.environ.get("KERNEL_REF"):
+        found = discover_username()
+        if found:
+            os.environ["KAGGLE_USERNAME"] = found
+            log(f"credential owner: {found}")
+    ref = resolve_kernel_ref()
     nb = Path(os.environ["NOTEBOOK_PATH"])
     title = os.environ.get("KERNEL_TITLE", "GGA agent")
-    work = ROOT / "build" / "kernel_push"
+    work = ROOT / "build" / f"kernel_push_{re.sub(r'[^A-Za-z0-9]+', '_', nb.name)[:40]}"
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
     shutil.copy2(nb, work / nb.name)
-    meta = default_metadata(ref, nb.name, title)
+    sidecar = os.environ.get("KERNEL_METADATA") or str(nb.parent / "kernel-metadata.json")
+    meta = default_metadata(ref, nb.name, title, sidecar)
     save_json(work / "kernel-metadata.json", meta)
     code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
     match = re.search(r"Kernel version (\d+) successfully pushed", out)
@@ -166,7 +209,7 @@ def kernel_version(ref: str) -> int | None:
 
 
 def cmd_submit() -> int:
-    ref = os.environ["KERNEL_REF"]
+    ref = resolve_kernel_ref()
     max_wait = float(os.environ.get("MAX_WAIT_MINUTES", "150"))
     message = os.environ.get("SUBMIT_MESSAGE", "gga agent")
     ledger = load_json(LEDGER, {})

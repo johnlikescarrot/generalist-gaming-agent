@@ -1,7 +1,17 @@
-__pycache__/
-*.pyc
-top10/
+# Build and Kaggle research scratch space
+build/
+research/
 out/tmp/
-entries/**/output/*.mp4
+artifacts/
+data/
+.kaggle/
+
+# Python and notebook working files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .ipynb_checkpoints/
-artifacts/top10/
+
+# Large generated outputs
+entries/**/output/*.mp4

@@ -7,6 +7,7 @@ Git.  The raw artifact stays under the ignored ``artifacts/`` directory.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import shutil
@@ -134,8 +135,12 @@ def summarize(path: Path, ref: str | None = None, score: float | None = None) ->
                 )
             )
         ),
-        "has_agent_write": bool(re.search(r"%%writefile\s+/kaggle/working/agent\.py", code)),
-        "has_server": "GGAInferenceServer" in code and "server.run()" in code,
+        "has_agent_write": bool(
+            re.search(r"%%writefile\s+/kaggle/working/agent\.py", code)
+            or ("agent.py" in code and "%%writefile" in code)
+            or ("/kaggle/working/agent.py" in code and "write_text" in code)
+        ),
+        "has_server": "GGAInferenceServer" in code and bool(re.search(r"\.run\s*\(", code)),
         "has_internet_install": bool(re.search(r"pip\s+install|https?://", code)),
         "credential_literal": bool(TOKEN_RE.search(code + markdown)),
         "markdown_excerpt": re.sub(r"\s+", " ", markdown)[:1800],
@@ -167,6 +172,46 @@ def select_entries(paths: list[Path], snapshot: list[dict[str, Any]]) -> tuple[l
             selected.append({"ref": ref, "score": expected.get("score"), "missing": True})
     unmatched = [summary for path, summary in zip(paths, summaries) if str(path) not in used]
     return selected, unmatched
+
+
+def write_notebook_diffs(selected: list[dict[str, Any]], output_root: Path) -> list[dict[str, Any]]:
+    """Write compact public-code diffs against the top-scoring notebook."""
+    output_root.mkdir(parents=True, exist_ok=True)
+    usable = [row for row in selected if not row.get("missing")]
+    if not usable:
+        return []
+    baseline = usable[0]
+    baseline_code = code_of(read_json(Path(baseline["path"]), {})).splitlines()
+    index = []
+    for row in usable[1:]:
+        other_code = code_of(read_json(Path(row["path"]), {})).splitlines()
+        lines = list(
+            difflib.unified_diff(
+                baseline_code,
+                other_code,
+                fromfile=baseline["ref"],
+                tofile=row["ref"],
+                n=3,
+                lineterm="",
+            )
+        )
+        truncated = len(lines) > 8000
+        if truncated:
+            lines = lines[:8000] + ["... diff truncated at 8000 lines ..."]
+        path = output_root / f"{int(row['rank']):02d}-{row['ref'].replace('/', '-')}.diff"
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        index.append(
+            {
+                "rank": row["rank"],
+                "ref": row["ref"],
+                "score": row.get("score"),
+                "path": str(path.relative_to(ROOT)),
+                "diff_lines": len(lines),
+                "truncated": truncated,
+            }
+        )
+    write_json(output_root / "index.json", index)
+    return index
 
 
 def render_report(selected: list[dict[str, Any]], unmatched: list[dict[str, Any]], candidate: dict[str, Any]) -> str:
@@ -355,7 +400,10 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
     if not baseline:
         raise RuntimeError("No ranked notebook matched the artifact; cannot build a candidate")
     if not baseline.get("has_agent_write") or not baseline.get("has_server"):
-        raise RuntimeError(f"Selected baseline {baseline['ref']} is not a complete GGA submission notebook")
+        raise RuntimeError(
+            f"Selected baseline {baseline['ref']} is not a complete GGA submission notebook: "
+            f"agent_write={baseline.get('has_agent_write')} server={baseline.get('has_server')}"
+        )
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
@@ -367,13 +415,25 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
     cells.insert(1, code_cell(SETUP_CELL))
 
     patched = 0
+    # Preferred layout: the complete agent source lives in a %%writefile cell.
     for cell in cells:
         if cell.get("cell_type") != "code":
             continue
         text = source(cell)
-        if "%%writefile /kaggle/working/agent.py" in text:
+        if "%%writefile" in text and "/kaggle/working/agent.py" in text:
             cell["source"] = (text.rstrip() + ACTION_GUARD).splitlines(keepends=True)
             patched += 1
+    if patched == 0:
+        # The top public notebook defines Agent in __main__, then writes
+        # ``from __main__ import Agent`` to agent.py in its final server cell.
+        # Wrap the in-memory class immediately before that cell; appending to
+        # the server cell would be too late because run() blocks.
+        for index, cell in enumerate(cells):
+            text = source(cell)
+            if cell.get("cell_type") == "code" and "GGAInferenceServer" in text and re.search(r"\.run\s*\(", text):
+                cells.insert(index, code_cell(ACTION_GUARD))
+                patched = 1
+                break
     if patched != 1:
         raise RuntimeError(f"Expected one agent.py writer cell, found {patched}")
     notebook["cells"] = cells
@@ -391,8 +451,8 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
         "competition_sources": [COMPETITION],
         "dataset_sources": ["dfranzen/pennyroyal-v253"],
         "model_sources": [
-            "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
-            "dfranzen/albucino-qwen3.8-flash-next-drafter",
+            "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+            "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
         ],
         "kernel_sources": ["ozertuu/gga-sglang-cache-builder"],
     }
@@ -435,7 +495,7 @@ def validate_candidate(output_dir: Path) -> None:
     notebook = read_json(notebook_path)
     code = code_of(notebook)
     metadata = read_json(output_dir / "kernel-metadata.json")
-    assert "GGAInferenceServer" in code and "server.run()" in code
+    assert "GGAInferenceServer" in code and re.search(r"\.run\s*\(", code)
     assert "agent.py" in code and ("%%writefile" in code or "write_text" in code)
     assert metadata.get("enable_internet") is False
     assert metadata.get("enable_gpu") is True
@@ -451,6 +511,8 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, default=ROOT / "submissions" / "v2")
     parser.add_argument("--report", type=Path, default=ROOT / "research" / "top10_analysis.md")
     parser.add_argument("--metrics", type=Path, default=ROOT / "research" / "top10_metrics.json")
+    parser.add_argument("--research-only", action="store_true", help="Refresh analysis/diffs without writing the candidate")
+    parser.add_argument("--diff-dir", type=Path, default=ROOT / "research" / "notebook_diffs")
     args = parser.parse_args()
 
     paths = discover(args.input)
@@ -467,10 +529,14 @@ def main() -> int:
         raise SystemExit(f"No .ipynb files found under {args.input}")
     snapshot = read_json(ROOT / "research" / "notebooks.json", [])
     selected, unmatched = select_entries(paths, snapshot)
-    candidate = build_candidate(selected, args.output_dir)
-    validate_candidate(args.output_dir)
+    candidate = None
+    if not args.research_only:
+        candidate = build_candidate(selected, args.output_dir)
+        validate_candidate(args.output_dir)
+    diffs = write_notebook_diffs(selected, args.diff_dir)
+    baseline = candidate["baseline"] if candidate else next((row for row in selected if not row.get("missing")), None)
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text(render_report(selected, unmatched, candidate["baseline"]), encoding="utf-8")
+    args.report.write_text(render_report(selected, unmatched, baseline), encoding="utf-8")
     write_json(
         args.metrics,
         {
@@ -478,11 +544,11 @@ def main() -> int:
             "ranked_entries": selected,
             "unmatched_notebooks": unmatched,
             "candidate": candidate,
+            "diffs": diffs,
         },
     )
     print(f"Analyzed {len(paths)} notebooks; matched {sum(not row.get('missing') for row in selected)}/{len(selected)} ranked refs")
-    print(f"Candidate baseline: {candidate['baseline']['ref']} ({candidate['baseline'].get('score')})")
-    print(f"Wrote {args.report} and {args.output_dir}")
+    print(f"Wrote {args.report}, {args.diff_dir}, and {args.output_dir if candidate else '(candidate unchanged)'}")
     return 0
 
 

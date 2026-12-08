@@ -1,0 +1,960 @@
+{
+  "competition": "generalist-gaming-agent",
+  "downloaded": 10,
+  "generated_at": "2026-12-08T15:14:45.650910+00:00",
+  "kernels": [
+    {
+      "architecture": {
+        "agent_class": 3,
+        "async_coach": 92,
+        "controller_codegen": 52,
+        "motion_frames": 21,
+        "sample_game_ids": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "sequence_actions": 27,
+        "stall_recovery": 105,
+        "step_method": 9,
+        "vlm_actor": 136
+      },
+      "author": "Ertu\u011frul \u00d6zer",
+      "code_cells": 21,
+      "code_lines": 5606,
+      "errors": [],
+      "imports": [
+        "PIL",
+        "__future__",
+        "ast",
+        "base64",
+        "builtins",
+        "collections",
+        "colorsys",
+        "concurrent.futures",
+        "contextlib",
+        "dataclasses",
+        "gga.protocol",
+        "importlib",
+        "io",
+        "json",
+        "kaggle_evaluation.gga.gga_inference_server",
+        "math",
+        "numpy",
+        "o1_actions",
+        "o1_agent",
+        "o1_perception",
+        "os",
+        "pathlib",
+        "random",
+        "re",
+        "solvers.dispatch",
+        "sys",
+        "tarfile",
+        "time",
+        "traceback"
+      ],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-08 00:02:38.287000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 809,
+        "count": 1,
+        "extensions": {
+          ".log": 1
+        },
+        "largest_bytes": 809
+      },
+      "markdown_cells": 13,
+      "model_mentions": [
+        "AutoRound",
+        "DREX_IMAGE_SIDE",
+        "Drex",
+        "DrexPicker",
+        "Gemma",
+        "GemmaAgent",
+        "MTP",
+        "NEXTN",
+        "Pennyroyal",
+        "Qwen3.8-Flash-Next",
+        "QwenAgent",
+        "QwenFN",
+        "SGLANG",
+        "SGLang",
+        "drex-latency",
+        "drex_max.model.DecisionModel",
+        "gemma",
+        "gemma.last_action",
+        "gemma.reset_game",
+        "gemma.step",
+        "mtp",
+        "pennyroyal",
+        "qwen-start",
+        "qwen3",
+        "qwen3-8-flash-next-125b-background-coach",
+        "qwen3-8-flash-next-drafter",
+        "qwen3.8-flash-next-w4a16-autoround",
+        "qwen3_coder",
+        "qwenfn-agent",
+        "sglang"
+      ],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 1,
+      "ref": "ozertuu/gga-agent-0-429",
+      "score_mentions": [
+        0.429,
+        0.429,
+        0.387,
+        0.0,
+        0.429,
+        1.0,
+        0.387,
+        0.8,
+        0.0,
+        0.36,
+        0.36,
+        0.0,
+        0.0,
+        1.0,
+        0.25,
+        0.339,
+        1.0,
+        0.4,
+        0.4,
+        0.0,
+        0.45,
+        0.25,
+        0.327,
+        0.429,
+        0.429,
+        0.138,
+        0.142,
+        0.317,
+        0.294,
+        0.0
+      ],
+      "source": {
+        "bytes": 314486,
+        "count": 2,
+        "extensions": {
+          ".ipynb": 1,
+          ".json": 1
+        },
+        "largest_bytes": 313649
+      },
+      "source_files": [
+        {
+          "bytes": 313649,
+          "code_cells": 21,
+          "markdown_cells": 13,
+          "path": "source/gga-agent-0-429.ipynb",
+          "sha256": "db9f3f0561d5f506b87dc6c257cc3241f180c9913b980fa34e1f8606a985671d"
+        }
+      ],
+      "title": "GGA Agent 0.429+",
+      "tools": {
+        "click": 72,
+        "drag": 18,
+        "hold_keys": 3,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 60,
+        "press_key": 11,
+        "scroll": 18,
+        "sequence": 27,
+        "skip": 37,
+        "wait": 31
+      },
+      "url": "https://www.kaggle.com/code/ozertuu/gga-agent-0-429",
+      "version": 0,
+      "votes": 177
+    },
+    {
+      "architecture": {
+        "agent_class": 3,
+        "async_coach": 88,
+        "controller_codegen": 48,
+        "motion_frames": 17,
+        "sample_game_ids": [
+          "asteroid_capitalist",
+          "blarglike",
+          "cavebots",
+          "off_line"
+        ],
+        "sequence_actions": 27,
+        "stall_recovery": 97,
+        "step_method": 9,
+        "vlm_actor": 135
+      },
+      "author": "Pratham Jain",
+      "code_cells": 21,
+      "code_lines": 5424,
+      "errors": [],
+      "imports": [
+        "PIL",
+        "__future__",
+        "ast",
+        "base64",
+        "builtins",
+        "collections",
+        "colorsys",
+        "concurrent.futures",
+        "contextlib",
+        "dataclasses",
+        "gga.protocol",
+        "importlib",
+        "io",
+        "json",
+        "kaggle_evaluation.gga.gga_inference_server",
+        "math",
+        "numpy",
+        "o1_actions",
+        "o1_agent",
+        "o1_perception",
+        "os",
+        "pathlib",
+        "random",
+        "re",
+        "solvers.dispatch",
+        "sys",
+        "tarfile",
+        "time",
+        "traceback"
+      ],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-05 05:11:03.110000",
+      "log_markers": {
+        "complete": 1,
+        "error": 1,
+        "exception": 1,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 2314,
+        "count": 1,
+        "extensions": {
+          ".log": 1
+        },
+        "largest_bytes": 2314
+      },
+      "markdown_cells": 13,
+      "model_mentions": [
+        "AutoRound",
+        "DREX_IMAGE_SIDE",
+        "Drex",
+        "DrexPicker",
+        "Gemma",
+        "GemmaAgent",
+        "MTP",
+        "NEXTN",
+        "Pennyroyal",
+        "Qwen3.8-Flash-Next",
+        "QwenAgent",
+        "QwenFN",
+        "SGLANG",
+        "SGLang",
+        "drex-latency",
+        "drex_max.model.DecisionModel",
+        "gemma",
+        "gemma.last_action",
+        "gemma.step",
+        "mtp",
+        "pennyroyal",
+        "qwen-start",
+        "qwen3",
+        "qwen3-8-flash-next-125b-background-coach",
+        "qwen3-8-flash-next-drafter",
+        "qwen3.8-flash-next-w4a16-autoround",
+        "qwen3_coder",
+        "qwenfn-agent",
+        "sglang"
+      ],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 2,
+      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "score_mentions": [
+        0.415,
+        0.2,
+        0.36,
+        0.36,
+        0.0,
+        0.0,
+        1.0,
+        0.25,
+        0.339,
+        1.0,
+        0.4,
+        0.4,
+        0.0,
+        0.45,
+        0.25,
+        0.327,
+        0.326,
+        0.326,
+        0.138,
+        0.142,
+        0.317,
+        0.294,
+        0.0,
+        0.01,
+        0.314,
+        0.325,
+        0.138,
+        0.145,
+        0.326,
+        0.318
+      ],
+      "source": {
+        "bytes": 305230,
+        "count": 2,
+        "extensions": {
+          ".ipynb": 1,
+          ".json": 1
+        },
+        "largest_bytes": 304301
+      },
+      "source_files": [
+        {
+          "bytes": 304301,
+          "code_cells": 21,
+          "markdown_cells": 13,
+          "path": "source/gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+          "sha256": "e00020d50c5b33fb96bbc2085ea434b216bda543e5f30d63be383b45e8012d2c"
+        }
+      ],
+      "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "tools": {
+        "click": 72,
+        "drag": 18,
+        "hold_keys": 3,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 58,
+        "press_key": 11,
+        "scroll": 4,
+        "sequence": 27,
+        "skip": 36,
+        "wait": 31
+      },
+      "url": "https://www.kaggle.com/code/kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "version": 0,
+      "votes": 84
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "shoryakumar mishra",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-05 08:51:40.573000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 3,
+      "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "score_mentions": [
+        0.399
+      ],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "GGA rebuild 0.399 credited (kindasomethin)",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "version": 0,
+      "votes": 12
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "dosjan nazirbayev",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-06 04:13:46.760000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 4,
+      "ref": "dosjannazirbayev/notebook47bfca4f36",
+      "score_mentions": [],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "notebook47bfca4f36",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/dosjannazirbayev/notebook47bfca4f36",
+      "version": 0,
+      "votes": 28
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "Igor Zharov",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-08 13:14:49.957000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 5,
+      "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+      "score_mentions": [],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "Qwen, You Have 10 Minutes | GGA",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/flexonafft/qwen-you-have-10-minutes-gga",
+      "version": 0,
+      "votes": 70
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "Pratham Jain",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-02 16:48:11.747000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 6,
+      "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "score_mentions": [
+        0.388
+      ],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "version": 0,
+      "votes": 140
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "goodpjw2008",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-08 13:22:03.887000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 7,
+      "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "score_mentions": [
+        0.388
+      ],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "version": 0,
+      "votes": 1
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "Ertu\u011frul \u00d6zer",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-08 12:46:57.797000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 8,
+      "ref": "ozertuu/gga-sglang-cache-builder",
+      "score_mentions": [],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "GGA SGLang Cache Builder",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/ozertuu/gga-sglang-cache-builder",
+      "version": 0,
+      "votes": 10
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "Areeb Ali",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-08 14:33:45.077000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 9,
+      "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "score_mentions": [
+        0.387
+      ],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "version": 0,
+      "votes": 69
+    },
+    {
+      "architecture": {
+        "agent_class": 0,
+        "async_coach": 0,
+        "controller_codegen": 0,
+        "motion_frames": 0,
+        "sample_game_ids": [],
+        "sequence_actions": 0,
+        "stall_recovery": 0,
+        "step_method": 0,
+        "vlm_actor": 0
+      },
+      "author": "\u5976\u9f99",
+      "code_cells": 0,
+      "code_lines": 0,
+      "errors": [
+        "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+        "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+      ],
+      "imports": [],
+      "kernel_type": "",
+      "language": "",
+      "last_run_time": "2026-12-08 14:04:43.380000",
+      "log_markers": {
+        "complete": 0,
+        "error": 0,
+        "exception": 0,
+        "refused": 0,
+        "timeout": 0,
+        "traceback": 0
+      },
+      "logs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "markdown_cells": 0,
+      "model_mentions": [],
+      "outputs": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "rank": 10,
+      "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "score_mentions": [],
+      "source": {
+        "bytes": 0,
+        "count": 0,
+        "extensions": {},
+        "largest_bytes": 0
+      },
+      "source_files": [],
+      "title": "GGA Agent | Qwen actor and background coach",
+      "tools": {
+        "click": 0,
+        "drag": 0,
+        "hold_keys": 0,
+        "key_down": 0,
+        "key_up": 0,
+        "move": 0,
+        "press_key": 0,
+        "scroll": 0,
+        "sequence": 0,
+        "skip": 0,
+        "wait": 0
+      },
+      "url": "https://www.kaggle.com/code/dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "version": 0,
+      "votes": 66
+    }
+  ],
+  "requested": 10,
+  "source_url": "https://www.kaggle.com/competitions/generalist-gaming-agent/code?competitionId=165501&sortBy=scoreDescending&excludeNonAccessedDatasources=true"
+}
