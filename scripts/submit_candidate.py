@@ -335,4 +335,15 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except Exception as exc:
+        from kaggle_session import sanitize_error
+
+        message = sanitize_error(exc) + "\n"
+        (ROOT / "research").mkdir(parents=True, exist_ok=True)
+        (ROOT / "research" / "submission_error.txt").write_text(message, encoding="utf-8")
+        print(message, file=__import__("sys").stderr)
+        raise
