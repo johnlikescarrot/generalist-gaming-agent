@@ -53,5 +53,6 @@
       "why": "log the variant identity so run logs are self-identifying",
       "code": "VARIANT = {'name': 'v1_coach_memory_turn_cadence', 'base': 'kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode', 'changes': ['CONVO_TRIM_AT=60000', 'CONVO_KEEP_PAIRS=4', 'TURN_SETTLE_S=0.8', 'TURN_SETTLE_MAX_S=3.0']}\nprint('GGA variant:', VARIANT, flush=True)\n"
     }
-  ]
+  ],
+  "public": true
 }

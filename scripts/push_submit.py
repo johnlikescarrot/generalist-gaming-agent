@@ -107,7 +107,26 @@ def version_from_push(out: str) -> int:
     return int(m.group(1)) if m else 0
 
 
+def version_from_history(kid: str) -> int:
+    """The public API masks currentVersionNumber for every kernel (version=None),
+    so the CLI's own version history is the only reliable source."""
+    for cmd in (["kaggle", "kernels", "history", kid, "--csv"],
+                ["kaggle", "kernels", "history", kid]):
+        rc, out = run(cmd, timeout=240)
+        if rc != 0 or not out.strip():
+            continue
+        nums = [int(n) for n in re.findall(r"\bversion\s*[:=#]?\s*(\d+)", out, re.I)]
+        nums += [int(n) for n in re.findall(r"^\s*(\d+)\s*,", out, re.M)]
+        nums += [int(n) for n in re.findall(r"\bv(\d+)\b", out)]
+        if nums:
+            return max(nums)
+    return 0
+
+
 def version_of(kid: str, user: str) -> int:
+    hist = version_from_history(kid)
+    if hist:
+        return hist
     slug = kid.split("/", 1)[-1]
     probes = [
         ("/kernels/status", {"username": user, "kernelslug": slug}),

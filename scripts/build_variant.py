@@ -169,7 +169,7 @@ def main() -> int:
         "code_file": nb_out.name,
         "language": "python",
         "kernel_type": "notebook",
-        "is_private": True,
+        "is_private": not spec.get("public", False),
         "enable_gpu": True,
         "enable_tpu": False,
         "enable_internet": False,
