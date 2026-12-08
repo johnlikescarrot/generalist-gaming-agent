@@ -1,1 +1,1 @@
-{"op": "submit", "id": "submit-002", "entry": "ozertuu__gga-agent-0-429", "submit_args": ["--push-only", "--push-tries", "8", "--push-wait", "420"]}
+{"op": "submit", "id": "submit-003", "entry": "ozertuu__gga-agent-0-429", "submit_args": ["--push-only", "--push-tries", "10", "--push-wait", "300"]}

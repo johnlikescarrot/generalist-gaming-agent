@@ -136,6 +136,8 @@ def main() -> int:
             lines.append("## build\n" + res.stdout + res.stderr)
             if op == "submit" and res.returncode == 0:
                 extra = " ".join(job.get("submit_args") or [])
+                if job.get("entry"):
+                    os.environ["GGA_ENTRY"] = job["entry"]
                 res2 = sh(f"python -u scripts/run_submission.py {extra}",
                           env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
                 lines.append("## submit\n" + res2.stdout[-8000:] + res2.stderr[-3000:])

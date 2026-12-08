@@ -6,7 +6,10 @@ import sys
 def main() -> int:
     try:
         from kagglesdk.kaggle_http_client import KaggleHttpClient
-        from kagglesdk.models.types.api_get_model_request import ApiGetModelRequest
+        try:
+            from kagglesdk.kernels.types.api_get_kernel_request import ApiGetKernelRequest as _Req
+        except Exception:  # pragma: no cover - version drift
+            _Req = None
         with KaggleHttpClient() as c:
             c._init_session()
             req = c._prepare_request("api.v1.DiagnosticsService", "Hello", ApiGetModelRequest())

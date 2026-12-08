@@ -105,7 +105,8 @@ def main() -> int:
         return 2
     log(f"owner={owner}")
 
-    rc, out = sh(["python", "scripts/build_notebook.py"], 300)
+    entry = os.environ.get("GGA_ENTRY", "").strip()
+    rc, out = sh(["python", "scripts/build_notebook.py"] + (["--entry", entry] if entry else []), 300)
     if rc != 0:
         log("build failed")
         return 3

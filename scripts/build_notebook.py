@@ -55,15 +55,15 @@ def load_entry(entry: str) -> tuple[Path, dict]:
 
 def best_entry() -> str:
     """Highest public score among fully pulled entries."""
-    best, best_score = None, -1.0
+    best, best_score = None, float("-inf")
     for d in sorted(ENTRIES.iterdir()):
         nbs = list(d.glob("*.ipynb"))
         if not nbs:
             continue
         try:
-            score = float((d / "SCORE.txt").read_text().strip() or -1)
+            score = float((d / "SCORE.txt").read_text().strip() or 0)
         except ValueError:
-            score = -1.0
+            score = 0.0
         if score > best_score:
             best, best_score = d.name, score
     if best is None:
