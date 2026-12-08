@@ -7,7 +7,37 @@
     "totalVotes": "177",
     "has_notebook": false,
     "rank": 1,
-    "folder": "01_ozertuu__gga-agent-0-429"
+    "folder": "01_ozertuu__gga-agent-0-429",
+    "kernel_metadata": {
+      "id": "ozertuu/gga-agent-0-429",
+      "id_no": 147459446,
+      "title": "GGA Agent 0.429+",
+      "code_file": "gga-agent-0-429.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+      "machine_shape": "NvidiaRtxPro6000"
+    }
   },
   {
     "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
@@ -17,7 +47,35 @@
     "totalVotes": "Pratham Jain",
     "has_notebook": false,
     "rank": 2,
-    "folder": "02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode"
+    "folder": "02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "kernel_metadata": {
+      "id": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "id_no": 148647810,
+      "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "code_file": "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    }
   },
   {
     "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
@@ -27,7 +85,35 @@
     "totalVotes": "12",
     "has_notebook": false,
     "rank": 3,
-    "folder": "03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin"
+    "folder": "03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin",
+    "kernel_metadata": {
+      "id": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "id_no": 149747993,
+      "title": "GGA rebuild 0.399 credited (kindasomethin)",
+      "code_file": "gga-rebuild-0-399-credited-kindasomethin.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    }
   },
   {
     "ref": "dosjannazirbayev/notebook47bfca4f36",
@@ -37,7 +123,38 @@
     "totalVotes": "28",
     "has_notebook": false,
     "rank": 4,
-    "folder": "04_dosjannazirbayev__notebook47bfca4f36"
+    "folder": "04_dosjannazirbayev__notebook47bfca4f36",
+    "kernel_metadata": {
+      "id": "dosjannazirbayev/notebook47bfca4f36",
+      "id_no": 149013064,
+      "title": "notebook47bfca4f36",
+      "code_file": "notebook47bfca4f36.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253",
+        "carsonrodrigues/py312-portable"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "machine_shape": "NvidiaRtxPro6000"
+    }
   },
   {
     "ref": "flexonafft/qwen-you-have-10-minutes-gga",
@@ -47,7 +164,37 @@
     "totalVotes": "2026-12-08 13:14:49.957000",
     "has_notebook": false,
     "rank": 5,
-    "folder": "05_flexonafft__qwen-you-have-10-minutes-gga"
+    "folder": "05_flexonafft__qwen-you-have-10-minutes-gga",
+    "kernel_metadata": {
+      "id": "flexonafft/qwen-you-have-10-minutes-gga",
+      "id_no": 147410731,
+      "title": "Qwen, You Have 10 Minutes | GGA",
+      "code_file": "qwen-you-have-10-minutes-gga.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    }
   },
   {
     "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
@@ -57,7 +204,35 @@
     "totalVotes": "140",
     "has_notebook": false,
     "rank": 6,
-    "folder": "06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor"
+    "folder": "06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor",
+    "kernel_metadata": {
+      "id": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "id_no": 148647797,
+      "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+      "code_file": "gga-0-388-stateful-thinking-coach-fast-actor.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    }
   },
   {
     "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
