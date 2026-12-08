@@ -1,0 +1,40 @@
+name: gga-05-identity
+on:
+  push:
+    paths: ["triggers/identity.json"]
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: gga-identity, cancel-in-progress: false}
+jobs:
+  ident:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/956d7299-generalist-gaming-agent, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - name: Identify
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          set +e
+          mkdir -p reports intel
+          python ops/probe_identity.py > reports/gga-05-identity.log 2>&1
+          echo "exit=$?" >> reports/gga-05-identity.log
+          cat reports/gga-05-identity.log
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "arena-agent-bot"
+          git config user.email "arena-agent-bot@users.noreply.github.com"
+          git add -A intel reports triggers || true
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "intel: kaggle identity probe [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
+            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
+            sleep 8
+          done
