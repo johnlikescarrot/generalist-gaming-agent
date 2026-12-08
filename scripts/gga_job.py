@@ -309,6 +309,7 @@ def mode_submit(args):
 
 
 MODES = {
+    "collect2": lambda args: {},  # handled by scripts/collect_entries.py
     "doctor": mode_doctor,
     "probe": mode_probe,
     "collect": mode_collect,
