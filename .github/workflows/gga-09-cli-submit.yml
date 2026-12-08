@@ -1,0 +1,50 @@
+name: gga-09-cli-submit
+on:
+  push:
+    paths: ["triggers/clisubmit.json"]
+  workflow_dispatch:
+    inputs:
+      mode: {description: "push | submit | push-submit | list", default: "list", type: string}
+      kernel: {description: "owner/slug to push to", default: "sonnguyen10/generalist-agent-solution", type: string}
+permissions: {contents: write, actions: write}
+concurrency: {group: gga-cli, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/956d7299-generalist-gaming-agent, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install kaggle CLI (with six)
+        run: pip install -q kaggle six requests
+      - name: List my kernels
+        run: |
+          set +e
+          mkdir -p reports intel
+          python ops/probe_mine.py > reports/gga-09-kernels.log 2>&1
+          echo "exit=$?" >> reports/gga-09-kernels.log
+          cat reports/gga-09-kernels.log
+      - name: CLI push + submit
+        env:
+          MODE: ${{ inputs.mode || 'list' }}
+          KERNEL: ${{ inputs.kernel || 'sonnguyen10/generalist-agent-solution' }}
+        run: |
+          set +e
+          python ops/cli_push_submit.py "$MODE" "$KERNEL" > reports/gga-09-cli.log 2>&1
+          echo "exit=$?" >> reports/gga-09-cli.log
+          tail -c 10000 reports/gga-09-cli.log
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "arena-agent-bot"
+          git config user.email "arena-agent-bot@users.noreply.github.com"
+          git add -A reports intel notebook submissions triggers || true
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "kaggle: CLI push/submit [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
+            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
+            sleep 8
+          done
