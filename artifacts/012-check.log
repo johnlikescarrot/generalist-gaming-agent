@@ -1,0 +1,43 @@
+--- find entries
+entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach/output_index.json
+entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach/meta.json
+entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach/log.txt
+entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/output_index.json
+entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/meta.json
+entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/log.txt
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/agent.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/gga-rebuild-0-399-credited-kindasomethin.log
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_pickers.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_agent.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__/o1_agent.cpython-313.pyc
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__/o1_actions.cpython-313.pyc
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__/o1_perception.cpython-313.pyc
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_perception.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_actions.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/submission.parquet
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/scripted_agent.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/__pycache__/agent.cpython-313.pyc
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/blarglike.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/generic.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/asteroid_capitalist.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/__init__.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__/dispatch.cpython-313.pyc
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__/__init__.cpython-313.pyc
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/off_line.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/cavebots.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/dispatch.py
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output_index.json
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/meta.json
+entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/log.txt
+--- git check-ignore
+not ignored
+--- ipynb?
+total 24
+drwxr-xr-x  3 runner runner 4096 Dec  8 15:29 .
+drwxr-xr-x 12 runner runner 4096 Dec  8 15:29 ..
+-rw-r--r--  1 runner runner  810 Dec  8 15:29 log.txt
+-rw-r--r--  1 runner runner  357 Dec  8 15:29 meta.json
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:29 output
+-rw-r--r--  1 runner runner  114 Dec  8 15:29 output_index.json
+--- git add dryrun
+add 'entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/meta.json'
