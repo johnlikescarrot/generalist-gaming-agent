@@ -1,6 +1,23 @@
-# run 48094703223 stage=recon
-date=2026-12-08T15:32:09.344941+00:00
+# run 48095114152 stage=harvest
+date=2026-12-08T15:35:06.829255+00:00
 token_len=37 prefix=KGAT_
+
+
+
+## stage_harvest.log (753B)
+RUN: /usr/bin/python3 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/harvest.py
+leaderboard/view: 429 42
+n submissions: 0
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/harvest.py", line 97, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/harvest.py", line 84, in main
+    entries = scored_entries()
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/harvest.py", line 46, in scored_entries
+    ref = k.get("ref") or f"{k.get('author')}/{k.get('slug')}"
+          ^^^^^
+AttributeError: 'str' object has no attribute 'get'
 
 
 
