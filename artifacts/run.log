@@ -1,19 +1,65 @@
 === RUN ops/push.py me
---- limits: HTTP 429
+--- limits: HTTP 200
 {
- "code": 429,
- "message": "TooManyRequests"
+ "numToday": 0,
+ "numTotal": 0,
+ "numAllowedNow": 5,
+ "limitedByTotal": false
 }
---- mykernels: HTTP 429
-{
- "code": 429,
- "message": "TooManyRequests"
-}
+[429 retry 0] waiting 20s
+[429 retry 1] waiting 32s
+--- mykernels: HTTP 200
+[]
 === EXIT=0 for: ops/push.py me
 === RUN ops/push.py subs
---- subs: HTTP 429
-{
- "code": 429,
- "message": "TooManyRequests"
-}
+--- subs: HTTP 200
+[]
 === EXIT=0 for: ops/push.py subs
+=== RUN ops/push.py notebook entries/01_ozertuu__gga-agent-0-429/notebook.py gga-base-0429 "GGA base 0.429 turn mode v2"
+wrote content/gga-base-0429.ipynb (34 cells) and metadata
+{
+ "id": "johnlikescarrot/gga-base-0429",
+ "title": "GGA base 0.429 turn mode v2",
+ "code_file": "gga-base-0429.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": false,
+ "machine_shape": "nvidiaRtxPro6000",
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "keywords": [
+  "agentic",
+  "games"
+ ],
+ "docker_image_pinning_type": "original",
+ "dataset_sources": [
+  "20134793"
+ ],
+ "model_sources": [
+  "1007009",
+  "1007514"
+ ]
+}
+=== EXIT=0 for: ops/push.py notebook entries/01_ozertuu__gga-agent-0-429/notebook.py gga-base-0429 "GGA base 0.429 turn mode v2"
+=== RUN ops/push.py push gga-base-0429
+--- push: HTTP 200
+{
+ "errorNullable": "Invalid slug: 'gga-base-0429'",
+ "ref": "",
+ "url": "",
+ "versionNumber": 0,
+ "hasVersionNumber": false,
+ "error": "Invalid slug: 'gga-base-0429'",
+ "hasError": true,
+ "invalidTags": [],
+ "invalidDatasetSources": [],
+ "invalidCompetitionSources": [],
+ "invalidKernelSources": [],
+ "invalidModelSources": [],
+ "kernelId": 0
+}
+{"version": null}
+=== EXIT=0 for: ops/push.py push gga-base-0429
