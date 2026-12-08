@@ -1,0 +1,9 @@
+# Local / workflow-generated research bundles
+artifacts/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
