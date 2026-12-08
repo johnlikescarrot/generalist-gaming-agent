@@ -42,7 +42,7 @@ jobs:
           chmod 600 ~/.kaggle/kaggle.json
           kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -5 | tee .gga/logs/submissions_before.txt
       - name: Push / poll / submit
-        if: ${{ vars.MODE != 'task' }}
+        if: ${{ vars.MODE != 'task' && vars.MODE != 'probe' }}
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: sonnguyen10
@@ -50,6 +50,7 @@ jobs:
         run: |
           python3 scripts/pipeline.py 2>&1 | tee .gga/logs/pipeline.log || echo "PIPELINE_EXIT=$?"
       - name: Run task commands (.gga/task.json)
+        if: ${{ vars.MODE == 'task' || vars.MODE == 'probe' }}
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: sonnguyen10
