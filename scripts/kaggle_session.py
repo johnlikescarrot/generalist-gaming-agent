@@ -17,13 +17,13 @@ import requests
 from kaggle_utils import KaggleAuthError, require_token, retry_call
 
 
-def _request_json(session: requests.Session, path: str, params: dict[str, Any] | None = None) -> Any:
+def _request_json(session: requests.Session, path: str, params: dict[str, Any] | None = None, *, timeout: int = 20) -> Any:
     def call():
-        response = session.get(f"{API_BASE}{path}", params=params, timeout=45)
+        response = session.get(f"{API_BASE}{path}", params=params, timeout=timeout)
         response.raise_for_status()
         return response.json()
 
-    return retry_call(call, attempts=6)
+    return retry_call(call, attempts=3, base_delay=1.0)
 
 API_BASE = "https://www.kaggle.com/api/v1"
 
