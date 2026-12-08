@@ -2,6 +2,7 @@
 # Runs a pipeline task with full output captured into .ci/run.log so the
 # sandbox (which cannot read Actions logs) can diagnose failures from git.
 set -uo pipefail
+BRANCH="${RESULT_BRANCH:-submit}"
 LOG=".ci/run.log"
 mkdir -p .ci reports
 : > "$LOG"
@@ -34,7 +35,9 @@ echo "running task: $TASK"
 case "$TASK" in
   download) python3 ops/download.py ;;
   probe)    python3 ops/probe.py ;;
-  submit)   python3 ops/submit.py ;;
+  submit)   python3 ops/kaggle_publish.py push && python3 ops/kaggle_publish.py submit ;;
+  push)     python3 ops/kaggle_publish.py push ;;
+  kstatus)  python3 ops/kaggle_publish.py status ;;
   build)    python3 ops/build.py ;;
   doctor)   python3 ops/doctor.py ;;
   analyze)  python3 ops/analyze.py ;;

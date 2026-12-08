@@ -15,7 +15,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: gga-run-${{ github.ref }}
+  # one task at a time across the whole repo: five submission slots a day,
+  # and the API rate limits are account-wide
+  group: gga-tasks
   cancel-in-progress: false
 jobs:
   run:
