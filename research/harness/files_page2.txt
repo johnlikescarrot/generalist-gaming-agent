@@ -1,0 +1,22 @@
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcmvJk8Z_gbvii_069rbNq3dBU0z7-MgYlmedK0h_RILCCz4gPrxE5JX46KvzJ4VVcPGN1CK6ZWW2oZ31n-ckOXK5nNoX6bHfJ94XlDQK8DE7wNMyyJuc-zLeavExsDYDU-TDdG1dmzuxqHtzf5ZW_r5SkDO2qXR8n5Eh9HUgmOUITGrEhRUhrTlfyxEZdzqUiw
+name,size,creationDate
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/explosion.json,1802,2026-11-16 13:38:21.034000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/explosion.png,3588,2026-11-16 13:38:21.027000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/meteors.json,3251,2026-11-16 13:38:21.024000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/meteors.png,10137,2026-11-16 13:38:21.028000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/ships.json,1830,2026-11-16 13:38:21.037000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/ships.png,15149,2026-11-16 13:38:21.087000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/speaker-off.png,569,2026-11-16 13:38:21.187000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/speaker.png,985,2026-11-16 13:38:21.081000
+assets/Action/asteroid-capitalist/web_build/dist/index.html,437,2026-11-16 13:38:21.101000
+assets/Action/asteroid-capitalist/web_build/dist/vendors.js,1358312,2026-11-16 13:38:21.122000
+assets/Adventure/blarglike/web_build/html5game/Blarglike.js,2227194,2026-11-16 13:38:21.165000
+assets/Adventure/blarglike/web_build/html5game/Blarglike_texture_0.png,3692,2026-11-16 13:38:21.091000
+assets/Adventure/blarglike/web_build/html5game/Blarglike_texture_1.png,162614,2026-11-16 13:38:21.106000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF10.png,2761,2026-11-16 13:38:21.116000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF11.png,3475,2026-11-16 13:38:21.099000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF12.png,3526,2026-11-16 13:38:21.110000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF13.png,2470,2026-11-16 13:38:21.105000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF14.png,3662,2026-11-16 13:38:21.114000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF15.png,3491,2026-11-16 13:38:21.104000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF2.png,266,2026-11-16 13:38:21.119000

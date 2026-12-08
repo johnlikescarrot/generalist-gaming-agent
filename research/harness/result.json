@@ -1,23 +1,70 @@
 {
   "competition": "generalist-gaming-agent",
   "harness": {
-    "listing_rc": 0,
-    "api_listing_error": "HTTP Error 404: Not Found",
-    "file_count": 0,
-    "kept": []
+    "kept": [],
+    "errors": [
+      "__init__.py: HTTP Error 404: Not Found",
+      "assets.sha256: HTTP Error 404: Not Found",
+      "dataset_provenance.json: HTTP Error 404: Not Found",
+      "games.json: HTTP Error 404: Not Found",
+      "gga/__init__.py: HTTP Error 404: Not Found",
+      "gga/agent_worker.py: HTTP Error 404: Not Found",
+      "gga/assets.py: HTTP Error 404: Not Found",
+      "gga/browser.py: HTTP Error 404: Not Found",
+      "gga/client.py: HTTP Error 404: Not Found",
+      "gga/game.py: HTTP Error 404: Not Found",
+      "gga/gateway.py: HTTP Error 404: Not Found",
+      "gga/inputs.py: HTTP Error 404: Not Found",
+      "gga/lockstep.py: HTTP Error 404: Not Found",
+      "gga/protocol.py: HTTP Error 404: Not Found",
+      "gga/readers/__init__.py: HTTP Error 404: Not Found",
+      "gga/replay.py: HTTP Error 404: Not Found",
+      "gga/runner.py: HTTP Error 404: Not Found",
+      "gga/scoring.py: HTTP Error 404: Not Found",
+      "gga/spec.py: HTTP Error 404: Not Found",
+      "gga/state.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/README.md: HTTP Error 404: Not Found",
+      "kaggle_evaluation/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/base_gateway.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/contracts.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/gateway_discovery.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/mcp_shim.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/proto_compiler.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/relay.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/serialization.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/telemetry.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/templates.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/gga/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/gga/gga_inference_server.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/gga_gateway.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/README.md: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/gateway_config_template.json: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/standard.py: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper_manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/vk_swiftshader_icd.json: HTTP Error 404: Not Found"
+    ],
+    "count": 500
   },
-  "kernels": {
-    "rows": 100,
-    "columns": [
-      "ref",
-      "title",
-      "author",
-      "lastRunTime",
-      "totalVotes"
-    ]
-  },
-  "models": {
-    "/models/listCompetitionModels": "HTTP Error 404: Not Found",
-    "/models/list": "ok"
+  "starters": [
+    {
+      "ref": "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+      "ok": false,
+      "error": "File is not a zip file"
+    },
+    {
+      "ref": "martynaplomecka/gga-starter-drex-max-decision-model",
+      "ok": false,
+      "error": "File is not a zip file"
+    }
+  ],
+  "api": {
+    "/competitions/list": "ok",
+    "/competitions/view": "HTTP Error 404: Not Found"
   }
 }
