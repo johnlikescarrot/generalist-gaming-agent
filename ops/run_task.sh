@@ -40,6 +40,7 @@ case "$TASK" in
   kstatus)  python3 ops/kaggle_publish.py status ;;
   build)    python3 ops/build.py ;;
   doctor)   python3 ops/doctor.py ;;
+  whoami)   python3 ops/whoami.py ;;
   analyze)  python3 ops/analyze.py ;;
   models)   python3 ops/models.py ;;
   modelinfo) python3 ops/modelinfo.py ;;
