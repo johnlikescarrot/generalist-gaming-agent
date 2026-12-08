@@ -454,6 +454,15 @@ def main() -> int:
     args = parser.parse_args()
 
     paths = discover(args.input)
+    inventory = [
+        {
+            "path": str(path),
+            "bytes": path.stat().st_size,
+            "metadata_id": metadata_id(path),
+        }
+        for path in paths
+    ]
+    write_json(ROOT / "research" / "artifact_inventory.json", {"count": len(paths), "files": inventory})
     if not paths:
         raise SystemExit(f"No .ipynb files found under {args.input}")
     snapshot = read_json(ROOT / "research" / "notebooks.json", [])
