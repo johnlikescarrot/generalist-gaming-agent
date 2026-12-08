@@ -50,7 +50,9 @@ jobs:
           find artifacts/top10-notebooks -type f | head -80
 
       - name: Analyze all entries and build candidate
-        run: python scripts/process_archive.py
+        run: |
+          set -o pipefail
+          python scripts/process_archive.py 2>&1 | tee artifacts/process.log
 
       - name: Validate candidate and tests
         run: |
@@ -58,16 +60,37 @@ jobs:
           PYTHONPATH=scripts python -m unittest discover -s tests -v
 
       - name: Commit derived analysis and candidate
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add research/top10_analysis.md research/top10_metrics.json submissions/v2
+          git add research/top10_analysis.md research/top10_metrics.json research/artifact_inventory.json submissions/v2
           if git diff --cached --quiet; then
             echo "No derived changes to commit"
             exit 0
           fi
           git commit -m "Analyze top-10 Actions artifact and build v2 baseline candidate"
           git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Capture failure diagnostics
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp artifacts/process.log research/process_error.txt
+          git add research/artifact_inventory.json research/process_error.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record top-10 analysis failure diagnostics"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Upload analysis log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-analysis-log-${{ github.run_id }}
+          path: artifacts/process.log
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Open or update pull request
         env:
