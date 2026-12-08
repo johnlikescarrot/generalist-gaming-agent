@@ -1,24 +1,46 @@
-# Submission ledger (organised by score, descending)
+# Submissions (ordered by public score)
 
-| Score | Notebook / kernel | Status |
-|---|---|---|
-| 0.588 | leaderboard #1 (dfranzen, private) | target to beat |
-| 0.429 | ozertuu/gga-agent-0-429 (public best) | reference baseline |
-| 0.415 | kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode | reference |
-| 0.410 | shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin | reference |
-| 0.401 | dosjannazirbayev/notebook47bfca4f36 | reference |
-| 0.392 | flexonafft/qwen-you-have-10-minutes-gga | reference |
-| 0.388 | kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor | reference |
-| 0.388 | goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 | reference |
-| 0.387 | ozertuu/gga-sglang-cache-builder | reference |
-| 0.387 | areebbb/gga-0-387-when-should-an-agent-ignore-its-coach | reference |
-| 0.386 | dennis6886/gga-agent-qwen-actor-and-background-coach | reference |
-| — | submissions/baseline-v1 (parallel session, main) | publish run 48094034820: no Kaggle submission recorded |
-| pending | submissions/v1/gga-improved-v1.ipynb | top-10 synthesis; validated locally, queued for GitHub Actions push + submit; score ~6 h after submit |
-| pending | submissions/v2/gga-high-performance.ipynb | 0.429 baseline + determinism/action guard; fallback candidate |
+Rendered 2026-12-08 17:21 UTC by `scripts/render_ledger.py`.
 
-## PRs merged from this branch
+_No scored submission yet._
 
-#5 pipeline · #7 commit-back · #10 CLI pin · #12 log capture · #15 pipefail fix ·
-#16 kaggle==2.2.5 · #19 429 resilience · #32 paced collection retries ·
-#42 complete top-10 corpus + resumable completion · #44 v1 synthesis + top-10 bundle
+## Awaiting a score
+
+| Submission | Created | Status | Description |
+|---|---|---|---|
+| `59555397` | 2026-12-08 16:11:14.737000 | SubmissionStatus.PENDING | probe: can we submit a public kernel |
+| `59556479` | 2026-12-08 16:35:18.197000 | SubmissionStatus.PENDING | s10 v2: opener/restart guard + proven 0.429 stack |
+
+## Public leaderboard (top 10)
+
+| # | Team | Score |
+|---:|---|---:|
+| 1 | Daniel Franzen | 0.588 |
+| 2 | Majkel | 0.505 |
+| 3 | Elias T.-H. Shieh | 0.494 |
+| 4 | Android | 0.49 |
+| 5 | Keith Tyser | 0.477 |
+| 6 | root | 0.473 |
+| 7 | Zero | 0.448 |
+| 8 | Emre Cirak | 0.446 |
+| 9 | Dries | 0.444 |
+| 10 | Naoism | 0.444 |
+
+Leader: **0.588**. Target: **> 0.588**.
+
+## Pushes from this repository
+
+| Kernel | Version | At | Exit |
+|---|---:|---|---:|
+| `sonnguyen10/gga-agent` | None | 2026-12-08T16:36:57Z | 0 |
+| `sonnguyen10/gga-agent-baseline` | None | 2026-12-08T16:31:40Z | 1 |
+
+## Candidates in this repository
+
+| Order | Directory | Kernel |
+|---:|---|---|
+| 10 | `submissions/baseline-v1/` | `sonnguyen10/gga-agent` |
+| 20 | `submissions/v3-unstick/` | `sonnguyen10/gga-agent-v3-unstick` |
+| 50 | `submissions/v1/` | `` |
+| 50 | `submissions/v1_coach_memory_turn_cadence/` | `sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns` |
+| 50 | `submissions/v2/` | `` |
