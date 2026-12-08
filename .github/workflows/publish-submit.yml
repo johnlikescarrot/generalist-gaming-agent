@@ -60,6 +60,8 @@ jobs:
     timeout-minutes: 359
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      # The token belongs to this Kaggle account; intel/me.json records it.
+      KAGGLE_USERNAME: sonnguyen10
       KERNEL_REF: ${{ inputs.kernel_ref || vars.KAGGLE_KERNEL_REF }}
       KERNEL_SLUG: ${{ inputs.kernel_slug }}
       KERNEL_TITLE: ${{ inputs.kernel_title }}

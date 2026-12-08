@@ -151,7 +151,7 @@ def resolve_kernel_ref() -> str:
     slug = os.environ.get("KERNEL_SLUG", "").strip()
     if ref and "/" in ref:
         return ref
-    owner = my_username()
+    owner = my_username() or load_json(SUB_DIR / "owner.json", {}).get("username")
     if owner and slug:
         return f"{owner}/{slug}"
     if ref:
@@ -165,7 +165,7 @@ def discover_username() -> str | None:
     The workbook exports the resolved owner, so a push and a later submit always
     agree even when Kaggle's listing is rate limited.
     """
-    for path in (SUB_DIR / "owner.json",):
+    for path in (SUB_DIR / "owner.json", ROOT / "intel" / "me.json"):
         data = load_json(path, {})
         if data.get("username"):
             return str(data["username"])
@@ -206,6 +206,12 @@ def cmd_push() -> int:
         shutil.rmtree(work)
     work.mkdir(parents=True)
     shutil.copy2(nb, work / nb.name)
+    # `kernels push` uploads every file in the folder; a sibling metadata file
+    # would be fine, but a sibling README/NOTICE is not, and other notebooks in
+    # the same directory would be published too.
+    for extra in work.glob("*"):
+        if extra.is_file() and extra.suffix not in (".ipynb", ".json"):
+            extra.unlink()
     sidecar = os.environ.get("KERNEL_METADATA") or str(nb.parent / "kernel-metadata.json")
     meta = default_metadata(ref, nb.name, title, sidecar)
     save_json(work / "kernel-metadata.json", meta)
@@ -241,17 +247,27 @@ def cmd_push() -> int:
 
 # ------------------------------------------------------------------------- submit
 def kernel_version(ref: str) -> int | None:
-    """Current version number of a kernel, from the CLI's kernel list."""
-    owner = ref.split("/")[0]
-    code, out = run(["kaggle", "kernels", "list", "--user", owner, "--page-size", "200", "--csv"])
-    if code:
-        return None
-    for line in out.splitlines():
-        if ref in line:
-            nums = [f for f in line.split(",") if f.strip().isdigit()]
-            if nums:
-                return int(nums[-1])
-    return None
+    """Newest version number of our kernel.
+
+    ``kaggle kernels list`` gives refs but not versions, so the version is read
+    from the kernel's own metadata (``kaggle kernels pull -m``), which carries
+    the ``version`` field of the latest run.
+    """
+    tmp = ROOT / "build" / "version_probe"
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    tmp.mkdir(parents=True, exist_ok=True)
+    code, out = run(["kaggle", "kernels", "pull", ref, "-p", str(tmp), "-m"], timeout=300)
+    meta = load_json(tmp / "kernel-metadata.json", {})
+    shutil.rmtree(tmp, ignore_errors=True)
+    for key in ("version", "currentVersionNumber", "current_version_number"):
+        value = meta.get(key)
+        if isinstance(value, int) and value > 0:
+            return value
+    if isinstance(meta.get("version"), str) and meta["version"].isdigit():
+        return int(meta["version"])
+    match = re.search(r"version (\d+)", out or "")
+    return int(match.group(1)) if match else None
 
 
 def cmd_submit() -> int:
