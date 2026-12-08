@@ -23,6 +23,8 @@ jobs:
           set +e
           mkdir -p reports intel
           python ops/probe_identity.py > reports/gga-05-identity.log 2>&1
+          python ops/probe_submissions.py > reports/gga-05-submissions.log 2>&1
+          tail -c 6000 reports/gga-05-submissions.log
           echo "exit=$?" >> reports/gga-05-identity.log
           cat reports/gga-05-identity.log
       - name: Commit
