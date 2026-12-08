@@ -154,6 +154,13 @@ def main() -> int:
                      cwd=str(ROOT))
             lines.append(res.stdout + res.stderr)
             lines.append(f"## rc={res.returncode}")
+        elif op == "full":
+            lines.append("## cli\n" + ensure_cli())
+            args = " ".join(shlex.quote(str(a)) for a in (job.get("args") or []))
+            res = sh(f"python -u scripts/full_run.py {args}",
+                     env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
+            lines.append(res.stdout[-12000:] + res.stderr[-2000:])
+            lines.append(f"## rc={res.returncode}")
         elif op == "rest_probe":
             lines.append("## rest probe\n" + sh("python -u scripts/rest_probe.py",
                                                 env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}).stdout)
