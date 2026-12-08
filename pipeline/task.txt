@@ -1,1 +1,1 @@
-kops
+kops-cli

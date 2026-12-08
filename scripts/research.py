@@ -419,6 +419,10 @@ def main(argv: list[str]) -> int:
         return cmd_whoami()
     if cmd == "submit":
         return cmd_submit(args[0] if args else "")
+    if cmd == "kops-cli":
+        import subprocess
+        return subprocess.run([sys.executable, str(ROOT / "scripts" / "cli_probe.py")],
+                              cwd=ROOT).returncode
     if cmd == "kops":
         if not args:
             import subprocess
