@@ -42,7 +42,9 @@ jobs:
         run: |
           git config user.name gga-bot
           git config user.email gga-bot@users.noreply.github.com
-          git add -f entries reports competition_data submissions analysis
+          for p in entries reports competition_data submissions analysis; do
+            [ -e "$p" ] && git add -f "$p" 2>/dev/null || true
+          done
           git add -f .ci/run.log .ci/rc .ci/task.sh 2>/dev/null || true
           git status --short | head -20
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
