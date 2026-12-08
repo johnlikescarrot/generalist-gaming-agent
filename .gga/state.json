@@ -168,6 +168,19 @@
         "sonnguyen10/gga-arena-ci-selftest": "2026-12-08 15:17:36.413000",
         "sonnguyen10/gga-v1-baseline-0429": "2026-12-08 15:13:37.140000"
       }
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T16:33:10Z",
+      "message": "APEX v1 (reference 0.429 stack + knob overlay)",
+      "events": [],
+      "pre_kernels": {
+        "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns": "2026-12-08 16:06:27.987000",
+        "sonnguyen10/gga-arena-submission": "2026-12-08 15:52:39.237000",
+        "sonnguyen10/gga-arena-ci-selftest": "2026-12-08 15:17:36.413000",
+        "sonnguyen10/gga-v1-baseline-0429": "2026-12-08 15:13:37.140000"
+      }
     }
   ]
 }
