@@ -5,6 +5,9 @@ name: Arena Kaggle pipeline
 # session; this single registration keeps this branch's pipeline alive.)
 
 on:
+  schedule:
+    # continuous submission cadence: every 2 hours at :17
+    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -40,7 +43,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     env:
-      MODE: ${{ inputs.mode }}
+      # scheduled runs (no inputs) default to submit; submit mode self-gates
+      # on pending/quota so an empty slot just no-ops
+      MODE: ${{ inputs.mode || 'submit' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
