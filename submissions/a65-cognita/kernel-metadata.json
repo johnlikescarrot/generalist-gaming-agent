@@ -1,15 +1,17 @@
 {
-  "id": "kaggleuser/gga-a65-cognita",
-  "title": "GGA A65 Cognita",
-  "code_file": "notebook.ipynb",
-  "language": "python",
-  "kernel_type": "notebook",
-  "is_private": true,
-  "enable_gpu": true,
-  "enable_internet": false,
-  "machine_shape": "NvidiaRtxPro6000",
-  "competition_sources": ["generalist-gaming-agent"],
-  "kernel_sources": [],
-  "dataset_sources": [],
-  "model_sources": []
+ "id": "sonnguyen10/gga-a65-cognita",
+ "title": "GGA A65 Cognita",
+ "code_file": "notebook.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": false,
+ "machine_shape": "NvidiaRtxPro6000",
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "kernel_sources": [],
+ "dataset_sources": [],
+ "model_sources": []
 }
