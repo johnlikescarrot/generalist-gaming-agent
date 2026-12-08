@@ -91,4 +91,4 @@ jobs:
           retention-days: 14
       - name: Publish results to branch
         if: always() && env.REQ_ID != ''
-        run: bash scripts/publish.sh
+        run: bash scripts/gga_publish.sh
