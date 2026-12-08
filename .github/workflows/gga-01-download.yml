@@ -3,7 +3,7 @@ name: gga-01-download
 on:
   push:
     paths:
-      - "triggers/01-download.json"
+      - "triggers/download.json"
   workflow_dispatch:
     inputs:
       top_n: {description: "How many entries", default: "10", type: string}

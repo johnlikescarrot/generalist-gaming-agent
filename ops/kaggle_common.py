@@ -61,13 +61,41 @@ def auth_header() -> dict:
     return {}
 
 
-def api_get(path: str, params: dict | None = None, timeout: int = 180) -> bytes:
+RETRY_STATUS = {429, 500, 502, 503, 504}
+_MAX_BACKOFF = float(os.environ.get("GGA_MAX_BACKOFF", "180"))
+
+
+def api_get(path: str, params: dict | None = None, timeout: int = 180, retries: int = 6) -> bytes:
+    """GET with exponential backoff on rate limits / transient errors."""
     url = API + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"Accept": "application/json", **auth_header()})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    delay = 5.0
+    last = None
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, headers={"Accept": "application/json", **auth_header()})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in RETRY_STATUS:
+                raise
+            body = ""
+            try:
+                body = e.read().decode("utf-8", "replace")[:300]
+            except Exception:  # noqa: BLE001
+                pass
+            print(f"  [{e.code}] {path} attempt {attempt + 1}/{retries + 1}; "
+                  f"sleep {delay:.0f}s {body}", flush=True)
+            time.sleep(min(delay, _MAX_BACKOFF))
+            delay *= 2
+        except Exception as e:  # noqa: BLE001
+            last = e
+            print(f"  [err] {path} attempt {attempt + 1}: {e}; sleep {delay:.0f}s", flush=True)
+            time.sleep(min(delay, _MAX_BACKOFF))
+            delay *= 2
+    raise last if isinstance(last, Exception) else RuntimeError(f"failed {path}")
 
 
 def api_json(path: str, params: dict | None = None, timeout: int = 180):
@@ -115,8 +143,20 @@ def run(cmd, timeout=600, cwd=None, quiet=False):
         return 124, str(e)
 
 
-def list_kernels(page_size: int = 50) -> list[dict]:
-    """Top-scoring public notebooks for the competition."""
+def cached_kernels(path: Path) -> list[dict]:
+    try:
+        return json.loads(Path(path).read_text()).get("kernels", [])
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def list_kernels(page_size: int = 50, cache: Path | None = None) -> list[dict]:
+    """Top-scoring public notebooks for the competition (cached on disk)."""
+    if cache is not None:
+        got = cached_kernels(cache)
+        if got:
+            print(f"using cached kernel list ({len(got)} items) from {cache}", flush=True)
+            return got
     attempts = [
         ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending",
                            "page": 1, "page_size": page_size}),
@@ -132,6 +172,9 @@ def list_kernels(page_size: int = 50) -> list[dict]:
                 data.get("kernels") or data.get("items") or data.get("results") or [])
             if items:
                 print(f"kernels/list ok via {params} -> {len(items)} items", flush=True)
+                if cache is not None:
+                    Path(cache).parent.mkdir(parents=True, exist_ok=True)
+                    Path(cache).write_text(json.dumps({"kernels": items}, indent=1))
                 return items
             print(f"kernels/list empty via {params}", file=sys.stderr)
         except Exception as e:  # noqa: BLE001

@@ -173,7 +173,7 @@ def collect_entry(item: dict, out: Path, do_output=True, do_logs=True) -> dict:
     return entry
 
 
-def competition_files() -> list[dict]:
+def competition_files(cache: Path | None = None) -> list[dict]:
     try:
         data = K.api_json("/competitions/list", {"search": K.COMPETITION, "page": 1})
     except Exception:  # noqa: BLE001
@@ -182,6 +182,14 @@ def competition_files() -> list[dict]:
     for c in data or []:
         if c.get("ref", "").endswith(K.COMPETITION):
             cid = c.get("id") or cid
+    if cache is not None and cache.exists():
+        try:
+            got = json.loads(cache.read_text())
+            if isinstance(got, list) and got:
+                print(f"using cached competition file list ({len(got)})", flush=True)
+                return got
+        except Exception:  # noqa: BLE001
+            pass
     out = []
     for path, params in [
         (f"/competitions/data/list/{K.COMPETITION}", None),
@@ -193,6 +201,8 @@ def competition_files() -> list[dict]:
             files = d if isinstance(d, list) else d.get("files") or []
             if files:
                 print(f"file list ok via {path}: {len(files)}", flush=True)
+                if cache is not None:
+                    cache.write_text(json.dumps(files, indent=1))
                 return files
         except Exception as e:  # noqa: BLE001
             print(f"file list fail {path}: {e}", flush=True)
@@ -207,7 +217,7 @@ def download_competition(out: Path) -> dict:
     dest = out / "competition"
     dest.mkdir(parents=True, exist_ok=True)
     info: dict = {}
-    files = competition_files()
+    files = competition_files(out / "competition_files.json")
     info["n_files"] = len(files)
     (out / "competition_files.json").write_text(json.dumps(files, indent=1))
     if not files:
@@ -273,6 +283,7 @@ def main() -> int:
     ap.add_argument("--skip-competition", action="store_true")
     ap.add_argument("--skip-entries", action="store_true")
     ap.add_argument("--only", default="", help="comma separated refs to refresh")
+    ap.add_argument("--refresh", action="store_true", help="re-download entries already stored")
     args = ap.parse_args()
 
     if not K.have_auth():
@@ -282,7 +293,7 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     extra: dict = {}
-    items = K.list_kernels(page_size=max(30, args.top_n * 3))
+    items = K.list_kernels(page_size=max(30, args.top_n * 3), cache=out / "kernels_list.json")
     (out / "kernels_list.json").write_text(json.dumps(items, indent=1))
     extra["listed"] = len(items)
     picks = items[: args.top_n]
@@ -302,6 +313,11 @@ def main() -> int:
     if not args.skip_entries:
         for item in picks:
             ref = K.kernel_ref(item)
+            existing = out / "a" / short_dir(ref) / "notebook.txt"
+            if existing.exists() and not args.refresh:
+                print(f"skip (already have) {ref}", flush=True)
+                by_ref.setdefault(ref, {"ref": ref, "score": K.num(item.get("score"))})
+                continue
             e = dict(item)
             e.setdefault("score", 0)
             try:
