@@ -1,5 +1,9 @@
 {
- "task": "publish",
- "args": {},
- "utc": "2026-12-08T16:36:45Z"
+ "task": "campaign",
+ "args": {
+  "tag": "v3",
+  "message": "arena-v3 V43+V34",
+  "budget_s": "9000"
+ },
+ "utc": "2026-12-08T16:58:57Z"
 }

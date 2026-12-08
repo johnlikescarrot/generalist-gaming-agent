@@ -80,5 +80,48 @@ def main():
     print("wrote", outp, "patches:", sorted(set(applied)))
 
 
+
+
+# ------------------------------------------------------- V34 fast-start/instant-replay guard
+# V34 (dosjannazirbayev, 0.401) notes: "Menu Hijack Fix + on_reload Fix: an instant click replay that ignores
+# MODE: turns wasted the first seconds of live games; cap it".  Our base has exactly that mechanism in
+# _turn_advice (an ACT click with MODE: turns is replayed on every following observation until the next coach
+# reply).  Guard: replay at most TURN_REPLAY_MAX times, never on a screen that keeps moving without input,
+# and never after the turns session has already gone live.
+TURN_ADV_OLD = """        if mode and mode[0].startswith('turn') and ops and mouse and not busy:
+            self.turn_hold, self.turn_ops, self.turn_until = True, ops, None
+            self.turn_t = self.last_elapsed
+"""
+TURN_ADV_NEW = """        if mode and mode[0].startswith('turn') and ops and mouse and not busy:
+            # ARENA V34: the instant replay is capped. A live game (screen moves with no input) or a turns
+            # session that already went live must not keep replaying one click at every observation.
+            live = getattr(self, 'turn_live', 0.0) >= TURN_LIVE_EPS or getattr(self, 'turn_live_frames', 0) > 0
+            if getattr(self, 'turn_replays', 0) < TURN_REPLAY_MAX and not live:
+                self.turn_replays = getattr(self, 'turn_replays', 0) + 1
+                self.turn_hold, self.turn_ops, self.turn_until = True, ops, None
+                self.turn_t = self.last_elapsed
+            else:
+                self.turn_hold, self.turn_ops, self.turn_until = False, None, None
+"""
+TURN_CFG_OLD = "TURN_SETTLE_S = "
+TURN_CFG_NEW = ("TURN_REPLAY_MAX = 6   # ARENA V34: at most this many instant ACT replays per turns session\n"
+                "TURN_SETTLE_S = ")
+
+
+def patch_v34(src):
+    n1 = src.count(TURN_ADV_OLD)
+    if n1 == 0:
+        raise AssertionError("V34 anchor count 0")
+    assert n1 == 1, f"V34 anchor count {n1}"
+    src = src.replace(TURN_ADV_OLD, TURN_ADV_NEW)
+    n2 = src.count(TURN_CFG_OLD)
+    assert n2 == 1, f"V34 config anchor count {n2}"
+    src = src.replace(TURN_CFG_OLD, TURN_CFG_NEW)
+    return src
+
+
+PATCHES["v34"] = patch_v34
+
+
 if __name__ == "__main__":
     main()
