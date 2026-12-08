@@ -175,6 +175,21 @@ def wait(kernel: str, max_min: float) -> str:
     return final
 
 
+def cmd_submit_ref(kernel: str, version: str, msg: str) -> None:
+    """Submit an existing kernel version to the competition (no GPU session required)."""
+    submit(kernel, version, msg)
+    a = api()
+    try:
+        subs = a.competition_submissions(COMP)
+        print("MY_SUBMISSIONS:")
+        for x in subs[:10]:
+            print(" ", getattr(x, "date", ""), getattr(x, "ref", ""), "public=",
+                  getattr(x, "publicScore", ""), "status=", getattr(x, "status", ""),
+                  getattr(x, "url", ""))
+    except Exception as e:
+        print("subs error:", type(e).__name__, str(e)[:200])
+
+
 def cmd_sessions() -> None:
     """List my recent kernels and their run status (to see what occupies GPU sessions)."""
     a = api()
@@ -195,6 +210,8 @@ def main() -> None:
         push(a[0], a[1])
     elif c == "submit":
         submit(a[0], a[1], a[2] if len(a) > 2 else "gga auto")
+    elif c == "submit-ref":
+        cmd_submit_ref(a[0], a[1], a[2] if len(a) > 2 else "gga auto")
     elif c == "sessions":
         cmd_sessions()
     elif c == "pipeline":
