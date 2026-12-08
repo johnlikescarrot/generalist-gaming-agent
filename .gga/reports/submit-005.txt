@@ -1,0 +1,17 @@
+# job submit-005
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+heartbeat HB-submit-005.txt
+## cli
+Kaggle CLI 2.2.5
+## username
+unknown ( # sdk probe failed: NameError("name 'ApiGetModelRequest' is not defined")
+# rest probe 200
+)
+## build
+built notebook/gga_generalist_agent.ipynb from ozertuu__gga-agent-0-429 (35 cells) -> sonnguyen10/gga-generalist-agent
+
+## submit
+/bin/sh: 1: Syntax error: "(" unexpected
+
+## submit rc=2
