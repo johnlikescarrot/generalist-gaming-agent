@@ -27,10 +27,20 @@ jobs:
           kaggle --version
       - name: Identify run
         run: |
-          echo "run=$GITHUB_RUN_ID sha=$(git rev-parse --short HEAD) at=$(date -u +%FT%TZ)" | tee .gga/logs/run.txt
           mkdir -p .gga/logs collection
+          echo "run=$GITHUB_RUN_ID sha=$(git rev-parse --short HEAD) at=$(date -u +%FT%TZ)" | tee .gga/logs/run.txt
       - name: Build notebook
         run: python3 scripts/build_notebook.py 2>&1 | tee .gga/logs/build.log
+      - name: Kaggle credentials
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: sonnguyen10
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p ~/.kaggle
+          python3 -c "import json,os;json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_KEY']},open(os.path.expanduser('~/.kaggle/kaggle.json'),'w'))"
+          chmod 600 ~/.kaggle/kaggle.json
+          kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -5 | tee .gga/logs/submissions_before.txt
       - name: Push / poll / submit
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}

@@ -25,6 +25,20 @@ from pathlib import Path
 
 STATE = Path(".gga/state.json")
 LOG = Path(".gga/logs")
+CFG = Path(".gga/pipeline.json")
+
+
+def write_kaggle_json():
+    """kaggle 1.7 prefers ~/.kaggle/kaggle.json; write it from the env token (never committed)."""
+    user = os.environ.get("KAGGLE_USERNAME", "").strip()
+    key = os.environ.get("KAGGLE_KEY", "").strip()
+    if not (user and key):
+        return
+    home = Path.home() / ".kaggle"
+    home.mkdir(parents=True, exist_ok=True)
+    path = home / "kaggle.json"
+    path.write_text(json.dumps({"username": user, "key": key}))
+    path.chmod(0o600)
 
 
 def now() -> str:
@@ -71,8 +85,7 @@ def kg(args, check=False):
 
 
 def push(kernel):
-    return kg(["kaggle", "kernels", "push", "-p", kernel["dir"],
-               "--accelerator", "NvidiaRtxPro6000"])
+    return kg(["kaggle", "kernels", "push", "-p", kernel["dir"]])
 
 
 def status(ref):
@@ -84,7 +97,8 @@ def status(ref):
 
 
 def main() -> int:
-    cfg = json.loads(Path(".gga/pipeline.json").read_text())
+    write_kaggle_json()
+    cfg = json.loads(CFG.read_text())
     state = load_state()
     for kernel in cfg["kernels"]:
         meta = json.loads((Path(kernel["dir"]) / "kernel-metadata.json").read_text())
