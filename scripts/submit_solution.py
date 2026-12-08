@@ -28,20 +28,34 @@ MARKER = "SOLUTION_READY"
 DESC_PREFIX = "generalist-agent solution v"
 
 
-def run(args, timeout=1200):
-    print("+", " ".join(str(a) for a in args), flush=True)
-    try:
-        p = subprocess.run(
-            [str(a) for a in args],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        print(f"TIMEOUT after {timeout}s: {args}", file=sys.stderr)
-        return None
+def run(args, timeout=1200, retries=7):
+    """Run a command, retrying with capped backoff while Kaggle rate-limits us
+    (the account is shared with many concurrent automation runs)."""
+    import time
+
+    p = None
+    for attempt in range(retries):
+        print("+", " ".join(str(a) for a in args), flush=True)
+        try:
+            p = subprocess.run(
+                [str(a) for a in args],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+            )
+        except subprocess.TimeoutExpired:
+            print(f"TIMEOUT after {timeout}s: {args}", file=sys.stderr)
+            return None
+        blob = (p.stdout or "") + (p.stderr or "")
+        transient = any(t in blob for t in ("429", "Too Many Requests", "rate limited",
+                                            "503", "502", "RemoteDisconnected", "Connection reset"))
+        if p.returncode == 0 or not transient or attempt == retries - 1:
+            break
+        wait = min(30 * (2 ** attempt), 300)
+        print(f"transient failure; backing off {wait}s ({attempt + 1}/{retries})", flush=True)
+        time.sleep(wait)
     if p.returncode != 0:
         print(f"rc={p.returncode}", file=sys.stderr)
         print((p.stdout or "")[-2000:], file=sys.stderr)
@@ -83,6 +97,9 @@ def discover_username() -> str | None:
     env_user = os.environ.get("KAGGLE_USERNAME")
     if env_user:
         checkpoint(f"username from env: {env_user}")
+        save(INTEL_ME := ROOT / "intel" / "me.json",
+             {"username": env_user, "source": "env",
+              "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()})
         return env_user
     # direct API probe (Bearer auth), independent of CLI quirks
     tok = os.environ.get("KAGGLE_API_TOKEN", "").strip()
@@ -102,6 +119,9 @@ def discover_username() -> str | None:
                 m = re.search(r'"ref"\s*:\s*"([^"/]+)/', text)
                 if m:
                     checkpoint(f"username via API probe {path}: {m.group(1)}")
+                    save(ROOT / "intel" / "me.json",
+                         {"username": m.group(1), "source": "api",
+                          "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()})
                     return m.group(1)
             except Exception as exc:  # noqa: BLE001
                 print(f"API probe {path} failed: {exc}", file=sys.stderr)
@@ -116,9 +136,15 @@ def discover_username() -> str | None:
                 ref = k.get("ref") or k.get("kernelRef") or ""
                 if "/" in str(ref):
                     checkpoint(f"username via CLI {cmd[2]}: {ref.split('/')[0]}")
+                    save(ROOT / "intel" / "me.json",
+                         {"username": str(ref).split("/")[0], "source": "cli",
+                          "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()})
                     return str(ref).split("/")[0]
                 if k.get("author"):
                     checkpoint(f"username via CLI author: {k['author']}")
+                    save(ROOT / "intel" / "me.json",
+                         {"username": str(k["author"]), "source": "cli",
+                          "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()})
                     return str(k["author"])
     return None
 
@@ -207,8 +233,11 @@ def main() -> int:
             print(f"could not parse last_result.json: {exc}")
 
     # -------------------------------------------------- poll pending score
-    checkpoint("polling submissions")
-    items = fetch_submissions()
+    last_path_probe = SCORES / "last_result.json"
+    items = []
+    if last_path_probe.exists() or (ROOT / "intel" / "me.json").exists():
+        checkpoint("polling submissions")
+        items = fetch_submissions()
     mine = ours(items)
     latest = mine[0] if mine else None
     latest_score = score_of(latest)
