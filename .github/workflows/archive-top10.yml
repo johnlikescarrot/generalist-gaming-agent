@@ -1,0 +1,78 @@
+name: Archive top 10 GGA notebooks
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: Number of score-ranked code entries to archive
+        required: true
+        default: "10"
+      skip_output:
+        description: Skip output/log downloads (source only)
+        type: boolean
+        default: false
+  schedule:
+    # Refresh the research corpus daily; raw data remains in Actions artifacts.
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gga-kaggle
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Kaggle client
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Verify Kaggle credential
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Add the repository Actions secret KAGGLE_API_TOKEN, then dispatch again."
+            exit 1
+          fi
+          python -c 'import os; assert os.environ["KAGGLE_API_TOKEN"].startswith("KGAT_")'
+
+      - name: Download ranked notebooks, outputs, and logs
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          args=(--output artifacts/top10 --count "${{ inputs.count || '10' }}")
+          if [ "${{ inputs.skip_output }}" = "true" ]; then args+=(--skip-output); fi
+          python scripts/archive_top10.py "${args[@]}"
+
+      - name: Upload raw research archive
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-top10-${{ github.run_id }}
+          path: artifacts/top10
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload compact manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-top10-manifest-${{ github.run_id }}
+          path: |
+            artifacts/top10/manifest.json
+            artifacts/top10/manifest.csv
+          retention-days: 90
+          if-no-files-found: warn

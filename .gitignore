@@ -1,0 +1,15 @@
+# Local credentials and virtual environments
+.arena/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Downloaded competition material and generated notebooks must not be committed.
+artifacts/
+analysis/generated/
+*.log
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
