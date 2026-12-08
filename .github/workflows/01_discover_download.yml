@@ -130,8 +130,9 @@ jobs:
           WAIT: ${{ inputs.wait }}
           VERSION: ${{ inputs.version }}
         run: |
-          set -x
+          set -x -o pipefail
           mkdir -p research/runs
+          exec > >(tee -a research/runs/publish.log) 2>&1
           case "$ACTION" in
             push) if [ "$WAIT" = "true" ]; then python scripts/push_submit.py push "$CANDIDATE" --wait --retries 30; else python scripts/push_submit.py push "$CANDIDATE" --retries 1; fi ;;
             submit) python scripts/push_submit.py submit "$CANDIDATE" --version "${VERSION:-0}" ;;
@@ -158,7 +159,7 @@ jobs:
           git config user.name gga-bot
           git config user.email gga-bot@users.noreply.github.com
           git add -f research/submission_log.jsonl research/my_submissions.json || true
-          find research/runs -type f -size -200k -print0 2>/dev/null | xargs -0 -r git add -f
+          find research/runs -type f -size -400k -print0 2>/dev/null | xargs -0 -r git add -f
           find kernels -name VERSION | xargs -r git add -f
           git commit -q -m "ci: push/submit $CANDIDATE [skip ci]" || true
           git push origin HEAD:${GITHUB_REF_NAME} || true
