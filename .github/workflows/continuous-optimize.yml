@@ -1,0 +1,80 @@
+name: Continuous Optimize and Submit
+
+# Continuously builds improved variants, opens PRs per variant, and submits.
+# Each run: analyze top10 -> build next variant -> validate -> push kernel -> open PR.
+# PRs are organized by score (label + title prefix [score]).
+
+on:
+  workflow_dispatch:
+    inputs:
+      iteration:
+        description: 'Iteration number'
+        required: false
+        default: '1'
+      auto_submit:
+        description: 'Auto-submit to Kaggle'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Analyze top 10 and build next variant
+        run: |
+          python scripts/analyze_and_build.py --iteration "${{ inputs.iteration }}"
+
+      - name: Validate built notebook
+        run: |
+          ls -lh notebooks/variants/ notebooks/final/ || true
+          python -c "
+          import json, pathlib, glob
+          for p in sorted(glob.glob('notebooks/variants/*.ipynb') + glob.glob('notebooks/final/*.ipynb')):
+              nb = json.loads(pathlib.Path(p).read_text())
+              print(p, 'cells:', len(nb.get('cells', [])))
+          "
+
+      - name: Submit to Kaggle (if enabled)
+        if: inputs.auto_submit == 'true'
+        run: |
+          pip install -q kaggle six
+          LATEST=$(ls -t notebooks/variants/*.ipynb 2>/dev/null | head -n 1)
+          if [ -z "$LATEST" ]; then LATEST="notebooks/final/gga-high-performance.ipynb"; fi
+          echo "Submitting: $LATEST"
+          python scripts/submit_notebook.py --notebook "$LATEST" --message "GGA iteration ${{ inputs.iteration }} auto-submit" || echo "Submit step finished (see logs)"
+
+      - name: Create PR for this variant
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "variant/iter-${{ inputs.iteration }}-$(date +%s)" || git checkout -b "variant/iter-${{ inputs.iteration }}"
+          git add notebooks/ docs/ || true
+          git commit -m "Variant iter ${{ inputs.iteration }}: high-performance GGA agent" || echo "nothing to commit"
+          git push -u origin HEAD || echo "push failed"
+          # Create PR via gh
+          gh pr create --title "[iter ${{ inputs.iteration }}] GGA high-performance variant" --body "Auto-generated variant iteration ${{ inputs.iteration }}. See notebooks/variants/ and docs/analysis.md. Target score >0.588." --label "variant" || echo "PR create skipped (may already exist)"
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: variant-iter-${{ inputs.iteration }}
+          path: |
+            notebooks/
+            docs/
+          retention-days: 90

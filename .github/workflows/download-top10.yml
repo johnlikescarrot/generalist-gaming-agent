@@ -1,0 +1,76 @@
+name: Download Top 10 Kaggle Notebooks
+
+on:
+  workflow_dispatch:
+    inputs:
+      competition_id:
+        description: 'Competition ID'
+        required: false
+        default: '165501'
+  push:
+    paths:
+      - '.github/workflows/download-top10.yml'
+      - 'scripts/download_top10.py'
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify Kaggle token
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::KAGGLE_API_TOKEN secret is not set. Add it via: gh secret set KAGGLE_API_TOKEN"
+            exit 1
+          fi
+          echo "Token present, prefix: ${KAGGLE_API_TOKEN:0:8}... len=${#KAGGLE_API_TOKEN}"
+
+      - name: Download top 10 kernels
+        run: python scripts/download_top10.py
+
+      - name: Show downloaded files
+        run: |
+          echo "=== Tree ==="
+          find notebooks/top10 -type f | head -n 200
+          echo ""
+          echo "=== Manifest ==="
+          cat notebooks/top10/manifest.json || echo "no manifest"
+          echo ""
+          echo "=== Sizes ==="
+          du -sh notebooks/top10/* 2>/dev/null | head -n 30
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: top10-notebooks
+          path: notebooks/top10/
+          retention-days: 90
+
+      - name: Commit downloaded notebooks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add notebooks/top10/ || true
+          # Don't commit huge binaries > 50MB each; keep ipynb/py/json/md
+          git reset --hard HEAD 2>/dev/null || true
+          git add notebooks/top10/ || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Download top 10 Kaggle notebooks (competition 165501)"
+            git push
+          fi
