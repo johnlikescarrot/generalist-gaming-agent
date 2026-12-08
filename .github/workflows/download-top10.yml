@@ -41,7 +41,7 @@ jobs:
           set -o pipefail
           EXTRA=""
           if [ "${{ inputs.skip_competition_data }}" = "true" ]; then EXTRA="--skip-competition-data"; fi
-          { kaggle --version; python3 -c "import six, kaggle; print('kaggle import ok')"; curl -s -m 30 -H "Authorization: Bearer $KAGGLE_API_TOKEN" "https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sort_by=scoreDescending&page=1&page_size=2" | head -c 600; echo; } 2>&1 | tee -a download.log
+          { kaggle --version; python3 -c "import six, kaggle; print('kaggle import ok')"; curl -s -m 30 -H "Authorization: Bearer $KAGGLE_API_TOKEN" "https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sort_by=scoreDescending&page=1&page_size=2" -o probe.json || true; head -c 600 probe.json 2>/dev/null; echo; } 2>&1 | tee -a download.log
           python3 scripts/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA 2>&1 | tee -a download.log
       - name: Summary
         if: always()
@@ -59,11 +59,12 @@ jobs:
       - name: Commit downloaded bundle back to branch
         if: always()
         run: |
+          set +e
           if [ ! -f top10/INDEX.md ] && [ ! -f download.log ]; then echo "nothing to commit"; exit 0; fi
-          [ -f download.log ] && git add -f download.log
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f top10
+          [ -f download.log ] && git add -f download.log
+          [ -d top10 ] && git add -f top10
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Download top-10 Kaggle snapshot via GH Actions [skip ci]"
           git push origin HEAD:${{ github.ref_name }}
