@@ -2,7 +2,7 @@
 
 ## Evidence status
 
-The only current public-code snapshot is the preliminary page-level inventory in [`docs/initial-research.md`](docs/initial-research.md) and [`research/notebooks.json`](research/notebooks.json). It is not a cell-by-cell source audit. The latest Actions collection attempt recorded zero notebook rows because the Kaggle CLI import failed on a missing `six` dependency; see `collection/report.json`. The download workflows now install a compatible CLI plus `six`, but they must be rerun with a newly rotated `KAGGLE_API_TOKEN` secret before source-level claims can be made. No Kaggle notebook has been successfully run or scored by this branch.
+The only successful top-code snapshot is the preliminary page-level inventory in [`docs/initial-research.md`](docs/initial-research.md) and [`research/notebooks.json`](research/notebooks.json). It is not a cell-by-cell source audit. The latest Actions collection attempt recorded zero entries: the Kaggle API returned HTTP 429 (rate limit) despite the CLI starting successfully; see `collection/report.json` and `top10/ERROR.txt`. Other recent requests also hit rate limits. Do not keep retrying in a loop. The collection workflows now install the missing Kaggle CLI dependency, but a later run should wait for the limit to clear and use a newly rotated `KAGGLE_API_TOKEN` secret. No top notebook source has been successfully analyzed or Kaggle-scored by this branch.
 
 The ranking snapshot (score shown on the Kaggle code page) is:
 

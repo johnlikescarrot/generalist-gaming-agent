@@ -1,0 +1,35 @@
+Kaggle CLI 2.2.5
+{"code":429,"message":"TooManyRequests"}
+kernels/list {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30} failed: HTTP Error 429: Too Many Requests
+kernels/list {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30, 'excludeNonAccessedDatasources': 'true'} failed: HTTP Error 429: Too Many Requests
+kernels/list {'sort_by': 'scoreDescending', 'page': 1, 'page_size': 50, 'search': 'generalist-gaming-agent'} failed: HTTP Error 429: Too Many Requests
++ kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 30 -v
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 295, in <module>
+    main()
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 229, in main
+    items = list_kernels()
+            ^^^^^^^^^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 73, in list_kernels
+    raise RuntimeError(f"Could not list kernels via API: {last_err}")
+RuntimeError: Could not list kernels via API: HTTP Error 429: Too Many Requests
+
+
+CLI kernels list raw (saved for inspection):
+ 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 295, in <module>
+    main()
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 229, in main
+    items = list_kernels()
+            ^^^^^^^^^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 73, in list_kernels
+    raise RuntimeError(f"Could not list kernels via API: {last_err}")
+RuntimeError: Could not list kernels via API: HTTP Error 429: Too Many Requests
