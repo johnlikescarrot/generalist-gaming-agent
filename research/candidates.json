@@ -1,0 +1,10 @@
+[
+  {
+    "candidate": "v2",
+    "dir": "submissions/v2",
+    "slug": "gga-high-performance-v2",
+    "title": "GGA high performance v2",
+    "priority": 1,
+    "message": "GGA v2: public 0.429 baseline plus deterministic environment and action guard"
+  }
+]
