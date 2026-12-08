@@ -2,3 +2,4 @@ out/tmp/
 __pycache__/
 *.pyc
 entries/**/output/*.mp4
+.ipynb_checkpoints/
