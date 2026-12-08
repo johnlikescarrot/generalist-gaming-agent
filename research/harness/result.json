@@ -1,0 +1,23 @@
+{
+  "competition": "generalist-gaming-agent",
+  "harness": {
+    "listing_rc": 0,
+    "api_listing_error": "HTTP Error 404: Not Found",
+    "file_count": 0,
+    "kept": []
+  },
+  "kernels": {
+    "rows": 100,
+    "columns": [
+      "ref",
+      "title",
+      "author",
+      "lastRunTime",
+      "totalVotes"
+    ]
+  },
+  "models": {
+    "/models/listCompetitionModels": "HTTP Error 404: Not Found",
+    "/models/list": "ok"
+  }
+}

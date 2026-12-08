@@ -1,0 +1,77 @@
++ kaggle competitions files generalist-gaming-agent --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcm9LS9xgjO9egNzKimad6FQuiaqY3NtVy-Lu9dk30yzq1QqlPn7c65P8D9nGmnYjfrvvCywjKTKgD-ZjsBzfwiZigpfaX0mTtuWxCsLaEK9TwSIZCDuJOc7weukEJaQ5NXMzzN8FnMDJo2DEzlMMKpeTWIJ0ArvCAqVsK6jLNEihemPF4zDXQ1OM1cBzJCmsrBpLtItHNBVBA
+name,size,creationDate
+__init__.py,0,2026-11-16 13:38:20.777000
+assets.sha256,7999,2026-11-16 13:38:21.254000
+assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf,34100,2026-11-16 13:38:20.802000
+assets/Action/asteroid-capitalist/web_build/dist/app.js,1371031,2026-11-16 13:38:20.908000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg,15756,2026-11-16 13:38:20.828000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg,6622,2026-11-16 13:38:20.900000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg,14867,2026-11-16 13:38:20.921000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg,7931,2026-11-16 13:38:20.890000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg,9797,2026-11-16 13:38:20.910000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg,78273,2026-11-16 13:38:20.937000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg,1730976,2026-11-16 13:38:21.030000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png,2760,2026-11-16 13:38:21.012000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png,2923,2026-11-16 13:38:21.010000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png,274,2026-11-16 13:38:21.018000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png,278,2026-11-16 13:38:21.025000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png,275,2026-11-16 13:38:21.020000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png,781,2026-11-16 13:38:21.019000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png,565,2026-11-16 13:38:21.034000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png,918,2026-11-16 13:38:21.037000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png,624,2026-11-16 13:38:21.067000
+
+harness files kept: 0 -> []
++ kaggle kernels list --competition generalist-gaming-agent --page-size 200 --csv
+ Vyas,2026-11-29 00:49:48.050000,2
+hieplv/withenvidence,WithEnvidence,Hiệp Lê Văn,2026-12-02 18:42:00.623000,2
+hengck23/random-agent-baseline,random agent baseline,hengck23,2026-11-24 09:39:42.247000,2
+userkd7wc1zo6p/gga-qwen-agent,GGA Qwen Agent,minhduynguyen1505,2026-12-05 15:15:24.257000,1
+astax7890/gga-drex-max,GGA Drex Max,andrew lau,2026-12-05 12:10:08.077000,1
+liuzewen123/gga-coach-actor-0388,gga coach actor 0388,liuzewen123,2026-12-04 13:53:10.797000,1
+vijaikm/gga-v15-deep-eda-and-top-10-headroom,GGA v15 Deep EDA and Top 10 Headroom,zoro-in-action,2026-12-04 13:44:27.870000,1
+vijaikm/gga-v15-failure-forensics-and-post-ops,GGA v15 Failure Forensics and Post Ops,zoro-in-action,2026-12-04 13:44:23.857000,1
+thezetaproject/tether-rsi-garc-agent-v6-refusal-fix,Tether RSI GARC Agent v6 refusal fix,Isaiah Nwukor,2026-11-28 23:35:24.157000,1
+ctogaurav/gga-v11-commit,GGA v11 commit,Gaurav Vyas,2026-12-05 03:23:02.430000,1
+robotoil/generalist-gaming-agent,Generalist Gaming Agent,EricBergman,2026-11-29 11:38:35.957000,1
+thezetaproject/tether-rsi-garc-agent-v7-click-start,Tether RSI GARC Agent v7 click start,Isaiah Nwukor,2026-11-29 00:38:59.003000,1
+xhkbasharat/generalist-gaming-agent-garc-2027,Generalist Gaming Agent – GARC 2027,Sheikh Basharat Akbar,2026-12-05 09:31:44.407000,1
+xerneas/gga-vllm-starter,GGA vLLM starter,Prathamesh Chavan,2026-11-24 17:06:12.033000,1
+foodreels/mahesh-starts,Mahesh starts ,Food Reels,2026-12-05 06:22:01.190000,1
+ctogaurav/gga-cpu-v10-hold-release,GGA CPU v10 hold release,Gaurav Vyas,2026-11-27 12:15:39.853000,1
+chenshiyo/what-builds-0-38-sample-games-and-the-unseen-gap,What Builds 0.38? Sample Games and the Unseen Gap,chenshiyo,2026-12-05 00:25:49.603000,1
+mizeroluckygall/gga-holdout-benchmark-gemma-4-transformers-basel,GGA Holdout Benchmark | Gemma 4 Transformers Basel,Mizero Lucky Gall,2026-11-26 18:03:38.097000,1
+arsen123/browser-game-agent-fast-visual-feedback-on-cpu,Browser Game Agent | Fast Visual Feedback on CPU,Arsen Zakaryan,2026-11-23 23:55:34.360000,1
+kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt,Hybrid Gemma 4 31B Public Solvers V4 Play Prompt,kriptmwan,2026-11-27 14:52:16.963000,1
+rahulchauhan016/gemma-4-31b-real-time-gamer,Gemma-4-31B: Real-Time Gamer ,RAHUL CHAUHAN,2026-11-29 12:46:44.733000,1
+handeakn/2-layer-drex-agent-bandit-rl,2-Layer Drex Agent + Bandit RL ,Hande Akin,2026-12-01 11:39:00.977000,1
+ctogaurav/gga-cpu-v9-tiles-no-model,GGA CPU v9 tiles (no model),Gaurav Vyas,2026-11-27 11:32:08.387000,1
+dariushafshar/gga-game-clock-how-much-game-time-do-you-get,GGA Game Clock: how much game time do you get?,Dariush Afshar,2026-12-02 20:36:35.930000,1
+mizeroluckygall/gga-planner-actor-that-never-stops-to-think,GGA |  Planner/Actor That Never Stops to Think,Mizero Lucky Gall,2026-11-24 14:24:02.747000,1
+ctogaurav/gga-cpu-v15-td2,GGA CPU v15 td2,Gaurav Vyas,2026-11-28 11:19:54.187000,1
+thezetaproject/tether-rsi-garc-agent-v3,Tether RSI GARC Agent v3,Isaiah Nwukor,2026-11-28 11:05:01.940000,1
+
+{
+  "competition": "generalist-gaming-agent",
+  "harness": {
+    "listing_rc": 0,
+    "api_listing_error": "HTTP Error 404: Not Found",
+    "file_count": 0,
+    "kept": []
+  },
+  "kernels": {
+    "rows": 100,
+    "columns": [
+      "ref",
+      "title",
+      "author",
+      "lastRunTime",
+      "totalVotes"
+    ]
+  },
+  "models": {
+    "/models/listCompetitionModels": "HTTP Error 404: Not Found",
+    "/models/list": "ok"
+  }
+}
