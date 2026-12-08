@@ -27,7 +27,7 @@ from pathlib import Path
 
 STATE = Path(".gga/state.json")
 CFG = Path(".gga/pipeline.json")
-RETRY_MINUTES = int(os.environ.get("GGA_QUOTA_RETRY_MINUTES", "150"))
+RETRY_MINUTES = int(os.environ.get("GGA_QUOTA_RETRY_MINUTES", "100"))
 
 
 def now() -> str:
@@ -137,6 +137,11 @@ def main() -> int:
             if rc == 0:
                 version = version_of(out)
                 break
+            if "Cannot exceed" in out or "submission limit" in out.lower():
+                record["final_status"] = "submit-limit"
+                save_state(state)
+                print("daily submission limit reached; stopping", flush=True)
+                return 0
             if "Quota Exceeded" in out or "Maximum batch GPU" in out:
                 if time.time() > deadline:
                     record["final_status"] = "quota"
