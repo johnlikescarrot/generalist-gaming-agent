@@ -1,6 +1,9 @@
-=== RUN ops/cli_push.py submit-ref ozertuu/gga-agent-0-429 1 "s10 v2: opener/restart guard + proven 0.429 stack"
-SUBMIT: {"ref": 59556479}
-MY_SUBMISSIONS:
-  2026-12-08 16:35:18.197000 59556479 public=  status= SubmissionStatus.PENDING /code/ozertuu/gga-agent-0-429?scriptVersionId=374126166
-  2026-12-08 16:11:14.737000 59555397 public=  status= SubmissionStatus.PENDING /code/ozertuu/gga-agent-0-429?scriptVersionId=378721190
-=== EXIT=0 for: ops/cli_push.py submit-ref ozertuu/gga-agent-0-429 1 "s10 v2: opener/restart guard + proven 0.429 stack"
+SKIP # run 20261208T163733184172165
+=== RUN ops/cli_push.py versions ozertuu gga-agent-0-429
+KERNEL: ozertuu/gga-agent-0-429
+    lastRunTime = 2026-12-08T00:02:38.287Z
+    scriptVersionId = None
+    totalVotes = 181
+    language = None
+    kernelType = None
+=== EXIT=0 for: ops/cli_push.py versions ozertuu gga-agent-0-429
