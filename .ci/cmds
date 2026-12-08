@@ -1,2 +1,1 @@
-# run 20261208T163447954430683
-ops/cli_push.py submit entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v2 opener guard 0429"
+ops/cli_push.py submit-ref ozertuu/gga-agent-0-429 1 "s10 v2: opener/restart guard + proven 0.429 stack"
