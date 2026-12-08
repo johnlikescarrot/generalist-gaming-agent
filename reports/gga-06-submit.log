@@ -1,6 +1,5 @@
 user=sonnguyen10 ref=sonnguyen10/gga-agent mode=push-submit
-  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
-push status 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+push status 200 {"errorNullable":"Invalid slug: \u0027gga-agent\u0027","ref":"","url":"","versionNumber":0,"hasVersionNumber":false,"error":"Invalid slug: \u0027gga-agent\u0027","hasError":true,"invalidTags":[],"invalidDatasetSources":[],"invalidCompetitionSources":[],"invalidKernelSources":[],"invalidModelSources":[],"kernelId":0}
   pull probe failed: HTTP Error 403: Forbidden
   pull probe failed: HTTP Error 403: Forbidden
   pull probe failed: HTTP Error 403: Forbidden
@@ -26,12 +25,23 @@ no version to submit
 {
  "ref": "sonnguyen10/gga-agent",
  "mode": "push-submit",
- "at": "2026-12-08T16:39:23Z",
+ "at": "2026-12-08T16:52:57Z",
  "push": {
-  "status": 400,
+  "status": 200,
   "body": {
-   "code": 400,
-   "message": "Invalid value for 'id' in request body"
+   "errorNullable": "Invalid slug: 'gga-agent'",
+   "ref": "",
+   "url": "",
+   "versionNumber": 0,
+   "hasVersionNumber": false,
+   "error": "Invalid slug: 'gga-agent'",
+   "hasError": true,
+   "invalidTags": [],
+   "invalidDatasetSources": [],
+   "invalidCompetitionSources": [],
+   "invalidKernelSources": [],
+   "invalidModelSources": [],
+   "kernelId": 0
   }
  },
  "version": null,

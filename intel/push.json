@@ -1,12 +1,23 @@
 {
  "ref": "sonnguyen10/gga-agent",
  "mode": "push-submit",
- "at": "2026-12-08T16:39:23Z",
+ "at": "2026-12-08T16:52:57Z",
  "push": {
-  "status": 400,
+  "status": 200,
   "body": {
-   "code": 400,
-   "message": "Invalid value for 'id' in request body"
+   "errorNullable": "Invalid slug: 'gga-agent'",
+   "ref": "",
+   "url": "",
+   "versionNumber": 0,
+   "hasVersionNumber": false,
+   "error": "Invalid slug: 'gga-agent'",
+   "hasError": true,
+   "invalidTags": [],
+   "invalidDatasetSources": [],
+   "invalidCompetitionSources": [],
+   "invalidKernelSources": [],
+   "invalidModelSources": [],
+   "kernelId": 0
   }
  },
  "version": null,
