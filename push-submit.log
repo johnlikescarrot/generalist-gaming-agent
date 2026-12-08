@@ -1,0 +1,15 @@
+probe /users/account failed: HTTP Error 404: Not Found
+probe /user/account failed: HTTP Error 404: Not Found
+probe /account failed: HTTP Error 404: Not Found
+probe /users/me failed: HTTP Error 404: Not Found
+probe /kernels/list?mine=true&page=1&page_size=1 failed: HTTP Error 400: Bad Request
++ kaggle kernels list --mine --page-size 5 -v
+
+ref,title,author,lastRunTime,totalVotes
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+
+Could not determine Kaggle username. Pass --username or set KAGGLE_USERNAME.
