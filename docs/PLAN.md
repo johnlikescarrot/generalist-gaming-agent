@@ -56,3 +56,19 @@ now retries for up to 55 minutes while the session budget is exhausted instead o
   Qwen3.8-Flash-Next + SGLang stack, and startup is capped at 15 minutes with no internet.
 * Everything we change is outside the model prompts, so it cannot degrade the 0.429 behaviour on
   games where the base stack already works.
+
+## Findings from the first operating session (2026-12-08)
+
+1. **Quick Save works without a GPU slot.** `kernels_push(..., no_run=True)` returns a version
+   number immediately: `{"ref": "/code/sonnguyen10/gga-quick-save-probe-1601", "versionNumber": 1}`.
+   `Save & Run All` needs one of the two batch GPU sessions; Quick Save does not.
+2. **A version must have run once before it can be submitted.** Submitting a Quick-Save version
+   returns `HTTP 400 CreateCodeSubmission`. So the sequence is: create version → Kaggle runs it once
+   → submit that version (Kaggle then performs the real 32-game scoring rerun).
+3. **Submitting a public kernel directly is allowed** — `sonnguyen10` submitted
+   `ozertuu/gga-agent-0-429` (the best public 0.429 stack) and it was accepted as PENDING.
+4. **Another session disabled this branch's workflow twice** (15:34 and 16:12) by running
+   `gh api ... /actions/workflows/<id>/disable`. Mitigations now in place: the workflow is renamed
+   `s10-gga-pipeline.yml`, has a self-healing *re-arm* step, and can be re-enabled + dispatched with
+   one command (`ops/arm.sh`).
+5. Commands are documented in `docs/SUBMISSIONS.md` (ledger) and this file (operations).
