@@ -81,28 +81,41 @@ def push_with_capacity_retry(work, result, budget_min=90):
     while True:
         attempts += 1
         rc, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
+        # the CLI exits 0 even when the push is rejected: inspect the message
+        rejected = "Kernel push error" in out or "error" in out.lower().splitlines()[-1:]
         result.setdefault("push_attempts", []).append(
-            {"n": attempts, "rc": rc, "tail": out[-400:],
+            {"n": attempts, "rc": rc, "rejected": bool(rejected), "tail": out[-400:],
              "t": time.strftime("%H:%M:%S")})
         Path("results").mkdir(exist_ok=True)
         (Path("results") / f"{result['slug']}-progress.json").write_text(
             json.dumps({k: v for k, v in result.items()
                         if k in ("slug", "id", "push_attempts", "deleted")}, indent=1))
-        if rc == 0:
+        if rc == 0 and not rejected:
             return rc, out
         blocked = "Maximum batch GPU session" in out or "session count" in out
         if not blocked or (time.time() - started) / 60 > budget_min:
-            return rc, out
+            return (rc if rc else 3), out
         waited = (time.time() - started) / 60
-        if waited > 6:      # free a slot from our own leftovers
+        if waited > 4:      # free a slot from our own dead leftovers first
             for ref in own_kernels(os.environ.get("KAGGLE_USERNAME", "")):
+                if ref == result["id"]:
+                    continue
                 r2, st = run(["kaggle", "kernels", "status", ref], timeout=180)
-                if "QUEUED" in st or "RUNNING" in st:
-                    if ref != result["id"]:
-                        log(f"deleting stale kernel to free a GPU slot: {ref}")
-                        run(["kaggle", "kernels", "delete", ref, "-y"], timeout=300)
-                        result.setdefault("deleted", []).append(ref)
-                        break
+                if "ERROR" in st or "CANCEL" in st:
+                    log(f"deleting dead kernel to free a GPU slot: {ref}")
+                    run(["kaggle", "kernels", "delete", ref, "-y"], timeout=300)
+                    result.setdefault("deleted", []).append(ref)
+                    break
+        if waited > 25:     # then long-stalled queued kernels of this account
+            for ref in own_kernels(os.environ.get("KAGGLE_USERNAME", "")):
+                if ref == result["id"]:
+                    continue
+                r2, st = run(["kaggle", "kernels", "status", ref], timeout=180)
+                if "QUEUED" in st:
+                    log(f"deleting long-queued kernel to free a GPU slot: {ref}")
+                    run(["kaggle", "kernels", "delete", ref, "-y"], timeout=300)
+                    result.setdefault("deleted", []).append(ref)
+                    break
         log(f"GPU session limit hit (attempt {attempts}); waiting 120s")
         time.sleep(120)
 

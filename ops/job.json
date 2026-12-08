@@ -1,13 +1,6 @@
 {
-  "action": "session",
-  "notebook": "submissions/v1/notebook.ipynb",
-  "slug": "gga-v1-429-turnmode",
-  "title": "GGA v1 429 TurnMode",
-  "message": "v1: public 0.429 turn-mode stack, clean rebuild",
-  "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
-  "user": "sonnguyen10",
-  "submit": true,
-  "wait_min": 300,
-  "timeout_s": 18000,
-  "n": 13
+  "action": "cancel",
+  "refs": ["sonnguyen10/gga-arena-submission", "sonnguyen10/gga-v1-baseline-0429", "sonnguyen10/gga-arena-ci-selftest"],
+  "n": 14,
+  "note": "free GPU session slots held by other sessions' kernels"
 }
