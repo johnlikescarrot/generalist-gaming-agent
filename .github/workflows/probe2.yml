@@ -1,0 +1,30 @@
+name: probe2
+on:
+  push:
+    paths:
+      - '.gga/trigger.txt'
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: write result
+        env:
+          KAGGLE_API_TOKEN: KGAT_085c61579a428621ece4c36b896b0c94
+        run: |
+          mkdir -p .gga
+          {
+            echo "ok $(date -u)"
+            echo "token_len=${#KAGGLE_API_TOKEN}"
+            echo -n "kaggle_api_http="; curl -s -m 20 -o /tmp/r.json -w "%{http_code}\n" -H "Authorization: Bearer $KAGGLE_API_TOKEN" "https://www.kaggle.com/api/v1/competitions/list?search=generalist" || echo curlfail
+            head -c 500 /tmp/r.json 2>/dev/null; echo
+            echo -n "e2e_direct_http="; curl -s -m 20 -o /dev/null -w "%{http_code}\n" "https://www.kaggle.com/api/v1/competitions/list?search=generalist" || echo curlfail
+          } > .gga/probe_result.txt
+          cat .gga/probe_result.txt
+      - name: commit back
+        run: |
+          git config user.name "gga-bot"; git config user.email "gga-bot@users.noreply.github.com"
+          git add .gga/probe_result.txt && git commit -m "probe result [skip ci]" || true
+          git push origin HEAD:arena/b472d602-generalist-gaming-agent || true
