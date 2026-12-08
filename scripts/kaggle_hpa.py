@@ -153,13 +153,30 @@ def prepare(variant: str) -> Path:
 
 
 # --------------------------------------------------------------------------- kaggle ops
-def push(variant: str) -> int:
+BUSY_MARKERS = ("maximum batch gpu session", "maximum batch", "session count", "too many running",
+                "quota", "429 too many", "internal server error", "504", "service unavailable")
+
+
+def push(variant: str, attempts: int = 18, wait_s: int = 600) -> int:
+    """Push the kernel; retry while the account's GPU session quota is full.
+
+    Kaggle allows 2 concurrent GPU sessions per account (and the same account is
+    used by other work), so a push can be refused until a session frees up.
+    """
     dest = prepare(variant)
-    cp = sh(["kaggle", "kernels", "push", "-p", str(dest)], check=False)
-    print(cp.stdout)
-    print(cp.stderr, file=sys.stderr)
-    if cp.returncode != 0:
-        raise SystemExit("kernels push failed")
+    for attempt in range(1, attempts + 1):
+        cp = sh(["kaggle", "kernels", "push", "-p", str(dest)], check=False)
+        blob = ((cp.stdout or "") + (cp.stderr or ""))
+        print(blob.strip()[-3000:])
+        busy = any(m in blob.lower() for m in BUSY_MARKERS)
+        if cp.returncode == 0 and not busy:
+            break
+        if attempt == attempts:
+            REPORTS.mkdir(exist_ok=True)
+            (REPORTS / f"{variant}_push_failed.txt").write_text(blob[-4000:])
+            raise SystemExit(f"kernels push failed after {attempts} attempts (busy={busy})")
+        print(f"[push] attempt {attempt} busy={busy}; sleeping {wait_s}s", flush=True)
+        time.sleep(wait_s)
     m = re.search(r"[Vv]ersion\s+(\d+)", cp.stdout) or re.search(r"version\s*[:=]\s*(\d+)", cp.stdout)
     version = int(m.group(1)) if m else 0
     REPORTS.mkdir(exist_ok=True)
