@@ -100,6 +100,13 @@ def push_with_retry(directory: Path, max_wait_min: float = 150) -> tuple[bool, s
     return False, "timeout waiting for a free GPU session", events
 
 
+def version_from_push(out: str) -> int:
+    """`kaggle kernels push` prints 'Kernel version N successfully pushed.' -- the
+    only reliable version source; the list API needs a param this token 429s on."""
+    m = re.search(r"Kernel version (\d+) successfully pushed", out)
+    return int(m.group(1)) if m else 0
+
+
 def version_of(kid: str, user: str) -> int:
     slug = kid.split("/", 1)[-1]
     probes = [
@@ -196,6 +203,8 @@ def main() -> int:
     ap.add_argument("--skip-push", action="store_true")
     ap.add_argument("--score-wait-min", type=int, default=0)
     ap.add_argument("--push-wait-min", type=float, default=150)
+    ap.add_argument("--version", type=int, default=0,
+                    help="force the kernel version to submit (skips resolution)")
     args = ap.parse_args()
 
     directory = Path(args.dir)
@@ -222,7 +231,13 @@ def main() -> int:
     ok_run, status = wait_complete(kid, user, args.wait_min)
     result["completed"] = ok_run
     result["status_tail"] = status[-2000:]
-    version = version_of(kid, user)
+    version = args.version or version_from_push(result.get("push_tail") or "")
+    if not version and (directory / "version.txt").exists():
+        version = int((directory / "version.txt").read_text().strip() or 0)
+    if not version:
+        version = version_of(kid, user)
+    if version:
+        (directory / "version.txt").write_text(str(version) + "\n")
     result["version"] = version
     print(f"completed={ok_run} version={version}", flush=True)
 
