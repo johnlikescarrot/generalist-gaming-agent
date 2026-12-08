@@ -1,1 +1,0 @@
-{"id":"022-idleprobe","mode":"shell","shell_cmd":"python3 - <<'P'\nimport json,sys\nsys.path.insert(0,'scripts')\nimport gga_publish as pub\nnb=__import__('pathlib').Path('submissions/v4/gga-v4.ipynb')\nmeta=json.load(open('submissions/v4/kernel-metadata.json'))\ncode,resp=pub.api_push(meta, nb.name, nb.read_bytes())\nprint('SaveKernel ->', code)\nprint(resp[:1200])\nP"}
