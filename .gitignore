@@ -1,33 +1,7 @@
-# Local credentials, environments, and caches
-.arena/
-.venv/
-.cache/
 __pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-
-# Downloaded competition material and generated research stays out of Git.
-artifacts/
-analysis/generated/
+*.pyc
 top10/
-collection/
-entries/
-research/top10/
-research/analysis/
-build/
-out/
-tmp/
-*.log
-download.log
-probe.json
-ERROR.txt
+out/tmp/
 entries/**/output/*.mp4
-
-# Generated evaluation output
-runs/
-*.parquet
-
-# OS/editor noise
-.DS_Store
-.vscode/
-.idea/
+.ipynb_checkpoints/
+artifacts/top10/
