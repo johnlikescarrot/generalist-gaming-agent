@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Probe exactly which Kaggle API operations the KGAT token may perform."""
-import json, os, time, urllib.error, urllib.parse, urllib.request
+"""Probe exactly which Kaggle API operations the KGAT token may perform.
+
+Key question: read-only? can we push kernels? can we submit?
+"""
+import json, os, re, urllib.error, urllib.parse, urllib.request
 
 API = "https://www.kaggle.com/api/v1/"
 H = {"Authorization": f"Bearer {os.environ.get('KAGGLE_API_TOKEN','')}",
@@ -8,52 +11,76 @@ H = {"Authorization": f"Bearer {os.environ.get('KAGGLE_API_TOKEN','')}",
 COMP = "generalist-gaming-agent"
 
 
-def call(method, path, params=None, body=None):
+def call(method, path, params=None, body=None, raw=None, ctype=None):
     u = API + path + (("?" + urllib.parse.urlencode(params)) if params else "")
-    data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(u, headers=H, data=data, method=method)
+    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+    h = dict(H)
+    if ctype:
+        h["Content-Type"] = ctype
+    req = urllib.request.Request(u, headers=h, data=data, method=method)
     try:
         with urllib.request.urlopen(req, timeout=180) as r:
-            return r.status, r.read()[:600]
+            return r.status, r.read()[:900]
     except urllib.error.HTTPError as e:
-        return e.code, e.read()[:600]
+        return e.code, e.read()[:900]
     except Exception as e:
         return -1, str(e).encode()[:300]
 
 
+def show(label, st, body):
+    print(f"\n### {label} -> {st}")
+    print(body.decode("utf-8", "replace")[:700])
+
+
 def main():
-    print("# token permission matrix")
-    probes = [
-        ("GET", "competitions/list", {"search": "generalist"}, None),
-        ("GET", f"competitions/submissions/list/{COMP}", None, None),
-        ("GET", "kernels/list", {"user": "sonnguyen10", "pageSize": 3}, None),
-        ("GET", "kernels/list", {"user": "ozertuu", "pageSize": 3}, None),
-        ("GET", "kernels/output", {"userName": "ozertuu",
-                                   "kernelSlug": "gga-agent-0-429"}, None),
-        ("GET", "datasets/list", {"user": "sonnguyen10", "pageSize": 3}, None),
-        ("GET", "models/list", {"owner": "sonnguyen10", "pageSize": 3}, None),
-    ]
-    for m, p, params, b in probes:
-        st, body = call(m, p, params, b)
-        print(f"\n{m} {p} -> {st}\n{body[:260].decode('utf-8','replace')}")
+    print("# token permission matrix (v2)")
+    # who owns the token? the submissions listing names the user
+    st, body = call("GET", f"competitions/submissions/list/{COMP}")
+    owner = None
+    try:
+        d = json.loads(body)
+        if d:
+            owner = d[0].get("submittedBy")
+    except Exception:
+        pass
+    print("token owner (from submissions):", owner)
 
-    # write probes (no-ops that fail harmlessly)
-    print("\n\n# write probes")
-    st, body = call("POST", "competitions/submissions/submit/165501",
-                    None, {"competitionDataSources": [{"competitionId": 165501}],
-                           "kernelDataSource": "ozertuu/gga-agent-0-429/1",
-                           "submissionMessage": "perm probe"})
-    print("submit ->", st, body[:300].decode("utf-8", "replace"))
-
+    # --- kernel push, script type, correct language field
+    meta = {"id": f"{owner or 'kaggleuser'}/a65-probe-script", "title": "a65 probe script",
+            "code_file": "probe.py", "language": "python", "kernel_type": "script",
+            "is_private": True, "enable_gpu": False, "enable_internet": False,
+            "dataset_sources": [], "competition_sources": [], "kernel_sources": [],
+            "model_sources": []}
     st, body = call("POST", "kernels/push?convertToJson=true", None,
-                    {"metadata": {"id": "sonnguyen10/a65-probe", "title": "a65 probe",
-                                  "code_file": "probe.py", "language": "python",
-                                  "kernel_type": "script", "is_private": True,
-                                  "enable_gpu": False, "enable_internet": False,
-                                  "dataset_sources": [], "competition_sources": [],
-                                  "kernel_sources": [], "model_sources": []},
-                     "files": [{"name": "probe.py", "data": "print('hello')\n"}]})
-    print("kernels/push ->", st, body[:500].decode("utf-8", "replace"))
+                    {"metadata": meta,
+                     "files": [{"name": "probe.py", "data": "print('a65 probe ok')\n"}]})
+    show("kernels/push (script)", st, body)
+    pushed = None
+    try:
+        d = json.loads(body)
+        pushed = (d.get("versionNumber"), d.get("ref") or d.get("kernelId"))
+    except Exception:
+        pass
+    print("pushed:", pushed)
+
+    # --- dataset create? (needs datasets.write)
+    st, body = call("POST", "datasets/create/version/1", None,
+                    {"datasetSlug": "a65-probe", "ownerSlug": owner or "kaggleuser",
+                     "title": "a65 probe", "subtitle": "", "isPrivate": True,
+                     "description": "probe", "files": []})
+    show("datasets/create", st, body)
+
+    # --- submission via kernel id (numeric) instead of ref string
+    if owner:
+        st, body = call("POST", "competitions/submissions/submit/165501", None,
+                        {"competitionDataSources": [{"competitionId": 165501}],
+                         "kernelDataSource": f"{owner}/a65-probe-script/1",
+                         "submissionMessage": "perm probe"})
+        show("submit (script kernel)", st, body)
+
+    # --- messages / other write scopes
+    st, body = call("GET", "competitions/leaderboard/view", {"competitionName": COMP})
+    show("leaderboard/view", st, body)
 
 
 if __name__ == "__main__":
