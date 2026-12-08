@@ -103,14 +103,20 @@ def main() -> int:
         "submissionDescription": message[:500],
         "fileName": "submission.parquet",
     }
-    status, body = call("competitions.CompetitionApiService", "CreateCodeSubmission", payload)
-    print("status", status)
-    print(body[:1200])
+    wait_min = float(cfg.get("wait_minutes") or 0)
+    deadline = time.time() + wait_min * 60
+    while True:
+        status, body = call("competitions.CompetitionApiService", "CreateCodeSubmission", payload)
+        print("status", status, body[:400], flush=True)
+        if status == 200 or "pending submissions" not in body or time.time() > deadline:
+            break
+        print("  slot busy; sleeping 120s", flush=True)
+        time.sleep(120)
     subs = list_submissions()
     print(f"\n{len(subs)} submissions on this team:")
     for s in subs[:12]:
-        print(f"  {s.get('ref')} {s.get('date')} {s.get('status'):10s} "
-              f"public={s.get('publicScore')!r} {s.get('url')}")
+        print("  ", s.get("ref"), s.get("date"), str(s.get("status")),
+              "public=", repr(s.get("publicScore")), s.get("url"))
     (ROOT / "submissions").mkdir(exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (ROOT / "submissions" / f"{stamp}-public.json").write_text(json.dumps(
