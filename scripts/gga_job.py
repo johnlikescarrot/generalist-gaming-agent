@@ -380,6 +380,79 @@ def mode_analyze(args):
     return {}
 
 
+
+def mode_research(args):
+    """Scrape scored notebook list + competition discussion topics into reports/."""
+    import requests
+
+    out = {"scores": [], "topics": []}
+    # 1) scored notebook listing from the code page (several sorts)
+    for sort in ("scoreDescending", "voteCount"):
+        url = (f"https://www.kaggle.com/competitions/{COMP}/code"
+               f"?sortBy={sort}&excludeNonAccessedDatasources=true")
+        try:
+            html = requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0"}).text
+        except Exception as e:  # noqa: BLE001
+            log(f"scrape {sort} failed: {e}")
+            continue
+        # entries look like /code/<user>/<slug> ... "Score: 0.429"
+        for m in re.finditer(r'/code/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)[^"]{0,400}?Score:\s*([0-9.]+)', html, re.S):
+            ref, score = f"{m.group(1)}/{m.group(2)}", m.group(3)
+            if not any(d["ref"] == ref for d in out["scores"]):
+                out["scores"].append({"ref": ref, "score": float(score), "sort": sort})
+        log(f"scraped {sort}: {len(out['scores'])} scored refs so far")
+    out["scores"].sort(key=lambda d: -d["score"])
+
+    # 2) discussion topics
+    try:
+        a = api()
+        topics = a.competition_list_topics(COMP, sort_by="top", page=1)
+        rows = []
+        for t in (topics or [])[:60]:
+            rows.append({
+                "id": getattr(t, "id", None),
+                "title": getattr(t, "title", None),
+                "votes": getattr(t, "total_votes", getattr(t, "votes", None)),
+                "comments": getattr(t, "total_comments", None),
+                "author": str(getattr(t, "author_name", getattr(t, "author", None))),
+            })
+        out["topics"] = rows
+        log(f"topics: {len(rows)}")
+        # first message of every topic that looks like a solution/write-up
+        texts = {}
+        for r in rows:
+            if not r["id"]:
+                continue
+            title = (r["title"] or "").lower()
+            if not any(k in title for k in ("solution", "approach", "how", "write", "gold", "0.5", "0.4", "agent", "explain", "lessons", "top")):
+                continue
+            try:
+                msgs = a.competition_list_topic_messages(COMP, r["id"], page=1)
+                first = (msgs or [None])[0]
+                texts[r["id"]] = {
+                    "title": r["title"],
+                    "text": (getattr(first, "message", "") or "")[:6000] if first else "",
+                }
+            except Exception as e:  # noqa: BLE001
+                texts[r["id"]] = {"title": r["title"], "error": str(e)}
+        out["topic_texts"] = texts
+    except Exception:  # noqa: BLE001
+        out["topics_error"] = traceback.format_exc()
+
+    write_json(OUT / "research.json", out)
+    lines = ["# Research", "", "## Scored public notebooks", ""]
+    for d in out["scores"][:60]:
+        lines.append(f"- {d['score']:.3f} `{d['ref']}`")
+    lines += ["", "## Discussion topics", ""]
+    for t in out["topics"]:
+        lines.append(f"- [{t.get('votes')}] {t.get('title')} (id {t.get('id')})")
+    for tid, t in (out.get("topic_texts") or {}).items():
+        lines += ["", f"### {t.get('title')}", "", (t.get("text") or t.get("error") or "")[:4000]]
+    (REPORTS / "research.md").write_text("\n".join(lines))
+    log("wrote reports/research.md")
+    return {}
+
+
 def mode_push(args):
     """Push notebooks/<name>/ to Kaggle as a kernel; optionally submit a version."""
     p = argparse.ArgumentParser()
@@ -424,6 +497,7 @@ def mode_submit(args):
 
 MODES = {
     "doctor": mode_doctor,
+    "research": mode_research,
     "probe": mode_probe,
     "collect": mode_collect,
     "analyze": mode_analyze,
