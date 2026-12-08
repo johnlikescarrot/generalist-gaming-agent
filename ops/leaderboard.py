@@ -21,7 +21,7 @@ def main() -> int:
         print(body[:800])
         return 1
     d = json.loads(body)
-    entries = d.get("entries") or d.get("leaderboard") or []
+    entries = d.get("submissions") or d.get("entries") or []
     (ROOT / "submissions").mkdir(exist_ok=True)
     (ROOT / "submissions" / "leaderboard.json").write_text(json.dumps(d, indent=1)[:400000])
     lines = ["# Public leaderboard snapshot", "",
