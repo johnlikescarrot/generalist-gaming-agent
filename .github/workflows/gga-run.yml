@@ -10,6 +10,8 @@ on:
   push:
     paths:
       - ".ci/task.json"
+      - "ops/**"
+      - ".github/workflows/gga-run.yml"
 permissions:
   contents: write
 concurrency:
