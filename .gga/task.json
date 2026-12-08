@@ -1,8 +1,10 @@
 {
   "commands": [
-    "echo '=== competition submissions ==='",
-    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -10",
-    "sleep 3; echo '=== statuses ==='",
-    "for r in sonnguyen10/generalist-agent-solution sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-v1-baseline-0429 sonnguyen10/gga-arena-submission; do echo -n \"$r : \"; kaggle kernels status $r 2>&1 | tail -1; sleep 4; done"
+    "echo '=== submissions before ==='",
+    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -8",
+    "echo '=== submit verified public baseline kernel (v21) as a score probe ==='",
+    "sleep 3; kaggle competitions submit -c generalist-gaming-agent -k ozertuu/gga-agent-0-429 -v 21 -f submission.parquet -m 'baseline probe: public ozertuu v21 (0.429 kernel), verifying submission channel' 2>&1 | tail -5",
+    "sleep 5; echo '=== submissions after ==='",
+    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -8"
   ]
 }
