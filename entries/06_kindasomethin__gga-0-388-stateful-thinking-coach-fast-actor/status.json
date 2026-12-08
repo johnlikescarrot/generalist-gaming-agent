@@ -1,0 +1,12 @@
+{
+  "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+  "rank": 6,
+  "steps": {
+    "code_rc": 1,
+    "log_chars": 187,
+    "output_files": []
+  },
+  "files": [
+    "meta.json"
+  ]
+}

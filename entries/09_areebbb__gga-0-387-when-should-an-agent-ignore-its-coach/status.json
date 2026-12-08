@@ -1,0 +1,12 @@
+{
+  "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+  "rank": 9,
+  "steps": {
+    "code_rc": 1,
+    "log_chars": 187,
+    "output_files": []
+  },
+  "files": [
+    "meta.json"
+  ]
+}

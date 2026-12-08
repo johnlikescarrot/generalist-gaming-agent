@@ -1,0 +1,19 @@
+{
+  "ref": "ozertuu/gga-agent-0-429",
+  "rank": 1,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 810,
+    "output_files": [
+      {
+        "file": "output/gga-agent-0-429.log",
+        "mb": 0.001
+      }
+    ]
+  },
+  "files": [
+    "gga-agent-0-429.ipynb",
+    "meta.json",
+    "kernel-metadata.json"
+  ]
+}

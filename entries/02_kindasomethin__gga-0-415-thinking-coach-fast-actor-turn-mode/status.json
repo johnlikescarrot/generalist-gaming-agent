@@ -1,0 +1,14 @@
+{
+  "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "rank": 2,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 187,
+    "output_files": []
+  },
+  "files": [
+    "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+    "meta.json",
+    "kernel-metadata.json"
+  ]
+}

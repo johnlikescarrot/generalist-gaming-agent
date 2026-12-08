@@ -1,0 +1,131 @@
+[
+  {
+    "ref": "ozertuu/gga-agent-0-429",
+    "rank": 1,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 810,
+      "output_files": [
+        {
+          "file": "output/gga-agent-0-429.log",
+          "mb": 0.001
+        }
+      ]
+    },
+    "files": [
+      "gga-agent-0-429.ipynb",
+      "meta.json",
+      "kernel-metadata.json"
+    ]
+  },
+  {
+    "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "rank": 2,
+    "steps": {
+      "code_rc": 0,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+      "meta.json",
+      "kernel-metadata.json"
+    ]
+  },
+  {
+    "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+    "rank": 3,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "dosjannazirbayev/notebook47bfca4f36",
+    "rank": 4,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+    "rank": 5,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+    "rank": 6,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+    "rank": 7,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "ozertuu/gga-sglang-cache-builder",
+    "rank": 8,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+    "rank": 9,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  },
+  {
+    "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+    "rank": 10,
+    "steps": {
+      "code_rc": 1,
+      "log_chars": 187,
+      "output_files": []
+    },
+    "files": [
+      "meta.json"
+    ]
+  }
+]

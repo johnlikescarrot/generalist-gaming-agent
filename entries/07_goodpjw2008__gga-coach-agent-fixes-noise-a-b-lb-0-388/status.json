@@ -1,0 +1,12 @@
+{
+  "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+  "rank": 7,
+  "steps": {
+    "code_rc": 1,
+    "log_chars": 187,
+    "output_files": []
+  },
+  "files": [
+    "meta.json"
+  ]
+}
