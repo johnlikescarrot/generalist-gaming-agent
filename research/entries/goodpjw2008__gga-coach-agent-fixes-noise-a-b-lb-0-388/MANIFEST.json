@@ -1,0 +1,141 @@
+{
+  "rank": 7,
+  "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+  "owner": "goodpjw2008",
+  "slug": "gga-coach-agent-fixes-noise-a-b-lb-0-388",
+  "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+  "author": "goodpjw2008",
+  "votes": 1,
+  "title_score": 0.388,
+  "last_run": "2026-12-08T13:22:03.887Z",
+  "url": "https://www.kaggle.com/code/goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+  "ok": true,
+  "source_ok": true,
+  "output_ok": true,
+  "output_files": [
+    "__pycache__/agent.cpython-313.pyc",
+    "agent.py",
+    "o1/__pycache__/o1_actions.cpython-313.pyc",
+    "o1/__pycache__/o1_agent.cpython-313.pyc",
+    "o1/__pycache__/o1_perception.cpython-313.pyc",
+    "o1/o1_actions.py",
+    "o1/o1_agent.py",
+    "o1/o1_perception.py",
+    "o1/o1_pickers.py",
+    "scripted_agent.py",
+    "solvers/__init__.py",
+    "solvers/__pycache__/__init__.cpython-313.pyc",
+    "solvers/__pycache__/dispatch.cpython-313.pyc",
+    "solvers/asteroid_capitalist.py",
+    "solvers/blarglike.py",
+    "solvers/cavebots.py",
+    "solvers/dispatch.py",
+    "solvers/generic.py",
+    "solvers/off_line.py",
+    "submission.parquet",
+    "gga-coach-agent-fixes-noise-a-b-lb-0-388.log"
+  ],
+  "inputs": [
+    {
+      "name": "agent.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_actions.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_agent.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_perception.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_actions.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_perception.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_pickers.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "scripted_agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "__init__.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "__init__.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "dispatch.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "asteroid_capitalist.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "blarglike.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "cavebots.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "dispatch.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "generic.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "off_line.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "submission.parquet",
+      "size": null,
+      "type": ""
+    }
+  ],
+  "bytes": 963660
+}
