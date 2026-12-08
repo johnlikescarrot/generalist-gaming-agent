@@ -1,7 +1,29 @@
 # Submission ledger (organised by score, descending)
 
-| Score | Notebook / kernel | PR | Status |
-|---|---|---|---|
-| 0.588 | leaderboard #1 (dfranzen, private) | — | target to beat |
-| 0.429 | ozertuu/gga-agent-0-429 (public best) | — | baseline |
-| pending | submissions/v1 (this repo) | TBD | push+submit via GH Actions |
+Competition: [Generalist Gaming Agent](https://www.kaggle.com/competitions/generalist-gaming-agent)
+· account `sonnguyen10` · 5 submissions/day · scores appear ~6 h after a submission.
+
+Reference points: private leaderboard #1 = **0.588** (`dfranzen`), best public notebook
+= **0.429** (`ozertuu/gga-agent-0-429`). The target of > 0.588 is therefore above every
+public entry; see `ANALYSIS.md` §5 for why that gap cannot be closed by recombining
+public notebooks alone.
+
+| # | Score | Notebook | Kernel | Sources | Status |
+|---:|---:|---|---|---|---|
+| 1 | 0.588 | `dfranzen` (leaderboard #1) | private | — | reference to beat |
+| 2 | 0.429 | `ozertuu/gga-agent-0-429` v22 | — | public | best public entry (v1 base) |
+| 3 | 0.401–0.433 | `dosjannazirbayev/notebook47bfca4f36` v33 | — | public | v34 stack (v2 base) |
+| — | pending | `submissions/v1` (public 0.429 stack, `FULL_COMMIT=False`) | `sonnguyen10/gga-v1-429-turnmode` | entry #1 | **queued for push → submit** |
+| — | pending | `submissions/v2` (v34 stack: adaptive coach think, ctl v2, turns v3) | `sonnguyen10/gga-v2-v34` | entry #4 | built, awaits GPU slot |
+
+## Rules the pipeline follows
+
+* One notebook per kernel; each version is pushed, run, then submitted with
+  `kaggle competitions submit -k <ref> -v <version> -f submission.parquet`.
+* `FULL_COMMIT = False` in both notebooks: the commit run builds the environment and
+  starts serving without loading the 125B model, halving the GPU time per version,
+  which matters because the account allows only **2 concurrent GPU sessions**.
+* Every remote action is driven by committing `ops/job.json`; the workflow commits
+  results, logs and the account status back to this branch (the sandbox has no route
+  to kaggle.com and cannot read Actions artifacts).
+* Scores are recorded here as they arrive, sorted descending.

@@ -82,7 +82,12 @@ def push_with_capacity_retry(work, result, budget_min=90):
         attempts += 1
         rc, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
         result.setdefault("push_attempts", []).append(
-            {"n": attempts, "rc": rc, "tail": out[-400:]})
+            {"n": attempts, "rc": rc, "tail": out[-400:],
+             "t": time.strftime("%H:%M:%S")})
+        Path("results").mkdir(exist_ok=True)
+        (Path("results") / f"{result['slug']}-progress.json").write_text(
+            json.dumps({k: v for k, v in result.items()
+                        if k in ("slug", "id", "push_attempts", "deleted")}, indent=1))
         if rc == 0:
             return rc, out
         blocked = "Maximum batch GPU session" in out or "session count" in out
