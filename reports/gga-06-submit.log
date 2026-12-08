@@ -1,37 +1,37 @@
 user=sonnguyen10 ref=sonnguyen10/gga-agent mode=push-submit
-  push HTTP 400 {"code":400,"message":"Request body couldn\u0027t be parsed as JSON"}
-push status 400
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
-  version probe failed: HTTP Error 403: Forbidden
+  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+push status 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
+  pull probe failed: HTTP Error 403: Forbidden
 no version to submit
 {
  "ref": "sonnguyen10/gga-agent",
  "mode": "push-submit",
- "at": "2026-12-08T16:31:50Z",
+ "at": "2026-12-08T16:39:23Z",
  "push": {
   "status": 400,
   "body": {
    "code": 400,
-   "message": "Request body couldn't be parsed as JSON"
+   "message": "Invalid value for 'id' in request body"
   }
  },
  "version": null,

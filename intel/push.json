@@ -1,12 +1,12 @@
 {
  "ref": "sonnguyen10/gga-agent",
  "mode": "push-submit",
- "at": "2026-12-08T16:31:50Z",
+ "at": "2026-12-08T16:39:23Z",
  "push": {
   "status": 400,
   "body": {
    "code": 400,
-   "message": "Request body couldn't be parsed as JSON"
+   "message": "Invalid value for 'id' in request body"
   }
  },
  "version": null,
