@@ -3,8 +3,7 @@
     "ref": "ozertuu/gga-agent-0-429",
     "rank": 1,
     "steps": {
-      "code_rc": 0,
-      "log_chars": 810,
+      "code_rc": "already",
       "output_files": [
         {
           "file": "output/gga-agent-0-429.log",
@@ -14,118 +13,780 @@
     },
     "files": [
       "gga-agent-0-429.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
       "meta.json",
-      "kernel-metadata.json"
+      "status.json"
     ]
   },
   {
     "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
     "rank": 2,
     "steps": {
-      "code_rc": 0,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": "already",
+      "output_files": [
+        {
+          "file": "output/gga-0-415-thinking-coach-fast-actor-turn-mode.log",
+          "mb": 0.002
+        }
+      ]
     },
     "files": [
       "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
       "meta.json",
-      "kernel-metadata.json"
+      "status.json"
     ]
   },
   {
     "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
     "rank": 3,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": 0,
+      "output_files": [
+        {
+          "file": "output/__pycache__/agent.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/gga-rebuild-0-399-credited-kindasomethin.log",
+          "mb": 0.005
+        },
+        {
+          "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+          "mb": 0.02
+        },
+        {
+          "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+          "mb": 0.019
+        },
+        {
+          "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/o1_actions.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_agent.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_perception.py",
+          "mb": 0.008
+        },
+        {
+          "file": "output/o1/o1_pickers.py",
+          "mb": 0.007
+        },
+        {
+          "file": "output/scripted_agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__init__.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+          "mb": 0.005
+        },
+        {
+          "file": "output/solvers/asteroid_capitalist.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/solvers/blarglike.py",
+          "mb": 0.016
+        },
+        {
+          "file": "output/solvers/cavebots.py",
+          "mb": 0.019
+        },
+        {
+          "file": "output/solvers/dispatch.py",
+          "mb": 0.003
+        },
+        {
+          "file": "output/solvers/generic.py",
+          "mb": 0.001
+        },
+        {
+          "file": "output/solvers/off_line.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/submission.parquet",
+          "mb": 0.001
+        }
+      ]
     },
     "files": [
-      "meta.json"
+      "gga-rebuild-0-399-credited-kindasomethin.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
     ]
   },
   {
     "ref": "dosjannazirbayev/notebook47bfca4f36",
     "rank": 4,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": 0,
+      "output_files": [
+        {
+          "file": "output/__pycache__/agent.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/first-controller-input.jpg",
+          "mb": 0.033
+        },
+        {
+          "file": "output/first-model-input.jpg",
+          "mb": 0.134
+        },
+        {
+          "file": "output/game-trace.json",
+          "mb": 0.068
+        },
+        {
+          "file": "output/notebook47bfca4f36.log",
+          "mb": 0.012
+        },
+        {
+          "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+          "mb": 0.02
+        },
+        {
+          "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+          "mb": 0.019
+        },
+        {
+          "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/o1_actions.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_agent.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_perception.py",
+          "mb": 0.008
+        },
+        {
+          "file": "output/o1/o1_pickers.py",
+          "mb": 0.007
+        },
+        {
+          "file": "output/scripted_agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/serve.log",
+          "mb": 0.103
+        },
+        {
+          "file": "output/solvers/__init__.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+          "mb": 0.005
+        },
+        {
+          "file": "output/solvers/__pycache__/off_line.cpython-313.pyc",
+          "mb": 0.027
+        },
+        {
+          "file": "output/solvers/asteroid_capitalist.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/solvers/blarglike.py",
+          "mb": 0.016
+        },
+        {
+          "file": "output/solvers/cavebots.py",
+          "mb": 0.019
+        },
+        {
+          "file": "output/solvers/dispatch.py",
+          "mb": 0.003
+        },
+        {
+          "file": "output/solvers/generic.py",
+          "mb": 0.001
+        },
+        {
+          "file": "output/solvers/off_line.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/submission.parquet",
+          "mb": 0.001
+        }
+      ]
     },
     "files": [
-      "meta.json"
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "notebook47bfca4f36.ipynb",
+      "status.json"
     ]
   },
   {
     "ref": "flexonafft/qwen-you-have-10-minutes-gga",
     "rank": 5,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
+      "code_rc": 0,
       "output_files": []
     },
     "files": [
-      "meta.json"
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "qwen-you-have-10-minutes-gga.ipynb",
+      "status.json"
     ]
   },
   {
     "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
     "rank": 6,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": 0,
+      "output_files": [
+        {
+          "file": "output/__pycache__/agent.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/gga-0-388-stateful-thinking-coach-fast-actor.log",
+          "mb": 0.005
+        },
+        {
+          "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+          "mb": 0.02
+        },
+        {
+          "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+          "mb": 0.019
+        },
+        {
+          "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/o1_actions.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_agent.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_perception.py",
+          "mb": 0.008
+        },
+        {
+          "file": "output/o1/o1_pickers.py",
+          "mb": 0.007
+        },
+        {
+          "file": "output/scripted_agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__init__.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+          "mb": 0.005
+        },
+        {
+          "file": "output/solvers/asteroid_capitalist.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/solvers/blarglike.py",
+          "mb": 0.016
+        },
+        {
+          "file": "output/solvers/cavebots.py",
+          "mb": 0.019
+        },
+        {
+          "file": "output/solvers/dispatch.py",
+          "mb": 0.003
+        },
+        {
+          "file": "output/solvers/generic.py",
+          "mb": 0.001
+        },
+        {
+          "file": "output/solvers/off_line.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/submission.parquet",
+          "mb": 0.001
+        }
+      ]
     },
     "files": [
-      "meta.json"
+      "gga-0-388-stateful-thinking-coach-fast-actor.ipynb",
+      "log.txt",
+      "meta.json",
+      "status.json"
     ]
   },
   {
     "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
     "rank": 7,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": 0,
+      "output_files": [
+        {
+          "file": "output/__pycache__/agent.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log",
+          "mb": 0.005
+        },
+        {
+          "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+          "mb": 0.02
+        },
+        {
+          "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+          "mb": 0.019
+        },
+        {
+          "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/o1_actions.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_agent.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_perception.py",
+          "mb": 0.008
+        },
+        {
+          "file": "output/o1/o1_pickers.py",
+          "mb": 0.007
+        },
+        {
+          "file": "output/scripted_agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__init__.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+          "mb": 0.005
+        },
+        {
+          "file": "output/solvers/asteroid_capitalist.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/solvers/blarglike.py",
+          "mb": 0.016
+        },
+        {
+          "file": "output/solvers/cavebots.py",
+          "mb": 0.019
+        },
+        {
+          "file": "output/solvers/dispatch.py",
+          "mb": 0.003
+        },
+        {
+          "file": "output/solvers/generic.py",
+          "mb": 0.001
+        },
+        {
+          "file": "output/solvers/off_line.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/submission.parquet",
+          "mb": 0.001
+        }
+      ]
     },
     "files": [
-      "meta.json"
+      "gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
     ]
   },
   {
     "ref": "ozertuu/gga-sglang-cache-builder",
     "rank": 8,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": 0,
+      "output_files": [
+        {
+          "file": "output/__pycache__/agent.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/gga-sglang-cache-builder.log",
+          "mb": 0.01
+        },
+        {
+          "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+          "mb": 0.02
+        },
+        {
+          "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+          "mb": 0.019
+        },
+        {
+          "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/o1_actions.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_agent.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_perception.py",
+          "mb": 0.008
+        },
+        {
+          "file": "output/o1/o1_pickers.py",
+          "mb": 0.007
+        },
+        {
+          "file": "output/scripted_agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/serve.log",
+          "mb": 0.031
+        },
+        {
+          "file": "output/solvers/__init__.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+          "mb": 0.005
+        },
+        {
+          "file": "output/solvers/asteroid_capitalist.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/solvers/blarglike.py",
+          "mb": 0.016
+        },
+        {
+          "file": "output/solvers/cavebots.py",
+          "mb": 0.019
+        },
+        {
+          "file": "output/solvers/dispatch.py",
+          "mb": 0.003
+        },
+        {
+          "file": "output/solvers/generic.py",
+          "mb": 0.001
+        },
+        {
+          "file": "output/solvers/off_line.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/submission.parquet",
+          "mb": 0.001
+        }
+      ]
     },
     "files": [
-      "meta.json"
+      "gga-sglang-cache-builder.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
     ]
   },
   {
     "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
     "rank": 9,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": 0,
+      "output_files": [
+        {
+          "file": "output/__pycache__/agent.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/gga-0-387-when-should-an-agent-ignore-its-coach.log",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+          "mb": 0.02
+        },
+        {
+          "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+          "mb": 0.019
+        },
+        {
+          "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/o1_actions.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_agent.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_perception.py",
+          "mb": 0.008
+        },
+        {
+          "file": "output/o1/o1_pickers.py",
+          "mb": 0.007
+        },
+        {
+          "file": "output/scripted_agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/serve.log",
+          "mb": 0.034
+        },
+        {
+          "file": "output/solvers/__init__.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+          "mb": 0.005
+        },
+        {
+          "file": "output/solvers/asteroid_capitalist.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/solvers/blarglike.py",
+          "mb": 0.016
+        },
+        {
+          "file": "output/solvers/cavebots.py",
+          "mb": 0.019
+        },
+        {
+          "file": "output/solvers/dispatch.py",
+          "mb": 0.003
+        },
+        {
+          "file": "output/solvers/generic.py",
+          "mb": 0.001
+        },
+        {
+          "file": "output/solvers/off_line.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/submission.parquet",
+          "mb": 0.001
+        }
+      ]
     },
     "files": [
-      "meta.json"
+      "gga-0-387-when-should-an-agent-ignore-its-coach.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
     ]
   },
   {
     "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
     "rank": 10,
     "steps": {
-      "code_rc": 1,
-      "log_chars": 187,
-      "output_files": []
+      "code_rc": 0,
+      "output_files": [
+        {
+          "file": "output/000-campaign-proof.json",
+          "mb": 0.0
+        },
+        {
+          "file": "output/__pycache__/agent.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/gga-agent-qwen-actor-and-background-coach.log",
+          "mb": 0.011
+        },
+        {
+          "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+          "mb": 0.02
+        },
+        {
+          "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+          "mb": 0.019
+        },
+        {
+          "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+          "mb": 0.013
+        },
+        {
+          "file": "output/o1/o1_actions.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_agent.py",
+          "mb": 0.015
+        },
+        {
+          "file": "output/o1/o1_perception.py",
+          "mb": 0.008
+        },
+        {
+          "file": "output/o1/o1_pickers.py",
+          "mb": 0.007
+        },
+        {
+          "file": "output/scripted_agent.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/serve.log",
+          "mb": 0.038
+        },
+        {
+          "file": "output/solvers/__init__.py",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+          "mb": 0.0
+        },
+        {
+          "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+          "mb": 0.005
+        },
+        {
+          "file": "output/solvers/asteroid_capitalist.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/solvers/blarglike.py",
+          "mb": 0.016
+        },
+        {
+          "file": "output/solvers/cavebots.py",
+          "mb": 0.019
+        },
+        {
+          "file": "output/solvers/dispatch.py",
+          "mb": 0.003
+        },
+        {
+          "file": "output/solvers/generic.py",
+          "mb": 0.001
+        },
+        {
+          "file": "output/solvers/off_line.py",
+          "mb": 0.018
+        },
+        {
+          "file": "output/submission.parquet",
+          "mb": 0.001
+        }
+      ]
     },
     "files": [
-      "meta.json"
+      "gga-agent-qwen-actor-and-background-coach.ipynb",
+      "kernel-metadata.json",
+      "log.txt",
+      "meta.json",
+      "status.json"
     ]
   }
 ]
