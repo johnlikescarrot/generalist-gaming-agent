@@ -1,0 +1,68 @@
+name: Download top-10 code entries
+# Downloads all top-scoring public code entries (source, outputs, logs),
+# the official starters, and harness source files from the competition data,
+# then opens a pull request with the results.
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_token:
+        description: "Kaggle API token (only if the repo secret is not configured)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "23 2 * * 1" # weekly, Mondays 02:23 UTC
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: download-top10
+  cancel-in-progress: false
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -q "kaggle==2.2.5" six requests
+      - name: Resolve Kaggle token
+        env:
+          SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          INPUT_TOKEN: ${{ inputs.kaggle_token }}
+        run: |
+          set +x
+          TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"
+          if [ -n "$TOK" ]; then
+            echo "::add-mask::$TOK"
+            mkdir -p "$HOME/.kaggle"
+            printf '%s' "$TOK" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No Kaggle token available (secret KAGGLE_API_TOKEN / input kaggle_token)"
+          fi
+      - name: Download entries
+        run: python scripts/download_top10.py --out downloads
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TITLE="$(python scripts/pr_title.py --kind download)"
+          BR="sync/top10-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add downloads/
+          if git diff --cached --quiet; then
+            echo "No download changes to commit."
+            exit 0
+          fi
+          git commit -m "$TITLE"
+          git push origin "$BR"
+          gh pr create --base main --head "$BR" --title "$TITLE" \
+            --body "Automated refresh: top-10 code entries (source/outputs/logs), official starters, competition harness source, and API probes. Generated $(date -u +%FT%TZ)." \
+            || echo "PR already exists for this branch."

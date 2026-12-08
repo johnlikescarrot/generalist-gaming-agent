@@ -1,0 +1,90 @@
+name: Submit high-performance notebook
+# Collects scores for pending submissions, then (when quota allows and nothing
+# is pending) pushes the current best notebook to Kaggle and submits it.
+# Opens a pull request titled with the resulting score.
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_token:
+        description: "Kaggle API token (only if the repo secret is not configured)"
+        required: false
+        default: ""
+      mode:
+        description: "submit = push+submit when possible; collect = only record scores"
+        type: choice
+        options:
+          - submit
+          - collect
+        default: submit
+      force:
+        description: "Force a submission even if one is pending / quota is low"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "13 */2 * * *" # every 2 hours
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: submit-pipeline
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -q "kaggle==2.2.5" six requests
+      - name: Resolve Kaggle token
+        env:
+          SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          INPUT_TOKEN: ${{ inputs.kaggle_token }}
+        run: |
+          set +x
+          TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"
+          if [ -n "$TOK" ]; then
+            echo "::add-mask::$TOK"
+            mkdir -p "$HOME/.kaggle"
+            printf '%s' "$TOK" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No Kaggle token available; collect will fail"
+          fi
+      - name: Submit or collect
+        env:
+          MODE: ${{ inputs.mode || 'submit' }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          EXTRA=""
+          if [ "$FORCE" = "true" ]; then EXTRA="--force"; fi
+          python scripts/submit_notebook.py --mode "$MODE" --wait-run-min 45 --poll-min 12 $EXTRA
+      - name: Open pull request with score update
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f scores/pr_title.txt ]; then
+            echo "No state written; nothing to PR."
+            exit 0
+          fi
+          TITLE="$(head -n1 scores/pr_title.txt)"
+          BR="scores/run-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add scores/ registry.md devlogs/ notebook/notebook.ipynb 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No score changes to commit."
+            exit 0
+          fi
+          git commit -m "$TITLE"
+          git push origin "$BR"
+          gh pr create --base main --head "$BR" --title "$TITLE" \
+            --body-file scores/pr_body.md \
+            || echo "PR already exists for this branch."

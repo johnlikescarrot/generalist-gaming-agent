@@ -1,0 +1,82 @@
+name: Dev kernel run
+# Pushes the notebook (triggering a Kaggle execution) and archives the logs
+# via PR. Debug loop that does NOT consume a competition submission.
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_token:
+        description: "Kaggle API token (only if the repo secret is not configured)"
+        required: false
+        default: ""
+      wait_run_min:
+        description: "Max minutes to wait for the kernel run"
+        required: false
+        default: "60"
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: dev-run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -q "kaggle==2.2.5" six requests
+      - name: Resolve Kaggle token
+        env:
+          SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          INPUT_TOKEN: ${{ inputs.kaggle_token }}
+        run: |
+          set +x
+          TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"
+          if [ -n "$TOK" ]; then
+            echo "::add-mask::$TOK"
+            mkdir -p "$HOME/.kaggle"
+            printf '%s' "$TOK" > "$HOME/.kaggle/access_token"
+            chmod 600 "$HOME/.kaggle/access_token"
+            echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No Kaggle token available"
+            exit 1
+          fi
+      - name: Push and run kernel
+        id: devrun
+        env:
+          WAIT_MIN: ${{ inputs.wait_run_min || '60' }}
+        run: python scripts/dev_run.py --wait-run-min "$WAIT_MIN"
+      - name: Open pull request with logs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ ! -f scores/dev_state.json ]; then
+            echo "No dev state written."
+            exit 0
+          fi
+          STATE=$(python -c "import json;d=json.load(open('scores/dev_state.json'));print(d.get('run_state','?'))")
+          V=$(python -c "import json;d=json.load(open('scores/dev_state.json'));print(d.get('version','?'))")
+          TITLE="dev run: kernel v$V → $STATE"
+          BR="devlogs/run-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add devlogs/ scores/dev_state.json notebook/notebook.ipynb 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No log changes to commit."
+            exit 0
+          fi
+          git commit -m "$TITLE"
+          git push origin "$BR"
+          BODY="$(python -c "import json;d=json.load(open('scores/dev_state.json'));print('run_state: '+str(d.get('run_state'))+'\ndetail: '+str(d.get('run_detail'))+'\n\n```\n'+str(d.get('log_tail',''))[:3500]+'\n```')")"
+          printf '%s\n' "$BODY" > /tmp/pr_body.md
+          gh pr create --base main --head "$BR" --title "$TITLE" \
+            --body-file /tmp/pr_body.md \
+            || echo "PR already exists for this branch."

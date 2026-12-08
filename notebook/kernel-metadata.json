@@ -1,0 +1,15 @@
+{
+  "id": "johnlikescarrot/gga-arena-agent",
+  "title": "GGA Arena Agent",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "",
+  "dataset_sources": [],
+  "competition_sources": ["generalist-gaming-agent"],
+  "kernel_sources": [],
+  "model_sources": []
+}
