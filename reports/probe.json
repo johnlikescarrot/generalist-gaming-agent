@@ -1,0 +1,8 @@
+{
+ "GET /competitions/generalist-gaming-agent/submissions": "ERR",
+ "GET /competitions/generalist-gaming-agent/submissions body": "",
+ "GET /competitions/list": "ERR",
+ "GET /competitions/list body": "",
+ "GET /kernels/list": "ERR",
+ "GET /kernels/list body": ""
+}
