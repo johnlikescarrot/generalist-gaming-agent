@@ -9,44 +9,51 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
-      - name: probe
+
+      - name: "Kaggle API recon"
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           RUNID: ${{ github.run_id }}
         run: |
           set +e
           mkdir -p reports
-          {
-            echo "# probe report"
-            echo "run_id=$RUNID"
-            echo "sha=${GITHUB_SHA}"
-            echo "ref=${GITHUB_REF_NAME}"
-            echo "date=$(date -u)"
-            echo "kaggle_secret_len=${#KAGGLE_API_TOKEN}"
-            echo "git_env_token_len=${#GH_TOKEN}${#ACTIONS_RUNTIME_TOKEN}"
-          } > reports/probe.md
-          cat > /tmp/p.py <<'PY'
-          import os, json, urllib.request
+          { echo "# Kaggle API recon"; echo; echo "run_id=$RUNID"; echo "date=$(date -u)"; } > reports/probe.md
+          cat > /tmp/recon.py <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error
           tok = os.environ.get("KAGGLE_API_TOKEN","")
-          def call(url):
-              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}", "User-Agent":"kaggle-api/1.7"})
-              with urllib.request.urlopen(req, timeout=90) as r:
-                  return r.status, r.read()
-          try:
-              st, body = call("https://www.kaggle.com/api/v1/competitions/view/generalist-gaming-agent")
-              print("comp_view_status", st)
-              print(body[:300].decode("utf-8","replace"))
-          except Exception as e:
-              print("ERR comp_view", type(e).__name__, e)
+          H = {"Authorization": f"Bearer {tok}", "User-Agent": "kaggle-api/1.7.4"}
+          def call(path, params=None):
+              url = "https://www.kaggle.com/api/v1/" + path
+              if params: url += "?" + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers=H)
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+              except Exception as e:
+                  return -1, str(e).encode()
+          endpoints = [
+              ("competitions/list", {"search":"generalist","page":1}),
+              ("kernels/list", {"competition":"generalist-gaming-agent","sortBy":"scoreDescending","pageSize":25,"page":1}),
+              ("kernels/list", {"competition":"generalist-gaming-agent","sortBy":"dateCreated","pageSize":5,"page":1}),
+              ("competitions/submissions/list/generalist-gaming-agent", None),
+              ("datasets/list", {"search":"generalist gaming agent","pageSize":5}),
+          ]
+          for p, params in endpoints:
+              st, body = call(p, params)
+              print(f"\n### {p} {params}\nstatus={st} len={len(body)}")
+              print(body[:1500].decode("utf-8","replace"))
           PY
-          python3 /tmp/p.py >> reports/probe.md 2>&1
-          cat reports/probe.md
+          python3 /tmp/recon.py >> reports/probe.md 2>&1
+          tail -70 reports/probe.md
           exit 0
+
       - name: push report
         if: always()
         env:
@@ -55,6 +62,5 @@ jobs:
           git config user.name "gga-bot"
           git config user.email "gga-bot@users.noreply.github.com"
           git add -A reports/ || true
-          git commit -q -m "report: probe [skip ci]" || echo "no changes"
-          echo "=== remote url ==="; git remote -v
-          git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1 | sed 's/ghs_[A-Za-z0-9]*/ghs_REDACTED/g' || echo "PUSH FAILED"
+          git commit -q -m "report: kaggle recon [skip ci]" || echo "no changes"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "PUSH FAILED"
