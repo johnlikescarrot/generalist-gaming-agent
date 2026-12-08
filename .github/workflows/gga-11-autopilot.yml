@@ -30,8 +30,8 @@ jobs:
           cat reports/gga-11-materialise.log
       - name: Autopilot cycle
         env:
-          GGA_PUSH_ATTEMPTS: "6"
-          GGA_PUSH_WAIT_S: "240"
+          GGA_PUSH_ATTEMPTS: "2"
+          GGA_PUSH_WAIT_S: "120"
         run: |
           set +e
           python ops/autopilot.py > reports/gga-11-autopilot.log 2>&1
