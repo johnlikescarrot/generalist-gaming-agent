@@ -26,12 +26,32 @@ class RateLimited(RuntimeError):
     pass
 
 
+def _multipart(fields: dict) -> tuple[bytes, str]:
+    """Kaggle's submission endpoints (ApiCreateSubmissionRequest &
+    ApiCreateCodeSubmissionRequest) are declared as form requests, so a JSON body is
+    rejected with 'requires an output FileName'."""
+    boundary = "----gga" + os.urandom(8).hex()
+    out = bytearray()
+    for key, value in fields.items():
+        if value is None:
+            continue
+        out += f"--{boundary}\r\n".encode()
+        out += f'Content-Disposition: form-data; name="{key}"\r\n\r\n'.encode()
+        out += f"{value}\r\n".encode()
+    out += f"--{boundary}--\r\n".encode()
+    return bytes(out), f"multipart/form-data; boundary={boundary}"
+
+
 def request(url: str, body: dict | None = None, method: str | None = None,
-            timeout: int = 60, tries: int = 1, sleep_s: int = 15) -> Any:
+            timeout: int = 60, tries: int = 1, sleep_s: int = 15,
+            form: dict | None = None) -> Any:
     """One bounded call (or `tries` attempts) returning parsed JSON or text."""
     data = None
     headers = {"Authorization": f"Bearer {TOKEN}", "Accept": "application/json"}
-    if body is not None:
+    if form is not None:
+        data, content_type = _multipart(form)
+        headers["Content-Type"] = content_type
+    elif body is not None:
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
     last = None
@@ -87,8 +107,16 @@ def create_code_submission(competition: str, owner: str, slug: str, version: int
         "kernelVersion": int(version),
         "submissionDescription": message,
     }
+    form = {
+        "competitionName": competition,
+        "kernelOwner": owner,
+        "kernelSlug": slug,
+        "kernelVersion": str(int(version)),
+        "fileName": file_name,
+        "submissionDescription": message,
+    }
     return request(f"{LEGACY_BASE}/competitions/submissions/submit-notebook/{competition}",
-                   body=body, timeout=120)
+                   form=form, timeout=120)
 
 
 def list_submissions(competition: str, page_size: int = 50) -> list[dict]:
@@ -114,7 +142,7 @@ def list_data_files(competition: str) -> list[dict]:
 
 
 def leaderboard_view(competition: str, group: str = "all", page_size: int = 20) -> list[dict]:
-    q = urllib.parse.urlencode({"group": group, "pageSize": page_size})
+    q = urllib.parse.urlencode({"pageSize": page_size})
     out = request(f"{LEGACY_BASE}/competitions/{competition}/leaderboard/view?{q}", timeout=60)
     if isinstance(out, dict):
         for key in ("submissions", "entries", "rows"):
