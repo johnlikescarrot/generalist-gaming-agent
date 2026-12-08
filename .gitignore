@@ -1,9 +1,10 @@
-# Temporary/private Kaggle research downloads
+# Build and Kaggle research scratch space
+build/
+research/
+out/tmp/
 artifacts/
-artifacts/top10/
 data/
 .kaggle/
-out/tmp/
 top10/
 
 # Python and notebook working files

@@ -134,8 +134,12 @@ def summarize(path: Path, ref: str | None = None, score: float | None = None) ->
                 )
             )
         ),
-        "has_agent_write": bool(re.search(r"%%writefile\s+/kaggle/working/agent\.py", code)),
-        "has_server": "GGAInferenceServer" in code and "server.run()" in code,
+        "has_agent_write": bool(
+            re.search(r"%%writefile\s+/kaggle/working/agent\.py", code)
+            or ("agent.py" in code and "%%writefile" in code)
+            or ("/kaggle/working/agent.py" in code and "write_text" in code)
+        ),
+        "has_server": "GGAInferenceServer" in code and bool(re.search(r"\.run\s*\(", code)),
         "has_internet_install": bool(re.search(r"pip\s+install|https?://", code)),
         "credential_literal": bool(TOKEN_RE.search(code + markdown)),
         "markdown_excerpt": re.sub(r"\s+", " ", markdown)[:1800],
@@ -355,7 +359,10 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
     if not baseline:
         raise RuntimeError("No ranked notebook matched the artifact; cannot build a candidate")
     if not baseline.get("has_agent_write") or not baseline.get("has_server"):
-        raise RuntimeError(f"Selected baseline {baseline['ref']} is not a complete GGA submission notebook")
+        raise RuntimeError(
+            f"Selected baseline {baseline['ref']} is not a complete GGA submission notebook: "
+            f"agent_write={baseline.get('has_agent_write')} server={baseline.get('has_server')}"
+        )
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
@@ -367,13 +374,25 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
     cells.insert(1, code_cell(SETUP_CELL))
 
     patched = 0
+    # Preferred layout: the complete agent source lives in a %%writefile cell.
     for cell in cells:
         if cell.get("cell_type") != "code":
             continue
         text = source(cell)
-        if "%%writefile /kaggle/working/agent.py" in text:
+        if "%%writefile" in text and "/kaggle/working/agent.py" in text:
             cell["source"] = (text.rstrip() + ACTION_GUARD).splitlines(keepends=True)
             patched += 1
+    if patched == 0:
+        # The top public notebook defines Agent in __main__, then writes
+        # ``from __main__ import Agent`` to agent.py in its final server cell.
+        # Wrap the in-memory class immediately before that cell; appending to
+        # the server cell would be too late because run() blocks.
+        for index, cell in enumerate(cells):
+            text = source(cell)
+            if cell.get("cell_type") == "code" and "GGAInferenceServer" in text and re.search(r"\.run\s*\(", text):
+                cells.insert(index, code_cell(ACTION_GUARD))
+                patched = 1
+                break
     if patched != 1:
         raise RuntimeError(f"Expected one agent.py writer cell, found {patched}")
     notebook["cells"] = cells
@@ -435,8 +454,8 @@ def validate_candidate(output_dir: Path) -> None:
     notebook = read_json(notebook_path)
     code = code_of(notebook)
     metadata = read_json(output_dir / "kernel-metadata.json")
-    assert "GGAInferenceServer" in code and "server.run()" in code
-    assert "%%writefile /kaggle/working/agent.py" in code
+    assert "GGAInferenceServer" in code and re.search(r"\.run\s*\(", code)
+    assert "agent.py" in code and ("%%writefile" in code or "write_text" in code)
     assert metadata.get("enable_internet") is False
     assert metadata.get("enable_gpu") is True
     assert metadata.get("kernel_type") == "notebook"
@@ -454,6 +473,15 @@ def main() -> int:
     args = parser.parse_args()
 
     paths = discover(args.input)
+    inventory = [
+        {
+            "path": str(path),
+            "bytes": path.stat().st_size,
+            "metadata_id": metadata_id(path),
+        }
+        for path in paths
+    ]
+    write_json(ROOT / "research" / "artifact_inventory.json", {"count": len(paths), "files": inventory})
     if not paths:
         raise SystemExit(f"No .ipynb files found under {args.input}")
     snapshot = read_json(ROOT / "research" / "notebooks.json", [])
