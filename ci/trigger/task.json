@@ -1,7 +1,7 @@
 {
  "task": "status",
  "args": {
-  "what": "status"
+  "what": "all"
  },
- "utc": "2026-12-08T15:39:58Z"
+ "utc": "2026-12-08T15:44:41Z"
 }
