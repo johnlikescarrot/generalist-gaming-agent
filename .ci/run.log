@@ -1,0 +1,11 @@
+== task at 2026-12-08T15:19:53Z ==
+SPEC {"task": "doctor"}
+running task: doctor
+{
+ "token_prefix": "KGAT_085\u2026",
+ "token_len": 37,
+ "kernels_list": 429,
+ "cli_auth": "ModuleNotFoundError: No module named 'six'"
+}
+== task finished rc=0 at 2026-12-08T15:19:54Z ==
+68K	reports
