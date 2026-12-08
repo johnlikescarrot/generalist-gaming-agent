@@ -1,0 +1,16 @@
+kernels/list {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30} failed: HTTP Error 429: Too Many Requests
+kernels/list {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30, 'excludeNonAccessedDatasources': 'true'} failed: HTTP Error 429: Too Many Requests
+kernels/list {'sort_by': 'scoreDescending', 'page': 1, 'page_size': 50, 'search': 'generalist-gaming-agent'} failed: HTTP Error 429: Too Many Requests
+auth probe note (non-fatal): HTTPError: HTTP Error 404: Not Found
++ kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 30 -v
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+list_kernels failed: RuntimeError: Could not list kernels via API: HTTP Error 429: Too Many Requests
+
+CLI kernels list raw (saved for inspection):
+ 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
