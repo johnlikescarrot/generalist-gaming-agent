@@ -1,14 +1,7 @@
 {
-  "action": "session",
-  "notebook": "submissions/v1/notebook.ipynb",
-  "slug": "gga-v1-429-turnmode",
-  "title": "GGA v1 429 TurnMode",
-  "message": "v1: public 0.429 turn-mode stack, valid nbformat",
-  "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
-  "user": "sonnguyen10",
-  "submit": true,
-  "wait_min": 280,
-  "timeout_s": 18000,
-  "n": 23,
-  "note": "rerun after fixing the missing per-cell metadata (nbformat invalid)"
+  "action": "submit",
+  "ref": "sonnguyen10/gga-v1-429-turnmode",
+  "version": 2,
+  "message": "v1: public 0.429 turn-mode stack (entry #1), valid nbformat",
+  "n": 24
 }
