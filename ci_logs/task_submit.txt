@@ -1,0 +1,5 @@
+== arena task: submit {'version': '1', 'message': 'arena-v1 base 0.429 stack'}
+rc=4
+
+CreateCodeSubmission -> 400
+{"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring.","status":"FAILED_PRECONDITION"}}

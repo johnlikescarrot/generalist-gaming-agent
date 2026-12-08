@@ -1,83 +1,41 @@
 ===== debug =====
-Tue Dec  8 16:35:52 UTC 2026
+Tue Dec  8 16:36:18 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-4517bf3 ci: trigger status
+07af0e6 ci: trigger submit
 arena/bb024b4e-generalist-gaming-agent
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
 --- status:
+ M ci/__pycache__/kg.cpython-314.pyc
  M ci_debug.txt
- M ci_logs/task_status.txt
- M ci_state/run_log.json
- M ci_state/status.log
- M ci_state/submissions.json
  M ci_state/task_history.jsonl
-?? ci_state/run_log.txt
+?? ci_logs/task_submit.txt
+?? ci_state/submit_history.jsonl
 --- ls ci_logs ci_state:
 ci_logs:
-total 72
-drwxr-xr-x  2 runner runner 4096 Dec  8 16:35 .
-drwxr-xr-x 10 runner runner 4096 Dec  8 16:35 ..
--rw-r--r--  1 runner runner  381 Dec  8 16:35 download_entries.txt
--rw-r--r--  1 runner runner 6357 Dec  8 16:35 fetch_entries.txt
--rw-r--r--  1 runner runner 1384 Dec  8 16:35 probe3.txt
--rw-r--r--  1 runner runner 5295 Dec  8 16:35 probe4.txt
--rw-r--r--  1 runner runner 6388 Dec  8 16:35 probe5.txt
--rw-r--r--  1 runner runner 6865 Dec  8 16:35 probe6.txt
--rw-r--r--  1 runner runner 2611 Dec  8 16:35 probe7.txt
--rw-r--r--  1 runner runner 1621 Dec  8 16:35 probe8.txt
--rw-r--r--  1 runner runner  523 Dec  8 16:35 probe9.txt
--rw-r--r--  1 runner runner 1548 Dec  8 16:35 task_probe11.txt
--rw-r--r--  1 runner runner  457 Dec  8 16:35 task_publish.txt
--rw-r--r--  1 runner runner 2770 Dec  8 16:35 task_status.txt
+total 76
+drwxr-xr-x  2 runner runner 4096 Dec  8 16:36 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 16:36 ..
+-rw-r--r--  1 runner runner  381 Dec  8 16:36 download_entries.txt
+-rw-r--r--  1 runner runner 6357 Dec  8 16:36 fetch_entries.txt
+-rw-r--r--  1 runner runner 1384 Dec  8 16:36 probe3.txt
+-rw-r--r--  1 runner runner 5295 Dec  8 16:36 probe4.txt
+-rw-r--r--  1 runner runner 6388 Dec  8 16:36 probe5.txt
+-rw-r--r--  1 runner runner 6865 Dec  8 16:36 probe6.txt
+-rw-r--r--  1 runner runner 2611 Dec  8 16:36 probe7.txt
+-rw-r--r--  1 runner runner 1621 Dec  8 16:36 probe8.txt
+-rw-r--r--  1 runner runner  523 Dec  8 16:36 probe9.txt
+-rw-r--r--  1 runner runner 1548 Dec  8 16:36 task_probe11.txt
+-rw-r--r--  1 runner runner  457 Dec  8 16:36 task_publish.txt
+-rw-r--r--  1 runner runner 2770 Dec  8 16:36 task_status.txt
+-rw-r--r--  1 runner runner  288 Dec  8 16:36 task_submit.txt
 
 ci_state:
-total 64
-drwxr-xr-x  2 runner runner  4096 Dec  8 16:35 .
+total 68
 --- task output:
-== arena task: status {'what': 'all'}
-kernel status -> 200 b'{"status":"complete","failureMessage":"","hasFailureMessage":false}'
-kernel output -> 200 bytes=65392
-run log chars=6455
-  log| Writing /kaggle/working/o1/o1_pickers.py
-  log| Writing /kaggle/working/o1/o1_agent.py
-  log| Writing /kaggle/working/solvers/dispatch.py
-  log| Writing /kaggle/working/solvers/__init__.py
-  log| Writing /kaggle/working/solvers/asteroid_capitalist.py
-  log| Writing /kaggle/working/solvers/blarglike.py
-  log| Writing /kaggle/working/solvers/cavebots.py
-  log| Writing /kaggle/working/solvers/generic.py
-  log| Writing /kaggle/working/solvers/off_line.py
-  log| Writing /kaggle/working/scripted_agent.py
-  log| Precaching: loaded 62 files (185.40 GB) in 562.38 seconds.
-  log| 
-  log| Flash-Next ready at notebook 789s
-  log| serving at 792s, model=ready
-  log| coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}
-  log| [GGA InferenceServer] Loaded agent: Agent
-  log| [GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.
-  log| /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
-  log|   cells[i][c] = re.sub('\\\\\|', '|', cell)
-  log| /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
-  log|   text = re.sub(r'_', '\_', text) # Escape underscores in display text
-  log| [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
-  log| [NbConvertApp] Writing 371871 bytes to __notebook__.ipynb
-  log| [NbConvertApp] Converting notebook __notebook__.ipynb to html
-  log| [NbConvertApp] Writing 1780087 bytes to __results__.html
-submissions -> 200 b'[{"totalBytesNullable":0,"descriptionNullable":"s10 v2: opener/restart guard + proven 0.429 stack","fileNameNullable":"submission.parquet","submittedByNullable":"sonnguyen10","submittedByRefNullable":"sonnguyen10","teamNameNullable":"S\xc6\xa1n Nguy\xe1\xbb\x85n","urlNullable":"/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166","ref":59556479,"totalBytes":0,"hasTotalBytes":true,"date":"2026-12-08T16:35:18.197Z","description":"s10 v2: opener/restart guard + proven 0.429 stack","hasDescription":true,"errorDescription":"","hasErrorDescription":false,"fileName":"submission.parquet","hasFileName":true,"publicScore":"","hasPublicScore":false,"privateScore":"","hasPrivateScore":false,"status":"pending","submittedBy":"sonnguyen10","hasSubmittedBy":true,"submittedByRef":"sonnguyen10","hasSubmittedByRef":tru'
+== arena task: submit {'version': '1', 'message': 'arena-v1 base 0.429 stack'}
+CreateCodeSubmission -> 400
+{"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring.","status":"FAILED_PRECONDITION"}}
 
 rc=0
 ===== push =====
-M  ci_debug.txt
-M  ci_logs/task_status.txt
-M  ci_state/run_log.json
-A  ci_state/run_log.txt
-M  ci_state/status.log
-M  ci_state/submissions.json
-M  ci_state/task_history.jsonl
-[arena/bb024b4e-generalist-gaming-agent 60fae00] ci: arena task () [skip ci]
- 7 files changed, 307 insertions(+), 47 deletions(-)
- create mode 100644 ci_state/run_log.txt
-To https://github.com/johnlikescarrot/generalist-gaming-agent
-   4517bf3..60fae00  HEAD -> arena/bb024b4e-generalist-gaming-agent
-push rc=0
