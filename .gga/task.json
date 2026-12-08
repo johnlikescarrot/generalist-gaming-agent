@@ -1,13 +1,11 @@
 {
   "commands": [
     "mkdir -p research/kaggle",
-    "echo '--- my kernels (all pages) ---'",
-    "for p in 1 2 3; do kaggle kernels list --mine --page $p --page-size 50 --csv 2>&1 | tail -n +2; sleep 2; done | sort -u | tee research/kaggle/mine_all.csv",
-    "echo '--- status of each ---'",
-    "cut -d, -f1 research/kaggle/mine_all.csv | grep '/' | while read r; do echo -n \"$r : \"; kaggle kernels status $r 2>&1 | tail -1; sleep 2; done | tee research/kaggle/statuses.txt",
-    "echo '--- competition submissions ---'",
-    "sleep 3; kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | tee research/kaggle/subs.csv",
-    "echo '--- submissions (all lists) ---'",
-    "sleep 3; kaggle kernels list --mine --search gga --page-size 100 --csv 2>&1 | tee research/kaggle/mine_gga.csv"
+    "export KAGGLE_USERNAME=sonnguyen10 KAGGLE_KEY=$KAGGLE_API_TOKEN",
+    "sleep 2",
+    "echo '=== statuses ===' | tee research/kaggle/statuses.txt",
+    "for r in sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-arena-submission sonnguyen10/gga-arena-ci-selftest sonnguyen10/gga-v1-baseline-0429; do echo -n \"$r : \" | tee -a research/kaggle/statuses.txt; kaggle kernels status $r 2>&1 | tail -1 | tee -a research/kaggle/statuses.txt; sleep 3; done",
+    "sleep 3; echo '=== submissions ===' | tee -a research/kaggle/statuses.txt",
+    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | tee -a research/kaggle/statuses.txt | head -8"
   ]
 }
