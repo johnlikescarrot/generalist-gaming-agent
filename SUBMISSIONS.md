@@ -66,3 +66,20 @@ Leader: **0.588**. Target: **> 0.588**.
   (see ANALYSIS.md). Earlier attempts: run 48124435719 cancelled (window too
   short), 48124660227 crashed instantly (--wait-min 300 > script ceiling 180;
   fixed to 330).
+
+## Update from v1-synthesis branch (2026-12-08 ~21:40 UTC)
+
+- Token account is **sonnguyen10** (probe run 48113346066). Kernel:
+  `sonnguyen10/gga-v1-top10-synthesis` (v1 = ozertuu 0.429 base + top-10 ports).
+- v2 and v3 pushed successfully but errored ~2 min into execution:
+  `AssertionError: CUDA unavailable` in the venv-torch check inside
+  `_prepare_flashnext`. Our notebook cells 0-1 are byte-identical to
+  ozertuu #1 and metadata matches the parallel session's kernel, whose log
+  (`ci_state/run_log.json`) shows the same check passing on an
+  RTX PRO 6000 Blackwell worker → transient worker assignment, not our code.
+  Diag log: `submissions/v1/diag/`.
+- `push_and_submit.py` now auto-re-pushes a fresh version when a kernel
+  ERRORs with a transient CUDA signature (up to 15 attempts), then submits
+  once a run completes. Run 48167360661 dispatched with wait_min=300.
+- No scored submission from this branch yet; score expected ~6 h after a
+  successful submit.
