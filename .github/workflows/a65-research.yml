@@ -41,6 +41,15 @@ jobs:
           echo "rc=$?"
           cat "reports/log_${TASK}.txt"
 
+      - name: Publish (annotations fallback)
+        if: always()
+        run: |
+          set +e
+          TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
+          for f in reports/*.md reports/log_*.txt; do
+            [ -f "$f" ] && python3 scripts/announce.py "$f"
+          done
+
       - name: Publish (append-only)
         if: always()
         env:
@@ -48,4 +57,5 @@ jobs:
           GGA_RUN_ID: ${{ github.run_id }}
         run: |
           set +e
-          bash scripts/publish.sh
+          bash scripts/publish.sh 2>&1 | tee /tmp/pub.log
+          tail -c 1500 /tmp/pub.log | python3 scripts/announce_stdin.py "PUSHLOG" || true
