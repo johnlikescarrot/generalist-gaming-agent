@@ -37,11 +37,26 @@ def cli(args: list[str], timeout: int = 900) -> subprocess.CompletedProcess:
     return r
 
 
-def push(kdir: pathlib.Path) -> int | None:
-    meta = json.loads((kdir / "kernel-metadata.json").read_text())
-    r = cli(["kernels", "push", "-p", str(kdir)])
-    m = re.search(r"version (\d+)", (r.stdout or "") + (r.stderr or ""))
-    return int(m.group(1)) if m else None
+def push(kdir: pathlib.Path, retries: int = 8, delay: int = 120) -> int | None:
+    """Push, retrying while the account's GPU batch-session slots are busy.
+
+    Kaggle allows 2 concurrent batch GPU sessions per account; parallel agents
+    share this account, so a push can be refused for a while.
+    """
+    for attempt in range(1, retries + 1):
+        r = cli(["kernels", "push", "-p", str(kdir)])
+        blob = (r.stdout or "") + (r.stderr or "")
+        m = re.search(r"version (\d+)", blob)
+        if m:
+            return int(m.group(1))
+        busy = re.search(r"Maximum batch GPU session count", blob)
+        if busy and attempt < retries:
+            print(f"  GPU slots busy (attempt {attempt}/{retries}); "
+                  f"sleeping {delay}s", flush=True)
+            time.sleep(delay)
+            continue
+        return None
+    return None
 
 
 def status(ref: str) -> str:
