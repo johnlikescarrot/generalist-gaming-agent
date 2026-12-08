@@ -132,13 +132,14 @@ def main():
         "id": f"{username}/{args.slug}", "title": args.title, "code_file": code_file,
         "language": "python", "kernel_type": "notebook", "is_private": False,
         "enable_gpu": True, "enable_internet": False,
+        "machine_shape": "NvidiaRtxPro6000",
         "dataset_sources": [], "competition_sources": [COMPETITION],
         "kernel_sources": [], "model_sources": [],
     }
     tmpl = kdir / "kernel-metadata.json"
     if args.metadata_from:
         src = json.loads(Path(args.metadata_from).read_text())
-        for k in ("dataset_sources", "model_sources", "kernel_sources"):
+        for k in ("dataset_sources", "model_sources", "kernel_sources", "docker_image", "machine_shape", "enable_tpu"):
             if src.get(k):
                 meta[k] = src[k]
     elif tmpl.exists():
@@ -150,9 +151,10 @@ def main():
         # Defaults from the public 0.429 stack (ozertuu/gga-agent-0-429); overridden by --metadata-from when downloaded.
         meta["dataset_sources"] = ["dfranzen/pennyroyal-v253"]
         meta["model_sources"] = [
-            "albucino/qwen3.8-flash-next-drafter",
-            "intel/qwen3.8-flash-next-w4a16-autoround",
+            "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+            "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
         ]
+        meta["kernel_sources"] = ["ozertuu/gga-sglang-cache-builder"]
     (kdir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
     print("kernel-metadata.json:\n", json.dumps(meta, indent=2))
 
