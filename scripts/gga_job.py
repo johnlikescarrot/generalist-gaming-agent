@@ -453,6 +453,29 @@ def mode_research(args):
     return {}
 
 
+
+def kernel_version(ref):
+    """Current version number of a kernel (code submissions need it explicitly)."""
+    slug = ref.split("/")[-1]
+    rc, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--format", "csv"], timeout=180)
+    header = None
+    for line in out.splitlines():
+        cells = [x.strip().strip('"') for x in line.split(",")]
+        if header is None and any(c.lower() in ("ref", "versionnumber", "currentversionnumber") for c in cells):
+            header = [c.lower() for c in cells]
+            continue
+        if slug not in line:
+            continue
+        if header:
+            idx = next((i for i, c in enumerate(header) if "version" in c), None)
+            if idx is not None and idx < len(cells) and cells[idx].isdigit():
+                return int(cells[idx])
+        for c in cells:
+            if c.isdigit() and 0 < int(c) < 500:
+                return int(c)
+    return None
+
+
 def _kernel_status(ref, timeout=120):
     rc, out = run(["kaggle", "kernels", "status", ref], timeout=timeout)
     return out
@@ -484,6 +507,8 @@ def mode_push(args):
     p.add_argument("--version", default=None)
     p.add_argument("--message", default="gga agent")
     p.add_argument("--no-run", dest="run", action="store_false", default=True)
+    p.add_argument("--push-retries", type=int, default=8)
+    p.add_argument("--retry-wait", type=int, default=200)
     ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
 
     d = ROOT / ns.dir
@@ -495,8 +520,16 @@ def mode_push(args):
     cmd = ["kaggle", "kernels", "push", "-p", str(d)]
     if not ns.run:
         cmd.append("--no-run")
-    rc, out = run(cmd, timeout=1800)
-    result = {"dir": ns.dir, "ref": ref, "push_rc": rc, "push_tail": out[-1500:], "submitted": None}
+    import time as _t
+
+    rc, out = 1, ""
+    for attempt in range(ns.push_retries):
+        rc, out = run(cmd, timeout=1800)
+        if rc == 0 and "session count" not in out.lower():
+            break
+        log(f"push attempt {attempt + 1}/{ns.push_retries} did not start a session; retrying")
+        _t.sleep(ns.retry_wait)
+    result = {"dir": ns.dir, "ref": ref, "push_rc": rc, "push_tail": out[-2000:], "submitted": None}
     if rc != 0:
         write_json(OUT / "push_result.json", result)
         return result
@@ -514,12 +547,15 @@ def mode_push(args):
             result["log_error"] = str(e)
 
     if ns.submit:
-        cmd2 = ["kaggle", "competitions", "submit", COMP, "-k", ref, "-m", ns.message]
-        if ns.version:
-            cmd2 += ["-v", str(ns.version)]
-        rc3, out3 = run(cmd2, timeout=3600)
-        result["submit_rc"] = rc3
-        result["submit_tail"] = out3[-2000:]
+        version = ns.version or kernel_version(ref)
+        result["version"] = version
+        if not version:
+            result["submit_error"] = "could not determine kernel version"
+        else:
+            cmd2 = ["kaggle", "competitions", "submit", COMP, "-k", ref, "-m", ns.message, "-v", str(version)]
+            rc3, out3 = run(cmd2, timeout=3600)
+            result["submit_rc"] = rc3
+            result["submit_tail"] = out3[-2000:]
     write_json(OUT / "push_result.json", result)
     return result
 
