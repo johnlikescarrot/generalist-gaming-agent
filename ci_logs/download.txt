@@ -1,0 +1,165 @@
+
+=== #1 ozertuu/gga-agent-0-429 (score 0.429) ===
+http pull failed for ozertuu/gga-agent-0-429: File is not a zip file; trying CLI
++ kaggle kernels pull ozertuu/gga-agent-0-429 -p research/top10/01_ozertuu__gga-agent-0-429 -m
+Source code and metadata downloaded to research/top10/01_ozertuu__gga-agent-0-429
+
+  retry outlist ozertuu/gga-agent-0-429 (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-agent-0-429 (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-agent-0-429 (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-agent-0-429 (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-agent-0-429 (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status ozertuu/gga-agent-0-429
+ozertuu/gga-agent-0-429 has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #2 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode (score 0.415) ===
+http pull failed for kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode: File is not a zip file; trying CLI
++ kaggle kernels pull kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode -p research/top10/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode -m
+Source code and metadata downloaded to research/top10/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode
+
+  retry outlist kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
+kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #3 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (score 0.41) ===
+  retry pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (1/5) after 4s: HTTP Error 429: Too Many Requests
+  retry pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (2/5) after 8s: HTTP Error 429: Too Many Requests
+  retry pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (3/5) after 16s: HTTP Error 429: Too Many Requests
+  retry pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (4/5) after 32s: HTTP Error 429: Too Many Requests
+http pull failed for shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin: File is not a zip file; trying CLI
++ kaggle kernels pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin -p research/top10/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin -m
+Source code and metadata downloaded to research/top10/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin
+
+  retry outlist shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin
+shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #4 dosjannazirbayev/notebook47bfca4f36 (score 0.401) ===
+  retry pull dosjannazirbayev/notebook47bfca4f36 (1/5) after 4s: HTTP Error 429: Too Many Requests
+  retry pull dosjannazirbayev/notebook47bfca4f36 (2/5) after 8s: HTTP Error 429: Too Many Requests
+  retry pull dosjannazirbayev/notebook47bfca4f36 (3/5) after 16s: HTTP Error 429: Too Many Requests
+http pull failed for dosjannazirbayev/notebook47bfca4f36: File is not a zip file; trying CLI
++ kaggle kernels pull dosjannazirbayev/notebook47bfca4f36 -p research/top10/04_dosjannazirbayev__notebook47bfca4f36 -m
+Source code and metadata downloaded to research/top10/04_dosjannazirbayev__notebook47bfca4f36
+
+  retry outlist dosjannazirbayev/notebook47bfca4f36 (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist dosjannazirbayev/notebook47bfca4f36 (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist dosjannazirbayev/notebook47bfca4f36 (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist dosjannazirbayev/notebook47bfca4f36 (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist dosjannazirbayev/notebook47bfca4f36 (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status dosjannazirbayev/notebook47bfca4f36
+dosjannazirbayev/notebook47bfca4f36 has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #5 flexonafft/qwen-you-have-10-minutes-gga (score 0.392) ===
+http pull failed for flexonafft/qwen-you-have-10-minutes-gga: File is not a zip file; trying CLI
++ kaggle kernels pull flexonafft/qwen-you-have-10-minutes-gga -p research/top10/05_flexonafft__qwen-you-have-10-minutes-gga -m
+Source code and metadata downloaded to research/top10/05_flexonafft__qwen-you-have-10-minutes-gga
+
+  retry outlist flexonafft/qwen-you-have-10-minutes-gga (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist flexonafft/qwen-you-have-10-minutes-gga (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist flexonafft/qwen-you-have-10-minutes-gga (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist flexonafft/qwen-you-have-10-minutes-gga (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist flexonafft/qwen-you-have-10-minutes-gga (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status flexonafft/qwen-you-have-10-minutes-gga
+flexonafft/qwen-you-have-10-minutes-gga has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #6 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (score 0.388) ===
+  retry pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (1/5) after 4s: HTTP Error 429: Too Many Requests
+  retry pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (2/5) after 8s: HTTP Error 429: Too Many Requests
+  retry pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (3/5) after 16s: HTTP Error 429: Too Many Requests
+http pull failed for kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor: File is not a zip file; trying CLI
++ kaggle kernels pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor -p research/top10/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor -m
+Source code and metadata downloaded to research/top10/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor
+
+  retry outlist kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor
+kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #7 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (score 0.388) ===
+  retry pull goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (1/5) after 4s: HTTP Error 429: Too Many Requests
+  retry pull goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (2/5) after 8s: HTTP Error 429: Too Many Requests
+http pull failed for goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388: File is not a zip file; trying CLI
++ kaggle kernels pull goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 -p research/top10/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388 -m
+Source code and metadata downloaded to research/top10/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388
+
+  retry outlist goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #8 ozertuu/gga-sglang-cache-builder (score 0.387) ===
+http pull failed for ozertuu/gga-sglang-cache-builder: File is not a zip file; trying CLI
++ kaggle kernels pull ozertuu/gga-sglang-cache-builder -p research/top10/08_ozertuu__gga-sglang-cache-builder -m
+Source code and metadata downloaded to research/top10/08_ozertuu__gga-sglang-cache-builder
+
+  retry outlist ozertuu/gga-sglang-cache-builder (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-sglang-cache-builder (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-sglang-cache-builder (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-sglang-cache-builder (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist ozertuu/gga-sglang-cache-builder (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status ozertuu/gga-sglang-cache-builder
+ozertuu/gga-sglang-cache-builder has status "KernelWorkerStatus.COMPLETE"
+
+
+=== #9 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach (score 0.387) ===
+http pull failed for areebbb/gga-0-387-when-should-an-agent-ignore-its-coach: File is not a zip file; trying CLI
++ kaggle kernels pull areebbb/gga-0-387-when-should-an-agent-ignore-its-coach -p research/top10/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach -m
+Source code and metadata downloaded to research/top10/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach
+
+  retry outlist areebbb/gga-0-387-when-should-an-agent-ignore-its-coach (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist areebbb/gga-0-387-when-should-an-agent-ignore-its-coach (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist areebbb/gga-0-387-when-should-an-agent-ignore-its-coach (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist areebbb/gga-0-387-when-should-an-agent-ignore-its-coach (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist areebbb/gga-0-387-when-should-an-agent-ignore-its-coach (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+areebbb/gga-0-387-when-should-an-agent-ignore-its-coach has status "KernelWorkerStatus.ERROR"
+
+
+=== #10 dennis6886/gga-agent-qwen-actor-and-background-coach (score 0.386) ===
+http pull failed for dennis6886/gga-agent-qwen-actor-and-background-coach: File is not a zip file; trying CLI
++ kaggle kernels pull dennis6886/gga-agent-qwen-actor-and-background-coach -p research/top10/10_dennis6886__gga-agent-qwen-actor-and-background-coach -m
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+  retry outlist dennis6886/gga-agent-qwen-actor-and-background-coach (1/5) after 4s: HTTP Error 404: Not Found
+  retry outlist dennis6886/gga-agent-qwen-actor-and-background-coach (2/5) after 8s: HTTP Error 404: Not Found
+  retry outlist dennis6886/gga-agent-qwen-actor-and-background-coach (3/5) after 16s: HTTP Error 404: Not Found
+  retry outlist dennis6886/gga-agent-qwen-actor-and-background-coach (4/5) after 32s: HTTP Error 404: Not Found
+  retry outlist dennis6886/gga-agent-qwen-actor-and-background-coach (5/5) after 64s: HTTP Error 404: Not Found
++ kaggle kernels status dennis6886/gga-agent-qwen-actor-and-background-coach
+dennis6886/gga-agent-qwen-actor-and-background-coach has status "KernelWorkerStatus.COMPLETE"
+
+#1 ozertuu/gga-agent-0-429 score=0.429 lines=5587 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers']
+#2 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode score=0.415 lines=5405 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers']
+#3 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin score=0.41 lines=5405 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers']
+#4 dosjannazirbayev/notebook47bfca4f36 score=0.401 lines=6398 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers', 'turn_mode']
+#5 flexonafft/qwen-you-have-10-minutes-gga score=0.392 lines=5436 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/albucino-qwen3-8-flash-next-drafter', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers']
+#6 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor score=0.388 lines=5346 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers']
+#7 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 score=0.388 lines=5717 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers']
+#8 ozertuu/gga-sglang-cache-builder score=0.387 lines=5728 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'torch', 'transformers']
+#9 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach score=0.387 lines=5683 models=['albucino-qwen3-8-flash-next-drafter/transformers', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround', 'intel-qwen3.8-flash-next-w4a16-autoround/transformers', 'nihilisticneuralnet/gga-qwenfn-agent'] mentions=['%%writefile', 'GGAInferenceServer', 'SGLang', 'TURN_SETTLE', 'actor', 'coach', 'crop', 'frames', 'grid', 'solver', 'submission.parquet', 'torch', 'transformers']
+#10 dennis6886/gga-agent-qwen-actor-and-background-coach score=0.386 lines=None models=None mentions=None
+DONE

@@ -1,0 +1,20 @@
+probe /kernels/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /datasets/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /kernels/list?pageSize=20: HTTP Error 429: Too Many Requests
+attempt 1/10 unresolved; sleeping 45s
+probe /kernels/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /datasets/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /kernels/list?pageSize=20: HTTP Error 429: Too Many Requests
+attempt 2/10 unresolved; sleeping 90s
+probe /kernels/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /datasets/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /kernels/list?pageSize=20: HTTP Error 429: Too Many Requests
+attempt 3/10 unresolved; sleeping 135s
+probe /kernels/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /datasets/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /kernels/list?pageSize=20: HTTP Error 429: Too Many Requests
+attempt 4/10 unresolved; sleeping 180s
+probe /kernels/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /datasets/list?mine=true&pageSize=20: HTTP Error 429: Too Many Requests
+probe /kernels/list?pageSize=20: HTTP Error 429: Too Many Requests
+attempt 5/10 unresolved; sleeping 225s

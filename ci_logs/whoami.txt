@@ -1,0 +1,11 @@
+resolved username: 
+--- mine ---
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+--- my submissions ---
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions
+
+You have been rate limited. Wait a little while before retrying.
+--- leaderboard me ---
+Either --show or --download must be specified
