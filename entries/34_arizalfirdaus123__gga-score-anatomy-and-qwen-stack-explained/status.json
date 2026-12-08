@@ -1,0 +1,13 @@
+{
+  "ref": "arizalfirdaus123/gga-score-anatomy-and-qwen-stack-explained",
+  "rank": 34,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 10458
+  },
+  "files": [
+    "gga-score-anatomy-and-qwen-stack-explained.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

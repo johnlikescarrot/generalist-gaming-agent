@@ -1,0 +1,25 @@
+{
+  "id": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v3-fast-replies",
+  "id_no": 147703755,
+  "title": "Hybrid Gemma 4 31B Public Solvers V3 Fast Replies",
+  "code_file": "hybrid-gemma-4-31b-public-solvers-v3-fast-replies.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaRtxPro6000"
+}

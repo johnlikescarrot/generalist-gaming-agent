@@ -1,0 +1,9 @@
+usage: kaggle competitions submission-limits [-h] [--json] [-q] [competition]
+
+options:
+  -h, --help   show this help message and exit
+  competition  Competition URL suffix (use "kaggle competitions list" to show options)
+               If empty, the default competition will be used (use "kaggle config set competition")"
+  --json       Emit the limits as JSON instead of the human-readable view.
+  -q, --quiet  Suppress printing information about the upload/download progress
+

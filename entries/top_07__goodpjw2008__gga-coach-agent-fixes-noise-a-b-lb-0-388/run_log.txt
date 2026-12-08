@@ -1,0 +1,39 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+rerun=False
+wheelhouse=/kaggle/input/pennyroyal-v253
+flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1
+draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1
+common setup done at 5s
+server interpreter: /usr/bin/python3.12 (3, 12, True)
+commit run (not a competition rerun): the model server starts only in the rerun
+Writing /kaggle/working/o1/o1_perception.py
+Writing /kaggle/working/o1/o1_actions.py
+Writing /kaggle/working/o1/o1_pickers.py
+Writing /kaggle/working/o1/o1_agent.py
+Writing /kaggle/working/solvers/dispatch.py
+Writing /kaggle/working/solvers/__init__.py
+Writing /kaggle/working/solvers/asteroid_capitalist.py
+Writing /kaggle/working/solvers/blarglike.py
+Writing /kaggle/working/solvers/cavebots.py
+Writing /kaggle/working/solvers/generic.py
+Writing /kaggle/working/solvers/off_line.py
+Writing /kaggle/working/scripted_agent.py
+serving at 24s, model=starting
+coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0} | ours: {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0}
+[GGA InferenceServer] Loaded agent: Agent
+[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 636404 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 2073219 bytes to __results__.html

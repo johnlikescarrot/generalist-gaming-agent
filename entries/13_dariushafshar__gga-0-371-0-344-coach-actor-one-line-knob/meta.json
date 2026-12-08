@@ -1,0 +1,20 @@
+{
+  "ref": "dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob",
+  "title": "GGA 0.371 / 0.344 | Coach + Actor, one-line knob",
+  "author": "Dariush Afshar",
+  "slug": "",
+  "votes": 3,
+  "version": 0,
+  "last_run": "2026-12-05 04:46:11.990000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 13
+}

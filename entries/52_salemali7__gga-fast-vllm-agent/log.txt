@@ -1,0 +1,96 @@
+[{"stream_name":"stderr","time":4.822164878,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.8221913480000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.822193208,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.822194338,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":5.118291588,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":5.118311178,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":5.118313238,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":5.118314338,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.779444349,"data":"[Setup] Selected weights: /kaggle/input/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2\n"}
+,{"stream_name":"stdout","time":48.870876124,"data":"[Setup] Pre-read 1 shard(s) (347 chunks) in 43.1s\n"}
+,{"stream_name":"stdout","time":48.971362696,"data":"[Server] vLLM not installed; using optimized in-process Transformers backend.\n"}
+,{"stream_name":"stdout","time":48.986194971,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":48.992294629,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":49.072709549,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":49.080555596,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":49.088839063,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":49.09478857,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":49.102837567,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":49.112157274,"data":"Writing /kaggle/working/submission/__init__.py\n"}
+,{"stream_name":"stdout","time":49.120547551,"data":"Writing /kaggle/working/submission/runtime.py\n"}
+,{"stream_name":"stdout","time":49.127888248,"data":"Writing /kaggle/working/submission/prompting.py\n"}
+,{"stream_name":"stdout","time":49.136368375,"data":"Writing /kaggle/working/submission/vlm_client.py\n"}
+,{"stream_name":"stdout","time":49.143340822,"data":"Writing /kaggle/working/agent.py\n"}
+,{"stream_name":"stderr","time":49.153132419,"data":"cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead\n"}
+,{"stream_name":"stdout","time":49.172600091,"data":"[Sanity] Installing Chromium from kit/ for local sanity check...\n"}
+,{"stream_name":"stderr","time":49.353924464,"data":"cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead\n"}
+,{"stream_name":"stderr","time":49.353929654,"data":"\n"}
+,{"stream_name":"stderr","time":49.353931064,"data":"cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead\n"}
+,{"stream_name":"stderr","time":83.164358284,"data":"\rApplying quantization config:   0%|          | 0/410 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":83.183782836,"data":"\rApplying quantization config:   0%|          | 0/410 [00:00\u003c?, ?it/s]\rApplying quantization config: 100%|██████████| 410/410 [00:00\u003c00:00, 18907.80it/s]\n"}
+,{"stream_name":"stderr","time":83.185460426,"data":"\rApplying quantization config: 100%|██████████| 410/410 [00:00\u003c00:00, 18907.80it/s]\n"}
+,{"stream_name":"stderr","time":83.185475196,"data":"\n"}
+,{"stream_name":"stderr","time":83.185477056,"data":"\n"}
+,{"stream_name":"stderr","time":83.185741256,"data":"\rCompressing model:   0%|          | 0/410 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":83.197964181,"data":"\rCompressing model:   0%|          | 0/410 [00:00\u003c?, ?it/s]\rCompressing model: 100%|██████████| 410/410 [00:00\u003c00:00, 34160.32it/s]\n"}
+,{"stream_name":"stderr","time":83.36268204,"data":"\rCompressing model: 100%|██████████| 410/410 [00:00\u003c00:00, 34160.32it/s]\n"}
+,{"stream_name":"stderr","time":83.36268907,"data":"\n"}
+,{"stream_name":"stderr","time":83.36269012,"data":"\n"}
+,{"stream_name":"stdout","time":84.911266191,"data":"[Sanity 1/2] Testing routed scripted solver on off_line...\n"}
+,{"stream_name":"stdout","time":102.23329114,"data":"  solver step=  1 t=  0.2s   21.3ms -\u003e press_key ok=True\n"}
+,{"stream_name":"stdout","time":102.23331236,"data":"  solver step=  2 t=  0.4s   12.9ms -\u003e skip ok=True\n"}
+,{"stream_name":"stdout","time":102.629639043,"data":"  solver step=  3 t=  0.6s    6.5ms -\u003e sequence ok=True\n"}
+,{"stream_name":"stdout","time":102.629645003,"data":"  solver step=  4 t=  0.8s    7.0ms -\u003e sequence ok=True\n"}
+,{"stream_name":"stdout","time":103.029238983,"data":"  solver step=  5 t=  1.0s    7.2ms -\u003e sequence ok=True\n"}
+,{"stream_name":"stdout","time":105.029782507,"data":"  solver step= 15 t=  3.0s    8.8ms -\u003e sequence ok=True\n"}
+,{"stream_name":"stdout","time":108.029370525,"data":"  solver step= 30 t=  6.0s    7.1ms -\u003e sequence ok=True\n"}
+,{"stream_name":"stdout","time":111.029318385,"data":"  solver step= 45 t=  9.0s    7.9ms -\u003e sequence ok=True\n"}
+,{"stream_name":"stdout","time":112.437881996,"data":"[Sanity 1/2] Solver done: 50 steps | p50=9.0ms\n"}
+,{"stream_name":"stdout","time":112.437910546,"data":"[Sanity 2/2] Testing Phase1Agent VLM fallback directly on off_line...\n"}
+,{"stream_name":"stderr","time":129.328779132,"data":"\rDispatching model:   0%|          | 0/1763 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":129.345436996,"data":"\rDispatching model:   0%|          | 0/1763 [00:00\u003c?, ?it/s]\rDispatching model: 100%|██████████| 1763/1763 [00:00\u003c00:00, 52968.10it/s]\n"}
+,{"stream_name":"stderr","time":129.345733816,"data":"\rDispatching model: 100%|██████████| 1763/1763 [00:00\u003c00:00, 52968.10it/s]\n"}
+,{"stream_name":"stderr","time":129.345738846,"data":"\n"}
+,{"stream_name":"stderr","time":129.345740266,"data":"\n"}
+,{"stream_name":"stderr","time":129.346002076,"data":"\rDecompressing model:   0%|          | 0/410 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":129.449717017,"data":"\rDecompressing model:   0%|          | 0/410 [00:00\u003c?, ?it/s]\rDecompressing model:   9%|▊         | 35/410 [00:00\u003c00:01, 338.90it/s]\n"}
+,{"stream_name":"stderr","time":129.55187698,"data":"\rDecompressing model:   9%|▊         | 35/410 [00:00\u003c00:01, 338.90it/s]\rDecompressing model:  20%|█▉        | 80/410 [00:00\u003c00:00, 398.24it/s]\n"}
+,{"stream_name":"stderr","time":129.654194002,"data":"\rDecompressing model:  20%|█▉        | 80/410 [00:00\u003c00:00, 398.24it/s]\rDecompressing model:  30%|███       | 124/410 [00:00\u003c00:00, 412.78it/s]\n"}
+,{"stream_name":"stderr","time":129.755582325,"data":"\rDecompressing model:  30%|███       | 124/410 [00:00\u003c00:00, 412.78it/s]\rDecompressing model:  41%|████▏     | 170/410 [00:00\u003c00:00, 428.82it/s]\n"}
+,{"stream_name":"stderr","time":129.855636968,"data":"\rDecompressing model:  41%|████▏     | 170/410 [00:00\u003c00:00, 428.82it/s]\rDecompressing model:  52%|█████▏    | 214/410 [00:00\u003c00:00, 432.69it/s]\n"}
+,{"stream_name":"stderr","time":129.955989261,"data":"\rDecompressing model:  52%|█████▏    | 214/410 [00:00\u003c00:00, 432.69it/s]\rDecompressing model:  63%|██████▎   | 259/410 [00:00\u003c00:00, 437.84it/s]\n"}
+,{"stream_name":"stderr","time":130.057500654,"data":"\rDecompressing model:  63%|██████▎   | 259/410 [00:00\u003c00:00, 437.84it/s]\rDecompressing model:  74%|███████▍  | 303/410 [00:00\u003c00:00, 436.55it/s]\n"}
+,{"stream_name":"stderr","time":130.157680997,"data":"\rDecompressing model:  74%|███████▍  | 303/410 [00:00\u003c00:00, 436.55it/s]\rDecompressing model:  85%|████████▍ | 348/410 [00:00\u003c00:00, 440.58it/s]\n"}
+,{"stream_name":"stderr","time":130.25812461,"data":"\rDecompressing model:  85%|████████▍ | 348/410 [00:00\u003c00:00, 440.58it/s]\rDecompressing model:  96%|█████████▌| 393/410 [00:00\u003c00:00, 442.84it/s]\n"}
+,{"stream_name":"stderr","time":130.301388794,"data":"\rDecompressing model:  96%|█████████▌| 393/410 [00:00\u003c00:00, 442.84it/s]\rDecompressing model: 100%|██████████| 410/410 [00:00\u003c00:00, 429.33it/s]\n"}
+,{"stream_name":"stderr","time":130.358662123,"data":"\rDecompressing model: 100%|██████████| 410/410 [00:00\u003c00:00, 429.33it/s]\n"}
+,{"stream_name":"stderr","time":130.358668423,"data":"\n"}
+,{"stream_name":"stderr","time":130.358669473,"data":"\n"}
+,{"stream_name":"stdout","time":130.981315624,"data":"  vlm step=  1 t=  0.2s   2877ms -\u003e press_key {'key': 'Space'} ok=True\n"}
+,{"stream_name":"stdout","time":131.579842744,"data":"  vlm step=  2 t=  3.2s    412ms -\u003e press_key {'key': 'Space'} ok=True\n"}
+,{"stream_name":"stdout","time":132.37959185,"data":"  vlm step=  3 t=  3.8s    739ms -\u003e sequence {'steps': [{'keys': ['ArrowUp'], 'duration_ms': 0}]} ok=True\n"}
+,{"stream_name":"stdout","time":133.178856385,"data":"  vlm step=  4 t=  4.6s    711ms -\u003e sequence {'steps': [{'keys': ['ArrowUp'], 'duration_ms': 0}]} ok=True\n"}
+,{"stream_name":"stdout","time":133.980385021,"data":"  vlm step=  5 t=  5.4s    705ms -\u003e sequence {'steps': [{'keys': ['ArrowLeft'], 'duration_ms': 0}]} ok=True\n"}
+,{"stream_name":"stdout","time":137.579941906,"data":"  vlm step= 10 t=  9.0s    708ms -\u003e sequence {'steps': [{'keys': ['ArrowUp'], 'duration_ms': 0}]} ok=True\n"}
+,{"stream_name":"stdout","time":140.438807735,"data":"[Sanity 2/2] Phase1Agent done: 13 steps | p50=707ms\n"}
+,{"stream_name":"stderr","time":142.530305305,"data":"\rApplying quantization config:   0%|          | 0/410 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":142.552021287,"data":"\rApplying quantization config:   0%|          | 0/410 [00:00\u003c?, ?it/s]\rApplying quantization config: 100%|██████████| 410/410 [00:00\u003c00:00, 19451.68it/s]\n"}
+,{"stream_name":"stderr","time":142.552295427,"data":"\rApplying quantization config: 100%|██████████| 410/410 [00:00\u003c00:00, 19451.68it/s]\n"}
+,{"stream_name":"stderr","time":142.552300257,"data":"\n"}
+,{"stream_name":"stderr","time":142.552301477,"data":"\n"}
+,{"stream_name":"stderr","time":142.552556987,"data":"\rCompressing model:   0%|          | 0/410 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stderr","time":142.565705672,"data":"\rCompressing model:   0%|          | 0/410 [00:00\u003c?, ?it/s]\rCompressing model: 100%|██████████| 410/410 [00:00\u003c00:00, 33812.40it/s]\n"}
+,{"stream_name":"stderr","time":142.718936126,"data":"\rCompressing model: 100%|██████████| 410/410 [00:00\u003c00:00, 33812.40it/s]\n"}
+,{"stream_name":"stderr","time":142.718947866,"data":"\n"}
+,{"stream_name":"stderr","time":142.718949386,"data":"\n"}
+,{"stream_name":"stdout","time":143.907070129,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":143.907110289,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":148.076050255,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":148.076070305,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":148.153964886,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":148.153976466,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":148.49740284,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":148.539549404,"data":"[NbConvertApp] Writing 182164 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":149.703673196,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":150.123882561,"data":"[NbConvertApp] Writing 1000272 bytes to __results__.html\n"}
+]

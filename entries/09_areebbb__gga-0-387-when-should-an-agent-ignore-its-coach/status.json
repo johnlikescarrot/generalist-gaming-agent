@@ -1,0 +1,14 @@
+{
+  "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+  "rank": 9,
+  "steps": {
+    "code_rc": "already"
+  },
+  "files": [
+    "gga-0-387-when-should-an-agent-ignore-its-coach.ipynb",
+    "kernel-metadata.json",
+    "log.txt",
+    "meta.json",
+    "status.json"
+  ]
+}

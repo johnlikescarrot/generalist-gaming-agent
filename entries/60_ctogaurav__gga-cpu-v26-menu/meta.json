@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-cpu-v26-menu",
+  "title": "Gga Cpu V26 Menu",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-11-29 15:34:19.323000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 60
+}

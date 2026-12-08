@@ -1,0 +1,5 @@
+leaderboard https://www.kaggle.com/api/v1/competitions/generalist-gaming-agent/leaderboard/view 200
+kernels/list sort=scoreDescending page=1 -> 429 n={'code': 429, 'message': 'Too many requests'}
+kernels/list sort=voteCount page=1 -> 429 n={'code': 429, 'message': 'Too many requests'}
+kernels/list sort=dateRun page=1 -> 429 n={'code': 429, 'message': 'Too many requests'}
+done 0

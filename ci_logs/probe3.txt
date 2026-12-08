@@ -1,0 +1,11 @@
+date: Tue Dec  8 15:02:38 UTC 2026
+Python 3.14.4
+[200] 0.30s https://www.kaggle.com/api/v1/competitions/list?pageSize=2
+    b'[{"titleNullable":"Google - Agent Harness on Physical-Engineering\\u0027s Last Exam","urlNullable":"https://www.kaggle.com/competitions/physical-engineerings-last-exam","descriptionNullable":"Build autonomous agent harnesses to solve real-world structural, civil, electrical, and mechanical engineering tasks","organizationNameNullable":"Google","categoryNullable":"Featured","rewardNullable":"400,000'
+[400] 0.12s https://www.kaggle.com/api/v1/competitions/list?competition=generalist-gaming-agent&pageSize=2
+    b'{"code":400,"message":"Invalid field \\u0027competition\\u0027"}'
+[200] 0.27s https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sortBy=scoreDescending&pageSize=5
+    b'[{"id":0,"ref":"ozertuu/gga-agent-0-429","title":"GGA Agent 0.429+","author":"Ertu\xc4\x9frul \xc3\x96zer","slug":"","lastRunTime":"2026-12-08T00:02:38.287Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"hasEnableTpu":false,"enableInternet":false,"hasEnableInternet":false,"categoryIds":[]'
+[200] 0.12s https://www.kaggle.com/api/i/competitions.CompetitionService/ListCompetitions
+    b'{"totalResults":766}'
+token len 37

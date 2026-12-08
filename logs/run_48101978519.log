@@ -1,0 +1,269 @@
+submit	Set up job	﻿2026-12-08T16:07:41.6340219Z Current runner version: '2.338.2'
+submit	Set up job	2026-12-08T16:07:41.6361907Z ##[group]Runner Image Provisioner
+submit	Set up job	2026-12-08T16:07:41.6362756Z Hosted Compute Agent
+submit	Set up job	2026-12-08T16:07:41.6363259Z Version: 20261111.635
+submit	Set up job	2026-12-08T16:07:41.6363820Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+submit	Set up job	2026-12-08T16:07:41.6364436Z Build Date: 2026-11-11T01:49:01Z
+submit	Set up job	2026-12-08T16:07:41.6365043Z Worker ID: {e7c341ec-8d8f-445c-8e6c-9d34e4251b85}
+submit	Set up job	2026-12-08T16:07:41.6365685Z Region: westus2
+submit	Set up job	2026-12-08T16:07:41.6366190Z Cloud: Azure
+submit	Set up job	2026-12-08T16:07:41.6366671Z ##[endgroup]
+submit	Set up job	2026-12-08T16:07:41.6367817Z ##[group]Operating System
+submit	Set up job	2026-12-08T16:07:41.6368521Z Ubuntu
+submit	Set up job	2026-12-08T16:07:41.6369026Z 26.04.1
+submit	Set up job	2026-12-08T16:07:41.6369468Z LTS
+submit	Set up job	2026-12-08T16:07:41.6369893Z ##[endgroup]
+submit	Set up job	2026-12-08T16:07:41.6370448Z ##[group]Runner Image
+submit	Set up job	2026-12-08T16:07:41.6370998Z Image: ubuntu-26.04
+submit	Set up job	2026-12-08T16:07:41.6371527Z Version: 20261129.15.1
+submit	Set up job	2026-12-08T16:07:41.6372396Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+submit	Set up job	2026-12-08T16:07:41.6373844Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+submit	Set up job	2026-12-08T16:07:41.6374643Z ##[endgroup]
+submit	Set up job	2026-12-08T16:07:41.6375696Z ##[group]GITHUB_TOKEN Permissions
+submit	Set up job	2026-12-08T16:07:41.6377188Z Contents: write
+submit	Set up job	2026-12-08T16:07:41.6377800Z Metadata: read
+submit	Set up job	2026-12-08T16:07:41.6378433Z PullRequests: write
+submit	Set up job	2026-12-08T16:07:41.6379280Z ##[endgroup]
+submit	Set up job	2026-12-08T16:07:41.6381022Z Secret source: Actions
+submit	Set up job	2026-12-08T16:07:41.6381846Z Cache mode: write
+submit	Set up job	2026-12-08T16:07:41.6382417Z Prepare workflow directory
+submit	Set up job	2026-12-08T16:07:41.6832300Z Prepare all required actions
+submit	Set up job	2026-12-08T16:07:41.6900420Z Getting action download info
+submit	Set up job	2026-12-08T16:07:42.0582218Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+submit	Set up job	2026-12-08T16:07:42.1631811Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+submit	Set up job	2026-12-08T16:07:42.3617524Z Complete job name: submit
+submit	Run actions/checkout@v4	﻿2026-12-08T16:07:42.4267913Z ##[group]Run actions/checkout@v4
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4268960Z with:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4269419Z   repository: johnlikescarrot/generalist-gaming-agent
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4272772Z   token: ***
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4273136Z   ssh-strict: true
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4273506Z   ssh-user: git
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4273882Z   persist-credentials: true
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4274283Z   clean: true
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4274658Z   sparse-checkout-cone-mode: true
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4275092Z   fetch-depth: 1
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4275469Z   fetch-tags: false
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4275850Z   show-progress: true
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4276223Z   lfs: false
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4276567Z   submodules: false
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4276938Z   set-safe-directory: true
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4277355Z   allow-unsafe-pr-checkout: false
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4277947Z env:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4278645Z   KAGGLE_API_TOKEN: ***
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4279119Z   KAGGLE_USERNAME: 
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4279486Z   FORCE_SUBMIT: false
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.4279888Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8130697Z Syncing repository: johnlikescarrot/generalist-gaming-agent
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8132984Z ##[group]Getting Git version info
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8134036Z Working directory is '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent'
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8135175Z [command]/usr/bin/git version
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8157456Z git version 2.56.1
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8180090Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8192821Z Temporarily overriding HOME='/home/runner/work/_temp/3322ae89-4830-4ad6-96d0-3e83ff4cf13f' before making global git config changes
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8194515Z Adding repository directory to the temporary git global config as a safe directory
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8197771Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8263403Z Deleting the contents of '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent'
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8266954Z ##[group]Initializing the repository
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8271361Z [command]/usr/bin/git init /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8368098Z hint: Using 'master' as the name for the initial branch. This default branch name
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8369263Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8370207Z hint: to use in all of your new repositories, which will suppress this warning,
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8370816Z hint: call:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8371146Z hint:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8371572Z hint: 	git config --global init.defaultBranch <name>
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8372113Z hint:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8372591Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8373497Z hint: 'development'. The just-created branch can be renamed via this command:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8374105Z hint:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8374446Z hint: 	git branch -m <name>
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8374843Z hint:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8375412Z hint: Disable this message with "git config set advice.defaultBranchName false"
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8381039Z Initialized empty Git repository in /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/.git/
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8391838Z [command]/usr/bin/git remote add origin https://github.com/johnlikescarrot/generalist-gaming-agent
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8441582Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8442528Z ##[group]Disabling automatic garbage collection
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8444079Z [command]/usr/bin/git config --local gc.auto 0
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8481336Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8482287Z ##[group]Setting up auth
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8483179Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.8514041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9049512Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9078957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9320572Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9351516Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9597892Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9633622Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9634371Z ##[group]Fetching the repository
+submit	Run actions/checkout@v4	2026-12-08T16:07:42.9641628Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ee2691d4c489eb53d3cd5b49712cbe3a2f0b764a:refs/remotes/origin/main
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5803318Z From https://github.com/johnlikescarrot/generalist-gaming-agent
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5804594Z  * [new ref]         ee2691d4c489eb53d3cd5b49712cbe3a2f0b764a -> origin/main
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5839749Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5840729Z ##[group]Determining the checkout info
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5841790Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5842416Z [command]/usr/bin/git sparse-checkout disable
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5876227Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5905291Z ##[group]Checking out the ref
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.5910005Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.6514860Z Switched to a new branch 'main'
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.6516653Z branch 'main' set up to track 'origin/main'.
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.6527387Z ##[endgroup]
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.6572121Z [command]/usr/bin/git log -1 --format=%H
+submit	Run actions/checkout@v4	2026-12-08T16:07:43.6593673Z ee2691d4c489eb53d3cd5b49712cbe3a2f0b764a
+submit	Run actions/setup-python@v5	﻿2026-12-08T16:07:43.6903197Z ##[group]Run actions/setup-python@v5
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6904264Z with:
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6905043Z   python-version: 3.11
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6905913Z   check-latest: false
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6913351Z   token: ***
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6914192Z   update-environment: true
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6915116Z   allow-prereleases: false
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6916016Z   freethreaded: false
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6916850Z env:
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6917775Z   KAGGLE_API_TOKEN: ***
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6918686Z   KAGGLE_USERNAME: 
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6919477Z   FORCE_SUBMIT: false
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.6920262Z ##[endgroup]
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.8023599Z ##[group]Installed versions
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.8163454Z (node:2190) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.8166063Z (Use `node --trace-deprecation ...` to show where the warning was created)
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.8167584Z Successfully set up CPython (3.11.18)
+submit	Run actions/setup-python@v5	2026-12-08T16:07:43.8169508Z ##[endgroup]
+submit	Install Kaggle CLI	﻿2026-12-08T16:07:43.8383953Z ##[group]Run pip install --quiet -r requirements.txt
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8385401Z ^[[36;1mpip install --quiet -r requirements.txt^[[0m
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8546905Z shell: /usr/bin/bash -e {0}
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8548461Z env:
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8550051Z   KAGGLE_API_TOKEN: ***
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8551468Z   KAGGLE_USERNAME: 
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8552596Z   FORCE_SUBMIT: false
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8554138Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8556118Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8557588Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8559576Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8561398Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8563239Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+submit	Install Kaggle CLI	2026-12-08T16:07:43.8564894Z ##[endgroup]
+submit	Push and submit solution kernel	﻿2026-12-08T16:07:54.5342066Z ##[group]Run if [ -n "$KAGGLE_API_TOKEN" ]; then echo "::add-mask::$KAGGLE_API_TOKEN"; fi
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5342643Z ^[[36;1mif [ -n "$KAGGLE_API_TOKEN" ]; then echo "::add-mask::$KAGGLE_API_TOKEN"; fi^[[0m
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5343038Z ^[[36;1mpython scripts/submit_solution.py^[[0m
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5374990Z shell: /usr/bin/bash -e {0}
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5375246Z env:
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5375705Z   KAGGLE_API_TOKEN: ***
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5375947Z   KAGGLE_USERNAME: 
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5376169Z   FORCE_SUBMIT: false
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5376455Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5376836Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5377213Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5377568Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5377904Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5378464Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5379814Z ##[endgroup]
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5702866Z [progress] start
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5712863Z our latest submission: None -> score=None
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5713589Z [progress] discovering username
+submit	Push and submit solution kernel	2026-12-08T16:07:54.7916550Z API probe /kernels/list?mine=true&page=1&page_size=5 failed: HTTP Error 429: Too Many Requests
+submit	Push and submit solution kernel	2026-12-08T16:07:54.9868821Z API probe /datasets/list?mine=true&page=1&page_size=5 failed: HTTP Error 429: Too Many Requests
+submit	Push and submit solution kernel	2026-12-08T16:07:54.9878044Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:07:56.3708955Z transient failure; backing off 30s (1/7)
+submit	Push and submit solution kernel	2026-12-08T16:08:26.3709407Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:08:26.9671213Z transient failure; backing off 60s (2/7)
+submit	Push and submit solution kernel	2026-12-08T16:09:26.9675103Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:09:32.5510994Z transient failure; backing off 120s (3/7)
+submit	Push and submit solution kernel	2026-12-08T16:11:32.5515076Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:11:33.1287246Z transient failure; backing off 240s (4/7)
+submit	Push and submit solution kernel	2026-12-08T16:15:33.1289580Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:15:33.7509492Z transient failure; backing off 300s (5/7)
+submit	Push and submit solution kernel	2026-12-08T16:20:33.7511114Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3981970Z [progress] username via CLI list: sonnguyen10
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3983167Z [progress] kernel_ref=sonnguyen10/generalist-agent-solution
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3987720Z [progress] kernels push starting
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3988542Z + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/solution
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3864467Z rc=1
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3865449Z Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3866249Z 
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3866514Z 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3866813Z 
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3986589Z FATAL: kernels push failed
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3996511Z ##[error]Process completed with exit code 1.
+submit	Open and merge score PR	﻿2026-12-08T16:20:35.4046595Z ##[group]Run set -euo pipefail
+submit	Open and merge score PR	2026-12-08T16:20:35.4046918Z ^[[36;1mset -euo pipefail^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4047308Z ^[[36;1mif [ ! -f scores/last_result.json ] && [ ! -f scores/last_error.txt ] && [ ! -f scores/progress.txt ]; then^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4047771Z ^[[36;1m  echo "No submission record or diagnostics; skipping PR."^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4048047Z ^[[36;1m  exit 0^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4048392Z ^[[36;1mfi^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4048605Z ^[[36;1mif [ -f scores/last_result.json ]; then^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4048997Z ^[[36;1m  SCORE="$(python -c "import json;print(json.load(open('scores/last_result.json'))['score'])")"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4049553Z ^[[36;1m  VERSION="$(python -c "import json;print(json.load(open('scores/last_result.json'))['version'])")"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4049931Z ^[[36;1m  KIND="score"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4050122Z ^[[36;1melse^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4050293Z ^[[36;1m  SCORE="error"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4050481Z ^[[36;1m  VERSION="0"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4050672Z ^[[36;1m  KIND="diagnostics"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4050912Z ^[[36;1mfi^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4051171Z ^[[36;1m# Only open a PR when the recorded score/version/error actually changed^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4051500Z ^[[36;1mif [ -f scores/.last_pr_version ]; then^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4051755Z ^[[36;1m  prev="$(cat scores/.last_pr_version)"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4052097Z ^[[36;1m  prevscore="$(cat scores/.last_pr_score 2>/dev/null || echo none)"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4052466Z ^[[36;1m  if [ "$prev" = "$VERSION" ] && [ "$prevscore" = "$SCORE" ]; then^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4052820Z ^[[36;1m    echo "No score/version change since last PR; skipping."^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4053111Z ^[[36;1m    exit 0^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4053289Z ^[[36;1m  fi^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4053453Z ^[[36;1mfi^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4053662Z ^[[36;1mprintf '%s' "$VERSION" > scores/.last_pr_version^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4053952Z ^[[36;1mprintf '%s' "$SCORE" > scores/.last_pr_score^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4054226Z ^[[36;1mgit config user.name "github-actions[bot]"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4054588Z ^[[36;1mgit config user.email "41898282+github-actions[bot]@users.noreply.github.com"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4054963Z ^[[36;1mgit add -A scores solution/kernel-metadata.json^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4055237Z ^[[36;1mif git diff --cached --quiet; then^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4055478Z ^[[36;1m  echo "No score changes to commit."^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4055704Z ^[[36;1m  exit 0^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4055866Z ^[[36;1mfi^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4056082Z ^[[36;1mSAFE_SCORE="$(echo "$SCORE" | tr -cd '0-9a-zA-Z._-')"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4056529Z ^[[36;1mif [ "$KIND" = "score" ]; then^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4056799Z ^[[36;1m  TITLE="score: ${SCORE} — solution v${VERSION}"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4057171Z ^[[36;1m  BR="score/solution-v${VERSION}-${SAFE_SCORE}-$(date -u +%Y%m%d-%H%M%S)"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4057518Z ^[[36;1m  MSG="score: ${SCORE} (solution v${VERSION})"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4057933Z ^[[36;1m  BODY="Automated submission record.\n\n- score: **${SCORE}**\n- kernel version: ${VERSION}\n- target: >0.588"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4058447Z ^[[36;1melse^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4058708Z ^[[36;1m  TITLE="submit diagnostics [error] — see scores/last_error.txt"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4059028Z ^[[36;1m  BR="diag/solution-$(date -u +%Y%m%d-%H%M%S)"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4059306Z ^[[36;1m  MSG="submit diagnostics (no score recorded)"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4059727Z ^[[36;1m  BODY="Automated failure diagnostics for the submission run (scores/last_error.txt, scores/progress.txt)."^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4060111Z ^[[36;1mfi^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4060295Z ^[[36;1mgit checkout -b "$BR"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4060498Z ^[[36;1mgit commit -m "$MSG"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4060715Z ^[[36;1mgit push origin "$BR"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4061060Z ^[[36;1mgh label create "scores" --color 5319E7 --description "Submission score records" || true^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4061571Z ^[[36;1mgh label create "score:${SAFE_SCORE}" --color FBCA04 --description "Notebook score ${SCORE}" || true^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4062199Z ^[[36;1mPR_URL="$(gh pr create --base main --head "$BR" --title "$TITLE" --body "$BODY")"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4062528Z ^[[36;1mPR_NUM="${PR_URL##*/}"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4062750Z ^[[36;1mecho "Opened PR ${PR_NUM}"^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4062980Z ^[[36;1mgh pr merge "$PR_NUM" --merge^[[0m
+submit	Open and merge score PR	2026-12-08T16:20:35.4094280Z shell: /usr/bin/bash -e {0}
+submit	Open and merge score PR	2026-12-08T16:20:35.4094502Z env:
+submit	Open and merge score PR	2026-12-08T16:20:35.4094929Z   KAGGLE_API_TOKEN: ***
+submit	Open and merge score PR	2026-12-08T16:20:35.4095140Z   KAGGLE_USERNAME: 
+submit	Open and merge score PR	2026-12-08T16:20:35.4095321Z   FORCE_SUBMIT: false
+submit	Open and merge score PR	2026-12-08T16:20:35.4095577Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Open and merge score PR	2026-12-08T16:20:35.4095967Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+submit	Open and merge score PR	2026-12-08T16:20:35.4096427Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Open and merge score PR	2026-12-08T16:20:35.4096737Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Open and merge score PR	2026-12-08T16:20:35.4097039Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Open and merge score PR	2026-12-08T16:20:35.4097365Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+submit	Open and merge score PR	2026-12-08T16:20:35.4099750Z   GH_TOKEN: ***
+submit	Open and merge score PR	2026-12-08T16:20:35.4099935Z ##[endgroup]
+submit	Open and merge score PR	2026-12-08T16:20:35.4216622Z No score/version change since last PR; skipping.
+submit	Post Run actions/checkout@v4	﻿2026-12-08T16:20:35.4328187Z Post job cleanup.
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5122562Z [command]/usr/bin/git version
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5162053Z git version 2.56.1
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5198451Z Temporarily overriding HOME='/home/runner/work/_temp/ed56949f-a09f-48e6-8c7d-873bc831cf81' before making global git config changes
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5199489Z Adding repository directory to the temporary git global config as a safe directory
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5203608Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5259259Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5290850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5578580Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5612615Z http.https://github.com/.extraheader
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5620740Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5659130Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.5960795Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+submit	Post Run actions/checkout@v4	2026-12-08T16:20:35.6005551Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+submit	Complete job	﻿2026-12-08T16:20:35.6422163Z Cleaning up orphan processes
+submit	Complete job	2026-12-08T16:20:35.6734320Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

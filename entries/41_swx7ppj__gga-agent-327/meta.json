@@ -1,0 +1,20 @@
+{
+  "ref": "swx7ppj/gga-agent-327",
+  "title": "GGA agent 327",
+  "author": "SW/X7PPJ",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-11-27 19:14:27.057000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 41
+}

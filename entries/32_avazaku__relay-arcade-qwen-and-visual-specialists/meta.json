@@ -1,0 +1,20 @@
+{
+  "ref": "avazaku/relay-arcade-qwen-and-visual-specialists",
+  "title": "Relay Arcade | Qwen and Visual Specialists",
+  "author": "Sargis Khachatryan",
+  "slug": "",
+  "votes": 11,
+  "version": 0,
+  "last_run": "2026-12-02 17:03:00.287000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 32
+}

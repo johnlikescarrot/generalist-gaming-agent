@@ -1,0 +1,13 @@
+{
+  "ref": "huikang/gga-public-solver",
+  "rank": 18,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 4055
+  },
+  "files": [
+    "gga-public-solver.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

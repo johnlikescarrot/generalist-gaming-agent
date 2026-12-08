@@ -1,0 +1,93 @@
+name: Fetch top kernels with metadata
+
+# Pulls the top-scoring public competition notebooks *with their
+# kernel-metadata.json* (model/dataset sources = the reproducible environment)
+# and commits them under third-party/ with attribution. Kaggle throttles this
+# account, so calls are paced and progress is committed as it goes.
+on:
+  workflow_dispatch:
+    inputs:
+      top_n:
+        description: 'How many entries to fetch'
+        required: false
+        default: '10'
+      full_source_n:
+        description: 'How many of them keep the notebook source (rest: metadata only)'
+        required: false
+        default: '10'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-top-kernels
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade 'kaggle==2.2.5' six python-dateutil requests tqdm psutil
+
+      - name: Resolve credential
+        id: cred
+        env:
+          SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SECRET_TOKEN:-}" ]; then
+            echo "secrets.KAGGLE_API_TOKEN is not configured" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "::add-mask::$SECRET_TOKEN"
+          echo "KAGGLE_API_TOKEN=$SECRET_TOKEN" >> "$GITHUB_ENV"
+
+      - name: Fetch entries
+        env:
+          TOP_N: ${{ inputs.top_n }}
+          FULL_SOURCE_N: ${{ inputs.full_source_n }}
+          KAGGLE_PACE_SECONDS: '8'
+          KAGGLE_429_SLEEPS: '20,45,90'
+        run: |
+          set -uo pipefail
+          git config user.name  'gga-research-bot'
+          git config user.email 'gga-research-bot@users.noreply.github.com'
+          python scripts/fetch_top_kernels.py &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do
+            sleep 60
+            git add -A third-party 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -q -m "WIP: fetched top kernels (run ${{ github.run_id }})" || true
+              git push -q origin HEAD:${{ github.ref_name }} || true
+            fi
+          done
+          wait "$pid" || true
+
+      - name: Commit results
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  'gga-research-bot'
+          git config user.email 'gga-research-bot@users.noreply.github.com'
+          git add -A third-party 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+          else
+            git commit -m "Fetch top competition kernels + metadata (run ${{ github.run_id }})"
+            for i in 1 2 3; do
+              if git push origin HEAD:${{ github.ref_name }}; then break; fi
+              sleep 5
+              git pull --rebase --no-edit origin ${{ github.ref_name }} || true
+            done
+          fi

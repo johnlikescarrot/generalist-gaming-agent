@@ -1,0 +1,13 @@
+{
+  "ref": "sheroleg/gga-gemma-4-background-planner-cpu-reflex",
+  "rank": 51,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 13640
+  },
+  "files": [
+    "gga-gemma-4-background-planner-cpu-reflex.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

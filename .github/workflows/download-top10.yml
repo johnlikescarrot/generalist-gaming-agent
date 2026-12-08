@@ -1,0 +1,74 @@
+name: Download top-10 Kaggle notebooks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six requests
+      - name: Download top entries
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          TOP_N: ${{ inputs.top_n }}
+          SKIP_COMPETITION_DATA: ${{ inputs.skip_competition_data }}
+        run: |
+          set -o pipefail
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::KAGGLE_API_TOKEN missing; set the repository secret"
+            exit 1
+          fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
+          mkdir -p research/analysis
+          RC=0
+          python scripts/download_top10.py \
+            --out research/top10 \
+            --analysis research/analysis 2>&1 | tee research/download.log || RC=$?
+          sed "s/${KAGGLE_API_TOKEN}/[REDACTED]/g" research/download.log > research/download.redacted.log
+          mv research/download.redacted.log research/download.log
+          tail -80 research/download.log
+          exit "$RC"
+
+      - name: Preserve download diagnostics
+        if: always()
+        run: |
+          mkdir -p research/analysis
+          if [ -f research/download.log ]; then
+            cp research/download.log research/analysis/download.log
+          fi
+
+      - name: Publish audit summary
+        if: always()
+        run: |
+          if [ -f research/analysis/report.md ]; then
+            cat research/analysis/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f research/analysis/download.log ]; then
+            tail -80 research/analysis/download.log >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload complete research artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top10-bundle-${{ github.run_id }}
+          path: top10/
+          retention-days: 7
+          if-no-files-found: warn

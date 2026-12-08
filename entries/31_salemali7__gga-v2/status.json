@@ -1,0 +1,13 @@
+{
+  "ref": "salemali7/gga-v2",
+  "rank": 31,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9697
+  },
+  "files": [
+    "gga-v2.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

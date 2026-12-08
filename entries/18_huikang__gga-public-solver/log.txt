@@ -1,0 +1,32 @@
+[{"stream_name":"stderr","time":4.382940857,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.382964867,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.382966737,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.382967857,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":4.675809446,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.675830196,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.675831956,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.675833076,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":6.64915978,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":6.6491754499999995,"data":"sglang bundle=/kaggle/input/sglang-qwen4-cu130\n"}
+,{"stream_name":"stdout","time":6.64917725,"data":"cuda=/kaggle/input/cuda-13-0-nvcc\n"}
+,{"stream_name":"stdout","time":6.64917823,"data":"model=/kaggle/input/models/huikang/qwen4-35b-a3b-fp8/transformers/default/2\n"}
+,{"stream_name":"stdout","time":8.835604159,"data":"common setup done at 3s\n"}
+,{"stream_name":"stdout","time":8.856869807,"data":"commit run (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":9.110624379,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":9.120077929,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":9.128043108,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":9.137476388,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":9.580722157,"data":"solvers from /kaggle/input/gga-scripted-solvers (runs/release7/agent): ['__init__.py', 'asteroid_capitalist.py', 'blarglike.py', 'cavebots.py', 'dispatch.py', 'generic.py', 'off_line.py', 'scripted_agent.py']\n"}
+,{"stream_name":"stdout","time":19.398735208,"data":"serving at 14s, model=starting\n"}
+,{"stream_name":"stdout","time":19.398751058,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":19.398752868,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":19.398753868,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":23.12550884,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23.12552502,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23.210187864,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23.210200544,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":23.562522996,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":23.602224196,"data":"[NbConvertApp] Writing 234820 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":24.749558074,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":25.295293583,"data":"[NbConvertApp] Writing 1164843 bytes to __results__.html\n"}
+]

@@ -1,0 +1,283 @@
+{
+  "kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode": {
+    "base": "ozertuu__gga-agent-0-429",
+    "hunks": [
+      {
+        "tag": "replace",
+        "base_lines": [
+          "                     kwargs={\"threads\": 8}, daemon=True).start()"
+        ],
+        "own_lines": [
+          "                     kwargs={\"threads\": 3}, daemon=True).start()"
+        ]
+      }
+    ],
+    "n_hunks": 1,
+    "same_file": true
+  },
+  "shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin": {
+    "base": "ozertuu__gga-agent-0-429",
+    "hunks": [
+      {
+        "tag": "replace",
+        "base_lines": [
+          "                     kwargs={\"threads\": 8}, daemon=True).start()"
+        ],
+        "own_lines": [
+          "                     kwargs={\"threads\": 3}, daemon=True).start()"
+        ]
+      }
+    ],
+    "n_hunks": 1,
+    "same_file": true
+  },
+  "dosjannazirbayev__notebook47bfca4f36": {
+    "base": "ozertuu__gga-agent-0-429",
+    "hunks": [
+      {
+        "tag": "replace",
+        "base_lines": [
+          "                     kwargs={\"threads\": 8}, daemon=True).start()"
+        ],
+        "own_lines": [
+          "                     kwargs={\"threads\": 3}, daemon=True).start()"
+        ]
+      }
+    ],
+    "n_hunks": 1,
+    "same_file": true
+  },
+  "flexonafft__qwen-you-have-10-minutes-gga": {
+    "base": "ozertuu__gga-agent-0-429",
+    "hunks": [
+      {
+        "tag": "delete",
+        "base_lines": [
+          "# From GGA: QwenFN agent by nihilisticneuralnet (Version 4): https://www.kaggle.com/code/nihilisticneuralnet/gga-qwenfn-agent?scriptVersionId=373376666",
+          "# 2. Launch Qwen3.8-Flash-Next on SGLang (Pennyroyal v2.5.3 fork) in the background.",
+          "# The Pennyroyal wheelhouse is built for CPython 3.12 (cp312) only, while the current Kaggle image runs 3.13, so the",
+          "# server gets its own Python 3.12 (see find_python312); the notebook itself stays on 3.13 and only talks HTTP.",
+          "# Install / CUDA / draft-view / argument code is taken verbatim from the ARC-AGI-3 milestone-2 solution",
+          "# (dfranzen, built on Tufa Labs' Duck harness); only the sizing changed: this agent sends ONE request at a time",
+          "# with a ~3k-token prompt, so a small context and batch free memory and shorten CUDA-graph capture."
+        ],
+        "own_lines": []
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    CTX=64 * 1024,           # the stateful coach's conversation runs to ~45k tokens (CONVO_BIG)"
+        ],
+        "own_lines": [
+          "    CTX=64 * 1024,"
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    MAMBA_CACHE=16,          # 8 slots per request (the ARC config used 6: 60 for 10)"
+        ],
+        "own_lines": [
+          "    MAMBA_CACHE=16,"
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    SPEC=FLASH_DRAFT_DIR is not None,   # MTP drafter: ~2-3x decode speed with greedy decoding"
+        ],
+        "own_lines": [
+          "    SPEC=FLASH_DRAFT_DIR is not None,"
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # Content/path-specific directory makes notebook reruns idempotent without",
+          "    # overwriting an unrelated view. We never modify the read-only datasets."
+        ],
+        "own_lines": [
+          "",
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    CHUNK_SIZE = 32 * 1024 * 1024  # 128 MB",
+          "",
+          "    chunks = []  # list of (path, offset, length)"
+        ],
+        "own_lines": [
+          "    CHUNK_SIZE = 32 * 1024 * 1024",
+          "",
+          "    chunks = []"
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    return v is not None and v[:2] == (3, 12) and v[2]   # headers are needed for Triton / JIT kernel builds"
+        ],
+        "own_lines": [
+          "    return v is not None and v[:2] == (3, 12) and v[2]"
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # python-build-standalone (\"cpython-3.12.*-x86_64-unknown-linux-gnu-install_only.tar.gz\"), as a tarball or as the",
+          "    # folder Kaggle unpacks it into. /kaggle/input drops exec bits, so it is copied to /tmp first."
+        ],
+        "own_lines": [
+          "",
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # ---- validate notebook inputs / identify the offline bundle ----"
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # Refuse to start a second server on an occupied port; do not kill other jobs."
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # ---- one-time offline install, isolated from the old mratsim environment ----"
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "        # Bootstrap uv directly from its wheel; no global pip changes/ensurepip."
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "            shutil.rmtree(VENV, ignore_errors=True)   # left over from an attempt with the wrong interpreter"
+        ],
+        "own_lines": [
+          "            shutil.rmtree(VENV, ignore_errors=True)"
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # ---- bundled CUDA toolkit and linker symlinks ----"
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # ---- runtime environment ----"
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # Report the optional later caching patch. This cell does not modify wheel code."
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # ---- validate target and create the read-only draft's SGLang view ----"
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    # ---- assemble Pennyroyal / AutoRound launch arguments ----"
+        ],
+        "own_lines": [
+          ""
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "    precache(str(WHEELHOUSE_DIR))   # wheels first (the install reads them), weights stream in meanwhile"
+        ],
+        "own_lines": [
+          "    precache(str(WHEELHOUSE_DIR))"
+        ]
+      },
+      {
+        "tag": "replace",
+        "base_lines": [
+          "                     kwargs={\"threads\": 8}, daemon=True).start()"
+        ],
+        "own_lines": [
+          "                     kwargs={\"threads\": 3}, daemon=True).start()"
+        ]
+      }
+    ],
+    "n_hunks": 20,
+    "same_file": false
+  },
+  "kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor": {
+    "base": "ozertuu__gga-agent-0-429",
+    "hunks": [
+      {
+        "tag": "replace",
+        "base_lines": [
+          "                     kwargs={\"threads\": 8}, daemon=True).start()"
+        ],
+        "own_lines": [
+          "                     kwargs={\"threads\": 3}, daemon=True).start()"
+        ]
+      }
+    ],
+    "n_hunks": 1,
+    "same_file": true
+  },
+  "goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388": {
+    "base": "ozertuu__gga-agent-0-429",
+    "hunks": [],
+    "n_hunks": 0,
+    "same_file": true
+  },
+  "ozertuu__gga-sglang-cache-builder": {
+    "base": "ozertuu__gga-agent-0-429",
+    "hunks": [],
+    "n_hunks": 0,
+    "same_file": true
+  },
+  "areebbb__gga-0-387-when-should-an-agent-ignore-its-coach": {
+    "error": "no comparable agent cell"
+  },
+  "dennis6886__gga-agent-qwen-actor-and-background-coach": {
+    "error": "no comparable agent cell"
+  }
+}

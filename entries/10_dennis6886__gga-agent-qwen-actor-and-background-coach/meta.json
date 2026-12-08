@@ -1,0 +1,20 @@
+{
+  "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+  "title": "GGA Agent | Qwen actor and background coach",
+  "author": "\u5976\u9f99",
+  "slug": "",
+  "votes": 66,
+  "version": 0,
+  "last_run": "2026-12-08 14:04:43.380000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 10
+}

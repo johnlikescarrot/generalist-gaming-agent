@@ -1,0 +1,347 @@
+{
+  "files": [
+    {
+      "file": "gga/protocol.py",
+      "rc": 0,
+      "extracted": [
+        "protocol.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/game.py",
+      "rc": 0,
+      "extracted": [
+        "game.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/spec.py",
+      "rc": 0,
+      "extracted": [
+        "spec.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/scoring.py",
+      "rc": 0,
+      "extracted": [
+        "scoring.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/runner.py",
+      "rc": 0,
+      "extracted": [
+        "runner.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/state.py",
+      "rc": 0,
+      "extracted": [
+        "state.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/replay.py",
+      "rc": 0,
+      "extracted": [
+        "replay.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/__init__.py",
+      "rc": 0,
+      "extracted": [
+        "__init__.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "kaggle_evaluation/gga/gga_inference_server.py",
+      "rc": 0,
+      "extracted": [
+        "gga_inference_server.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "kaggle_evaluation/gga/__init__.py",
+      "rc": 0,
+      "extracted": [
+        "__init__.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "kaggle_evaluation/gga_gateway.py",
+      "rc": 0,
+      "extracted": [
+        "gga_gateway.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "games.json",
+      "rc": 0,
+      "extracted": [
+        "games.json"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "dataset_provenance.json",
+      "rc": 0,
+      "extracted": [
+        "dataset_provenance.json"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "assets.sha256",
+      "rc": 0,
+      "extracted": [
+        "assets.sha256"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "__init__.py",
+      "rc": 0,
+      "extracted": [
+        "__init__.py"
+      ],
+      "log_tail": ""
+    }
+  ],
+  "starters": [
+    {
+      "ref": "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+      "rc": 0,
+      "files": [
+        "gga-starter-gemma-4-31b-on-transformers.ipynb",
+        "kernel-metadata.json"
+      ]
+    },
+    {
+      "ref": "martynaplomecka/gga-starter-drex-max-decision-model",
+      "rc": 0,
+      "files": [
+        "gga-starter-drex-max-decision-model.ipynb",
+        "kernel-metadata.json"
+      ]
+    }
+  ],
+  "kit": {
+    "rows": 434,
+    "kit": [
+      "kit/browsers/chromium-1223/DEPENDENCIES_VALIDATED",
+      "kit/browsers/chromium-1223/INSTALLATION_COMPLETE",
+      "kit/browsers/chromium-1223/chrome-linux64/ABOUT",
+      "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/preloaded_data.pb",
+      "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/privacy-sandbox-attestations.dat",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/LICENSE",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome-wrapper",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_100_percent.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_200_percent.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_crashpad_handler",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_sandbox",
+      "kit/browsers/chromium-1223/chrome-linux64/deb.deps",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-af.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-as.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-be.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-bg.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-bn.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cs.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cu.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cy.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-da.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-1901.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-1996.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-ch-1901.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-el.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-en-gb.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-en-us.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-es.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-et.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-eu.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-fr.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ga.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-gl.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-gu.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hi.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hr.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hu.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hy.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-it.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ka.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-kn.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-la.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-lt.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-lv.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ml.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mn-cyrl.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mr.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mul-ethi.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nb.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nl.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nn.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-or.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-pa.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-pt.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ru.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sk.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sl.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sq.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sv.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ta.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-te.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-tk.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-uk.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-und-ethi.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/icudtl.dat",
+      "kit/browsers/chromium-1223/chrome-linux64/libEGL.so",
+      "kit/browsers/chromium-1223/chrome-linux64/libGLESv2.so",
+      "kit/browsers/chromium-1223/chrome-linux64/libvk_swiftshader.so",
+      "kit/browsers/chromium-1223/chrome-linux64/libvulkan.so.1",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/af.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/af_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/af_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/af_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/am.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/am_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/am_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/am_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ar.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ar_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ar_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ar_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bg.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bg_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bg_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bg_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bn.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bn_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bn_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/bn_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ca.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ca_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ca_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ca_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/cs.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/cs_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/cs_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/cs_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/da.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/da_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/da_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/da_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/de.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/de_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/de_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/de_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/el.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/el_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/el_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/el_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-US.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-US_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-US_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/en-US_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es-419.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es-419_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es-419_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es-419_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/es_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/et.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/et_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/et_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/et_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fa.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fa_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fa_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fa_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fi.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fi_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fi_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fi_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fil.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fil_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fil_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fil_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fr.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fr_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fr_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/fr_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/gu.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/gu_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/gu_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/gu_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/he.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/he_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/he_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/he_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hi.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hi_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hi_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hi_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hr.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hr_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hr_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hr_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hu.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hu_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hu_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/hu_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/id.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/id_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/id_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/id_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/it.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/it_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/it_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/it_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ja.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ja_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ja_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ja_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/kn.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/kn_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/kn_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/kn_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ko.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ko_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ko_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ko_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lt.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lt_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lt_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lt_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lv.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lv_FEMININE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lv_MASCULINE.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/lv_NEUTER.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/locales/ml.pak"
+    ]
+  }
+}

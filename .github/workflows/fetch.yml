@@ -1,0 +1,47 @@
+name: Fetch top notebooks
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/e00e0092-generalist-gaming-agent']
+    paths: ['scripts/fetch_top.py', '.github/workflows/fetch.yml', 'research/notebooks.json']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/e00e0092-generalist-gaming-agent
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q 'kaggle==2.2.5'
+      - name: Fetch
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          TOP_N: '10'
+        run: |
+          mkdir -p ci_logs
+          exec > >(tee ci_logs/fetch.txt) 2>&1
+          python scripts/fetch_top.py || echo "FETCH EXIT $?"
+          echo "--- tree ---"
+          find research collection -maxdepth 3 | head -100
+      - name: Commit text research
+        if: always()
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          cp ci_logs/fetch.txt research/fetch.log || true
+          git add -A research ci_logs scripts
+          git commit -m "research: fetch top notebook sources and metadata [skip ci]" || echo "no changes"
+          git push origin HEAD:arena/e00e0092-generalist-gaming-agent || echo "PUSH FAILED"
+      - name: Upload binary collection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-collection-${{ github.run_id }}
+          path: collection/
+          if-no-files-found: warn
+          retention-days: 14

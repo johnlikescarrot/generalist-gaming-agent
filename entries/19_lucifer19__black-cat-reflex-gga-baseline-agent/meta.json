@@ -1,0 +1,20 @@
+{
+  "ref": "lucifer19/black-cat-reflex-gga-baseline-agent",
+  "title": "\ud83d\udc08\u200d\u2b1b Black Cat Reflex | GGA Baseline Agent",
+  "author": "Krizs\u00f3 Gergely",
+  "slug": "",
+  "votes": 7,
+  "version": 0,
+  "last_run": "2026-12-04 17:23:01.537000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 19
+}

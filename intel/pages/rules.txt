@@ -1,0 +1,5 @@
+
+usage: kaggle competitions pages [-h] [-v | --format OUTPUT_FORMAT] [-q]
+                                 [--content] [--page-name PAGE_NAME]
+                                 [competition] {list,create,update,delete} ...
+kaggle competitions pages: error: argument command: invalid choice: 'generalist-gaming-agent' (choose from 'list', 'create', 'update', 'delete')

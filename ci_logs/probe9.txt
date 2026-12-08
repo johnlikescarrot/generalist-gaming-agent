@@ -1,0 +1,8 @@
+### https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission -> 400
+    b'{"error":{"code":400,"message":"Submission not allowed:  Internal Error: Could not get Notebook Run information. Did not find provided Notebook Output File.","status":"FAILED_PRECONDITION"}}'
+### https://www.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission -> 400
+    b''
+### https://api.kaggle.com/api/v1/competitions/submit -> 400
+    b''
+0
+sdk submit err ModuleNotFoundError No module named 'kaggle'

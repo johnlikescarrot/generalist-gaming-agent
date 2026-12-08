@@ -1,0 +1,13 @@
+{
+  "ref": "masumhuq/gga-v1-fork-0360",
+  "rank": 25,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 10034
+  },
+  "files": [
+    "gga-v1-fork-0360.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

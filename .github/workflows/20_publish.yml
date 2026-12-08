@@ -1,0 +1,53 @@
+name: 20 Publish kernel
+on:
+  workflow_dispatch:
+    inputs:
+      task: {description: "publish|status|submit|fetch|analyze", default: "publish"}
+      title: {description: "kernel title", default: "GGA Arena Submission"}
+      slug: {description: "kernel slug", default: "gga-arena-submission"}
+      version: {description: "kernel version for submit", default: ""}
+      message: {description: "submission message", default: "arena continuous submission"}
+      top_n: {description: "entries to fetch", default: "10"}
+  push:
+    branches: ['arena/bb024b4e-generalist-gaming-agent']
+    paths: ['notebook/gga_submission.ipynb', 'ci/publish.py', '.github/workflows/20_publish.yml']
+permissions: {contents: write}
+concurrency: {group: publish-gga, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/bb024b4e-generalist-gaming-agent, fetch-depth: 0}
+      - name: install
+        run: python3 -m pip install --quiet kaggle nbformat 2>&1 | tail -2
+      - name: task
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          TASK: ${{ github.event.inputs.task || 'publish' }}
+          TITLE: ${{ github.event.inputs.title || 'GGA Arena Submission' }}
+          KERNEL_SLUG: ${{ github.event.inputs.slug || 'gga-arena-submission' }}
+          VERSION: ${{ github.event.inputs.version || '' }}
+          MESSAGE: ${{ github.event.inputs.message || 'arena continuous submission' }}
+          TOP_N: ${{ github.event.inputs.top_n || '10' }}
+        run: |
+          mkdir -p ci_state ci_logs
+          echo "task=$TASK"
+          case "$TASK" in
+            publish) python3 ci/publish.py 2>&1 | tee ci_state/publish.log ;;
+            status)  python3 ci/status.py all 2>&1 | tee ci_state/status.log ;;
+            submit)  python3 ci/submit.py 2>&1 | tee ci_state/submit.log ;;
+            fetch)   python3 ci/fetch_entries.py 2>&1 | tee ci_logs/fetch_entries.txt ;;
+            run)     python3 ci/run_selftest.py 2>&1 | tee ci_logs/run.txt ;;
+            analyze) python3 ci/nb_extract.py 2>&1 | tee ci_logs/analyze.txt ;;
+            harvest) python3 ci/harvest.py 2>&1 | tee ci_logs/harvest.txt ;;
+            *) echo "unknown task"; exit 1 ;;
+          esac
+      - name: record
+        if: always()
+        run: |
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add ci_state ci_logs entries harness >> /dev/null 2>&1 || true
+          git commit -m "ci: $TASK state [skip ci]" || echo none
+          bash ci/push.sh || true

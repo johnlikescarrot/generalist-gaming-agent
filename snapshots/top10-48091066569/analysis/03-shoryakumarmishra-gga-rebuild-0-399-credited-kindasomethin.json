@@ -1,0 +1,75 @@
+{
+  "architecture": {
+    "agent_class": 0,
+    "async_coach": 0,
+    "controller_codegen": 0,
+    "motion_frames": 0,
+    "sample_game_ids": [],
+    "sequence_actions": 0,
+    "stall_recovery": 0,
+    "step_method": 0,
+    "vlm_actor": 0
+  },
+  "author": "shoryakumar mishra",
+  "code_cells": 0,
+  "code_lines": 0,
+  "errors": [
+    "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+    "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+  ],
+  "imports": [],
+  "kernel_type": "",
+  "language": "",
+  "last_run_time": "2026-12-05 08:51:40.573000",
+  "log_markers": {
+    "complete": 0,
+    "error": 0,
+    "exception": 0,
+    "refused": 0,
+    "timeout": 0,
+    "traceback": 0
+  },
+  "logs": {
+    "bytes": 0,
+    "count": 0,
+    "extensions": {},
+    "largest_bytes": 0
+  },
+  "markdown_cells": 0,
+  "model_mentions": [],
+  "outputs": {
+    "bytes": 0,
+    "count": 0,
+    "extensions": {},
+    "largest_bytes": 0
+  },
+  "rank": 3,
+  "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+  "score_mentions": [
+    0.399
+  ],
+  "source": {
+    "bytes": 0,
+    "count": 0,
+    "extensions": {},
+    "largest_bytes": 0
+  },
+  "source_files": [],
+  "title": "GGA rebuild 0.399 credited (kindasomethin)",
+  "tools": {
+    "click": 0,
+    "drag": 0,
+    "hold_keys": 0,
+    "key_down": 0,
+    "key_up": 0,
+    "move": 0,
+    "press_key": 0,
+    "scroll": 0,
+    "sequence": 0,
+    "skip": 0,
+    "wait": 0
+  },
+  "url": "https://www.kaggle.com/code/shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+  "version": 0,
+  "votes": 12
+}

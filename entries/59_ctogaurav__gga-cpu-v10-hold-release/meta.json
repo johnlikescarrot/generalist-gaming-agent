@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-cpu-v10-hold-release",
+  "title": "GGA CPU v10 hold release",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 1,
+  "version": 0,
+  "last_run": "2026-11-27 12:15:39.853000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 59
+}

@@ -1,0 +1,13 @@
+{
+  "ref": "masumhuq/gga-v2",
+  "rank": 39,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 10049
+  },
+  "files": [
+    "gga-v2.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "ref": "b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab",
+  "rank": 37,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 12704
+  },
+  "files": [
+    "gga-guide-0-325-lb-56-nb-synthesis-live-lab.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

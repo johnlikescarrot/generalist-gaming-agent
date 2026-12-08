@@ -1,0 +1,13 @@
+{
+  "ref": "liuzewen123/gga-coach-actor-0388",
+  "rank": 44,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 4806
+  },
+  "files": [
+    "gga-coach-actor-0388.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

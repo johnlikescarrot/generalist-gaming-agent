@@ -1,0 +1,42 @@
+submit	Push and submit solution kernel	﻿2026-12-08T16:07:54.5342066Z ##[group]Run if [ -n "$KAGGLE_API_TOKEN" ]; then echo "::add-mask::$KAGGLE_API_TOKEN"; fi
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5342643Z ^[[36;1mif [ -n "$KAGGLE_API_TOKEN" ]; then echo "::add-mask::$KAGGLE_API_TOKEN"; fi^[[0m
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5343038Z ^[[36;1mpython scripts/submit_solution.py^[[0m
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5374990Z shell: /usr/bin/bash -e {0}
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5375246Z env:
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5375705Z   KAGGLE_API_TOKEN: ***
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5375947Z   KAGGLE_USERNAME: 
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5376169Z   FORCE_SUBMIT: false
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5376455Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5376836Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5377213Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5377568Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5377904Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5378464Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5379814Z ##[endgroup]
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5702866Z [progress] start
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5712863Z our latest submission: None -> score=None
+submit	Push and submit solution kernel	2026-12-08T16:07:54.5713589Z [progress] discovering username
+submit	Push and submit solution kernel	2026-12-08T16:07:54.7916550Z API probe /kernels/list?mine=true&page=1&page_size=5 failed: HTTP Error 429: Too Many Requests
+submit	Push and submit solution kernel	2026-12-08T16:07:54.9868821Z API probe /datasets/list?mine=true&page=1&page_size=5 failed: HTTP Error 429: Too Many Requests
+submit	Push and submit solution kernel	2026-12-08T16:07:54.9878044Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:07:56.3708955Z transient failure; backing off 30s (1/7)
+submit	Push and submit solution kernel	2026-12-08T16:08:26.3709407Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:08:26.9671213Z transient failure; backing off 60s (2/7)
+submit	Push and submit solution kernel	2026-12-08T16:09:26.9675103Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:09:32.5510994Z transient failure; backing off 120s (3/7)
+submit	Push and submit solution kernel	2026-12-08T16:11:32.5515076Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:11:33.1287246Z transient failure; backing off 240s (4/7)
+submit	Push and submit solution kernel	2026-12-08T16:15:33.1289580Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:15:33.7509492Z transient failure; backing off 300s (5/7)
+submit	Push and submit solution kernel	2026-12-08T16:20:33.7511114Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3981970Z [progress] username via CLI list: sonnguyen10
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3983167Z [progress] kernel_ref=sonnguyen10/generalist-agent-solution
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3987720Z [progress] kernels push starting
+submit	Push and submit solution kernel	2026-12-08T16:20:34.3988542Z + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/solution
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3864467Z rc=1
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3865449Z Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3866249Z 
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3866514Z 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3866813Z 
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3986589Z FATAL: kernels push failed
+submit	Push and submit solution kernel	2026-12-08T16:20:35.3996511Z ##[error]Process completed with exit code 1.

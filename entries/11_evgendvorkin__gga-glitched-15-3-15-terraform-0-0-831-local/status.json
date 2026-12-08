@@ -1,0 +1,13 @@
+{
+  "ref": "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local",
+  "rank": 11,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9818
+  },
+  "files": [
+    "gga-glitched-15-3-15-terraform-0-0-831-local.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

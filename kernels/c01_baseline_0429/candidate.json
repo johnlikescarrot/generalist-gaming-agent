@@ -1,0 +1,7 @@
+{
+  "base": "ozertuu__gga-agent-0-429",
+  "id": "johnlikescarrot/gga-6d9c-c01-baseline-0429",
+  "title": "GGA 6d9c c01 baseline 0.429",
+  "notes": "Verbatim reproduction of the current #1 public notebook (ozertuu/gga-agent-0-429). Baseline for the account and the pipeline.",
+  "knobs": {}
+}

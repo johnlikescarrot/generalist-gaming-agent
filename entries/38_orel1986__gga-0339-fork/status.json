@@ -1,0 +1,13 @@
+{
+  "ref": "orel1986/gga-0339-fork",
+  "rank": 38,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 14641
+  },
+  "files": [
+    "gga-0339-fork.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

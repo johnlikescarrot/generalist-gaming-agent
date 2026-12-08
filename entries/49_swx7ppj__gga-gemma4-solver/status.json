@@ -1,0 +1,13 @@
+{
+  "ref": "swx7ppj/gga-gemma4-solver",
+  "rank": 49,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 18006
+  },
+  "files": [
+    "gga-gemma4-solver.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

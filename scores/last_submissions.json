@@ -1,0 +1,20 @@
+[
+  {
+    "ref": 59556479,
+    "fileName": "submission.parquet",
+    "date": "2026-12-08T16:35:18.197000",
+    "description": "s10 v2: opener/restart guard + proven 0.429 stack",
+    "status": "SubmissionStatus.PENDING",
+    "publicScore": "",
+    "privateScore": ""
+  },
+  {
+    "ref": 59555397,
+    "fileName": "submission.parquet",
+    "date": "2026-12-08T16:11:14.737000",
+    "description": "probe: can we submit a public kernel",
+    "status": "SubmissionStatus.PENDING",
+    "publicScore": "",
+    "privateScore": ""
+  }
+]

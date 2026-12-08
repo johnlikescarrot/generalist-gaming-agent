@@ -1,0 +1,20 @@
+{
+  "ref": "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local",
+  "title": "GGA | Glitched 15: 3\u219215 | Terraform: 0\u21920.831 Local",
+  "author": "\u0414\u0432\u043e\u0440\u043a\u0438\u043d \u0415\u0432\u0433\u0435\u043d\u0438\u0439 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u0438\u0447",
+  "slug": "",
+  "votes": 81,
+  "version": 0,
+  "last_run": "2026-12-08 08:11:20.967000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 11
+}

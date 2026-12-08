@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-v13-motion",
+  "rank": 35,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 10020
+  },
+  "files": [
+    "gga-v13-motion.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

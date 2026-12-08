@@ -1,0 +1,13 @@
+{
+  "ref": "orel1986/gga-0326-fork",
+  "rank": 40,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9930
+  },
+  "files": [
+    "gga-0326-fork.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}
