@@ -1,43 +1,29 @@
++ mkdir -p research/listing
 + python3 scripts/kg.py whoami
-Traceback (most recent call last):
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/kg.py", line 87, in <module>
-    main()
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/kg.py", line 50, in main
-    print("username:", whoami())
-                       ^^^^^^^^
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/kg.py", line 38, in whoami
-    k = api()
-        ^^^^^
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/kg.py", line 22, in api
-    from kaggle.api.kaggle_api_extended import KaggleApi
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py", line 3, in <module>
-    from kaggle.api.kaggle_api_extended import KaggleApi
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 266, in <module>
-    from ..models.upload_file import UploadFile
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/models/upload_file.py", line 22, in <module>
-    import six
-ModuleNotFoundError: No module named 'six'
-+ python3 scripts/kg.py listmine
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/kaggle", line 3, in <module>
-    from kaggle.cli import main
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py", line 3, in <module>
-    from kaggle.api.kaggle_api_extended import KaggleApi
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 266, in <module>
-    from ..models.upload_file import UploadFile
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/models/upload_file.py", line 22, in <module>
-    import six
-ModuleNotFoundError: No module named 'six'
++ tee research/account.txt
+username: sonnguyen10
+token_len: 37
+submissions today: 0 remaining: 5 total: 0 limited_by_total: False
++ kaggle competitions leaderboard -c generalist-gaming-agent --download -p research/listing
++ tail -3
+Downloading generalist-gaming-agent.zip to research/listing
+  0%|          | 0.00/63.1k [00:00<?, ?B/s]100%|██████████| 63.1k/63.1k [00:00<00:00, 2.89MB/s]
 
-+ python3 scripts/kg.py submissions
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/kaggle", line 3, in <module>
-    from kaggle.cli import main
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py", line 3, in <module>
-    from kaggle.api.kaggle_api_extended import KaggleApi
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 266, in <module>
-    from ..models.upload_file import UploadFile
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/models/upload_file.py", line 22, in <module>
-    import six
-ModuleNotFoundError: No module named 'six'
-
++ cd research/listing
++ unzip -o generalist-gaming-agent.zip
++ ls
+cli.csv
+generalist-gaming-agent-publicleaderboard-2026-12-08T15:14:02.csv
+generalist-gaming-agent.zip
+leaderboard.log
+v1_compdata.json
+v1_competition.json
+v1_competition_id.json
++ head -30 generalist-gaming-agent.csv
++ kaggle competitions submissions -c generalist-gaming-agent --csv
++ head -20
+No submissions found
++ kaggle kernels list --mine --page-size 100 --csv
++ head -20
+ref,title,author,lastRunTime,totalVotes
+sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
