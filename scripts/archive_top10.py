@@ -14,13 +14,13 @@ import shutil
 import sys
 from pathlib import Path
 
+from kaggle_session import manual_api
 from kaggle_utils import (
     CODE_URL,
     COMPETITION,
     data_sources,
     fetch_public_score,
     file_inventory,
-    make_api,
     read_json,
     require_token,
     safe_ref,
@@ -173,7 +173,7 @@ def main() -> int:
     require_token()
     output_root: Path = args.output.resolve()
     output_root.mkdir(parents=True, exist_ok=True)
-    api = make_api()
+    api, _ = manual_api()
     import requests
 
     records = []
