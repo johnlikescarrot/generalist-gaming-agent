@@ -90,7 +90,7 @@ def build(src: str, title: str) -> tuple[Path, dict]:
         "enable_internet": "false",
         "machine_shape": "nvidiaRtxPro6000",
         "competition_sources": comps or [COMP],
-        "keywords": ["agentic", "games"],
+        "keywords": ["agentic"],
         "docker_image_pinning_type": "original",
     }
     if ds:
@@ -105,16 +105,39 @@ def build(src: str, title: str) -> tuple[Path, dict]:
     return folder, meta
 
 
-def push(src: str, title: str) -> int:
+def _resp_dict(resp):
+    if hasattr(resp, "to_dict"):
+        return resp.to_dict()
+    return {"r": str(resp)}
+
+
+def push(src: str, title: str, max_wait_min: float = 55.0) -> int:
+    """Push (Save & Run All). Retries while the account's GPU session budget is exhausted."""
     folder, meta = build(src, title)
     a = api()
     try:
         print("username:", a.config_values.get("username"), "auth:", a.config_values.get("auth_method"))
     except Exception:
         pass
-    resp = a.kernels_push(str(folder))
-    ver = getattr(resp, "version_number", None) or getattr(resp, "versionNumber", None)
-    print("PUSH_RESPONSE:", json.dumps(resp.to_dict() if hasattr(resp, "to_dict") else {"r": str(resp)}, default=str)[:1500])
+    deadline = time.time() + max_wait_min * 60
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            resp = a.kernels_push(str(folder))
+            d = _resp_dict(resp)
+        except Exception as e:
+            d = {"exception": f"{type(e).__name__}: {e}"}
+        err = str(d.get("error") or d.get("exception") or "")
+        ver = d.get("versionNumber") or d.get("version_number") or 0
+        print(f"PUSH_RESPONSE[{attempt}]:", json.dumps(d, default=str)[:1200], flush=True)
+        if ver:
+            break
+        if ("session count" in err or "concurrent" in err or "limit" in err.lower()) and time.time() < deadline:
+            print(f"waiting for a free GPU session slot (up to {max_wait_min:.0f} min)...", flush=True)
+            time.sleep(90)
+            continue
+        break
     print("VERSION:", ver)
     (ROOT / "artifacts").mkdir(exist_ok=True)
     if ver:
@@ -151,6 +174,18 @@ def wait(kernel: str, max_min: float) -> str:
     return final
 
 
+def cmd_sessions() -> None:
+    """List my recent kernels and their run status (to see what occupies GPU sessions)."""
+    a = api()
+    try:
+        rows = a.kernels_list(user=os.environ.get("KAGGLE_OWNER", "sonnguyen10"), page_size=40,
+                              sort_by="dateRun")
+        for k in rows:
+            print(f"{getattr(k,'lastRunTime','')} {getattr(k,'ref','')} {getattr(k,'lastRunTime','')} :: {str(getattr(k,'status',''))[:40]}")
+    except Exception as e:
+        print("sessions error:", type(e).__name__, e)
+
+
 def main() -> None:
     c, a = sys.argv[1], sys.argv[2:]
     if c == "build":
@@ -159,6 +194,8 @@ def main() -> None:
         push(a[0], a[1])
     elif c == "submit":
         submit(a[0], a[1], a[2] if len(a) > 2 else "gga auto")
+    elif c == "sessions":
+        cmd_sessions()
     elif c == "pipeline":
         msg = a[2] if len(a) > 2 else "gga auto"
         max_min = float(a[3]) if len(a) > 3 else 120.0

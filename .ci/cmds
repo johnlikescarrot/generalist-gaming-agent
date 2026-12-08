@@ -1,4 +1,3 @@
-# run 20261208T153201790029806
-ops/cli_push.py build entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
-cat kernels/gga-v1-baseline-0429/kernel-metadata.json
-ops/cli_push.py push entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
+# run 20261208T153327960770310
+ops/cli_push.py sessions
+ops/cli_push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429" "gga v1 baseline 0.429 stack" 110
