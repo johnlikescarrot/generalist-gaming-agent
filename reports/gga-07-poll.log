@@ -4,8 +4,17 @@
 status 200
 # Public leaderboard snapshot
 
-source: GetLeaderboard, 0 entries
+source: GetLeaderboard, 20 entries
 
-| rank | score | team |
-|---:|---:|---|
+| rank | score | team | last submission |
+|---:|---:|---|---|
+| 1 | 0.588 | Daniel Franzen | 2026-12-05T22:39:58.036666700Z |
+| 2 | 0.505 | Majkel | 2026-12-06T08:44:10.776666700Z |
+| 3 | 0.494 | Elias T.-H. Shieh | 2026-12-03T03:03:38.930Z |
+| 4 | 0.490 | Android | 2026-12-06T12:20:58.330Z |
+| 5 | 0.477 | Keith Tyser | 2026-12-07T16:46:26.993333300Z |
+| 6 | 0.473 | root | 2026-12-08T06:59:15.113333300Z |
+| 7 | 0.448 | Zero | 2026-12-07T12:11:05.516666700Z |
+| 8 | 0.446 | Emre Cirak | 2026-12-08T08:58:19.623333300Z |
+| 9 | 0.444 | Dries | 2026-12-08T11:34:13.100Z |
 exit=0
