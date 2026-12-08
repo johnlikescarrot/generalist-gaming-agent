@@ -1,0 +1,37 @@
+name: gga-04-paths
+on:
+  push:
+    paths: ["triggers/paths.json"]
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: gga-paths, cancel-in-progress: false}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/956d7299-generalist-gaming-agent, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - name: Fetch protocol files
+        run: |
+          set +e
+          mkdir -p reports
+          python ops/fetch_paths.py > reports/gga-04-paths.log 2>&1
+          echo "exit=$?" >> reports/gga-04-paths.log
+          cat reports/gga-04-paths.log
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "arena-agent-bot"
+          git config user.email "arena-agent-bot@users.noreply.github.com"
+          git add -A competition_data reports triggers || true
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "data: harness protocol files [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
+            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
+            sleep 8
+          done

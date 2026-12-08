@@ -39,7 +39,7 @@ jobs:
           echo "exit=$?" >> reports/gga-02-analysis.log
           head -c 12000 reports/gga-02-analysis.log
       - name: LLM review
-        if: ${{ inputs.use_llm }}
+        if: ${{ inputs.use_llm == true || inputs.use_llm == 'true' }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
