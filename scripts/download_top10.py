@@ -439,6 +439,23 @@ def download_top10(out_dir: Path) -> list[KernelRecord]:
         except Exception as exc:
             record.errors.append(f"output: {type(exc).__name__}: {exc}")
 
+        json_dump(
+            entry_dir / "output_inventory.json",
+            {
+                "ref": ref,
+                "files": [
+                    {"path": str(path.relative_to(entry_dir)), "bytes": path.stat().st_size}
+                    for path in record.output_files
+                    if path.exists()
+                ],
+                "logs": [
+                    {"path": str(path.relative_to(entry_dir)), "bytes": path.stat().st_size}
+                    for path in record.log_files
+                    if path.exists()
+                ],
+            },
+        )
+
         try:
             status = api.kernels_status(ref)
             json_dump(entry_dir / "status.json", status.to_dict() if hasattr(status, "to_dict") else {"status": str(status)})

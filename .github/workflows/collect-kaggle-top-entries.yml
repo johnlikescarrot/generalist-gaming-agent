@@ -1,0 +1,43 @@
+name: Collect top GGA notebook entries
+
+on:
+  workflow_dispatch:
+    inputs:
+      top_n:
+        description: Number of score-sorted notebooks to collect (1–100)
+        required: true
+        default: "10"
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GGA_TOP_N: ${{ inputs.top_n }}
+      GGA_ARTIFACT_DIR: artifacts/top-entries
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six
+      - name: Collect top-scoring source notebooks and run outputs
+        run: python scripts/collect_top_entries.py
+      - name: Summarize downloaded notebooks
+        if: always()
+        run: python scripts/analyze_notebooks.py artifacts/top-entries
+      - name: Upload collected research bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-top-${{ inputs.top_n }}-entries-${{ github.run_id }}
+          path: artifacts/top-entries/
+          if-no-files-found: warn
+          retention-days: 7

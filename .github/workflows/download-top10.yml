@@ -10,7 +10,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   download-and-analyze:
@@ -70,3 +70,33 @@ jobs:
           if-no-files-found: warn
           compression-level: 9
           retention-days: 90
+
+      - name: Commit compact source snapshot to branch
+        if: always()
+        run: |
+          if [ ! -d research/top10/entries ]; then
+            echo "No downloaded entries to snapshot"
+            exit 0
+          fi
+          SNAP="snapshots/top10-${GITHUB_RUN_ID}"
+          python scripts/make_compact_snapshot.py \
+            --entries research/top10/entries \
+            --analysis research/analysis \
+            --out "$SNAP" \
+            --run-id "${GITHUB_RUN_ID}"
+          git config user.name "gga-research-bot"
+          git config user.email "gga-research-bot@users.noreply.github.com"
+          git add -f "$SNAP"
+          if git diff --cached --quiet; then
+            echo "Snapshot unchanged"
+            exit 0
+          fi
+          git commit -m "Add compact top-10 research snapshot (run ${GITHUB_RUN_ID}) [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            sleep 5
+          done
+          echo "::warning::Could not push compact snapshot; use the Actions artifact instead."
