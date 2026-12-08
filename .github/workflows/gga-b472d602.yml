@@ -1,4 +1,4 @@
-name: GGA job
+name: GGA job b472d602
 on:
   push:
     paths:
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: gga-job
+  group: gga-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
   job:
