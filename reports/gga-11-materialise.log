@@ -1,0 +1,4 @@
+materialised ozertuu/gga-agent-0-429 (score 0.429) -> /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook
+datasets: ['dfranzen/pennyroyal-v253']
+models: ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+kernels: ['ozertuu/gga-sglang-cache-builder']

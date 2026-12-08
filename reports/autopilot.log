@@ -1,0 +1,15 @@
+2026-12-08T17:39:28Z cycle start: 2 submissions, 0 pending, 0 scored
+2026-12-08T17:39:28Z   59556479 None      public=None s10 v2: opener/restart guard + proven 0.429 stack
+2026-12-08T17:39:28Z   59555397 None      public=None probe: can we submit a public kernel
+2026-12-08T17:39:30Z push attempt 1: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T17:39:30Z   gpu cap reached; sleeping 240s
+2026-12-08T17:43:35Z push attempt 2: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T17:43:35Z   gpu cap reached; sleeping 240s
+2026-12-08T17:47:36Z push attempt 3: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T17:47:36Z   gpu cap reached; sleeping 240s
+2026-12-08T17:51:38Z push attempt 4: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T17:51:38Z   gpu cap reached; sleeping 240s
+2026-12-08T17:55:40Z push attempt 5: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T17:55:40Z   gpu cap reached; sleeping 240s
+2026-12-08T17:59:41Z push attempt 6: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T17:59:41Z push failed: gpu_cap
