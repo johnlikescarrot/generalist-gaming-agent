@@ -1,17 +1,25 @@
-# generalist-gaming-agent
+# Generalist Gaming Agent research
 
-Research pipeline for the Kaggle **Generalist Gaming Agent** competition.
+Research and tooling for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08. The requested **>0.588** target has not been achieved or verified here.
 
-## Collect the current top ten
+The repository includes an experimental exploration-first policy in `notebook/agent.py` and generated submission notebook `notebook/gga_agent.ipynb`. Neither has a verified competition score. Run CI before use; local tests cannot reproduce the official hidden-game score.
 
-The GitHub Actions workflow **Collect top Kaggle code entries** is a manual `workflow_dispatch` job. It uses the Kaggle CLI's `scoreDescending` kernel ordering to collect ten entries, then downloads each source notebook/script, kernel outputs, execution logs, competition data, and direct data/model/kernel sources listed in the kernel metadata. A static inventory is generated without executing any downloaded code. The result is published as a 30-day Actions artifact; bulk datasets and third-party notebooks are deliberately not committed to Git.
+## GitHub Actions
 
-Before running it, add a **rotated** Kaggle API token as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, workflow inputs, commits, or logs. The token provided in chat should be revoked and replaced before use.
+- **Collect top GGA entries with declared inputs** (`collect-kaggle-top-entries.yml`) is the manual full-input collection path. It requests the ten score-descending entries, pulls their source and metadata, latest outputs and execution logs, and direct competition, dataset, model, and kernel references declared by each entry. It creates a static inventory without executing downloaded notebooks and uploads the bundle as a 30-day Actions artifact.
+- **Collect top Kaggle code entries** (`collect-entries.yml`), **Kaggle top-entry research** (`kaggle-top-entry-research.yml`), **Archive top 10 GGA notebooks** (`archive-top10.yml`), and **Download top-10 Kaggle notebooks** (`download-top10.yml`) are other manually triggered collection variants. They archive source/metadata and available outputs/logs; some limit or summarize large output files. They do not mirror every attached input dataset or model weight.
+- **GGA job runner** (`gga.yml`) and **Publish and submit notebook** (`publish-submit.yml`) provide manually dispatched Kaggle operations. Submitting is an explicit mode; results are uploaded as artifacts, not pushed into Git.
+- **Push Kaggle notebook and optionally submit** (`push-submit.yml`) is an additional manual path. Kaggle-side submission through this CLI interface has not been validated here.
+- **CI** (`ci.yml`) runs policy tests and validates that the notebook is in sync with the source.
 
-The current Kaggle CLI returns entries sorted by score but does not include the numeric score in its kernel-list response. The artifact records the ranked order without inventing score values. The browser URL's `excludeNonAccessedDatasources=true` option has no equivalent flag in the CLI; inaccessible source downloads are listed in `manifest.json` and may make the job report incomplete.
+No Kaggle workflow is scheduled or runs an unbounded submission loop. CI runs on pushes and pull requests; Kaggle-hosted execution and reruns are required to evaluate a score.
 
-**Artifact visibility:** this repository is public. The Actions artifact may therefore be accessible to repository readers. Confirm that Kaggle's competition and dataset terms permit storing the downloaded inputs and outputs here before running the workflow; the workflow does not commit bulk files to Git.
+## Authentication, artifact visibility, and safety
 
-## Submission status
+A Kaggle API token was exposed in a public workflow revision. **Revoke exposed tokens and generate a fresh one.** The token provided in the latest request should also be treated as compromised. Store a fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, dispatch inputs, commits, or logs. The exposed token may remain in public Git history; deleting a workflow line does not make it safe to reuse.
 
-There is not yet a score-validated submission notebook in this repository. A competitive agent cannot be responsibly synthesized or submitted until the ranked notebooks and official competition inputs are collected and analyzed. No automatic or repeated Kaggle submissions are enabled: repeated submissions of an unvalidated notebook can consume the competition's submission quota without improving the score. The collected artifacts are the input for a later, evidence-based notebook and controlled submission workflow.
+This repository is public. Its GitHub Actions artifacts may be accessible to repository readers. Before running `collect-kaggle-top-entries.yml`, confirm Kaggle's competition and each data/model source's license and access terms permit storing the downloaded inputs and outputs in an artifact here. The workflow keeps bulk data out of Git, but artifacts are still hosted by GitHub.
+
+The current Kaggle CLI provides score-descending ordering but does not expose the numeric score in its kernel-list response. The collector records the returned order rather than inventing scores. The browser URL's `excludeNonAccessedDatasources=true` filter has no equivalent CLI option; inaccessible dependencies are reported in the collection manifest. Standard Kaggle API/CLI endpoints also cannot guarantee a complete copy of every historical run log or access-restricted source.
+
+See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), and [the submission ledger](SUBMISSIONS.md). No score above 0.588 is claimed.

@@ -1,8 +1,10 @@
 import importlib.util
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,6 +32,22 @@ class CollectionHelpersTest(unittest.TestCase):
         text = json.dumps({"kernels": [{"ref": "https://www.kaggle.com/code/a/b"}]})
         rows = collector.parse_kernel_list(text)
         self.assertEqual(rows[0]["ref"], "a/b")
+
+    def test_cli_retries_429_with_capped_backoff(self):
+        collector._LAST_KAGGLE_CALL = 0.0
+        limited = subprocess.CompletedProcess(["kaggle"], 1, stdout="", stderr="429 Too Many Requests")
+        success = subprocess.CompletedProcess(["kaggle"], 0, stdout="ok", stderr="")
+        with (
+            patch.object(collector.subprocess, "run", side_effect=[limited, success]) as run,
+            patch.object(collector.time, "sleep") as sleep,
+        ):
+            result = collector.run_kaggle(
+                ["kernels", "list"], env={"KAGGLE_PACE_SECONDS": "0"}, token="secret"
+            )
+        self.assertEqual(run.call_count, 2)
+        sleep.assert_called_once_with(60)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.rate_limit_retries, 1)
 
     def test_reject_path_traversal(self):
         with self.assertRaises(ValueError):
@@ -63,7 +81,10 @@ class StaticAnalysisTest(unittest.TestCase):
 
     def test_term_counts_are_static_and_case_insensitive(self):
         code = "# Image frame; keyboard action;\nstate = observation"
-        counts = {category: sum(code.lower().count(term) for term in terms) for category, terms in analyzer.TERMS.items()}
+        counts = {
+            category: sum(code.lower().count(term) for term in terms)
+            for category, terms in analyzer.TERMS.items()
+        }
         self.assertGreater(counts["vision"], 0)
         self.assertGreater(counts["control"], 0)
         self.assertGreater(counts["state"], 0)

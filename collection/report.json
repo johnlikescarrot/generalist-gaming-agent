@@ -1,0 +1,18 @@
+{
+  "competition": "generalist-gaming-agent",
+  "credentials": {
+    "token_present": true,
+    "legacy_key_present": false
+  },
+  "started_at": "2026-12-08T15:09:37Z",
+  "kaggle_version": "Kaggle CLI 2.2.5",
+  "auth_probe": {
+    "exit": 1,
+    "output_tail": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListCompetitions\n\nYou have been rate limited. Wait a little while before retrying.\n"
+  },
+  "listing_rows": 0,
+  "selected": [],
+  "error": "empty listing; see logs/listing.log",
+  "entries": [],
+  "finished_at": "2026-12-08T15:10:11Z"
+}

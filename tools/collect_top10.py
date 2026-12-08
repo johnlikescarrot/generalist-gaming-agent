@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -92,17 +93,50 @@ def parse_kernel_list(text: str) -> list[dict[str, Any]]:
     return rows
 
 
+_LAST_KAGGLE_CALL = 0.0
+_RATE_LIMIT_DELAYS = (60, 120, 240, 300)
+
+
 def run_kaggle(args: list[str], *, env: dict[str, str], token: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
-    """Run the Kaggle CLI without echoing credentials or command output."""
-    return subprocess.run(
-        ["kaggle", *args],
-        cwd=str(cwd) if cwd else None,
-        env=env,
-        text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        check=False,
-    )
+    """Run the Kaggle CLI with pacing and capped 429 backoff.
+
+    Immediate retries can extend Kaggle's account-level rate limit, so wait at
+    least one minute before retrying and honor a larger Retry-After hint when
+    one is present. Command output is captured and never echoed to Actions logs.
+    """
+    global _LAST_KAGGLE_CALL
+    pace = max(0.0, float(env.get("KAGGLE_PACE_SECONDS", "4")))
+    since_last = time.monotonic() - _LAST_KAGGLE_CALL
+    if _LAST_KAGGLE_CALL and since_last < pace:
+        time.sleep(pace - since_last)
+
+    result: subprocess.CompletedProcess[str]
+    retries = 0
+    for attempt in range(len(_RATE_LIMIT_DELAYS) + 1):
+        result = subprocess.run(
+            ["kaggle", *args],
+            cwd=str(cwd) if cwd else None,
+            env=env,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        _LAST_KAGGLE_CALL = time.monotonic()
+        output = f"{result.stdout}\n{result.stderr}"
+        rate_limited = result.returncode != 0 and (
+            "429" in output or "too many requests" in output.lower() or "rate limit" in output.lower()
+        )
+        if not rate_limited or attempt >= len(_RATE_LIMIT_DELAYS):
+            break
+        delay = _RATE_LIMIT_DELAYS[attempt]
+        retry_after = re.search(r"retry[- ]after[:\s]+(\d+)", output, flags=re.IGNORECASE)
+        if retry_after:
+            delay = max(delay, int(retry_after.group(1)))
+        time.sleep(delay)
+        retries += 1
+    result.rate_limit_retries = retries
+    return result
 
 
 def save_command_result(
@@ -114,21 +148,11 @@ def save_command_result(
     directory.mkdir(parents=True, exist_ok=True)
     (directory / f"{stem}.stdout.txt").write_text(redact(result.stdout, token), encoding="utf-8")
     (directory / f"{stem}.stderr.txt").write_text(redact(result.stderr, token), encoding="utf-8")
-    return {"returncode": result.returncode, "ok": result.returncode == 0}
-
-
-def run_optional(
-    args: list[str],
-    *,
-    env: dict[str, str],
-    token: str,
-    directory: Path,
-    label: str,
-) -> dict[str, Any]:
-    result = run_kaggle(args, env=env, token=token)
-    status = save_command_result(directory, label, result, token)
-    status["command"] = ["kaggle", *args]
-    return status
+    return {
+        "returncode": result.returncode,
+        "ok": result.returncode == 0,
+        "rate_limit_retries": getattr(result, "rate_limit_retries", 0),
+    }
 
 
 def clean_source_refs(value: Any) -> list[str]:
