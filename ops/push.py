@@ -41,23 +41,28 @@ S = None
 
 
 def api(method, path, **kw):
+    """Request with backoff on network errors and HTTP 429 (shared token, several clients)."""
     global S
     S = S or sess()
     url = path if path.startswith("http") else BASE + path
     kw.setdefault("timeout", 120)
-    for i in range(4):
+    wait = 20
+    for i in range(10):
         try:
             r = S.request(method, url, **kw)
-            break
         except Exception as e:
-            print(f"[retry {i}] {type(e).__name__}: {str(e)[:120]}")
-            time.sleep(4 * (i + 1))
-    else:
-        return None, "network"
-    try:
-        return r, r.json()
-    except Exception:
-        return r, {"_text": r.text[:3000], "_status": r.status_code}
+            print(f"[net retry {i}] {type(e).__name__}: {str(e)[:120]}", flush=True)
+            time.sleep(wait); wait = min(wait * 1.6, 90)
+            continue
+        if r.status_code == 429:
+            print(f"[429 retry {i}] waiting {wait:.0f}s", flush=True)
+            time.sleep(wait); wait = min(wait * 1.6, 90)
+            continue
+        try:
+            return r, r.json()
+        except Exception:
+            return r, {"_text": r.text[:3000], "_status": r.status_code}
+    return None, "exhausted"
 
 
 def show(tag, r, j, n=1500):
