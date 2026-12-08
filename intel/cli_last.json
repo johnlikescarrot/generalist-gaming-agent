@@ -1,6 +1,36 @@
 {
- "mode": "list",
- "ref": "sonnguyen10/generalist-agent-solution",
- "at": "2026-12-08T17:12:41Z",
+ "mode": "push-submit",
+ "ref": "sonnguyen10/gga-hpa-top-agent",
+ "at": "2026-12-08T17:16:13Z",
+ "meta": {
+  "id": "sonnguyen10/gga-hpa-top-agent",
+  "title": "GGA HPA Top Agent",
+  "code_file": "gga_agent.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+   "generalist-gaming-agent"
+  ],
+  "dataset_sources": [
+   "dfranzen/pennyroyal-v253"
+  ],
+  "kernel_sources": [
+   "ozertuu/gga-sglang-cache-builder"
+  ],
+  "model_sources": [
+   "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+   "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "machine_shape": "nvidiaRtxPro6000"
+ },
+ "push_rc": 0,
+ "push_out": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+ "push_ok": false,
+ "submit_rc": 2,
+ "submit_out": "usage: kaggle competitions submit [-h] [-f FILE_NAME] [-k KERNEL] -m MESSAGE\n                                  [-v VERSION] [-q] [--sandbox]\n                                  [--wait [WAIT]]\n                                  [--poll-interval POLL_INTERVAL]\n                                  [competition]\nkaggle competitions submit: error: argument -f/--file: expected one argument\n",
  "submissions_out": "     ref  fileName            date                        description                                        status                    publicScore  privateScore  \n--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  \n59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             \n59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             \n"
 }

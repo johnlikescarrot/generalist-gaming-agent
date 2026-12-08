@@ -1,3 +1,14 @@
+$ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+$ kaggle competitions submit -c generalist-gaming-agent -k sonnguyen10/gga-hpa-top-agent -m hpa: 0.429 stack (faithful) -f
+usage: kaggle competitions submit [-h] [-f FILE_NAME] [-k KERNEL] -m MESSAGE
+                                  [-v VERSION] [-q] [--sandbox]
+                                  [--wait [WAIT]]
+                                  [--poll-interval POLL_INTERVAL]
+                                  [competition]
+kaggle competitions submit: error: argument -f/--file: expected one argument
+
 $ kaggle competitions submissions -c generalist-gaming-agent
      ref  fileName            date                        description                                        status                    publicScore  privateScore  
 --------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  
@@ -5,9 +16,14 @@ $ kaggle competitions submissions -c generalist-gaming-agent
 59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             
 
 {
- "mode": "list",
- "ref": "sonnguyen10/generalist-agent-solution",
- "at": "2026-12-08T17:12:41Z",
+ "mode": "push-submit",
+ "ref": "sonnguyen10/gga-hpa-top-agent",
+ "at": "2026-12-08T17:16:13Z",
+ "push_rc": 0,
+ "push_out": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+ "push_ok": false,
+ "submit_rc": 2,
+ "submit_out": "usage: kaggle competitions submit [-h] [-f FILE_NAME] [-k KERNEL] -m MESSAGE\n                                  [-v VERSION] [-q] [--sandbox]\n                                  [--wait [WAIT]]\n                                  [--poll-interval POLL_INTERVAL]\n                                  [competition]\nkaggle competitions submit: error: argument -f/--file: expected one argument\n",
  "submissions_out": "     ref  fileName            date                        description                                        status                    publicScore  privateScore  \n--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  \n59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             \n59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             \n"
 }
 exit=0

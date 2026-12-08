@@ -1,6 +1,6 @@
 {
- "id": "sonnguyen10/gga-agent",
- "title": "GGA agent",
+ "id": "sonnguyen10/gga-hpa-top-agent",
+ "title": "GGA HPA Top Agent",
  "code_file": "gga_agent.ipynb",
  "language": "python",
  "kernel_type": "notebook",
