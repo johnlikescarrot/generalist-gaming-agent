@@ -97,6 +97,10 @@ def main() -> int:
             lines.append(sh("ls -la /kaggle/input 2>&1 | head; ls -la /kaggle 2>&1 | head").stdout)
         elif op == "collect":
             lines.append("## cli\n" + ensure_cli())
+            batch = job.get("batch")
+            if batch:
+                os.environ["GGA_BATCH_START"] = str(batch[0])
+                os.environ["GGA_BATCH_END"] = str(batch[1])
             res = sh("python scripts/kaggle_collect.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN},
                      cwd=str(ROOT))
             lines.append("## stdout\n" + res.stdout[-8000:])
