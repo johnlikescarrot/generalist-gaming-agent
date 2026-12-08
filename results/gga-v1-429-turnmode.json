@@ -1,0 +1,47 @@
+{
+  "slug": "gga-v1-429-turnmode",
+  "id": "sonnguyen10/gga-v1-429-turnmode",
+  "metadata": {
+    "id": "sonnguyen10/gga-v1-429-turnmode",
+    "title": "GGA v1 429 TurnMode",
+    "code_file": "notebook.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
+  },
+  "notebook": "submissions/v1/notebook.ipynb",
+  "started": "2026-12-08T15:53:30Z",
+  "push_attempts": [
+    {
+      "n": 1,
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    }
+  ],
+  "push_rc": 0,
+  "push_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "status_history": [
+    {
+      "t": "15:53:33",
+      "out": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'."
+    }
+  ],
+  "complete": false
+}

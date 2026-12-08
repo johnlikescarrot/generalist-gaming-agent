@@ -1,22 +1,145 @@
 {
  "job": {
-  "action": "api",
-  "paths": [
-   "/kernels/list?user=sonnguyen10&page_size=50",
-   "/kernels/list?user=sonnguyen10&page_size=50&mine=true"
-  ],
-  "n": 5
+  "action": "session",
+  "notebook": "submissions/v1/notebook.ipynb",
+  "slug": "gga-v1-429-turnmode",
+  "title": "GGA v1 429 TurnMode",
+  "message": "v1: public 0.429 turn-mode stack, clean rebuild",
+  "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
+  "user": "sonnguyen10",
+  "submit": true,
+  "wait_min": 300,
+  "timeout_s": 18000,
+  "n": 13
  },
- "at": "2026-12-08T15:34:26Z",
- "api": {
-  "/kernels/list?user=sonnguyen10&page_size=50": {
-   "status": 429,
-   "body": "retries exhausted"
+ "at": "2026-12-08T15:52:45Z",
+ "user": "sonnguyen10",
+ "kernels_raw": "ref                                title                  author      lastRunTime                 totalVotes  \n---------------------------------  ---------------------  ----------  --------------------------  ----------  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-submission   GGA Arena Submission   S\u01a1n Nguy\u1ec5n  2026-12-08 15:52:39.237000           0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-ci-selftest  GGA Arena CI selftest  S\u01a1n Nguy\u1ec5n  2026-12-08 15:17:36.413000           0  \nsonnguyen10/gga-v1-baseline-0429   GGA v1 baseline 0429   S\u01a1n Nguy\u1ec5n  2026-12-08 15:13:37.140000           0  \n",
+ "kernels": [
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
   },
-  "/kernels/list?user=sonnguyen10&page_size=50&mine=true": {
-   "status": 429,
-   "body": "retries exhausted"
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-arena-submission",
+   "title": "GGA Arena Submission",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 15:52:39.237000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-arena-ci-selftest",
+   "title": "GGA Arena CI selftest",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 15:17:36.413000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-v1-baseline-0429",
+   "title": "GGA v1 baseline 0429",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 15:13:37.140000",
+   "totalVotes": "0"
   }
+ ],
+ "submissions_raw": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions\n\nYou have been rate limited. Wait a little while before retrying.\n",
+ "submissions_api": [],
+ "competition": {
+  "userHasEntered": true,
+  "userRank": 0,
+  "teamCount": 2064,
+  "deadline": "2027-03-01T23:59:00Z",
+  "maxTeamSize": 5
  },
- "rc": 0
+ "push_rc": 1,
+ "push_tail": "+ kaggle config view\nConfiguration values from /home/runner/.config/kaggle\n- username: sonnguyen10\n- auth_method: ACCESS_TOKEN\n- path: None\n- proxy: None\n- competition: None\n\nkernel-metadata.json:\n{\n  \"id\": \"sonnguyen10/gga-v1-429-turnmode\",\n  \"title\": \"GGA v1 429 TurnMode\",\n  \"code_file\": \"notebook.ipynb\",\n  \"language\": \"python\",\n  \"kernel_type\": \"notebook\",\n  \"is_private\": true,\n  \"enable_gpu\": true,\n  \"enable_tpu\": false,\n  \"enable_internet\": false,\n  \"dataset_sources\": [\n    \"dfranzen/pennyroyal-v253\"\n  ],\n  \"kernel_sources\": [\n    \"ozertuu/gga-sglang-cache-builder\"\n  ],\n  \"competition_sources\": [\n    \"generalist-gaming-agent\"\n  ],\n  \"model_sources\": [\n    \"dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1\",\n    \"dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1\"\n  ],\n  \"docker_image\": \"gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e\"\n}\n+ kaggle kernels push -p push/gga-v1-429-turnmode\nKernel push error: Maximum batch GPU session count of 2 reached.\n\n+ kaggle kernels status sonnguyen10/gga-v1-429-turnmode\n404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n\nkernel complete=False\n{\n  \"slug\": \"gga-v1-429-turnmode\",\n  \"id\": \"sonnguyen10/gga-v1-429-turnmode\",\n  \"notebook\": \"submissions/v1/notebook.ipynb\",\n  \"started\": \"2026-12-08T15:53:30Z\",\n  \"push_attempts\": [\n    {\n      \"n\": 1,\n      \"rc\": 0,\n      \"tail\": \"Kernel push error: Maximum batch GPU session count of 2 reached.\\n\"\n    }\n  ],\n  \"push_rc\": 0,\n  \"push_tail\": \"Kernel push error: Maximum batch GPU session count of 2 reached.\\n\",\n  \"complete\": false\n}\n",
+ "push_result": {
+  "slug": "gga-v1-429-turnmode",
+  "id": "sonnguyen10/gga-v1-429-turnmode",
+  "metadata": {
+   "id": "sonnguyen10/gga-v1-429-turnmode",
+   "title": "GGA v1 429 TurnMode",
+   "code_file": "notebook.ipynb",
+   "language": "python",
+   "kernel_type": "notebook",
+   "is_private": true,
+   "enable_gpu": true,
+   "enable_tpu": false,
+   "enable_internet": false,
+   "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+   ],
+   "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+   ],
+   "competition_sources": [
+    "generalist-gaming-agent"
+   ],
+   "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+   ],
+   "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
+  },
+  "notebook": "submissions/v1/notebook.ipynb",
+  "started": "2026-12-08T15:53:30Z",
+  "push_attempts": [
+   {
+    "n": 1,
+    "rc": 0,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+   }
+  ],
+  "push_rc": 0,
+  "push_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "status_history": [
+   {
+    "t": "15:53:33",
+    "out": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'."
+   }
+  ],
+  "complete": false
+ },
+ "rc": 1
 }
