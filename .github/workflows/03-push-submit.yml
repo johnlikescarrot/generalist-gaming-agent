@@ -1,4 +1,4 @@
-# GGA push+submit pipeline
+# GGA push+submit pipeline (candidate -> Kaggle -> competition)
 name: "02 Push + submit candidate"
 
 on:
