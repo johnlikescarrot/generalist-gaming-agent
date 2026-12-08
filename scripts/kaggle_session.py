@@ -57,10 +57,20 @@ def probe_username(token: str | None = None, session: requests.Session | None = 
             session.close()
 
 
-def manual_api(username: str | None = None, token: str | None = None):
-    """Return an authenticated official SDK client without calling authenticate()."""
+def manual_api(username: str | None = None, token: str | None = None, *, discover_username: bool = True):
+    """Return an authenticated official SDK client without calling authenticate().
+
+    ``probe_username`` is best-effort: authenticated SDK calls already carry
+    the token, so a rate-limited public profile probe must not block them.
+    """
     token = token or require_token()
-    username = username or os.environ.get("KAGGLE_USERNAME", "").strip() or probe_username(token)
+    username = username or os.environ.get("KAGGLE_USERNAME", "").strip()
+    if not username and discover_username:
+        try:
+            username = probe_username(token)
+        except Exception as exc:
+            print(f"Username probe skipped: {sanitize_error(exc, token)}", flush=True)
+            username = ""
     from kaggle.api.kaggle_api_extended import KaggleApi
 
     api = KaggleApi()

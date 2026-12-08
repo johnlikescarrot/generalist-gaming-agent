@@ -213,7 +213,9 @@ def doctor(api, username: str) -> dict[str, Any]:
 def main() -> int:
     args = parse_args()
     token = require_token()
-    api, username = manual_api(token=token)
+    api, username = manual_api(token=token, discover_username=args.mode != "doctor")
+    if args.mode == "doctor" and not username:
+        raise RuntimeError("Could not resolve the Kaggle username; set optional KAGGLE_USERNAME secret to skip probing")
     ledger = read_json(LEDGER, {"updated_at": utc_now(), "submissions": []})
 
     if args.mode == "doctor":
