@@ -1,1 +1,1 @@
-429 Client Error: Too Many Requests for url: https://www.kaggle.com/api/v1/competitions/submissions/list/generalist-gaming-agent?sortby=date&group=all
+No submissions found
