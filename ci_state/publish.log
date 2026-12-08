@@ -1,16 +1,6 @@
-push -> 200
+push -> 409
 {
-  "versionNumberNullable": 1,
-  "ref": "/code/sonnguyen10/gga-arena-submission",
-  "url": "https://www.kaggle.com/code/sonnguyen10/gga-arena-submission",
-  "versionNumber": 1,
-  "hasVersionNumber": true,
-  "error": "",
-  "hasError": false,
-  "invalidTags": [],
-  "invalidDatasetSources": [],
-  "invalidCompetitionSources": [],
-  "invalidKernelSources": [],
-  "invalidModelSources": [],
-  "kernelId": 150535363
+  "code": 409,
+  "message": "The requested title \"GGA Arena Submission\" is already in use by a notebook. Please choose another title."
 }
+PUSH FAILED
