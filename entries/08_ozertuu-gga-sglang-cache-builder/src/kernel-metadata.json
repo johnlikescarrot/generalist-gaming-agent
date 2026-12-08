@@ -1,0 +1,51 @@
+{
+ "languageNullable": "python",
+ "kernelTypeNullable": "notebook",
+ "isPrivateNullable": false,
+ "enableGpuNullable": true,
+ "enableTpuNullable": false,
+ "enableInternetNullable": false,
+ "currentVersionNumberNullable": 8,
+ "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+ "machineShapeNullable": "NvidiaRtxPro6000",
+ "id": 147460304,
+ "ref": "ozertuu/gga-sglang-cache-builder",
+ "title": "GGA SGLang Cache Builder",
+ "author": "Ertu\u011frul \u00d6zer",
+ "slug": "gga-sglang-cache-builder",
+ "lastRunTime": "2026-12-05T16:32:35.6396213Z",
+ "language": "python",
+ "hasLanguage": true,
+ "kernelType": "notebook",
+ "hasKernelType": true,
+ "isPrivate": false,
+ "hasIsPrivate": true,
+ "enableGpu": true,
+ "hasEnableGpu": true,
+ "enableTpu": false,
+ "hasEnableTpu": true,
+ "enableInternet": false,
+ "hasEnableInternet": true,
+ "categoryIds": [
+  "gpu"
+ ],
+ "datasetDataSources": [
+  "ozertuu/gga-sglang-jit-cache",
+  "dfranzen/pennyroyal-v253"
+ ],
+ "kernelDataSources": [],
+ "competitionDataSources": [
+  "generalist-gaming-agent"
+ ],
+ "modelDataSources": [
+  "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+ ],
+ "totalVotes": 11,
+ "currentVersionNumber": 8,
+ "hasCurrentVersionNumber": true,
+ "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+ "hasDockerImage": true,
+ "machineShape": "NvidiaRtxPro6000",
+ "hasMachineShape": true
+}

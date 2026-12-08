@@ -206,41 +206,98 @@
   "last_run": "2026-12-08T13:22:03.887Z",
   "pull_error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}",
   "output": {
-   "error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}"
+   "error": "zip: File is not a zip file"
   },
   "logs": {
-   "chars": 187
+   "chars": 4890
   },
-  "complete": false
+  "complete": true,
+  "version": 9,
+  "gpu": true,
+  "internet": false,
+  "machine": "NvidiaRtxPro6000",
+  "datasets": [
+   "dfranzen/pennyroyal-v253"
+  ],
+  "models": [
+   "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+   "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "kernels": [
+   "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competitions": [
+   "generalist-gaming-agent"
+  ],
+  "chars": 581168,
+  "kind": "notebook"
  },
  {
   "rank": 8,
   "ref": "ozertuu/gga-sglang-cache-builder",
   "title": "GGA SGLang Cache Builder",
-  "votes": 10,
+  "votes": 11,
   "last_run": "2026-12-08T12:46:57.797Z",
   "pull_error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}",
   "output": {
-   "error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}"
+   "error": "zip: File is not a zip file"
   },
   "logs": {
-   "chars": 187
+   "chars": 1
   },
-  "complete": false
+  "complete": true,
+  "version": 8,
+  "gpu": true,
+  "internet": false,
+  "machine": "NvidiaRtxPro6000",
+  "datasets": [
+   "ozertuu/gga-sglang-jit-cache",
+   "dfranzen/pennyroyal-v253"
+  ],
+  "models": [
+   "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+   "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "kernels": [],
+  "competitions": [
+   "generalist-gaming-agent"
+  ],
+  "chars": 322203,
+  "kind": "notebook"
  },
  {
   "rank": 9,
   "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
   "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
   "votes": 69,
-  "last_run": "2026-12-08T14:33:45.077Z",
+  "last_run": "2026-12-08T16:29:15.99Z",
   "pull_error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}",
   "output": {
    "error": "zip: File is not a zip file"
   },
   "logs": {
-   "chars": 12995
+   "chars": 808
   },
-  "complete": false
+  "complete": true,
+  "version": 40,
+  "gpu": true,
+  "internet": false,
+  "machine": "NvidiaRtxPro6000",
+  "datasets": [
+   "alexchilton/gga-open-jam-games-test-set",
+   "dfranzen/pennyroyal-v253"
+  ],
+  "models": [
+   "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+   "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "kernels": [
+   "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competitions": [
+   "generalist-gaming-agent"
+  ],
+  "chars": 345756,
+  "kind": "notebook"
  }
 ]

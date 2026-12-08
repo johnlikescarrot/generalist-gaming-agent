@@ -1,0 +1,53 @@
+{
+ "languageNullable": "python",
+ "kernelTypeNullable": "notebook",
+ "isPrivateNullable": false,
+ "enableGpuNullable": true,
+ "enableTpuNullable": false,
+ "enableInternetNullable": false,
+ "currentVersionNumberNullable": 40,
+ "dockerImageNullable": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+ "machineShapeNullable": "NvidiaRtxPro6000",
+ "id": 149165345,
+ "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+ "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+ "author": "Areeb Ali",
+ "slug": "gga-0-387-when-should-an-agent-ignore-its-coach",
+ "lastRunTime": "2026-12-05T16:32:38.765399Z",
+ "language": "python",
+ "hasLanguage": true,
+ "kernelType": "notebook",
+ "hasKernelType": true,
+ "isPrivate": false,
+ "hasIsPrivate": true,
+ "enableGpu": true,
+ "hasEnableGpu": true,
+ "enableTpu": false,
+ "hasEnableTpu": true,
+ "enableInternet": false,
+ "hasEnableInternet": true,
+ "categoryIds": [
+  "gpu"
+ ],
+ "datasetDataSources": [
+  "alexchilton/gga-open-jam-games-test-set",
+  "dfranzen/pennyroyal-v253"
+ ],
+ "kernelDataSources": [
+  "ozertuu/gga-sglang-cache-builder"
+ ],
+ "competitionDataSources": [
+  "generalist-gaming-agent"
+ ],
+ "modelDataSources": [
+  "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+ ],
+ "totalVotes": 69,
+ "currentVersionNumber": 40,
+ "hasCurrentVersionNumber": true,
+ "dockerImage": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+ "hasDockerImage": true,
+ "machineShape": "NvidiaRtxPro6000",
+ "hasMachineShape": true
+}
