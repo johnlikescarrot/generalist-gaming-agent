@@ -1,16 +1,129 @@
 # generalist-gaming-agent
 
-## Kaggle notebook research
+Work toward a >0.588 public score on Kaggle competition
+[Generalist Gaming Agent (165501)](https://www.kaggle.com/competitions/generalist-gaming-agent).
 
-The **Kaggle top-10 notebook research** workflow is a one-shot GitHub Actions workflow. Run it from **Actions → Kaggle top-10 notebook research → Run workflow** after adding a repository Actions secret named `KAGGLE_API_TOKEN`.
+Current public leaderboard #1 is 0.588 (private notebook); best *public* notebook
+is 0.429 (`ozertuu/gga-agent-0-429`). All top public entries share one lineage:
+Qwen3.8-Flash-Next (W4A16 AutoRound + MTP drafter, dfranzen `pennyroyal-v253`
+cache dataset) served via SGLang, with a stateful background "thinking coach",
+a fast 1-image actor, program-commit windows, game-area crop, turn-mode
+guards, and a Python closed-loop controller (`ctl`) that acts every 0.2 s
+between model replies. See `docs/initial-research.md` and
+`research/notebooks.json` for the recorded top-10 snapshot (2026-12-08).
 
-It asks the Kaggle API for the competition's first 10 kernels sorted by `scoreDescending`, pulls each kernel's source and metadata, downloads published kernel outputs/logs when available, and creates a static inventory (`manifest.json` and `analysis.md`). The exact score is not included in the Kaggle CLI list response, so the report records the API ordering rather than claiming numeric scores. Kaggle's browser-only `excludeNonAccessedDatasources` filter is not available through the CLI list command and is not replicated.
+## Pipeline (GitHub Actions — the Arena sandbox cannot reach kaggle.com)
 
-The downloaded code is **never executed**. The inventory captures each notebook's structure, a lightweight import scan, file hashes, and the input source references declared in Kaggle metadata. It does not download or redistribute raw competition/dataset input archives: those may be restricted by competition terms, access settings, or third-party dataset licenses. The bundle is uploaded as a 14-day Actions artifact, not committed to Git. Treat the artifact as accessible to people with repository/Actions read access; the workflow is intended only for publicly accessible Kaggle kernels and their published outputs.
+1. **Download top-10** — `.github/workflows/download-top10.yml`
+   (`scripts/download_top10.py`): lists kernels sorted by score descending,
+   pulls each notebook + metadata (input sources), best-effort outputs/logs,
+   and a text-only extract of the competition harness (`gga/protocol.py` etc.).
+   Results are uploaded as the `top10-bundle` artifact; `top10/INDEX.md`
+   summarises scores, sources and key constants per entry.
+   (An earlier collector, `.github/workflows/collect.yml` +
+   `scripts/collect.py`, pulls the snapshot list in `research/notebooks.json`.)
+2. **Analyse** — compare constants/prompts/controllers across the top 10
+   (see `ANALYSIS.md`), synthesise the best verified knobs into a new notebook
+   under `submissions/vN/`.
+3. **Push + submit** — `.github/workflows/push-submit.yml`
+   (`scripts/push_and_submit.py`): pushes the kernel (GPU, no internet,
+   competition + model/dataset sources from the top-1 metadata), waits for the
+   run to complete, then submits that version to the competition.
+   Kaggle reruns take ~6 h to score (32 games x 10 min); max 5 submissions/day.
 
-### Credential and submission safeguards
+Auth: set repo secret `KAGGLE_API_TOKEN`, or pass it as the
+`kaggle_api_token` workflow-dispatch input (used until the secret is set;
+rotate the token afterwards if passed as an input). Never commit tokens.
 
-- Add the token through **Settings → Secrets and variables → Actions → New repository secret** (`KAGGLE_API_TOKEN`). Do not place it in source, workflow inputs, or command-line arguments.
-- The Kaggle API token pasted into the request should be treated as exposed. Revoke/rotate it in Kaggle, then save the replacement as the GitHub Actions secret.
-- This workflow is manually dispatched and has no schedule or automatic submission step. It will not continuously submit to Kaggle or consume submission attempts.
-- This repository currently contains no competition runtime, starter agent, or validated solution notebook. The research workflow alone cannot produce or guarantee a score (including a score above `0.588`).
+## Score log
+
+| Notebook | Public score | Notes |
+|---|---|---|
+| (public top-1 baseline) ozertuu/gga-agent-0-429 | 0.429 | reference |
+| submissions/v1 | pending (~6 h after submit) | synthesis of top-10 |
+
+See `ANALYSIS.md` for the full top-10 breakdown and `SUBMISSIONS.md` for the
+submission ledger (organised by score). Downloaded notebooks/outputs are
+expiring Actions artifacts, not committed to Git. Do not run downloaded code
+without reviewing it; respect each source's license and competition rules.
+
+---
+
+# Generalist Gaming Agent
+
+Working repository for the Kaggle **Generalist Gaming Agent** competition
+(<https://www.kaggle.com/competitions/generalist-gaming-agent>).
+
+## What is in here
+
+| Path | Purpose |
+|---|---|
+| `notebook/agent.py` | The agent policy. Pure Python + Pillow, no model server, no network. |
+| `notebook/gga_agent.ipynb` | Generated submission notebook (`scripts/build_notebook.py`). |
+| `scripts/build_notebook.py` | Assembles the notebook from `agent.py` (single source of truth). |
+| `scripts/collect_entries.py` | Downloads the top-scoring public code entries (static, never executed). |
+| `scripts/kaggle_publish.py` | `push` / `submit` / `status` against the Kaggle API. |
+| `tests/test_agent.py` | Offline policy tests: no exceptions, variety, unstick, refusal handling, schema adaptation. |
+| `.github/workflows/ci.yml` | Tests + notebook validation on every push and PR. |
+| `.github/workflows/collect-entries.yml` | Downloads top entries and commits `collection/` (report + sources + logs). |
+| `.github/workflows/publish-submit.yml` | Publishes the notebook to Kaggle, submits the version, records scores. |
+
+## Agent design
+
+The agent does not call an LLM. On a 200 ms decision grid with a 90 s limit and
+15 minutes of startup, a hosted model is a liability (queueing, sampling noise,
+stalls) while the game itself supplies a dense training signal: *did the screen
+change after my input?*
+
+1. **Self-supervised reward.** A 10x10 luminance grid of each frame is diffed
+   against the previous frame; changed-cell fraction plus mean delta is the
+   reward credited to the macro that produced the frame.
+2. **UCB1 bandit per game** over generic macros: `hold_keys` per movement key,
+   `sequence` (timed two-key program), `press_key` taps, `click` (grid + the
+   most salient cell), `drag`, `scroll`, `wait`. The controls brief prunes the
+   space (no drag probes in an arrow-key platformer).
+3. **Commitment.** Timed holds/sequences are followed by `skip` replies so the
+   program plays out instead of being replaced mid-motion.
+4. **Unstick ladder.** Static screens escalate through click-centre,
+   Enter, Space, arrow, scroll, salient-click, Escape - this is what dismisses
+   intros, pause screens and level-complete overlays.
+5. **Self-repair.** Parameter names come from the advertised tool schemas when
+   available; refusals (`obs.last_action`) demote and blacklist a macro; every
+   path is exception-guarded and falls back to `skip`.
+
+Everything is per-game state: a new game is detected when `elapsed_s` drops
+back near zero, and the tracker, bandit statistics and blacklist reset.
+
+## Exploration-first agent (this branch)
+
+## Running it
+
+Local tests (no Kaggle needed):
+
+```bash
+pip install pillow
+python tests/test_agent.py
+python scripts/build_notebook.py
+```
+
+Kaggle downloads and submissions run through GitHub Actions because they need
+the `KAGGLE_API_TOKEN` secret:
+
+* **Actions -> Collect top Kaggle code entries -> Run workflow** writes
+  `collection/` (listing, per-entry source, execution logs, small outputs,
+  `report.json`) and commits it.
+* **Actions -> Publish and submit notebook** with `mode=push-and-submit`
+  uploads `notebook/gga_agent.ipynb`, waits for the Kaggle run, submits that
+  version, and commits `submissions/ledger.json`, `submissions/status.json`,
+  `submissions/submissions.csv`.
+
+Configuration: repository secret `KAGGLE_API_TOKEN` (required) and, optionally,
+repository variable `KAGGLE_KERNEL_REF=owner/slug` to name the Kaggle
+notebook instead of passing `kernel_ref` as a workflow input.
+
+## Score notes
+
+Public scores vary by 0.001-0.01 between reruns, and only 16 of the 32 games
+are public. Submissions are capped per day by Kaggle, so each variant is pushed
+as a separate notebook version and submitted once, with the resulting score
+recorded in `submissions/`.

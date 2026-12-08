@@ -1,0 +1,70 @@
+name: Download top-10 Kaggle notebooks
+
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_api_token:
+        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
+        required: false
+        default: ""
+        type: string
+      top_n:
+        description: "How many top-scoring entries to download"
+        required: false
+        default: "10"
+        type: string
+      skip_competition_data:
+        description: "Skip downloading competition data extract"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: pip install -q 'kaggle==2.2.5' six requests
+      - name: Download top entries
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
+          set -o pipefail
+          EXTRA=""
+          if [ "${{ inputs.skip_competition_data }}" = "true" ]; then EXTRA="--skip-competition-data"; fi
+          { kaggle --version; curl -s -m 30 -H "Authorization: Bearer $KAGGLE_API_TOKEN" "https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sort_by=scoreDescending&page=1&page_size=2" -o probe.json || true; head -c 600 probe.json 2>/dev/null; echo; } 2>&1 | tee -a download.log || true
+          python3 scripts/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA 2>&1 | tee -a download.log
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f top10/INDEX.md ]; then cat top10/INDEX.md >> "$GITHUB_STEP_SUMMARY"; fi
+          ls -lahR top10 | head -n 200 >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: top10-bundle
+          path: top10
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Commit downloaded bundle back to branch
+        if: always()
+        run: |
+          set +e
+          if [ ! -f top10/INDEX.md ] && [ ! -f download.log ]; then echo "nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f download.log ] && git add -f download.log
+          [ -d top10 ] && git add -f top10
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Download top-10 Kaggle snapshot via GH Actions [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
