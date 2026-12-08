@@ -181,32 +181,55 @@ def wait_complete(kid: str, user: str, wait_min: int) -> tuple[bool, str]:
     return False, "timeout:\n" + last
 
 
-def submit_version(kid: str, version: int, message: str) -> tuple[bool, str]:
-    """`-f` is mandatory (the CLI errors "No file specified" without it) and `-v`
-    is mandatory for a code competition. Sweep nearby versions because a 400 from
-    CreateCodeSubmission usually means that version has no usable run output."""
-    candidates: list[int] = []
-    for v in [version, *range(8, 0, -1)]:
-        if v and v not in candidates:
-            candidates.append(v)
-    log_all = []
-    for ver in candidates:
+PENDING_BLOCK = "pending submissions"
+
+
+def submit_version(kid: str, version: int, message: str,
+                   wait_min: float = 0.0) -> tuple[bool, str]:
+    """Submit a kernel version, waiting out the team's pending-submission cap.
+
+    Learned the hard way:
+      * `-f submission.parquet` is mandatory or the CLI says "No file specified";
+      * `-v` is mandatory for a code competition;
+      * the server answers 400 with
+        "Your team already has 2 pending submissions; please wait for one to
+        finish scoring." -- a team may have at most 2 in flight, and a pending
+        submission can sit for hours. That is a *quota* condition, not an error,
+        so we poll for a free slot instead of failing.
+    """
+    if not version:
+        return False, "no version number resolved; code competitions require -v"
+    deadline = time.time() + wait_min * 60
+    log_all: list[str] = []
+    attempt = 0
+    while True:
+        attempt += 1
         cmd = ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", kid,
-               "-v", str(ver), "-f", "submission.parquet", "-m", message]
-        for attempt in range(2):
-            rc, out = run(cmd, timeout=900)
-            log_all.append(f"[v{ver}] rc={rc} :: {out[-900:]}")
-            low = out.lower()
-            if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
-                print(f"SUBMIT OK on version {ver}", flush=True)
-                return True, out
-            if "429" in out or "rate limit" in low:
-                time.sleep(120)
-                continue
-            if "already" in low and "submit" in low:
-                return True, out
-            break
-    return False, "\n---\n".join(log_all)
+               "-v", str(version), "-f", "submission.parquet", "-m", message]
+        rc, out = run(cmd, timeout=900)
+        log_all.append(f"[attempt {attempt}] rc={rc} :: {out[-900:]}")
+        low = out.lower()
+        if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
+            return True, out
+        if PENDING_BLOCK in low:
+            if time.time() >= deadline:
+                return False, "waited out the deadline with 2 submissions still pending:\n" + \
+                    "\n---\n".join(log_all[-3:])
+            print("  2 pending submissions in flight; sleeping 10 min for a free slot", flush=True)
+            time.sleep(600)
+            continue
+        if "429" in out or "rate limit" in low:
+            if time.time() >= deadline:
+                return False, "rate limited:\n" + "\n---\n".join(log_all[-3:])
+            time.sleep(180)
+            continue
+        if "already" in low and "submit" in low:
+            return True, out
+        if "no file specified" in low:
+            return False, "CLI requires -f (should not happen):\n" + out[-800:]
+        if time.time() >= deadline:
+            return False, "\n---\n".join(log_all[-4:])
+        time.sleep(120)
 
 
 def my_submissions() -> list[dict]:
@@ -231,6 +254,8 @@ def main() -> int:
     ap.add_argument("--skip-push", action="store_true")
     ap.add_argument("--score-wait-min", type=int, default=0)
     ap.add_argument("--push-wait-min", type=float, default=150)
+    ap.add_argument("--submit-wait-min", type=float, default=0,
+                    help="minutes to wait for a free pending-submission slot")
     ap.add_argument("--version", type=int, default=0,
                     help="force the kernel version to submit (skips resolution)")
     args = ap.parse_args()
@@ -270,7 +295,7 @@ def main() -> int:
     print(f"completed={ok_run} version={version}", flush=True)
 
     if ok_run and args.submit:
-        good, sub_out = submit_version(kid, version, args.message)
+        good, sub_out = submit_version(kid, version, args.message, args.submit_wait_min)
         result["submitted"] = good
         result["submit_tail"] = sub_out[-2500:]
 
