@@ -67,13 +67,16 @@ jobs:
             VERSION="0"
             KIND="diagnostics"
           fi
-          # Only open a PR when the recorded score/version/error actually changed
-          if [ -f scores/.last_pr_version ]; then
-            prev="$(cat scores/.last_pr_version)"
-            prevscore="$(cat scores/.last_pr_score 2>/dev/null || echo none)"
-            if [ "$prev" = "$VERSION" ] && [ "$prevscore" = "$SCORE" ]; then
-              echo "No score/version change since last PR; skipping."
-              exit 0
+          # Only open a PR when the recorded score/version actually changed;
+          # diagnostics (errors) always open a PR so failures stay visible.
+          if [ -f scores/last_result.json ]; then
+            if [ -f scores/.last_pr_version ]; then
+              prev="$(cat scores/.last_pr_version)"
+              prevscore="$(cat scores/.last_pr_score 2>/dev/null || echo none)"
+              if [ "$prev" = "$VERSION" ] && [ "$prevscore" = "$SCORE" ]; then
+                echo "No score/version change since last PR; skipping."
+                exit 0
+              fi
             fi
           fi
           printf '%s' "$VERSION" > scores/.last_pr_version
