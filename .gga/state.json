@@ -70,6 +70,25 @@
           "status": "error"
         }
       ]
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T15:48:55Z",
+      "message": "APEX v1 (reference 0.429 stack + env knobs)",
+      "events": [
+        {
+          "t": "2026-12-08T15:48:56Z",
+          "event": "push",
+          "rc": 0,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T15:52:56Z",
+          "event": "status",
+          "status": "error"
+        }
+      ]
     }
   ]
 }
