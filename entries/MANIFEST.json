@@ -1,0 +1,915 @@
+{
+  "competition": "generalist-gaming-agent",
+  "generated_utc": "2026-12-08T15:30:19Z",
+  "entries": [
+    {
+      "rank": 1,
+      "ref": "ozertuu/gga-agent-0-429",
+      "title": "GGA Agent 0.429+",
+      "author": "Ertu\u011frul \u00d6zer",
+      "votes": 177,
+      "last_run": "2026-12-08T00:02:38.287Z",
+      "title_score": 0.429,
+      "pull_status": 200,
+      "m_ref": "ozertuu/gga-agent-0-429",
+      "m_title": "GGA Agent 0.429+",
+      "m_author": "Ertu\u011frul \u00d6zer",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+      "m_currentVersionNumberNullable": 22,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 313625,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 809,
+      "run_log_text_chars": 456,
+      "quick_score_lines": [
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 2,
+      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "author": "Pratham Jain",
+      "votes": 85,
+      "last_run": "2026-12-05T05:11:03.11Z",
+      "title_score": 0.415,
+      "pull_status": 200,
+      "m_ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "m_title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "m_author": "Pratham Jain",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "m_currentVersionNumberNullable": 2,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 304277,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 2314,
+      "run_log_text_chars": 1123,
+      "quick_score_lines": [
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 3,
+      "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "title": "GGA rebuild 0.399 credited (kindasomethin)",
+      "author": "shoryakumar mishra",
+      "votes": 13,
+      "last_run": "2026-12-05T08:51:40.573Z",
+      "title_score": 0.399,
+      "pull_status": 200,
+      "m_ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "m_title": "GGA rebuild 0.399 credited (kindasomethin)",
+      "m_author": "shoryakumar mishra",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "m_currentVersionNumberNullable": 1,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 304277,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 4801,
+      "run_log_text_chars": 2598,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 4,
+      "ref": "dosjannazirbayev/notebook47bfca4f36",
+      "title": "notebook47bfca4f36",
+      "author": "dosjan nazirbayev",
+      "votes": 28,
+      "last_run": "2026-12-06T04:13:46.76Z",
+      "title_score": null,
+      "pull_status": 200,
+      "m_ref": "dosjannazirbayev/notebook47bfca4f36",
+      "m_title": "notebook47bfca4f36",
+      "m_author": "dosjan nazirbayev",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "m_currentVersionNumberNullable": 33,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253",
+        "carsonrodrigues/py312-portable"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 362704,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 11744,
+      "run_log_text_chars": 7424,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "{'game': 'asteroid_capitalist', 'raw_score': None, 'normalized_score': None, 'decisions': {'act': 62, 'ctl': 137}, 'matched_actor_actions': 62, 'coach_replies': 2, 'reflections': 0, 'responses_with_function': 2, 'executed_controller_actions': 134}",
+        "Dispatch sample solver check (off_line): 14 steps, score=None",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 5,
+      "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+      "title": "Qwen, You Have 10 Minutes | GGA",
+      "author": "Igor Zharov",
+      "votes": 70,
+      "last_run": "2026-12-08T13:14:49.957Z",
+      "title_score": null,
+      "pull_status": 200,
+      "m_ref": "flexonafft/qwen-you-have-10-minutes-gga",
+      "m_title": "Qwen, You Have 10 Minutes | GGA",
+      "m_author": "Igor Zharov",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "m_currentVersionNumberNullable": 45,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 255967,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 10260,
+      "run_log_text_chars": 6455,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 6,
+      "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+      "author": "Pratham Jain",
+      "votes": 140,
+      "last_run": "2026-12-02T16:48:11.747Z",
+      "title_score": 0.388,
+      "pull_status": 200,
+      "m_ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "m_title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+      "m_author": "Pratham Jain",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "m_currentVersionNumberNullable": 2,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 300845,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 4808,
+      "run_log_text_chars": 2598,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 7,
+      "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+      "author": "goodpjw2008",
+      "votes": 2,
+      "last_run": "2026-12-08T13:22:03.887Z",
+      "title_score": 0.388,
+      "pull_status": 200,
+      "m_ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "m_title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+      "m_author": "goodpjw2008",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "m_currentVersionNumberNullable": 9,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 581168,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 4889,
+      "run_log_text_chars": 2662,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 8,
+      "ref": "ozertuu/gga-sglang-cache-builder",
+      "title": "GGA SGLang Cache Builder",
+      "author": "Ertu\u011frul \u00d6zer",
+      "votes": 10,
+      "last_run": "2026-12-08T12:46:57.797Z",
+      "title_score": null,
+      "pull_status": 200,
+      "m_ref": "ozertuu/gga-sglang-cache-builder",
+      "m_title": "GGA SGLang Cache Builder",
+      "m_author": "Ertu\u011frul \u00d6zer",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "m_currentVersionNumberNullable": 7,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 321113,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 10161,
+      "run_log_text_chars": 6424,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 9,
+      "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+      "author": "Areeb Ali",
+      "votes": 69,
+      "last_run": "2026-12-08T14:33:45.077Z",
+      "title_score": 0.387,
+      "pull_status": 200,
+      "m_ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "m_title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+      "m_author": "Areeb Ali",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "m_currentVersionNumberNullable": 37,
+      "m_datasetDataSources": [
+        "alexchilton/gga-open-jam-games-test-set",
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 351953,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 12994,
+      "run_log_text_chars": 7863,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    },
+    {
+      "rank": 10,
+      "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "title": "GGA Agent | Qwen actor and background coach",
+      "author": "\u5976\u9f99",
+      "votes": 66,
+      "last_run": "2026-12-08T14:04:43.38Z",
+      "title_score": null,
+      "pull_status": 200,
+      "m_ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "m_title": "GGA Agent | Qwen actor and background coach",
+      "m_author": "\u5976\u9f99",
+      "m_language": "python",
+      "m_kernelType": "notebook",
+      "m_enableGpu": true,
+      "m_machineShape": "NvidiaRtxPro6000",
+      "m_dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "m_currentVersionNumberNullable": 50,
+      "m_datasetDataSources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "m_kernelDataSources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "m_competitionDataSources": [
+        "generalist-gaming-agent"
+      ],
+      "m_modelDataSources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "source_chars": 293843,
+      "imports": [],
+      "env_vars": [],
+      "magics": [
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_actions.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_agent.py\\n\\\"\\\"\\\"The"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_perception.py\\n\\\"\\\"\\\"Generic"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/o1/o1_pickers.py\\n\\\"\\\"\\\"Pickers:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/scripted_agent.py\\n\\\"\\\"\\\"Submission"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/__init__.py\\n\\\"\\\"\\\"Scripted"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/asteroid_capitalist.py\\n\\\"\\\"\\\"Asteroid"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/blarglike.py\\n\\\"\\\"\\\"Blarglike:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/cavebots.py\\n\\\"\\\"\\\"Cavebots:"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/dispatch.py\\n\\\"\\\"\\\"Plays"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/generic.py\\n\\\"\\\"\\\"Fallback"
+        ],
+        [
+          "writefile",
+          "/kaggle/working/solvers/off_line.py\\n\\\"\\\"\\\"Off"
+        ]
+      ],
+      "run_log_chars": 11027,
+      "run_log_text_chars": 7073,
+      "quick_score_lines": [
+        "[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.",
+        "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text"
+      ]
+    }
+  ]
+}

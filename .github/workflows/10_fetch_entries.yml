@@ -1,0 +1,29 @@
+name: 10 Fetch top entries
+on:
+  workflow_dispatch:
+    inputs:
+      top_n: {description: "how many entries", default: "10"}
+  push:
+    branches: ['arena/bb024b4e-generalist-gaming-agent']
+    paths: ['ci/fetch_entries.py', 'ci/kg.py', '.github/workflows/10_fetch_entries.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/bb024b4e-generalist-gaming-agent, fetch-depth: 0}
+      - name: fetch
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          TOP_N: ${{ github.event.inputs.top_n || '10' }}
+        run: |
+          mkdir -p ci_logs
+          python3 ci/fetch_entries.py 2>&1 | tee ci_logs/fetch_entries.txt
+      - name: commit
+        run: |
+          git config user.name "ci-bot"; git config user.email "ci-bot@users.noreply.github.com"
+          git add entries ci_logs && git commit -m "data: top entries snapshot [skip ci]" || echo "no changes"
+          bash ci/push.sh || true

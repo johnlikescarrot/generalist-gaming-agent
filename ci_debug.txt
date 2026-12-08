@@ -1,0 +1,53 @@
+===== debug =====
+Tue Dec  8 16:36:18 UTC 2026
+/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+07af0e6 ci: trigger submit
+arena/bb024b4e-generalist-gaming-agent
+origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
+origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
+--- status:
+ M ci/__pycache__/kg.cpython-314.pyc
+ M ci_debug.txt
+ M ci_state/task_history.jsonl
+?? ci_logs/task_submit.txt
+?? ci_state/submit_history.jsonl
+--- ls ci_logs ci_state:
+ci_logs:
+total 76
+drwxr-xr-x  2 runner runner 4096 Dec  8 16:36 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 16:36 ..
+-rw-r--r--  1 runner runner  381 Dec  8 16:36 download_entries.txt
+-rw-r--r--  1 runner runner 6357 Dec  8 16:36 fetch_entries.txt
+-rw-r--r--  1 runner runner 1384 Dec  8 16:36 probe3.txt
+-rw-r--r--  1 runner runner 5295 Dec  8 16:36 probe4.txt
+-rw-r--r--  1 runner runner 6388 Dec  8 16:36 probe5.txt
+-rw-r--r--  1 runner runner 6865 Dec  8 16:36 probe6.txt
+-rw-r--r--  1 runner runner 2611 Dec  8 16:36 probe7.txt
+-rw-r--r--  1 runner runner 1621 Dec  8 16:36 probe8.txt
+-rw-r--r--  1 runner runner  523 Dec  8 16:36 probe9.txt
+-rw-r--r--  1 runner runner 1548 Dec  8 16:36 task_probe11.txt
+-rw-r--r--  1 runner runner  457 Dec  8 16:36 task_publish.txt
+-rw-r--r--  1 runner runner 2770 Dec  8 16:36 task_status.txt
+-rw-r--r--  1 runner runner  288 Dec  8 16:36 task_submit.txt
+
+ci_state:
+total 68
+--- task output:
+== arena task: submit {'version': '1', 'message': 'arena-v1 base 0.429 stack'}
+CreateCodeSubmission -> 400
+{"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring.","status":"FAILED_PRECONDITION"}}
+
+rc=0
+===== push =====
+M  ci/__pycache__/kg.cpython-314.pyc
+M  ci_debug.txt
+A  ci_logs/task_submit.txt
+A  ci_state/submit_history.jsonl
+M  ci_state/task_history.jsonl
+[arena/bb024b4e-generalist-gaming-agent f2e2bcc] ci: arena task () [skip ci]
+ 5 files changed, 32 insertions(+), 67 deletions(-)
+ create mode 100644 ci_logs/task_submit.txt
+ create mode 100644 ci_state/submit_history.jsonl
+To https://github.com/johnlikescarrot/generalist-gaming-agent
+   07af0e6..f2e2bcc  HEAD -> arena/bb024b4e-generalist-gaming-agent
+push rc=0

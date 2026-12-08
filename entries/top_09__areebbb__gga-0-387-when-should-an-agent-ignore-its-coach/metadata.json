@@ -1,0 +1,32 @@
+{
+  "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+  "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+  "author": "Areeb Ali",
+  "language": "python",
+  "kernelType": "notebook",
+  "enableGpu": true,
+  "enableTpu": false,
+  "enableInternet": false,
+  "machineShape": "NvidiaRtxPro6000",
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "currentVersionNumberNullable": 37,
+  "datasetDataSources": [
+    "alexchilton/gga-open-jam-games-test-set",
+    "dfranzen/pennyroyal-v253"
+  ],
+  "datasetDataSourcesNullable": null,
+  "kernelDataSources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "kernelDataSourcesNullable": null,
+  "competitionDataSources": [
+    "generalist-gaming-agent"
+  ],
+  "competitionDataSourcesNullable": null,
+  "modelDataSources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "modelDataSourcesNullable": null,
+  "dockerImagePinningType": null
+}
