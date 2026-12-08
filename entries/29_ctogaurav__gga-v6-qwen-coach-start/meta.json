@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-v6-qwen-coach-start",
+  "title": "GGA v6 Qwen Coach Start",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 2,
+  "version": 0,
+  "last_run": "2026-11-28 09:18:54.877000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 29
+}

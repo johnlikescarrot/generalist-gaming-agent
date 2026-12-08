@@ -1,0 +1,13 @@
+{
+  "ref": "mobeenfatimah/gga-lb-0-36",
+  "rank": 26,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9931
+  },
+  "files": [
+    "gga-lb-0-36.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

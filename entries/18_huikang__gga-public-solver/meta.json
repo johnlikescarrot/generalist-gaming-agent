@@ -1,0 +1,20 @@
+{
+  "ref": "huikang/gga-public-solver",
+  "title": "GGA Public Solver",
+  "author": "Tong Hui Kang",
+  "slug": "",
+  "votes": 73,
+  "version": 0,
+  "last_run": "2026-12-04 21:26:51.107000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 18
+}

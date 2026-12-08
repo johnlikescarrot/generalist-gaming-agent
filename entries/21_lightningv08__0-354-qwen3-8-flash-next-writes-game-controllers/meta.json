@@ -1,0 +1,20 @@
+{
+  "ref": "lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers",
+  "title": "0.354 | Qwen3.8-Flash-Next Writes Game Controllers",
+  "author": "Vladislav Lavrentev",
+  "slug": "",
+  "votes": 46,
+  "version": 0,
+  "last_run": "2026-12-04 05:04:38.460000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 21
+}

@@ -1,0 +1,20 @@
+{
+  "ref": "alexchilton/gga-0-369-failure-notes-two-frames-measured",
+  "title": "GGA 0.369 | Failure Notes + Two Frames: Measured",
+  "author": "alex chilton",
+  "slug": "",
+  "votes": 29,
+  "version": 0,
+  "last_run": "2026-12-07 17:44:28.070000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 16
+}

@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-cpu-v26-menu",
+  "rank": 60,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 3942
+  },
+  "files": [
+    "gga-cpu-v26-menu.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

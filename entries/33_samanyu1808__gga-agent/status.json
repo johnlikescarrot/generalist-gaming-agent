@@ -1,0 +1,13 @@
+{
+  "ref": "samanyu1808/gga-agent",
+  "rank": 33,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 19494
+  },
+  "files": [
+    "gga-agent.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

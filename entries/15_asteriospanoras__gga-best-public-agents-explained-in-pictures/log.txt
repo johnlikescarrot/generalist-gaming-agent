@@ -1,0 +1,81 @@
+[{"stream_name":"stderr","time":3.621951109,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":3.621977909,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":4.130765808,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.130779808,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.130781168,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.130782048,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":4.425894477,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.425912167,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.425913767,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.425914727,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":6.954843619,"data":"4 sample games found: ['asteroid_capitalist', 'blarglike', 'cavebots', 'off_line']\n"}
+,{"stream_name":"stdout","time":6.9548628390000005,"data":"20 fps, a decision point every 4 frames (200 ms), 600 s per game -\u003e 3000 decision points\n"}
+,{"stream_name":"stdout","time":7.728802657,"data":"147 distinct keys, 1,600,000 pixels, 4,722,806,256,469 ways to hold 1-8 keys\n"}
+,{"stream_name":"stdout","time":7.728823457,"data":"     tool    group  log10_actions                 actions_or_note\n"}
+,{"stream_name":"stdout","time":7.7288251169999995,"data":"    click  pointer       6.681241                       4,800,000\n"}
+,{"stream_name":"stdout","time":7.728826277,"data":"     move  pointer       6.204120                       1,600,000\n"}
+,{"stream_name":"stdout","time":7.728826997,"data":"     drag  pointer      16.885361          76,800,000,000,000,000\n"}
+,{"stream_name":"stdout","time":7.728827697,"data":"   scroll  pointer      13.760567              57,619,201,600,000\n"}
+,{"stream_name":"stdout","time":7.728828387,"data":"press_key keyboard       6.167317                       1,470,000\n"}
+,{"stream_name":"stdout","time":7.728829077,"data":"hold_keys keyboard      16.674200          47,228,062,564,690,000\n"}
+,{"stream_name":"stdout","time":7.728829757,"data":" key_down keyboard       2.167317                             147\n"}
+,{"stream_name":"stdout","time":7.728830437,"data":"   key_up keyboard       2.167317                             147\n"}
+,{"stream_name":"stdout","time":7.728831117,"data":"     wait   timing       4.301030                          20,000\n"}
+,{"stream_name":"stdout","time":7.728831807,"data":"     skip   timing       0.000000                               1\n"}
+,{"stream_name":"stdout","time":7.7288325570000005,"data":" sequence  program    4756.290760 about 10^4756 (up to 200 steps)\n"}
+,{"stream_name":"stdout","time":9.199454312,"data":"latency_budget.csv (99, 4) | action_space.csv (11, 4)\n"}
+,{"stream_name":"stdout","time":11.568628445,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":11.568641505,"data":"wheelhouse=/kaggle/input/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":11.568648605,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":11.568649925,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":14.841953155,"data":"common setup done at 4s\n"}
+,{"stream_name":"stdout","time":15.018711215,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":15.018729995,"data":"commit run (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":15.465902623,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":15.498386233,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":15.529170523,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":15.561444293,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":15.686300002,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":15.715824743,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":15.748201752,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":15.780525552,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":15.813657782,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":15.843086712,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":15.875692832,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":15.905659252,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":29.063996471,"data":"serving at 18s, model=starting\n"}
+,{"stream_name":"stdout","time":29.064021181,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":29.064023221,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":29.064024261,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":32.83569272,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":32.83571074,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":32.91652059,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":32.91653507,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":33.284434409,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":33.360307928,"data":"[NbConvertApp] Writing 3354270 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":34.534386875,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":35.445097512,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":35.445112522,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445220962,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445238792,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445273212,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445306662,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445328772,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445355732,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445389082,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445415512,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445442412,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445475402,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445505552,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445536802,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445578902,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445606942,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445640812,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445688922,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445715242,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445742452,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445777192,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445800462,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445828992,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":35.445889782,"data":"[NbConvertApp] Writing 2247535 bytes to __results__.html\n"}
+]

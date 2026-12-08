@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe | collect | analyze | push | submit | doctor"
+        description: "probe | collect | analyze | research | push | submit | submissions | mine | doctor"
         required: true
         default: probe
       args:
@@ -18,7 +18,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: gga-${{ github.ref_name }}
@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$MODE_INPUT" in
-            doctor|probe|collect|analyze|push|submit) ;;
+            doctor|probe|collect|analyze|research|push|submit|submissions|mine) ;;
             *) echo "::error::Unsupported mode"; exit 1 ;;
           esac
           if [[ "$ARGS_INPUT" == *$'\n'* || "$ARGS_INPUT" == *$'\r'* || "$ARGS_INPUT" == *"KAGGLE_API_TOKEN"* || "$ARGS_INPUT" == *"KGAT_"* ]]; then
@@ -76,9 +76,9 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          set -euo pipefail
+          set -o pipefail
           python -c "import os;print('kaggle token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
-          python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+          python scripts/gga_job.py --mode "$MODE" --args "$ARGS" 2>&1 | tee job.log || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
 
       - name: Upload artifacts
         if: always() && (env.REQ_ID != '' || github.event_name == 'workflow_dispatch')
@@ -92,3 +92,32 @@ jobs:
             reports/
           if-no-files-found: ignore
           retention-days: 14
+
+      # The Actions log API is unreachable from the dev sandbox, so the run log and
+      # the results it produced are committed back onto the run's branch instead.
+      - name: Publish results to branch
+        if: always() && (env.REQ_ID != '' || github.event_name == 'workflow_dispatch')
+        env:
+          MODE: ${{ env.MODE }}
+          REQ_ID: ${{ env.REQ_ID }}
+        run: |
+          set -uo pipefail
+          git config user.name "gga-bot"
+          git config user.email "gga-bot@users.noreply.github.com"
+          mkdir -p logs jobs/results
+          if [ -f job.log ]; then cp -f job.log "logs/${REQ_ID}.log"; fi
+          printf '{"id":"%s","mode":"%s","run_id":"%s","status":"%s"}\n' \
+            "$REQ_ID" "$MODE" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
+          echo "publish marker $(date -u +%FT%TZ) mode=$MODE id=$REQ_ID" >> logs/last_publish.txt
+          for d in out entries notebooks reports logs; do
+            if [ -d "$d" ]; then git add -f "$d" || echo "::warning::git add $d failed"; fi
+          done
+          git add -A jobs 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -q -m "chore(gga): $MODE results [$REQ_ID]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" || true
+            if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then echo "pushed results"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::could not push results; use artifacts"

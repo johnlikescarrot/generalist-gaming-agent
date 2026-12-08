@@ -1,0 +1,11 @@
+{
+  "dir": "notebooks/gga-v1",
+  "ref": "sonnguyen10/gga-v1",
+  "push_rc": 0,
+  "push_tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "submitted": null,
+  "status": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n",
+  "log_chars": 321,
+  "version": null,
+  "submit_error": "could not determine kernel version"
+}

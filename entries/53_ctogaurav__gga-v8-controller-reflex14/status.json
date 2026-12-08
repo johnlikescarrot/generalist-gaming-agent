@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-v8-controller-reflex14",
+  "rank": 53,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 10133
+  },
+  "files": [
+    "gga-v8-controller-reflex14.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

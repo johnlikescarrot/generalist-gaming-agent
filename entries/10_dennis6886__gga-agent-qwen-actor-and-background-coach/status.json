@@ -1,0 +1,14 @@
+{
+  "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+  "rank": 10,
+  "steps": {
+    "code_rc": "already"
+  },
+  "files": [
+    "gga-agent-qwen-actor-and-background-coach.ipynb",
+    "kernel-metadata.json",
+    "log.txt",
+    "meta.json",
+    "status.json"
+  ]
+}

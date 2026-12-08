@@ -1,0 +1,20 @@
+{
+  "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt",
+  "title": "Hybrid Gemma 4 31B Public Solvers V4 Play Prompt",
+  "author": "kriptmwan",
+  "slug": "",
+  "votes": 1,
+  "version": 0,
+  "last_run": "2026-11-27 14:52:16.963000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 48
+}

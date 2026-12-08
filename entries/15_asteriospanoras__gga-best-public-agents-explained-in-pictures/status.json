@@ -1,0 +1,13 @@
+{
+  "ref": "asteriospanoras/gga-best-public-agents-explained-in-pictures",
+  "rank": 15,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9855
+  },
+  "files": [
+    "gga-best-public-agents-explained-in-pictures.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

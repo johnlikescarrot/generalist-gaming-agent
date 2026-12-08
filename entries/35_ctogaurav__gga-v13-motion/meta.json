@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-v13-motion",
+  "title": "GGA v13 motion",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-12-05 03:23:21.497000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 35
+}

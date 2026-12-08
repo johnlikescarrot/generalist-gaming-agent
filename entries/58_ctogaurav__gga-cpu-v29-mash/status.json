@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-cpu-v29-mash",
+  "rank": 58,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 3939
+  },
+  "files": [
+    "gga-cpu-v29-mash.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

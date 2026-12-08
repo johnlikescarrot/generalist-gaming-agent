@@ -1,0 +1,29 @@
+{
+  "id": "huikang/gga-public-solver",
+  "id_no": 146963857,
+  "title": "GGA Public Solver",
+  "code_file": "gga-public-solver.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "huikang/cuda-13-0-nvcc",
+    "huikang/gga-scripted-solvers",
+    "huikang/sglang-qwen4-cu130"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "huikang/qwen4-35b-a3b-fp8/Transformers/default/2"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "machine_shape": "NvidiaRtxPro6000"
+}

@@ -1,0 +1,20 @@
+{
+  "ref": "salemali7/gga-v7-hud-3min-video-check-the-output",
+  "title": "GGA v7 HUD 3min video check the output",
+  "author": "Salem Ali",
+  "slug": "",
+  "votes": 7,
+  "version": 0,
+  "last_run": "2026-12-05 12:22:32.460000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 12
+}

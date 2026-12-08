@@ -1,0 +1,13 @@
+{
+  "ref": "rishabhbafnaiiitd/gga-adaptive-vla-fast-reflex-solver",
+  "rank": 28,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 13632
+  },
+  "files": [
+    "gga-adaptive-vla-fast-reflex-solver.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

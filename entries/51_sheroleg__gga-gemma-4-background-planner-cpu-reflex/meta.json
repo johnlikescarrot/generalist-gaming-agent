@@ -1,0 +1,20 @@
+{
+  "ref": "sheroleg/gga-gemma-4-background-planner-cpu-reflex",
+  "title": "GGA: Gemma 4 Background Planner + CPU Reflex",
+  "author": "Oleg Sher",
+  "slug": "",
+  "votes": 7,
+  "version": 0,
+  "last_run": "2026-11-25 13:51:05.107000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 51
+}

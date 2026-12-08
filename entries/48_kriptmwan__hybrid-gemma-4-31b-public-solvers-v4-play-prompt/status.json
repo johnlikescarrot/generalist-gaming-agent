@@ -1,0 +1,13 @@
+{
+  "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt",
+  "rank": 48,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 13003
+  },
+  "files": [
+    "hybrid-gemma-4-31b-public-solvers-v4-play-prompt.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

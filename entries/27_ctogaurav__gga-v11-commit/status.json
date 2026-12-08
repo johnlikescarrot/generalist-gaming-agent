@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-v11-commit",
+  "rank": 27,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9913
+  },
+  "files": [
+    "gga-v11-commit.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

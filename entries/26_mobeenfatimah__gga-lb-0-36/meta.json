@@ -1,0 +1,20 @@
+{
+  "ref": "mobeenfatimah/gga-lb-0-36",
+  "title": "GGA-LB [0.36]",
+  "author": "Mobeen Fatima",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-12-02 06:58:36.370000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 26
+}

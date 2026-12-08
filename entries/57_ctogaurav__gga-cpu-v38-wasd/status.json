@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-cpu-v38-wasd",
+  "rank": 57,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 3949
+  },
+  "files": [
+    "gga-cpu-v38-wasd.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

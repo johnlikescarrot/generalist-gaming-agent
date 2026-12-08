@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-cpu-v10-hold-release",
+  "rank": 59,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 3939
+  },
+  "files": [
+    "gga-cpu-v10-hold-release.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

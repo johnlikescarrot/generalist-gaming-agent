@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-v14-score",
+  "title": "GGA v14 score",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-12-05 03:53:03.303000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 46
+}
