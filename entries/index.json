@@ -1,0 +1,102 @@
+[
+  {
+    "ref": "ozertuu/gga-agent-0-429",
+    "title": "GGA Agent 0.429+",
+    "author": "Ertu\u011frul \u00d6zer",
+    "lastRunTime": "2026-12-08 00:02:38.287000",
+    "totalVotes": "177",
+    "has_notebook": false,
+    "rank": 1,
+    "folder": "01_ozertuu__gga-agent-0-429"
+  },
+  {
+    "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "title": "\"GGA 0.415 | Thinking Coach",
+    "author": " Fast Actor",
+    "lastRunTime": " Turn Mode\"",
+    "totalVotes": "Pratham Jain",
+    "has_notebook": false,
+    "rank": 2,
+    "folder": "02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode"
+  },
+  {
+    "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+    "title": "GGA rebuild 0.399 credited (kindasomethin)",
+    "author": "shoryakumar mishra",
+    "lastRunTime": "2026-12-05 08:51:40.573000",
+    "totalVotes": "12",
+    "has_notebook": false,
+    "rank": 3,
+    "folder": "03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin"
+  },
+  {
+    "ref": "dosjannazirbayev/notebook47bfca4f36",
+    "title": "notebook47bfca4f36",
+    "author": "dosjan nazirbayev",
+    "lastRunTime": "2026-12-06 04:13:46.760000",
+    "totalVotes": "28",
+    "has_notebook": false,
+    "rank": 4,
+    "folder": "04_dosjannazirbayev__notebook47bfca4f36"
+  },
+  {
+    "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+    "title": "\"Qwen",
+    "author": " You Have 10 Minutes | GGA\"",
+    "lastRunTime": "Igor Zharov",
+    "totalVotes": "2026-12-08 13:14:49.957000",
+    "has_notebook": false,
+    "rank": 5,
+    "folder": "05_flexonafft__qwen-you-have-10-minutes-gga"
+  },
+  {
+    "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+    "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+    "author": "Pratham Jain",
+    "lastRunTime": "2026-12-02 16:48:11.747000",
+    "totalVotes": "140",
+    "has_notebook": false,
+    "rank": 6,
+    "folder": "06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor"
+  },
+  {
+    "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+    "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+    "author": "goodpjw2008",
+    "lastRunTime": "2026-12-08 13:22:03.887000",
+    "totalVotes": "1",
+    "has_notebook": false,
+    "rank": 7,
+    "folder": "07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388"
+  },
+  {
+    "ref": "ozertuu/gga-sglang-cache-builder",
+    "title": "GGA SGLang Cache Builder",
+    "author": "Ertu\u011frul \u00d6zer",
+    "lastRunTime": "2026-12-08 12:46:57.797000",
+    "totalVotes": "10",
+    "has_notebook": false,
+    "rank": 8,
+    "folder": "08_ozertuu__gga-sglang-cache-builder"
+  },
+  {
+    "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+    "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+    "author": "Areeb Ali",
+    "lastRunTime": "2026-12-08 14:33:45.077000",
+    "totalVotes": "69",
+    "has_notebook": false,
+    "rank": 9,
+    "folder": "09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach"
+  },
+  {
+    "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+    "title": "GGA Agent | Qwen actor and background coach",
+    "author": "\u5976\u9f99",
+    "lastRunTime": "2026-12-08 14:04:43.380000",
+    "totalVotes": "66",
+    "has_notebook": false,
+    "rank": 10,
+    "folder": "10_dennis6886__gga-agent-qwen-actor-and-background-coach"
+  }
+]
