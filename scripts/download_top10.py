@@ -333,4 +333,15 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback
+        tb = traceback.format_exc()
+        print(tb, file=sys.stderr)
+        try:
+            Path("top10").mkdir(parents=True, exist_ok=True)
+            Path("top10/ERROR.txt").write_text(tb)
+        except Exception:
+            pass
+        raise
