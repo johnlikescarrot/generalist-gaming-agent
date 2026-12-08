@@ -1,27 +1,17 @@
-# Generalist gaming agent research
+# Generalist Gaming Agent
 
-## Public notebook snapshot
+Research utilities for the Kaggle **Generalist Gaming Agent** competition.
 
-`research/notebooks.json` records the first ten unpinned public-score entries on
-Kaggle's score-sorted competition Code page as observed on 2026-12-08. Scores,
-order, notebook versions and availability can change; these are not the top ten
-private leaderboard solutions. Entries are not version-pinned.
+## Download and inspect the current top 10 code entries
 
-The manually dispatched **Collect public notebook snapshot** GitHub Actions
-workflow pulls each notebook and its metadata, available output files and
-execution logs via Kaggle's API. It uploads them as an expiring Actions artifact,
-not to Git. `report.json` and individual logs record failures; a failed job must
-not be interpreted as a complete collection. API access, notebook outputs and
-logs depend on permissions and availability. The collector does **not** download
-attached competition data, datasets or models; their metadata must be inspected
-and separately retrieved if permitted. Output pagination, size, disk and artifact
-limits may also prevent a complete collection. Do not run downloaded code without
-reviewing it. Respect each source's license and competition rules.
+1. Revoke any Kaggle API token that has been pasted into chat, issues, logs, or source control. Create a replacement at Kaggle **Settings → API** and add it to this GitHub repository as an Actions secret named `KAGGLE_API_TOKEN`. Never commit the token or place it in a notebook.
+2. Ensure the Kaggle account associated with the secret has accepted the competition rules and can access the entries.
+3. Run **Actions → Kaggle top-entry research → Run workflow**. The workflow fetches the score-descending competition code listing, pulls up to 10 source/metadata bundles and available outputs, downloads the competition inputs plus any attached datasets named in kernel metadata, performs static (non-executing) inspection, and uploads an artifact. It deliberately does not run downloaded code.
 
-To run, configure a fresh `KAGGLE_API_TOKEN` repository Actions secret, then
-manually dispatch the workflow on the branch containing it. Never commit tokens.
-Competition membership and acceptance of its rules may be required for access.
+Artifacts are retained for 14 days and are not committed to Git. Kaggle may restrict access to private/unshared inputs or outputs; the run report records those failures.
 
-No agent has been developed or submitted by this repository yet. A public score
-above 0.588 is not guaranteed; competition submissions require a qualifying
-notebook and an evaluation, which can take hours.
+## Submission policy
+
+There is no validated competition notebook or score in this starter repository. A score above 0.588 cannot be promised or claimed without a successful Kaggle run and leaderboard result. Do not repeatedly submit: Kaggle competitions can impose submission limits, and repeated unvalidated submissions may violate competition rules or consume the account's quota. Build and test a candidate against the competition's permitted evaluation process, check the current rules and submission limits, then submit deliberately through Kaggle.
+
+The research workflow is manual-only and does not submit anything. It also does not accept or use credentials embedded in source files. The user must rotate the token previously exposed in the request and configure the replacement as a repository Actions secret before running it.
