@@ -1,0 +1,603 @@
+[
+  {
+    "rank": 1,
+    "ref": "ozertuu/gga-agent-0-429",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "ozertuu/gga-agent-0-429",
+      "id_no": 147459446,
+      "title": "GGA Agent 0.429+",
+      "code_file": "gga-agent-0-429.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "gga-agent-0-429.log"
+    ],
+    "outputs_skipped": [],
+    "notebooks": [
+      "gga-agent-0-429.ipynb"
+    ],
+    "code_chars": 280120
+  },
+  {
+    "rank": 2,
+    "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "id_no": 148647810,
+      "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "code_file": "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "gga-0-415-thinking-coach-fast-actor-turn-mode.log"
+    ],
+    "outputs_skipped": [],
+    "notebooks": [
+      "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb"
+    ],
+    "code_chars": 271374
+  },
+  {
+    "rank": 3,
+    "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "id_no": 149747993,
+      "title": "GGA rebuild 0.399 credited (kindasomethin)",
+      "code_file": "gga-rebuild-0-399-credited-kindasomethin.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "agent.py",
+      "gga-rebuild-0-399-credited-kindasomethin.log",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "scripted_agent.py",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc"
+    ],
+    "notebooks": [
+      "gga-rebuild-0-399-credited-kindasomethin.ipynb"
+    ],
+    "code_chars": 271374
+  },
+  {
+    "rank": 4,
+    "ref": "dosjannazirbayev/notebook47bfca4f36",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "dosjannazirbayev/notebook47bfca4f36",
+      "id_no": 149013064,
+      "title": "notebook47bfca4f36",
+      "code_file": "notebook47bfca4f36.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253",
+        "carsonrodrigues/py312-portable"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "agent.py",
+      "first-controller-input.jpg",
+      "first-model-input.jpg",
+      "game-trace.json",
+      "notebook47bfca4f36.log",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "scripted_agent.py",
+      "serve.log",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc",
+      "solvers/__pycache__/off_line.cpython-313.pyc"
+    ],
+    "notebooks": [
+      "notebook47bfca4f36.ipynb"
+    ],
+    "code_chars": 327212
+  },
+  {
+    "rank": 5,
+    "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "flexonafft/qwen-you-have-10-minutes-gga",
+      "id_no": 147410731,
+      "title": "Qwen, You Have 10 Minutes | GGA",
+      "code_file": "qwen-you-have-10-minutes-gga.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "agent.py",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "qwen-you-have-10-minutes-gga.log",
+      "scripted_agent.py",
+      "serve.log",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc"
+    ],
+    "notebooks": [
+      "qwen-you-have-10-minutes-gga.ipynb"
+    ],
+    "code_chars": 242614
+  },
+  {
+    "rank": 6,
+    "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "id_no": 148647797,
+      "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+      "code_file": "gga-0-388-stateful-thinking-coach-fast-actor.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "agent.py",
+      "gga-0-388-stateful-thinking-coach-fast-actor.log",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "scripted_agent.py",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc"
+    ],
+    "notebooks": [
+      "gga-0-388-stateful-thinking-coach-fast-actor.ipynb"
+    ],
+    "code_chars": 266626
+  },
+  {
+    "rank": 7,
+    "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "id_no": 150131335,
+      "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+      "code_file": "gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "agent.py",
+      "gga-coach-agent-fixes-noise-a-b-lb-0-388.log",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "scripted_agent.py",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc"
+    ],
+    "notebooks": [
+      "gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb"
+    ],
+    "code_chars": 288341
+  },
+  {
+    "rank": 8,
+    "ref": "ozertuu/gga-sglang-cache-builder",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "ozertuu/gga-sglang-cache-builder",
+      "id_no": 147460304,
+      "title": "GGA SGLang Cache Builder",
+      "code_file": "gga-sglang-cache-builder.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "ozertuu/gga-sglang-jit-cache",
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [],
+    "outputs_skipped": [],
+    "notebooks": [
+      "gga-sglang-cache-builder.ipynb"
+    ],
+    "code_chars": 288555
+  },
+  {
+    "rank": 9,
+    "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "id_no": 149165345,
+      "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+      "code_file": "gga-0-387-when-should-an-agent-ignore-its-coach.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "alexchilton/gga-open-jam-games-test-set",
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      ".virtual_documents/__notebook_source__.ipynb",
+      "agent.py",
+      "gga-0-387-when-should-an-agent-ignore-its-coach.log",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "scripted_agent.py",
+      "serve.log",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet",
+      "v51_matched_scores.json"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc"
+    ],
+    "notebooks": [
+      "gga-0-387-when-should-an-agent-ignore-its-coach.ipynb"
+    ],
+    "code_chars": 277225
+  },
+  {
+    "rank": 10,
+    "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+    "pull_rc": 0,
+    "meta_rc": 0,
+    "metadata": {
+      "id": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "id_no": 147800681,
+      "title": "GGA Agent | Qwen actor and background coach",
+      "code_file": "gga-agent-qwen-actor-and-background-coach.ipynb",
+      "language": "python",
+      "kernel_type": "notebook",
+      "is_private": false,
+      "enable_gpu": true,
+      "enable_tpu": false,
+      "enable_internet": false,
+      "keywords": [
+        "gpu"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "machine_shape": "NvidiaRtxPro6000"
+    },
+    "output_rc": 0,
+    "outputs_kept": [
+      "000-campaign-proof.json",
+      "agent.py",
+      "gga-agent-qwen-actor-and-background-coach.log",
+      "o1/o1_actions.py",
+      "o1/o1_agent.py",
+      "o1/o1_perception.py",
+      "o1/o1_pickers.py",
+      "scripted_agent.py",
+      "serve.log",
+      "solvers/__init__.py",
+      "solvers/asteroid_capitalist.py",
+      "solvers/blarglike.py",
+      "solvers/cavebots.py",
+      "solvers/dispatch.py",
+      "solvers/generic.py",
+      "solvers/off_line.py",
+      "submission.parquet"
+    ],
+    "outputs_skipped": [
+      "__pycache__/agent.cpython-313.pyc",
+      "o1/__pycache__/o1_actions.cpython-313.pyc",
+      "o1/__pycache__/o1_agent.cpython-313.pyc",
+      "o1/__pycache__/o1_perception.cpython-313.pyc",
+      "solvers/__pycache__/__init__.cpython-313.pyc",
+      "solvers/__pycache__/dispatch.cpython-313.pyc"
+    ],
+    "notebooks": [
+      "gga-agent-qwen-actor-and-background-coach.ipynb"
+    ],
+    "code_chars": 281159
+  }
+]
