@@ -116,6 +116,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install -q --upgrade "kaggle>=2.2" six kagglesdk requests
+      - name: probe session quota
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python scripts/session_probe.py || true
+
       - name: push / submit
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -130,6 +135,7 @@ jobs:
             push) if [ "$WAIT" = "true" ]; then python scripts/push_submit.py push "$CANDIDATE" --wait; else python scripts/push_submit.py push "$CANDIDATE"; fi ;;
             submit) python scripts/push_submit.py submit "$CANDIDATE" --version "${VERSION:-0}" ;;
             status) python scripts/push_submit.py status "$CANDIDATE" ;;
+            probe) python scripts/session_probe.py ;;
             *) python scripts/push_submit.py submissions ;;
           esac
           python scripts/push_submit.py outputs "$CANDIDATE" || true
