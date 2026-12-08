@@ -29,8 +29,10 @@ jobs:
       - name: Unit-test the agent policy
         run: python tests/test_agent.py
 
-      - name: Unit-test archive helpers (no network or Kaggle credential)
-        run: PYTHONPATH=scripts python tests/test_archive.py
+      - name: Unit-test archive and analysis helpers (no network or Kaggle credential)
+        run: |
+          PYTHONPATH=scripts python tests/test_archive.py
+          PYTHONPATH=scripts python tests/test_process_archive.py
 
       - name: Regenerate + validate the submission notebook
         run: |

@@ -14,12 +14,12 @@ on:
         default: "gga-exploration-bandit"
         type: string
       title:
-        description: "Kernel title"
+        description: "Kaggle notebook title"
         required: true
         default: "GGA Experimental Exploration Bandit"
         type: string
       username:
-        description: "Kaggle username (leave empty to auto-detect)"
+        description: "Kaggle username (optional; otherwise detected)"
         required: false
         default: ""
         type: string
@@ -39,7 +39,7 @@ on:
         default: "Reviewed GGA agent candidate"
         type: string
       wait_min:
-        description: "Minutes to wait for kernel run to complete"
+        description: "Minutes to wait for the Kaggle notebook run"
         required: false
         default: "45"
         type: string
@@ -67,8 +67,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Kaggle CLI
-        run: python -m pip install --upgrade 'kaggle==2.2.5' requests
-      - name: Push kernel and optionally submit
+        run: python -m pip install --disable-pip-version-check 'kaggle==2.2.5' requests
+      - name: Push notebook and optionally submit
         shell: bash
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then

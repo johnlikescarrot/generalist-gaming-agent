@@ -30,10 +30,8 @@ jobs:
       ENTRY_COUNT: ${{ inputs.count }}
       SKIP_OUTPUT: ${{ inputs.skip_output }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install Kaggle client
@@ -49,7 +47,7 @@ jobs:
             echo "::error::count must be between 1 and 10."
             exit 1
           fi
-          args=(--output artifacts/top10 --count "$ENTRY_COUNT")
+          args=(--output artifacts/top10 --count "$ENTRY_COUNT" --max-output-mib 256)
           if [ "$SKIP_OUTPUT" = "true" ]; then args+=(--skip-output); fi
           python scripts/archive_top10.py "${args[@]}"
       - name: Upload research archive

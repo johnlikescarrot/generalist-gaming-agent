@@ -1,11 +1,12 @@
-# Competition-derived material and generated build outputs stay out of Git.
+# Kaggle-derived archives, generated candidates, and build output are artifacts.
 collection/
-top10/
 artifacts/
+top10/
 out/
 entries/
 reports/
 build/
+submissions/v2/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
