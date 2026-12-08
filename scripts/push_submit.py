@@ -182,22 +182,32 @@ def wait_complete(kid: str, user: str, wait_min: int) -> tuple[bool, str]:
 
 
 def submit_version(kid: str, version: int, message: str) -> tuple[bool, str]:
+    """Verified working invocation found in this repo's own history: `-k ref -v N -m`
+    with **no** `-f`. Passing `-f submission.parquet` makes CreateCodeSubmission
+    answer 400 for this competition."""
     if not version:
         return False, "no version number resolved; code competitions require -v"
-    cmd = ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", kid,
-           "-v", str(version), "-f", "submission.parquet", "-m", message]
-    for attempt in range(5):
-        rc, out = run(cmd, timeout=900)
-        low = out.lower()
-        if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
-            return True, out
-        if "429" in out or "rate limit" in low:
-            time.sleep(180)
-            continue
-        if "already" in low and "submit" in low:
-            return True, out
-        return False, out
-    return False, "submit retries exhausted"
+    forms = [
+        ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", kid,
+         "-v", str(version), "-m", message],
+        ["kaggle", "competitions", "submit", COMPETITION, "-k", kid,
+         "-v", str(version), "-f", "submission.parquet", "-m", message],
+    ]
+    last = ""
+    for cmd in forms:
+        for attempt in range(4):
+            rc, out = run(cmd, timeout=900)
+            last = out
+            low = out.lower()
+            if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
+                return True, out
+            if "429" in out or "rate limit" in low:
+                time.sleep(180)
+                continue
+            if "already" in low and "submit" in low:
+                return True, out
+            break
+    return False, last
 
 
 def my_submissions() -> list[dict]:
