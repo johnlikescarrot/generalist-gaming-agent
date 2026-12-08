@@ -1,0 +1,102 @@
+name: kaggle
+
+# Kaggle calls can only happen from GitHub Actions (the dev sandbox has no
+# route to kaggle.com). Every job runs a script from scripts/ and publishes its
+# artifacts two ways:
+#   1. workflow artifacts (full payloads)
+#   2. a commit back onto the working branch under reports/<run>/ so the agent
+#      can read the results with plain `git pull`.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "which script to run (probe | collect | analyze | push_notebook | submit)"
+        required: true
+        default: probe
+      kaggle_token:
+        description: "Kaggle API token (KGAT_...); falls back to repository secret"
+        required: false
+        default: ""
+      extra_args:
+        description: "extra CLI args passed to the script"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaggle-${{ github.ref }}-${{ github.event.inputs.mode }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install kaggle==2.2.5 six requests nbformat jupytext
+
+      - name: Run script
+        env:
+          KAGGLE_API_TOKEN: ${{ github.event.inputs.kaggle_token != '' && github.event.inputs.kaggle_token || secrets.KAGGLE_API_TOKEN }}
+          MODE: ${{ github.event.inputs.mode }}
+          EXTRA_ARGS: ${{ github.event.inputs.extra_args }}
+        run: |
+          set -euo pipefail
+          python -c "import os;print('token present:', bool(os.environ.get('KAGGLE_API_TOKEN')))"
+          case "$MODE" in
+            probe)         python scripts/kaggle_probe.py ;;
+            collect)       python scripts/kaggle_collect.py $EXTRA_ARGS ;;
+            analyze)       python scripts/kaggle_analyze.py $EXTRA_ARGS ;;
+            notebook)      python scripts/kaggle_notebook.py $EXTRA_ARGS ;;
+            submit)        python scripts/kaggle_submit.py $EXTRA_ARGS ;;
+            *) echo "unknown mode $MODE"; exit 2 ;;
+          esac
+
+      - name: Show tree
+        if: always()
+        run: |
+          echo "--- repo tree (depth 3, excluding .git)"
+          find . -path ./.git -prune -o -type f -print | head -200
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-${{ github.event.inputs.mode }}-${{ github.run_id }}
+          path: |
+            out/
+            entries/
+            notebooks/
+            reports/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Publish results to branch
+        if: always()
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          set -euo pipefail
+          git config user.name "kaggle-bot"
+          git config user.email "kaggle-bot@users.noreply.github.com"
+          git add -A -f out reports entries notebooks 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no changes to publish"
+            exit 0
+          fi
+          git commit -m "chore($MODE): results from run ${{ github.run_id }}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
