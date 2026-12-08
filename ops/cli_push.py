@@ -229,6 +229,18 @@ def cmd_versions(user: str, slug: str) -> None:
                  headers={"Authorization": f"Bearer {tok}"}, timeout=60)
     print("VIEW:", rr.status_code, rr.text[:600])
 
+def cmd_quicktest(title: str = "GGA quick save probe") -> None:
+    """One Quick Save push, no retries: proves whether versions can be created without a GPU slot."""
+    global NO_RUN
+    folder, meta = build(str(ROOT / "notebooks" / "v2.ipynb"), title)
+    a = api()
+    try:
+        resp = a.kernels_push(str(folder), no_run=True)
+        print("QUICKSAVE:", json.dumps(_resp_dict(resp), default=str)[:1500])
+    except Exception as e:
+        print("QUICKSAVE-EXC:", type(e).__name__, str(e)[:500])
+
+
 def cmd_sessions() -> None:
     """List my recent kernels and their run status (to see what occupies GPU sessions)."""
     a = api()
@@ -255,6 +267,8 @@ def main() -> None:
         cmd_submit_ref(a[0], a[1], a[2] if len(a) > 2 else "gga auto")
     elif c == "sessions":
         cmd_sessions()
+    elif c == "quicktest":
+        cmd_quicktest(a[0] if a else "GGA quick save probe")
     elif c == "quick":
         # build -> quick-save version -> submit that version (no GPU session required)
         msg = a[2] if len(a) > 2 else "gga auto"
