@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "collect | doctor | probe | analyze | push | submit | fetch"
+        description: "collect | doctor | probe | analyze | push | submit"
         required: false
         default: collect
       args:
@@ -24,44 +24,50 @@ jobs:
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 2
       - name: Resolve request
         id: req
         run: |
-          set -euo pipefail
+          set -u
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            printf 'MODE=%s\n' "${{ inputs.mode }}" >> "$GITHUB_ENV"
-            printf 'ARGS=%s\n' "${{ inputs.args }}" >> "$GITHUB_ENV"
-            printf 'REQ_ID=dispatch-%s\n' "$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+            echo "MODE=${{ inputs.mode }}" >> "$GITHUB_ENV"
+            echo "ARGS=${{ inputs.args }}" >> "$GITHUB_ENV"
+            echo "REQ_ID=dispatch-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
+            echo "REQ_FILE=" >> "$GITHUB_ENV"
             exit 0
           fi
-          f=$(git show --name-only --pretty=format: "${GITHUB_SHA}" | grep -E '^jobs/pending/.*\.json$' | tail -1 || true)
+          f=$(git ls-tree -r --name-only "${GITHUB_SHA}" -- jobs/pending 2>/dev/null | grep -E '^jobs/pending/.*\.json$' | tail -1 || true)
           echo "request file: ${f:-none}"
-          if [ -z "${f:-}" ]; then printf 'REQ_ID=\n' >> "$GITHUB_ENV"; exit 0; fi
-          python - "$f" <<'PY' >> "$GITHUB_ENV"
+          if [ -z "${f:-}" ]; then echo "REQ_ID=" >> "$GITHUB_ENV"; echo "REQ_FILE=" >> "$GITHUB_ENV"; exit 0; fi
+          python3 - "$f" <<'PY' >> "$GITHUB_ENV"
 import json,sys,os
 d=json.load(open(sys.argv[1]))
 print("MODE="+str(d.get("mode","collect")))
 print("ARGS="+str(d.get("args","")))
 print("REQ_ID="+str(d.get("id") or os.path.basename(sys.argv[1])[:-5]))
+print("REQ_FILE="+sys.argv[1])
 PY
+      - uses: actions/checkout@v4
+        if: env.REQ_ID != ''
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 2
       - uses: actions/setup-python@v5
+        if: env.REQ_ID != ''
         with:
           python-version: "3.12"
       - name: Install deps
+        if: env.REQ_ID != ''
         run: |
           python -m pip install -q --upgrade pip
           pip install -q "kaggle==2.2.5" six requests nbformat python-dateutil tqdm urllib3 certifi
       - name: Run job
+        if: env.REQ_ID != ''
         run: |
-          set -uo pipefail
+          set -u
           python -c "import os;print('token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
           python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && env.REQ_ID != ''
         with:
           name: gga-${{ env.MODE }}-${{ github.run_id }}
           path: |
@@ -72,16 +78,15 @@ PY
           if-no-files-found: ignore
           retention-days: 14
       - name: Publish results to branch
-        if: always()
+        if: always() && env.REQ_ID != ''
         run: |
-          set -uo pipefail
+          set -u
           git config user.name "gga-bot"; git config user.email "gga-bot@users.noreply.github.com"
           mkdir -p jobs/results
           printf '{"id":"%s","mode":"%s","args":"%s","run_id":"%s","status":"%s"}\n' "$REQ_ID" "$MODE" "$ARGS" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
           git add -f out entries research reports 2>/dev/null || true
           git add -A jobs 2>/dev/null || true
-          f=$(git show --name-only --pretty=format: "${GITHUB_SHA}" | grep -E '^jobs/pending/.*\.json$' | tail -1 || true)
-          if [ -n "${f:-}" ] && [ -f "$f" ]; then git rm -q -f "$f"; fi
+          if [ -n "${REQ_FILE:-}" ] && [ -f "${REQ_FILE:-}" ]; then git rm -q -f "$REQ_FILE"; fi
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -q -m "chore(gga): ${MODE} results [${REQ_ID}] [skip ci]"
           for i in 1 2 3 4; do
