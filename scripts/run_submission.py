@@ -94,6 +94,8 @@ def main() -> int:
     ap.add_argument("--submit", default=None, help="existing version number to submit")
     ap.add_argument("--wait", type=int, default=5400)
     ap.add_argument("--message", default=None)
+    ap.add_argument("--push-tries", type=int, default=1)
+    ap.add_argument("--push-wait", type=int, default=300)
     args = ap.parse_args()
 
     st = state()
@@ -110,12 +112,25 @@ def main() -> int:
 
     version = args.submit
     if not version:
-        rc, out = sh(["kaggle", "kernels", "push", "-p", str(NB_DIR)], 900)
+        # Kaggle caps concurrent batched GPU sessions organisation-wide ("Maximum batch
+        # GPU session count of 2 reached"), so a push can be refused for a while: retry
+        # with backoff instead of burning the job.
+        rc, out, tries = 1, "", 1
+        for attempt in range(1, args.push_tries + 1):
+            rc, out = sh(["kaggle", "kernels", "push", "-p", str(NB_DIR)], 900)
+            tries = attempt
+            if rc == 0:
+                break
+            if re.search(r"session count|quota|too many", out, re.I):
+                log(f"GPU session quota busy; attempt {attempt}/{args.push_tries}, waiting {args.push_wait}s")
+                time.sleep(args.push_wait)
+                continue
+            break
         m = re.search(r"[Kk]ernel version\s+(\d+)", out)
         version = m.group(1) if m else None
         st.setdefault("pushes", []).append({
             "at": datetime.now(timezone.utc).isoformat(), "ref": f"{owner}/{SLUG}",
-            "version": version, "rc": rc, "out": out[-600:],
+            "version": version, "rc": rc, "out": out[-1200:], "tries": tries,
         })
         save_state(st)
         if rc != 0 or not version:
