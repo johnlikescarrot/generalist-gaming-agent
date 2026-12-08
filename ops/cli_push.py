@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COMP = "generalist-gaming-agent"
 KERNELS = ROOT / "kernels"
+OWNER = os.environ.get("KAGGLE_OWNER", "sonnguyen10")
 
 
 def slugify(t: str) -> str:
@@ -43,16 +44,23 @@ def build(src: str, title: str) -> tuple[Path, dict]:
     k = raw.get("metadata", {}).get("kaggle", {})
 
     ds, comps, models, kernels_src = [], [], [], []
+    # slug-format strings, overridable from kernel metadata we already know
+    DS = {"20134793": "dfranzen/pennyroyal-v253"}
+    MODEL = {
+        "1007009": "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+        "1007514": "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
+    }
+    KSRC = {"374134198": "ozertuu/gga-sglang-cache-builder/1"}
     for d in k.get("dataSources", []):
-        t = d.get("sourceType")
+        t, sid = d.get("sourceType"), str(d.get("sourceId"))
         if t == "competition":
             comps.append(COMP)
         elif t == "datasetVersion":
-            ds.append(str(d.get("sourceId")))
+            ds.append(DS.get(sid, sid))
         elif t == "modelInstanceVersion":
-            models.append(str(d.get("sourceId")))
+            models.append(MODEL.get(sid, sid))
         elif t == "kernelVersion":
-            kernels_src.append(str(d.get("sourceId")))
+            kernels_src.append(KSRC.get(sid, sid))
 
     slug = slugify(title)
     folder = KERNELS / slug
@@ -72,7 +80,7 @@ def build(src: str, title: str) -> tuple[Path, dict]:
     (folder / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1))
 
     meta = {
-        "id": f"{os.environ.get('KAGGLE_USERNAME', 'johnlikescarrot')}/{slug}",
+        "id": f"{OWNER}/{slug}",
         "title": title,
         "code_file": f"{slug}.ipynb",
         "language": "python",
