@@ -127,8 +127,11 @@ jobs:
           mkdir -p jobs/results logs
           printf '{"id":"%s","mode":"%s","run_id":"%s","status":"%s"}\n' \
             "$REQ_ID" "$MODE" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
-          # diagnostics: keep the job log in git as well (logs/ is small text)
-          cp -f "${GITHUB_WORKSPACE}/job.log" "logs/${REQ_ID}.log" 2>/dev/null || true
+          # diagnostics: keep the job log in git (small text) so the agent can read
+          # it without the Actions log API (which is unreachable from the sandbox)
+          mkdir -p logs
+          if [ -f job.log ]; then cp -f job.log "logs/${REQ_ID}.log"; else echo "no job.log" > "logs/${REQ_ID}.log"; fi
+          echo "publish marker $(date -u +%FT%TZ) mode=$MODE id=$REQ_ID" >> "logs/last_publish.txt"
           for d in out entries notebooks reports; do
             if [ -d "$d" ]; then git add -f "$d" || echo "::warning::git add $d failed"; fi
           done
