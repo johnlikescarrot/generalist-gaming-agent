@@ -6,8 +6,8 @@ data (harness/protocol + inventory). Writes top10/INDEX.md + index.json.
 
 Auth: env KAGGLE_API_TOKEN (KGAT_...) as Bearer, or KAGGLE_USERNAME/KAGGLE_KEY.
 """
-import argparse, csv, io, json, os, re, subprocess, sys, time, urllib.request, urllib.error, zipfile
-from pathlib import Path
+import argparse, csv, io, json, os, re, shutil, stat, subprocess, sys, time, urllib.request, urllib.error, zipfile
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 COMPETITION = "generalist-gaming-agent"
 COMP_ID = 165501
@@ -47,6 +47,62 @@ def run(cmd, timeout=600, cwd=None):
     except subprocess.TimeoutExpired as e:
         print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
         return 124, str(e)
+
+
+MAX_KERNEL_ARCHIVE_FILE_BYTES = 100 * 1024 * 1024
+MAX_KERNEL_ARCHIVE_TOTAL_BYTES = 512 * 1024 * 1024
+
+
+def safe_archive_target(root: Path, name: str) -> Path:
+    """Map a ZIP member name below root and reject POSIX/Windows traversal."""
+    posix_name = PurePosixPath(name)
+    windows_name = PureWindowsPath(name)
+    if (
+        not name
+        or not posix_name.parts
+        or "\\" in name
+        or posix_name.is_absolute()
+        or windows_name.is_absolute()
+        or windows_name.drive
+        or any(part == ".." for part in posix_name.parts)
+    ):
+        raise ValueError(f"Unsafe path in archive: {name!r}")
+    target = (root / Path(*posix_name.parts)).resolve()
+    if not target.is_relative_to(root):
+        raise ValueError(f"Archive member escapes destination: {name!r}")
+    return target
+
+
+def safe_extract_kernel_zip(archive: zipfile.ZipFile, destination: Path) -> None:
+    """Extract a downloaded kernel archive without path traversal or symlinks."""
+    root = destination.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    total_actual = 0
+    for member in archive.infolist():
+        name = member.filename
+        target = safe_archive_target(root, name)
+        mode = member.external_attr >> 16
+        if stat.S_ISLNK(mode):
+            raise ValueError(f"Symlink in Kaggle kernel archive is not allowed: {name!r}")
+        if member.file_size > MAX_KERNEL_ARCHIVE_FILE_BYTES:
+            raise ValueError(f"Kernel archive member exceeds size limit: {name!r}")
+        if member.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+
+        target.parent.mkdir(parents=True, exist_ok=True)
+        file_actual = 0
+        with archive.open(member) as source, target.open("wb") as output:
+            while True:
+                chunk = source.read(1024 * 1024)
+                if not chunk:
+                    break
+                file_actual += len(chunk)
+                total_actual += len(chunk)
+                if file_actual > MAX_KERNEL_ARCHIVE_FILE_BYTES or total_actual > MAX_KERNEL_ARCHIVE_TOTAL_BYTES:
+                    target.unlink(missing_ok=True)
+                    raise ValueError("Kernel archive exceeds decompressed size limit")
+                output.write(chunk)
 
 
 def list_kernels():
@@ -96,7 +152,7 @@ def pull_kernel(ref, dest: Path):
                 errors.append(f"API pull JSON: {raw[:500]!r}")
             else:
                 with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                    z.extractall(dest)
+                    safe_extract_kernel_zip(z, dest)
                 ipynbs = list(dest.rglob("*.ipynb"))
         except Exception as e:
             errors.append(f"API pull fallback failed: {e}")
@@ -171,8 +227,12 @@ def extract_competition_text(root: Path):
                 continue
             if Path(zi.filename).suffix.lower() in TEXT_EXTS:
                 try:
+                    if stat.S_ISLNK(zi.external_attr >> 16):
+                        raise ValueError("symlink entries are not allowed")
+                    target = safe_archive_target(dest.resolve(), zi.filename)
                     data = z.read(zi.filename)
-                    p = dest / zi.filename; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
                     res["extracted"].append(zi.filename)
                 except Exception as e:
                     print(f"extract skip {zi.filename}: {e}", file=sys.stderr)

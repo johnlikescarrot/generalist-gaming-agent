@@ -1,16 +1,10 @@
 name: gga
 
-# All Kaggle/HF work happens inside GitHub Actions: the dev sandbox has no route
-# to kaggle.com or huggingface.co. Two entry points:
-#   * push a request file to jobs/pending/*.json  (works on any branch)
-#   * workflow_dispatch (only works once this file is on the default branch)
-# Results are published two ways: workflow artifacts and a commit back onto the
-# run's branch (out/, jobs/results/) so the agent can read them with `git pull`.
+# Kaggle/HF work is explicitly dispatched; repository pushes must not trigger
+# notebook runs or competition submissions implicitly. Results are published
+# as artifacts and, where configured, committed back to the dispatched branch.
 
 on:
-  push:
-    paths:
-      - "jobs/pending/**.json"
   workflow_dispatch:
     inputs:
       mode:
@@ -33,34 +27,25 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    env:
-      # non-secret token supplied by the repo owner; secret wins if present
-      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
-      GH_PAT: ${{ secrets.GH_PAT }}
-      HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - name: Pick up request
         id: req
+        env:
+          MODE_INPUT: ${{ inputs.mode }}
+          ARGS_INPUT: ${{ inputs.args }}
         run: |
           set -euo pipefail
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            echo "MODE=${{ inputs.mode }}" >> "$GITHUB_ENV"
-            echo "ARGS=${{ inputs.args }}" >> "$GITHUB_ENV"
-            echo "REQ_ID=dispatch-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
-            echo "REQ_FILE=" >> "$GITHUB_ENV"
-            exit 0
+          case "$MODE_INPUT" in
+            doctor|probe|collect|analyze|push|submit) ;;
+            *) echo "::error::Unsupported mode"; exit 1 ;;
+          esac
+          if [[ "$ARGS_INPUT" == *$'\n'* || "$ARGS_INPUT" == *$'\r'* || "$ARGS_INPUT" == *"KAGGLE_API_TOKEN"* || "$ARGS_INPUT" == *"KGAT_"* ]]; then
+            echo "::error::Arguments must be one line and must not contain credentials."; exit 1
           fi
-          f=$(git show --name-only --pretty=format: "${GITHUB_SHA}" -- 'jobs/pending' | grep -E '^jobs/pending/.*\.json$' | tail -1)
-          if [ -z "${f:-}" ]; then echo "no request file in push"; echo "REQ_ID=" >> "$GITHUB_ENV"; exit 0; fi
-          echo "request: $f"
-          python - "$f" <<'PY' >> "$GITHUB_ENV"
-          import json,sys
-          d=json.load(open(sys.argv[1]))
-          print("MODE="+str(d.get("mode","probe")))
-          print("ARGS="+str(d.get("args","")))
-          print("REQ_ID="+str(d.get("id",sys.argv[1].split("/")[-1].replace(".json",""))))
-          print("REQ_FILE="+sys.argv[1])
-          PY
+          printf 'MODE=%s\n' "$MODE_INPUT" >> "$GITHUB_ENV"
+          printf 'ARGS=%s\n' "$ARGS_INPUT" >> "$GITHUB_ENV"
+          printf 'REQ_ID=dispatch-%s\n' "$GITHUB_RUN_ID" >> "$GITHUB_ENV"
+
 
       - uses: actions/checkout@v4
         if: env.REQ_ID != '' || github.event_name == 'workflow_dispatch'
@@ -81,6 +66,10 @@ jobs:
 
       - name: Run job
         if: env.REQ_ID != '' || github.event_name == 'workflow_dispatch'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           set -euo pipefail
           python -c "import os;print('kaggle token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
@@ -106,11 +95,16 @@ jobs:
           git config user.name "gga-bot"
           git config user.email "gga-bot@users.noreply.github.com"
           mkdir -p jobs/results
-          printf '{"id":"%s","mode":"%s","args":"%s","run_id":"%s","status":"%s"}\n' \
-            "$REQ_ID" "$MODE" "$ARGS" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
-          git add -f out entries notebooks reports 2>/dev/null || true
+          python - "$REQ_ID" "$MODE" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" <<'PY'
+          import json, sys
+          request_id, mode, run_id, status = sys.argv[1:]
+          with open(f"jobs/results/{request_id}.json", "w", encoding="utf-8") as handle:
+              json.dump({"id": request_id, "mode": mode, "run_id": run_id, "status": status}, handle)
+              handle.write("\n")
+          PY
+          # Keep downloaded third-party notebook sources in the Actions artifact only.
+          git add -f out notebooks reports 2>/dev/null || true
           git add -A jobs 2>/dev/null || true
-          if [ -n "${REQ_FILE:-}" ] && [ -f "$REQ_FILE" ]; then git rm -q -f "$REQ_FILE"; fi
           git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
           git commit -q -m "chore(gga): $MODE results [$REQ_ID]"
           for i in 1 2 3; do

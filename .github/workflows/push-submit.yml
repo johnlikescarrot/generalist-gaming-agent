@@ -3,18 +3,13 @@ name: Push kernel and submit to competition
 on:
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
-        required: false
-        default: ""
-        type: string
       kernel_dir:
-        description: "Directory in repo containing the .ipynb to push"
+        description: "Directory in the repository containing the .ipynb to push"
         required: true
         default: "submissions/v1"
         type: string
       slug:
-        description: "Kernel slug (url part after username/)"
+        description: "Kernel slug (URL part after username/)"
         required: true
         default: "gga-improved-v1"
         type: string
@@ -29,64 +24,104 @@ on:
         default: ""
         type: string
       metadata_from:
-        description: "Path to a top-10 kernel-metadata.json to copy data/model/kernel sources from (optional)"
+        description: "Optional kernel-metadata.json path to copy data/model/kernel sources from"
         required: false
         default: ""
         type: string
       submit:
-        description: "Submit the pushed kernel version to the competition after it completes"
-        required: false
-        default: true
+        description: "Submit the pushed version (default off to avoid accidental submissions)"
+        required: true
+        default: false
         type: boolean
       message:
         description: "Submission message"
         required: false
-        default: "GGA improved agent v1: coach+actor+controller synthesis of top-10 public entries"
+        default: "GGA agent candidate"
         type: string
       wait_min:
-        description: "Minutes to wait for kernel run to complete"
-        required: false
+        description: "Minutes to wait for kernel completion (1–180)"
+        required: true
         default: "45"
         type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: push-submit-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   push-submit:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install Kaggle CLI
-        run: pip install -q 'kaggle==2.2.5' six requests
-      - name: Push kernel (+ submit)
+        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six python-dateutil requests tqdm psutil
+
+      - name: Push kernel (submission is opt-in)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KERNEL_DIR: ${{ inputs.kernel_dir }}
+          KERNEL_SLUG: ${{ inputs.slug }}
+          KERNEL_TITLE: ${{ inputs.title }}
+          KAGGLE_USERNAME_INPUT: ${{ inputs.username }}
+          METADATA_FROM: ${{ inputs.metadata_from }}
+          SUBMIT: ${{ inputs.submit }}
+          SUBMIT_MESSAGE: ${{ inputs.message }}
+          WAIT_MIN: ${{ inputs.wait_min }}
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
-          ARGS="--dir '${{ inputs.kernel_dir }}' --title '${{ inputs.title }}' --slug '${{ inputs.slug }}' --message '${{ inputs.message }}' --wait-min '${{ inputs.wait_min }}'"
-          if [ -n "${{ inputs.username }}" ]; then ARGS="$ARGS --username '${{ inputs.username }}'"; fi
-          if [ -n "${{ inputs.metadata_from }}" ]; then ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"; fi
-          if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; else ARGS="$ARGS --no-submit"; fi
-          eval "python scripts/push_and_submit.py $ARGS"
-      - uses: actions/upload-artifact@v4
+          set -euo pipefail
+          : "${KAGGLE_API_TOKEN:?Add a rotated token as the KAGGLE_API_TOKEN repository Actions secret.}"
+          case "$KERNEL_DIR" in
+            submissions/*) ;;
+            *) echo "::error::kernel_dir must be inside submissions/."; exit 1 ;;
+          esac
+          if [[ "$KERNEL_DIR" == *".."* || "$KERNEL_DIR" == *$'\n'* || "$KERNEL_DIR" == *$'\r'* ]]; then
+            echo "::error::Invalid kernel_dir."; exit 1
+          fi
+          if ! [[ "$KERNEL_SLUG" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$ ]]; then
+            echo "::error::Invalid kernel slug."; exit 1
+          fi
+          if ! [[ "$WAIT_MIN" =~ ^[0-9]+$ ]] || [ "$WAIT_MIN" -lt 1 ] || [ "$WAIT_MIN" -gt 180 ]; then
+            echo "::error::wait_min must be between 1 and 180."; exit 1
+          fi
+          args=(--dir "$KERNEL_DIR" --title "$KERNEL_TITLE" --slug "$KERNEL_SLUG" --message "$SUBMIT_MESSAGE" --wait-min "$WAIT_MIN")
+          if [ -n "$KAGGLE_USERNAME_INPUT" ]; then args+=(--username "$KAGGLE_USERNAME_INPUT"); fi
+          if [ -n "$METADATA_FROM" ]; then
+            case "$METADATA_FROM" in /*|*..*) echo "::error::metadata_from must be a safe repository-relative path."; exit 1;; esac
+            args+=(--metadata-from "$METADATA_FROM")
+          fi
+          if [ "$SUBMIT" = "true" ]; then args+=(--submit); else args+=(--no-submit); fi
+          python scripts/push_and_submit.py "${args[@]}"
+
+      - name: Upload push/submit result
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: push-submit-result
-          path: "**/push_submit_result.json"
+          name: push-submit-result-${{ github.run_id }}
+          path: submissions/**/push_submit_result.json
           retention-days: 14
           if-no-files-found: warn
 
-      - name: Commit result json back to branch
+      - name: Commit result JSON back to the dispatched branch
         if: always()
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f "**/push_submit_result.json" || true
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Record push/submit result via GH Actions [skip ci]"
-          git push origin HEAD:${{ github.ref_name }}
+          git add -f submissions/**/push_submit_result.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Record Kaggle push/submit result [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

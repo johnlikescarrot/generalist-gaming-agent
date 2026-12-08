@@ -50,6 +50,23 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def repository_path(value: str, label: str) -> Path:
+    """Resolve a workflow path and reject absolute paths or symlink escapes."""
+    candidate = Path(value)
+    if candidate.is_absolute():
+        raise SystemExit(f"{label} must be a repository-relative path")
+    resolved = (ROOT / candidate).resolve()
+    if not resolved.is_relative_to(ROOT):
+        raise SystemExit(f"{label} must stay inside the repository")
+    return resolved
+
+
+def validate_kernel_ref(ref: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", ref):
+        raise SystemExit("KERNEL_REF must use the owner/slug format")
+    return ref
+
+
 def write_credentials() -> None:
     token = os.environ.get("KAGGLE_API_TOKEN", "").strip()
     if not token:
@@ -110,8 +127,11 @@ def default_metadata(ref: str, code_file: str, title: str) -> dict:
         "model_sources": [],
     }
     override = os.environ.get("KERNEL_METADATA")
-    if override and Path(override).exists():
-        base = load_json(Path(override), {})
+    if override:
+        override_path = repository_path(override, "KERNEL_METADATA")
+        if not override_path.is_file():
+            raise SystemExit(f"KERNEL_METADATA file does not exist: {override_path}")
+        base = load_json(override_path, {})
         base.pop("id", None)
         base.pop("code_file", None)
         meta.update(base)
@@ -126,8 +146,12 @@ def default_metadata(ref: str, code_file: str, title: str) -> dict:
 
 
 def cmd_push() -> int:
-    ref = os.environ["KERNEL_REF"]
-    nb = Path(os.environ["NOTEBOOK_PATH"])
+    ref = validate_kernel_ref(os.environ["KERNEL_REF"])
+    nb = repository_path(os.environ["NOTEBOOK_PATH"], "NOTEBOOK_PATH")
+    if not nb.is_file() or nb.suffix.lower() != ".ipynb":
+        raise SystemExit(f"NOTEBOOK_PATH must be an existing .ipynb file: {nb}")
+    if not nb.is_relative_to(ROOT / "notebook") and not nb.is_relative_to(ROOT / "submissions"):
+        raise SystemExit("NOTEBOOK_PATH must be under notebook/ or submissions/.")
     title = os.environ.get("KERNEL_TITLE", "GGA agent")
     work = ROOT / "build" / "kernel_push"
     if work.exists():
@@ -139,7 +163,7 @@ def cmd_push() -> int:
     code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
     match = re.search(r"Kernel version (\d+) successfully pushed", out)
     version = int(match.group(1)) if match else None
-    record = {"pushed_at": now(), "version": version, "exit": code,
+    record = {"kernel_ref": ref, "pushed_at": now(), "version": version, "exit": code,
               "metadata": meta, "notebook": str(nb),
               "output_tail": out[-3000:]}
     save_json(SUB_DIR / "last_push.json", record)
@@ -166,15 +190,17 @@ def kernel_version(ref: str) -> int | None:
 
 
 def cmd_submit() -> int:
-    ref = os.environ["KERNEL_REF"]
+    ref = validate_kernel_ref(os.environ["KERNEL_REF"])
     max_wait = float(os.environ.get("MAX_WAIT_MINUTES", "150"))
+    if not 0 < max_wait <= 300:
+        raise SystemExit("MAX_WAIT_MINUTES must be between 1 and 300")
     message = os.environ.get("SUBMIT_MESSAGE", "gga agent")
     ledger = load_json(LEDGER, {})
     entry = ledger.setdefault(ref, {"pushes": [], "attempts": []})
 
     version = None
     last = load_json(SUB_DIR / "last_push.json", {})
-    if last.get("version"):
+    if last.get("kernel_ref") == ref and last.get("version"):
         version = int(last["version"])
     if version is None:
         version = kernel_version(ref)
