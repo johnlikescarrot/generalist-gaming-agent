@@ -75,13 +75,22 @@ def creds_env():
     return env
 
 
-def kg(args, check=False):
-    r = subprocess.run(args, text=True, capture_output=True, env=creds_env())
-    out = ((r.stdout or "") + (r.stderr or "")).strip()
+def kg(args, check=False, retries=4):
+    """Run the kaggle CLI, backing off on HTTP 429 (the account is rate limited)."""
+    out, rc = "", 0
+    for attempt in range(retries):
+        r = subprocess.run(args, text=True, capture_output=True, env=creds_env())
+        rc = r.returncode
+        out = ((r.stdout or "") + (r.stderr or "")).strip()
+        if rc == 0 or "Too Many Requests" not in out:
+            break
+        wait = 20 * (attempt + 1)
+        print(f"rate limited; sleeping {wait}s", flush=True)
+        time.sleep(wait)
     print(f"$ {' '.join(args)}\n{out[-3000:]}", flush=True)
-    if check and r.returncode:
-        raise SystemExit(f"command failed ({r.returncode})")
-    return r.returncode, out
+    if check and rc:
+        raise SystemExit(f"command failed ({rc})")
+    return rc, out
 
 
 def push(kernel):
@@ -125,10 +134,18 @@ def mine_kernels():
     return rows
 
 
+def print_my_kernels():
+    rc, out = kg(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"])
+    print("--- my kernels ---", flush=True)
+    print(out, flush=True)
+    return out
+
+
 def main() -> int:
-    write_kaggle_json() or True
+    write_kaggle_json()
     cfg = json.loads(CFG.read_text())
     state = load_state()
+    print_my_kernels()
     for kernel in cfg["kernels"]:
         meta = json.loads((Path(kernel["dir"]) / "kernel-metadata.json").read_text())
         ref = meta["id"]
