@@ -103,6 +103,17 @@ def quota_exhausted(out: str) -> bool:
     return any(sign.lower() in out.lower() for sign in QUOTA_SIGNS)
 
 
+def kernel_status_map():
+    """ref -> status, from one listing call (the status endpoint 404s for unknown kernels)."""
+    rc, out = kg(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"])
+    rows = {}
+    for line in out.splitlines()[1:]:
+        parts = line.split(",")
+        if len(parts) >= 4 and "/" in parts[0]:
+            rows[parts[0].strip()] = parts[3].strip()
+    return rows
+
+
 def mine_kernels():
     """ref -> last run time, from one listing call."""
     rc, out = kg(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"])
@@ -126,6 +137,15 @@ def main() -> int:
         state["runs"].append(record)
         save_state(state)
 
+        listing = kernel_status_map()
+        my_kernels = {k: v for k, v in listing.items() if k.startswith(os.environ.get("KAGGLE_USERNAME", "sonnguyen10") + "/")}
+        record["pre_kernels"] = my_kernels
+        save_state(state)
+        print("existing kernels:", my_kernels, flush=True)
+        if ref not in my_kernels and len(my_kernels) >= 2:
+            print(f"GPU session quota ({len(my_kernels)} sessions held) not released yet; stopping", flush=True)
+            record["final_status"] = "quota-held"
+            break
         rc, out = push(kernel)
         record["events"].append({"t": now(), "event": "push", "rc": rc, "out": out[-1500:]})
         save_state(state)
