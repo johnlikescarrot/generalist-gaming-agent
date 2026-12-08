@@ -130,7 +130,7 @@ def archive_entry(
                     "listed_files": files,
                     "listed_bytes": total_bytes,
                 }
-                if total_bytes > max_output_bytes:
+                if max_output_bytes > 0 and total_bytes > max_output_bytes:
                     record["downloads"][f"output_{label}"].update(
                         {"ok": False, "skipped": "output exceeds --max-output-mib safety limit"}
                     )

@@ -91,6 +91,10 @@ def match_ref(path: Path, notebook: dict[str, Any], ref: str) -> int:
         score += 120
     elif slug in path_text:
         score += 60
+    # Archive bundles contain both the best-scoring and latest version. Prefer
+    # the exact public-score version when metadata IDs otherwise tie.
+    if "source_best" in path_text:
+        score += 50
     if owner in title and slug in title:
         score += 30
     return score
