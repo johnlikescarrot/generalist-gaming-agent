@@ -1,6 +1,9 @@
 name: gga-02-analyze
 
 on:
+  push:
+    paths:
+      - "triggers/02-analyze.json"
   workflow_dispatch:
     inputs:
       use_llm: {description: "Ask an external LLM (needs OPENAI_API_KEY, optional)", default: false, type: boolean}
