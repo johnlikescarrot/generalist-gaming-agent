@@ -1,0 +1,29 @@
+{
+  "ref": "johnlikescarrot/gga-high-performance-v1",
+  "push_output_tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "metadata": {
+    "id": "johnlikescarrot/gga-high-performance-v1",
+    "title": "GGA High-Performance Agent v1",
+    "code_file": "gga-agent-v1.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": false,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ]
+  },
+  "kernel_complete": false,
+  "status_tail": "timeout waiting for kernel completion"
+}

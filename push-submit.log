@@ -1,15 +1,255 @@
-probe /users/account failed: HTTP Error 404: Not Found
-probe /user/account failed: HTTP Error 404: Not Found
-probe /account failed: HTTP Error 404: Not Found
-probe /users/me failed: HTTP Error 404: Not Found
-probe /kernels/list?mine=true&page=1&page_size=1 failed: HTTP Error 400: Bad Request
-+ kaggle kernels list --mine --page-size 5 -v
+kernel-metadata.json:
+ {
+  "id": "johnlikescarrot/gga-high-performance-v1",
+  "title": "GGA High-Performance Agent v1",
+  "code_file": "gga-agent-v1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ]
+}
++ kaggle kernels push -p submissions/v1
 
-ref,title,author,lastRunTime,totalVotes
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
-Could not determine Kaggle username. Pass --username or set KAGGLE_USERNAME.
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
++ kaggle kernels status johnlikescarrot/gga-high-performance-v1
+Cannot access kernel 'johnlikescarrot/gga-high-performance-v1' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.
+
+
+... kernel not complete yet, waiting 60s
+Kernel did not complete successfully; not submitting. See status tail in result json.
