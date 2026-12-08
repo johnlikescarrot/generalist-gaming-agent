@@ -1,0 +1,205 @@
+{
+  "submissions": [
+    {
+      "teamNameNullable": "Daniel Franzen",
+      "scoreNullable": "0.588",
+      "teamId": 17457080,
+      "teamName": "Daniel Franzen",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-05T22:39:58.0366667Z",
+      "score": "0.588",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Majkel",
+      "scoreNullable": "0.505",
+      "teamId": 17451568,
+      "teamName": "Majkel",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-06T08:44:10.7766667Z",
+      "score": "0.505",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Elias T.-H. Shieh",
+      "scoreNullable": "0.494",
+      "teamId": 17459481,
+      "teamName": "Elias T.-H. Shieh",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-03T03:03:38.93Z",
+      "score": "0.494",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Android",
+      "scoreNullable": "0.490",
+      "teamId": 17471660,
+      "teamName": "Android",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-06T12:20:58.33Z",
+      "score": "0.490",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Keith Tyser",
+      "scoreNullable": "0.477",
+      "teamId": 17431467,
+      "teamName": "Keith Tyser",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-07T16:46:26.9933333Z",
+      "score": "0.477",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "root",
+      "scoreNullable": "0.473",
+      "teamId": 17481541,
+      "teamName": "root",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T06:59:15.1133333Z",
+      "score": "0.473",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Zero",
+      "scoreNullable": "0.448",
+      "teamId": 17431655,
+      "teamName": "Zero",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-07T12:11:05.5166667Z",
+      "score": "0.448",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Emre Cirak",
+      "scoreNullable": "0.446",
+      "teamId": 17430219,
+      "teamName": "Emre Cirak",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T08:31:03.0266667Z",
+      "score": "0.446",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Dries",
+      "scoreNullable": "0.444",
+      "teamId": 17430967,
+      "teamName": "Dries",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-07T16:14:50.5866667Z",
+      "score": "0.444",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Naoism",
+      "scoreNullable": "0.444",
+      "teamId": 17523007,
+      "teamName": "Naoism",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T06:11:02.4566667Z",
+      "score": "0.444",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Lebxgue.",
+      "scoreNullable": "0.441",
+      "teamId": 17443123,
+      "teamName": "Lebxgue.",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-06T14:12:01.31Z",
+      "score": "0.441",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Kagozi Alex",
+      "scoreNullable": "0.439",
+      "teamId": 17460671,
+      "teamName": "Kagozi Alex",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-06T23:24:25.5933333Z",
+      "score": "0.439",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Jiawei Liu159",
+      "scoreNullable": "0.436",
+      "teamId": 17508113,
+      "teamName": "Jiawei Liu159",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T05:14:30.9033333Z",
+      "score": "0.436",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Mazka Buana Hidayat",
+      "scoreNullable": "0.434",
+      "teamId": 17474820,
+      "teamName": "Mazka Buana Hidayat",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-07T06:17:44.4333333Z",
+      "score": "0.434",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "idreamer",
+      "scoreNullable": "0.434",
+      "teamId": 17528581,
+      "teamName": "idreamer",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-06T20:13:53.88Z",
+      "score": "0.434",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Mengfei Li",
+      "scoreNullable": "0.433",
+      "teamId": 17460682,
+      "teamName": "Mengfei Li",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T06:21:22.5733333Z",
+      "score": "0.433",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "maniginam",
+      "scoreNullable": "0.433",
+      "teamId": 17497368,
+      "teamName": "maniginam",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T01:28:37.8866667Z",
+      "score": "0.433",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "yus-e",
+      "scoreNullable": "0.433",
+      "teamId": 17496151,
+      "teamName": "yus-e",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T03:13:08.8Z",
+      "score": "0.433",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "Dapeng",
+      "scoreNullable": "0.430",
+      "teamId": 17455375,
+      "teamName": "Dapeng",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T02:03:54.22Z",
+      "score": "0.430",
+      "hasScore": true
+    },
+    {
+      "teamNameNullable": "llmcini",
+      "scoreNullable": "0.429",
+      "teamId": 17452036,
+      "teamName": "llmcini",
+      "hasTeamName": true,
+      "submissionDate": "2026-12-08T05:23:54.32Z",
+      "score": "0.429",
+      "hasScore": true
+    }
+  ],
+  "nextPageToken": "CfDJ8DXPm6Y-hepMoQLWDOQfJcnHr7cmkTmWGo3H_dWrpZYMVaWQa_2VMYxodR7EGO6tMNceaZY8LAIHeQfPCIjFKaE"
+}
