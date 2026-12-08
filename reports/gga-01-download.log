@@ -1,0 +1,10 @@
+kernels/list failed via {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30}: HTTP Error 429: Too Many Requests
+kernels/list failed via {'group': 'competition', 'competitionId': 165501, 'sortBy': 'scoreDescending', 'pageSize': 30}: HTTP Error 429: Too Many Requests
+kernels/list failed via {'search': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30}: HTTP Error 429: Too Many Requests
+file list fail /competitions/data/list/generalist-gaming-agent: HTTP Error 429: Too Many Requests
+file list fail /competitions/data/list/165501: HTTP Error 429: Too Many Requests
+file list fail /competitions/data/list: HTTP Error 404: Not Found
+
+=== done ===
+exit=0
+24K	top10
