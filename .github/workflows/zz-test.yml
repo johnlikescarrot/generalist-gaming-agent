@@ -1,0 +1,22 @@
+name: zz-test
+on:
+  push:
+    paths:
+      - ".ci/test.json"
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: write
+        run: |
+          echo "hello $(date -u)" > .ci/hello.txt
+          ls -la .ci
+      - name: commit
+        run: |
+          git config user.name t; git config user.email t@t.co
+          git add -f .ci/hello.txt
+          git commit -q -m "zz test [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
