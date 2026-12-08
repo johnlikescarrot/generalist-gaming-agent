@@ -20,3 +20,19 @@
 
 #5 pipeline · #7 commit-back · #10 CLI pin · #12 log capture · #15 pipefail fix ·
 #16 kaggle==2.2.5 · #19 429 resilience · #44 v1 synthesis + top-10 bundle (this PR)
+
+## Update 2026-12-08 ~18:00 UTC (this branch)
+
+- Kaggle token account is **sonnguyen10** (not johnlikescarrot — assumed by all
+  sessions from the GitHub owner name; discovered via `kernels list --mine`
+  probe, run 48113346066). All pushes must use username=sonnguyen10.
+- Kernel `sonnguyen10/gga-v1-top10-synthesis` v1 saved via `--no-run`, but
+  CreateCodeSubmission rejects it (400) — a completed run with outputs
+  (submission.parquet) is required before submitting.
+- Account has 2 PENDING submissions from a parallel session (s10 v2 +
+  a probe, refs 59556479 / 59555397); their scoring reruns occupy both batch
+  GPU sessions ("Maximum batch GPU session count of 2"), blocking new kernel
+  runs until ~22:xx UTC.
+- Long retry job dispatched (push-submit-v1, run 48124435719): retries push
+  every 300 s for up to 240 min, then runs + submits v1 automatically when a
+  GPU slot frees. Score expected ~6 h after that submission completes.
