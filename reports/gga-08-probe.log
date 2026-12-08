@@ -2,12 +2,8 @@ materialised ozertuu/gga-agent-0-429 (score 0.429) -> /home/runner/work/generali
 datasets: ['dfranzen/pennyroyal-v253']
 models: ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 kernels: ['ozertuu/gga-sglang-cache-builder']
-  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
-[0] {"id": "sonnguyen10/gga-agent"} -> 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
-  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
-[1] {"id": "sonnguyen10/gga-agent", "slug": "gga-agent"} -> 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
-  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
-[2] {"id": "sonnguyen10/gga-agent", "kernelSlug": "gga-agent"} -> 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
-[3] {"slug": "gga-agent", "title": "gga agent"} -> 200 {"errorNullable":"Invalid slug: \u0027gga-agent\u0027","ref":"","url":"","versionNumber":0,"hasVersionNumber":false,"error":"Invalid slug: \u0027gga-agent\u0027","hasError":true,"invalidTags":[],"invalidDatasetSources":[],"invalidCompetitionSources":[],"invalidKernelSources":[],"invalidModelSources"
-SUCCESS payload keys: ['codeFile', 'competitionDataSources', 'competitionId', 'datasetDataSources', 'enableGpu', 'enableInternet', 'enableTpu', 'isPrivate', 'kernelDataSources', 'kernelType', 'language', 'machineShape', 'modelDataSources', 'slug', 'text', 'title']
+slug='gga-agent-v1' title='gga agent v1' -> 200 err="Invalid slug: 'gga-agent-v1'" ref='' v=0
+slug='sonnguyen10-gga-agent' title='sonnguyen10 gga agent' -> 200 err="Invalid slug: 'sonnguyen10-gga-agent'" ref='' v=0
+slug='generalist-agent-solution' title='generalist agent solution' -> 200 err="Invalid slug: 'generalist-agent-solution'" ref='' v=0
+slug='gga-agent-2' title='gga agent 2' -> 200 err="Invalid slug: 'gga-agent-2'" ref='' v=0
 exit=0
