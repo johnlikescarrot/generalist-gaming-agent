@@ -182,7 +182,7 @@ def cmd_list(n: int = 30) -> int:
 
 
 def _decode_blob(blob: dict) -> bytes:
-    for key in ("content", "data", "bytes", "source", "archive", "blob", "payload"):
+    for key in ("source", "content", "data", "bytes", "archive", "blob", "payload"):
         v = blob.get(key)
         if isinstance(v, str) and v:
             try:
@@ -225,12 +225,25 @@ def _extract_archive(data: bytes, dest: pathlib.Path) -> list[str]:
                 return names
     except Exception:  # noqa: BLE001
         pass
-    # plain text / json?
+    # plain text: either a files-manifest JSON or a notebook/script source
     try:
         txt = data.decode("utf-8")
-        if txt.lstrip().startswith("{"):
-            j = json.loads(txt)
-            for f in (j.get("files") or []):
+    except Exception:  # noqa: BLE001
+        (dest / "payload.bin").write_bytes(data)
+        return ["payload.bin"]
+
+    obj = None
+    if txt.lstrip()[:1] == "{":
+        try:
+            obj = json.loads(txt)
+        except Exception:  # noqa: BLE001
+            obj = None
+    if isinstance(obj, dict):
+        fl = obj.get("files")
+        if isinstance(fl, list):
+            for f in fl:
+                if not isinstance(f, dict):
+                    continue
                 n = (f.get("name") or "f").lstrip("/")
                 p = dest / n
                 p.parent.mkdir(parents=True, exist_ok=True)
@@ -238,12 +251,20 @@ def _extract_archive(data: bytes, dest: pathlib.Path) -> list[str]:
                 names.append(n)
             if names:
                 return names
-        (dest / "payload.txt").write_text(txt)
-        names.append("payload.txt")
-    except Exception:  # noqa: BLE001
-        (dest / "payload.bin").write_bytes(data)
-        names.append("payload.bin")
-    return names
+        if obj.get("cells"):
+            (dest / "notebook.ipynb").write_text(txt)
+            names.append("notebook.ipynb")
+            # flatten code cells to an easily greppable script
+            code = []
+            for c in obj.get("cells", []):
+                if c.get("cell_type") == "code":
+                    src = c.get("source")
+                    code.append("".join(src) if isinstance(src, list) else (src or ""))
+            (dest / "code.py").write_text("\n\n# ---- cell ----\n".join(code))
+            names.append("code.py")
+            return names
+    (dest / "source.txt").write_text(txt)
+    return ["source.txt"] + names
 
 
 def cmd_pull(refs: list[str]) -> int:
