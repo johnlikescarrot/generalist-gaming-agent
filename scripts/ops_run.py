@@ -185,12 +185,14 @@ def main():
     action = job.get("action")
     log(f"job={json.dumps(job)[:2000]}")
     res = {"job": job, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    # write a stub immediately so even a crash leaves a trace in the branch
+    (RESULTS / "ops_result.json").write_text(json.dumps({"job": job, "state": "running"}, indent=1))
     try:
         rc = ACTIONS[action](job, res)
     except KeyError:
         res["error"] = f"unknown action {action}"
         rc = 2
-    except Exception as e:
+    except Exception:
         import traceback
         res["error"] = traceback.format_exc()
         rc = 1
