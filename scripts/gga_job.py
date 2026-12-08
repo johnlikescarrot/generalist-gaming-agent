@@ -135,9 +135,9 @@ def main() -> int:
             lines.append("## build\n" + res.stdout + res.stderr)
             if op == "submit" and res.returncode == 0:
                 extra = " ".join(job.get("submit_args") or [])
-                res2 = sh(f"python scripts/submit_notebook.py {extra}",
+                res2 = sh(f"python -u scripts/run_submission.py {extra}",
                           env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
-                lines.append("## submit\n" + res2.stdout[-6000:] + res2.stderr[-3000:])
+                lines.append("## submit\n" + res2.stdout[-8000:] + res2.stderr[-3000:])
                 lines.append(f"## submit rc={res2.returncode}")
         elif op == "shell":
             env = os.environ.copy()
