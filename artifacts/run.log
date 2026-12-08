@@ -1,5 +1,8 @@
-SKIP # run 20261208T153201790029806
-=== RUN ops/cli_push.py build entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
+SKIP # run 20261208T153327960770310
+=== RUN ops/cli_push.py sessions
+sessions error: HTTPError 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+=== EXIT=0 for: ops/cli_push.py sessions
+=== RUN ops/cli_push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429" "gga v1 baseline 0.429 stack" 110
 built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/gga-v1-baseline-0429 (34 cells)
 {
  "id": "sonnguyen10/gga-v1-baseline-0429",
@@ -15,40 +18,7 @@ built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/
   "generalist-gaming-agent"
  ],
  "keywords": [
-  "agentic",
-  "games"
- ],
- "docker_image_pinning_type": "original",
- "dataset_sources": [
-  "dfranzen/pennyroyal-v253"
- ],
- "model_sources": [
-  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
-  "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
- ]
-}
-=== EXIT=0 for: ops/cli_push.py build entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
-=== RUN cat kernels/gga-v1-baseline-0429/kernel-metadata.json
-python3: can't open file '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/cat': [Errno 2] No such file or directory
-=== EXIT=2 for: cat kernels/gga-v1-baseline-0429/kernel-metadata.json
-=== RUN ops/cli_push.py push entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
-built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/gga-v1-baseline-0429 (34 cells)
-{
- "id": "sonnguyen10/gga-v1-baseline-0429",
- "title": "GGA v1 baseline 0429",
- "code_file": "gga-v1-baseline-0429.ipynb",
- "language": "python",
- "kernel_type": "notebook",
- "is_private": "true",
- "enable_gpu": "true",
- "enable_internet": "false",
- "machine_shape": "nvidiaRtxPro6000",
- "competition_sources": [
-  "generalist-gaming-agent"
- ],
- "keywords": [
-  "agentic",
-  "games"
+  "agentic"
  ],
  "docker_image_pinning_type": "original",
  "dataset_sources": [
@@ -60,6 +30,43 @@ built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/
  ]
 }
 username: sonnguyen10 auth: ACCESS_TOKEN
-PUSH_RESPONSE: {"error": "Maximum batch GPU session count of 2 reached.", "invalidTags": ["games"]}
-VERSION: 0
-=== EXIT=0 for: ops/cli_push.py push entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429"
+PUSH_RESPONSE[1]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[2]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[3]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[4]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[5]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[6]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[7]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[8]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[9]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[10]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[11]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[12]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[13]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[14]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[15]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[16]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[17]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[18]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[19]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
+PUSH_RESPONSE[20]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 55 min)...
