@@ -151,12 +151,13 @@ def mode_probe(args):
 
 
 def mode_collect(args):
-    """Pull the top-N kernels sorted by score, with metadata and small outputs."""
+    """Pull the top-scoring competition kernels: code, metadata, logs, small outputs."""
     p = argparse.ArgumentParser()
     p.add_argument("--top-n", type=int, default=10)
     p.add_argument("--page-size", type=int, default=100)
-    p.add_argument("--with-output", action="store_true", default=True)
-    p.add_argument("--no-output", dest="with_output", action="store_false")
+    p.add_argument("--per-entry-timeout", type=int, default=180)
+    p.add_argument("--no-output", dest="with_output", action="store_false", default=True)
+    p.add_argument("--no-logs", dest="with_logs", action="store_false", default=True)
     ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
 
     a = api()
@@ -189,41 +190,70 @@ def mode_collect(args):
         )
     write_json(OUT / "collected_index.json", rows)
 
-    # page title/score scrape is unreliable; record the code-page snapshot too
+    summary_path = OUT / "collect_summary.md"
+    lines = [
+        "# Top competition kernels (API order, scoreDescending)",
+        "",
+        "| # | ref | votes | ver | gpu | internet | datasets |",
+        "|---:|---|---:|---:|---|---|---|",
+    ]
+    for i, r in enumerate(rows, 1):
+        lines.append(
+            f"| {i} | `{r['ref']}` | {r['votes']} | {r['version']} | {r['gpu']} | "
+            f"{r['internet']} | {', '.join(r['datasets'])[:160]} |"
+        )
+    summary_path.write_text("\n".join(lines) + "\n")
+
+    statuses = []
     for i, row in enumerate(rows[: ns.top_n], start=1):
         ref = row["ref"]
         safe = re.sub(r"[^A-Za-z0-9_.-]+", "__", ref)
         dest = ENTRIES / f"{i:02d}_{safe}"
         dest.mkdir(parents=True, exist_ok=True)
         write_json(dest / "meta.json", row)
-        rc, txt = run(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m", "-w"], timeout=600)
-        if rc != 0:
-            # often a metadata conflict; retry without -m
-            run(["kaggle", "kernels", "pull", ref, "-p", str(dest)], timeout=600)
-        if ns.with_output:
-            oc = {"files": []}
-            od = dest / "output"
+        st = {"ref": ref, "rank": i, "steps": {}}
+        try:
+            rc, txt = run(["kaggle", "kernels", "pull", ref, "-p", str(dest), "--metadata"],
+                          timeout=ns.per_entry_timeout)
+            if rc != 0 or not list(dest.glob("*.ipynb")):
+                rc, txt = run(["kaggle", "kernels", "pull", ref, "-p", str(dest)],
+                              timeout=ns.per_entry_timeout)
+            st["steps"]["code_rc"] = rc
+            st["files"] = [f.name for f in dest.iterdir() if f.is_file()]
+        except subprocess.TimeoutExpired:
+            st["steps"]["code_rc"] = "timeout"
+        if ns.with_logs:
             try:
-                run(["kaggle", "kernels", "output", ref, "-p", str(od)], timeout=900)
-                for f in sorted(od.rglob("*")):
-                    if f.is_file():
-                        mb = f.stat().st_size / 1e6
-                        rel = str(f.relative_to(dest))
-                        if mb > 20:
-                            oc["files"].append({"file": rel, "mb": round(mb, 1), "pruned": True})
-                            f.unlink()
-                        else:
-                            oc["files"].append({"file": rel, "mb": round(mb, 3)})
-            except Exception as e:
-                oc["error"] = str(e)
-            try:
-                rc, logs = run(["kaggle", "kernels", "logs", ref], timeout=300)
+                rc, logs = run(["kaggle", "kernels", "logs", ref], timeout=ns.per_entry_timeout)
                 if logs.strip():
                     (dest / "log.txt").write_text(logs)
-                oc["log_chars"] = len(logs)
-            except Exception as e:
-                oc["logs_error"] = str(e)
-            write_json(dest / "output_index.json", oc)
+                st["steps"]["log_chars"] = len(logs)
+            except subprocess.TimeoutExpired:
+                st["steps"]["log_chars"] = "timeout"
+        if ns.with_output:
+            od = dest / "output"
+            try:
+                rc, _ = run(["kaggle", "kernels", "output", ref, "-p", str(od), "-q"],
+                            timeout=ns.per_entry_timeout)
+                got = []
+                if od.exists():
+                    for f in sorted(od.rglob("*")):
+                        if f.is_file():
+                            mb = f.stat().st_size / 1e6
+                            rel = str(f.relative_to(dest))
+                            if mb > 10:
+                                got.append({"file": rel, "mb": round(mb, 1), "pruned": True})
+                                f.unlink()
+                            else:
+                                got.append({"file": rel, "mb": round(mb, 3)})
+                st["steps"]["output_files"] = got
+            except subprocess.TimeoutExpired:
+                st["steps"]["output_files"] = "timeout"
+        statuses.append(st)
+        write_json(dest / "status.json", st)
+        statuses_all = statuses
+        write_json(OUT / "collect_status.json", statuses_all)
+    log("collect complete")
     return {"collected": len(rows[: ns.top_n])}
 
 
