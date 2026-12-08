@@ -1,9 +1,7 @@
 {
- "task": "campaign",
+ "task": "status",
  "args": {
-  "tag": "v3",
-  "message": "arena-v3 V43+V34",
-  "budget_s": "9000"
+  "what": "subs"
  },
- "utc": "2026-12-08T16:58:57Z"
+ "utc": "2026-12-08T17:30:55Z"
 }
