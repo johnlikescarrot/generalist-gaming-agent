@@ -1,17 +1,15 @@
-# Generalist Gaming Agent
+# Generalist Gaming Agent research
 
-Research utilities for the Kaggle **Generalist Gaming Agent** competition.
+## Collect the current top 10 public code entries
 
-## Download and inspect the current top 10 code entries
+Run **Actions → Collect public notebook snapshot → Run workflow** on a branch containing the workflow. It queries Kaggle's score-descending competition code listing at run time and attempts to collect the top 10 source/metadata bundles, available outputs and execution logs. It also attempts to download competition inputs and any attached dataset/competition sources named by notebook metadata. The workflow produces a static report and manifest; it never executes competitor code. Its output is uploaded as an expiring Actions artifact, not committed to Git.
 
-1. Revoke any Kaggle API token that has been pasted into chat, issues, logs, or source control. Create a replacement at Kaggle **Settings → API** and add it to this GitHub repository as an Actions secret named `KAGGLE_API_TOKEN`. Never commit the token or place it in a notebook.
-2. Ensure the Kaggle account associated with the secret has accepted the competition rules and can access the entries.
-3. Run **Actions → Kaggle top-entry research → Run workflow**. The workflow fetches the score-descending competition code listing, pulls up to 10 source/metadata bundles and available outputs, downloads the competition inputs plus any attached datasets named in kernel metadata, performs static (non-executing) inspection, and uploads an artifact. It deliberately does not run downloaded code.
+Configure a fresh Kaggle API token as the repository Actions secret `KAGGLE_API_TOKEN`. The account must have accepted the competition rules and must be allowed to access each notebook and data source. Kaggle can restrict access or output availability, and large sources may exceed runner/artifact limits. Review each artifact's report and logs; a failed or partial collection is not complete. The workflow is manual-only and does not submit any notebook.
 
-Artifacts are retained for 14 days and are not committed to Git. Kaggle may restrict access to private/unshared inputs or outputs; the run report records those failures.
+**Security:** a Kaggle API token was exposed in the original request. Revoke it immediately, generate a replacement in Kaggle Settings → API, and store the replacement only as the GitHub Actions secret. Never put credentials in source, notebooks, or logs.
 
-## Submission policy
+## Initial public snapshot and findings
 
-There is no validated competition notebook or score in this starter repository. A score above 0.588 cannot be promised or claimed without a successful Kaggle run and leaderboard result. Do not repeatedly submit: Kaggle competitions can impose submission limits, and repeated unvalidated submissions may violate competition rules or consume the account's quota. Build and test a candidate against the competition's permitted evaluation process, check the current rules and submission limits, then submit deliberately through Kaggle.
+[`research/notebooks.json`](research/notebooks.json) and [`docs/initial-research.md`](docs/initial-research.md) record a public-page snapshot observed on 2026-12-08. These scores and versions can change; the page's public score is not a private leaderboard score. The initial survey noted families of Qwen/agent-coach approaches and potential gains from actor/coach orchestration and stateful game handling, but these are hypotheses, not verified improvements. See the research note for sources, constraints, and attribution context.
 
-The research workflow is manual-only and does not submit anything. It also does not accept or use credentials embedded in source files. The user must rotate the token previously exposed in the request and configure the replacement as a repository Actions secret before running it.
+No candidate notebook has been developed, evaluated, or submitted by this repository. A score above 0.588 cannot be guaranteed. Repeated submissions are not automated: Kaggle's rules and daily limits apply, and unvalidated continuous submissions risk exhausting quota or violating competition terms. Create a candidate only after reviewing the downloaded entries and current rules, evaluate it through the permitted process, and submit deliberately.

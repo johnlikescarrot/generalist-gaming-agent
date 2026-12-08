@@ -1,2 +1,3 @@
-# Kaggle research downloads are stored as Actions artifacts, not in Git.
-research/
+# Kaggle collection bundles stay in Actions artifacts, not Git.
+collection/
+__pycache__/
