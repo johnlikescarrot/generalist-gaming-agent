@@ -1,0 +1,129 @@
+token_len 37 user '' key? False
+
+== /kernels/list {'mine': 'true', 'page': 1, 'pageSize': 10} FAILED: HTTP Error 400: Bad Request
+
+== /kernels/list {'page': 1, 'pageSize': 5} ==
+[
+ {
+  "id": 0,
+  "ref": "sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-991",
+  "title": "Santa 2026 | HYPERWALK Pollard-Rho | LB 124,991",
+  "author": "Sefa \u00c7i\u00e7ek",
+  "slug": "",
+  "lastRunTime": "2026-12-08T16:10:43.293Z",
+  "language": "",
+  "hasLanguage": false,
+  "kernelType": "",
+  "hasKernelType": false,
+  "isPrivate": false,
+  "hasIsPrivate": false,
+  "enableGpu": false,
+  "hasEnableGpu": false,
+  "enableTpu": false,
+  "hasEnableTpu": false,
+  "enableInternet": false,
+  "hasEnableInternet": false,
+  "categoryIds": [],
+  "datasetDataSources": [],
+  "kernelDataSources": [],
+  "competitionDataSources": [],
+  "modelDataSources": [],
+  "totalVotes": 27,
+  "currentVersionNumber": 0,
+  "hasCurrentVersionNumber": false,
+  "dockerImage": "",
+  "hasDockerImage": false,
+  "machineShape": "",
+  "hasMachineShape": false
+ },
+ {
+  "id": 0,
+  "ref": "kalidenaiarys/vqcc-verified-circuit-refinement-33-62524-lb",
+  "title": "VQCC | Verified Circuit Refinement | 33.62524 LB",
+  "author": "Kaliden Aiarys",
+  "slug": "",
+  "lastRunTime": "2026-12-08T14:24:19.267Z",
+  "language": "",
+  "hasLanguage": false,
+  "kernelType": "",
+  "hasKernelType": false,
+  "isPrivate": false,
+  "has
+
+== /competitions/list {'search': 'generalist-gaming-agent', 'page': 1} ==
+[
+ {
+  "titleNullable": "Generalist Gaming Agent",
+  "urlNullable": "https://www.kaggle.com/competitions/generalist-gaming-agent",
+  "descriptionNullable": "Build an agent that can play unfamiliar games",
+  "organizationNameNullable": "GARC (Generalist Agent Research Collective)",
+  "categoryNullable": "Research",
+  "rewardNullable": "50,000 Usd",
+  "maxTeamSizeNullable": 5,
+  "evaluationMetricNullable": "Gaming generalist evaluation ",
+  "licenseNameNullable": "MIT",
+  "id": 165501,
+  "ref": "https://www.kaggle.com/competitions/generalist-gaming-agent",
+  "title": "Generalist Gaming Agent",
+  "hasTitle": true,
+  "url": "https://www.kaggle.com/competitions/generalist-gaming-agent",
+  "hasUrl": true,
+  "description": "Build an agent that can play unfamiliar games",
+  "hasDescription": true,
+  "organizationName": "GARC (Generalist Agent Research Collective)",
+  "hasOrganizationName": true,
+  "organizationRef": "",
+  "hasOrganizationRef": false,
+  "category": "Research",
+  "hasCategory": true,
+  "reward": "50,000 Usd",
+  "hasReward": true,
+  "tags": [
+   {
+    "nameNullable": "games",
+    "descriptionNullable": "One of the hallmarks of intelligence is the use of games and toys to occu
+
+== /competitions/data/list/generalist-gaming-agent None ==
+{
+ "nextPageTokenNullable": "CfDJ8DXPm6Y-hepMoQLWDOQfJck9r9LVcZiSQ2vg_y_4vTCDmSCojBQi0GXn10PQaIDXC2O74CVT53daM4cOBrVXDdNulMvoQRkrCFx-q3TT8V4M8chVdGVFhqYshgonDm9UxmlJtcsFIDNNvW9RKbToAltqOhSW5M23B2GIyP_a59rW6h8s5v8_lMDPW_XKYFHs2rXnMh2evF_5QebKlnIvHpYvOVpYAFUCBw",
+ "files": [
+  {
+   "nameNullable": "__init__.py",
+   "ref": "",
+   "name": "__init__.py",
+   "hasName": true,
+   "description": "",
+   "hasDescription": false,
+   "totalBytes": 0,
+   "url": "",
+   "hasUrl": false,
+   "creationDate": "2026-11-16T13:38:20.777Z"
+  },
+  {
+   "nameNullable": "assets.sha256",
+   "ref": "",
+   "name": "assets.sha256",
+   "hasName": true,
+   "description": "",
+   "hasDescription": false,
+   "totalBytes": 7999,
+   "url": "",
+   "hasUrl": false,
+   "creationDate": "2026-11-16T13:38:21.254Z"
+  },
+  {
+   "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf",
+   "ref": "",
+   "name": "assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf",
+   "hasName": true,
+   "description": "",
+   "hasDescription": false,
+   "totalBytes": 34100,
+   "url": "",
+   "hasUrl": false,
+   "creationDate": "2026-11-16T13:38:20.802Z"
+  },
+  {
+   "
+mine list failed: HTTP Error 400: Bad Request
+exit=0
