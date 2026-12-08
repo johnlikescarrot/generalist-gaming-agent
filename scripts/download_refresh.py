@@ -311,8 +311,11 @@ def _main() -> None:
     kernels = _retry(lambda: a.kernels_list(competition=COMPETITION, sort_by="scoreDescending", page_size=20),
                      attempts=5, label="kernels_list") or []
     kernels = [k for k in kernels if k is not None]
+    def _ref(k):  # ApiKernelMetadata.ref is the authoritative "{owner}/{slug}"
+        return (getattr(k, "ref", None) or "").strip() or f"{k.author}/{k.slug}"
+
     manifest["probes"]["kernels_listed"] = [
-        {"ref": f"{k.author}/{k.slug}", "title": k.title, "version": k.current_version_number}
+        {"ref": _ref(k), "title": k.title, "version": k.current_version_number}
         for k in kernels[:20]
     ]
 
@@ -321,7 +324,7 @@ def _main() -> None:
     ]
 
     for rank, k in enumerate(kernels[:TOP_N], 1):
-        ref = f"{k.author}/{k.slug}"
+        ref = _ref(k)
         meta = {
             "rank": rank,
             "title": k.title,
@@ -330,7 +333,7 @@ def _main() -> None:
             "version": k.current_version_number,
             "score": code_page_scores[rank - 1] if rank - 1 < len(code_page_scores) else None,
         }
-        dest = out / "top10" / f"{rank:02d}_{k.author}_{k.slug}"
+        dest = out / "top10" / f"{rank:02d}_{ref.replace('/', '_')}"
         print(f"[{rank}/{TOP_N}] {ref}")
         entry = download_entry(a, ref, dest, meta)
         manifest["entries"].append(entry)
