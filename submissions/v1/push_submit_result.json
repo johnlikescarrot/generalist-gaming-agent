@@ -1,0 +1,72 @@
+{
+  "ref": "johnlikescarrot/gga-v1-top10-synthesis",
+  "metadata": {
+    "id": "johnlikescarrot/gga-v1-top10-synthesis",
+    "title": "GGA V1 Top10 Synthesis",
+    "code_file": "gga-improved-v1.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": false,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaRtxPro6000",
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
+  },
+  "push_attempts": [
+    {
+      "attempt": 1,
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 2,
+      "rc": 1,
+      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+    },
+    {
+      "attempt": 3,
+      "rc": 1,
+      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+    },
+    {
+      "attempt": 4,
+      "rc": 1,
+      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+    },
+    {
+      "attempt": 5,
+      "rc": 1,
+      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+    },
+    {
+      "attempt": 6,
+      "rc": 1,
+      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+    },
+    {
+      "attempt": "no-run",
+      "rc": 1,
+      "tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n"
+    }
+  ],
+  "pre_push_user_kernels": "Not found\n",
+  "pre_push_status": {
+    "rc": 1,
+    "tail": "Cannot access kernel 'johnlikescarrot/gga-v1-top10-synthesis' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\n"
+  },
+  "push_output_tail": "409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n",
+  "no_run": false
+}
