@@ -8,8 +8,13 @@ enough to audit in the diff.
 
 | # | Version | Base | Change | Expected | Public LB |
 |---|---|---|---|---|---|
-| 1 | `v2-turnlive` | ozertuu `gga-agent-0-429` (best public notebook, 0.429) | **V43 turn-live bailout**: in `MODE: turns`, 4 consecutive live frames after a coach move release the turns hold and hand the game back to the 0.25 s actor (author-measured 0.343 → 0.392 on the same backbone) | **highest of the ladder** | pending |
-| 2 | `v1-base` | same | none (reference point) | 0.43-0.45 | pending |
+| 1 | `v3` (in `notebook/gga_submission.ipynb`) | ozertuu `gga-agent-0-429` (best public notebook, 0.429) | **V43 turn-live bailout** + **V34 instant-replay guard** | highest of the ladder | pending |
+| 2 | `v2-turnlive` | same | V43 turn-live bailout only: in `MODE: turns`, 4 consecutive live frames after a coach move release the turns hold and hand the game back to the 0.25 s actor (author-measured 0.343 → 0.392 on the same backbone) | close second | pending |
+| 3 | `v1-base` | same | none (reference point) | 0.43-0.45 | pending |
+
+Patch 2 (**V34 guard**): the turns-mode "instant replay" re-sent the coach's click on every observation of a turn
+game. V34's notes call this a menu hijack that wastes the opening seconds of live games, so the replay is now
+capped at 6 per turns session and is skipped entirely while the screen moves on its own or after a live bailout.
 
 ## Why this order
 * The backbone (Qwen3.8-Flash-Next 125B/6B-active W4A16 + MTP drafter on SGLang + pre-built SM120 cache,
