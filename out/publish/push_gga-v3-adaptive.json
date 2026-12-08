@@ -3,7 +3,7 @@
   "slug": "gga-v3-adaptive",
   "title": "GGA v3 adaptive turn mode",
   "push_rc": 0,
-  "version": null,
+  "version": 1,
   "metadata": {
     "id": "sonnguyen10/gga-v3-adaptive",
     "title": "GGA v3 adaptive turn mode",
@@ -33,6 +33,6 @@
     "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
     "machine_shape": "NvidiaRtxPro6000"
   },
-  "output_tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel push error: Maximum batch GPU session count of 2 reached.\n",
-  "at": "2026-12-08T20:59:37Z"
+  "output_tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/sonnguyen10/\n",
+  "at": "2026-12-08T21:04:40Z"
 }
