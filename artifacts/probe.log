@@ -1,0 +1,71 @@
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+--- subs: HTTP 200
+[
+ {
+  "totalBytesNullable": 0,
+  "descriptionNullable": "probe: can we submit a public kernel",
+  "fileNameNullable": "submission.parquet",
+  "submittedByNullable": "sonnguyen10",
+  "submittedByRefNullable": "sonnguyen10",
+  "teamNameNullable": "S\u01a1n Nguy\u1ec5n",
+  "urlNullable": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+  "ref": 59555397,
+  "totalBytes": 0,
+  "hasTotalBytes": true,
+  "date": "2026-12-08T16:11:14.737Z",
+  "description": "probe: can we submit a public kernel",
+  "hasDescription": true,
+  "errorDescription": "",
+  "hasErrorDescription": false,
+  "fileName": "submission.parquet",
+  "hasFileName": true,
+  "publicScore": "",
+  "hasPublicScore": false,
+  "privateScore": "",
+  "hasPrivateScore": false,
+  "status": "pending",
+  "submittedBy": "sonnguyen10",
+  "hasSubmittedBy": true,
+  "submittedByRef": "sonnguyen10",
+  "hasSubmittedByRef": true,
+  "teamName": "S\u01a1n Nguy\u1ec5n",
+  "hasTeamName": true,
+  "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+  "hasUrl": true
+ }
+]
