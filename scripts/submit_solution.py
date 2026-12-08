@@ -155,6 +155,48 @@ def discover_username() -> str | None:
     return None
 
 
+def lookup_current_version(ref: str) -> int | None:
+    """Find the kernel's current version via API, then CLI (CLI survived 429s before)."""
+    tok = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+    try:
+        import urllib.request
+
+        req = urllib.request.Request(
+            "https://www.kaggle.com/api/v1/kernels/list?mine=true&page=1&page_size=30",
+            headers={"Accept": "application/json", "Authorization": f"Bearer {tok}"},
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        for it in (data if isinstance(data, list) else []):
+            if str(it.get("ref", "")).lower() == ref.lower():
+                for key in ("currentVersionNumber", "versionNumber", "version", "latestVersion"):
+                    if it.get(key):
+                        v = int(it[key])
+                        if v > 0:
+                            return v
+        if isinstance(data, list):
+            save(SCORES / "last_push_list.json", data)
+    except Exception as exc:  # noqa: BLE001
+        print(f"API version query failed: {exc}", file=sys.stderr)
+    p = run(["kaggle", "kernels", "list", "--mine", "--format", "json", "--page-size", "30"],
+            timeout=300, retries=2)
+    if p is not None and p.returncode == 0:
+        try:
+            items = json.loads(p.stdout)
+            for it in items if isinstance(items, list) else []:
+                if str(it.get("ref", "")).lower() == ref.lower():
+                    for key in ("currentVersionNumber", "versionNumber", "version", "latestVersion"):
+                        if it.get(key):
+                            v = int(it[key])
+                            if v > 0:
+                                return v
+            if isinstance(items, list):
+                save(SCORES / "last_push_list.json", items)
+        except Exception as exc:  # noqa: BLE001
+            print(f"CLI version parse failed: {exc}", file=sys.stderr)
+    return None
+
+
 def fetch_submissions():
     # soft-fail quickly: a rate-limited poll must not eat the run's budget
     p = run(["kaggle", "competitions", "submissions", COMP, "--format", "json", "--page-size", "20"],
@@ -304,15 +346,22 @@ def main() -> int:
 
     checkpoint("kernels push starting")
     push = run(["kaggle", "kernels", "push", "-p", str(SOL)], timeout=3600)
+
+    def push_failed(p):
+        if p is None or p.returncode != 0:
+            return True
+        blob = ((p.stdout or "") + (p.stderr or ""))
+        # kaggle CLI exits 0 even when it prints "Kernel push error: ..."
+        return "Kernel push error" in blob
+
     push_blob = ((push.stdout if push else "") or "") + "\n" + ((push.stderr if push else "") or "")
-    if push is None or push.returncode != 0:
-        if "GPU session" in push_blob:
-            # account GPU session limit reached (other runs hold both slots):
-            # save the version without starting an interactive session
-            checkpoint("push failed on GPU session limit; retrying with --no-run")
-            push = run(["kaggle", "kernels", "push", "-p", str(SOL), "--no-run"], timeout=1800)
-            push_blob = ((push.stdout if push else "") or "") + "\n" + ((push.stderr if push else "") or "")
-    if push is None or push.returncode != 0:
+    if push_failed(push) and "GPU session" in push_blob:
+        # account GPU session limit reached (other runs hold both slots):
+        # save the version without starting an interactive session
+        checkpoint("push failed on GPU session limit; retrying with --no-run")
+        push = run(["kaggle", "kernels", "push", "-p", str(SOL), "--no-run"], timeout=1800)
+        push_blob = ((push.stdout if push else "") or "") + "\n" + ((push.stderr if push else "") or "")
+    if push_failed(push):
         print("FATAL: kernels push failed", file=sys.stderr)
         save(SCORES / "LAST_RUN.md", "push failed\n")
         save(SCORES / "last_error.txt", "kernels push failed\n" + push_blob[-3000:])
@@ -323,26 +372,7 @@ def main() -> int:
     if version is None:
         # fall back to querying our kernel's current version number
         checkpoint("push output had no version; querying kernels list")
-        tok = os.environ.get("KAGGLE_API_TOKEN", "").strip()
-        import urllib.request
-
-        try:
-            req = urllib.request.Request(
-                "https://www.kaggle.com/api/v1/kernels/list?mine=true&page=1&page_size=30",
-                headers={"Accept": "application/json", "Authorization": f"Bearer {tok}"},
-            )
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                data = json.loads(resp.read().decode("utf-8", "replace"))
-            for it in (data if isinstance(data, list) else []):
-                if str(it.get("ref", "")).lower() == kernel_ref.lower():
-                    for key in ("currentVersionNumber", "versionNumber", "version", "latestVersion"):
-                        if it.get(key):
-                            version = int(it[key])
-                            break
-            if version is None and isinstance(data, list):
-                save(SCORES / "last_push_list.json", data)
-        except Exception as exc:  # noqa: BLE001
-            print(f"version query failed: {exc}", file=sys.stderr)
+        version = lookup_current_version(kernel_ref)
     if version is None:
         print("FATAL: could not determine kernel version after push", file=sys.stderr)
         save(SCORES / "last_error.txt", "could not determine kernel version:\n" + push_blob[-3000:])
