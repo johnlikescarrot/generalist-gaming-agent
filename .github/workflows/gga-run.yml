@@ -34,24 +34,11 @@ jobs:
           fetch-depth: 2
       - name: Resolve request
         id: req
+        env:
+          INPUTS_JSON: ${{ toJSON(inputs) }}
         run: |
           set -u
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            { echo "MODE=${{ inputs.mode }}"; echo "ARGS=${{ inputs.args }}"; echo "REQ_ID=dispatch-${GITHUB_RUN_ID}"; echo "SCRIPT=${{ inputs.script }}"; echo "REQ_FILE="; } >> "$GITHUB_ENV"
-            exit 0
-          fi
-          f=$(git show --name-only --pretty=format: "${GITHUB_SHA}" -- jobs/pending | grep -E '^jobs/pending/.*\.json$' | tail -1 || true)
-          echo "request file: ${f:-none}"
-          if [ -z "${f:-}" ]; then { echo "REQ_ID="; echo "REQ_FILE="; } >> "$GITHUB_ENV"; exit 0; fi
-          python3 - "$f" <<'PY' >> "$GITHUB_ENV"
-import json,sys,os
-d=json.load(open(sys.argv[1]))
-print("MODE="+str(d.get("mode","collect")))
-print("ARGS="+str(d.get("args","")))
-print("REQ_ID="+str(d.get("id") or os.path.basename(sys.argv[1])[:-5]))
-print("SCRIPT="+str(d.get("script") or ""))
-print("REQ_FILE="+sys.argv[1])
-PY
+          python3 scripts/resolve_request.py
       - uses: actions/setup-python@v5
         if: env.REQ_ID != ''
         with:
