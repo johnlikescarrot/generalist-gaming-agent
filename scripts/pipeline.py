@@ -128,6 +128,9 @@ def main() -> int:
         version = None
         while True:
             rc, out = push(kernel)
+            # the CLI prints "Kernel push error:" yet still exits 0 with the old version
+            if "Kernel push error" in out:
+                rc = 1
             record["events"].append({"t": now(), "event": "push", "rc": rc, "out": out[-800:]})
             save_state(state)
             if rc == 0:
