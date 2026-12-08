@@ -9,7 +9,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,9 +19,10 @@ jobs:
 
       - name: Setup
         run: |
-          python3 -m pip install -q --upgrade kaggle pillow numpy 2>&1 | tail -3
-          mkdir -p reports harvest runs
-          echo "TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)"
+          python3 -m pip install -q --upgrade kaggle 2>&1 | tail -3
+          mkdir -p reports harvest runs out artifacts submissions
+          TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
+          echo "TASK=$TASK"
 
       - name: Run pipeline stage
         env:
@@ -31,14 +32,23 @@ jobs:
         run: |
           set +e
           TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
-          echo "== running stage: $TASK =="
-          python3 scripts/run_stage.py "$TASK" 2>&1 | tee "reports/stage_${TASK}.log"
-          echo "== stage finished rc=$? =="
+          python3 scripts/run_stage.py "$TASK" > "reports/stage_${TASK}.log" 2>&1
+          rc=$?
+          echo "stage rc=$rc"
+          tail -c 4000 "reports/stage_${TASK}.log"
+          exit 0
 
-      - name: Publish reports to reports branch
+      - name: Publish (annotations)
+        if: always()
+        run: |
+          set +e
+          TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
+          python3 scripts/publish_annotation.py error "reports/stage_${TASK}.log"
+          for f in reports/*.md; do [ -f "$f" ] && python3 scripts/publish_annotation.py warning "$f"; done
+
+      - name: Publish (reports branch)
         if: always()
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GGA_RUN_ID: ${{ github.run_id }}
         run: |
