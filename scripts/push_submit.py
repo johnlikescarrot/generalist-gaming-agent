@@ -3,6 +3,11 @@
 
 Runs inside GitHub Actions because the Arena sandbox cannot reach kaggle.com.
 
+SAFETY: this script must never delete a kernel it does not own. Kaggle's CLI resolves
+any `<owner>/<slug>` ref, so a list output that includes example rows from other users
+once caused deletions of strangers' kernels. Every deletion is now gated on an exact
+owner match with the authenticated account.
+
 Usage:
   python scripts/push_submit.py --notebook path/to/nb.ipynb --slug gga-v1 \
       --title "GGA v1" --submit --wait-min 120 --message "v1 baseline"
@@ -61,30 +66,43 @@ def whoami():
 
 
 def own_kernels(user):
-    """Refs of our kernels, newest run first (used to free GPU-session slots)."""
+    """Refs of OUR kernels only.
+
+    Kaggle's CLI resolves those refs for any owner, so a deletion loop driven by the
+    list output is destructive: a hard-coded guard keeps every ref that is not under
+    our own account out of reach of this function.
+    """
+    if not user:
+        return []
     rc, out = run(["kaggle", "kernels", "list", "--user", user, "--page-size", "100",
                    "--sort-by", "dateRun"], timeout=300)
-    refs = []
+    owned = []
     for line in out.splitlines():
         m = re.match(r"^(\S+/\S+)\s{2,}", line.strip())
-        if m and "/" in m.group(1):
-            refs.append(m.group(1))
-    return refs
+        if not m:
+            continue
+        ref = m.group(1)
+        # hard guard: never touch a kernel that is not ours
+        if ref.split("/", 1)[0] != user:
+            continue
+        owned.append(ref)
+    return owned
 
 
-def push_with_capacity_retry(work, result, budget_min=90):
-    """Kaggle allows 2 concurrent GPU sessions per account. Other sessions on this
-    account leave queued kernels behind, so retry, and after a grace period delete
-    our own stale QUEUED kernels to free a slot."""
+def push_with_capacity_retry(work, result, budget_min=90, user=""):
+    """Kaggle allows 2 concurrent GPU sessions per account, and `kaggle kernels push`
+    exits 0 even when the push is rejected. Retry the push; never delete anything
+    except a kernel that is verifiably ours and in a dead state."""
     started = time.time()
     attempts = 0
     while True:
         attempts += 1
         rc, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
-        # the CLI exits 0 even when the push is rejected: inspect the message
-        rejected = "Kernel push error" in out or "error" in out.lower().splitlines()[-1:]
+        rejected = "Kernel push error" in out
+        if rc != 0 and not out.strip():
+            rejected = True
         result.setdefault("push_attempts", []).append(
-            {"n": attempts, "rc": rc, "rejected": bool(rejected), "tail": out[-400:],
+            {"n": attempts, "rc": rc, "rejected": rejected, "tail": out[-400:],
              "t": time.strftime("%H:%M:%S")})
         Path("results").mkdir(exist_ok=True)
         (Path("results") / f"{result['slug']}-progress.json").write_text(
@@ -96,23 +114,15 @@ def push_with_capacity_retry(work, result, budget_min=90):
         if not blocked or (time.time() - started) / 60 > budget_min:
             return (rc if rc else 3), out
         waited = (time.time() - started) / 60
-        if waited > 4:      # free a slot from our own dead leftovers first
-            for ref in own_kernels(os.environ.get("KAGGLE_USERNAME", "")):
+        if waited > 4 and user:
+            # only our OWN kernels, and only ones that are already dead
+            for ref in own_kernels(user):
                 if ref == result["id"]:
                     continue
                 r2, st = run(["kaggle", "kernels", "status", ref], timeout=180)
                 if "ERROR" in st or "CANCEL" in st:
-                    log(f"deleting dead kernel to free a GPU slot: {ref}")
-                    run(["kaggle", "kernels", "delete", ref, "-y"], timeout=300)
-                    result.setdefault("deleted", []).append(ref)
-                    break
-        if waited > 25:     # then long-stalled queued kernels of this account
-            for ref in own_kernels(os.environ.get("KAGGLE_USERNAME", "")):
-                if ref == result["id"]:
-                    continue
-                r2, st = run(["kaggle", "kernels", "status", ref], timeout=180)
-                if "QUEUED" in st:
-                    log(f"deleting long-queued kernel to free a GPU slot: {ref}")
+                    assert ref.split("/", 1)[0] == user, f"refusing to delete foreign kernel {ref}"
+                    log(f"deleting our own dead kernel: {ref}")
                     run(["kaggle", "kernels", "delete", ref, "-y"], timeout=300)
                     result.setdefault("deleted", []).append(ref)
                     break
@@ -179,7 +189,7 @@ def main():
         (outdir / f"{args.slug}.json").write_text(json.dumps(result, indent=2))
         return 0
 
-    rc, out = push_with_capacity_retry(work, result)
+    rc, out = push_with_capacity_retry(work, result, user=username)
     result["push_rc"] = rc
     result["push_tail"] = out[-2500:]
     if rc != 0:
