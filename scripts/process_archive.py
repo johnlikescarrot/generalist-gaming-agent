@@ -139,7 +139,7 @@ def summarize(path: Path, ref: str | None = None, score: float | None = None) ->
             or ("agent.py" in code and "%%writefile" in code)
             or ("/kaggle/working/agent.py" in code and "write_text" in code)
         ),
-        "has_server": "GGAInferenceServer" in code and bool(re.search(r"server\.run\s*\(", code)),
+        "has_server": "GGAInferenceServer" in code and bool(re.search(r"\.run\s*\(", code)),
         "has_internet_install": bool(re.search(r"pip\s+install|https?://", code)),
         "credential_literal": bool(TOKEN_RE.search(code + markdown)),
         "markdown_excerpt": re.sub(r"\s+", " ", markdown)[:1800],
@@ -374,25 +374,23 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
     cells.insert(1, code_cell(SETUP_CELL))
 
     patched = 0
+    # Preferred layout: the complete agent source lives in a %%writefile cell.
     for cell in cells:
         if cell.get("cell_type") != "code":
             continue
         text = source(cell)
-        if "agent.py" in text and ("%%writefile" in text or "write_text" in text):
+        if "%%writefile" in text and "/kaggle/working/agent.py" in text:
             cell["source"] = (text.rstrip() + ACTION_GUARD).splitlines(keepends=True)
             patched += 1
     if patched == 0:
-        # Some notebooks build agent.py dynamically. Insert a final append cell
-        # immediately before the inference-server cell instead of changing policy.
+        # The top public notebook defines Agent in __main__, then writes
+        # ``from __main__ import Agent`` to agent.py in its final server cell.
+        # Wrap the in-memory class immediately before that cell; appending to
+        # the server cell would be too late because run() blocks.
         for index, cell in enumerate(cells):
-            if cell.get("cell_type") == "code" and "GGAInferenceServer" in source(cell):
-                append_cell = code_cell(
-                    "from pathlib import Path\n"
-                    "_agent_path = Path('/kaggle/working/agent.py')\n"
-                    "if _agent_path.exists():\n"
-                    "    _agent_path.write_text(_agent_path.read_text() + " + repr(ACTION_GUARD) + ")\n"
-                )
-                cells.insert(index, append_cell)
+            text = source(cell)
+            if cell.get("cell_type") == "code" and "GGAInferenceServer" in text and re.search(r"\.run\s*\(", text):
+                cells.insert(index, code_cell(ACTION_GUARD))
                 patched = 1
                 break
     if patched != 1:
@@ -456,7 +454,7 @@ def validate_candidate(output_dir: Path) -> None:
     notebook = read_json(notebook_path)
     code = code_of(notebook)
     metadata = read_json(output_dir / "kernel-metadata.json")
-    assert "GGAInferenceServer" in code and "server.run()" in code
+    assert "GGAInferenceServer" in code and re.search(r"\.run\s*\(", code)
     assert "agent.py" in code and ("%%writefile" in code or "write_text" in code)
     assert metadata.get("enable_internet") is False
     assert metadata.get("enable_gpu") is True

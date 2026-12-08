@@ -60,6 +60,26 @@ class ProcessArchiveTests(unittest.TestCase):
             self.assertFalse(selected[0].get("missing", False))
             self.assertEqual(unmatched, [])
 
+    def test_candidate_wraps_main_agent_before_blocking_server(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "flat.ipynb"
+            make_notebook(path, "owner/notebook")
+            notebook = json.loads(path.read_text())
+            notebook["cells"] = [
+                {"cell_type": "code", "source": ["class Agent:\n", "    def step(self, obs, tools):\n", "        return None\n"], "metadata": {}, "outputs": [], "execution_count": None},
+                {"cell_type": "code", "source": ["from kaggle_evaluation.gga.gga_inference_server import GGAInferenceServer\n", "Path('/kaggle/working/agent.py').write_text('from __main__ import Agent\\n')\n", "GGAInferenceServer().run()\n"], "metadata": {}, "outputs": [], "execution_count": None},
+            ]
+            write_json(path, notebook)
+            selected, _ = select_entries([path], [{"ref": "owner/notebook", "score": 0.429}])
+            output = root / "candidate"
+            build_candidate(selected, output)
+            validate_candidate(output)
+            result = json.loads((output / "gga-high-performance.ipynb").read_text())
+            server_index = next(i for i, cell in enumerate(result["cells"]) if cell["cell_type"] == "code" and "GGAInferenceServer().run()" in "".join(cell["source"]))
+            self.assertIn("_gga_v2_guard_action", "".join(result["cells"][server_index - 1]["source"]))
+            self.assertNotIn("_gga_v2_guard_action", "".join(result["cells"][server_index]["source"]))
+
     def test_candidate_preserves_policy_and_adds_guard(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
