@@ -1,157 +1,325 @@
 {
-  "generated_at": "2026-12-08T16:29:47Z",
+  "generated_at": "2026-12-08T16:35:00Z",
   "competition": "generalist-gaming-agent",
   "kaggle_user": "sonnguyen10",
   "entries": [
     {
-      "ref": "Ertu\u011frul \u00d6zer/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "ozertuu/gga-agent-0-429",
+      "errors": [],
       "title": "GGA Agent 0.429+",
       "rank": 1,
       "last_run_time": "2026-12-08 00:02:38.287000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/01_ozertuu_gga-agent-0-429/output/gga-agent-0-429.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 316104
     },
     {
-      "ref": "Pratham Jain/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "errors": [],
       "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
       "rank": 2,
       "last_run_time": "2026-12-05 05:11:03.110000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode/output/gga-0-415-thinking-coach-fast-actor-turn-mode.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 309858
     },
     {
-      "ref": "shoryakumar mishra/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "errors": [],
       "title": "GGA rebuild 0.399 credited (kindasomethin)",
       "rank": 3,
       "last_run_time": "2026-12-05 08:51:40.573000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/__pycache__/agent.cpython-313.pyc",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/agent.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__/o1_actions.cpython-313.pyc",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__/o1_agent.cpython-313.pyc",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__/o1_perception.cpython-313.pyc",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_actions.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_agent.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_perception.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_pickers.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/scripted_agent.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__init__.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__/__init__.cpython-313.pyc",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__/dispatch.cpython-313.pyc",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/asteroid_capitalist.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/blarglike.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/cavebots.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/dispatch.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/generic.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/off_line.py",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/submission.parquet",
+        "downloads/top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/gga-rebuild-0-399-credited-kindasomethin.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 493196
     },
     {
-      "ref": "dosjan nazirbayev/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "dosjannazirbayev/notebook47bfca4f36",
+      "errors": [],
       "title": "notebook47bfca4f36",
       "rank": 4,
       "last_run_time": "2026-12-06 04:13:46.760000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/__pycache__/agent.cpython-313.pyc",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/agent.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/first-controller-input.jpg",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/first-model-input.jpg",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/game-trace.json",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__/o1_actions.cpython-313.pyc",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__/o1_agent.cpython-313.pyc",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__/o1_perception.cpython-313.pyc",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_actions.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_agent.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_perception.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_pickers.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/scripted_agent.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/serve.log",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__init__.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__/__init__.cpython-313.pyc",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__/dispatch.cpython-313.pyc",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__/off_line.cpython-313.pyc",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/asteroid_capitalist.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/blarglike.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/cavebots.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/dispatch.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/generic.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/off_line.py",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/submission.parquet",
+        "downloads/top10/04_dosjannazirbayev_notebook47bfca4f36/output/notebook47bfca4f36.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 930720
     },
     {
-      "ref": "Igor Zharov/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+      "errors": [],
       "title": "Qwen, You Have 10 Minutes | GGA",
       "rank": 5,
       "last_run_time": "2026-12-08 13:14:49.957000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/__pycache__/agent.cpython-313.pyc",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/agent.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__/o1_actions.cpython-313.pyc",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__/o1_agent.cpython-313.pyc",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__/o1_perception.cpython-313.pyc",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_actions.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_agent.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_perception.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_pickers.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/scripted_agent.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/serve.log",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__init__.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__pycache__/__init__.cpython-313.pyc",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__pycache__/dispatch.cpython-313.pyc",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/asteroid_capitalist.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/blarglike.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/cavebots.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/dispatch.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/generic.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/off_line.py",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/submission.parquet",
+        "downloads/top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/qwen-you-have-10-minutes-gga.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 479489
     },
     {
-      "ref": "Pratham Jain/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "errors": [],
       "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
       "rank": 6,
       "last_run_time": "2026-12-02 16:48:11.747000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/__pycache__/agent.cpython-313.pyc",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/agent.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/__pycache__/o1_actions.cpython-313.pyc",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/__pycache__/o1_agent.cpython-313.pyc",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/__pycache__/o1_perception.cpython-313.pyc",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_actions.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_agent.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_perception.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_pickers.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/scripted_agent.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__init__.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__pycache__/__init__.cpython-313.pyc",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__pycache__/dispatch.cpython-313.pyc",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/asteroid_capitalist.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/blarglike.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/cavebots.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/dispatch.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/generic.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/off_line.py",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/submission.parquet",
+        "downloads/top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/gga-0-388-stateful-thinking-coach-fast-actor.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 489788
     },
     {
-      "ref": "goodpjw2008/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "errors": [],
       "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
       "rank": 7,
       "last_run_time": "2026-12-08 13:22:03.887000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/__pycache__/agent.cpython-313.pyc",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/agent.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_actions.cpython-313.pyc",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_agent.cpython-313.pyc",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_perception.cpython-313.pyc",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_actions.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_agent.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_perception.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_pickers.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/scripted_agent.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__init__.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__/__init__.cpython-313.pyc",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__/dispatch.cpython-313.pyc",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/asteroid_capitalist.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/blarglike.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/cavebots.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/dispatch.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/generic.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/off_line.py",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/submission.parquet",
+        "downloads/top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 770533
     },
     {
-      "ref": "Ertu\u011frul \u00d6zer/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "ozertuu/gga-sglang-cache-builder",
+      "errors": [],
       "title": "GGA SGLang Cache Builder",
       "rank": 8,
       "last_run_time": "2026-12-08 12:46:57.797000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [],
+      "output_status": "",
       "skipped": [],
-      "bytes": 0
+      "bytes": 323093
     },
     {
-      "ref": "Areeb Ali/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "errors": [],
       "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
       "rank": 9,
       "last_run_time": "2026-12-08 16:29:15.990000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/.virtual_documents/__notebook_source__.ipynb",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/__pycache__/agent.cpython-313.pyc",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/agent.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/__pycache__/o1_actions.cpython-313.pyc",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/__pycache__/o1_agent.cpython-313.pyc",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/__pycache__/o1_perception.cpython-313.pyc",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_actions.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_agent.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_perception.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_pickers.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/scripted_agent.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/serve.log",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__init__.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__pycache__/__init__.cpython-313.pyc",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__pycache__/dispatch.cpython-313.pyc",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/asteroid_capitalist.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/blarglike.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/cavebots.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/dispatch.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/generic.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/off_line.py",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/submission.parquet",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/v51_matched_scores.json",
+        "downloads/top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/gga-0-387-when-should-an-agent-ignore-its-coach.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 1242170
     },
     {
-      "ref": "\u5976\u9f99/",
-      "errors": [
-        "pull: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "output: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'",
-        "logs: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'"
-      ],
+      "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "errors": [],
       "title": "GGA Agent | Qwen actor and background coach",
       "rank": 10,
       "last_run_time": "2026-12-08 14:04:43.380000",
       "version": 0,
       "kind": "top10",
+      "source": true,
+      "output_files": [
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/000-campaign-proof.json",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/__pycache__/agent.cpython-313.pyc",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/agent.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__/o1_actions.cpython-313.pyc",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__/o1_agent.cpython-313.pyc",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__/o1_perception.cpython-313.pyc",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_actions.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_agent.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_perception.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_pickers.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/scripted_agent.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/serve.log",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__init__.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__/__init__.cpython-313.pyc",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__/dispatch.cpython-313.pyc",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/asteroid_capitalist.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/blarglike.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/cavebots.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/dispatch.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/generic.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/off_line.py",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/submission.parquet",
+        "downloads/top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/gga-agent-qwen-actor-and-background-coach.log"
+      ],
+      "output_status": "",
+      "logs": true,
       "skipped": [],
-      "bytes": 0
+      "bytes": 533484
     },
     {
       "ref": "martynaplomecka/gga-starter-drex-max-decision-model",
@@ -3277,106 +3445,106 @@
     },
     "kernels_listed": [
       {
-        "ref": "Ertu\u011frul \u00d6zer/",
+        "ref": "ozertuu/gga-agent-0-429",
         "title": "GGA Agent 0.429+",
         "version": 0
       },
       {
-        "ref": "Pratham Jain/",
+        "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
         "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
         "version": 0
       },
       {
-        "ref": "shoryakumar mishra/",
+        "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
         "title": "GGA rebuild 0.399 credited (kindasomethin)",
         "version": 0
       },
       {
-        "ref": "dosjan nazirbayev/",
+        "ref": "dosjannazirbayev/notebook47bfca4f36",
         "title": "notebook47bfca4f36",
         "version": 0
       },
       {
-        "ref": "Igor Zharov/",
+        "ref": "flexonafft/qwen-you-have-10-minutes-gga",
         "title": "Qwen, You Have 10 Minutes | GGA",
         "version": 0
       },
       {
-        "ref": "Pratham Jain/",
+        "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
         "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
         "version": 0
       },
       {
-        "ref": "goodpjw2008/",
+        "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
         "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
         "version": 0
       },
       {
-        "ref": "Ertu\u011frul \u00d6zer/",
+        "ref": "ozertuu/gga-sglang-cache-builder",
         "title": "GGA SGLang Cache Builder",
         "version": 0
       },
       {
-        "ref": "Areeb Ali/",
+        "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
         "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
         "version": 0
       },
       {
-        "ref": "\u5976\u9f99/",
+        "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
         "title": "GGA Agent | Qwen actor and background coach",
         "version": 0
       },
       {
-        "ref": "\u0414\u0432\u043e\u0440\u043a\u0438\u043d \u0415\u0432\u0433\u0435\u043d\u0438\u0439 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u0438\u0447/",
+        "ref": "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local",
         "title": "GGA | Glitched 15: 3\u219215 | Terraform: 0\u21920.831 Local",
         "version": 0
       },
       {
-        "ref": "Salem Ali/",
+        "ref": "salemali7/gga-v7-hud-3min-video-check-the-output",
         "title": "GGA v7 HUD 3min video check the output",
         "version": 0
       },
       {
-        "ref": "Dariush Afshar/",
+        "ref": "dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob",
         "title": "GGA 0.371 / 0.344 | Coach + Actor, one-line knob",
         "version": 0
       },
       {
-        "ref": "Gaurav Vyas/",
+        "ref": "ctogaurav/gga-v39-fresh-stall",
         "title": "GGA v39 fresh stall",
         "version": 0
       },
       {
-        "ref": "Salem Ali/",
+        "ref": "salemali7/gga-0-399-v7-hud-game-video-files",
         "title": "GGA 0.399 v7 HUD GAME Video files",
         "version": 0
       },
       {
-        "ref": "Asterios Panoras/",
+        "ref": "asteriospanoras/gga-best-public-agents-explained-in-pictures",
         "title": "GGA | Best public agents, Explained in Pictures",
         "version": 0
       },
       {
-        "ref": "alex chilton/",
+        "ref": "alexchilton/gga-0-369-failure-notes-two-frames-measured",
         "title": "GGA 0.369 | Failure Notes + Two Frames: Measured",
         "version": 0
       },
       {
-        "ref": "Kydyrbek Kozykorpesh/",
+        "ref": "kozykappa/gga-lb-0-360",
         "title": "GGA LB[0.360]",
         "version": 0
       },
       {
-        "ref": "Tong Hui Kang/",
+        "ref": "huikang/gga-public-solver",
         "title": "GGA Public Solver",
         "version": 0
       },
       {
-        "ref": "Krizs\u00f3 Gergely/",
+        "ref": "lucifer19/black-cat-reflex-gga-baseline-agent",
         "title": "\ud83d\udc08\u200d\u2b1b Black Cat Reflex | GGA Baseline Agent",
         "version": 0
       }
     ]
   },
-  "bytes_total": 15169921
+  "bytes_total": 21158491
 }
