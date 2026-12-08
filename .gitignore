@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+top10/
+out/tmp/
+entries/**/output/*.mp4
+.ipynb_checkpoints/
+artifacts/top10/
