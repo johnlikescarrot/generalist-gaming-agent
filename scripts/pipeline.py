@@ -170,6 +170,11 @@ def main() -> int:
         if final != "complete":
             print("not submitting:", ref, "version", version, final, flush=True)
             continue
+        wrong_kernel = ("does not match" in out or "file not found" in out.lower()
+                        or "not found" in out.lower())
+        if kernel.get("submit") and wrong_kernel:
+            print("kernel produced no submission.parquet (needs a competition rerun); not submitting", flush=True)
+            continue
         if kernel.get("submit"):
             rc, out = kg(["kaggle", "competitions", "submit", "-c", "generalist-gaming-agent",
                           "-k", ref, "-v", str(version), "-f", "submission.parquet",
