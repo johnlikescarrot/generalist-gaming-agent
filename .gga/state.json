@@ -735,6 +735,37 @@
         "version": 1,
         "out": "400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/submissions/submit-notebook/generalist-gaming-agent"
       }
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T22:26:03Z",
+      "message": "APEX v1 (0.429 reference stack + knob overlay)",
+      "events": [
+        {
+          "t": "2026-12-08T22:26:05Z",
+          "event": "push",
+          "rc": 0,
+          "out": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-apex"
+        },
+        {
+          "t": "2026-12-08T22:28:06Z",
+          "event": "status",
+          "status": "running"
+        },
+        {
+          "t": "2026-12-08T22:30:06Z",
+          "event": "status",
+          "status": "running"
+        },
+        {
+          "t": "2026-12-08T22:32:06Z",
+          "event": "status",
+          "status": "error"
+        }
+      ],
+      "version": 2,
+      "final_status": "error"
     }
   ]
 }
