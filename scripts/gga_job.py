@@ -492,14 +492,14 @@ def _kernel_status(ref, timeout=120):
     return out
 
 
-def wait_for_kernel(ref, max_minutes=60, poll_s=60):
+def wait_for_kernel(ref, max_minutes=60, poll_s=120):
     """Poll `kernels status` until the latest version finishes. Returns the final status text."""
     import time as _t
 
     deadline = _t.time() + max_minutes * 60
     last = ""
     while _t.time() < deadline:
-        txt = _kernel_status(ref)
+        txt = kernel_state(ref) or _kernel_status(ref)
         low = txt.lower()
         last = txt
         log(f"status: {txt.strip()[-300:]}")
@@ -518,8 +518,8 @@ def mode_push(args):
     p.add_argument("--version", default=None)
     p.add_argument("--message", default="gga agent")
     p.add_argument("--no-run", dest="run", action="store_false", default=True)
-    p.add_argument("--push-retries", type=int, default=30)
-    p.add_argument("--retry-wait", type=int, default=240)
+    p.add_argument("--push-retries", type=int, default=6)
+    p.add_argument("--retry-wait", type=int, default=150)
     ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
 
     d = ROOT / ns.dir
