@@ -66,6 +66,16 @@ def kaggle_cli_ready() -> str:
     return "\n".join(notes)
 
 
+def ensure_cli() -> str:
+    """Make sure the kaggle CLI imports (2.2.5 needs `six` for models.upload_file)."""
+    probe = sh("kaggle --version")
+    if probe.returncode == 0:
+        return probe.stdout.strip()
+    sh("python -m pip install -q six kaggle==2.2.5")
+    probe = sh("kaggle --version")
+    return f"{probe.stdout.strip()} {probe.stderr.strip()[:300]}"
+
+
 def main() -> int:
     REPORTS.mkdir(parents=True, exist_ok=True)
     try:
@@ -81,10 +91,12 @@ def main() -> int:
             lines.append("## environment")
             lines.append(sh("python -V; pip list 2>/dev/null | head -40").stdout)
             lines.append("## kaggle auth")
+            lines.append(ensure_cli())
             lines.append(kaggle_cli_ready())
             lines.append("## competition data mount")
             lines.append(sh("ls -la /kaggle/input 2>&1 | head; ls -la /kaggle 2>&1 | head").stdout)
         elif op == "collect":
+            lines.append("## cli\n" + ensure_cli())
             res = sh("python scripts/kaggle_collect.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN},
                      cwd=str(ROOT))
             lines.append("## stdout\n" + res.stdout[-8000:])
