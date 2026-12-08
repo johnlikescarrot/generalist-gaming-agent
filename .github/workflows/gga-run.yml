@@ -56,18 +56,26 @@ jobs:
         if: env.REQ_ID != '' && env.MODE != 'shell'
         run: |
           set -u
-          python -c "import os;print('token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
-          python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+          mkdir -p artifacts
+          LOG="artifacts/${REQ_ID}.log"
+          {
+            pwd; python -c "import os;print('token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
+            python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+            echo '--- tree ---'; ls -la; du -sh out entries research reports top10 submissions 2>&1
+            find out entries research reports -maxdepth 2 -type f 2>/dev/null | head -100
+          } 2>&1 | tee "$LOG"
       - name: Run script
         if: env.REQ_ID != '' && env.SCRIPT != ''
         run: |
           set -u
-          python "$SCRIPT" $ARGS || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+          mkdir -p artifacts
+          python "$SCRIPT" $ARGS 2>&1 | tee -a "artifacts/${REQ_ID}.log" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
       - name: Run shell
         if: env.REQ_ID != '' && env.SHELL_CMD != ''
         run: |
           set -u
-          bash -c "$SHELL_CMD" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+          mkdir -p artifacts
+          bash -c "$SHELL_CMD" 2>&1 | tee -a "artifacts/${REQ_ID}.log" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         if: always() && env.REQ_ID != ''
         with:
