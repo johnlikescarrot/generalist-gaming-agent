@@ -87,11 +87,40 @@ def create_code_submission(competition: str, owner: str, slug: str, version: int
         "kernelVersion": int(version),
         "submissionDescription": message,
     }
-    return request(f"{LEGACY_BASE}/competitions/submissions/submit/code", body=body, timeout=120)
+    return request(f"{LEGACY_BASE}/competitions/submissions/submit-notebook/{competition}",
+                   body=body, timeout=120)
 
 
 def list_submissions(competition: str, page_size: int = 50) -> list[dict]:
-    out = request(f"{LEGACY_BASE}/competitions/submissions/list/{competition}?pageSize={page_size}", timeout=60)
+    """The service wraps the list in {"submissions": [...]} on recent builds."""
+    out = request(f"{LEGACY_BASE}/competitions/submissions/list/{competition}?pageSize={page_size}",
+                  timeout=60, tries=2)
+    if isinstance(out, dict):
+        for key in ("submissions", "items", "data"):
+            if isinstance(out.get(key), list):
+                return out[key]
+        return []
+    return out if isinstance(out, list) else []
+
+
+def list_data_files(competition: str) -> list[dict]:
+    out = request(f"{LEGACY_BASE}/competitions/data/list/{competition}", timeout=60)
+    if isinstance(out, dict):
+        for key in ("files", "datasetFiles", "items"):
+            if isinstance(out.get(key), list):
+                return out[key]
+        return []
+    return out if isinstance(out, list) else []
+
+
+def leaderboard_view(competition: str, group: str = "all", page_size: int = 20) -> list[dict]:
+    q = urllib.parse.urlencode({"group": group, "pageSize": page_size})
+    out = request(f"{LEGACY_BASE}/competitions/{competition}/leaderboard/view?{q}", timeout=60)
+    if isinstance(out, dict):
+        for key in ("submissions", "entries", "rows"):
+            if isinstance(out.get(key), list):
+                return out[key]
+        return [out]
     return out if isinstance(out, list) else []
 
 

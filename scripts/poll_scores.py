@@ -23,7 +23,11 @@ def main() -> int:
         (OUT / "POLL.txt").write_text(f"{datetime.now(timezone.utc).isoformat()}\nERROR {exc!r}\n")
         return 1
     rows = [{
-        "ref": s.get("ref") or f"{s.get('submittedBy', '?')}/{s.get('kernelSlug', '?')}",
+        "ref": s.get("ref") or s.get("kernelRef") or
+               f"{s.get('submittedBy') or s.get('submittedByName') or s.get('kernelOwner') or '?'}/"
+               f"{s.get('kernelSlug') or '?'}",
+        "id": s.get("ref") if isinstance(s.get("ref"), int) else s.get("id"),
+        "error": (s.get("errorDescription") or "")[:160],
         "version": s.get("kernelVersion"),
         "date": s.get("date"),
         "status": s.get("status"),
@@ -45,8 +49,9 @@ def main() -> int:
              "| # | public | private | status | notebook | version | submitted | note |",
              "|---:|---:|---:|---|---|---:|---|---|"]
     for i, r in enumerate(rows, 1):
+        note = r["description"] or r["error"] or ""
         lines.append(f"| {i} | {r['public'] or '—'} | {r['private'] or '—'} | {r['status']} | `{r['ref']}` | "
-                     f"{r['version']} | {r['date']} | {r['description']} |")
+                     f"{r['version']} | {r['date']} | {note} |")
     if not rows:
         lines.append("| – | – | – | – | no submissions yet | – | – | – |")
     (OUT / "SCORES.md").write_text("\n".join(lines) + "\n")

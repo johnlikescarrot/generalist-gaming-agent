@@ -154,6 +154,9 @@ def main() -> int:
                      cwd=str(ROOT))
             lines.append(res.stdout + res.stderr)
             lines.append(f"## rc={res.returncode}")
+        elif op == "rest_probe":
+            lines.append("## rest probe\n" + sh("python -u scripts/rest_probe.py",
+                                                env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}).stdout)
         elif op == "shell":
             env = os.environ.copy()
             env["KAGGLE_API_TOKEN"] = TOKEN
