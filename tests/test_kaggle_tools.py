@@ -1,0 +1,73 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(module)
+    return module
+
+
+collector = load_module("collect_top10", ROOT / "tools" / "collect_top10.py")
+analyzer = load_module("analyze_top10", ROOT / "tools" / "analyze_top10.py")
+
+
+class CollectionHelpersTest(unittest.TestCase):
+    def test_parse_json_with_pagination_prefix(self):
+        text = 'Next Page Token = abc123\n[{"ref":"owner/entry","title":"Top"}]'
+        rows = collector.parse_kernel_list(text)
+        self.assertEqual(rows[0]["ref"], "owner/entry")
+        self.assertEqual(rows[0]["title"], "Top")
+
+    def test_parse_kernel_object_envelope(self):
+        text = json.dumps({"kernels": [{"ref": "https://www.kaggle.com/code/a/b"}]})
+        rows = collector.parse_kernel_list(text)
+        self.assertEqual(rows[0]["ref"], "a/b")
+
+    def test_reject_path_traversal(self):
+        with self.assertRaises(ValueError):
+            collector.canonical_kernel_ref("owner/../../secret")
+        self.assertNotIn("/", collector.safe_component("../../unsafe/path"))
+
+    def test_list_ignores_rows_without_usable_ref(self):
+        rows = collector.parse_kernel_list('[{"title":"bad"},{"ref":"author/good"}]')
+        self.assertEqual([row["ref"] for row in rows], ["author/good"])
+
+
+class StaticAnalysisTest(unittest.TestCase):
+    def test_notebook_imports_are_read_without_execution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry_dir = root / "entry"
+            source = entry_dir / "source"
+            source.mkdir(parents=True)
+            notebook = {
+                "cells": [
+                    {"cell_type": "markdown", "source": ["do not execute"]},
+                    {"cell_type": "code", "source": ["import numpy as np\n", "from PIL import Image\n"]},
+                ]
+            }
+            (source / "agent.ipynb").write_text(json.dumps(notebook), encoding="utf-8")
+            entry = {"rank": 1, "ref": "owner/entry", "directory": "entry", "source_download": {"ok": True}}
+            result = analyzer.analyze_entry(root, entry)
+            self.assertEqual(result["imports"], {"PIL": 1, "numpy": 1})
+            self.assertEqual(result["source_download_ok"], True)
+            self.assertEqual(result["files"][0]["extension"], ".ipynb")
+
+    def test_term_counts_are_static_and_case_insensitive(self):
+        code = "# Image frame; keyboard action;\nstate = observation"
+        counts = {category: sum(code.lower().count(term) for term in terms) for category, terms in analyzer.TERMS.items()}
+        self.assertGreater(counts["vision"], 0)
+        self.assertGreater(counts["control"], 0)
+        self.assertGreater(counts["state"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

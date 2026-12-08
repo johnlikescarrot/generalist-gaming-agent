@@ -1,0 +1,7 @@
+# Kaggle data and research downloads are preserved as Actions artifacts, not Git history.
+artifacts/
+data/
+.kaggle/
+__pycache__/
+*.py[cod]
+.pytest_cache/
