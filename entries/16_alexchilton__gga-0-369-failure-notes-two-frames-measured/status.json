@@ -1,0 +1,13 @@
+{
+  "ref": "alexchilton/gga-0-369-failure-notes-two-frames-measured",
+  "rank": 16,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 4778
+  },
+  "files": [
+    "gga-0-369-failure-notes-two-frames-measured.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v2",
+  "rank": 47,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 12817
+  },
+  "files": [
+    "hybrid-gemma-4-31b-public-solvers-v2.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

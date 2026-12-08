@@ -1,0 +1,13 @@
+{
+  "ref": "ctogaurav/gga-v14-score",
+  "rank": 46,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9643
+  },
+  "files": [
+    "gga-v14-score.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

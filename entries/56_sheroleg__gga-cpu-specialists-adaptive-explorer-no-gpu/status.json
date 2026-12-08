@@ -1,0 +1,13 @@
+{
+  "ref": "sheroleg/gga-cpu-specialists-adaptive-explorer-no-gpu",
+  "rank": 56,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 3850
+  },
+  "files": [
+    "gga-cpu-specialists-adaptive-explorer-no-gpu.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

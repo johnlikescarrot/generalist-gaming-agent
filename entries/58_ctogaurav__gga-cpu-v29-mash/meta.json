@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-cpu-v29-mash",
+  "title": "Gga Cpu V29 Mash",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 2,
+  "version": 0,
+  "last_run": "2026-12-01 14:20:43.270000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 58
+}

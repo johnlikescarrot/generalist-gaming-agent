@@ -1,0 +1,20 @@
+{
+  "ref": "orel1986/gga-0339-fork",
+  "title": "gga 0339 fork",
+  "author": "ML_Orlov_Dmitry",
+  "slug": "",
+  "votes": 3,
+  "version": 0,
+  "last_run": "2026-11-26 16:20:02.567000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 38
+}

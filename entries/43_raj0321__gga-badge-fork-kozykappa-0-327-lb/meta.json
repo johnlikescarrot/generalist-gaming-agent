@@ -1,0 +1,20 @@
+{
+  "ref": "raj0321/gga-badge-fork-kozykappa-0-327-lb",
+  "title": "GGA badge fork Kozykappa 0.327 LB",
+  "author": "Raj Ravi",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-11-27 22:08:46.443000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 43
+}

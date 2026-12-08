@@ -4,7 +4,7 @@
 |---:|---|---:|---:|---|---|---|
 | 1 | `ozertuu/gga-agent-0-429` | 177 | 0 | False | False |  |
 | 2 | `kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode` | 84 | 0 | False | False |  |
-| 3 | `shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin` | 12 | 0 | False | False |  |
+| 3 | `shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin` | 13 | 0 | False | False |  |
 | 4 | `dosjannazirbayev/notebook47bfca4f36` | 28 | 0 | False | False |  |
 | 5 | `flexonafft/qwen-you-have-10-minutes-gga` | 70 | 0 | False | False |  |
 | 6 | `kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor` | 140 | 0 | False | False |  |
@@ -91,14 +91,14 @@
 | 87 | `maduakoprince/gga-starter-gemma-4-31b-on-transformers-30353c` | 0 | 0 | False | False |  |
 | 88 | `martynaplomecka/gga-starter-gemma-4-31b-on-transformers` | 459 | 0 | False | False |  |
 | 89 | `orel1986/gga-fork-0202` | 0 | 0 | False | False |  |
-| 90 | `nabinpatra/gga-agent-action-memory-loop-breaking` | 0 | 0 | False | False |  |
-| 91 | `abh001/gga-gemma-4-visual-baseline` | 0 | 0 | False | False |  |
-| 92 | `mizeroluckygall/gga-planner-actor-that-never-stops-to-think` | 1 | 0 | False | False |  |
-| 93 | `denpugovkin/gga-goal-aware-planner-and-learned-probes` | 0 | 0 | False | False |  |
-| 94 | `scarttish/gga-hybrid-public-warmstart-v3` | 0 | 0 | False | False |  |
-| 95 | `abh001/gga-drex-feedback-baseline` | 0 | 0 | False | False |  |
-| 96 | `avazaku/drex-max-with-adaptive-controls-and-stall-recovery` | 5 | 0 | False | False |  |
-| 97 | `arsen123/browser-game-agent-drex-actions-sustained-fire` | 3 | 0 | False | False |  |
-| 98 | `martynaplomecka/gga-starter-drex-max-decision-model` | 384 | 0 | False | False |  |
-| 99 | `swx7ppj/gga-drex-baseline` | 0 | 0 | False | False |  |
-| 100 | `astax7890/gga-drex-max` | 1 | 0 | False | False |  |
+| 90 | `dngphmtriu/gga-duong-s-journey` | 0 | 0 | False | False |  |
+| 91 | `nabinpatra/gga-agent-action-memory-loop-breaking` | 0 | 0 | False | False |  |
+| 92 | `abh001/gga-gemma-4-visual-baseline` | 0 | 0 | False | False |  |
+| 93 | `mizeroluckygall/gga-planner-actor-that-never-stops-to-think` | 1 | 0 | False | False |  |
+| 94 | `denpugovkin/gga-goal-aware-planner-and-learned-probes` | 0 | 0 | False | False |  |
+| 95 | `scarttish/gga-hybrid-public-warmstart-v3` | 0 | 0 | False | False |  |
+| 96 | `abh001/gga-drex-feedback-baseline` | 0 | 0 | False | False |  |
+| 97 | `avazaku/drex-max-with-adaptive-controls-and-stall-recovery` | 5 | 0 | False | False |  |
+| 98 | `arsen123/browser-game-agent-drex-actions-sustained-fire` | 3 | 0 | False | False |  |
+| 99 | `martynaplomecka/gga-starter-drex-max-decision-model` | 384 | 0 | False | False |  |
+| 100 | `swx7ppj/gga-drex-baseline` | 0 | 0 | False | False |  |

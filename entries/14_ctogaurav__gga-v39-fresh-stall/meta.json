@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-v39-fresh-stall",
+  "title": "GGA v39 fresh stall",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 0,
+  "version": 0,
+  "last_run": "2026-12-05 02:53:06.780000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 14
+}

@@ -1,0 +1,20 @@
+{
+  "ref": "nihilisticneuralnet/gga-qwen3-8-flash-next-agent",
+  "title": "GGA: Qwen3.8 Flash Next agent",
+  "author": "parthenos",
+  "slug": "",
+  "votes": 65,
+  "version": 0,
+  "last_run": "2026-12-02 23:22:38.280000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 24
+}

@@ -1,0 +1,13 @@
+{
+  "ref": "emreobanmm/gga-qwen-v360q",
+  "rank": 30,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 10020
+  },
+  "files": [
+    "gga-qwen-v360q.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "ref": "orel1986/gga-autopilot-fork",
+  "rank": 42,
+  "steps": {
+    "code_rc": 0,
+    "log_chars": 9693
+  },
+  "files": [
+    "gga-autopilot-fork.ipynb",
+    "kernel-metadata.json",
+    "meta.json"
+  ]
+}

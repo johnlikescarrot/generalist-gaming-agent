@@ -2,8 +2,7 @@
   "ref": "flexonafft/qwen-you-have-10-minutes-gga",
   "rank": 5,
   "steps": {
-    "code_rc": 0,
-    "output_files": []
+    "code_rc": "already"
   },
   "files": [
     "kernel-metadata.json",

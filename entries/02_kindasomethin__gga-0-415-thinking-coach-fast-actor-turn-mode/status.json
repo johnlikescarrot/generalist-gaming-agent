@@ -2,13 +2,7 @@
   "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
   "rank": 2,
   "steps": {
-    "code_rc": "already",
-    "output_files": [
-      {
-        "file": "output/gga-0-415-thinking-coach-fast-actor-turn-mode.log",
-        "mb": 0.002
-      }
-    ]
+    "code_rc": "already"
   },
   "files": [
     "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",

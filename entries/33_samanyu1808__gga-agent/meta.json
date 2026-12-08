@@ -1,0 +1,20 @@
+{
+  "ref": "samanyu1808/gga-agent",
+  "title": "gga agent",
+  "author": "samanyu1808",
+  "slug": "",
+  "votes": 4,
+  "version": 0,
+  "last_run": "2026-11-27 15:08:35.730000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 33
+}

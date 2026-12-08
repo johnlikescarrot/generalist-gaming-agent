@@ -1,0 +1,20 @@
+{
+  "ref": "ctogaurav/gga-v8-controller-reflex14",
+  "title": "GGA v8 controller reflex14",
+  "author": "Gaurav Vyas",
+  "slug": "",
+  "votes": 1,
+  "version": 0,
+  "last_run": "2026-11-28 09:47:37.530000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": "",
+  "source": "api",
+  "rank": 53
+}
