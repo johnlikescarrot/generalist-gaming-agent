@@ -61,10 +61,13 @@ PROBES = (
 )
 
 OPENER_STEPS = 14      # probes spent per attempt at the very start of a game
-RESTART_STEPS = 8      # probes spent on a later freeze (death / level clear / pause)
-STILL_TO_ACT = 2       # identical frames in a row before the guard takes over
-MAX_ATTEMPTS = 7       # freeze episodes handled per game (safety valve)
+RESTART_STEPS = 3      # probes spent on a later freeze (death / level clear / pause)
+START_WINDOW_S = 40.0  # the full probe list is only used in this early window of a game
+STILL_TO_ACT = 2       # identical frames in a row before the guard takes over early on
+STILL_LATE = 12        # ... a later freeze has to last this long (~2.4 s) to count
+MAX_ATTEMPTS = 6       # freeze episodes handled per game (safety valve)
 MOVE_STEPS = 4         # consecutive changed frames that count as "the game is running"
+RESTART_KEYS = ("Enter", "Space", "click")   # only the classic restart inputs, late in a game
 
 
 def _hash(obs):
@@ -99,6 +102,13 @@ class OpenerGuard:
         self.started = False
         self.spent = 0
 
+    def _restart_action(self, obs, i):
+        """Late-game freeze: only the classic restart inputs, so a turn-based game is not disturbed."""
+        kind = RESTART_KEYS[i % len(RESTART_KEYS)]
+        if kind == "click":
+            return self._action(obs, "click", {"fx": 0.5, "fy": 0.5})
+        return self._action(obs, "press_key", {"key": kind})
+
     def _action(self, obs, kind, spec):
         w = int(obs.info.get("width") or 1280)
         h = int(obs.info.get("height") or 720)
@@ -127,20 +137,28 @@ class OpenerGuard:
             self.budget = 0
 
         if self.budget <= 0:
-            if self.still < STILL_TO_ACT or self.attempts >= MAX_ATTEMPTS:
+            elapsed = float(getattr(obs, "elapsed_s", 0.0) or 0.0)
+            early = (not self.started) or elapsed < START_WINDOW_S
+            need = STILL_TO_ACT if early else STILL_LATE
+            if self.still < need or self.attempts >= MAX_ATTEMPTS:
                 return None
             self.attempts += 1
-            self.budget = OPENER_STEPS if not self.started else RESTART_STEPS
+            self.budget = OPENER_STEPS if early else RESTART_STEPS
             self.probe_i = 0
+            self._early = early
             print(f"opener: freeze #{self.attempts} (still={self.still}), {self.budget} probes",
                   flush=True)
 
-        kind, spec = PROBES[self.probe_i % len(PROBES)]
-        self.probe_i += 1
         self.budget -= 1
         self.spent += 1
         try:
-            return self._action(obs, kind, spec)
+            if getattr(self, "_early", True):
+                kind, spec = PROBES[self.probe_i % len(PROBES)]
+                self.probe_i += 1
+                return self._action(obs, kind, spec)
+            act = self._restart_action(obs, self.probe_i)
+            self.probe_i += 1
+            return act
         except Exception:
             return Action("skip", {})
 
