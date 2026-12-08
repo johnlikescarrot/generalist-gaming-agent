@@ -1,0 +1,39 @@
+{
+ "ref": "ozertuu/gga-agent-0-429",
+ "version": 22,
+ "message": "hpa n3",
+ "payload": {
+  "competitionName": "generalist-gaming-agent",
+  "kernelOwner": "ozertuu",
+  "kernelSlug": "gga-agent-0-429",
+  "kernelVersion": 22,
+  "submissionDescription": "hpa n3",
+  "fileName": "submission.parquet"
+ },
+ "status": 400,
+ "body": "{\"error\":{\"code\":400,\"message\":\"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring. Did not find provided Notebook Output File.\",\"status\":\"FAILED_PRECONDITION\"}}",
+ "submissions": [
+  {
+   "ref": 59556479,
+   "totalBytes": 0,
+   "date": "2026-12-08T16:35:18.197Z",
+   "description": "s10 v2: opener/restart guard + proven 0.429 stack",
+   "fileName": "submission.parquet",
+   "submittedBy": "sonnguyen10",
+   "submittedByRef": "sonnguyen10",
+   "teamName": "S\u01a1n Nguy\u1ec5n",
+   "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166"
+  },
+  {
+   "ref": 59555397,
+   "totalBytes": 0,
+   "date": "2026-12-08T16:11:14.737Z",
+   "description": "probe: can we submit a public kernel",
+   "fileName": "submission.parquet",
+   "submittedBy": "sonnguyen10",
+   "submittedByRef": "sonnguyen10",
+   "teamName": "S\u01a1n Nguy\u1ec5n",
+   "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190"
+  }
+ ]
+}

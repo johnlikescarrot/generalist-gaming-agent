@@ -1,17 +1,10 @@
-submitting ozertuu/gga-agent-0-429 v22: hpa: top public stack v22 (0.429)
+submitting ozertuu/gga-agent-0-429 v22: hpa n3
   [400] competitions.CompetitionApiService/CreateCodeSubmission {"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring. Did not find provided Notebook Output File.","status":"FAILED_PRECONDITION"}}
-status 400
-{"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring. Did not find provided Notebook Output File.","status":"FAILED_PRECONDITION"}}
+status 400 {"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring. Did not find provided Notebook Output File.","status":"FAILED_PRECONDITION"}}
 
 2 submissions on this team:
-Traceback (most recent call last):
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/submit_public.py", line 123, in <module>
-    raise SystemExit(main())
-                     ^^^^^^
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/submit_public.py", line 112, in main
-    print(f"  {s.get('ref')} {s.get('date')} {s.get('status'):10s} "
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: unsupported format string passed to NoneType.__format__
+   59556479 2026-12-08T16:35:18.197Z None public= None /code/ozertuu/gga-agent-0-429?scriptVersionId=374126166
+   59555397 2026-12-08T16:11:14.737Z None public= None /code/ozertuu/gga-agent-0-429?scriptVersionId=378721190
 exit=1
 Authentication required to call the Kaggle API.
 
