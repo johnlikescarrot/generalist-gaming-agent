@@ -1,0 +1,2902 @@
+[
+ {
+  "path": "__init__.py",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf",
+  "mb": 0.034
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/app.js",
+  "mb": 1.371
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg",
+  "mb": 0.016
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg",
+  "mb": 0.007
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg",
+  "mb": 0.015
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg",
+  "mb": 0.008
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg",
+  "mb": 0.01
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg",
+  "mb": 0.078
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg",
+  "mb": 1.731
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png",
+  "mb": 0.003
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png",
+  "mb": 0.003
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/explosion.json",
+  "mb": 0.002
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/explosion.png",
+  "mb": 0.004
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/meteors.json",
+  "mb": 0.003
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/meteors.png",
+  "mb": 0.01
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/ships.json",
+  "mb": 0.002
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/ships.png",
+  "mb": 0.015
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/speaker-off.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/speaker.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/index.html",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Action/asteroid-capitalist/web_build/dist/vendors.js",
+  "mb": 1.358
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/Blarglike.js",
+  "mb": 2.227
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/Blarglike_texture_0.png",
+  "mb": 0.004
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/Blarglike_texture_1.png",
+  "mb": 0.163
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF10.png",
+  "mb": 0.003
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF11.png",
+  "mb": 0.003
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF12.png",
+  "mb": 0.004
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF13.png",
+  "mb": 0.002
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF14.png",
+  "mb": 0.004
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF15.png",
+  "mb": 0.003
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF2.png",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF3.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF4.png",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF5.png",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF6.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF7.png",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF8.png",
+  "mb": 0.002
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF9.png",
+  "mb": 0.002
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/snd_battery.ogg",
+  "mb": 0.005
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/snd_died.ogg",
+  "mb": 0.006
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/snd_exit.ogg",
+  "mb": 0.008
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/snd_music.ogg",
+  "mb": 0.646
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/snd_nutrient.ogg",
+  "mb": 0.008
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/snd_plant.ogg",
+  "mb": 0.004
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/snd_walk.ogg",
+  "mb": 0.003
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/html5game/sound/worklets/audio-worklet.js",
+  "mb": 0.026
+ },
+ {
+  "path": "assets/Adventure/blarglike/web_build/index.html",
+  "mb": 0.004
+ },
+ {
+  "path": "assets/Racing/off-line/web_build/src/css/style.css",
+  "mb": 0.0
+ },
+ {
+  "path": "assets/Racing/off-line/web_build/src/index.html",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Racing/off-line/web_build/src/js/ga.js",
+  "mb": 0.088
+ },
+ {
+  "path": "assets/Racing/off-line/web_build/src/js/plugins.js",
+  "mb": 0.186
+ },
+ {
+  "path": "assets/Racing/off-line/web_build/src/js/script.js",
+  "mb": 0.009
+ },
+ {
+  "path": "assets/Strategy/cavebots/web_build/index.html",
+  "mb": 0.001
+ },
+ {
+  "path": "assets/Strategy/cavebots/web_build/main.wasm",
+  "mb": 14.311
+ },
+ {
+  "path": "assets/Strategy/cavebots/web_build/wasm_exec.js",
+  "mb": 0.023
+ },
+ {
+  "path": "assets.sha256",
+  "mb": 0.008
+ },
+ {
+  "path": "dataset_provenance.json",
+  "mb": 0.0
+ },
+ {
+  "path": "games.json",
+  "mb": 0.005
+ },
+ {
+  "path": "gga/__init__.py",
+  "mb": 0.0
+ },
+ {
+  "path": "gga/agent_worker.py",
+  "mb": 0.015
+ },
+ {
+  "path": "gga/assets.py",
+  "mb": 0.003
+ },
+ {
+  "path": "gga/browser.py",
+  "mb": 0.049
+ },
+ {
+  "path": "gga/client.py",
+  "mb": 0.003
+ },
+ {
+  "path": "gga/game.py",
+  "mb": 0.055
+ },
+ {
+  "path": "gga/gateway.py",
+  "mb": 0.007
+ },
+ {
+  "path": "gga/inputs.py",
+  "mb": 0.032
+ },
+ {
+  "path": "gga/lockstep.py",
+  "mb": 0.024
+ },
+ {
+  "path": "gga/protocol.py",
+  "mb": 0.026
+ },
+ {
+  "path": "gga/readers/__init__.py",
+  "mb": 0.0
+ },
+ {
+  "path": "gga/replay.py",
+  "mb": 0.004
+ },
+ {
+  "path": "gga/runner.py",
+  "mb": 0.031
+ },
+ {
+  "path": "gga/scoring.py",
+  "mb": 0.015
+ },
+ {
+  "path": "gga/spec.py",
+  "mb": 0.004
+ },
+ {
+  "path": "gga/state.py",
+  "mb": 0.008
+ },
+ {
+  "path": "kaggle_evaluation/README.md",
+  "mb": 0.004
+ },
+ {
+  "path": "kaggle_evaluation/__init__.py",
+  "mb": 0.001
+ },
+ {
+  "path": "kaggle_evaluation/core/__init__.py",
+  "mb": 0.0
+ },
+ {
+  "path": "kaggle_evaluation/core/base_gateway.py",
+  "mb": 0.049
+ },
+ {
+  "path": "kaggle_evaluation/core/contracts.py",
+  "mb": 0.023
+ },
+ {
+  "path": "kaggle_evaluation/core/gateway_discovery.py",
+  "mb": 0.007
+ },
+ {
+  "path": "kaggle_evaluation/core/kaggle_evaluation.proto",
+  "mb": 0.004
+ },
+ {
+  "path": "kaggle_evaluation/core/mcp_shim.py",
+  "mb": 0.013
+ },
+ {
+  "path": "kaggle_evaluation/core/proto_compiler.py",
+  "mb": 0.003
+ },
+ {
+  "path": "kaggle_evaluation/core/relay.py",
+  "mb": 0.046
+ },
+ {
+  "path": "kaggle_evaluation/core/serialization.py",
+  "mb": 0.048
+ },
+ {
+  "path": "kaggle_evaluation/core/telemetry.py",
+  "mb": 0.018
+ },
+ {
+  "path": "kaggle_evaluation/core/templates.py",
+  "mb": 0.018
+ },
+ {
+  "path": "kaggle_evaluation/gga/__init__.py",
+  "mb": 0.0
+ },
+ {
+  "path": "kaggle_evaluation/gga/gga_inference_server.py",
+  "mb": 0.013
+ },
+ {
+  "path": "kaggle_evaluation/gga_gateway.py",
+  "mb": 0.045
+ },
+ {
+  "path": "kaggle_evaluation/standard_gateways/README.md",
+  "mb": 0.004
+ },
+ {
+  "path": "kaggle_evaluation/standard_gateways/__init__.py",
+  "mb": 0.0
+ },
+ {
+  "path": "kaggle_evaluation/standard_gateways/gateway_config_template.json",
+  "mb": 0.0
+ },
+ {
+  "path": "kaggle_evaluation/standard_gateways/standard.py",
+  "mb": 0.014
+ },
+ {
+  "path": "kit/browsers/chromium-1223/DEPENDENCIES_VALIDATED",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/INSTALLATION_COMPLETE",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/ABOUT",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/preloaded_data.pb",
+  "mb": 0.008
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/privacy-sandbox-attestations.dat",
+  "mb": 0.008
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/LICENSE",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so",
+  "mb": 21.681
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/chrome",
+  "mb": 276.917
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/chrome-wrapper",
+  "mb": 0.005
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/chrome_100_percent.pak",
+  "mb": 0.73
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/chrome_200_percent.pak",
+  "mb": 1.229
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/chrome_crashpad_handler",
+  "mb": 1.951
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/chrome_sandbox",
+  "mb": 0.015
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/deb.deps",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-af.hyb",
+  "mb": 0.073
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-as.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-be.hyb",
+  "mb": 0.006
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-bg.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-bn.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cs.hyb",
+  "mb": 0.064
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cu.hyb",
+  "mb": 0.053
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cy.hyb",
+  "mb": 0.036
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-da.hyb",
+  "mb": 0.007
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-1901.hyb",
+  "mb": 0.121
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-1996.hyb",
+  "mb": 0.12
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-ch-1901.hyb",
+  "mb": 0.12
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-el.hyb",
+  "mb": 0.004
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-en-gb.hyb",
+  "mb": 0.047
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-en-us.hyb",
+  "mb": 0.06
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-es.hyb",
+  "mb": 0.015
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-et.hyb",
+  "mb": 0.021
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-eu.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-fr.hyb",
+  "mb": 0.008
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ga.hyb",
+  "mb": 0.036
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-gl.hyb",
+  "mb": 0.009
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-gu.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hi.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hr.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hu.hyb",
+  "mb": 0.317
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hy.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-it.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ka.hyb",
+  "mb": 0.01
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-kn.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-la.hyb",
+  "mb": 0.002
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-lt.hyb",
+  "mb": 0.008
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-lv.hyb",
+  "mb": 0.039
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ml.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mn-cyrl.hyb",
+  "mb": 0.005
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mr.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mul-ethi.hyb",
+  "mb": 0.004
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nb.hyb",
+  "mb": 0.145
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nl.hyb",
+  "mb": 0.077
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nn.hyb",
+  "mb": 0.145
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-or.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-pa.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-pt.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ru.hyb",
+  "mb": 0.02
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sk.hyb",
+  "mb": 0.064
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sl.hyb",
+  "mb": 0.007
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sq.hyb",
+  "mb": 0.002
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sv.hyb",
+  "mb": 0.072
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ta.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-te.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-tk.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-uk.hyb",
+  "mb": 0.019
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-und-ethi.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/icudtl.dat",
+  "mb": 10.876
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/libEGL.so",
+  "mb": 0.255
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/libGLESv2.so",
+  "mb": 6.436
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/libvk_swiftshader.so",
+  "mb": 4.373
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/libvulkan.so.1",
+  "mb": 0.657
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/af.pak",
+  "mb": 0.634
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/af_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/af_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/af_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/am.pak",
+  "mb": 1.031
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/am_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/am_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/am_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ar.pak",
+  "mb": 1.142
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ar_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ar_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ar_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bg.pak",
+  "mb": 1.177
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bg_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bg_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bg_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bn.pak",
+  "mb": 1.511
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bn_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bn_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/bn_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ca.pak",
+  "mb": 0.725
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ca_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ca_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ca_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/cs.pak",
+  "mb": 0.744
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/cs_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/cs_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/cs_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/da.pak",
+  "mb": 0.673
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/da_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/da_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/da_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/de.pak",
+  "mb": 0.727
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/de_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/de_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/de_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/el.pak",
+  "mb": 1.292
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/el_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/el_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/el_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB.pak",
+  "mb": 0.58
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-US.pak",
+  "mb": 0.587
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-US_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-US_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/en-US_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es-419.pak",
+  "mb": 0.711
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es-419_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es-419_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es-419_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es.pak",
+  "mb": 0.705
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/es_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/et.pak",
+  "mb": 0.646
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/et_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/et_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/et_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fa.pak",
+  "mb": 1.061
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fa_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fa_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fa_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fi.pak",
+  "mb": 0.655
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fi_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fi_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fi_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fil.pak",
+  "mb": 0.743
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fil_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fil_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fil_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fr.pak",
+  "mb": 0.77
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/fr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/gu.pak",
+  "mb": 1.498
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/gu_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/gu_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/gu_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/he.pak",
+  "mb": 0.934
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/he_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/he_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/he_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hi.pak",
+  "mb": 1.598
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hi_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hi_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hi_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hr.pak",
+  "mb": 0.717
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hu.pak",
+  "mb": 0.768
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hu_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hu_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/hu_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/id.pak",
+  "mb": 0.635
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/id_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/id_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/id_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/it.pak",
+  "mb": 0.701
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/it_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/it_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/it_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ja.pak",
+  "mb": 0.849
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ja_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ja_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ja_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/kn.pak",
+  "mb": 1.711
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/kn_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/kn_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/kn_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ko.pak",
+  "mb": 0.721
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ko_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ko_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ko_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lt.pak",
+  "mb": 0.78
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lt_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lt_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lt_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lv.pak",
+  "mb": 0.777
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lv_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lv_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/lv_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ml.pak",
+  "mb": 1.762
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ml_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ml_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ml_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/mr.pak",
+  "mb": 1.462
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/mr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/mr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/mr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ms.pak",
+  "mb": 0.666
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ms_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ms_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ms_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nb.pak",
+  "mb": 0.639
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nb_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nb_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nb_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nl.pak",
+  "mb": 0.667
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nl_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nl_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/nl_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pl.pak",
+  "mb": 0.745
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pl_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pl_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pl_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR.pak",
+  "mb": 0.697
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT.pak",
+  "mb": 0.702
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ro.pak",
+  "mb": 0.728
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ro_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ro_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ro_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ru.pak",
+  "mb": 1.206
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ru_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ru_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ru_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sk.pak",
+  "mb": 0.756
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sk_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sk_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sk_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sl.pak",
+  "mb": 0.724
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sl_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sl_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sl_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sr.pak",
+  "mb": 1.112
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sv.pak",
+  "mb": 0.648
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sv_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sv_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sv_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sw.pak",
+  "mb": 0.685
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sw_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sw_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/sw_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ta.pak",
+  "mb": 1.76
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ta_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ta_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ta_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/te.pak",
+  "mb": 1.623
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/te_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/te_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/te_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/th.pak",
+  "mb": 1.366
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/th_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/th_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/th_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/tr.pak",
+  "mb": 0.698
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/tr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/tr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/tr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/uk.pak",
+  "mb": 1.21
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/uk_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/uk_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/uk_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ur.pak",
+  "mb": 1.04
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ur_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ur_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/ur_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/vi.pak",
+  "mb": 0.83
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/vi_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/vi_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/vi_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN.pak",
+  "mb": 0.594
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW.pak",
+  "mb": 0.588
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/product_logo_48.png",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper/content.js",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper/gdocs_script.js",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper_manifest.json",
+  "mb": 0.002
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/resources/inspector_overlay/inspector_overlay_resources.grd",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/resources/inspector_overlay/main.js",
+  "mb": 0.084
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/resources.pak",
+  "mb": 14.971
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/rpm.deps",
+  "mb": 0.002
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/v8_context_snapshot.bin",
+  "mb": 0.721
+ },
+ {
+  "path": "kit/browsers/chromium-1223/chrome-linux64/vk_swiftshader_icd.json",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/DEPENDENCIES_VALIDATED",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/INSTALLATION_COMPLETE",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/ABOUT",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/LICENSE.headless_shell",
+  "mb": 2.047
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/chrome-headless-shell",
+  "mb": 188.088
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/deb.deps",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/headless_command_resources.pak",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/headless_lib_data.pak",
+  "mb": 0.755
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/headless_lib_strings.pak",
+  "mb": 4.246
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-af.hyb",
+  "mb": 0.073
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-as.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-be.hyb",
+  "mb": 0.006
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-bg.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-bn.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-cs.hyb",
+  "mb": 0.064
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-cu.hyb",
+  "mb": 0.053
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-cy.hyb",
+  "mb": 0.036
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-da.hyb",
+  "mb": 0.007
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-de-1901.hyb",
+  "mb": 0.121
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-de-1996.hyb",
+  "mb": 0.12
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-de-ch-1901.hyb",
+  "mb": 0.12
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-el.hyb",
+  "mb": 0.004
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-en-gb.hyb",
+  "mb": 0.047
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-en-us.hyb",
+  "mb": 0.06
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-es.hyb",
+  "mb": 0.015
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-et.hyb",
+  "mb": 0.021
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-eu.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-fr.hyb",
+  "mb": 0.008
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ga.hyb",
+  "mb": 0.036
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-gl.hyb",
+  "mb": 0.009
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-gu.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hi.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hr.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hu.hyb",
+  "mb": 0.317
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hy.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-it.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ka.hyb",
+  "mb": 0.01
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-kn.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-la.hyb",
+  "mb": 0.002
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-lt.hyb",
+  "mb": 0.008
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-lv.hyb",
+  "mb": 0.039
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ml.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-mn-cyrl.hyb",
+  "mb": 0.005
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-mr.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-mul-ethi.hyb",
+  "mb": 0.004
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-nb.hyb",
+  "mb": 0.145
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-nl.hyb",
+  "mb": 0.077
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-nn.hyb",
+  "mb": 0.145
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-or.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-pa.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-pt.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ru.hyb",
+  "mb": 0.02
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sk.hyb",
+  "mb": 0.064
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sl.hyb",
+  "mb": 0.007
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sq.hyb",
+  "mb": 0.002
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sv.hyb",
+  "mb": 0.072
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ta.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-te.hyb",
+  "mb": 0.001
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-tk.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-uk.hyb",
+  "mb": 0.019
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-und-ethi.hyb",
+  "mb": 0.003
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/icudtl.dat",
+  "mb": 10.876
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libEGL.so",
+  "mb": 0.255
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libGLESv2.so",
+  "mb": 6.436
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libvk_swiftshader.so",
+  "mb": 4.373
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libvulkan.so.1",
+  "mb": 0.657
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af.pak",
+  "mb": 0.634
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am.pak",
+  "mb": 1.031
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar.pak",
+  "mb": 1.142
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg.pak",
+  "mb": 1.177
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn.pak",
+  "mb": 1.511
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca.pak",
+  "mb": 0.725
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/cs.pak",
+  "mb": 0.744
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/cs_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/cs_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/cs_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/da.pak",
+  "mb": 0.673
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/da_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/da_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/da_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/de.pak",
+  "mb": 0.727
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/de_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/de_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/de_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/el.pak",
+  "mb": 1.292
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/el_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/el_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/el_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-GB.pak",
+  "mb": 0.58
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-GB_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-GB_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-GB_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-US.pak",
+  "mb": 0.587
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-US_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-US_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/en-US_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es-419.pak",
+  "mb": 0.711
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es-419_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es-419_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es-419_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es.pak",
+  "mb": 0.705
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/es_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/et.pak",
+  "mb": 0.646
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/et_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/et_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/et_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fa.pak",
+  "mb": 1.061
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fa_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fa_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fa_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fi.pak",
+  "mb": 0.655
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fi_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fi_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fi_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fil.pak",
+  "mb": 0.743
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fil_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fil_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fil_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fr.pak",
+  "mb": 0.77
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/fr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/gu.pak",
+  "mb": 1.498
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/gu_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/gu_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/gu_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/he.pak",
+  "mb": 0.934
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/he_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/he_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/he_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hi.pak",
+  "mb": 1.598
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hi_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hi_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hi_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hr.pak",
+  "mb": 0.717
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hu.pak",
+  "mb": 0.768
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hu_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hu_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/hu_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/id.pak",
+  "mb": 0.635
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/id_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/id_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/id_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/it.pak",
+  "mb": 0.701
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/it_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/it_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/it_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ja.pak",
+  "mb": 0.849
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ja_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ja_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ja_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/kn.pak",
+  "mb": 1.711
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/kn_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/kn_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/kn_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ko.pak",
+  "mb": 0.721
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ko_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ko_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ko_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lt.pak",
+  "mb": 0.78
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lt_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lt_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lt_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lv.pak",
+  "mb": 0.777
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lv_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lv_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/lv_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ml.pak",
+  "mb": 1.762
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ml_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ml_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ml_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/mr.pak",
+  "mb": 1.462
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/mr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/mr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/mr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ms.pak",
+  "mb": 0.666
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ms_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ms_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ms_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nb.pak",
+  "mb": 0.639
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nb_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nb_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nb_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nl.pak",
+  "mb": 0.667
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nl_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nl_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/nl_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pl.pak",
+  "mb": 0.745
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pl_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pl_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pl_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-BR.pak",
+  "mb": 0.697
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-BR_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-BR_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-BR_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-PT.pak",
+  "mb": 0.702
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-PT_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-PT_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/pt-PT_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ro.pak",
+  "mb": 0.728
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ro_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ro_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ro_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ru.pak",
+  "mb": 1.206
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ru_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ru_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ru_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sk.pak",
+  "mb": 0.756
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sk_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sk_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sk_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sl.pak",
+  "mb": 0.724
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sl_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sl_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sl_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sr.pak",
+  "mb": 1.112
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sv.pak",
+  "mb": 0.648
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sv_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sv_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sv_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sw.pak",
+  "mb": 0.685
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sw_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sw_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/sw_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ta.pak",
+  "mb": 1.76
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ta_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ta_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ta_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/te.pak",
+  "mb": 1.623
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/te_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/te_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/te_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/th.pak",
+  "mb": 1.366
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/th_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/th_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/th_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/tr.pak",
+  "mb": 0.698
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/tr_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/tr_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/tr_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/uk.pak",
+  "mb": 1.21
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/uk_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/uk_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/uk_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ur.pak",
+  "mb": 1.04
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ur_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ur_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ur_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/vi.pak",
+  "mb": 0.83
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/vi_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/vi_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/vi_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-CN.pak",
+  "mb": 0.594
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-CN_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-CN_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-CN_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-TW.pak",
+  "mb": 0.588
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-TW_FEMININE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-TW_MASCULINE.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/zh-TW_NEUTER.pak",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/rpm.deps",
+  "mb": 0.002
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/v8_context_snapshot.bin",
+  "mb": 0.721
+ },
+ {
+  "path": "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/vk_swiftshader_icd.json",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/ffmpeg-1011/COPYING.LGPLv2.1",
+  "mb": 0.027
+ },
+ {
+  "path": "kit/browsers/ffmpeg-1011/DEPENDENCIES_VALIDATED",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/ffmpeg-1011/INSTALLATION_COMPLETE",
+  "mb": 0.0
+ },
+ {
+  "path": "kit/browsers/ffmpeg-1011/ffmpeg-linux",
+  "mb": 5.101
+ },
+ {
+  "path": "kit/debs/at-spi2-common_2.52.0-1build1_all.deb",
+  "mb": 0.009
+ },
+ {
+  "path": "kit/debs/fonts-freefont-ttf_20211204+svn4273-2_all.deb",
+  "mb": 5.641
+ },
+ {
+  "path": "kit/debs/fonts-ipafont-gothic_00303-21ubuntu1_all.deb",
+  "mb": 3.513
+ },
+ {
+  "path": "kit/debs/fonts-noto-color-emoji_2.047-0ubuntu0.24.04.1_all.deb",
+  "mb": 9.764
+ },
+ {
+  "path": "kit/debs/fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb",
+  "mb": 0.107
+ },
+ {
+  "path": "kit/debs/fonts-unifont_1%3a15.1.01-1build1_all.deb",
+  "mb": 2.993
+ },
+ {
+  "path": "kit/debs/fonts-wqy-zenhei_0.9.45-8_all.deb",
+  "mb": 7.472
+ },
+ {
+  "path": "kit/debs/libatk-bridge2.0-0t64_2.52.0-1build1_amd64.deb",
+  "mb": 0.066
+ },
+ {
+  "path": "kit/debs/libatk1.0-0t64_2.52.0-1build1_amd64.deb",
+  "mb": 0.055
+ },
+ {
+  "path": "kit/debs/libatspi2.0-0t64_2.52.0-1build1_amd64.deb",
+  "mb": 0.081
+ },
+ {
+  "path": "kit/debs/libnss3_2%3a3.98-1ubuntu0.3_amd64.deb",
+  "mb": 1.445
+ },
+ {
+  "path": "kit/debs/libx11-6_2%3a1.8.7-1ubuntu0.1_amd64.deb",
+  "mb": 0.653
+ },
+ {
+  "path": "kit/debs/libx11-data_2%3a1.8.7-1ubuntu0.1_all.deb",
+  "mb": 0.116
+ },
+ {
+  "path": "kit/debs/libx11-dev_2%3a1.8.7-1ubuntu0.1_amd64.deb",
+  "mb": 0.732
+ },
+ {
+  "path": "kit/debs/libx11-xcb1_2%3a1.8.7-1ubuntu0.1_amd64.deb",
+  "mb": 0.008
+ },
+ {
+  "path": "kit/debs/libxcomposite1_1%3a0.4.5-1build3_amd64.deb",
+  "mb": 0.006
+ },
+ {
+  "path": "kit/debs/xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb",
+  "mb": 0.384
+ },
+ {
+  "path": "kit/debs/xfonts-scalable_1%3a1.0.3-1.3_all.deb",
+  "mb": 0.304
+ },
+ {
+  "path": "kit/wheels/compressed_tensors-0.19.0-py3-none-any.whl",
+  "mb": 0.24
+ },
+ {
+  "path": "kit/wheels/greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+  "mb": 0.624
+ },
+ {
+  "path": "kit/wheels/loguru-0.8.0-py3-none-any.whl",
+  "mb": 0.069
+ },
+ {
+  "path": "kit/wheels/playwright-1.60.0-py3-none-manylinux1_x86_64.whl",
+  "mb": 47.467
+ },
+ {
+  "path": "kit/wheels/pyee-13.0.1-py3-none-any.whl",
+  "mb": 0.016
+ },
+ {
+  "path": "kit/wheels/typing_extensions-4.16.0-py3-none-any.whl",
+  "mb": 0.046
+ },
+ {
+  "path": "submission/agent.py",
+  "mb": 0.009
+ }
+]

@@ -1,11 +1,11 @@
-== task at 2026-12-08T15:19:53Z ==
-SPEC {"task": "doctor"}
-running task: doctor
-{
- "token_prefix": "KGAT_085\u2026",
- "token_len": 37,
- "kernels_list": 429,
- "cli_auth": "ModuleNotFoundError: No module named 'six'"
-}
-== task finished rc=0 at 2026-12-08T15:19:54Z ==
-68K	reports
+== task at 2026-12-08T15:26:23Z ==
+SPEC {"task": "download", "top_n": 10, "batch": 3, "seq": 4}
+running task: download
+== competition data
+{"download_rc": 0, "tail": "Downloading generalist-gaming-agent.zip to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/.data/zips\n\n\n  0%|          | 0.00/354M [00:00<?, ?B/s]\n  1%|\u258f         | 5.00M/354M [00:00<00:07, 52.2MB/s]\n  4%|\u258e         | 13.0M/354M [00:00<00:05, 69.4MB/s]\n  6%|\u258b         | 23.0M/354M [00:00<00:04, 83.2MB/s]\n  9%|\u258a         | 31.0M/354M [00:00<00:06, 53.1MB/s]\n 14%|\u2588\u258d        | 50.0M/354M [00:00<00:03, 90.9MB/s]\n 17%|\u2588\u258b        | 61.0M/354M [00:00<00:03, 92.2MB/s]\n 23%|\u2588\u2588\u258e       | 81.0M/354M [00:00<00:02, 123MB/s] \n 27%|\u2588\u2588\u258b       | 95.0M/354M [00:01<00:02, 121MB/s]\n 31%|\u2588\u2588\u2588       | 109M/354M [00:01<00:02, 128MB/s] \n 37%|\u2588\u2588\u2588\u258b      | 130M/3
+list fail 400 {"code":400,"message":"Invalid field \u0027excludeNonAccessedDatasources\u0027"}
+queue 0
+remaining: []
+== task finished rc=0 at 2026-12-08T15:26:31Z ==
+152K	reports
+872K	competition_data
