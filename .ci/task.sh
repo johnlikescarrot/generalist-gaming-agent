@@ -1,1 +1,1 @@
-submit
+whoami
