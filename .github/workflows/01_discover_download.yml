@@ -106,7 +106,7 @@ jobs:
   publish:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'publish' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with:
@@ -133,8 +133,9 @@ jobs:
           set -x
           mkdir -p research/runs
           case "$ACTION" in
-            push) if [ "$WAIT" = "true" ]; then python scripts/push_submit.py push "$CANDIDATE" --wait; else python scripts/push_submit.py push "$CANDIDATE"; fi ;;
+            push) if [ "$WAIT" = "true" ]; then python scripts/push_submit.py push "$CANDIDATE" --wait --retries 30; else python scripts/push_submit.py push "$CANDIDATE" --retries 1; fi ;;
             submit) python scripts/push_submit.py submit "$CANDIDATE" --version "${VERSION:-0}" ;;
+            ship) python scripts/push_submit.py ship "$CANDIDATE" ;;
             status) python scripts/push_submit.py status "$CANDIDATE" ;;
             probe) python scripts/session_probe.py ;;
             *) python scripts/push_submit.py submissions ;;

@@ -71,15 +71,21 @@ def cmd_push(args) -> int:
     version = None
     err = ""
     for attempt in range(args.retries):
-        resp = k.kernels_push(folder=folder)
-        version = getattr(resp, "version_number", None)
-        err = getattr(resp, "error", "") or ""
-        log(f"  attempt {attempt + 1}: version={version} error={err!r}")
+        backoff = min(600, args.retry_sleep * (attempt + 1))
+        try:
+            resp = k.kernels_push(folder=folder)
+            version = getattr(resp, "version_number", None)
+            err = getattr(resp, "error", "") or ""
+        except Exception as e:                       # 429 / transient transport errors
+            err = f"exception: {e}"
+            version = None
+        log(f"  attempt {attempt + 1}/{args.retries}: version={version} error={err[:200]!r}")
         if version:
             break
-        if "session count" in err.lower() or "too many" in err.lower():
-            log(f"  GPU sessions busy; sleeping {args.retry_sleep}s")
-            time.sleep(args.retry_sleep)
+        low = err.lower()
+        if "session count" in low or "too many" in low or "429" in low or "exception" in low:
+            log(f"  retrying in {backoff}s")
+            time.sleep(backoff)
             continue
         break
     append_log(
@@ -101,6 +107,18 @@ def cmd_push(args) -> int:
     log(f"  run status: {st}")
     append_log({"candidate": args.candidate, "ref": meta["id"], "action": "status", **st})
     return 0
+
+
+def cmd_ship(args) -> int:
+    """push (with retries), wait for the run, then submit the produced version."""
+    cmd_push(args)
+    folder = os.path.join(KERNELS, args.candidate)
+    vf = os.path.join(folder, "VERSION")
+    if not os.path.isfile(vf):
+        log("no version recorded; cannot submit")
+        return 1
+    args.version = int(open(vf).read().strip())
+    return cmd_submit(args)
 
 
 def cmd_submit(args) -> int:
@@ -198,7 +216,17 @@ def main() -> int:
     p.add_argument("--wait", action="store_true")
     p.add_argument("--timeout", type=int, default=900)
     p.add_argument("--retries", type=int, default=12)
-    p.add_argument("--retry-sleep", dest="retry_sleep", type=int, default=120)
+    p.add_argument("--retry-sleep", dest="retry_sleep", type=int, default=90)
+
+    sh = sub.add_parser("ship")
+    sh.add_argument("candidate")
+    sh.add_argument("--wait", action="store_true", default=True)
+    sh.add_argument("--timeout", type=int, default=3600)
+    sh.add_argument("--retries", type=int, default=24)
+    sh.add_argument("--retry-sleep", dest="retry_sleep", type=int, default=90)
+    sh.add_argument("--version", type=int, default=0)
+    sh.add_argument("--file-name", default="submission.parquet")
+    sh.add_argument("--message", default="")
 
     s = sub.add_parser("submit")
     s.add_argument("candidate")
@@ -215,7 +243,7 @@ def main() -> int:
 
     args = ap.parse_args()
     try:
-        return {"push": cmd_push, "submit": cmd_submit, "status": cmd_status,
+        return {"push": cmd_push, "submit": cmd_submit, "ship": cmd_ship, "status": cmd_status,
                 "submissions": cmd_submissions, "outputs": cmd_outputs}[args.cmd](args)
     except Exception:
         traceback.print_exc()
