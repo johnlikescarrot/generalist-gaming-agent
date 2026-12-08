@@ -33,7 +33,12 @@ jobs:
       - name: Collect
         run: |
           test -n "$KAGGLE_API_TOKEN" || { echo '::error::secret missing'; exit 1; }
-          python scripts/collect_top10.py --top-n "${{ inputs.top_n || '10' }}" --out collection
+          mkdir -p collection
+          set +e
+          python scripts/collect_top10.py --top-n "${{ inputs.top_n || '10' }}" --out collection 2>&1 | tee collection/run.log
+          rc=${PIPESTATUS[0]}
+          echo "collector exit=$rc"
+          exit $rc
       - name: Commit snapshot
         if: always()
         run: |
