@@ -193,8 +193,34 @@ def act_wait(job, res):
     return 1
 
 
+def act_submit(job, res):
+    """Submit an already-pushed kernel version (no push needed)."""
+    ref = job["ref"]
+    cmd = ["kaggle", "competitions", "submit", COMPETITION, "-k", ref,
+           "-f", job.get("file", "submission.parquet"), "-m", job.get("message", "candidate")]
+    if job.get("version"):
+        cmd[4:4] = ["-v", str(job["version"])]
+    rc, out = sh(cmd, timeout=900)
+    res["submit"] = {"ref": ref, "rc": rc, "tail": out[-3000:]}
+    rc2, out2 = sh(["kaggle", "competitions", "submissions", COMPETITION], timeout=600)
+    res["submissions"] = out2[-4000:]
+    return rc
+
+
+def act_session(job, res):
+    """Full session: status -> push (GPU-slot aware) -> wait -> submit -> verify."""
+    ranks = {}
+    rc = act_status(job, res)
+    rc2 = act_push(job, res)
+    if job.get("submit") and (res.get("push_result") or {}).get("complete"):
+        res["submitted"] = act_submit(job | {"ref": res["push_result"]["id"]}, res) == 0
+    rc3 = act_status(job, res)
+    return rc2
+
+
 ACTIONS = {"status": act_status, "push": act_push, "cancel": act_cancel,
-           "pull": act_pull, "api": act_api, "wait": act_wait}
+           "pull": act_pull, "api": act_api, "wait": act_wait,
+           "submit": act_submit, "session": act_session}
 
 
 def main():
@@ -219,7 +245,7 @@ def main():
         rc = 1
     res["rc"] = rc
     (RESULTS / "ops_result.json").write_text(json.dumps(res, indent=1, default=str))
-    if action == "status":
+    if action in ("status", "session"):
         md = ["# Account status", "", "## Kernels", "```", res.get("kernels_raw", "")[-6000:],
               "```", "", "## Submissions", "```", res.get("submissions_raw", "")[-6000:],
               "```", "", "## Competition", json.dumps(res.get("competition"), indent=1)]

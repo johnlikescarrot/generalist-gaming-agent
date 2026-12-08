@@ -1,1 +1,13 @@
-{"action":"status","n":12,"why":"post-push account state"}
+{
+  "action": "session",
+  "notebook": "submissions/v1/notebook.ipynb",
+  "slug": "gga-v1-429-turnmode",
+  "title": "GGA v1 429 TurnMode",
+  "message": "v1: public 0.429 turn-mode stack, clean rebuild",
+  "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
+  "user": "sonnguyen10",
+  "submit": true,
+  "wait_min": 300,
+  "timeout_s": 18000,
+  "n": 13
+}
