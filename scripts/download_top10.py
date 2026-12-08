@@ -134,6 +134,12 @@ def pull_output(ref, dest: Path):
                 except OSError: pass
         if outdir.exists() and not any(outdir.iterdir()):
             outdir.rmdir()
+    # Logs via CLI (kaggle 2.x `kernels logs`)
+    rc, out = run(["kaggle", "kernels", "logs", ref], timeout=180)
+    if rc == 0 and out.strip():
+        (dest / "log.txt").write_text(out[-2_000_000:])
+        info["log_cli"] = "kaggle kernels logs"
+        return info
     # Logs: try a few known endpoints, save any text we get
     for lp in [f"/kernels/log/{ref}", f"/kernels/logs/{ref}"]:
         try:
