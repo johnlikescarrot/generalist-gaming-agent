@@ -1,0 +1,20 @@
+# job submit-002
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+heartbeat HB-submit-002.txt
+## cli
+Kaggle CLI 2.2.5
+## username
+unknown ( # sdk probe failed: ModuleNotFoundError("No module named 'kagglesdk.models.types.api_get_model_request'")
+# rest probe 200
+)
+## build
+built notebook/gga_generalist_agent.ipynb from ozertuu__gga-agent-0-429 (35 cells) -> sonnguyen10/gga-generalist-agent
+
+## submit
+[16:32:24] owner=sonnguyen10
+[16:32:24] $ python scripts/build_notebook.py -> rc=1
+[16:32:24] no entries pulled yet
+[16:32:24] build failed
+
+## submit rc=3
