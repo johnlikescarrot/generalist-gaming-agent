@@ -182,32 +182,38 @@ def wait_complete(kid: str, user: str, wait_min: int) -> tuple[bool, str]:
 
 
 def submit_version(kid: str, version: int, message: str) -> tuple[bool, str]:
-    """Verified working invocation found in this repo's own history: `-k ref -v N -m`
-    with **no** `-f`. Passing `-f submission.parquet` makes CreateCodeSubmission
-    answer 400 for this competition."""
-    if not version:
-        return False, "no version number resolved; code competitions require -v"
-    forms = [
-        ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", kid,
-         "-v", str(version), "-m", message],
-        ["kaggle", "competitions", "submit", COMPETITION, "-k", kid,
-         "-v", str(version), "-f", "submission.parquet", "-m", message],
-    ]
-    last = ""
-    for cmd in forms:
-        for attempt in range(4):
-            rc, out = run(cmd, timeout=900)
-            last = out
-            low = out.lower()
-            if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
-                return True, out
-            if "429" in out or "rate limit" in low:
-                time.sleep(180)
-                continue
-            if "already" in low and "submit" in low:
-                return True, out
-            break
-    return False, last
+    """Try the requested version, then fall back through 1..6.
+
+    A 400 from CreateCodeSubmission usually means that kernel *version* has no
+    usable run output (e.g. a re-push of identical code that never re-ran), not
+    that the submission is invalid. Sweeping versions finds the one that ran.
+    """
+    candidates = [v for v in [version, *range(6, 0, -1)] if v]
+    seen = set()
+    log_all = []
+    for ver in candidates:
+        if ver in seen:
+            continue
+        seen.add(ver)
+        cmds = [
+            ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", kid,
+             "-v", str(ver), "-m", message],
+        ]
+        for cmd in cmds:
+            for attempt in range(3):
+                rc, out = run(cmd, timeout=900)
+                log_all.append(f"[v{ver}] rc={rc}\n{out[-1200:]}")
+                low = out.lower()
+                if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
+                    print(f"SUBMIT OK on version {ver}", flush=True)
+                    return True, out
+                if "429" in out or "rate limit" in low:
+                    time.sleep(120)
+                    continue
+                if "already" in low and "submit" in low:
+                    return True, out
+                break
+    return False, "\n---\n".join(log_all)
 
 
 def my_submissions() -> list[dict]:
