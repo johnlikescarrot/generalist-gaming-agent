@@ -1,0 +1,11 @@
+name: probe
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello from gha"; python3 -V; whoami
+      - run: git --version
