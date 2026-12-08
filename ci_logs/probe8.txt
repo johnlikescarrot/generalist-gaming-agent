@@ -1,0 +1,8 @@
+profile kernels: 200
+   sonnguyen10/gga-v1-baseline-0429 | GGA v1 baseline 0429 | votes 0
+### https://www.kaggle.com/api/i/kernels.KernelsApiService/SaveKernel -> 404
+    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />\r\n    <meta name="viewport" content="width=device-width, initial-scale=1.0, maxi'
+### https://www.kaggle.com/api/v1/kernels/push -> 200
+    b'{"versionNumberNullable":1,"ref":"/code/sonnguyen10/gga-arena-ci-selftest","url":"https://www.kaggle.com/code/sonnguyen10/gga-arena-ci-selftest","versionNumber":1,"hasVersionNumber":true,"error":"","hasError":false,"invalidTags":[],"invalidDatasetSources":[],"invalidCompetitionSources":[],"invalidKernelSources":[],"invalidModelSources":[],"kernelId":150535151}'
+### https://www.kaggle.com/api/v1/competitions/submissions/list/generalist-gaming-agent -> 200 b'[]'
+### https://www.kaggle.com/api/v1/competitions/list/entered?pageSize=50 -> 404 b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and la'

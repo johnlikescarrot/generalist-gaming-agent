@@ -1,0 +1,15 @@
+### POST https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernels -> 404
+    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions,'
+### POST https://www.kaggle.com/api/i/users.UsersApiService/GetCurrentUser -> 404
+    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions,'
+### POST https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernels -> 404
+    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions,'
+    [429] retry in 5s (https://www.kaggle.com/api/v1/competitions/list?group=entered&pageSize=3)
+    [429] retry in 8s (https://www.kaggle.com/api/v1/competitions/list?group=entered&pageSize=3)
+    [429] retry in 14s (https://www.kaggle.com/api/v1/competitions/list?group=entered&pageSize=3)
+    [429] retry in 26s (https://www.kaggle.com/api/v1/competitions/list?group=entered&pageSize=3)
+    [429] retry in 50s (https://www.kaggle.com/api/v1/competitions/list?group=entered&pageSize=3)
+### GET https://www.kaggle.com/api/v1/competitions/list?group=entered&pageSize=3 -> 200
+    b'[{"titleNullable":"Google Quantum AI - Verifiable Quantum Circuit Compilation","urlNullable":"https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation","descriptionNullable":"Reducing the resources required for quantum applications","organizationNameNullable":"Google Quantum AI","categoryNullable":"Featured","rewardNullable":"150,000 Usd","userRankNullable":612,"maxTeamSiz'
+### GET https://www.kaggle.com/api/v1/kernels/list?pageSize=3&group=profile&user=me -> 200
+    b'[]'

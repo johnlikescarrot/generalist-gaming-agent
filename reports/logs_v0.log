@@ -1,0 +1,11 @@
+
+prepared /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/v0 (290951 chars, 34 cells)
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+pushed sonnguyen10/gga-hpa-v0 version 0
+404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+state: error

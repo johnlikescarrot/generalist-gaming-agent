@@ -1,0 +1,4 @@
+ci_state/task_history.jsonl merge=union
+ci_state/submissions.json merge=ours
+ci_logs/** merge=ours
+ci_debug.txt merge=ours

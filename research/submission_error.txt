@@ -1,0 +1,1 @@
+HTTPError: 429 Client Error: Too Many Requests for url: https://www.kaggle.com/api/v1/kernels/list?mine=true&page=1&page_size=1

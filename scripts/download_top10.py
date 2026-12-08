@@ -6,8 +6,23 @@ data (harness/protocol + inventory). Writes top10/INDEX.md + index.json.
 
 Auth: env KAGGLE_API_TOKEN (KGAT_...) as Bearer, or KAGGLE_USERNAME/KAGGLE_KEY.
 """
-import argparse, csv, io, json, os, re, subprocess, sys, time, urllib.request, urllib.error, zipfile
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import random
+import re
+import sys
+import time
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any, Iterable
+
+import requests
 
 COMPETITION = "generalist-gaming-agent"
 COMP_ID = 165501
@@ -15,23 +30,202 @@ API = "https://www.kaggle.com/api/v1"
 TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip()
 USER = os.environ.get("KAGGLE_USERNAME", "").strip()
 KEY = os.environ.get("KAGGLE_KEY", "").strip()
-MAX_FILE_MB = 25
 TEXT_EXTS = {".py", ".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".html", ".htm", ".js", ".css", ".csv", ".parquet"}
 
 
-def api_get(path, params=None, timeout=60):
-    url = API + path
-    if params:
-        from urllib.parse import urlencode
-        url += "?" + urlencode(params)
-    req = urllib.request.Request(url, headers={"Accept": "application/json"})
-    if TOKEN:
-        req.add_header("Authorization", f"Bearer {TOKEN}")
-    elif USER and KEY:
-        import base64
-        req.add_header("Authorization", "Basic " + base64.b64encode(f"{USER}:{KEY}".encode()).decode())
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+@dataclass
+class KernelRecord:
+    rank: int
+    ref: str
+    title: str
+    author: str
+    language: str
+    kernel_type: str
+    votes: int
+    last_run_time: str
+    version: int
+    metadata: dict[str, Any]
+    entry_dir: Path
+    source_files: list[Path] = field(default_factory=list)
+    output_files: list[Path] = field(default_factory=list)
+    log_files: list[Path] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _http_status(exc: Exception) -> int | None:
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    if status is not None:
+        return int(status)
+    return None
+
+
+def _retry_after(exc: Exception) -> float | None:
+    response = getattr(exc, "response", None)
+    headers = getattr(response, "headers", None) or {}
+    value = headers.get("Retry-After") or headers.get("retry-after")
+    if value is None:
+        return None
+    try:
+        return max(0.0, float(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def retry_kaggle(label: str, func: Any, *, attempts: int = 6, base_delay: float = 15.0) -> Any:
+    """Retry transient Kaggle/API failures with paced exponential backoff."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return func()
+        except Exception as exc:
+            status = _http_status(exc)
+            transient = status in {429, 500, 502, 503, 504} or status is None
+            if attempt >= attempts or not transient:
+                raise
+            delay = min(base_delay * (2 ** (attempt - 1)), 240.0)
+            delay += random.uniform(0, max(1.0, delay * 0.2))
+            retry_after = _retry_after(exc)
+            if retry_after is not None:
+                delay = max(delay, min(retry_after, 900.0))
+            print(f"[retry] {label}: attempt {attempt}/{attempts} failed ({exc}); sleeping {delay:.1f}s", flush=True)
+            time.sleep(delay)
+    raise RuntimeError(f"Unreachable retry state for {label}")
+
+
+def json_dump(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
+
+
+def safe_component(value: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "-", value).strip("-") or "kernel"
+
+
+def safe_output_path(root: Path, remote_name: str) -> Path:
+    """Map a remote output name below root, rejecting traversal/absolute paths."""
+    candidate = (root / remote_name).resolve()
+    root_resolved = root.resolve()
+    if candidate != root_resolved and root_resolved not in candidate.parents:
+        raise ValueError(f"Unsafe output path returned by Kaggle: {remote_name!r}")
+    candidate.parent.mkdir(parents=True, exist_ok=True)
+    return candidate
+
+
+def download_bytes(url: str, destination: Path, *, timeout: int = 180) -> None:
+    def fetch() -> None:
+        response = requests.get(url, stream=True, timeout=timeout)
+        response.raise_for_status()
+        temporary = destination.with_suffix(destination.suffix + ".part")
+        with temporary.open("wb") as handle:
+            for chunk in response.iter_content(chunk_size=1024 * 1024):
+                if chunk:
+                    handle.write(chunk)
+        temporary.replace(destination)
+
+    retry_kaggle(f"download {destination.name}", fetch, attempts=5, base_delay=10.0)
+
+
+def download_all_outputs(api: Any, ref: str, destination: Path) -> tuple[list[Path], list[Path]]:
+    """Download every output page and the persisted log for one kernel."""
+    from kagglesdk.kernels.types.kernels_api_service import ApiListKernelSessionOutputRequest
+
+    owner, slug = ref.split("/", 1)
+    destination.mkdir(parents=True, exist_ok=True)
+    output_files: list[Path] = []
+    log_files: list[Path] = []
+    page_token = ""
+    page = 0
+    seen_tokens: set[str] = set()
+
+    with api.build_kaggle_client() as client:
+        while True:
+            page += 1
+            request = ApiListKernelSessionOutputRequest()
+            request.user_name = owner
+            request.kernel_slug = slug
+            request.page_size = 200
+            request.page_token = page_token
+            response = client.kernels.kernels_api_client.list_kernel_session_output(request)
+
+            for item in response.files or []:
+                remote_name = item.file_name
+                target = safe_output_path(destination, remote_name)
+                download_bytes(item.url, target)
+                output_files.append(target)
+
+            if response.log:
+                log_path = destination / f"{safe_component(slug)}.log"
+                with log_path.open("a", encoding="utf-8") as handle:
+                    if page > 1:
+                        handle.write(f"\n\n# --- output page {page} ---\n")
+                    handle.write(response.log)
+                if log_path not in log_files:
+                    log_files.append(log_path)
+
+            next_token = response.next_page_token or ""
+            if not next_token:
+                break
+            if next_token in seen_tokens:
+                raise RuntimeError(f"Pagination token repeated for {ref}")
+            seen_tokens.add(next_token)
+            page_token = next_token
+
+    return output_files, log_files
+
+
+def kernel_to_dict(kernel: Any) -> dict[str, Any]:
+    data = kernel.to_dict() if hasattr(kernel, "to_dict") else {}
+    # The SDK's compact to_dict() omits some list-valued fields. Preserve the
+    # authoritative attachment lists explicitly for the input manifest.
+    for name in (
+        "id", "ref", "title", "author", "slug", "last_run_time", "language",
+        "kernel_type", "is_private", "enable_gpu", "enable_internet", "category_ids",
+        "dataset_data_sources", "kernel_data_sources", "competition_data_sources",
+        "total_votes", "model_data_sources", "enable_tpu", "current_version_number",
+        "docker_image", "machine_shape",
+    ):
+        if hasattr(kernel, name):
+            data[name] = getattr(kernel, name)
+    return data
+
+
+def extract_notebook_text(path: Path) -> tuple[str, str, int, int]:
+    if path.suffix.lower() == ".ipynb":
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        code_cells: list[str] = []
+        markdown_cells: list[str] = []
+        for cell in notebook.get("cells", []):
+            source = "".join(cell.get("source", []))
+            if cell.get("cell_type") == "code":
+                code_cells.append(source)
+            elif cell.get("cell_type") == "markdown":
+                markdown_cells.append(source)
+        return "\n\n".join(code_cells), "\n\n".join(markdown_cells), len(code_cells), len(markdown_cells)
+    text = path.read_text(encoding="utf-8", errors="replace")
+    return text, "", 1, 0
+
+
+def count_pattern(text: str, pattern: str) -> int:
+    return len(re.findall(pattern, text, flags=re.IGNORECASE | re.MULTILINE))
+
+
+def extract_scores(text: str) -> list[float]:
+    values: list[float] = []
+    for match in re.findall(r"(?<!\d)(0(?:\.\d+)?|1(?:\.0+)?)(?!\d)", text):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < 5:
+                wait = 20 * (2 ** attempt)
+                print(f"HTTP {e.code} on {path}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            raise
 
 
 def api_json(path, params=None):
@@ -40,13 +234,76 @@ def api_json(path, params=None):
 
 def run(cmd, timeout=600, cwd=None):
     print("+", " ".join(cmd), flush=True)
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
-        print((p.stdout or "")[-4000:]); print((p.stderr or "")[-2000:], file=sys.stderr)
-        return p.returncode, (p.stdout or "") + (p.stderr or "")
-    except subprocess.TimeoutExpired as e:
-        print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
-        return 124, str(e)
+    for attempt in range(4):
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
+            print((p.stdout or "")[-4000:]); print((p.stderr or "")[-2000:], file=sys.stderr)
+            out = (p.stdout or "") + (p.stderr or "")
+            if p.returncode != 0 and ("429" in out or "TooManyRequests" in out or "rate limit" in out.lower()) and attempt < 3:
+                wait = 30 * (2 ** attempt)
+                print(f"rate-limited on {cmd[:3]}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            return p.returncode, out
+        except subprocess.TimeoutExpired as e:
+            print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
+            return 124, str(e)
+
+
+MAX_KERNEL_ARCHIVE_FILE_BYTES = 100 * 1024 * 1024
+MAX_KERNEL_ARCHIVE_TOTAL_BYTES = 512 * 1024 * 1024
+
+
+def safe_archive_target(root: Path, name: str) -> Path:
+    """Map a ZIP member name below root and reject POSIX/Windows traversal."""
+    posix_name = PurePosixPath(name)
+    windows_name = PureWindowsPath(name)
+    if (
+        not name
+        or not posix_name.parts
+        or "\\" in name
+        or posix_name.is_absolute()
+        or windows_name.is_absolute()
+        or windows_name.drive
+        or any(part == ".." for part in posix_name.parts)
+    ):
+        raise ValueError(f"Unsafe path in archive: {name!r}")
+    target = (root / Path(*posix_name.parts)).resolve()
+    if not target.is_relative_to(root):
+        raise ValueError(f"Archive member escapes destination: {name!r}")
+    return target
+
+
+def safe_extract_kernel_zip(archive: zipfile.ZipFile, destination: Path) -> None:
+    """Extract a downloaded kernel archive without path traversal or symlinks."""
+    root = destination.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    total_actual = 0
+    for member in archive.infolist():
+        name = member.filename
+        target = safe_archive_target(root, name)
+        mode = member.external_attr >> 16
+        if stat.S_ISLNK(mode):
+            raise ValueError(f"Symlink in Kaggle kernel archive is not allowed: {name!r}")
+        if member.file_size > MAX_KERNEL_ARCHIVE_FILE_BYTES:
+            raise ValueError(f"Kernel archive member exceeds size limit: {name!r}")
+        if member.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+
+        target.parent.mkdir(parents=True, exist_ok=True)
+        file_actual = 0
+        with archive.open(member) as source, target.open("wb") as output:
+            while True:
+                chunk = source.read(1024 * 1024)
+                if not chunk:
+                    break
+                file_actual += len(chunk)
+                total_actual += len(chunk)
+                if file_actual > MAX_KERNEL_ARCHIVE_FILE_BYTES or total_actual > MAX_KERNEL_ARCHIVE_TOTAL_BYTES:
+                    target.unlink(missing_ok=True)
+                    raise ValueError("Kernel archive exceeds decompressed size limit")
+                output.write(chunk)
 
 
 def list_kernels():
@@ -55,234 +312,199 @@ def list_kernels():
         ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending", "page": 1, "page_size": 30, "excludeNonAccessedDatasources": "true"}),
         ("/kernels/list", {"sort_by": "scoreDescending", "page": 1, "page_size": 50, "search": COMPETITION}),
     ]
-    last_err = None
-    for path, params in attempts:
+    for item in analyses:
+        scores = ", ".join(f"{score:.3f}" for score in item["score_mentions"][:3]) or "not in title/markdown"
+        signals = []
+        if item["architecture"]["async_coach"]:
+            signals.append("async/coach")
+        if item["architecture"]["motion_frames"]:
+            signals.append("temporal frames")
+        if item["architecture"]["controller_codegen"]:
+            signals.append("controller/codegen")
+        if item["architecture"]["stall_recovery"]:
+            signals.append("recovery")
+        if item["architecture"]["sample_game_ids"]:
+            signals.append("sample solvers")
+        lines.append(
+            f"| {item['rank']} | [{item['ref']}]({item['url']}) | {scores} | {item['votes']} | "
+            f"{item['source']['count']} files / {item['code_lines']} lines | {item['outputs']['count']} files / "
+            f"{item['outputs']['bytes'] / 1_000_000:.1f} MB | {', '.join(signals) or 'baseline'} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Cross-entry findings",
+            "",
+            "1. **The strong public cluster is a Qwen actor plus background coach.** The recurring stack is Qwen3.8-Flash-Next on SGLang/Pennyroyal with an MTP drafter, compact JSON actions, and asynchronous planning. This is the strongest transferable baseline in the downloaded set.",
+            "2. **Latency is the central bottleneck.** The harness decides every 200 ms. Notebooks that block on a VLM lose control cadence; the better designs use `sequence`, `skip`, fast CV reflexes, or non-blocking coach threads.",
+            "3. **Temporal perception matters.** Frame history/diffs, motion trails, and stateful notes appear in the improved variants and directly address velocity-blind single-frame actors.",
+            "4. **Recovery and lifecycle handling separate robust agents.** Menu detection, frozen-screen recovery, reload/relaunch handling, and per-game reset logic are essential because one `Agent` instance plays all 32 games.",
+            "5. **Sample-game solvers can overfit the public split.** Four practice games are included in the 16-game public average. Hardcoded solvers may raise public score without improving the 16 hidden private games, so the final candidate should keep sample solvers optional and preserve a generalist path.",
+            "6. **Controller generation needs verification.** Several entries synthesize Python controllers. AST restrictions, shadow execution on recent frames, latency budgets, and automatic ejection on scene changes are necessary to avoid brittle blind input loops.",
+            "",
+            "## Candidate design",
+            "",
+            "- Keep a deterministic sub-25 ms reflex layer active at every decision point.",
+            "- Use a fast non-thinking VLM actor only when the reflex layer is uncertain.",
+            "- Run the thinking coach asynchronously and gate stale advice during high-motion play.",
+            "- Encode motion from `obs.frames`/`obs.history` into one actor image to limit visual-token cost.",
+            "- Maintain a causal action ledger, stall telemetry, and reload-safe per-game state.",
+            "- Shadow-verify generated controllers before promotion and eject on scene shift, freeze, score stagnation, exception, or latency spike.",
+            "- Submit multiple controlled variants and rank them only by official Kaggle score.",
+            "",
+            "## Artifact layout",
+            "",
+            "```text",
+            "entries/<rank>-<owner>-<slug>/",
+            "  source/                  # notebook/script + kernel-metadata.json",
+            "  inputs/manifest.json     # competition/dataset/model/kernel input sources",
+            "  output/                  # every paginated output file + persisted .log",
+            "  errors.json              # per-entry failures, if any",
+            "```",
+            "",
+        ]
+    )
+    (analysis_dir / "report.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def download_top10(out_dir: Path) -> list[KernelRecord]:
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
+    api = KaggleApi()
+    api.authenticate()
+    kernels = retry_kaggle(
+        "list kernels",
+        lambda: api.kernels_list(competition=COMPETITION, sort_by="scoreDescending", page_size=100),
+    ) or []
+    if not kernels:
+        raise RuntimeError("Kaggle returned no public kernels for the competition")
+
+    entries_dir = out_dir / "entries"
+    entries_dir.mkdir(parents=True, exist_ok=True)
+    records: list[KernelRecord] = []
+
+    for rank, kernel in enumerate(kernels[:TOP_N], start=1):
+        ref = kernel.ref
+        entry_dir = entries_dir / f"{rank:02d}-{safe_component(ref)}"
+        source_dir = entry_dir / "source"
+        output_dir = entry_dir / "output"
+        input_dir = entry_dir / "inputs"
+        source_dir.mkdir(parents=True, exist_ok=True)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        input_dir.mkdir(parents=True, exist_ok=True)
+
+        metadata = kernel_to_dict(kernel)
+        record = KernelRecord(
+            rank=rank,
+            ref=ref,
+            title=kernel.title or ref,
+            author=kernel.author or ref.split("/", 1)[0],
+            language=kernel.language or "",
+            kernel_type=kernel.kernel_type or "",
+            votes=int(kernel.total_votes or 0),
+            last_run_time=str(kernel.last_run_time or ""),
+            version=int(kernel.current_version_number or 0),
+            metadata=metadata,
+            entry_dir=entry_dir,
+        )
+        print(f"[{rank:02d}/{TOP_N}] {ref} — {record.title}", flush=True)
+
         try:
-            data = api_json(path, params)
-            items = data if isinstance(data, list) else data.get("kernels") or data.get("items") or []
-            if items:
-                print(f"kernels/list via {params}: {len(items)} items")
-                return items
-        except Exception as e:
-            last_err = e
-            print(f"kernels/list {params} failed: {e}", file=sys.stderr)
-    # CLI fallback
-    rc, out = run(["kaggle", "kernels", "list", "--competition", COMPETITION,
-                   "--sort-by", "scoreDescending", "--page-size", "30", "-v"], timeout=180)
-    print("CLI kernels list raw (saved for inspection):\n", out[:8000])
-    raise RuntimeError(f"Could not list kernels via API: {last_err}")
+            retry_kaggle(
+                f"pull {ref}",
+                lambda: api.kernels_pull(ref, path=str(source_dir), metadata=True, quiet=True),
+            )
+            record.source_files = sorted(path for path in source_dir.rglob("*") if path.is_file())
+        except Exception as exc:  # per-entry isolation is deliberate
+            record.errors.append(f"source: {type(exc).__name__}: {exc}")
 
+        pulled_metadata: dict[str, Any] = {}
+        pulled_metadata_path = source_dir / "kernel-metadata.json"
+        if pulled_metadata_path.exists():
+            try:
+                pulled_metadata = json.loads(pulled_metadata_path.read_text(encoding="utf-8"))
+                metadata["pulled_metadata"] = pulled_metadata
+            except Exception as exc:
+                record.errors.append(f"metadata: {type(exc).__name__}: {exc}")
 
-def kernel_ref(item):
-    if item.get("ref"):
-        return item["ref"]
-    author = item.get("author") or item.get("userName") or item.get("owner") or "unknown"
-    slug = item.get("slug") or item.get("kernelSlug") or re.sub(r"[^a-z0-9]+", "-", (item.get("title") or "kernel").lower()).strip("-")
-    return f"{author}/{slug}"
-
-
-def pull_kernel(ref, dest: Path):
-    dest.mkdir(parents=True, exist_ok=True)
-    errors = []
-    rc, out = run(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m"], timeout=300)
-    if rc != 0:
-        errors.append(f"CLI pull rc={rc}: {out[-500:]}")
-    ipynbs = list(dest.rglob("*.ipynb"))
-    if not ipynbs:
-        # Direct API fallback: GET /kernels/pull/<ref> returns a zip
-        try:
-            raw = api_get(f"/kernels/pull/{ref}", timeout=180)
-            if raw[:1] == b"{":
-                errors.append(f"API pull JSON: {raw[:500]!r}")
-            else:
-                with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                    z.extractall(dest)
-                ipynbs = list(dest.rglob("*.ipynb"))
-        except Exception as e:
-            errors.append(f"API pull fallback failed: {e}")
-            print(f"pull fallback failed for {ref}: {e}", file=sys.stderr)
-    return ipynbs, errors
-
-
-def pull_output(ref, dest: Path):
-    """Best-effort: list + download small output files; record inventory, prune big files."""
-    info = {"listed": None, "downloaded": [], "skipped_big": []}
-    try:
-        info["listed"] = api_json(f"/kernels/output/{ref}")
-    except Exception as e:
-        info["listed_error"] = str(e)
-    rc, out = run(["kaggle", "kernels", "files", ref], timeout=120)
-    if rc == 0 and out.strip():
-        (dest / "output_files_list.txt").write_text(out)
-        info["files_list_tail"] = out[-2000:]
-    outdir = dest / "output"
-    rc, out = run(["kaggle", "kernels", "output", ref, "-p", str(outdir)], timeout=300)
-    if outdir.exists():
-        for f in sorted(outdir.rglob("*")):
-            if f.is_file():
-                mb = f.stat().st_size / 1e6
-                rel = str(f.relative_to(dest))
-                if mb > MAX_FILE_MB:
-                    info["skipped_big"].append({"file": rel, "mb": round(mb, 2)})
-                    f.unlink()
-                else:
-                    info["downloaded"].append({"file": rel, "mb": round(mb, 3)})
-        # prune empty dirs
-        for d in sorted(outdir.rglob("*"), reverse=True):
-            if d.is_dir():
-                try: d.rmdir()
-                except OSError: pass
-        if outdir.exists() and not any(outdir.iterdir()):
-            outdir.rmdir()
-    # Logs: try a few known endpoints, save any text we get
-    for lp in [f"/kernels/log/{ref}", f"/kernels/logs/{ref}"]:
-        try:
-            raw = api_get(lp, timeout=60)
-            (dest / "log.txt").write_bytes(raw)
-            info["log_endpoint"] = lp
-            break
-        except Exception:
-            continue
-    return info
-
-
-def extract_competition_text(root: Path):
-    """Download competition data in the runner, extract inventory + text files only."""
-    res = {"inventory_csv": None, "extracted": [], "error": None}
-    tmp = root / "_comp_tmp"; tmp.mkdir(parents=True, exist_ok=True)
-    rc, out = run(["kaggle", "competitions", "download", COMPETITION, "-p", str(tmp)], timeout=900)
-    zips = list(tmp.glob("*.zip"))
-    if not zips:
-        res["error"] = f"competition download produced no zip (rc={rc}): {out[-1000:]}"
-        return res
-    dest = root / "_competition_data_text"; dest.mkdir(parents=True, exist_ok=True)
-    inv = root / "_competition_inventory.csv"
-    with zipfile.ZipFile(zips[0]) as z, open(inv, "w", newline="") as fh:
-        w = csv.writer(fh); w.writerow(["path", "size_bytes"])
-        for zi in z.infolist():
-            w.writerow([zi.filename, zi.file_size])
-            if zi.is_dir() or zi.file_size > 10_000_000:
-                continue
-            if Path(zi.filename).suffix.lower() in TEXT_EXTS:
-                try:
-                    data = z.read(zi.filename)
-                    p = dest / zi.filename; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
-                    res["extracted"].append(zi.filename)
-                except Exception as e:
-                    print(f"extract skip {zi.filename}: {e}", file=sys.stderr)
-    res["inventory_csv"] = str(inv)
-    run(["rm", "-rf", str(tmp)], timeout=60)
-    return res
-
-
-CONST_RE = re.compile(r"^([A-Z][A-Z0-9_]{2,})\s*=\s*(.+)$", re.M)
-KEYWORDS = ["ACT_SECONDS", "TURN_SETTLE", "COACH", "ACTOR", "TIMEOUT", "TEMPERATURE", "MAX_TOKENS",
-            "MODEL", "SGLANG", "VLLM", "GRID", "CTL_", "TURN_MODE", "BUDGET", "INTERVAL", "CONTEXT",
-            "CROP", "WARMUP", "THREADS", "IMAGE", "SKIP", "PROGRAM", "COMMIT", "HISTORY", "FRAMES"]
-
-
-def summarize_notebook(ipynb: Path):
-    try:
-        nb = json.loads(ipynb.read_text(errors="replace"))
-    except Exception as e:
-        return {"error": str(e)}
-    cells = nb.get("cells", [])
-    code_cells = [c for c in cells if c.get("cell_type") == "code"]
-    code = "\n".join("".join(c.get("source", [])) for c in code_cells)
-    consts = {}
-    for name, val in CONST_RE.findall(code):
-        if any(k in name for k in KEYWORDS):
-            consts[name] = val.strip()[:160]
-    models = sorted(set(re.findall(r"[\w.-]+/[\w.-]*(?:qwen|gemma|llama|model)[\w.-]*", code, re.I)))[:20]
-    return {
-        "cells": len(cells), "code_cells": len(code_cells), "code_lines": code.count("\n") + 1,
-        "code_chars": len(code), "constants": consts, "model_refs": models,
-        "has_agent_py": "%%writefile" in code and "agent.py" in code,
-        "has_server_run": "GGAInferenceServer" in code,
-        "tools_mentioned": sorted(set(re.findall(r"\b(click|move|drag|scroll|press_key|hold_keys|key_down|key_up|wait|sequence|skip)\b", code))),
-    }
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--top-n", type=int, default=10)
-    ap.add_argument("--out", default="top10")
-    ap.add_argument("--skip-competition-data", action="store_true")
-    args = ap.parse_args()
-    root = Path(args.out); root.mkdir(parents=True, exist_ok=True)
-    if not (TOKEN or (USER and KEY)):
-        raise SystemExit("Missing KAGGLE_API_TOKEN (or KAGGLE_USERNAME/KAGGLE_KEY) env var")
-
-    snapshot_scores = {}
-    snap = Path("research/notebooks.json")
-    if snap.exists():
-        try:
-            snapshot_scores = {e["ref"]: e.get("score") for e in json.loads(snap.read_text())}
-        except Exception:
-            pass
-    items = list_kernels()
-    (root / "kernels_list_raw.json").write_text(json.dumps(items, indent=2)[:2_000_000])
-    seen, refs = set(), []
-    for it in items:
-        ref = kernel_ref(it)
-        if ref in seen:
-            continue
-        seen.add(ref); refs.append(it)
-        if len(refs) >= args.top_n:
-            break
-
-    index = []
-    for rank, it in enumerate(refs, 1):
-        ref = kernel_ref(it)
-        slug = ref.split("/", 1)[-1]
-        author = ref.split("/", 1)[0]
-        dest = root / f"{rank:02d}_{author}_{slug}"
-        print(f"\n=== #{rank} {ref} score={it.get('publicScore') or it.get('score')} votes={it.get('totalVotes')} ===")
-        entry = {
-            "rank": rank, "ref": ref, "title": it.get("title"), "author": it.get("author") or author,
-            "public_score": it.get("publicScore", it.get("score")) or snapshot_scores.get(ref), "total_votes": it.get("totalVotes"),
-            "last_run_time": it.get("lastRunTime"), "list_item": it, "dir": str(dest),
+        attachment_metadata = pulled_metadata or metadata
+        input_manifest = {
+            "ref": ref,
+            "competition_sources": attachment_metadata.get("competition_sources", attachment_metadata.get("competition_data_sources", [])),
+            "dataset_sources": attachment_metadata.get("dataset_sources", attachment_metadata.get("dataset_data_sources", [])),
+            "model_sources": attachment_metadata.get("model_sources", attachment_metadata.get("model_data_sources", [])),
+            "kernel_sources": attachment_metadata.get("kernel_sources", attachment_metadata.get("kernel_data_sources", [])),
+            "note": "Source manifests are saved verbatim. Large attached model weights are referenced, not duplicated, because they are shared Kaggle inputs rather than notebook output.",
         }
-        ipynbs, pull_errors = pull_kernel(ref, dest)
-        entry["pull_errors"] = pull_errors
-        entry["notebooks"] = [str(p) for p in ipynbs]
-        meta_files = list(dest.glob("*metadata*.json"))
-        if meta_files:
-            try: entry["metadata"] = json.loads(meta_files[0].read_text(errors="replace"))
-            except Exception: pass
-        if ipynbs:
-            entry["summary"] = summarize_notebook(ipynbs[0])
-        entry["output"] = pull_output(ref, dest)
-        index.append(entry)
-        (root / "index.json").write_text(json.dumps(index, indent=2, default=str)[:4_000_000])
+        json_dump(input_dir / "manifest.json", input_manifest)
+        time.sleep(2)
 
-    comp = {} if args.skip_competition_data else extract_competition_text(root)
+        try:
+            record.output_files, record.log_files = retry_kaggle(
+                f"outputs {ref}",
+                lambda: download_all_outputs(api, ref, output_dir),
+            )
+        except Exception as exc:
+            record.errors.append(f"output: {type(exc).__name__}: {exc}")
 
-    lines = ["# Top-10 Public Code Entries — Generalist Gaming Agent (165501)", "",
-             "Downloaded via GitHub Actions (`scripts/download_top10.py`). Sorted by public score (descending).", ""]
-    for e in index:
-        lines.append(f"## #{e['rank']} {e['ref']} — score {e['public_score']}")
-        lines.append(f"- Title: {e.get('title')} | Author: {e.get('author')} | Votes: {e.get('total_votes')} | Last run: {e.get('last_run_time')}")
-        s = e.get("summary") or {}
-        if s and "code_lines" in s:
-            lines.append(f"- Notebook: {s.get('cells')} cells ({s.get('code_cells')} code), {s.get('code_lines')} code lines, server_run={s.get('has_server_run')}, agent_py={s.get('has_agent_py')}")
-            if s.get("constants"):
-                lines.append("- Key constants:")
-                for k, v in list(s["constants"].items())[:40]:
-                    lines.append(f"  - `{k} = {v}`")
-        m = e.get("metadata") or {}
-        if m:
-            lines.append(f"- Metadata sources: datasets={m.get('dataset_sources')} models={m.get('model_sources')} kernels={m.get('kernel_sources')} competition={m.get('competition_sources')}")
-        o = e.get("output") or {}
-        lines.append(f"- Output files kept: {[d['file'] for d in o.get('downloaded', [])]} skipped_big: {o.get('skipped_big')}")
-        lines.append("")
-    lines.append(f"## Competition data extract\n- inventory: {comp.get('inventory_csv')}  error: {comp.get('error')}")
-    lines.append(f"- text files extracted: {len(comp.get('extracted', []))}")
-    (root / "INDEX.md").write_text("\n".join(lines))
-    (root / "index.json").write_text(json.dumps({"kernels": index, "competition_data": comp}, indent=2, default=str)[:6_000_000])
-    print("\n".join(lines))
-    print("\nDONE top10 download")
+        json_dump(
+            entry_dir / "output_inventory.json",
+            {
+                "ref": ref,
+                "files": [
+                    {"path": str(path.relative_to(entry_dir)), "bytes": path.stat().st_size}
+                    for path in record.output_files
+                    if path.exists()
+                ],
+                "logs": [
+                    {"path": str(path.relative_to(entry_dir)), "bytes": path.stat().st_size}
+                    for path in record.log_files
+                    if path.exists()
+                ],
+            },
+        )
+
+        try:
+            status = retry_kaggle(f"status {ref}", lambda: api.kernels_status(ref))
+            json_dump(entry_dir / "status.json", status.to_dict() if hasattr(status, "to_dict") else {"status": str(status)})
+        except Exception as exc:
+            record.errors.append(f"status: {type(exc).__name__}: {exc}")
+
+        json_dump(entry_dir / "kernel.json", metadata)
+        json_dump(entry_dir / "errors.json", {"ref": ref, "errors": record.errors})
+        records.append(record)
+        time.sleep(8)
+
+    return records
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=Path("research/top10"), help="Download root")
+    parser.add_argument("--analysis", type=Path, default=Path("research/analysis"), help="Static-analysis output root")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv or sys.argv[1:])
+    records = download_top10(args.out)
+    analyses = [analyze_kernel(record, args.analysis) for record in records]
+    write_reports(records, analyses, args.analysis)
+    print(f"Downloaded {len(records)} kernels; wrote analysis to {args.analysis}")
+    return 0 if records else 1
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback
+        tb = traceback.format_exc()
+        print(tb, file=sys.stderr)
+        try:
+            Path("top10").mkdir(parents=True, exist_ok=True)
+            Path("top10/ERROR.txt").write_text(tb)
+        except Exception:
+            pass
+        raise

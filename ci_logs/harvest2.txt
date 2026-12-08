@@ -1,0 +1,290 @@
++ kaggle competitions download generalist-gaming-agent -f gga/protocol.py -p research/harness/_tmp
+Downloading protocol.py to research/harness/_tmp/gga
+
+
+  0%|          | 0.00/25.6k [00:00<?, ?B/s]
+100%|██████████| 25.6k/25.6k [00:00<00:00, 80.2MB/s]
+
+{"file": "gga/protocol.py", "rc": 0, "extracted": ["protocol.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f gga/game.py -p research/harness/_tmp
+Downloading game.py to research/harness/_tmp/gga
+
+
+  0%|          | 0.00/53.5k [00:00<?, ?B/s]
+100%|██████████| 53.5k/53.5k [00:00<00:00, 2.08MB/s]
+
+{"file": "gga/game.py", "rc": 0, "extracted": ["game.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f gga/spec.py -p research/harness/_tmp
+Downloading spec.py to research/harness/_tmp/gga
+
+
+  0%|          | 0.00/4.24k [00:00<?, ?B/s]
+100%|██████████| 4.24k/4.24k [00:00<00:00, 20.5MB/s]
+
+{"file": "gga/spec.py", "rc": 0, "extracted": ["spec.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f gga/scoring.py -p research/harness/_tmp
+Downloading scoring.py to research/harness/_tmp/gga
+
+
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]
+100%|██████████| 14.2k/14.2k [00:00<00:00, 45.9MB/s]
+
+{"file": "gga/scoring.py", "rc": 0, "extracted": ["scoring.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f gga/runner.py -p research/harness/_tmp
+Downloading runner.py to research/harness/_tmp/gga
+
+
+  0%|          | 0.00/30.1k [00:00<?, ?B/s]
+100%|██████████| 30.1k/30.1k [00:00<00:00, 1.80MB/s]
+
+{"file": "gga/runner.py", "rc": 0, "extracted": ["runner.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f gga/state.py -p research/harness/_tmp
+Downloading state.py to research/harness/_tmp/gga
+
+
+  0%|          | 0.00/8.28k [00:00<?, ?B/s]
+100%|██████████| 8.28k/8.28k [00:00<00:00, 28.5MB/s]
+
+{"file": "gga/state.py", "rc": 0, "extracted": ["state.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f gga/replay.py -p research/harness/_tmp
+Downloading replay.py to research/harness/_tmp/gga
+
+
+  0%|          | 0.00/3.63k [00:00<?, ?B/s]
+100%|██████████| 3.63k/3.63k [00:00<00:00, 16.6MB/s]
+
+{"file": "gga/replay.py", "rc": 0, "extracted": ["replay.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f gga/__init__.py -p research/harness/_tmp
+Downloading __init__.py to research/harness/_tmp/gga
+
+
+0.00B [00:00, ?B/s]
+0.00B [00:00, ?B/s]
+
+{"file": "gga/__init__.py", "rc": 0, "extracted": ["__init__.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f kaggle_evaluation/gga/gga_inference_server.py -p research/harness/_tmp
+Downloading gga_inference_server.py to research/harness/_tmp/kaggle_evaluation/gga
+
+
+  0%|          | 0.00/12.7k [00:00<?, ?B/s]
+100%|██████████| 12.7k/12.7k [00:00<00:00, 39.9MB/s]
+
+{"file": "kaggle_evaluation/gga/gga_inference_server.py", "rc": 0, "extracted": ["gga_inference_server.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f kaggle_evaluation/gga/__init__.py -p research/harness/_tmp
+Downloading __init__.py to research/harness/_tmp/kaggle_evaluation/gga
+
+
+0.00B [00:00, ?B/s]
+0.00B [00:00, ?B/s]
+
+{"file": "kaggle_evaluation/gga/__init__.py", "rc": 0, "extracted": ["__init__.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f kaggle_evaluation/gga_gateway.py -p research/harness/_tmp
+Downloading gga_gateway.py to research/harness/_tmp/kaggle_evaluation
+
+
+  0%|          | 0.00/44.3k [00:00<?, ?B/s]
+100%|██████████| 44.3k/44.3k [00:00<00:00, 1.09MB/s]
+
+{"file": "kaggle_evaluation/gga_gateway.py", "rc": 0, "extracted": ["gga_gateway.py"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f games.json -p research/harness/_tmp
+Downloading games.json to research/harness/_tmp
+
+
+  0%|          | 0.00/5.03k [00:00<?, ?B/s]
+100%|██████████| 5.03k/5.03k [00:00<00:00, 58.6MB/s]
+
+{"file": "games.json", "rc": 0, "extracted": ["games.json"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f dataset_provenance.json -p research/harness/_tmp
+Downloading dataset_provenance.json to research/harness/_tmp
+
+
+  0%|          | 0.00/319 [00:00<?, ?B/s]
+100%|██████████| 319/319 [00:00<00:00, 2.99MB/s]
+
+{"file": "dataset_provenance.json", "rc": 0, "extracted": ["dataset_provenance.json"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f assets.sha256 -p research/harness/_tmp
+Downloading assets.sha256 to research/harness/_tmp
+
+
+  0%|          | 0.00/7.81k [00:00<?, ?B/s]
+100%|██████████| 7.81k/7.81k [00:00<00:00, 33.6MB/s]
+
+{"file": "assets.sha256", "rc": 0, "extracted": ["assets.sha256"], "log_tail": ""}
++ kaggle competitions download generalist-gaming-agent -f __init__.py -p research/harness/_tmp
+Downloading __init__.py to research/harness/_tmp
+
+
+0.00B [00:00, ?B/s]
+0.00B [00:00, ?B/s]
+
+{"file": "__init__.py", "rc": 0, "extracted": ["__init__.py"], "log_tail": ""}
++ kaggle kernels pull martynaplomecka/gga-starter-gemma-4-31b-on-transformers -p research/harness/starters/starter_gemma -m
+Source code and metadata downloaded to research/harness/starters/starter_gemma
+
++ kaggle kernels pull martynaplomecka/gga-starter-drex-max-decision-model -p research/harness/starters/starter_drex -m
+Source code and metadata downloaded to research/harness/starters/starter_drex
+
+{
+  "files": [
+    {
+      "file": "gga/protocol.py",
+      "rc": 0,
+      "extracted": [
+        "protocol.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/game.py",
+      "rc": 0,
+      "extracted": [
+        "game.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/spec.py",
+      "rc": 0,
+      "extracted": [
+        "spec.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/scoring.py",
+      "rc": 0,
+      "extracted": [
+        "scoring.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/runner.py",
+      "rc": 0,
+      "extracted": [
+        "runner.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/state.py",
+      "rc": 0,
+      "extracted": [
+        "state.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/replay.py",
+      "rc": 0,
+      "extracted": [
+        "replay.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "gga/__init__.py",
+      "rc": 0,
+      "extracted": [
+        "__init__.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "kaggle_evaluation/gga/gga_inference_server.py",
+      "rc": 0,
+      "extracted": [
+        "gga_inference_server.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "kaggle_evaluation/gga/__init__.py",
+      "rc": 0,
+      "extracted": [
+        "__init__.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "kaggle_evaluation/gga_gateway.py",
+      "rc": 0,
+      "extracted": [
+        "gga_gateway.py"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "games.json",
+      "rc": 0,
+      "extracted": [
+        "games.json"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "dataset_provenance.json",
+      "rc": 0,
+      "extracted": [
+        "dataset_provenance.json"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "assets.sha256",
+      "rc": 0,
+      "extracted": [
+        "assets.sha256"
+      ],
+      "log_tail": ""
+    },
+    {
+      "file": "__init__.py",
+      "rc": 0,
+      "extracted": [
+        "__init__.py"
+      ],
+      "log_tail": ""
+    }
+  ],
+  "starters": [
+    {
+      "ref": "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+      "rc": 0,
+      "files": [
+        "gga-starter-gemma-4-31b-on-transformers.ipynb",
+        "kernel-metadata.json"
+      ]
+    },
+    {
+      "ref": "martynaplomecka/gga-starter-drex-max-decision-model",
+      "rc": 0,
+      "files": [
+        "gga-starter-drex-max-decision-model.ipynb",
+        "kernel-metadata.json"
+      ]
+    }
+  ],
+  "kit": {
+    "rows": 434,
+    "kit": [
+      "kit/browsers/chromium-1223/DEPENDENCIES_VALIDATED",
+      "kit/browsers/chromium-1223/INSTALLATION_COMPLETE",
+      "kit/browsers/chromium-1223/chrome-linux64/ABOUT",
+      "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/preloaded_data.pb",
+      "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/privacy-sandbox-attestations.dat",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/LICENSE",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome-wrapper",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_100_percent.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_200_percent.pak",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_crashpad_handler",
+      "kit/browsers/chromium-1223/chrome-linux64/chrome_sandbox",
+      "kit/browsers/chromium-1223/chrome-linux64/deb.deps",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-af.hyb",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-as.hyb",
+  

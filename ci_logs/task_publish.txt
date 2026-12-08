@@ -1,0 +1,5 @@
+== arena task: publish {}
+rc=0
+
+existing kernel: 150535363 'GGA Arena Submission'
+push -> 200 {"errorNullable": "Maximum batch GPU session count of 2 reached.", "ref": "", "url": "", "versionNumber": 0, "hasVersionNumber": false, "error": "Maximum batch GPU session count of 2 reached.", "hasError": true, "invalidTags": [], "invalidDatasetSources": [], "invalidCompetitionSources": [], "invalidKernelSources": [], "invalidModelSources": [], "kernelId": 0}

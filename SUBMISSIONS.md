@@ -1,26 +1,24 @@
 # Submission ledger (organised by score, descending)
 
-Competition: <https://www.kaggle.com/competitions/generalist-gaming-agent> · Kaggle account `sonnguyen10`
+| Score | Notebook / kernel | Status |
+|---|---|---|
+| 0.588 | leaderboard #1 (dfranzen, private) | target to beat |
+| 0.429 | ozertuu/gga-agent-0-429 (public best) | reference baseline |
+| 0.415 | kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode | reference |
+| 0.410 | shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin | reference |
+| 0.401 | dosjannazirbayev/notebook47bfca4f36 | reference |
+| 0.392 | flexonafft/qwen-you-have-10-minutes-gga | reference |
+| 0.388 | kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor | reference |
+| 0.388 | goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 | reference |
+| 0.387 | ozertuu/gga-sglang-cache-builder | reference |
+| 0.387 | areebbb/gga-0-387-when-should-an-agent-ignore-its-coach | reference |
+| 0.386 | dennis6886/gga-agent-qwen-actor-and-background-coach | reference |
+| — | submissions/baseline-v1 (parallel session, main) | publish run 48094034820: no Kaggle submission recorded |
+| pending | submissions/v1/gga-improved-v1.ipynb | top-10 synthesis; validated locally, queued for GitHub Actions push + submit; score ~6 h after submit |
+| pending | submissions/v2/gga-high-performance.ipynb | 0.429 baseline + determinism/action guard; fallback candidate |
 
-| Score | Notebook (kernel) | Version | Submitted (UTC) | Notes |
-|---:|---|---:|---|---|
-| 0.588 | — (leaderboard #1, `dfranzen`, not public) | — | — | reference ceiling for the private LB |
-| 0.429 | `ozertuu/gga-agent-0-429` (public, not ours) | — | — | best *public* entry; base of `gga-v1` |
-| pending | `sonnguyen10/gga-v1` | — | — | ours: entry #1 + 4 patches, push+submit in progress |
+## PRs merged from this branch
 
-## Rules we are working under
-
-* max 5 submissions/day, ~6 h scoring latency, run-to-run noise 0.001–0.01
-* a code submission needs an explicit kernel **version** (`-k owner/slug -v N`)
-* each notebook version only runs if an account-wide GPU session slot is free
-  (`Maximum batch GPU session count of 2 reached` otherwise)
-* public LB = 16 games *including* the 4 sample games; private LB = the other 16
-
-## How a submission is produced
-
-1. `python scripts/build_notebook.py --base entries/01_...ipynb --name gga-vN --id sonnguyen10/gga-vN --patch ...`
-2. commit + push the branch (the workflow lives on `main`, so jobs are dispatched, not push-triggered)
-3. `gh workflow run gga.yml -f mode=push -f args="--dir notebooks/gga-vN --wait 90 --submit --message ..."`
-4. the job pushes the kernel, waits for the version, submits it, and commits `out/push_result.json`,
-   `logs/<id>.log`, `notebooks/gga-vN/run_log.txt` back onto the branch
-5. `mode=submissions` polls `out/submissions.json` until the public score appears
+#5 pipeline · #7 commit-back · #10 CLI pin · #12 log capture · #15 pipefail fix ·
+#16 kaggle==2.2.5 · #19 429 resilience · #32 paced collection retries ·
+#42 complete top-10 corpus + resumable completion · #44 v1 synthesis + top-10 bundle

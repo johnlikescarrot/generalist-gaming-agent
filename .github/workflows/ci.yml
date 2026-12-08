@@ -1,0 +1,56 @@
+name: CI
+
+# Every push/PR: unit-test the agent, regenerate the notebook, verify it is a
+# valid nbformat 4 document with all four required cells. Keeps the deliverable
+# trustworthy without touching Kaggle.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install test deps
+        run: python -m pip install --upgrade pillow nbformat requests
+
+      - name: Run archive and workflow safety tests
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Unit-test the agent policy
+        run: python tests/test_agent.py
+
+      - name: Regenerate + validate the submission notebook
+        run: |
+          set -euo pipefail
+          python scripts/build_notebook.py
+          python - <<'PY'
+          import json, nbformat
+          nb = nbformat.read('notebook/gga_agent.ipynb', as_version=4)
+          nbformat.validate(nb)
+          cells = [c.cell_type for c in nb.cells]
+          assert cells[0] == 'markdown', cells
+          assert cells.count('code') >= 3, cells
+          src = ''.join(nb.cells[1].source)
+          assert src.startswith('%%writefile /kaggle/working/agent.py'), src[:60]
+          assert 'GGAInferenceServer' in ''.join(nb.cells[-1].source)
+          print('notebook OK:', cells)
+          PY
+          git diff --exit-code notebook/gga_agent.ipynb && echo 'notebook is in sync with agent.py'
+
+      - name: Compile-check all python
+        run: python -m compileall -q scripts notebook tests

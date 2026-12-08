@@ -1,0 +1,70 @@
+{
+  "count": 13,
+  "files": [
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/01_0.429_ozertuu_gga-agent-0-429/gga-agent-0-429.ipynb",
+      "bytes": 313649,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/02_0.415_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode/gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+      "bytes": 304301,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/03_0.410_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/gga-rebuild-0-399-credited-kindasomethin.ipynb",
+      "bytes": 304301,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/04_0.401_dosjannazirbayev_notebook47bfca4f36/notebook47bfca4f36.ipynb",
+      "bytes": 362734,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/05_0.392_flexonafft_qwen-you-have-10-minutes-gga/qwen-you-have-10-minutes-gga.ipynb",
+      "bytes": 255981,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/06_0.388_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/gga-0-388-stateful-thinking-coach-fast-actor.ipynb",
+      "bytes": 300869,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/07_0.388_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb",
+      "bytes": 581194,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/08_0.387_ozertuu_gga-sglang-cache-builder/gga-sglang-cache-builder.ipynb",
+      "bytes": 321140,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/09_0.387_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/gga-0-387-when-should-an-agent-ignore-its-coach.ipynb",
+      "bytes": 351998,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/10_0.386_dennis6886_gga-agent-qwen-actor-and-background-coach/gga-agent-qwen-actor-and-background-coach.ipynb",
+      "bytes": 293867,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/11_0.385_evgendvorkin_gga-glitched-15-3-15-terraform-0-0-831-local/gga-glitched-15-3-15-terraform-0-0-831-local.ipynb",
+      "bytes": 857995,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/12_0.093_martynaplomecka_gga-starter-gemma-4-31b-on-transformers/gga-starter-gemma-4-31b-on-transformers.ipynb",
+      "bytes": 24812,
+      "metadata_id": ""
+    },
+    {
+      "path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/13_0.058_martynaplomecka_gga-starter-drex-max-decision-model/gga-starter-drex-max-decision-model.ipynb",
+      "bytes": 23874,
+      "metadata_id": ""
+    }
+  ]
+}

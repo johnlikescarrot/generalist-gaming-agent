@@ -1,0 +1,55 @@
+score-sorted candidates: 30
+   1. ozertuu/gga-agent-0-429                                      votes= 177 title='GGA Agent 0.429+'
+   2. kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode  votes=  85 title='GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode'
+   3. shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin   votes=  13 title='GGA rebuild 0.399 credited (kindasomethin)'
+   4. dosjannazirbayev/notebook47bfca4f36                          votes=  28 title='notebook47bfca4f36'
+   5. flexonafft/qwen-you-have-10-minutes-gga                      votes=  70 title='Qwen, You Have 10 Minutes | GGA'
+   6. kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor   votes= 140 title='GGA 0.388 | Stateful Thinking Coach + Fast Actor'
+   7. goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388         votes=   2 title='GGA | Coach Agent Fixes + Noise A/B | LB 0.388'
+   8. ozertuu/gga-sglang-cache-builder                             votes=  10 title='GGA SGLang Cache Builder'
+   9. areebbb/gga-0-387-when-should-an-agent-ignore-its-coach      votes=  69 title='GGA 0.387 | When Should an Agent Ignore Its Coach?'
+  10. dennis6886/gga-agent-qwen-actor-and-background-coach         votes=  66 title='GGA Agent | Qwen actor and background coach'
+  11. evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local    votes=  81 title='GGA | Glitched 15: 3→15 | Terraform: 0→0.831 Local'
+  12. salemali7/gga-v7-hud-3min-video-check-the-output             votes=   7 title='GGA v7 HUD 3min video check the output'
+  13. dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob      votes=   3 title='GGA 0.371 / 0.344 | Coach + Actor, one-line knob'
+  14. ctogaurav/gga-v39-fresh-stall                                votes=   0 title='GGA v39 fresh stall'
+  15. asteriospanoras/gga-best-public-agents-explained-in-pictures votes=  44 title='GGA | Best public agents, Explained in Pictures'
+  16. alexchilton/gga-0-369-failure-notes-two-frames-measured      votes=  29 title='GGA 0.369 | Failure Notes + Two Frames: Measured'
+  17. kozykappa/gga-lb-0-360                                       votes= 155 title='GGA LB[0.360]'
+  18. huikang/gga-public-solver                                    votes=  73 title='GGA Public Solver'
+  19. lucifer19/black-cat-reflex-gga-baseline-agent                votes=   7 title='🐈\u200d⬛ Black Cat Reflex | GGA Baseline Agent'
+  20. ctogaurav/gga-v34-kindred                                    votes=   0 title='GGA v34 kindred'
+  21. lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers votes=  46 title='0.354 | Qwen3.8-Flash-Next Writes Game Controllers'
+  22. alexchilton/gga-qwen-coach-ca2                               votes=  24 title='GGA Qwen Coach CA2'
+  23. hohohozzz/gga-qwen3-8-flash-next-baseline                    votes=   2 title='GGA Qwen3-8 Flash-Next Baseline'
+  24. nihilisticneuralnet/gga-qwen3-8-flash-next-agent             votes=  65 title='GGA: Qwen3.8 Flash Next agent'
+  25. masumhuq/gga-v1-fork-0360                                    votes=   7 title='GGA v1 fork 0360'
+  26. mobeenfatimah/gga-lb-0-36                                    votes=   0 title='GGA-LB [0.36]'
+  27. ctogaurav/gga-v11-commit                                     votes=   1 title='GGA v11 commit'
+  28. rishabhbafnaiiitd/gga-adaptive-vla-fast-reflex-solver        votes=  12 title='🎮 GGA: Adaptive VLA & Fast-Reflex Solver'
+  29. ctogaurav/gga-v6-qwen-coach-start                            votes=   2 title='GGA v6 Qwen Coach Start'
+  30. emreobanmm/gga-qwen-v360q                                    votes=   2 title='gga-qwen-v360q'
+[1/10] pull ozertuu/gga-agent-0-429
+   st=200 chars=313625 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[2/10] pull kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
+   st=200 chars=304277 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[3/10] pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin
+    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=shoryakumarmishra&kernelSlug=gga-reb)
+   st=200 chars=304277 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[4/10] pull dosjannazirbayev/notebook47bfca4f36
+    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=dosjannazirbayev&kernelSlug=notebook)
+   st=200 chars=362704 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[5/10] pull flexonafft/qwen-you-have-10-minutes-gga
+   st=200 chars=255967 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[6/10] pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor
+   st=200 chars=300845 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[7/10] pull goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+   st=200 chars=581168 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[8/10] pull ozertuu/gga-sglang-cache-builder
+    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=ozertuu&kernelSlug=gga-sglang-cache-)
+   st=200 chars=321113 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[9/10] pull areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+   st=200 chars=351953 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+[10/10] pull dennis6886/gga-agent-qwen-actor-and-background-coach
+   st=200 chars=293843 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+wrote manifest with 10 entries

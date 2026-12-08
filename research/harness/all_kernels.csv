@@ -1,0 +1,101 @@
+ref,title,author,lastRunTime,totalVotes
+ozertuu/gga-sglang-cache-builder,GGA SGLang Cache Builder,Ertuğrul Özer,2026-12-08 12:46:57.797000,10
+flexonafft/qwen-you-have-10-minutes-gga,"Qwen, You Have 10 Minutes | GGA",Igor Zharov,2026-12-08 13:14:49.957000,70
+messamrazahashmi/test-notebook,test-notebook,Messam Raza Hashmi ,2026-12-08 14:27:19.110000,1
+goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388,GGA | Coach Agent Fixes + Noise A/B | LB 0.388,goodpjw2008,2026-12-08 13:22:03.887000,1
+zhitaozou/gga-v5-0-429,GGA v5 0.429,zhi-tao zou,2026-12-08 12:42:33.493000,2
+dennis6886/gga-agent-qwen-actor-and-background-coach,GGA Agent | Qwen actor and background coach,奶龙,2026-12-08 14:04:43.380000,66
+zhitaozou/gga-base-qwen4-0-429,GGA base qwen4 0.429,zhi-tao zou,2026-12-08 12:03:54.547000,1
+zhitaozou/gga-base-rtx-0-429,GGA base rtx 0.429,zhi-tao zou,2026-12-08 12:03:45.100000,1
+alexchilton/gga-0-369-failure-notes-two-frames-measured,GGA 0.369 | Failure Notes + Two Frames: Measured,alex chilton,2026-12-07 17:44:28.070000,29
+areebbb/gga-0-387-when-should-an-agent-ignore-its-coach,GGA 0.387 | When Should an Agent Ignore Its Coach?,Areeb Ali,2026-12-08 14:33:45.077000,69
+navaneethyadamreddy/gga-reactive-baseline-20261208,GGA Reactive Baseline 20261208,Navaneeth Yadamreddy,2026-12-08 08:20:06.840000,0
+zhitaozou/gga-qwen4-0-429,GGA qwen4 0.429,zhi-tao zou,2026-12-08 07:47:40.610000,0
+hohohozzz/gga-modular-v1-coach-actor-scoreproxy,GGA Modular V1 Coach Actor ScoreProxy,hohohoZzZ,2026-12-08 06:53:51.100000,0
+nabinpatra/gga-agent-action-memory-loop-breaking,GGA Agent: Action Memory & Loop Breaking,Nabin Patra,2026-12-08 05:15:39.357000,0
+zhitaozou/gga-reflect2-public,GGA reflect2 public,zhi-tao zou,2026-12-08 05:44:45.340000,0
+koushikkumardinda/gga-real-time-dual-system-offline-vlm-agent,GGA: Real-Time Dual-System Offline VLM Agent,KOUSHIK KUMAR DINDA,2026-12-07 08:52:45.177000,8
+asteriospanoras/gga-best-public-agents-explained-in-pictures,"GGA | Best public agents, Explained in Pictures",Asterios Panoras,2026-12-06 21:09:54.627000,44
+haileycheng/gga-sample-games-briefs-and-the-cost-of-thinking,"GGA: Sample Games, Briefs and the Cost of Thinking",Hailey Cheng,2026-12-07 06:31:58.637000,9
+shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin,GGA rebuild 0.399 credited (kindasomethin),shoryakumar mishra,2026-12-05 08:51:40.573000,12
+lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers,0.354 | Qwen3.8-Flash-Next Writes Game Controllers,Vladislav Lavrentev,2026-12-04 05:04:38.460000,46
+avikdas567/optical-flow-agency-ucb1-for-real-time-pomdps,"Optical Flow, Agency & UCB1 for Real-Time POMDPs",Avik Das,2026-12-06 06:40:03.577000,14
+evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local,GGA | Glitched 15: 3→15 | Terraform: 0→0.831 Local,Дворкин Евгений Владимирович,2026-12-08 08:11:20.967000,81
+alexchilton/gga-qwen-coach-ca2,GGA Qwen Coach CA2,alex chilton,2026-11-27 13:01:20.917000,24
+avikdas567/asynchronous-multi-tier-policy-for-visual-control,Asynchronous Multi-Tier Policy for Visual Control,Avik Das,2026-11-24 06:09:04.117000,19
+dngphmtriu/gga-duong-s-journey,GGA: Duong's Journey,Dương Phạm Triều,2026-12-08 14:24:32.400000,0
+salemali7/gga-v7-hud-3min-video-check-the-output,GGA v7 HUD 3min video check the output,Salem Ali,2026-12-05 12:22:32.460000,7
+abh001/gga-eda-signals-models-and-rl,GGA EDA Signals Models and RL,AbhilashVJ,2026-11-24 03:48:39.797000,8
+masumhuq/gga-v1-fork-0360,GGA v1 fork 0360,Masum Huq,2026-12-01 22:35:57.753000,7
+malyshevdanil/gga-brief-aware-planner-actor-smart-unstick,GGA: Brief-Aware Planner/Actor + Smart Unstick,Malyshev Danil,2026-11-24 06:08:04.687000,16
+rishabhbafnaiiitd/gga-adaptive-vla-fast-reflex-solver,🎮 GGA: Adaptive VLA & Fast-Reflex Solver,Rishabh Bafna,2026-11-30 02:58:39.370000,12
+dariushafshar/gga-cpu-only-0-196-public-lb-sample-games-alone,"GGA CPU-only: 0.196 public LB, sample games alone",Dariush Afshar,2026-12-05 04:54:15.680000,11
+avazaku/relay-arcade-qwen-and-visual-specialists,Relay Arcade | Qwen and Visual Specialists,Sargis Khachatryan,2026-12-02 17:03:00.287000,11
+b05204047elias/the-game-restarted-your-agent-missed-it,The Game Restarted. Your Agent Missed It.,Elias T.-H. Shieh,2026-11-30 08:44:03.337000,8
+salemali7/gga-v2,GGA v2,Salem Ali,2026-11-27 18:21:00.283000,8
+lucifer19/black-cat-reflex-gga-baseline-agent,🐈‍⬛ Black Cat Reflex | GGA Baseline Agent,Krizsó Gergely,2026-12-04 17:23:01.537000,7
+nihilisticneuralnet/gga-qwen3-8-flash-next-agent,GGA: Qwen3.8 Flash Next agent,parthenos,2026-12-02 23:22:38.280000,65
+levankhai/ssc-correction-calibration-optimization,SSC Correction Calibration _Optimization,Le Van Khai,2026-12-08 14:57:39.550000,0
+salemali7/gga-fast-vllm-agent,GGA Fast vLLM Agent,Salem Ali,2026-12-02 15:29:07.150000,7
+sheroleg/gga-gemma-4-background-planner-cpu-reflex,GGA: Gemma 4 Background Planner + CPU Reflex,Oleg Sher,2026-11-25 13:51:05.107000,7
+alexchilton/gga-open-jam-games-test-set-runner,GGA Open Jam Games: Test Set Runner,alex chilton,2026-11-24 22:28:37.320000,7
+goblinhighpriest/gga-from-scratch,GGA from Scratch,goblin_high_priest,2026-12-07 23:34:21.800000,0
+arizalfirdaus123/gga-score-anatomy-and-qwen-stack-explained,GGA Score Anatomy and Qwen Stack Explained,Arizal Muluk,2026-12-01 11:41:46.703000,6
+sheroleg/gga-cpu-specialists-adaptive-explorer-no-gpu,GGA: CPU Specialists + Adaptive Explorer (no GPU),Oleg Sher,2026-11-25 13:49:48.353000,6
+loubearden/gga-cpu-v16b-baseline-repro,GGA CPU v16b baseline repro,lou bearden,2026-12-06 23:22:20.877000,1
+loubearden/gga-cpu-v13b-glitched-only,GGA CPU v13b glitched only,lou bearden,2026-12-06 23:12:28.697000,1
+znidhal/ucb-macro-actions-with-visual-novelty-rewards,UCB Macro-Actions with Visual Novelty Rewards,Nidhal,2026-12-01 11:29:14.193000,5
+avazaku/drex-max-with-adaptive-controls-and-stall-recovery,Drex Max with Adaptive Controls and Stall Recovery,Sargis Khachatryan,2026-11-23 23:19:18.963000,5
+jingnanzhu/gga-explained-cn,GGA explained cn,ZhuJingnan,2026-12-06 15:49:21.067000,1
+arsen123/gemma-4-game-agent-start-step-sustained-fire,Gemma 4 Game Agent | Start Step + Sustained Fire,Arsen Zakaryan,2026-11-25 10:53:26.230000,4
+loubearden/gga-cpu-v15c-v6-chassis-open-gates,GGA CPU v15c v6 chassis open gates,lou bearden,2026-12-06 23:22:33.703000,0
+mdismielhossenabir/gaming-agent,Gaming Agent,Md. Ismiel Hossen Abir,2026-11-25 07:10:44.903000,4
+rajathrpai/gga-brief-reading-heuristic-agent-cpu,GGA Brief-Reading Heuristic Agent (CPU),Pai,2026-11-23 22:16:07.907000,4
+loubearden/gga-cpu-v14b-terraform-only,GGA CPU v14b terraform only,lou bearden,2026-12-06 17:14:32.387000,0
+dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob,"GGA 0.371 / 0.344 | Coach + Actor, one-line knob",Dariush Afshar,2026-12-05 04:46:11.990000,3
+arsen123/browser-game-agent-drex-actions-sustained-fire,Browser Game Agent | Drex Actions & Sustained Fire,Arsen Zakaryan,2026-11-24 19:28:50.063000,3
+rajathrpai/gga-101-local-scorer-game-guide-no-gpu,GGA 101: Local Scorer + Game Guide (no GPU),Pai,2026-11-23 22:16:04.647000,3
+denpugovkin/gga-learning-visual-effects-of-actions,GGA | Learning Visual Effects of Actions,Den Pugovkin,2026-11-25 12:48:23.620000,3
+orel1986/gga-0339-fork,gga 0339 fork,ML_Orlov_Dmitry,2026-11-26 16:20:02.567000,3
+sidhaarthshree/0-113-lb-gga-starter-fast-gemma-4-planner-actor,[0.113 LB] GGA Starter: Fast Gemma 4 Planner-Actor,SIDHAARTH SHREE,2026-11-24 06:11:02.383000,3
+rajathrpai/gga-public-agents-arena-cpu-scored,"GGA Public Agents Arena (CPU, scored)",Pai,2026-11-23 22:18:22.123000,3
+b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab,GGA Guide [0.325 LB] | 56-NB Synthesis & Live Lab,Elias T.-H. Shieh,2026-11-27 02:08:13.767000,3
+hohohozzz/gga-qwen3-8-flash-next-baseline,GGA Qwen3-8 Flash-Next Baseline,hohohoZzZ,2026-12-05 13:06:01.313000,2
+emreobanmm/gga-qwen-v360q,gga-qwen-v360q,Emre Çoban,2026-11-30 14:51:38.137000,2
+ctogaurav/gga-v6-qwen-coach-start,GGA v6 Qwen Coach Start,Gaurav Vyas,2026-11-28 09:18:54.877000,2
+duongoku/gga-env-probe,GGA env probe,duongoku,2026-12-03 12:07:56.743000,2
+mrkunkun/0-351-generalist-gaming-agent-qwen-agent,0.351 | Generalist Gaming Agent - Qwen Agent,mrkunkun,2026-11-29 05:59:40.967000,2
+orel1986/gga-0326-fork,gga 0326 fork,ML_Orlov_Dmitry,2026-11-26 08:15:57.390000,2
+krishnagolwala/generalist-gaming-agent-vlm-decision-agent,generalist-gaming-agent-vlm-decision-agent,Krishna Golwala,2026-12-04 14:21:31.653000,2
+ctogaurav/gga-cpu-v29-mash,Gga Cpu V29 Mash,Gaurav Vyas,2026-12-01 14:20:43.270000,2
+teddybrown414/gga-score-your-agent-on-14-more-games-offline,GGA: Score Your Agent on 14 More Games Offline,Gazz P,2026-11-25 13:14:17.883000,2
+saurabhkumar234/gga-own-reflex-submission,GGA Own Reflex Submission,saurb,2026-12-06 07:26:43.830000,0
+ctogaurav/gga-cpu-v11-letterbox,GGA CPU v11 letterbox,Gaurav Vyas,2026-11-27 14:03:37.030000,2
+thezetaproject/tether-rsi-garc-agent-v11-audit-fixes,Tether RSI GARC Agent v11 audit fixes,Isaiah Nwukor,2026-11-30 13:45:07.910000,2
+ctogaurav/gga-cpu-v19,Gga Cpu V19,Gaurav Vyas,2026-11-29 00:49:48.050000,2
+hieplv/withenvidence,WithEnvidence,Hiệp Lê Văn,2026-12-02 18:42:00.623000,2
+hengck23/random-agent-baseline,random agent baseline,hengck23,2026-11-24 09:39:42.247000,2
+userkd7wc1zo6p/gga-qwen-agent,GGA Qwen Agent,minhduynguyen1505,2026-12-05 15:15:24.257000,1
+astax7890/gga-drex-max,GGA Drex Max,andrew lau,2026-12-05 12:10:08.077000,1
+liuzewen123/gga-coach-actor-0388,gga coach actor 0388,liuzewen123,2026-12-04 13:53:10.797000,1
+vijaikm/gga-v15-deep-eda-and-top-10-headroom,GGA v15 Deep EDA and Top 10 Headroom,zoro-in-action,2026-12-04 13:44:27.870000,1
+vijaikm/gga-v15-failure-forensics-and-post-ops,GGA v15 Failure Forensics and Post Ops,zoro-in-action,2026-12-04 13:44:23.857000,1
+thezetaproject/tether-rsi-garc-agent-v6-refusal-fix,Tether RSI GARC Agent v6 refusal fix,Isaiah Nwukor,2026-11-28 23:35:24.157000,1
+ctogaurav/gga-v11-commit,GGA v11 commit,Gaurav Vyas,2026-12-05 03:23:02.430000,1
+robotoil/generalist-gaming-agent,Generalist Gaming Agent,EricBergman,2026-11-29 11:38:35.957000,1
+thezetaproject/tether-rsi-garc-agent-v7-click-start,Tether RSI GARC Agent v7 click start,Isaiah Nwukor,2026-11-29 00:38:59.003000,1
+xhkbasharat/generalist-gaming-agent-garc-2027,Generalist Gaming Agent – GARC 2027,Sheikh Basharat Akbar,2026-12-05 09:31:44.407000,1
+xerneas/gga-vllm-starter,GGA vLLM starter,Prathamesh Chavan,2026-11-24 17:06:12.033000,1
+foodreels/mahesh-starts,Mahesh starts ,Food Reels,2026-12-05 06:22:01.190000,1
+ctogaurav/gga-cpu-v10-hold-release,GGA CPU v10 hold release,Gaurav Vyas,2026-11-27 12:15:39.853000,1
+chenshiyo/what-builds-0-38-sample-games-and-the-unseen-gap,What Builds 0.38? Sample Games and the Unseen Gap,chenshiyo,2026-12-05 00:25:49.603000,1
+mizeroluckygall/gga-holdout-benchmark-gemma-4-transformers-basel,GGA Holdout Benchmark | Gemma 4 Transformers Basel,Mizero Lucky Gall,2026-11-26 18:03:38.097000,1
+arsen123/browser-game-agent-fast-visual-feedback-on-cpu,Browser Game Agent | Fast Visual Feedback on CPU,Arsen Zakaryan,2026-11-23 23:55:34.360000,1
+kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt,Hybrid Gemma 4 31B Public Solvers V4 Play Prompt,kriptmwan,2026-11-27 14:52:16.963000,1
+rahulchauhan016/gemma-4-31b-real-time-gamer,Gemma-4-31B: Real-Time Gamer ,RAHUL CHAUHAN,2026-11-29 12:46:44.733000,1
+handeakn/2-layer-drex-agent-bandit-rl,2-Layer Drex Agent + Bandit RL ,Hande Akin,2026-12-01 11:39:00.977000,1
+ctogaurav/gga-cpu-v9-tiles-no-model,GGA CPU v9 tiles (no model),Gaurav Vyas,2026-11-27 11:32:08.387000,1
+dariushafshar/gga-game-clock-how-much-game-time-do-you-get,GGA Game Clock: how much game time do you get?,Dariush Afshar,2026-12-02 20:36:35.930000,1
+mizeroluckygall/gga-planner-actor-that-never-stops-to-think,GGA |  Planner/Actor That Never Stops to Think,Mizero Lucky Gall,2026-11-24 14:24:02.747000,1
+ctogaurav/gga-cpu-v15-td2,GGA CPU v15 td2,Gaurav Vyas,2026-11-28 11:19:54.187000,1
+thezetaproject/tether-rsi-garc-agent-v3,Tether RSI GARC Agent v3,Isaiah Nwukor,2026-11-28 11:05:01.940000,1

@@ -11,7 +11,19 @@ from pathlib import Path
 
 COMPETITION = "generalist-gaming-agent"
 API = "https://www.kaggle.com/api/v1"
+ROOT = Path(__file__).resolve().parents[1]
 TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+
+
+def repository_path(value, label):
+    """Resolve an input path and refuse absolute paths or escapes via `..`/symlinks."""
+    candidate = Path(value)
+    if candidate.is_absolute():
+        raise SystemExit(f"{label} must be a repository-relative path")
+    resolved = (ROOT / candidate).resolve()
+    if not resolved.is_relative_to(ROOT):
+        raise SystemExit(f"{label} must stay inside the repository")
+    return resolved
 
 
 def run(cmd, timeout=600):
@@ -40,15 +52,17 @@ def probe_username():
                 print(f"username from {path}: {m.group(1)}")
                 return m.group(1)
             m = re.search(r'"ref"\s*:\s*"([^"/]+)/', text)
-            if m:
+            if m and m.group(1) not in ("api.kaggle.com", "www.kaggle.com", "kaggle.com"):
                 print(f"username from {path} ref: {m.group(1)}")
                 return m.group(1)
         except Exception as e:
             print(f"probe {path} failed: {e}", file=sys.stderr)
     rc, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "5", "-v"], timeout=180)
-    m = re.search(r"\b([\w.-]+)/[\w.-]+", out)
-    if m:
-        return m.group(1)
+    for line in out.splitlines():
+        line = line.strip()
+        m = re.match(r"^([\w.-]+)/[\w.-]+(?:,|$)", line)
+        if m and m.group(1) not in ("api.kaggle.com", "www.kaggle.com", "kaggle.com"):
+            return m.group(1)
     return None
 
 
@@ -118,7 +132,17 @@ def main():
     ap.add_argument("--wait-min", type=int, default=45)
     args = ap.parse_args()
 
-    kdir = Path(args.dir)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", args.slug):
+        raise SystemExit("Kernel slug must contain only letters, digits, dots, underscores, or hyphens.")
+    if args.wait_min < 1 or args.wait_min > 180:
+        raise SystemExit("--wait-min must be between 1 and 180.")
+
+    kdir = repository_path(args.dir, "--dir")
+    submissions_root = (ROOT / "submissions").resolve()
+    if not kdir.is_relative_to(submissions_root):
+        raise SystemExit("--dir must point to a directory inside submissions/.")
+    if not kdir.is_dir():
+        raise SystemExit(f"Kernel directory does not exist: {kdir}")
     ipynbs = sorted(kdir.glob("*.ipynb"))
     if not ipynbs:
         raise SystemExit(f"No .ipynb in {kdir}")
@@ -127,18 +151,21 @@ def main():
     username = args.username or os.environ.get("KAGGLE_USERNAME", "").strip() or probe_username()
     if not username:
         raise SystemExit("Could not determine Kaggle username. Pass --username or set KAGGLE_USERNAME.")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", username):
+        raise SystemExit("Kaggle username contains unsupported characters.")
 
     meta = {
         "id": f"{username}/{args.slug}", "title": args.title, "code_file": code_file,
         "language": "python", "kernel_type": "notebook", "is_private": False,
         "enable_gpu": True, "enable_internet": False,
+        "machine_shape": "NvidiaRtxPro6000",
         "dataset_sources": [], "competition_sources": [COMPETITION],
         "kernel_sources": [], "model_sources": [],
     }
     tmpl = kdir / "kernel-metadata.json"
     if args.metadata_from:
         src = json.loads(Path(args.metadata_from).read_text())
-        for k in ("dataset_sources", "model_sources", "kernel_sources"):
+        for k in ("dataset_sources", "model_sources", "kernel_sources", "docker_image", "machine_shape", "enable_tpu"):
             if src.get(k):
                 meta[k] = src[k]
     elif tmpl.exists():
@@ -150,25 +177,105 @@ def main():
         # Defaults from the public 0.429 stack (ozertuu/gga-agent-0-429); overridden by --metadata-from when downloaded.
         meta["dataset_sources"] = ["dfranzen/pennyroyal-v253"]
         meta["model_sources"] = [
-            "albucino/qwen3.8-flash-next-drafter",
-            "intel/qwen3.8-flash-next-w4a16-autoround",
+            "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+            "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
         ]
+        meta["kernel_sources"] = ["ozertuu/gga-sglang-cache-builder"]
     (kdir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
     print("kernel-metadata.json:\n", json.dumps(meta, indent=2))
 
-    rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
     ref = meta["id"]
-    result = {"ref": ref, "push_output_tail": out[-3000:], "metadata": meta}
-    if rc != 0:
-        (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
-        raise SystemExit(f"kaggle kernels push failed rc={rc}")
+    result = {"ref": ref, "metadata": meta, "push_attempts": []}
 
-    ok, status_out = wait_complete(ref, args.wait_min)
-    result["kernel_complete"] = ok
-    result["status_tail"] = status_out[-2000:]
-    if not ok:
+    def status_text():
+        rc, out = run(["kaggle", "kernels", "status", ref], timeout=120)
+        return rc, out
+
+    def status_state(out):
+        low = out.lower()
+        if "complete" in low and "incomplete" not in low:
+            return "complete"
+        if any(w in low for w in ("queued", "running", "pending", "started")):
+            return "queued_or_running"
+        if any(w in low for w in ("error", "failed", "cancelled")):
+            return "error"
+        return "unknown"
+
+    def save():
         (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
-        raise SystemExit("Kernel did not complete successfully; not submitting. See status tail in result json.")
+
+    # If a previous dispatch already saved this kernel (e.g. version saved but GPU
+    # session denied -> queued), reuse it instead of re-pushing (re-push returns 409).
+    rc, out = status_text()
+    state = status_state(out)
+    result["pre_push_status"] = {"rc": rc, "state": state, "tail": out[-1000:]}
+    pushed = state in ("complete", "queued_or_running")
+    no_run_clean = False
+    if pushed:
+        print(f"kernel already exists (state={state}); reusing, skipping push", flush=True)
+
+    for attempt in range(1, 4):
+        if pushed:
+            break
+        rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
+        result["push_attempts"].append({"attempt": attempt, "rc": rc, "tail": out[-800:]})
+        result["push_output_tail"] = out[-3000:]
+        low = out.lower()
+        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
+            pushed = True
+            break
+        rc2, out2 = status_text()
+        st2 = status_state(out2)
+        result[f"post_push_{attempt}_status"] = {"rc": rc2, "state": st2, "tail": out2[-1000:]}
+        if st2 in ("complete", "queued_or_running"):
+            print(f"kernel saved by push attempt {attempt} (state={st2}); proceeding to wait", flush=True)
+            pushed = True
+            break
+        wait = 240 if "maximum batch gpu" in low or "gpu session" in low else 90
+        print(f"push attempt {attempt} failed (rc={rc}, state={st2}); retry in {wait}s", flush=True)
+        if attempt < 3:
+            time.sleep(wait)
+
+    if not pushed:
+        print("falling back to push --no-run (save version without GPU session)", flush=True)
+        rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir), "--no-run"], timeout=600)
+        result["push_attempts"].append({"attempt": "no-run", "rc": rc, "tail": out[-800:]})
+        result["push_output_tail"] = out[-3000:]
+        low = out.lower()
+        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
+            pushed, no_run_clean = True, True
+        else:
+            rc2, out2 = status_text()
+            if status_state(out2) in ("complete", "queued_or_running"):
+                pushed = True
+    result["no_run_clean"] = no_run_clean
+    save()
+    if not pushed:
+        raise SystemExit("kaggle kernels push failed after retries (see push_attempts in result json)")
+
+    if no_run_clean:
+        ok, status_out, final_state = True, "skipped wait: version saved with --no-run", "complete"
+    else:
+        deadline = time.time() + args.wait_min * 60
+        ok, status_out, final_state = False, "", "unknown"
+        while time.time() < deadline:
+            rc, out = status_text()
+            status_out = out
+            final_state = status_state(out)
+            if final_state == "complete":
+                ok = True
+                break
+            if final_state == "error":
+                break
+            print(f"... kernel state={final_state}, waiting 60s", flush=True)
+            time.sleep(60)
+    result["kernel_complete"] = ok
+    result["final_state"] = final_state
+    result["status_tail"] = status_out[-2000:]
+    save()
+    if not ok:
+        print(f"KERNEL NOT COMPLETE (state={final_state}). Re-dispatch this workflow to poll + submit without re-pushing.", flush=True)
+        return
 
     if args.submit and not args.no_submit:
         version = find_version(ref, args.slug)

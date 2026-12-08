@@ -1,0 +1,30 @@
+name: Continuous Kaggle candidate dispatch
+
+# The schedule lives on main, but all Kaggle work is dispatched to the active
+# Arena session branch so changes remain associated with this session and land
+# through pull requests.
+on:
+  schedule:
+    - cron: "13 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: gga-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch next candidate or score poll
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run submit-candidate.yml \
+            --repo "${{ github.repository }}" \
+            --ref arena/f27b8b45-generalist-gaming-agent \
+            -f mode=submit

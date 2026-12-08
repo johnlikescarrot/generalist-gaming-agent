@@ -1,0 +1,2201 @@
+Kaggle CLI 2.2.5
+{"code":429,"message":"TooManyRequests"}
+kernels/list {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30} failed: HTTP Error 429: Too Many Requests
+kernels/list {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30, 'excludeNonAccessedDatasources': 'true'} failed: HTTP Error 429: Too Many Requests
+kernels/list {'sort_by': 'scoreDescending', 'page': 1, 'page_size': 50, 'search': 'generalist-gaming-agent'} failed: HTTP Error 429: Too Many Requests
++ kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 30 -v
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 295, in <module>
+    main()
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 229, in main
+    items = list_kernels()
+            ^^^^^^^^^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 73, in list_kernels
+    raise RuntimeError(f"Could not list kernels via API: {last_err}")
+RuntimeError: Could not list kernels via API: HTTP Error 429: Too Many Requests
+
+
+CLI kernels list raw (saved for inspection):
+ 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 295, in <module>
+    main()
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 229, in main
+    items = list_kernels()
+            ^^^^^^^^^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/download_top10.py", line 73, in list_kernels
+    raise RuntimeError(f"Could not list kernels via API: {last_err}")
+RuntimeError: Could not list kernels via API: HTTP Error 429: Too Many Requests
+Kaggle CLI 2.2.5
+HTTP 429 on /kernels/list, retry in 20s
+kernels/list via {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30}: 30 items
+
+=== #1 ozertuu/gga-agent-0-429 score=None votes=177 ===
++ kaggle kernels pull ozertuu/gga-agent-0-429 -p top10/01_ozertuu_gga-agent-0-429 -m
+
+Source code and metadata downloaded to top10/01_ozertuu_gga-agent-0-429
+
++ kaggle kernels files ozertuu/gga-agent-0-429
+
+
++ kaggle kernels output ozertuu/gga-agent-0-429 -p top10/01_ozertuu_gga-agent-0-429/output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'output'], retry in 30s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'output'], retry in 60s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'output'], retry in 120s
+
+Kernel log downloaded to top10/01_ozertuu_gga-agent-0-429/output/gga-agent-0-429.log 
+
++ kaggle kernels logs ozertuu/gga-agent-0-429
+
+[{"stream_name":"stderr","time":4.763064774,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4.7631450189999995,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5.386231469,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5.386276678,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.387969817,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10.403047558,"data":"[NbConvertApp] Writing 1769832 bytes to __results__.html\n"}
+]
+
+
+=== #2 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode score=None votes=84 ===
++ kaggle kernels pull kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode -p top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode -m
+
+Source code and metadata downloaded to top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode
+
++ kaggle kernels files kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
+
+
++ kaggle kernels output kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode -p top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode/output
+
+Kernel log downloaded to top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode/output/gga-0-415-thinking-coach-fast-actor-turn-mode.log 
+
++ kaggle kernels logs kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'logs'], retry in 30s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'logs'], retry in 60s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'logs'], retry in 120s
+
+[{"stream_name":"stderr","time":5.280881138,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5.280948071,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5.944821331,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5.944996167,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8.544013059,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8.625870983,"data":"[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('id' was unexpected)\n"}
+,{"stream_name":"stderr","time":8.625906295,"data":"\n"}
+,{"stream_name":"stderr","time":8.625911002,"data":"Failed validating 'additionalProperties' in markdown_cell:\n"}
+,{"stream_name":"stderr","time":8.625915044,"data":"\n"}
+,{"stream_name":"stderr","time":8.625918637,"data":"On instance['cells'][1]:\n"}
+,{"stream_name":"stderr","time":8.625922043,"data":"{'cell_type': 'markdown',\n"}
+,{"stream_name":"stderr","time":8.625925414,"data":" 'id': 'b1ef67ce',\n"}
+,{"stream_name":"stderr","time":8.625929058,"data":" 'metadata': {'papermill': {'duration': 0.002864,\n"}
+,{"stream_name":"stderr","time":8.625932731,"data":"                            'end_time': '2026-11-27T10:47:11.276955+00:00',\n"}
+,{"stream_name":"stderr","time":8.625936588,"data":"                            'exception': False,\n"}
+,{"stream_name":"stderr","time":8.625940029,"data":"                            'start_time': '2026-11-27T10:47:11.274091+00:00',\n"}
+,{"stream_name":"stderr","time":8.625943739,"data":"                            'status': 'completed'},\n"}
+,{"stream_name":"stderr","time":8.625947185,"data":"              'tags': []},\n"}
+,{"stream_name":"stderr","time":8.625950972,"data":" 'source': '\u003e **v10 Update (0.360 Stack + Fast SM120 Cache):** Incorporates '\n"}
+,{"stream_name":"stderr","time":8.625955422,"data":"           '...'}\n"}
+,{"stream_name":"stderr","time":11.737064603,"data":"[NbConvertApp] Writing 1715375 bytes to __results__.html\n"}
+]
+
+
+=== #3 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin score=None votes=12 ===
++ kaggle kernels pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin -p top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin -m
+
+Source code and metadata downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin
+
++ kaggle kernels files shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzg0MDk1MzYvb3V0cHV0L3N1Ym1pc3Npb24ucGFycXVldCJ9
+name                           size  creationDate                           
+-----------------------------  ----  -------------------------------------  
+agent.cpython-313.pyc           940  8:51 am, Saturday 5 December 2026 UTC  
+agent.py                        875  8:51 am, Saturday 5 December 2026 UTC  
+o1_actions.cpython-313.pyc      962  8:51 am, Saturday 5 December 2026 UTC  
+o1_agent.cpython-313.pyc        956  8:51 am, Saturday 5 December 2026 UTC  
+o1_perception.cpython-313.pyc   970  8:51 am, Saturday 5 December 2026 UTC  
+o1_actions.py                   897  8:51 am, Saturday 5 December 2026 UTC  
+o1_agent.py                     891  8:51 am, Saturday 5 December 2026 UTC  
+o1_perception.py                906  8:51 am, Saturday 5 December 2026 UTC  
+o1_pickers.py                   897  8:51 am, Saturday 5 December 2026 UTC  
+scripted_agent.py               903  8:51 am, Saturday 5 December 2026 UTC  
+__init__.py                     900  8:51 am, Saturday 5 December 2026 UTC  
+__init__.cpython-313.pyc        965  8:51 am, Saturday 5 December 2026 UTC  
+dispatch.cpython-313.pyc        965  8:51 am, Saturday 5 December 2026 UTC  
+asteroid_capitalist.py          935  8:51 am, Saturday 5 December 2026 UTC  
+blarglike.py                    904  8:51 am, Saturday 5 December 2026 UTC  
+cavebots.py                     902  8:51 am, Saturday 5 December 2026 UTC  
+dispatch.py                     901  8:51 am, Saturday 5 December 2026 UTC  
+generic.py                      898  8:51 am, Saturday 5 December 2026 UTC  
+off_line.py                     902  8:51 am, Saturday 5 December 2026 UTC  
+submission.parquet              911  8:51 am, Saturday 5 December 2026 UTC  
+
++ kaggle kernels output shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin -p top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 874kB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 160kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.51MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 2.51MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 13.7MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 1.90MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 22.7MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 36.4MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 33.8MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.77MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 619kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.34MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 21.4MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 2.46MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 4.85MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 2.26MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 14.6MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.62MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 2.31MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.78MB/s]
+
+wnloading o1_perception.cpython-313.pyc to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/scripted_agent.py
+Downloading __init__.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/blarglike.py
+Downloading cavebots.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/cavebots.py
+Downloading dispatch.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/dispatch.py
+Downloading generic.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/generic.py
+Downloading off_line.py to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/solvers/off_line.py
+Downloading submission.parquet to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output
+
+Output file downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/submission.parquet
+Kernel log downloaded to top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/output/gga-rebuild-0-399-credited-kindasomethin.log 
+
++ kaggle kernels logs shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin
+
+"stream_name":"stderr","time":4.543235006,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.543236126,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":5.687034391,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":5.687053721,"data":"wheelhouse=/kaggle/input/datasets/dfranzen/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":5.687055501,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":5.687056581,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":8.934397616,"data":"common setup done at 4s\n"}
+,{"stream_name":"stdout","time":9.076033632,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":9.076046872,"data":"commit run (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":9.345119435,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":9.356319316,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":9.365811866,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":9.376675527,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":9.417620459,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":9.428390449,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":9.43970222,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":9.45084807,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":9.462622551,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":9.471458551,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":9.483057562,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":9.492164922,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":23.632372766,"data":"serving at 18s, model=starting\n"}
+,{"stream_name":"stdout","time":23.632389476,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":23.632391216,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":23.632392256,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":27.369743275,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27.369760915,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27.455423259,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27.455433199,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27.839798857,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27.882149219,"data":"[NbConvertApp] Writing 355616 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":29.067432216,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":29.768978219,"data":"[NbConvertApp] Writing 1720105 bytes to __results__.html\n"}
+]
+
+
+=== #4 dosjannazirbayev/notebook47bfca4f36 score=None votes=28 ===
++ kaggle kernels pull dosjannazirbayev/notebook47bfca4f36 -p top10/04_dosjannazirbayev_notebook47bfca4f36 -m
+
+Source code and metadata downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36
+
++ kaggle kernels files dosjannazirbayev/notebook47bfca4f36
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzg3Njg5NzUvb3V0cHV0L3NvbHZlcnMvYmxhcmdsaWtlLnB5In0=
+name                           size  creationDate                         
+-----------------------------  ----  -----------------------------------  
+agent.cpython-313.pyc           897  4:13 am, Sunday 6 December 2026 UTC  
+agent.py                        832  4:13 am, Sunday 6 December 2026 UTC  
+first-controller-input.jpg      889  4:13 am, Sunday 6 December 2026 UTC  
+first-model-input.jpg           874  4:13 am, Sunday 6 December 2026 UTC  
+game-trace.json                 857  4:13 am, Sunday 6 December 2026 UTC  
+o1_actions.cpython-313.pyc      919  4:13 am, Sunday 6 December 2026 UTC  
+o1_agent.cpython-313.pyc        913  4:13 am, Sunday 6 December 2026 UTC  
+o1_perception.cpython-313.pyc   927  4:13 am, Sunday 6 December 2026 UTC  
+o1_actions.py                   854  4:13 am, Sunday 6 December 2026 UTC  
+o1_agent.py                     848  4:13 am, Sunday 6 December 2026 UTC  
+o1_perception.py                863  4:13 am, Sunday 6 December 2026 UTC  
+o1_pickers.py                   854  4:13 am, Sunday 6 December 2026 UTC  
+scripted_agent.py               860  4:13 am, Sunday 6 December 2026 UTC  
+serve.log                       838  4:13 am, Sunday 6 December 2026 UTC  
+__init__.py                     857  4:13 am, Sunday 6 December 2026 UTC  
+__init__.cpython-313.pyc        922  4:13 am, Sunday 6 December 2026 UTC  
+dispatch.cpython-313.pyc        922  4:13 am, Sunday 6 December 2026 UTC  
+off_line.cpython-313.pyc        923  4:13 am, Sunday 6 December 2026 UTC  
+asteroid_capitalist.py          892  4:13 am, Sunday 6 December 2026 UTC  
+blarglike.py                    861  4:13 am, Sunday 6 December 2026 UTC  
+
++ kaggle kernels output dosjannazirbayev/notebook47bfca4f36 -p top10/04_dosjannazirbayev_notebook47bfca4f36/output
+4k [00:00<?, ?B/s]
+100%|██████████| 66.4k/66.4k [00:00<00:00, 890kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.49MB/s]
+
+  0%|          | 0.00/18.4k [00:00<?, ?B/s]
+100%|██████████| 18.4k/18.4k [00:00<00:00, 2.94MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 2.14MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 2.40MB/s]
+
+  0%|          | 0.00/14.7k [00:00<?, ?B/s]
+100%|██████████| 14.7k/14.7k [00:00<00:00, 2.95MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 36.5MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 30.8MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.72MB/s]
+
+  0%|          | 0.00/101k [00:00<?, ?B/s]
+100%|██████████| 101k/101k [00:00<00:00, 3.68MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 619kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.66MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 25.1MB/s]
+
+  0%|          | 0.00/26.8k [00:00<?, ?B/s]
+100%|██████████| 26.8k/26.8k [00:00<00:00, 3.50MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 2.15MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 2.01MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.42MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 12.8MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.05MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 2.70MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 5.34MB/s]
+
+fca4f36/output/o1/__pycache__
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__/o1_actions.cpython-313.pyc
+Downloading o1_agent.cpython-313.pyc to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/scripted_agent.py
+Downloading serve.log to top10/04_dosjannazirbayev_notebook47bfca4f36/output
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/serve.log
+Downloading __init__.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading off_line.cpython-313.pyc to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/__pycache__/off_line.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/blarglike.py
+Downloading cavebots.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/cavebots.py
+Downloading dispatch.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/dispatch.py
+Downloading generic.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/generic.py
+Downloading off_line.py to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/solvers/off_line.py
+Downloading submission.parquet to top10/04_dosjannazirbayev_notebook47bfca4f36/output
+
+Output file downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/submission.parquet
+Kernel log downloaded to top10/04_dosjannazirbayev_notebook47bfca4f36/output/notebook47bfca4f36.log 
+
++ kaggle kernels logs dosjannazirbayev/notebook47bfca4f36
+
+_name":"stdout","time":56.47188816,"data":"MODE = all\n"}
+,{"stream_name":"stdout","time":677.681414788,"data":"Precaching: loaded 62 files (185.40 GB) in 621.61 seconds.\n"}
+,{"stream_name":"stdout","time":677.681451828,"data":"\n"}
+,{"stream_name":"stdout","time":709.261590547,"data":"Flash-Next ready at notebook 702s\n"}
+,{"stream_name":"stdout","time":709.261613517,"data":"serving at 704s, model=ready\n"}
+,{"stream_name":"stdout","time":709.261615707,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":709.261617197,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":709.268571017,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stdout","time":709.31537549,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":709.31538057,"data":"V34_UNIT_CHECKS_OK\n"}
+,{"stream_name":"stdout","time":709.46882996,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":729.344782867,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":729.344814517,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":801.11414484,"data":"{'game': 'asteroid_capitalist', 'raw_score': None, 'normalized_score': None, 'decisions': {'act': 62, 'ctl': 137}, 'matched_actor_actions': 62, 'coach_replies': 2, 'reflections': 0, 'responses_with_function': 2, 'executed_controller_actions': 134}\n"}
+,{"stream_name":"stdout","time":801.11446848,"data":"coach thinking so far: {'calls': 2, 'fallbacks': 2, 'think_chars': 19255, 'seconds': 66.26263809204102, 'prompt_tokens': 16142, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":801.310721827,"data":"coach thinking so far: {'calls': 2, 'fallbacks': 2, 'think_chars': 19255, 'seconds': 66.26263809204102, 'prompt_tokens': 16142, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":820.160018803,"data":"Dispatch sample solver check (off_line): 14 steps, score=None\n"}
+,{"stream_name":"stderr","time":824.410530617,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":824.410561767,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":824.553552093,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":824.553563093,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":825.064789261,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":825.110171903,"data":"[NbConvertApp] Writing 427980 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":826.325948437,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":827.325075223,"data":"[NbConvertApp] Writing 2012429 bytes to __results__.html\n"}
+]
+
+
+=== #5 flexonafft/qwen-you-have-10-minutes-gga score=None votes=70 ===
++ kaggle kernels pull flexonafft/qwen-you-have-10-minutes-gga -p top10/05_flexonafft_qwen-you-have-10-minutes-gga -m
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'pull'], retry in 30s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'pull'], retry in 60s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'pull'], retry in 120s
+
+Source code and metadata downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga
+
++ kaggle kernels files flexonafft/qwen-you-have-10-minutes-gga
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4NTk1MzIvb3V0cHV0L3NvbHZlcnMvb2ZmX2xpbmUucHkifQ==
+name                           size  creationDate                          
+-----------------------------  ----  ------------------------------------  
+agent.cpython-313.pyc           897  1:14 pm, Tuesday 8 December 2026 UTC  
+agent.py                        832  1:14 pm, Tuesday 8 December 2026 UTC  
+o1_actions.cpython-313.pyc      919  1:14 pm, Tuesday 8 December 2026 UTC  
+o1_agent.cpython-313.pyc        913  1:14 pm, Tuesday 8 December 2026 UTC  
+o1_perception.cpython-313.pyc   927  1:14 pm, Tuesday 8 December 2026 UTC  
+o1_actions.py                   854  1:14 pm, Tuesday 8 December 2026 UTC  
+o1_agent.py                     848  1:14 pm, Tuesday 8 December 2026 UTC  
+o1_perception.py                863  1:14 pm, Tuesday 8 December 2026 UTC  
+o1_pickers.py                   854  1:14 pm, Tuesday 8 December 2026 UTC  
+scripted_agent.py               860  1:14 pm, Tuesday 8 December 2026 UTC  
+serve.log                       838  1:14 pm, Tuesday 8 December 2026 UTC  
+__init__.py                     857  1:14 pm, Tuesday 8 December 2026 UTC  
+__init__.cpython-313.pyc        922  1:14 pm, Tuesday 8 December 2026 UTC  
+dispatch.cpython-313.pyc        922  1:14 pm, Tuesday 8 December 2026 UTC  
+asteroid_capitalist.py          891  1:14 pm, Tuesday 8 December 2026 UTC  
+blarglike.py                    861  1:14 pm, Tuesday 8 December 2026 UTC  
+cavebots.py                     859  1:14 pm, Tuesday 8 December 2026 UTC  
+dispatch.py                     858  1:14 pm, Tuesday 8 December 2026 UTC  
+generic.py                      855  1:14 pm, Tuesday 8 December 2026 UTC  
+off_line.py                     858  1:14 pm, Tuesday 8 December 2026 UTC  
+
++ kaggle kernels output flexonafft/qwen-you-have-10-minutes-gga -p top10/05_flexonafft_qwen-you-have-10-minutes-gga/output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'output'], retry in 30s
+00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 1.09MB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 177kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 2.83MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.66MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 34.0MB/s]
+
+  0%|          | 0.00/13.2k [00:00<?, ?B/s]
+100%|██████████| 13.2k/13.2k [00:00<00:00, 10.4MB/s]
+
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]
+100%|██████████| 12.0k/12.0k [00:00<00:00, 2.97MB/s]
+
+  0%|          | 0.00/6.83k [00:00<?, ?B/s]
+100%|██████████| 6.83k/6.83k [00:00<00:00, 37.7MB/s]
+
+  0%|          | 0.00/6.12k [00:00<?, ?B/s]
+100%|██████████| 6.12k/6.12k [00:00<00:00, 32.8MB/s]
+
+  0%|          | 0.00/226 [00:00<?, ?B/s]
+100%|██████████| 226/226 [00:00<00:00, 1.67MB/s]
+
+  0%|          | 0.00/37.0k [00:00<?, ?B/s]
+100%|██████████| 37.0k/37.0k [00:00<00:00, 1.01MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 687kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.59MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 25.8MB/s]
+
+  0%|          | 0.00/15.8k [00:00<?, ?B/s]
+100%|██████████| 15.8k/15.8k [00:00<00:00, 2.02MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 2.08MB/s]
+
+  0%|          | 0.00/17.3k [00:00<?, ?B/s]
+100%|██████████| 17.3k/17.3k [00:00<00:00, 1.68MB/s]
+
+  0%|          | 0.00/2.31k [00:00<?, ?B/s]
+100%|██████████| 2.31k/2.31k [00:00<00:00, 17.7MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 5.14MB/s]
+
+  0%|          | 0.00/15.3k [00:00<?, ?B/s]
+100%|██████████| 15.3k/15.3k [00:00<00:00, 1.96MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 6.03MB/s]
+
+ng o1_actions.cpython-313.pyc to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__/o1_actions.cpython-313.pyc
+Downloading o1_agent.cpython-313.pyc to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/scripted_agent.py
+Downloading serve.log to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/serve.log
+Downloading __init__.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__pycache__
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__pycache__
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/blarglike.py
+Downloading cavebots.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/cavebots.py
+Downloading dispatch.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/dispatch.py
+Downloading generic.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/generic.py
+Downloading off_line.py to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/solvers/off_line.py
+Downloading submission.parquet to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output
+
+Output file downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/submission.parquet
+Kernel log downloaded to top10/05_flexonafft_qwen-you-have-10-minutes-gga/output/qwen-you-have-10-minutes-gga.log 
+
++ kaggle kernels logs flexonafft/qwen-you-have-10-minutes-gga
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'logs'], retry in 30s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'logs'], retry in 60s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'logs'], retry in 120s
+
+-cache-mode none --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --speculative-draft-model-path /tmp/sgl-intel/draft-view-746747f37bf36968 --speculative-draft-model-quantization compressed-tensors --speculative-moe-runner-backend auto --speculative-draft-kv-cache-dtype fp8_e4m3 --speculative-accept-threshold-single 1.0 --speculative-accept-threshold-acc 1.0 --speculative-token-map /kaggle/input/datasets/dfranzen/pennyroyal-v253/hot_tokens_64k.pt\n"}
+,{"stream_name":"stdout","time":64.218026232,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":64.218027572,"data":"\n"}
+,{"stream_name":"stdout","time":64.218028602,"data":"SGLang pid 746 -\u003e /kaggle/working/serve.log (launched at 53s)\n"}
+,{"stream_name":"stdout","time":64.538757458,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":64.548850758,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":64.558107849,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":64.568007589,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":64.606188731,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":64.614102281,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":64.624485632,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":64.634965372,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":64.645923833,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":64.654201823,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":64.665041364,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":64.673243724,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":638.960128106,"data":"Precaching: loaded 62 files (185.40 GB) in 574.45 seconds.\n"}
+,{"stream_name":"stdout","time":638.960159576,"data":"\n"}
+,{"stream_name":"stdout","time":814.167540818,"data":"Flash-Next ready at notebook 801s\n"}
+,{"stream_name":"stdout","time":815.027106622,"data":"serving at 804s, model=ready\n"}
+,{"stream_name":"stdout","time":815.280780697,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":815.280793887,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":815.374670396,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":820.758365248,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":820.758391498,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":821.21697005,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":821.21698586,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":822.131672734,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":822.177414563,"data":"[NbConvertApp] Writing 321459 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":823.391631831,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":824.807747715,"data":"[NbConvertApp] Writing 1686373 bytes to __results__.html\n"}
+]
+
+
+=== #6 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor score=None votes=140 ===
++ kaggle kernels pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor -p top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor -m
+
+Source code and metadata downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor
+
++ kaggle kernels files kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzcyNjYwMzYvb3V0cHV0L3N1Ym1pc3Npb24ucGFycXVldCJ9
+name                           size  creationDate                            
+-----------------------------  ----  --------------------------------------  
+agent.cpython-313.pyc           940  4:48 pm, Wednesday 2 December 2026 UTC  
+agent.py                        875  4:48 pm, Wednesday 2 December 2026 UTC  
+o1_actions.cpython-313.pyc      962  4:48 pm, Wednesday 2 December 2026 UTC  
+o1_agent.cpython-313.pyc        956  4:48 pm, Wednesday 2 December 2026 UTC  
+o1_perception.cpython-313.pyc   970  4:48 pm, Wednesday 2 December 2026 UTC  
+o1_actions.py                   897  4:48 pm, Wednesday 2 December 2026 UTC  
+o1_agent.py                     891  4:48 pm, Wednesday 2 December 2026 UTC  
+o1_perception.py                906  4:48 pm, Wednesday 2 December 2026 UTC  
+o1_pickers.py                   897  4:48 pm, Wednesday 2 December 2026 UTC  
+scripted_agent.py               903  4:48 pm, Wednesday 2 December 2026 UTC  
+__init__.py                     900  4:48 pm, Wednesday 2 December 2026 UTC  
+__init__.cpython-313.pyc        965  4:48 pm, Wednesday 2 December 2026 UTC  
+dispatch.cpython-313.pyc        965  4:48 pm, Wednesday 2 December 2026 UTC  
+asteroid_capitalist.py          935  4:48 pm, Wednesday 2 December 2026 UTC  
+blarglike.py                    904  4:48 pm, Wednesday 2 December 2026 UTC  
+cavebots.py                     902  4:48 pm, Wednesday 2 December 2026 UTC  
+dispatch.py                     901  4:48 pm, Wednesday 2 December 2026 UTC  
+generic.py                      898  4:48 pm, Wednesday 2 December 2026 UTC  
+off_line.py                     902  4:48 pm, Wednesday 2 December 2026 UTC  
+submission.parquet              911  4:48 pm, Wednesday 2 December 2026 UTC  
+
++ kaggle kernels output kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor -p top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'output'], retry in 30s
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 992kB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 177kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.61MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.67MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 2.56MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 2.12MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 2.11MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 37.3MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 30.1MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.72MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 613kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.68MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 23.8MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.69MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 2.35MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.47MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 15.5MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.74MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.81MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 6.08MB/s]
+
+ading o1_perception.cpython-313.pyc to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/__pycache__
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/scripted_agent.py
+Downloading __init__.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__pycache__
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__pycache__
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/blarglike.py
+Downloading cavebots.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/cavebots.py
+Downloading dispatch.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/dispatch.py
+Downloading generic.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/generic.py
+Downloading off_line.py to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/off_line.py
+Downloading submission.parquet to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output
+
+Output file downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/submission.parquet
+Kernel log downloaded to top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor/output/gga-0-388-stateful-thinking-coach-fast-actor.log 
+
++ kaggle kernels logs kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor
+
+_name":"stderr","time":5.095814393,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":5.095815443,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":6.433793087,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":6.433810627,"data":"wheelhouse=/kaggle/input/datasets/dfranzen/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":6.433812427,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":6.433813437,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":8.541006528,"data":"common setup done at 3s\n"}
+,{"stream_name":"stdout","time":8.674007074,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":8.674023154,"data":"commit run (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":8.942034517,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":8.952869597,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":8.962419018,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":8.973315568,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":9.01330176,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":9.023504061,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":9.034998171,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":9.045915512,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":9.057632392,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":9.066313943,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":9.077841093,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":9.086546604,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":20.501774778,"data":"serving at 15s, model=starting\n"}
+,{"stream_name":"stdout","time":20.501790078,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":20.501791748,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":20.501792708,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":24.217033435,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":24.217050835,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":24.299950399,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":24.299959369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":24.644260805000002,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":24.686701407,"data":"[NbConvertApp] Writing 351855 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25.832855702,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.508878144,"data":"[NbConvertApp] Writing 1704193 bytes to __results__.html\n"}
+]
+
+
+=== #7 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 score=None votes=1 ===
++ kaggle kernels pull goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 -p top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388 -m
+
+Source code and metadata downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388
+
++ kaggle kernels files goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4NjI1NzIvb3V0cHV0L3N1Ym1pc3Npb24ucGFycXVldCJ9
+name                           size  creationDate                          
+-----------------------------  ----  ------------------------------------  
+agent.cpython-313.pyc           919  1:22 pm, Tuesday 8 December 2026 UTC  
+agent.py                        854  1:22 pm, Tuesday 8 December 2026 UTC  
+o1_actions.cpython-313.pyc      941  1:22 pm, Tuesday 8 December 2026 UTC  
+o1_agent.cpython-313.pyc        935  1:22 pm, Tuesday 8 December 2026 UTC  
+o1_perception.cpython-313.pyc   949  1:22 pm, Tuesday 8 December 2026 UTC  
+o1_actions.py                   876  1:22 pm, Tuesday 8 December 2026 UTC  
+o1_agent.py                     870  1:22 pm, Tuesday 8 December 2026 UTC  
+o1_perception.py                885  1:22 pm, Tuesday 8 December 2026 UTC  
+o1_pickers.py                   876  1:22 pm, Tuesday 8 December 2026 UTC  
+scripted_agent.py               882  1:22 pm, Tuesday 8 December 2026 UTC  
+__init__.py                     879  1:22 pm, Tuesday 8 December 2026 UTC  
+__init__.cpython-313.pyc        944  1:22 pm, Tuesday 8 December 2026 UTC  
+dispatch.cpython-313.pyc        944  1:22 pm, Tuesday 8 December 2026 UTC  
+asteroid_capitalist.py          914  1:22 pm, Tuesday 8 December 2026 UTC  
+blarglike.py                    883  1:22 pm, Tuesday 8 December 2026 UTC  
+cavebots.py                     881  1:22 pm, Tuesday 8 December 2026 UTC  
+dispatch.py                     880  1:22 pm, Tuesday 8 December 2026 UTC  
+generic.py                      877  1:22 pm, Tuesday 8 December 2026 UTC  
+off_line.py                     881  1:22 pm, Tuesday 8 December 2026 UTC  
+submission.parquet              890  1:22 pm, Tuesday 8 December 2026 UTC  
+
++ kaggle kernels output goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 -p top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 848kB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 193kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 2.38MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 2.59MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 19.2MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 1.82MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 15.9MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 36.3MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 40.7MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 2.02MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 725kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.83MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 24.4MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.83MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 1.60MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.14MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 18.9MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 5.33MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 2.19MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 5.12MB/s]
+
+-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/scripted_agent.py
+Downloading __init__.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/blarglike.py
+Downloading cavebots.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/cavebots.py
+Downloading dispatch.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/dispatch.py
+Downloading generic.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/generic.py
+Downloading off_line.py to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/off_line.py
+Downloading submission.parquet to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+Output file downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/submission.parquet
+Kernel log downloaded to top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log 
+
++ kaggle kernels logs goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+
+dules.\n"}
+,{"stream_name":"stderr","time":4.534772576,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":7.5110455080000005,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":7.511067478,"data":"wheelhouse=/kaggle/input/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":7.5110690479999995,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":7.511070178,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":9.936113234,"data":"common setup done at 5s\n"}
+,{"stream_name":"stdout","time":10.08033307,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":10.08034965,"data":"commit run (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":10.388993355,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":10.402124246,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":10.413565576,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":10.425995357,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":10.477253599,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":10.48758809,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":10.50093188,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":10.513596941,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":10.526788662,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":10.537497452,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":10.550635783,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":10.561187373,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":29.553684489,"data":"serving at 24s, model=starting\n"}
+,{"stream_name":"stdout","time":29.553701659,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0} | ours: {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0}\n"}
+,{"stream_name":"stdout","time":29.553704379,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":29.553705639,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":33.295912007,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":33.295930157,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":33.384678652,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":33.384686572,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":33.7741473,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":33.819503912,"data":"[NbConvertApp] Writing 636404 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":35.011156409,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":35.790770166,"data":"[NbConvertApp] Writing 2073219 bytes to __results__.html\n"}
+]
+
+
+=== #8 ozertuu/gga-sglang-cache-builder score=None votes=10 ===
++ kaggle kernels pull ozertuu/gga-sglang-cache-builder -p top10/08_ozertuu_gga-sglang-cache-builder -m
+
+Source code and metadata downloaded to top10/08_ozertuu_gga-sglang-cache-builder
+
++ kaggle kernels files ozertuu/gga-sglang-cache-builder
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4NDA4MjEvb3V0cHV0L3NvbHZlcnMvb2ZmX2xpbmUucHkifQ==
+name                           size  creationDate                           
+-----------------------------  ----  -------------------------------------  
+agent.cpython-313.pyc           897  12:46 pm, Tuesday 8 December 2026 UTC  
+agent.py                        832  12:46 pm, Tuesday 8 December 2026 UTC  
+o1_actions.cpython-313.pyc      919  12:46 pm, Tuesday 8 December 2026 UTC  
+o1_agent.cpython-313.pyc        913  12:46 pm, Tuesday 8 December 2026 UTC  
+o1_perception.cpython-313.pyc   927  12:46 pm, Tuesday 8 December 2026 UTC  
+o1_actions.py                   854  12:46 pm, Tuesday 8 December 2026 UTC  
+o1_agent.py                     848  12:46 pm, Tuesday 8 December 2026 UTC  
+o1_perception.py                863  12:46 pm, Tuesday 8 December 2026 UTC  
+o1_pickers.py                   854  12:46 pm, Tuesday 8 December 2026 UTC  
+scripted_agent.py               860  12:46 pm, Tuesday 8 December 2026 UTC  
+serve.log                       838  12:46 pm, Tuesday 8 December 2026 UTC  
+__init__.py                     857  12:46 pm, Tuesday 8 December 2026 UTC  
+__init__.cpython-313.pyc        922  12:46 pm, Tuesday 8 December 2026 UTC  
+dispatch.cpython-313.pyc        922  12:46 pm, Tuesday 8 December 2026 UTC  
+asteroid_capitalist.py          892  12:46 pm, Tuesday 8 December 2026 UTC  
+blarglike.py                    861  12:46 pm, Tuesday 8 December 2026 UTC  
+cavebots.py                     859  12:46 pm, Tuesday 8 December 2026 UTC  
+dispatch.py                     858  12:46 pm, Tuesday 8 December 2026 UTC  
+generic.py                      855  12:46 pm, Tuesday 8 December 2026 UTC  
+off_line.py                     859  12:46 pm, Tuesday 8 December 2026 UTC  
+
++ kaggle kernels output ozertuu/gga-sglang-cache-builder -p top10/08_ozertuu_gga-sglang-cache-builder/output
+.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 693kB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 182kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 2.35MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 2.85MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 2.62MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 2.17MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 2.07MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 37.5MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 35.1MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 2.07MB/s]
+
+  0%|          | 0.00/30.7k [00:00<?, ?B/s]
+100%|██████████| 30.7k/30.7k [00:00<00:00, 1.17MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 681kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.92MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 28.2MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.78MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 64.5MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 3.00MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 15.5MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.40MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 2.23MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 5.20MB/s]
+
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/__pycache__/agent.cpython-313.pyc
+Downloading agent.py to top10/08_ozertuu_gga-sglang-cache-builder/output
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/agent.py
+Downloading o1_actions.cpython-313.pyc to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/__pycache__
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/__pycache__/o1_actions.cpython-313.pyc
+Downloading o1_agent.cpython-313.pyc to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/__pycache__
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/__pycache__
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/08_ozertuu_gga-sglang-cache-builder/output/o1
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/08_ozertuu_gga-sglang-cache-builder/output/o1
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/08_ozertuu_gga-sglang-cache-builder/output/o1
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/08_ozertuu_gga-sglang-cache-builder/output/o1
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/08_ozertuu_gga-sglang-cache-builder/output
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/scripted_agent.py
+Downloading serve.log to top10/08_ozertuu_gga-sglang-cache-builder/output
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/serve.log
+Downloading __init__.py to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/__pycache__
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/__pycache__
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/blarglike.py
+Downloading cavebots.py to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/cavebots.py
+Downloading dispatch.py to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/dispatch.py
+Downloading generic.py to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/generic.py
+Downloading off_line.py to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/solvers/off_line.py
+Downloading submission.parquet to top10/08_ozertuu_gga-sglang-cache-builder/output
+
+Output file downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/submission.parquet
+Kernel log downloaded to top10/08_ozertuu_gga-sglang-cache-builder/output/gga-sglang-cache-builder.log 
+
++ kaggle kernels logs ozertuu/gga-sglang-cache-builder
+
+ntel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1/chat_template.jinja --gdn-mtp-cache-mode none --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --speculative-draft-model-path /tmp/sgl-intel/draft-view-746747f37bf36968 --speculative-draft-model-quantization compressed-tensors --speculative-moe-runner-backend auto --speculative-draft-kv-cache-dtype fp8_e4m3 --speculative-accept-threshold-single 1.0 --speculative-accept-threshold-acc 1.0 --speculative-token-map /kaggle/input/datasets/dfranzen/pennyroyal-v253/hot_tokens_64k.pt\n"}
+,{"stream_name":"stdout","time":49.250906965,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":49.250908325,"data":"\n"}
+,{"stream_name":"stdout","time":49.250909415,"data":"SGLang pid 747 -\u003e /kaggle/working/serve.log (launched at 44s)\n"}
+,{"stream_name":"stdout","time":49.657813924,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":49.669526671,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":49.679403228,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":49.690657305,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":49.733993803,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":49.74480723,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":49.756642237,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":49.768118574,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":49.78025351,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":49.789385958,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":49.801229555,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":49.810407932,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":699.965640906,"data":"Precaching: loaded 62 files (185.40 GB) in 650.38 seconds.\n"}
+,{"stream_name":"stdout","time":699.968850405,"data":"\n"}
+,{"stream_name":"stdout","time":847.117935292,"data":"serving at 842s, model=starting\n"}
+,{"stream_name":"stdout","time":847.117957012,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":847.117959122,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":847.164214484,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":851.49177494,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":851.49179377,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":851.683297908,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":851.683316938,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":852.215993956,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":852.26083321,"data":"[NbConvertApp] Writing 379182 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":853.446847132,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":854.419056585,"data":"[NbConvertApp] Writing 1813548 bytes to __results__.html\n"}
+]
+
+
+=== #9 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach score=None votes=69 ===
++ kaggle kernels pull areebbb/gga-0-387-when-should-an-agent-ignore-its-coach -p top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach -m
+
+Source code and metadata downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach
+
++ kaggle kernels files areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk2NDQ3NTIvb3V0cHV0L3NvbHZlcnMvb2ZmX2xpbmUucHkifQ==
+name                           size  creationDate                          
+-----------------------------  ----  ------------------------------------  
+agent.cpython-313.pyc           919  2:45 am, Tuesday 8 December 2026 UTC  
+agent.py                        854  2:45 am, Tuesday 8 December 2026 UTC  
+o1_actions.cpython-313.pyc      941  2:45 am, Tuesday 8 December 2026 UTC  
+o1_agent.cpython-313.pyc        935  2:45 am, Tuesday 8 December 2026 UTC  
+o1_perception.cpython-313.pyc   949  2:45 am, Tuesday 8 December 2026 UTC  
+o1_actions.py                   876  2:45 am, Tuesday 8 December 2026 UTC  
+o1_agent.py                     870  2:45 am, Tuesday 8 December 2026 UTC  
+o1_perception.py                885  2:45 am, Tuesday 8 December 2026 UTC  
+o1_pickers.py                   876  2:45 am, Tuesday 8 December 2026 UTC  
+scripted_agent.py               882  2:45 am, Tuesday 8 December 2026 UTC  
+serve.log                       860  2:45 am, Tuesday 8 December 2026 UTC  
+__init__.py                     879  2:45 am, Tuesday 8 December 2026 UTC  
+__init__.cpython-313.pyc        944  2:45 am, Tuesday 8 December 2026 UTC  
+dispatch.cpython-313.pyc        944  2:45 am, Tuesday 8 December 2026 UTC  
+asteroid_capitalist.py          914  2:45 am, Tuesday 8 December 2026 UTC  
+blarglike.py                    883  2:45 am, Tuesday 8 December 2026 UTC  
+cavebots.py                     881  2:45 am, Tuesday 8 December 2026 UTC  
+dispatch.py                     880  2:45 am, Tuesday 8 December 2026 UTC  
+generic.py                      877  2:45 am, Tuesday 8 December 2026 UTC  
+off_line.py                     881  2:45 am, Tuesday 8 December 2026 UTC  
+
++ kaggle kernels output areebbb/gga-0-387-when-should-an-agent-ignore-its-coach -p top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output
+00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 1.02MB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 154kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 2.71MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.74MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 2.85MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 29.3MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 2.02MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 39.3MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 32.0MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.93MB/s]
+
+  0%|          | 0.00/33.3k [00:00<?, ?B/s]
+100%|██████████| 33.3k/33.3k [00:00<00:00, 1.04MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 684kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.83MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 22.8MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 2.16MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 1.82MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.38MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 18.6MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 5.21MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.66MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.30MB/s]
+
+/o1/__pycache__
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/scripted_agent.py
+Downloading serve.log to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/serve.log
+Downloading __init__.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__pycache__
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__pycache__
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/blarglike.py
+Downloading cavebots.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/cavebots.py
+Downloading dispatch.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/dispatch.py
+Downloading generic.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/generic.py
+Downloading off_line.py to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/solvers/off_line.py
+Downloading submission.parquet to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output
+
+Output file downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/submission.parquet
+Kernel log downloaded to top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/output/gga-0-387-when-should-an-agent-ignore-its-coach.log 
+
++ kaggle kernels logs areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+
+ this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":819.63363298,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":819.633958539,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":819.633967849,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":819.633970319,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":819.633971989,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":819.633973339,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":819.633974409,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":819.633975479,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":819.633976569,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":819.633977659,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":819.633978689,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":819.633979959,"data":"Exception encountered at \"In [22]\":\n"}
+,{"stream_name":"stderr","time":819.633981139,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":819.633982239,"data":"AssertionError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":819.633983289,"data":"/tmp/ipykernel_65/2827371713.py in \u003ccell line: None\u003e()\n"}
+,{"stream_name":"stderr","time":819.633984549,"data":"      6     import runpy\n"}
+,{"stream_name":"stderr","time":819.633985579,"data":"      7 \n"}
+,{"stream_name":"stderr","time":819.633992759,"data":"----\u003e 8     assert MANAGER.ready(), MANAGER.state\n"}
+,{"stream_name":"stderr","time":819.633993969,"data":"      9     parquet = Path('/kaggle/working/submission.parquet')\n"}
+,{"stream_name":"stderr","time":819.633994829,"data":"     10     assert parquet.is_file() and parquet.stat().st_size \u003e 8\n"}
+,{"stream_name":"stderr","time":819.633995699,"data":"\n"}
+,{"stream_name":"stderr","time":819.633996479,"data":"AssertionError: starting\n"}
+,{"stream_name":"stderr","time":819.633997269,"data":"\n"}
+,{"stream_name":"stderr","time":821.396264581,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":821.396287121,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":821.558325315,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":821.558344205,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":822.166209735,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":822.211767989,"data":"[NbConvertApp] Writing 412245 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":823.428022599,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":824.365573105,"data":"[NbConvertApp] Writing 1838405 bytes to __results__.html\n"}
+]
+
+
+=== #10 dennis6886/gga-agent-qwen-actor-and-background-coach score=None votes=66 ===
++ kaggle kernels pull dennis6886/gga-agent-qwen-actor-and-background-coach -p top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach -m
+
+Source code and metadata downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach
+
++ kaggle kernels files dennis6886/gga-agent-qwen-actor-and-background-coach
+
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4ODA0NzYvb3V0cHV0L3NvbHZlcnMvZ2VuZXJpYy5weSJ9
+name                           size  creationDate                          
+-----------------------------  ----  ------------------------------------  
+000-campaign-proof.json         902  2:04 pm, Tuesday 8 December 2026 UTC  
+agent.cpython-313.pyc           919  2:04 pm, Tuesday 8 December 2026 UTC  
+agent.py                        854  2:04 pm, Tuesday 8 December 2026 UTC  
+o1_actions.cpython-313.pyc      941  2:04 pm, Tuesday 8 December 2026 UTC  
+o1_agent.cpython-313.pyc        935  2:04 pm, Tuesday 8 December 2026 UTC  
+o1_perception.cpython-313.pyc   949  2:04 pm, Tuesday 8 December 2026 UTC  
+o1_actions.py                   876  2:04 pm, Tuesday 8 December 2026 UTC  
+o1_agent.py                     870  2:04 pm, Tuesday 8 December 2026 UTC  
+o1_perception.py                885  2:04 pm, Tuesday 8 December 2026 UTC  
+o1_pickers.py                   876  2:04 pm, Tuesday 8 December 2026 UTC  
+scripted_agent.py               882  2:04 pm, Tuesday 8 December 2026 UTC  
+serve.log                       860  2:04 pm, Tuesday 8 December 2026 UTC  
+__init__.py                     879  2:04 pm, Tuesday 8 December 2026 UTC  
+__init__.cpython-313.pyc        944  2:04 pm, Tuesday 8 December 2026 UTC  
+dispatch.cpython-313.pyc        944  2:04 pm, Tuesday 8 December 2026 UTC  
+asteroid_capitalist.py          914  2:04 pm, Tuesday 8 December 2026 UTC  
+blarglike.py                    883  2:04 pm, Tuesday 8 December 2026 UTC  
+cavebots.py                     881  2:04 pm, Tuesday 8 December 2026 UTC  
+dispatch.py                     880  2:04 pm, Tuesday 8 December 2026 UTC  
+generic.py                      877  2:04 pm, Tuesday 8 December 2026 UTC  
+
++ kaggle kernels output dennis6886/gga-agent-qwen-actor-and-background-coach -p top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'output'], retry in 30s
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+
+rate-limited on ['kaggle', 'kernels', 'output'], retry in 60s
+00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 1.07MB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 179kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 2.40MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.51MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 2.47MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 1.32MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 2.11MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 40.5MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 35.9MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.89MB/s]
+
+  0%|          | 0.00/37.0k [00:00<?, ?B/s]
+100%|██████████| 37.0k/37.0k [00:00<00:00, 1.04MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 621kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.66MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 27.0MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 2.59MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 1.83MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.41MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 16.9MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.65MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.70MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 5.98MB/s]
+
+oading o1_perception.cpython-313.pyc to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_actions.py
+Downloading o1_agent.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_agent.py
+Downloading o1_perception.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_perception.py
+Downloading o1_pickers.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/o1/o1_pickers.py
+Downloading scripted_agent.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/scripted_agent.py
+Downloading serve.log to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/serve.log
+Downloading __init__.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/blarglike.py
+Downloading cavebots.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/cavebots.py
+Downloading dispatch.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/dispatch.py
+Downloading generic.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/generic.py
+Downloading off_line.py to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/solvers/off_line.py
+Downloading submission.parquet to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output
+
+Output file downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/submission.parquet
+Kernel log downloaded to top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/output/gga-agent-qwen-actor-and-background-coach.log 
+
++ kaggle kernels logs dennis6886/gga-agent-qwen-actor-and-background-coach
+
+tive-draft-model-quantization compressed-tensors --speculative-moe-runner-backend auto --speculative-draft-kv-cache-dtype fp8_e4m3 --speculative-accept-threshold-single 1.0 --speculative-accept-threshold-acc 1.0 --speculative-token-map /kaggle/input/datasets/dfranzen/pennyroyal-v253/hot_tokens_64k.pt\n"}
+,{"stream_name":"stdout","time":53.75764311,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":53.75764415,"data":"\n"}
+,{"stream_name":"stdout","time":53.75764511,"data":"SGLang pid 746 -\u003e /kaggle/working/serve.log (launched at 48s)\n"}
+,{"stream_name":"stdout","time":54.137501486,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":54.148471253,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":54.157825651,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":54.168659858,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":54.203245028,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":54.211629486,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":54.222817863,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":54.23385498,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":54.245483046,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":54.254075174,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":54.265401621,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":54.274173179,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":590.823402098,"data":"Precaching: loaded 62 files (185.40 GB) in 536.83 seconds.\n"}
+,{"stream_name":"stdout","time":590.826692077,"data":"\n"}
+,{"stream_name":"stdout","time":766.62254924,"data":"Flash-Next ready at notebook 759s\n"}
+,{"stream_name":"stdout","time":766.62256901,"data":"serving at 761s, model=ready\n"}
+,{"stream_name":"stdout","time":766.62257093,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":766.62257247,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":766.650838582,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stdout","time":766.663025348,"data":"{'tag': '1208-drain-gga-04-378721190', 'filename': 'submission.parquet', 'sha256': '5f52384572ba82285a8c3baf0557ca4c992fcc1ee74f0e3f02ad957cdf44a068', 'size': 853}\n"}
+,{"stream_name":"stderr","time":770.956509826,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":770.956528936,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":771.145418053,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":771.145429433,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":771.668211697,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":771.711689575,"data":"[NbConvertApp] Writing 358257 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":772.903152782,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":773.843448347,"data":"[NbConvertApp] Writing 1767591 bytes to __results__.html\n"}
+]
+
++ kaggle competitions download generalist-gaming-agent -p top10/_comp_tmp
+
+  0%|          | 0.00/354M [00:00<?, ?B/s]
+  2%|▏         | 7.00M/354M [00:00<00:05, 63.2MB/s]
+  4%|▍         | 14.0M/354M [00:00<00:08, 43.5MB/s]
+  6%|▌         | 21.0M/354M [00:00<00:07, 48.1MB/s]
+  8%|▊         | 27.0M/354M [00:00<00:07, 46.4MB/s]
+  9%|▉         | 32.0M/354M [00:00<00:07, 46.9MB/s]
+ 12%|█▏        | 42.0M/354M [00:00<00:05, 62.0MB/s]
+ 14%|█▍        | 51.0M/354M [00:00<00:04, 64.4MB/s]
+ 17%|█▋        | 61.0M/354M [00:01<00:04, 75.0MB/s]
+ 19%|█▉        | 69.0M/354M [00:01<00:04, 71.2MB/s]
+ 23%|██▎       | 81.0M/354M [00:01<00:03, 79.9MB/s]
+ 26%|██▌       | 91.0M/354M [00:01<00:03, 86.1MB/s]
+ 29%|██▊       | 101M/354M [00:01<00:03, 85.5MB/s] 
+ 32%|███▏      | 113M/354M [00:01<00:02, 92.5MB/s]
+ 36%|███▌      | 127M/354M [00:01<00:02, 105MB/s] 
+ 40%|███▉      | 141M/354M [00:01<00:01, 113MB/s]
+ 43%|████▎     | 152M/354M [00:01<00:01, 111MB/s]
+ 46%|████▌     | 163M/354M [00:02<00:01, 110MB/s]
+ 51%|█████     | 180M/354M [00:02<00:01, 129MB/s]
+ 54%|█████▍    | 193M/354M [00:02<00:01, 123MB/s]
+ 58%|█████▊    | 205M/354M [00:02<00:01, 93.4MB/s]
+ 62%|██████▏   | 221M/354M [00:02<00:01, 110MB/s] 
+ 66%|██████▌   | 233M/354M [00:02<00:01, 111MB/s]
+ 70%|██████▉   | 248M/354M [00:02<00:00, 121MB/s]
+ 74%|███████▎  | 261M/354M [00:03<00:00, 108MB/s]
+ 78%|███████▊  | 276M/354M [00:03<00:00, 120MB/s]
+ 83%|████████▎ | 294M/354M [00:03<00:00, 137MB/s]
+ 88%|████████▊ | 311M/354M [00:03<00:00, 137MB/s]
+ 94%|█████████▎| 332M/354M [00:03<00:00, 158MB/s]
+100%|█████████▉| 354M/354M [00:03<00:00, 176MB/s]
+100%|██████████| 354M/354M [00:03<00:00, 105MB/s]
+
+Downloading generalist-gaming-agent.zip to top10/_comp_tmp
+
+
++ rm -rf top10/_comp_tmp
+
+
+# Top-10 Public Code Entries — Generalist Gaming Agent (165501)
+
+Downloaded via GitHub Actions (`scripts/download_top10.py`). Sorted by public score (descending).
+
+## #1 ozertuu/gga-agent-0-429 — score 0.429
+- Title: GGA Agent 0.429+ | Author: Ertuğrul Özer | Votes: 177 | Last run: 2026-12-08T00:02:38.287Z
+- Notebook: 34 cells (21 code), 5587 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/gga-agent-0-429.log'] skipped_big: []
+
+## #2 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode — score 0.415
+- Title: GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode | Author: Pratham Jain | Votes: 84 | Last run: 2026-12-05T05:11:03.11Z
+- Notebook: 34 cells (21 code), 5405 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = False   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 1.2       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 4.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/gga-0-415-thinking-coach-fast-actor-turn-mode.log'] skipped_big: []
+
+## #3 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin — score 0.41
+- Title: GGA rebuild 0.399 credited (kindasomethin) | Author: shoryakumar mishra | Votes: 12 | Last run: 2026-12-05T08:51:40.573Z
+- Notebook: 34 cells (21 code), 5405 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = False   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 1.2       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 4.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-rebuild-0-399-credited-kindasomethin.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #4 dosjannazirbayev/notebook47bfca4f36 — score 0.401
+- Title: notebook47bfca4f36 | Author: dosjan nazirbayev | Votes: 28 | Last run: 2026-12-06T04:13:46.76Z
+- Notebook: 35 cells (22 code), 6398 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True    # True: start the model server in the commit run too (full GPU smoke test; set False to save GPU quota)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000        # tokens of coach reasoning on deep calls (v32 cap: avoids 32s blowups)`
+  - `COACH_THINK_FAST = 1300   # tokens of coach reasoning on routine turns & healthy controller checks`
+  - `V34_COACH_CACHE_FB = True # fast structured fallback without mutating user image turn`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `V34_CTL_V2 = True            # fast motion mask, moving-color palette, 3-frame trial(), CtlState skills, code-fence parse fix`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `CTL_COACH_V34 = (`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253', 'carsonrodrigues/py312-portable'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/first-controller-input.jpg', 'output/first-model-input.jpg', 'output/game-trace.json', 'output/notebook47bfca4f36.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/__pycache__/off_line.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #5 flexonafft/qwen-you-have-10-minutes-gga — score 0.392
+- Title: Qwen, You Have 10 Minutes | GGA | Author: Igor Zharov | Votes: 70 | Last run: 2026-12-08T13:14:49.957Z
+- Notebook: 30 cells (22 code), 5436 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256`
+  - `CTL_CELL = 4`
+  - `CTL_TOL = 30`
+  - `CTL_MAX_S = 75.0`
+  - `CTL_MAX_ERR = 3`
+  - `CTL_SLOW_S = 0.12`
+  - `CTL_MAX_LINES = 20000`
+  - `CTL_RESEND_S = 1.0`
+  - `CTL_SRC_MAX = 3000`
+  - `CTL_STILL = 8`
+  - `CTL_STILL_PX = 4`
+  - `CTL_TRACE = 50`
+  - `CTL_STATIC_S = 5.0`
+  - `CTL_TRACK_R = 120`
+  - `CTL_ME_N = 10`
+  - `CTL_ME_EV = 3`
+  - `CTL_ME_R = 0.75`
+  - `CTL_SHIFT_MIN = 0.12`
+  - `CTL_PLAN_EVERY_S = 6.0`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True`
+  - `COACH_STALE_S = 75.0`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5`
+  - `CROP = True`
+  - `CROP_TOL = 20`
+  - `CROP_MIN_CUT = 0.15`
+  - `CROP_MIN_SIDE = 0.2`
+  - `CROP_MARGIN = 0.03`
+  - `TURN_SETTLE_S = 1.2`
+  - `TURN_SETTLE_MAX_S = 4.0`
+  - `TURN_LIVE_FRAMES = 3`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/qwen-you-have-10-minutes-gga.log', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #6 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor — score 0.388
+- Title: GGA 0.388 | Stateful Thinking Coach + Fast Actor | Author: Pratham Jain | Votes: 140 | Last run: 2026-12-02T16:48:11.747Z
+- Notebook: 34 cells (21 code), 5346 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = False   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+  - `START_CLICK_GRID = [(x, y) for x in (50, 30, 70) for y in range(20, 93, 6)]`
+  - `STARTER_GRID = 15, 13`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-0-388-stateful-thinking-coach-fast-actor.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #7 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 — score 0.388
+- Title: GGA | Coach Agent Fixes + Noise A/B | LB 0.388 | Author: goodpjw2008 | Votes: 1 | Last run: 2026-12-08T13:22:03.887Z
+- Notebook: 36 cells (21 code), 5717 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = False   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `OURS_CTL_RESUME = True`
+  - `OURS_CTL_QUIET = True`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #8 ozertuu/gga-sglang-cache-builder — score 0.387
+- Title: GGA SGLang Cache Builder | Author: Ertuğrul Özer | Votes: 10 | Last run: 2026-12-08T12:46:57.797Z
+- Notebook: 34 cells (21 code), 5728 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_THINK_FAST = 1300`
+  - `V34_COACH_CACHE_FB = True`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=[] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-sglang-cache-builder.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #9 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach — score 0.387
+- Title: GGA 0.387 | When Should an Agent Ignore Its Coach? | Author: Areeb Ali | Votes: 69 | Last run: 2026-12-08T14:33:45.077Z
+- Notebook: 36 cells (22 code), 5683 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['alexchilton/gga-open-jam-games-test-set', 'dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-0-387-when-should-an-agent-ignore-its-coach.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #10 dennis6886/gga-agent-qwen-actor-and-background-coach — score 0.386
+- Title: GGA Agent | Qwen actor and background coach | Author: 奶龙 | Votes: 66 | Last run: 2026-12-08T14:04:43.38Z
+- Notebook: 24 cells (22 code), 5604 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/000-campaign-proof.json', 'output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-agent-qwen-actor-and-background-coach.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## Competition data extract
+- inventory: top10/_competition_inventory.csv  error: None
+- text files extracted: 65
+
+DONE top10 download
