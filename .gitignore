@@ -15,3 +15,5 @@ __pycache__/
 
 # Large generated outputs
 entries/**/output/*.mp4
+# per-job work areas
+.gga/logs/

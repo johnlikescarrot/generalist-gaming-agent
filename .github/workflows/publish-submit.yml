@@ -95,11 +95,11 @@ jobs:
       - name: Push notebook
         id: push
         if: inputs.mode == 'push' || inputs.mode == 'push-and-submit'
-        # Never cancel a push mid-flight: a killed push can leave a half-created
-        # kernel, and it makes the failure unreadable. 20 min covers the paced
-        # retries; a slow successful push still continues in the background.
-        continue-on-error: true
-        timeout-minutes: 20
+        # A push is short (upload + queue) unless every GPU session slot is busy,
+        # in which case the script waits for one. Give it room, and never let a
+        # timeout silently pass: the step must report failure so the outcome is
+        # committed and visible.
+        timeout-minutes: 45
         run: python scripts/kaggle_publish.py push
 
       - name: Save push diagnostics before anything else
