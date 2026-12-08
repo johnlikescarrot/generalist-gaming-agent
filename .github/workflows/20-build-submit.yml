@@ -28,6 +28,13 @@ on:
         description: "build only, no push"
         type: boolean
         default: false
+      skip_push:
+        description: "do not push; submit an existing kernel version"
+        type: boolean
+        default: false
+      version:
+        description: "kernel version to submit when skip_push (0 = use the push output)"
+        default: "0"
   push:
     branches: ['arena/d59eee47-generalist-gaming-agent']
     paths: ['.ci/build']
@@ -78,7 +85,10 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
         run: |
           set -euo pipefail
-          ARGS="--dir submissions/${{ steps.build.outputs.name }} --user ${{ inputs.user || 'sonnguyen10' }} --wait-min ${{ inputs.wait_min || '110' }} --push-wait-min ${{ inputs.push_wait_min || '150' }}"
+          DIR="submissions/${{ steps.build.outputs.name }}"
+          if [ "${{ inputs.skip_push }}" = "true" ]; then DIR="${{ inputs.variant }}"; fi
+          ARGS="--dir $DIR --user ${{ inputs.user || 'sonnguyen10' }} --wait-min ${{ inputs.wait_min || '110' }} --push-wait-min ${{ inputs.push_wait_min || '150' }}"
+          if [ "${{ inputs.skip_push }}" = "true" ]; then ARGS="$ARGS --skip-push --version ${{ inputs.version || '0' }}"; fi
           if [ "${{ inputs.submit }}" = "true" ] || [ -z "${{ inputs.submit }}" ]; then ARGS="$ARGS --submit"; fi
           SW="${{ inputs.score_wait_min }}"
           if [ -n "$SW" ] && [ "$SW" != "0" ]; then ARGS="$ARGS --score-wait-min $SW"; fi
