@@ -4,11 +4,12 @@
 ```
 ref                                                     title                                           author      lastRunTime                 totalVotes  
 ------------------------------------------------------  ----------------------------------------------  ----------  --------------------------  ----------  
+sonnguyen10/gga-v1-429-turnmode                         GGA v1 429 TurnMode                             Sơn Nguyễn  2026-12-08 21:37:46.537000           0  
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  Sơn Nguyễn  2026-12-08 21:36:58.217000           0  
+sonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          Sơn Nguyễn  2026-12-08 21:32:45.670000           0  
+sonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             Sơn Nguyễn  2026-12-08 21:28:06.927000           0  
+sonnguyen10/gga-apex                                    GGA APEX                                        Sơn Nguyễn  2026-12-08 21:15:28.520000           0  
 sonnguyen10/gga-hpa-v3                                  GGA HPA v3                                      Sơn Nguyễn  2026-12-08 21:13:01.390000           0  
-sonnguyen10/gga-v1-429-turnmode                         GGA v1 429 TurnMode                             Sơn Nguyễn  2026-12-08 21:12:17.990000           0  
-                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
-sonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          Sơn Nguyễn  2026-12-08 21:09:05.463000           0  
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  Sơn Nguyễn  2026-12-08 21:08:13.140000           0  
 sonnguyen10/gga-v4-fixes-plus                           GGA v4 fixes plus                               Sơn Nguyễn  2026-12-08 21:07:19.783000           0  
 sonnguyen10/gga-v3-adaptive                             Gga V3 Adaptive                                 Sơn Nguyễn  2026-12-08 21:04:41.320000           0  
 sonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            Sơn Nguyễn  2026-12-08 20:53:15.003000           0  
@@ -23,7 +24,6 @@ sonnguyen10/gga-generalist-agent                        GGA Generalist Agent    
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
 sonnguyen10/a65-probe-script                            a65 probe script                                Sơn Nguyễn  2026-12-08 17:14:25.687000           0  
-sonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             Sơn Nguyễn  2026-12-08 17:05:45.923000           0  
 sonnguyen10/gga-quick-save-probe-1601                   GGA quick save probe 1601                       Sơn Nguyễn  2026-12-08 16:54:04.860000           0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
 sonnguyen10/generalist-agent-solution                   Generalist Agent Solution                       Sơn Nguyễn  2026-12-08 16:40:02.510000           0  

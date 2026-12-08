@@ -27,34 +27,30 @@
     "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
   },
   "notebook": "submissions/v1/notebook.ipynb",
-  "started": "2026-12-08T21:08:13Z",
+  "started": "2026-12-08T21:37:42Z",
   "push_attempts": [
     {
       "n": 1,
       "rc": 0,
-      "rejected": true,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-      "t": "21:08:15"
-    },
-    {
-      "n": 2,
-      "rc": 0,
       "rejected": false,
-      "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n",
-      "t": "21:12:17"
+      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n",
+      "t": "21:37:45"
     }
   ],
   "push_rc": 0,
-  "push_tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n",
+  "push_tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n",
   "status_history": [
     {
-      "t": "21:12:17",
+      "t": "21:37:45",
       "out": "sonnguyen10/gga-v1-429-turnmode has status \"KernelWorkerStatus.QUEUED\""
     },
     {
-      "t": "21:13:18",
-      "out": "sonnguyen10/gga-v1-429-turnmode has status \"KernelWorkerStatus.ERROR\""
+      "t": "21:38:46",
+      "out": "sonnguyen10/gga-v1-429-turnmode has status \"KernelWorkerStatus.COMPLETE\""
     }
   ],
-  "complete": false
+  "complete": true,
+  "submit_rc": 1,
+  "submit_tail": "Code competition submissions require both the kernel name and the version number\n",
+  "submitted": false
 }
