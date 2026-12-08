@@ -1,16 +1,16 @@
 ===== debug =====
-Tue Dec  8 16:36:18 UTC 2026
+Tue Dec  8 16:37:04 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-07af0e6 ci: trigger submit
+51b59b0 ci: trigger publish
 arena/bb024b4e-generalist-gaming-agent
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
 --- status:
  M ci/__pycache__/kg.cpython-314.pyc
  M ci_debug.txt
+ M ci_state/publish.json
+ M ci_state/publish_history.jsonl
  M ci_state/task_history.jsonl
-?? ci_logs/task_submit.txt
-?? ci_state/submit_history.jsonl
 --- ls ci_logs ci_state:
 ci_logs:
 total 76
@@ -26,28 +26,16 @@ drwxr-xr-x 10 runner runner 4096 Dec  8 16:36 ..
 -rw-r--r--  1 runner runner 1621 Dec  8 16:36 probe8.txt
 -rw-r--r--  1 runner runner  523 Dec  8 16:36 probe9.txt
 -rw-r--r--  1 runner runner 1548 Dec  8 16:36 task_probe11.txt
--rw-r--r--  1 runner runner  457 Dec  8 16:36 task_publish.txt
+-rw-r--r--  1 runner runner  457 Dec  8 16:37 task_publish.txt
 -rw-r--r--  1 runner runner 2770 Dec  8 16:36 task_status.txt
 -rw-r--r--  1 runner runner  288 Dec  8 16:36 task_submit.txt
 
 ci_state:
 total 68
 --- task output:
-== arena task: submit {'version': '1', 'message': 'arena-v1 base 0.429 stack'}
-CreateCodeSubmission -> 400
-{"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring.","status":"FAILED_PRECONDITION"}}
+== arena task: publish {}
+existing kernel: 150535363 'GGA Arena Submission'
+push -> 200 {"errorNullable": "Maximum batch GPU session count of 2 reached.", "ref": "", "url": "", "versionNumber": 0, "hasVersionNumber": false, "error": "Maximum batch GPU session count of 2 reached.", "hasError": true, "invalidTags": [], "invalidDatasetSources": [], "invalidCompetitionSources": [], "invalidKernelSources": [], "invalidModelSources": [], "kernelId": 0}
 
 rc=0
 ===== push =====
-M  ci/__pycache__/kg.cpython-314.pyc
-M  ci_debug.txt
-A  ci_logs/task_submit.txt
-A  ci_state/submit_history.jsonl
-M  ci_state/task_history.jsonl
-[arena/bb024b4e-generalist-gaming-agent f2e2bcc] ci: arena task () [skip ci]
- 5 files changed, 32 insertions(+), 67 deletions(-)
- create mode 100644 ci_logs/task_submit.txt
- create mode 100644 ci_state/submit_history.jsonl
-To https://github.com/johnlikescarrot/generalist-gaming-agent
-   07af0e6..f2e2bcc  HEAD -> arena/bb024b4e-generalist-gaming-agent
-push rc=0
