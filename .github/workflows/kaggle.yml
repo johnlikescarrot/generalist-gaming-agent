@@ -48,14 +48,31 @@ jobs:
           KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           python3 scripts/pipeline.py 2>&1 | tee .gga/logs/pipeline.log || echo "PIPELINE_EXIT=$?"
+      - name: Backup logs
+        if: always()
+        run: |
+          mkdir -p /tmp/gga_logs
+          cp -a .gga/logs/. /tmp/gga_logs/ 2>/dev/null || true
+          ls /tmp/gga_logs
       - name: Commit state
         if: always()
         run: |
+          rsync -a --ignore-existing .gga/logs/ /tmp/gga_logs/ 2>/dev/null || { mkdir -p /tmp/gga_logs && cp -a .gga/logs/. /tmp/gga_logs/; }
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git add -A .gga notebooks research SUBMISSIONS.md 2>/dev/null || true
           git commit -m "ci: ops run ${{ github.run_id }} [skip ci]" || echo "no changes"
-          git push origin HEAD:arena/e00e0092-generalist-gaming-agent || echo "PUSH FAILED"
+          for i in 1 2 3; do
+            git fetch -q origin arena/e00e0092-generalist-gaming-agent
+            git -c rebase.autoStash=false pull --rebase -q origin arena/e00e0092-generalist-gaming-agent || true
+            cp -a /tmp/gga_logs/. .gga/logs/ 2>/dev/null || true
+            git add -A .gga
+            git commit -m "ci: logs for run ${{ github.run_id }} [skip ci]" || true
+            if git push -q origin HEAD:arena/e00e0092-generalist-gaming-agent; then echo "PUSHED on attempt $i"; break; fi
+            sleep 5
+          done
+          echo "--- committed logs ---"
+          git log --oneline -3
       - name: Upload bundle
         if: always()
         uses: actions/upload-artifact@v4
