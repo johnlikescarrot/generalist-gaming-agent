@@ -1,0 +1,48 @@
+KAGGLE_API_TOKEN: present (len 37)
+KAGGLE_USERNAME: absent
+KAGGLE_KEY: absent
+kaggle_http:200
+Kaggle CLI 2.2.5
+ref                                                                                deadline             category         reward  teamCount  userHasEntered  userRank  
+---------------------------------------------------------------------------------  -------------------  --------  -------------  ---------  --------------  --------  
+https://www.kaggle.com/competitions/passenger-screening-algorithm-challenge        2017-12-15 23:59:00  Featured  1,500,000 Usd        518           False         0  
+https://www.kaggle.com/competitions/zillow-prize-1                                 2018-01-10 15:59:00  Featured  1,200,000 Usd       3770           False         0  
+https://www.kaggle.com/competitions/data-science-bowl-2017                         2017-04-12 23:59:00  Featured  1,000,000 Usd       1972           False         0  
+https://www.kaggle.com/competitions/vesuvius-challenge-ink-detection               2023-06-14 23:59:00  Featured  1,000,000 Usd       1249           False         0  
+https://www.kaggle.com/competitions/gemini-3                                       2025-12-12 23:59:00  Featured    500,000 Usd       4077           False         0  
+https://www.kaggle.com/competitions/openai-gpt-oss-20b-red-teaming                 2025-08-26 23:59:00  Featured    500,000 Usd        601           False         0  
+https://www.kaggle.com/competitions/openai-to-z-challenge                          2025-06-29 23:59:00  Featured    500,000 Usd        225           False         0  
+https://www.kaggle.com/competitions/arc-prize-2026-paper-track                     2026-11-09 23:59:00  Featured    450,000 Usd        676           False         0  
+https://www.kaggle.com/competitions/physical-engineerings-last-exam                2027-01-05 23:59:59  Featured    400,000 Usd        215           False         0  
+https://www.kaggle.com/competitions/pokemon-tcg-ai-battle-challenge-strategy       2026-09-13 23:59:00  Featured    240,000 Usd        935           False         0  
+https://www.kaggle.com/competitions/llm-prompt-recovery                            2024-04-16 23:59:00  Featured    200,000 Usd       2175           False         0  
+https://www.kaggle.com/competitions/vesuvius-challenge-surface-detection           2026-02-27 23:59:00  Research    200,000 Usd       1391           False         0  
+https://www.kaggle.com/competitions/asl-fingerspelling                             2023-08-24 23:59:00  Research    200,000 Usd       1314           False         0  
+https://www.kaggle.com/competitions/second-annual-data-science-bowl                2016-03-14 23:59:00  Featured    200,000 Usd        192           False         0  
+https://www.kaggle.com/competitions/gemma-4-good-hackathon                         2026-05-18 23:59:00  Featured    200,000 Usd       1599           False         0  
+https://www.kaggle.com/competitions/kaggle-measuring-agi                           2026-04-16 23:59:00  Featured    200,000 Usd       1060           False         0  
+https://www.kaggle.com/competitions/datasciencebowl                                2015-03-16 23:59:00  Featured    175,000 Usd       1049           False         0  
+https://www.kaggle.com/competitions/data-science-bowl-2019                         2020-01-22 23:59:00  Featured    160,000 Usd       3493           False         0  
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnv-nZLv5ga-Tf8RG5eQ4Z640YbYTIl7rJ2J8X6dAGlxJEM_DE0wAKJPHSEAho8V3MwkwPcD1D5wdUUnmRrU1v35CbgFufNF8S7JqSA6YglkD1tX3nWkce-EzVGUA8dI3tPQZJu9U5uUqoJHpopIPgmKRyG4BckN3WYHiALWchzeqNfyMzwh3xmdQ3eosoWrurFMLTWTodVIw
+name                                                                                                  size  creationDate                
+----------------------------------------------------------------------------------------------  ----------  --------------------------  
+__init__.py                                                                                              0  2026-11-16 13:38:20.777000  
+assets.sha256                                                                                         7999  2026-11-16 13:38:21.254000  
+assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf                34100  2026-11-16 13:38:20.802000  
+assets/Action/asteroid-capitalist/web_build/dist/app.js                                            1371031  2026-11-16 13:38:20.908000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg                          15756  2026-11-16 13:38:20.828000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg                              6622  2026-11-16 13:38:20.900000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg                            14867  2026-11-16 13:38:20.921000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg                          7931  2026-11-16 13:38:20.890000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg                            9797  2026-11-16 13:38:20.910000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg                              78273  2026-11-16 13:38:20.937000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg               1730976  2026-11-16 13:38:21.030000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png                   2760  2026-11-16 13:38:21.012000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png                 2923  2026-11-16 13:38:21.010000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png              274  2026-11-16 13:38:21.018000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png             278  2026-11-16 13:38:21.025000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png               275  2026-11-16 13:38:21.020000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png         781  2026-11-16 13:38:21.019000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png           565  2026-11-16 13:38:21.034000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png            918  2026-11-16 13:38:21.037000  
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png             624  2026-11-16 13:38:21.067000  
