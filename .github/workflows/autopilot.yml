@@ -1,0 +1,116 @@
+name: Autopilot (push, wait, submit)
+
+# Keeps the competition loop running without a human at the keyboard:
+#   * if a submission is still scoring, do nothing (it would waste a GPU slot)
+#   * otherwise wait for a free GPU session slot, push the chosen notebook,
+#     wait for that Kaggle run to finish, submit that exact version, and commit
+#     submissions/ (ledger, quota, status) so the score history lives in git.
+#
+# The account holds at most 2 concurrent batch GPU sessions and allows 5
+# submissions a day, so cycles are spaced 30 minutes apart and every cycle is
+# a no-op unless progress is possible.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      notebook:
+        description: 'Notebook to publish (empty = choose the best unscored candidate)'
+        required: false
+        default: ''
+        type: string
+      kernel_slug:
+        description: 'Kaggle slug (published as <token owner>/<slug>)'
+        required: false
+        default: 'gga-agent'
+        type: string
+      message:
+        description: 'Submission description'
+        required: false
+        default: 'gga autopilot submission'
+        type: string
+      max_wait_minutes:
+        description: 'Minutes to wait for the Kaggle run to finish'
+        required: false
+        default: '200'
+        type: string
+      dry_run:
+        description: 'Only refresh quota/status (no push, no submit)'
+        required: false
+        default: 'false'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kaggle-api-global
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: sonnguyen10
+      KERNEL_SLUG: ${{ inputs.kernel_slug || '' }}
+      KERNEL_REF: ''
+      SUBMIT_MESSAGE: ${{ inputs.message || 'gga autopilot submission' }}
+      MAX_WAIT_MINUTES: ${{ inputs.max_wait_minutes || '200' }}
+      KAGGLE_PACE_SECONDS: '6'
+      KAGGLE_429_SLEEPS: '20,45,90'
+      GPU_SLOT_WAITS: '300,420,480,540'
+      SUBMISSIONS_PER_DAY: '5'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check 'kaggle==2.2.5' six python-dateutil requests tqdm psutil
+
+      - name: Guard
+        run: |
+          if [ -z "${KAGGLE_API_TOKEN:-}" ]; then
+            echo "::error::KAGGLE_API_TOKEN secret is not configured"; exit 1
+          fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
+
+      - name: Choose the candidate (ordered by score, then PRIORITY)
+        id: pick
+        if: inputs.dry_run != 'true' && inputs.notebook == ''
+        run: python scripts/next_candidate.py
+
+      - name: Autopilot cycle
+        if: inputs.dry_run != 'true' && (inputs.notebook != '' || steps.pick.outputs.found == 'true')
+        env:
+          NOTEBOOK_PATH: ${{ inputs.notebook || steps.pick.outputs.notebook }}
+          KERNEL_SLUG: ${{ inputs.kernel_slug || steps.pick.outputs.kernel_slug }}
+        run: python scripts/kaggle_publish.py autopilot
+
+      - name: Record quota and score status
+        if: always()
+        run: python scripts/kaggle_publish.py status || true
+
+      - name: Commit records
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  'gga-autopilot'
+          git config user.email 'gga-autopilot@users.noreply.github.com'
+          git add -A submissions 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+          else
+            git commit -m "autopilot: quota/status/push record (${{ github.run_id }})"
+            for i in 1 2 3; do
+              if git push origin HEAD:${{ github.ref_name }}; then break; fi
+              sleep 5
+              git pull --rebase --no-edit origin ${{ github.ref_name }} || true
+            done
+          fi

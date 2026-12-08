@@ -349,6 +349,7 @@ def cmd_submit() -> int:
     if state != "complete":
         save_json(SUB_DIR / "last_submit.json",
                   {"state": state, "version": version, "at": now(), "submitted": False})
+        log(f"version {version} is {state}; nothing submitted (it will be retried)")
         return 7
 
     if any(str(a.get("version")) == str(version) for a in entry.get("attempts", [])):
@@ -398,10 +399,55 @@ def cmd_status() -> int:
     return 0 if code == 0 else 9
 
 
+# ---------------------------------------------------------------------- autopilot
+def pending_submissions() -> tuple[int, int]:
+    """(pending count, submissions seen today) from the competition's own list."""
+    code, out = run(["kaggle", "competitions", "submissions", "-c", COMPETITION, "--csv"], timeout=180)
+    if code != 0:
+        return -1, -1
+    (SUB_DIR / "submissions.csv").write_text(out, encoding="utf-8")
+    lines = [l for l in out.splitlines() if l.strip() and not l.lower().startswith("ref")]
+    pending = sum(1 for l in lines if re.search(r"PENDING|QUEUED|RUNNING|NONE", l, re.IGNORECASE))
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    today_count = sum(1 for l in lines if today in l)
+    return pending, today_count
+
+
+def cmd_autopilot() -> int:
+    """One self-driving cycle: wait only if something is already scoring.
+
+    1. If a submission is still pending, nothing is submitted (Kaggle charges a
+       GPU session per submission and a slot per notebook run).
+    2. Respect the 5-per-day limit.
+    3. Push the notebook (the push itself waits for a free GPU session slot),
+       wait for that version to finish, submit it, and record everything.
+    """
+    pending, today = pending_submissions()
+    save_json(SUB_DIR / "quota.json",
+              {"at": now(), "pending": pending, "today": today,
+               "limit_per_day": int(os.environ.get("SUBMISSIONS_PER_DAY", "5"))})
+    if pending < 0:
+        log("could not read submissions; refusing to burn a GPU slot blindly")
+        return 0
+    if pending > 0:
+        log(f"{pending} submission(s) still scoring; waiting instead of submitting")
+        return 0
+    limit = int(os.environ.get("SUBMISSIONS_PER_DAY", "5"))
+    if today >= limit:
+        log(f"{today}/{limit} submissions used today; waiting")
+        return 0
+    code = cmd_push()
+    if code != 0:
+        log("push failed (probably no free GPU session yet); retrying next cycle")
+        return code
+    return cmd_submit()
+
+
 def main() -> int:
     write_credentials()
     mode = sys.argv[1] if len(sys.argv) > 1 else "status"
-    funcs = {"push": cmd_push, "submit": cmd_submit, "status": cmd_status}
+    funcs = {"push": cmd_push, "submit": cmd_submit, "status": cmd_status,
+             "autopilot": cmd_autopilot}
     if mode not in funcs:
         raise SystemExit(f"unknown mode {mode!r}; use one of {sorted(funcs)}")
     return funcs[mode]()
