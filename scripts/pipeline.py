@@ -122,6 +122,7 @@ def main() -> int:
         record = {"ref": ref, "dir": kernel["dir"], "pushed_at": now(),
                   "message": kernel.get("message", ""), "events": []}
         state["runs"].append(record)
+        state["runs"] = state["runs"][-40:]
         save_state(state)
 
         deadline = time.time() + RETRY_MINUTES * 60
@@ -170,11 +171,6 @@ def main() -> int:
         if final != "complete":
             print("not submitting:", ref, "version", version, final, flush=True)
             continue
-        wrong_kernel = ("does not match" in out or "file not found" in out.lower()
-                        or "not found" in out.lower())
-        if kernel.get("submit") and wrong_kernel:
-            print("kernel produced no submission.parquet (needs a competition rerun); not submitting", flush=True)
-            continue
         if kernel.get("submit"):
             rc, out = kg(["kaggle", "competitions", "submit", "-c", "generalist-gaming-agent",
                           "-k", ref, "-v", str(version), "-f", "submission.parquet",
@@ -182,7 +178,22 @@ def main() -> int:
             record["submit"] = {"rc": rc, "version": version, "out": out[-1200:]}
             save_state(state)
             print("SUBMITTED" if rc == 0 else "SUBMIT FAILED", ref, version, flush=True)
+    render_ledger(state)
     return 0
+
+
+def render_ledger(state):
+    rows = []
+    for run in state.get("runs", []):
+        submit = run.get("submit") or {}
+        result = "submitted" if submit.get("rc") == 0 else (run.get("final_status") or "push-failed")
+        rows.append(f"| {result} | `{run.get('ref')}` | v{run.get('version') or '?'} | "
+                    f"{run.get('pushed_at', '')} | {(run.get('message') or '')[:60]} |")
+    text = ("| result | kernel | version | pushed (UTC) | message |\n|---|---|---|---|---|\n"
+            + "\n".join(rows[-25:]) + "\n")
+    Path("research").mkdir(parents=True, exist_ok=True)
+    Path("research/submission_rows.md").write_text(text)
+    print("ledger rows:", len(rows), flush=True)
 
 
 if __name__ == "__main__":
