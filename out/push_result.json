@@ -6,6 +6,6 @@
   "submitted": null,
   "status": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n",
   "log_chars": 321,
-  "submit_rc": 1,
-  "submit_tail": "Code competition submissions require both the kernel name and the version number\n"
+  "version": null,
+  "submit_error": "could not determine kernel version"
 }
