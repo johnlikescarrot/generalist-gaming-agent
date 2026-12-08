@@ -186,6 +186,10 @@ def main():
 
     ref = meta["id"]
     result = {"ref": ref, "metadata": meta, "push_attempts": []}
+    rc, out = run(["kaggle", "kernels", "list", "--user", username, "--page-size", "10", "-v"], timeout=180)
+    result["pre_push_user_kernels"] = out[-3000:]
+    rc, out = run(["kaggle", "kernels", "status", ref], timeout=120)
+    result["pre_push_status"] = {"rc": rc, "tail": out[-1000:]}
     pushed = False
     no_run = False
 
