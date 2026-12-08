@@ -1,0 +1,85 @@
+name: Fetch top code entries
+
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_api_token:
+        description: "Kaggle API token (KGAT_...). Leave empty if the repository secret is set."
+        required: false
+        default: ""
+  schedule:
+    - cron: '23 */6 * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: fetch-top-entries
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Kaggle CLI
+        run: pip install --quiet kaggle six
+
+      - name: Snapshot public competition pages
+        run: |
+          mkdir -p intel/html
+          for p in "" "/description" "/evaluation" "/rules" "/data" "/code"; do
+            f="intel/html/page$(echo "$p" | tr '/' '_').html"
+            curl -sL --max-time 30 "https://www.kaggle.com/competitions/generalist-gaming-agent${p}" -o "$f" || true
+          done
+          curl -sL --max-time 30 "https://www.kaggle.com/competitions/generalist-gaming-agent/code?sortBy=scoreDescending" -o intel/html/code_sorted.html || true
+          curl -sL --max-time 30 "https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard" -o intel/html/leaderboard.html || true
+          ls -la intel/html
+
+      - name: Fetch top-10 code entries
+        run: python scripts/fetch_top_entries.py
+
+      - name: Open and merge data PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          SCORE="$(python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("top_entries/manifest.json")
+          if p.exists():
+              m = json.loads(p.read_text())
+              print(m.get("top_score") or "unknown")
+          else:
+              print("unknown")
+          PY
+          )"
+          BR="data/top-entries-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BR"
+          git commit -m "data: fetch top-10 code entries (top score: ${SCORE})"
+          git push origin "$BR"
+          gh label create "data" --color 1D76DB --description "Fetched Kaggle competition data" || true
+          if [ "$SCORE" != "unknown" ]; then
+            gh label create "score:${SCORE}" --color FBCA04 --description "Notebook score ${SCORE}" || true
+          fi
+          PR_URL="$(gh pr create --base main --head "$BR" --title "data: top-10 code entries (top score: ${SCORE})" --body "Automated fetch of the top-10 scoring code entries (notebooks, outputs, logs, input-file listings) plus competition intel. Top score: ${SCORE}.")"
+          PR_NUM="${PR_URL##*/}"
+          echo "Opened PR ${PR_NUM}"
+          gh pr merge "$PR_NUM" --merge

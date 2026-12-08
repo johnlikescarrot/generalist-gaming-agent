@@ -1,0 +1,57 @@
+name: Collect top GGA entries with declared inputs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-top-entry-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Download and inventory the top ten entries
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check "requests>=2.32,<3" "nbformat>=5.10,<6" pillow
+
+      - name: Run local validation
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -v
+
+      - name: Install pinned Kaggle CLI
+        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six
+
+      - name: Collect ranked notebooks, outputs, logs, and input sources
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${KAGGLE_API_TOKEN:-}" ]]; then
+            echo "::error::Add a fresh Kaggle token as the repository Actions secret KAGGLE_API_TOKEN, then rerun this workflow."
+            exit 1
+          fi
+          python tools/collect_top10.py --output "$RUNNER_TEMP/gga-top10" --limit 10
+
+      - name: Upload collection artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-top10-${{ github.run_id }}
+          path: ${{ runner.temp }}/gga-top10
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30

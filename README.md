@@ -1,48 +1,25 @@
-# generalist-gaming-agent
+# Generalist Gaming Agent research
 
-Work toward a >0.588 public score on Kaggle competition
-[Generalist Gaming Agent (165501)](https://www.kaggle.com/competitions/generalist-gaming-agent).
+Research and tooling for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08. The requested **>0.588** target has not been achieved or verified here.
 
-Current public leaderboard #1 is 0.588 (private notebook); best *public* notebook
-is 0.429 (`ozertuu/gga-agent-0-429`). All top public entries share one lineage:
-Qwen3.8-Flash-Next (W4A16 AutoRound + MTP drafter, dfranzen `pennyroyal-v253`
-cache dataset) served via SGLang, with a stateful background "thinking coach",
-a fast 1-image actor, program-commit windows, game-area crop, turn-mode
-guards, and a Python closed-loop controller (`ctl`) that acts every 0.2 s
-between model replies. See `docs/initial-research.md` and
-`research/notebooks.json` for the recorded top-10 snapshot (2026-12-08).
+The repository includes an experimental exploration-first policy in `notebook/agent.py` and generated submission notebook `notebook/gga_agent.ipynb`. Neither has a verified competition score. Run CI before use; local tests cannot reproduce the official hidden-game score.
 
-## Pipeline (GitHub Actions — the Arena sandbox cannot reach kaggle.com)
+## GitHub Actions
 
-1. **Download top-10** — `.github/workflows/download-top10.yml`
-   (`scripts/download_top10.py`): lists kernels sorted by score descending,
-   pulls each notebook + metadata (input sources), best-effort outputs/logs,
-   and a text-only extract of the competition harness (`gga/protocol.py` etc.).
-   Results are uploaded as the `top10-bundle` artifact; `top10/INDEX.md`
-   summarises scores, sources and key constants per entry.
-   (An earlier collector, `.github/workflows/collect.yml` +
-   `scripts/collect.py`, pulls the snapshot list in `research/notebooks.json`.)
-2. **Analyse** — compare constants/prompts/controllers across the top 10
-   (see `ANALYSIS.md`), synthesise the best verified knobs into a new notebook
-   under `submissions/vN/`.
-3. **Push + submit** — `.github/workflows/push-submit.yml`
-   (`scripts/push_and_submit.py`): pushes the kernel (GPU, no internet,
-   competition + model/dataset sources from the top-1 metadata), waits for the
-   run to complete, then submits that version to the competition.
-   Kaggle reruns take ~6 h to score (32 games x 10 min); max 5 submissions/day.
+- **Collect top GGA entries with declared inputs** (`collect-kaggle-top-entries.yml`) is the manual full-input collection path. It requests the ten score-descending entries, pulls their source and metadata, latest outputs and execution logs, and direct competition, dataset, model, and kernel references declared by each entry. It creates a static inventory without executing downloaded notebooks and uploads the bundle as a 30-day Actions artifact.
+- **Collect top Kaggle code entries** (`collect-entries.yml`), **Kaggle top-entry research** (`kaggle-top-entry-research.yml`), **Archive top 10 GGA notebooks** (`archive-top10.yml`), and **Download top-10 Kaggle notebooks** (`download-top10.yml`) are other manually triggered collection variants. They archive source/metadata and available outputs/logs; some limit or summarize large output files. They do not mirror every attached input dataset or model weight.
+- **GGA job runner** (`gga.yml`) and **Publish and submit notebook** (`publish-submit.yml`) provide manually dispatched Kaggle operations. Submitting is an explicit mode; results are uploaded as artifacts, not pushed into Git.
+- **Push Kaggle notebook and optionally submit** (`push-submit.yml`) is an additional manual path. Kaggle-side submission through this CLI interface has not been validated here.
+- **CI** (`ci.yml`) runs policy tests and validates that the notebook is in sync with the source.
 
-Auth: set repo secret `KAGGLE_API_TOKEN`, or pass it as the
-`kaggle_api_token` workflow-dispatch input (used until the secret is set;
-rotate the token afterwards if passed as an input). Never commit tokens.
+No Kaggle workflow is scheduled or runs an unbounded submission loop. CI runs on pushes and pull requests; Kaggle-hosted execution and reruns are required to evaluate a score.
 
-## Score log
+## Authentication, artifact visibility, and safety
 
-| Notebook | Public score | Notes |
-|---|---|---|
-| (public top-1 baseline) ozertuu/gga-agent-0-429 | 0.429 | reference |
-| submissions/v1 | pending (~6 h after submit) | synthesis of top-10 |
+A Kaggle API token was exposed in a public workflow revision. **Revoke exposed tokens and generate a fresh one.** The token provided in the latest request should also be treated as compromised. Store a fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, dispatch inputs, commits, or logs. The exposed token may remain in public Git history; deleting a workflow line does not make it safe to reuse.
 
-See `ANALYSIS.md` for the full top-10 breakdown and `SUBMISSIONS.md` for the
-submission ledger (organised by score). Downloaded notebooks/outputs are
-expiring Actions artifacts, not committed to Git. Do not run downloaded code
-without reviewing it; respect each source's license and competition rules.
+This repository is public. Its GitHub Actions artifacts may be accessible to repository readers. Before running `collect-kaggle-top-entries.yml`, confirm Kaggle's competition and each data/model source's license and access terms permit storing the downloaded inputs and outputs in an artifact here. The workflow keeps bulk data out of Git, but artifacts are still hosted by GitHub.
+
+The current Kaggle CLI provides score-descending ordering but does not expose numeric scores in its kernel-list response. The collector records server order and best-effort score/version metadata scraped from each public code page; failed lookups remain unknown rather than being inferred. The browser URL's `excludeNonAccessedDatasources=true` filter has no equivalent CLI option; inaccessible dependencies are reported in the collection manifest. Standard Kaggle API/CLI endpoints also cannot guarantee a complete copy of every historical run log or access-restricted source.
+
+See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), and [the submission ledger](SUBMISSIONS.md). No score above 0.588 is claimed.
