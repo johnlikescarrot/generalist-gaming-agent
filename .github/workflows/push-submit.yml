@@ -50,7 +50,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   push-submit:
@@ -80,3 +80,13 @@ jobs:
           path: "**/push_submit_result.json"
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Commit result json back to branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f "**/push_submit_result.json" || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Record push/submit result via GH Actions [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}

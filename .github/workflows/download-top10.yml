@@ -20,7 +20,7 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   download:
@@ -53,3 +53,14 @@ jobs:
           path: top10
           retention-days: 14
           if-no-files-found: warn
+
+      - name: Commit downloaded bundle back to branch
+        if: always()
+        run: |
+          if [ ! -f top10/INDEX.md ]; then echo "no INDEX.md, nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f top10
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Download top-10 Kaggle snapshot via GH Actions [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
