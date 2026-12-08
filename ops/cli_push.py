@@ -162,11 +162,21 @@ def push(src: str, title: str, max_wait_min: float = 100.0) -> int:
 
 
 def submit(kernel: str, version: str, msg: str) -> None:
+    import requests as _rq
     a = api()
-    r = a.competition_submit_code(
-        file_name="submission.parquet", message=msg, competition=COMP,
-        kernel=kernel, kernel_version=int(version))
-    print("SUBMIT:", json.dumps(r.to_dict() if hasattr(r, "to_dict") else {"r": str(r)}, default=str)[:1500])
+    try:
+        r = a.competition_submit_code(
+            file_name="submission.parquet", message=msg, competition=COMP,
+            kernel=kernel, kernel_version=int(version))
+        print("SUBMIT:", json.dumps(r.to_dict() if hasattr(r, "to_dict") else {"r": str(r)},
+                                    default=str)[:1500])
+    except Exception as e:
+        body = ""
+        resp = getattr(e, "response", None)
+        if resp is not None:
+            body = resp.text[:800]
+        print(f"SUBMIT-FAILED: {type(e).__name__}: {str(e)[:300]}")
+        print(f"SUBMIT-BODY: {body}")
 
 
 def wait(kernel: str, max_min: float) -> str:
