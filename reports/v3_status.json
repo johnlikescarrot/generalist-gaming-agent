@@ -1,0 +1,7 @@
+{
+  "variant": "v3",
+  "kernel": "sonnguyen10/gga-hpa-v3",
+  "state": "error",
+  "raw": "sonnguyen10/gga-hpa-v3 has status \"KernelWorkerStatus.ERROR\"",
+  "checked_at": "2026-12-08T21:17:04Z"
+}
