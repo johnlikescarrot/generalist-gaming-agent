@@ -1,9 +1,28 @@
 {
-  "at": "2026-12-08T16:36:57Z",
+  "at": "2026-12-08T17:25:24Z",
   "attempts": [
     {
       "attempt": 1,
       "exit": 0,
+      "ok": false,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "ok": false,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "ok": false,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 4,
+      "exit": 0,
+      "ok": false,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     }
   ],

@@ -3,10 +3,29 @@
     {
       "attempt": 1,
       "exit": 0,
+      "ok": false,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 2,
+      "exit": 0,
+      "ok": false,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 3,
+      "exit": 0,
+      "ok": false,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 4,
+      "exit": 0,
+      "ok": false,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     }
   ],
-  "exit": 0,
+  "exit": 1,
   "metadata": {
     "code_file": "gga-agent-0-429.ipynb",
     "competition_sources": [
@@ -38,6 +57,6 @@
   },
   "notebook": "submissions/baseline-v1/gga-agent-0-429.ipynb",
   "output_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-  "pushed_at": "2026-12-08T16:36:57Z",
+  "pushed_at": "2026-12-08T17:25:24Z",
   "version": null
 }
