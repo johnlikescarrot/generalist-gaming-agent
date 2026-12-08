@@ -34,8 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      # non-secret token supplied by the repo owner; secret wins if present
-      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       GH_PAT: ${{ secrets.GH_PAT }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
