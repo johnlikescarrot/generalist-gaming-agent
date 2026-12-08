@@ -1,0 +1,165 @@
+name: "01 Discover + download top entries"
+
+on:
+  workflow_dispatch:
+    inputs:
+      top_n:
+        description: "How many top entries to download"
+        default: "10"
+      task:
+        description: "download | publish"
+        default: "download"
+      candidate:
+        description: "candidate folder under kernels/"
+        default: "c01_baseline_0429"
+      action:
+        description: "push | submit | status | submissions"
+        default: "push"
+      wait:
+        description: "wait for the kaggle run to finish"
+        default: "false"
+      version:
+        description: "kernel version for submit (0 = recorded)"
+        default: "0"
+  push:
+    branches: ["arena/6d9ca348-generalist-gaming-agent"]
+    paths: [".gga/discover"]
+
+concurrency:
+  group: gga-download-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.task != 'publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle client
+        run: |
+          python -m pip install -q --upgrade "kaggle>=2.2" "six" "kagglesdk" "requests"
+
+      - name: Discover top entries
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          TOP_N: ${{ inputs.top_n || '10' }}
+        run: python scripts/discover_top_entries.py
+
+      - name: Ensure ranking exists
+        run: |
+          if [ ! -f research/top_entries.json ]; then python scripts/discover_top_entries.py || true; fi
+
+      - name: Download entries (source, outputs, logs, inputs)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          TASK: ${{ inputs.task || 'download' }}
+        run: |
+          if [ "$TASK" = "missing" ]; then
+            python scripts/download_entries.py --missing
+          else
+            python scripts/download_entries.py
+          fi
+
+      - name: Analyse entries
+        if: always()
+        run: python scripts/analyze_entries.py || true
+
+      - name: Upload artifacts (full download)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-entries
+          path: research/entries
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Commit inventory to branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "gga-bot"
+          git config user.email "gga-bot@users.noreply.github.com"
+          # keep the repo light: commit manifests + ranking + bundle text only
+          git add -f research/top_entries.json research/all_entries.json research/ranking.md research/ANALYSIS.md research/knobs.json research/deltas.json \
+                     research/my_submissions.json 2>/dev/null || true
+          find research/entries -name 'MANIFEST.json' -print0 2>/dev/null | xargs -0 -r git add -f
+          find research/entries -name 'BUNDLE.md' -size -2M -print0 2>/dev/null | xargs -0 -r git add -f
+          find research/entries -path '*/source/*' -type f -size -2M -print0 2>/dev/null | xargs -0 -r git add -f
+          git commit -q -m "research: top-10 entries inventory [skip ci]" || echo "nothing to commit"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "push skipped"
+
+  # ---- push a candidate notebook to Kaggle and/or submit it -----------------
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -q --upgrade "kaggle>=2.2" six kagglesdk requests
+      - name: probe session quota
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        continue-on-error: true
+        run: python scripts/session_probe.py 2>&1 | tee research/runs/session_probe.txt || true
+
+      - name: push / submit
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          CANDIDATE: ${{ inputs.candidate }}
+          ACTION: ${{ inputs.action }}
+          WAIT: ${{ inputs.wait }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -x -o pipefail
+          mkdir -p research/runs
+          exec > >(tee -a research/runs/publish.log) 2>&1
+          case "$ACTION" in
+            push) if [ "$WAIT" = "true" ]; then python scripts/push_submit.py push "$CANDIDATE" --wait --retries 30; else python scripts/push_submit.py push "$CANDIDATE" --retries 1; fi ;;
+            submit) python scripts/push_submit.py submit "$CANDIDATE" --version "${VERSION:-0}" ;;
+            ship) python scripts/push_submit.py ship "$CANDIDATE" ;;
+            status) python scripts/push_submit.py status "$CANDIDATE" ;;
+            probe) python scripts/session_probe.py ;;
+            *) python scripts/push_submit.py submissions ;;
+          esac
+          python scripts/push_submit.py outputs "$CANDIDATE" || true
+      - name: save run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-${{ inputs.candidate || 'c01' }}
+          path: |
+            research/runs
+            research/submission_log.jsonl
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: commit log
+        if: always()
+        run: |
+          git config user.name gga-bot
+          git config user.email gga-bot@users.noreply.github.com
+          git add -f research/submission_log.jsonl research/my_submissions.json || true
+          find research/runs -type f -size -400k -print0 2>/dev/null | xargs -0 -r git add -f
+          find kernels -name VERSION | xargs -r git add -f
+          git commit -q -m "ci: push/submit $CANDIDATE [skip ci]" || true
+          git push origin HEAD:${GITHUB_REF_NAME} || true

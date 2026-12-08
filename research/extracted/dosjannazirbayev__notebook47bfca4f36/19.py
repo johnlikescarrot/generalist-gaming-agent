@@ -1,0 +1,110 @@
+MODEL_AGENT = QwenAgent   # any agent with step(obs, tools), last_action, thought_s
+
+import time
+from o1_actions import InputState, starter_options
+from o1_agent import START_PATIENCE_S, STATIC_DISTANCE, TwoTierAgent
+from o1_perception import Scene
+
+
+class _NoPicker:   # TwoTierAgent calls new_game() on its picker; model agent decides in step() instead
+    def new_game(self):
+        pass
+
+
+class Agent(TwoTierAgent):
+    """The start step from o1_agent in front of MODEL_AGENT (with reload & turn_hold safety)."""
+    def __init__(self):
+        super().__init__(None, _NoPicker(), options=starter_options())
+        self.gemma = MODEL_AGENT()   # the model slot
+        self.player = self.gemma
+
+    def reset_game(self):
+        self.last_elapsed = float('inf')
+        self._new_game(None)
+
+    def _new_game(self, info):
+        super()._new_game(info)
+        self.menu_tries_here = 0
+        self.menu_was_on = False
+        if getattr(self, 'gemma', None) is not None:
+            if hasattr(self.gemma, 'reset_game'):
+                self.gemma.reset_game()
+            else:
+                self.gemma.last_action = 'none'
+
+    def step(self, obs, tools):
+        began = time.time()
+        last = getattr(obs, 'last_action', None) or {}
+        drops = last.get('dropped', []) if isinstance(last, dict) else []
+        reloaded = any(isinstance(d, dict) and d.get('code') in ('reload', 'relaunch') for d in drops)
+        new_game = (obs.elapsed_s < self.last_elapsed
+                    or (obs.elapsed_s == self.last_elapsed and not last and self.steps > 0))
+        if new_game:
+            self._new_game(obs.info)
+        elif reloaded:
+            self.inputs = InputState()
+            self.previous = 'none'
+            self.static_steps = 0
+            self.last_scene = None
+            self.menus = []
+            self.learned = 0
+            self.menu_now = None
+            self.opening = None
+            self.on_menu = False
+            self.menu_since = obs.elapsed_s
+            self.start_index = 0
+            self.worked = None
+            self.last_candidate = None
+            self.menu_tries_here = 0
+            self.menu_was_on = False
+            if hasattr(self.gemma, 'on_reload'):
+                self.gemma.on_reload(obs.elapsed_s)
+        self.last_elapsed = obs.elapsed_s
+        self.steps += 1
+        scene = Scene(obs.image)
+        self.static_steps = self.static_steps + 1 if (self.last_scene is not None and
+                                                      scene.distance(self.last_scene) < STATIC_DISTANCE) else 0
+        self.last_scene = scene
+        self._fast_start = bool(globals().get('V34_FAST_START', True))
+        self._menu_state(obs, scene)
+        if self.on_menu and not getattr(self, 'menu_was_on', False):
+            self.menu_tries_here = 0
+        self.menu_was_on = self.on_menu
+        ctl = getattr(self.gemma, 'ctl', None)
+        notes = getattr(self.gemma, 'notes', '')
+        if self._fast_start:
+            # Hard anti-hijack rules (fixes progress_knight 90-step Pause click & pulsegrid 328-step loop!):
+            # 1) Past 10s, ONLY run start step if Coach explicitly calls the screen a menu/game-over.
+            # 2) Never run more than 5 tries on initial menu (2.0s) or 2 tries on repeat menu (0.8s).
+            allow_window = (obs.elapsed_s <= 10.0) or coach_reads_menu(notes)
+            max_tries = 2 if self.worked is not None else 5
+            patience = 0.8 if self.worked is not None else 2.2
+            can_probe = (self.on_menu and allow_window and not (ctl is not None and ctl.on)
+                         and not getattr(self.gemma, 'turn_hold', False)
+                         and self.menu_tries_here < max_tries
+                         and obs.elapsed_s - self.menu_since < patience)
+        else:
+            patience = START_PATIENCE_S
+            can_probe = (self.on_menu and not (ctl is not None and ctl.on)
+                         and not getattr(self.gemma, 'turn_hold', False)
+                         and (obs.elapsed_s <= PROBE_OPEN_S or coach_reads_menu(notes)))
+        if can_probe:
+            option = self._start_candidate(obs)
+            if option is not None:
+                self.menu_tries_here = getattr(self, 'menu_tries_here', 0) + 1
+                self.previous = option.label
+                self.step_s = time.time() - began
+                w = int((obs.info or {}).get('width') or 640)
+                h = int((obs.info or {}).get('height') or 640)
+                return self.inputs.play(option, w, h, scene, self.world)
+            if obs.elapsed_s - self.menu_since < patience:
+                self.step_s = time.time() - began
+                return Action('skip')
+        action = self.gemma.step(obs, tools)
+        self.previous = self.gemma.last_action
+        self.step_s = time.time() - began
+        return action
+
+    # what the Play cell prints
+    last_action = property(lambda self: self.previous)
+    thought_s = property(lambda self: self.step_s)
