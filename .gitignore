@@ -1,8 +1,10 @@
-# Downloaded research data is kept in expiring Actions artifacts, not Git.
+# Generated downloads and build artifacts stay out of Git.
 collection/
 top10/
-out/tmp/
+out/
+entries/
+reports/
+build/
 __pycache__/
 *.pyc
-entries/**/output/*.mp4
 .ipynb_checkpoints/

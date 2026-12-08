@@ -6,17 +6,17 @@ on:
       kernel_dir:
         description: "Repository directory containing the reviewed .ipynb"
         required: true
-        default: "submissions/v1"
+        default: "notebook"
         type: string
       slug:
         description: "Kernel slug (URL part after your Kaggle username/)"
         required: true
-        default: "gga-improved-v1"
+        default: "gga-exploration-bandit"
         type: string
       title:
         description: "Kernel title"
         required: true
-        default: "GGA Improved Agent v1"
+        default: "GGA Experimental Exploration Bandit"
         type: string
       username:
         description: "Kaggle username (leave empty to auto-detect)"
