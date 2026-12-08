@@ -440,7 +440,7 @@ def validate_candidate(output_dir: Path) -> None:
     code = code_of(notebook)
     metadata = read_json(output_dir / "kernel-metadata.json")
     assert "GGAInferenceServer" in code and "server.run()" in code
-    assert "%%writefile /kaggle/working/agent.py" in code
+    assert "agent.py" in code and ("%%writefile" in code or "write_text" in code)
     assert metadata.get("enable_internet") is False
     assert metadata.get("enable_gpu") is True
     assert metadata.get("kernel_type") == "notebook"
@@ -458,6 +458,15 @@ def main() -> int:
     args = parser.parse_args()
 
     paths = discover(args.input)
+    inventory = [
+        {
+            "path": str(path),
+            "bytes": path.stat().st_size,
+            "metadata_id": metadata_id(path),
+        }
+        for path in paths
+    ]
+    write_json(ROOT / "research" / "artifact_inventory.json", {"count": len(paths), "files": inventory})
     if not paths:
         raise SystemExit(f"No .ipynb files found under {args.input}")
     snapshot = read_json(ROOT / "research" / "notebooks.json", [])
