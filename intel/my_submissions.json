@@ -1,0 +1,11 @@
+[
+  {
+    "ref": 59555397,
+    "fileName": "submission.parquet",
+    "date": "2026-12-08T16:11:14.737000",
+    "description": "probe: can we submit a public kernel",
+    "status": "SubmissionStatus.PENDING",
+    "publicScore": "",
+    "privateScore": ""
+  }
+]
