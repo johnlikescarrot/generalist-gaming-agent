@@ -1,6 +1,7 @@
-# large downloaded artifacts stay out of git (available as workflow artifacts)
+# downloaded artifacts are kept as workflow artifacts, not in git
 research/entries/*/output/
-research/entries/*/source/*.ipynb
+research/runs/
 __pycache__/
 *.pyc
 .venv/
+kernels/*/*.ipynb
