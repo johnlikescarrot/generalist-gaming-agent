@@ -1,2 +1,2 @@
-# run 20261208T170800795775119
-ops/cli_push.py pipeline notebooks/v2.ipynb "GGA v3 opener guard" "s10 v3: opener/restart guard on the proven 0.429 stack" 300
+# run 20261208T173613293457469
+ops/cli_push.py quick notebooks/v2.ipynb "GGA v4 opener guard" "s10 v4: verified opener/restart guard on the 0.429 stack"
