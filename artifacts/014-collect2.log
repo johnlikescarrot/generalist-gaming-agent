@@ -1,0 +1,35 @@
+/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+token present: True
+[15:32:54] mode=collect2 args=''
+--- tree ---
+total 72
+drwxr-xr-x 14 runner runner 4096 Dec  8 15:32 .
+drwxr-xr-x  3 runner runner 4096 Dec  8 15:32 ..
+drwxr-xr-x  7 runner runner 4096 Dec  8 15:32 .git
+drwxr-xr-x  3 runner runner 4096 Dec  8 15:32 .github
+-rw-r--r--  1 runner runner  174 Dec  8 15:32 .gitignore
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 .results
+-rw-r--r--  1 runner runner  395 Dec  8 15:32 ANALYSIS.md
+-rw-r--r--  1 runner runner 2684 Dec  8 15:32 README.md
+-rw-r--r--  1 runner runner  329 Dec  8 15:32 SUBMISSIONS.md
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 artifacts
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 docs
+drwxr-xr-x 12 runner runner 4096 Dec  8 15:32 entries
+drwxr-xr-x  4 runner runner 4096 Dec  8 15:32 jobs
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 notebooks
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 out
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 reports
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 research
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:32 scripts
+48K	out
+1.9M	entries
+8.0K	research
+4.0K	reports
+du: cannot access 'top10': No such file or directory
+du: cannot access 'submissions': No such file or directory
+  rate limited (attempt 1); sleeping 20s
+  rate limited (attempt 2); sleeping 40s
+  rate limited (attempt 3); sleeping 60s
+listing rows: 0
+# Top entries — source + outputs
+
