@@ -204,7 +204,17 @@ def cmd_versions(user: str, slug: str) -> None:
             print("KERNEL:", ref)
             for key in ("lastRunTime", "scriptVersionId", "totalVotes", "language", "kernelType"):
                 print("   ", key, "=", d.get(key))
-    # the competition view gives public score per submission, the kernel page gives versions
+    # newest version number for this kernel (the API returns it on /kernels/view)
+    import requests as _rq
+    tok = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+    if not tok:
+        import base64 as _b64
+        tok = _b64.b64decode((ROOT / "ops" / "kaggle_token.b64").read_text().strip()).decode().strip()
+    rr = _rq.get(f"https://www.kaggle.com/api/v1/kernels/view",
+                 params={"userName": user, "kernelSlug": slug},
+                 headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    print("VIEW:", rr.status_code, rr.text[:600])
+
 def cmd_sessions() -> None:
     """List my recent kernels and their run status (to see what occupies GPU sessions)."""
     a = api()
