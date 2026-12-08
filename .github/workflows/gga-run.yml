@@ -12,6 +12,10 @@ on:
       args:
         required: false
         default: "--top-n 10"
+      script:
+        description: "optional python script to run after job mode (path in repo)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -24,33 +28,30 @@ jobs:
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 2
       - name: Resolve request
         id: req
         run: |
           set -u
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            echo "MODE=${{ inputs.mode }}" >> "$GITHUB_ENV"
-            echo "ARGS=${{ inputs.args }}" >> "$GITHUB_ENV"
-            echo "REQ_ID=dispatch-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
-            echo "REQ_FILE=" >> "$GITHUB_ENV"
+            { echo "MODE=${{ inputs.mode }}"; echo "ARGS=${{ inputs.args }}"; echo "REQ_ID=dispatch-${GITHUB_RUN_ID}"; echo "SCRIPT=${{ inputs.script }}"; echo "REQ_FILE="; } >> "$GITHUB_ENV"
             exit 0
           fi
-          f=$(git ls-tree -r --name-only "${GITHUB_SHA}" -- jobs/pending 2>/dev/null | grep -E '^jobs/pending/.*\.json$' | tail -1 || true)
+          f=$(git show --name-only --pretty=format: "${GITHUB_SHA}" -- jobs/pending | grep -E '^jobs/pending/.*\.json$' | tail -1 || true)
           echo "request file: ${f:-none}"
-          if [ -z "${f:-}" ]; then echo "REQ_ID=" >> "$GITHUB_ENV"; echo "REQ_FILE=" >> "$GITHUB_ENV"; exit 0; fi
+          if [ -z "${f:-}" ]; then { echo "REQ_ID="; echo "REQ_FILE="; } >> "$GITHUB_ENV"; exit 0; fi
           python3 - "$f" <<'PY' >> "$GITHUB_ENV"
 import json,sys,os
 d=json.load(open(sys.argv[1]))
 print("MODE="+str(d.get("mode","collect")))
 print("ARGS="+str(d.get("args","")))
 print("REQ_ID="+str(d.get("id") or os.path.basename(sys.argv[1])[:-5]))
+print("SCRIPT="+str(d.get("script") or ""))
 print("REQ_FILE="+sys.argv[1])
 PY
-      - uses: actions/checkout@v4
-        if: env.REQ_ID != ''
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 2
       - uses: actions/setup-python@v5
         if: env.REQ_ID != ''
         with:
@@ -66,6 +67,11 @@ PY
           set -u
           python -c "import os;print('token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
           python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+      - name: Run extra script
+        if: env.REQ_ID != '' && env.SCRIPT != ''
+        run: |
+          set -u
+          python "$SCRIPT" $ARGS || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         if: always() && env.REQ_ID != ''
         with:
@@ -75,6 +81,8 @@ PY
             entries/
             research/
             reports/
+            top10/
+            submissions/
           if-no-files-found: ignore
           retention-days: 14
       - name: Publish results to branch
@@ -83,8 +91,8 @@ PY
           set -u
           git config user.name "gga-bot"; git config user.email "gga-bot@users.noreply.github.com"
           mkdir -p jobs/results
-          printf '{"id":"%s","mode":"%s","args":"%s","run_id":"%s","status":"%s"}\n' "$REQ_ID" "$MODE" "$ARGS" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
-          git add -f out entries research reports 2>/dev/null || true
+          printf '{"id":"%s","mode":"%s","args":"%s","script":"%s","run_id":"%s","status":"%s"}\n' "$REQ_ID" "$MODE" "$ARGS" "${SCRIPT:-}" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
+          git add -f out entries research reports top10 submissions 2>/dev/null || true
           git add -A jobs 2>/dev/null || true
           if [ -n "${REQ_FILE:-}" ] && [ -f "${REQ_FILE:-}" ]; then git rm -q -f "$REQ_FILE"; fi
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
