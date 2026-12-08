@@ -1,0 +1,12 @@
+# Local automation and research caches
+.venv/
+.cache/
+__pycache__/
+*.pyc
+
+# Kaggle downloads are preserved as GitHub Actions artifacts, not committed.
+research/top10/
+
+# Keep generated local evaluation output out of Git.
+runs/
+*.parquet
