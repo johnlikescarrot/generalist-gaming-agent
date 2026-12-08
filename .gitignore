@@ -1,17 +1,18 @@
-# Local automation and research caches
+# Build scratch space; downloaded research bundles stay out of Git.
+build/
+research/
+top10/
+collection/
+out/tmp/
+
+# Local automation caches
 .venv/
 .cache/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-
-# Kaggle downloads are preserved as GitHub Actions artifacts, not committed.
-top10/
-research/top10/
-collection/
-out/tmp/
 entries/**/output/*.mp4
 
-# Keep generated local evaluation output out of Git.
+# Generated evaluation output
 runs/
 *.parquet
