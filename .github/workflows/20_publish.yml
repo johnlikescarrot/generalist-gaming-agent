@@ -39,13 +39,15 @@ jobs:
             status)  python3 ci/status.py all 2>&1 | tee ci_state/status.log ;;
             submit)  python3 ci/submit.py 2>&1 | tee ci_state/submit.log ;;
             fetch)   python3 ci/fetch_entries.py 2>&1 | tee ci_logs/fetch_entries.txt ;;
+            run)     python3 ci/run_selftest.py 2>&1 | tee ci_logs/run.txt ;;
             analyze) python3 ci/nb_extract.py 2>&1 | tee ci_logs/analyze.txt ;;
+            harvest) python3 ci/harvest.py 2>&1 | tee ci_logs/harvest.txt ;;
             *) echo "unknown task"; exit 1 ;;
           esac
       - name: record
         if: always()
         run: |
           git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
-          git add ci_state ci_logs entries >> /dev/null 2>&1 || true
+          git add ci_state ci_logs entries harness >> /dev/null 2>&1 || true
           git commit -m "ci: $TASK state [skip ci]" || echo none
           bash ci/push.sh || true
