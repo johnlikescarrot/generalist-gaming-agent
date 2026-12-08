@@ -150,7 +150,9 @@ def discover_username() -> str | None:
 
 
 def fetch_submissions():
-    p = run(["kaggle", "competitions", "submissions", COMP, "--format", "json", "--page-size", "20"], timeout=300)
+    # soft-fail quickly: a rate-limited poll must not eat the run's budget
+    p = run(["kaggle", "competitions", "submissions", COMP, "--format", "json", "--page-size", "20"],
+            timeout=300, retries=2)
     items = parse_json(p.stdout if p else None)
     if isinstance(items, list):
         save(SCORES / "last_submissions.json", items)
@@ -233,9 +235,8 @@ def main() -> int:
             print(f"could not parse last_result.json: {exc}")
 
     # -------------------------------------------------- poll pending score
-    last_path_probe = SCORES / "last_result.json"
     items = []
-    if last_path_probe.exists() or (ROOT / "intel" / "me.json").exists():
+    if (SCORES / "last_result.json").exists():
         checkpoint("polling submissions")
         items = fetch_submissions()
     mine = ours(items)

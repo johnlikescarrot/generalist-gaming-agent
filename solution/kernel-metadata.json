@@ -1,6 +1,6 @@
 {
   "id": "__USER__/generalist-agent-solution",
-  "title": "GGA high-performance solution (baseline 0.429 -> >0.588 target)",
+  "title": "Generalist Agent Solution",
   "code_file": "notebook.ipynb",
   "language": "python",
   "kernel_type": "notebook",
