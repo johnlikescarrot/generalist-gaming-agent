@@ -1,0 +1,33 @@
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnCy1Ps-LR9VFDt0rAb5WuFJwnKEcFdLh1qGNpNCB2Jvr_KgowiND4lIO8BcDMZ_LQ
+--- kernels
+ref                                title                  author      lastRunTime                 totalVotes  
+---------------------------------  ---------------------  ----------  --------------------------  ----------  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+                                   [Private Notebook]                 2010-04-01 00:00:00                  0  
+sonnguyen10/gga-arena-submission   GGA Arena Submission   Sơn Nguyễn  2026-12-08 15:52:39.237000           0  
+sonnguyen10/gga-arena-ci-selftest  GGA Arena CI selftest  Sơn Nguyễn  2026-12-08 15:17:36.413000           0  
+sonnguyen10/gga-v1-baseline-0429   GGA v1 baseline 0429   Sơn Nguyễn  2026-12-08 15:13:37.140000           0  
+
+
+--- subs
+No submissions found
+
+
+{
+  "at": "2026-12-08T16:00:08Z",
+  "kernels_rc": 0,
+  "subs_rc": 0,
+  "comp_rc": 0,
+  "comp": "ref,deadline,category,reward,teamCount,userHasEntered,userRank\nhttps://www.kaggle.com/competitions/generalist-gaming-agent,2027-03-01 23:59:00,Research,\"50,000 Usd\",2064,True,0\n",
+  "username": "sonnguyen10",
+  "limits": "{\"numToday\": 0, \"numTotal\": 0, \"numAllowedNow\": 5, \"limitedByTotal\": false}",
+  "leaderboard": "[{\"teamId\": 17457080, \"teamName\": \"Daniel Franzen\", \"submissionDate\": \"2026-12-05T22:39:58.036Z\", \"score\": \"0.588\"}, {\"teamId\": 17451568, \"teamName\": \"Majkel\", \"submissionDate\": \"2026-12-06T08:44:10.776Z\", \"score\": \"0.505\"}, {\"teamId\": 17459481, \"teamName\": \"Elias T.-H. Shieh\", \"submissionDate\": \"2026-12-03T03:03:38.930Z\", \"score\": \"0.494\"}, {\"teamId\": 17471660, \"teamName\": \"Android\", \"submissionDate\": \"2026-12-06T12:20:58.330Z\", \"score\": \"0.490\"}, {\"teamId\": 17431467, \"teamName\": \"Keith Tyser\", \"submissionDate\": \"2026-12-07T16:46:26.993Z\", \"score\": \"0.477\"}, {\"teamId\": 17481541, \"teamName\": \"root\", \"submissionDate\": \"2026-12-08T06:59:15.113Z\", \"score\": \"0.473\"}, {\"teamId\": 17431655, \"teamName\": \"Zero\", \"submissionDate\": \"2026-12-07T12:11:05.516Z\", \"score\": \"0.448\"}, {\"teamId\": 17430219, \"teamName\": \"Emre Cirak\", \"submissionDate\": \"2026-12-08T08:58:19.623Z\", \"score\": \"0.446\"}, {\"teamId\": 17430967, \"teamName\": \"Dries\", \"submissionDate\": \"2026-12-07T16:14:50.586Z\", \"score\": \"0.444\"}, {\"teamId\": 17523007, \"teamName\": \"Naoism\", \"submissionDate\": \"2026-12-08T06:11:02.456Z\", \"score\": \"0.444\"}, {\"teamId\": 17443123, \"teamName\": \"Lebxgue.\", \"submissionDate\": \"2026-12-06T14:12:01.310Z\", \"score\": \"0.441\"}, {\"teamId\": 17460671, \"teamName\": \"Kagozi Alex\", \"submissionDate\": \"2026-12-06T23:24:25.593Z\", \"score\": \"0.439\"}, {\"teamId\": 17508113, \"teamName\": \"Jiawei Liu159\", \"submissionDate\": \"2026-12-08T05:14:30.903Z\", \"score\": \"0.436\"}, {\"teamId\": 17474820, \"teamName\": \"Mazka Buana Hidayat\", \"submissionDate\": \"2026-12-07T06:17:44.433Z\", \"score\": \"0.434\"}, {\"teamId\": 17528581, \"teamName\": \"idreamer\", \"submissionDate\": \"2026-12-06T20:13:53.880Z\", \"score\": \"0.434\"}, {\"teamId\": 17460682, \"teamName\": \"Mengfei Li\", \"submissionDate\": \"2026-12-08T06:21:22.573Z\", \"score\": \"0.433\"}, {\"teamId\": 17497368, \"teamName\": \"maniginam\", \"submissionDate\": \"2026-12-08T01:28:37.886Z\", \"score\": \"0.433\"}, {\"teamId\": 17496151, \"teamName\": \"yus-e\", \"submissionDate\": \"2026-12-08T09:25:25.733Z\", \"score\": \"0.433\"}, {\"teamId\": 17455375, \"teamName\": \"Dapeng\", \"submissionDate\": \"2026-12-08T02:03:54.220Z\", \"score\": \"0.430\"}, {\"teamId\": 17452036, \"teamName\": \"llmcini\", \"submissionDate\": \"2026-12-08T05:23:54.320Z\", \"score\": \"0.429\"}]"
+}
+parsed scores: []
