@@ -15,8 +15,12 @@ public notebooks alone.
 | 3 | 0.401–0.433 | `dosjannazirbayev/notebook47bfca4f36` v33 | — | public | v34 stack (v2 base) |
 | — | pending | s10 v2: opener/restart guard + proven 0.429 stack (ref **59556479**, submitted 16:35) | (other session's kernel) | entry #1 | submitted, awaiting public score (~6 h) |
 | — | pending | "probe: can we submit a public kernel" (ref **59555397**, 16:11) | (other session's kernel) | public kernel | submitted, awaiting public score |
-| — | blocked | `submissions/v1` (public 0.429 stack, `FULL_COMMIT=False`) | `sonnguyen10/gga-v1-429-turnmode` | entry #1 | **push blocked**: both GPU sessions held by other sessions on this account; retried 44× |
-| — | pending | `submissions/v2` (v34 stack: adaptive coach think, ctl v2, turns v3) | `sonnguyen10/gga-v2-v34` | entry #4 | built, awaits GPU slot |
+| — | blocked* | `submissions/v1` (public 0.429 stack, `FULL_COMMIT=False`) | `sonnguyen10/gga-v1-429-turnmode` **v2** | entry #1 | kernel run **COMPLETE** (21:38); submission rejected: `SubmitRejected` — today's 5-submission cap is used by the two PENDING refs above plus earlier ones. Reruns of the session job reuse v2. |
+
+\* `SubmitRejected` is a per-day quota, not a broken notebook: `gha` kernels can only be
+submitted 5× per day, and PENDING entries already count. Kernel v2 is ready and cached,
+so the next free quota slot only needs a `submit` job, not another GPU run.
+| — | built | `submissions/v2` (v34 stack: adaptive coach think, ctl v2, turns v3) | `sonnguyen10/gga-v2-v34` | entry #4 | notebook valid + committed; push queued behind the daily submit quota |
 
 ## Rules the pipeline follows
 
