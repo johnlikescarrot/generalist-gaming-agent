@@ -83,13 +83,14 @@ assert action is not None
 '''
 
 
-def code_cell(src: str) -> dict:
-    return {"cell_type": "code", "execution_count": None, "metadata": {},
-            "outputs": [], "source": src.splitlines(keepends=True)}
+def code_cell(src: str, cell_id: str) -> dict:
+    return {"cell_type": "code", "execution_count": None, "id": cell_id,
+            "metadata": {}, "outputs": [], "source": src.splitlines(keepends=True)}
 
 
-def md_cell(src: str) -> dict:
-    return {"cell_type": "markdown", "metadata": {}, "source": src.splitlines(keepends=True)}
+def md_cell(src: str, cell_id: str) -> dict:
+    return {"cell_type": "markdown", "id": cell_id,
+            "metadata": {}, "source": src.splitlines(keepends=True)}
 
 
 def main() -> None:
@@ -97,10 +98,10 @@ def main() -> None:
     if "\n%%" in agent_src:
         raise SystemExit("agent.py must not contain a cell magic line")
     cells = [
-        md_cell(HEADER),
-        code_cell("%%writefile /kaggle/working/agent.py\n" + agent_src),
-        code_cell(SELFTEST),
-        code_cell(SERVE),
+        md_cell(HEADER, "candidate-overview"),
+        code_cell("%%writefile /kaggle/working/agent.py\n" + agent_src, "agent-source"),
+        code_cell(SELFTEST, "agent-smoke-test"),
+        code_cell(SERVE, "inference-server"),
     ]
     nb = {
         "cells": cells,

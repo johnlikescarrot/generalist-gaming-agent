@@ -528,7 +528,7 @@ def main() -> int:
         }
         for path in paths
     ]
-    write_json(ROOT / "research" / "artifact_inventory.json", {"count": len(paths), "files": inventory})
+    write_json(args.metrics.parent / "artifact_inventory.json", {"count": len(paths), "files": inventory})
     if not paths:
         raise SystemExit(f"No .ipynb files found under {args.input}")
     snapshot = read_json(ROOT / "research" / "notebooks.json", [])
