@@ -17,9 +17,11 @@ between model replies. See `docs/initial-research.md` and
 1. **Download top-10** — `.github/workflows/download-top10.yml`
    (`scripts/download_top10.py`): lists kernels sorted by score descending,
    pulls each notebook + metadata, best-effort outputs/logs and declared
-   dataset/competition sources, plus the competition archive. Results are
-   uploaded as the `top10-bundle` artifact; `top10/INDEX.md`
-   summarizes scores, sources and key constants per entry. The older
+   dataset/competition sources, plus the competition archive. Model references
+   are recorded in metadata but large model payloads are not mirrored. Kaggle
+   permissions and Actions artifact limits can prevent individual files from
+   being retained. Results are uploaded as the `top10-bundle` artifact;
+   `top10/INDEX.md` summarizes scores, sources and key constants per entry. The older
    `.github/workflows/collect.yml` + `scripts/collect.py` collects the recorded
    snapshot in `research/notebooks.json`.
 2. **Analyze** — compare constants/prompts/controllers across the top 10
