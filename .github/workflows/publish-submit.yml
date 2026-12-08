@@ -67,7 +67,7 @@ jobs:
       SUBMIT_MESSAGE: ${{ inputs.message }}
       MAX_WAIT_MINUTES: ${{ inputs.max_wait_minutes }}
       KAGGLE_PACE_SECONDS: '5'
-      KAGGLE_429_SLEEPS: '60,120,240,300'
+      KAGGLE_429_SLEEPS: '20,45,90'
     steps:
       - uses: actions/checkout@v4
         with:
