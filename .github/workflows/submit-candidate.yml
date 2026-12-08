@@ -1,0 +1,123 @@
+name: Submit GGA candidate through Kaggle
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Candidate name from research/candidates.json (empty = next unsubmitted)
+        required: false
+        default: ""
+      mode:
+        description: submit, poll scores, or read-only doctor
+        required: true
+        default: submit
+        type: choice
+        options: [submit, poll, doctor]
+      wait_min:
+        description: Minutes to wait for the Kaggle notebook run before submitting
+        required: false
+        default: "45"
+      force:
+        description: Resubmit even if this notebook hash is already recorded
+        required: false
+        default: false
+        type: boolean
+      no_submit:
+        description: Push/run the notebook without creating a competition submission
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gga-kaggle
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Kaggle client
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Verify Kaggle credential
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Add the repository Actions secret KAGGLE_API_TOKEN, then dispatch again."
+            exit 1
+          fi
+
+      - name: Run tests
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -v
+
+      - name: Push, submit, or poll
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          args=(--mode "${{ inputs.mode || 'submit' }}" --wait-min "${{ inputs.wait_min || '45' }}")
+          if [ -n "${{ inputs.candidate }}" ]; then args+=(--candidate "${{ inputs.candidate }}"); fi
+          if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
+          if [ "${{ inputs.no_submit }}" = "true" ]; then args+=(--no-submit); fi
+          python scripts/submit_candidate.py "${args[@]}"
+
+      - name: Commit ledger or doctor result
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/submission_ledger.json research/kaggle_doctor.json 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record Kaggle submission state via Actions"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Capture submission error
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f research/submission_error.txt ]; then
+            git add research/submission_error.txt
+          elif [ -f research/submission_ledger.json ]; then
+            git add research/submission_ledger.json
+          else
+            exit 0
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record Kaggle submission error via Actions"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Open or update pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh pr list --repo "${{ github.repository }}" --head "${{ github.ref_name }}" --base main --state open --json number --jq 'length')
+          if [ "$existing" != "0" ]; then exit 0; fi
+          gh pr create --repo "${{ github.repository }}" --base main --head "${{ github.ref_name }}" \
+            --title "PR: Kaggle submission ledger and candidate results" \
+            --body "Actions-generated submission state. Scores are filled in as Kaggle finishes evaluation; raw credentials and competition data are never committed."
+
+      - name: Upload run result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-submit-${{ github.run_id }}
+          path: artifacts/kaggle
+          retention-days: 14
+          if-no-files-found: warn

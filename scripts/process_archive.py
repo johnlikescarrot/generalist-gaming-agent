@@ -410,8 +410,8 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
         "competition_sources": [COMPETITION],
         "dataset_sources": ["dfranzen/pennyroyal-v253"],
         "model_sources": [
-            "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
-            "dfranzen/albucino-qwen3.8-flash-next-drafter",
+            "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+            "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
         ],
         "kernel_sources": ["ozertuu/gga-sglang-cache-builder"],
     }
