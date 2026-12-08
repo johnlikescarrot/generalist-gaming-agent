@@ -3,7 +3,7 @@
   "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
   "dir": "submissions/v1_coach_memory_turn_cadence",
   "user": "sonnguyen10",
-  "started_utc": "2026-12-08T17:14:52.959501+00:00",
+  "started_utc": "2026-12-08T18:26:37.556059+00:00",
   "pushed": false,
   "completed": true,
   "submitted": false,
@@ -77,5 +77,5 @@
       "hasUrl": true
     }
   ],
-  "finished_utc": "2026-12-08T18:25:17.444974+00:00"
+  "finished_utc": "2026-12-08T18:26:59.000767+00:00"
 }
