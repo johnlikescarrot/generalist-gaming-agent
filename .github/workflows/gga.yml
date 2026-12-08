@@ -1,0 +1,74 @@
+name: Kaggle research jobs
+
+# Manual only: job outputs are retained as Actions artifacts, not committed to Git.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe | collect | analyze | push | submit | doctor"
+        required: true
+        default: probe
+        type: choice
+        options:
+          - probe
+          - collect
+          - analyze
+          - push
+          - submit
+          - doctor
+      args:
+        description: "Optional mode arguments (space separated)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GGA_MODE: ${{ inputs.mode }}
+      GGA_ARGS: ${{ inputs.args }}
+    steps:
+      - name: Check out default-branch code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade 'kaggle==2.2.5' requests nbformat huggingface_hub
+      - name: Run requested job
+        shell: bash
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Configure the KAGGLE_API_TOKEN repository Actions secret."
+            exit 1
+          fi
+          case "$GGA_MODE" in
+            probe|collect|analyze|push|submit|doctor) ;;
+            *) echo "::error::Unsupported mode"; exit 1 ;;
+          esac
+          python scripts/gga_job.py --mode "$GGA_MODE" --args "$GGA_ARGS"
+      - name: Upload research artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-research-${{ inputs.mode }}-${{ github.run_id }}
+          path: |
+            out/
+            entries/
+            notebooks/
+            reports/
+          if-no-files-found: ignore
+          retention-days: 14

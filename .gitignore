@@ -1,5 +1,8 @@
-# Downloaded Kaggle bundles are kept as Actions artifacts, not committed.
+# Downloaded research data is kept in expiring Actions artifacts, not Git.
 collection/
 top10/
+out/tmp/
 __pycache__/
 *.pyc
+entries/**/output/*.mp4
+.ipynb_checkpoints/
