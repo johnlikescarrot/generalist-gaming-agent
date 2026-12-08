@@ -157,7 +157,7 @@ BUSY_MARKERS = ("maximum batch gpu session", "maximum batch", "session count", "
                 "quota", "429 too many", "internal server error", "504", "service unavailable")
 
 
-def push(variant: str, attempts: int = 18, wait_s: int = 600) -> int:
+def push(variant: str, attempts: int = 4, wait_s: int = 240) -> int:
     """Push the kernel; retry while the account's GPU session quota is full.
 
     Kaggle allows 2 concurrent GPU sessions per account (and the same account is
