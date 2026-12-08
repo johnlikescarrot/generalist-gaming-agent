@@ -1,0 +1,59 @@
+name: gga
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "doctor | download | probe | notebook | submit | all"
+        default: doctor
+  push:
+    paths:
+      - ".ci/trigger*"
+  schedule:
+    - cron: "23 */8 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: deps
+        run: pip install -q --upgrade requests
+
+      - name: task
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          TOP_N: "10"
+          SUBMIT_VERSION: ${{ vars.SUBMIT_VERSION }}
+          SUBMIT_MSG: ${{ vars.SUBMIT_MSG }}
+        run: |
+          set -x
+          TASK="${{ github.event.inputs.task }}"
+          if [ -z "$TASK" ]; then TASK="doctor"; fi
+          python3 ops/kg.py "$TASK"
+        continue-on-error: true
+
+      - name: commit artifacts
+        run: |
+          git config user.name "gga-bot"
+          git config user.email "gga-bot@users.noreply.github.com"
+          git add -A entries reports ops 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "ci: gga ${{ github.event.inputs.task }} artifacts [skip ci]"
+            git push origin HEAD:${{ github.ref_name }} || true
+          fi
