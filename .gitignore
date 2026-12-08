@@ -5,7 +5,6 @@ out/tmp/
 artifacts/
 data/
 .kaggle/
-top10/
 
 # Python and notebook working files
 .venv/
