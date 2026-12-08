@@ -1,17 +1,17 @@
 {
  "job": {
-  "action": "submit",
-  "ref": "sonnguyen10/gga-v1-429-turnmode",
-  "version": 2,
-  "message": "v1: public 0.429 turn-mode stack (entry #1), valid nbformat",
-  "n": 24
+  "action": "session",
+  "notebook": "submissions/v1/notebook.ipynb",
+  "slug": "gga-v1-429-turnmode",
+  "title": "GGA v1 429 TurnMode",
+  "message": "v1: 0.429 turn-mode stack rerun (4th submit today)",
+  "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
+  "user": "sonnguyen10",
+  "submit": true,
+  "wait_min": 280,
+  "timeout_s": 18000,
+  "n": 25,
+  "note": "SubmitRejected: today's 5-submission cap is used by 2 pending + 2 earlier ones; rerun once slots free"
  },
- "at": "2026-12-08T21:42:33Z",
- "submit": {
-  "ref": "sonnguyen10/gga-v1-429-turnmode",
-  "rc": 1,
-  "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
- },
- "submissions": "     ref  fileName            date                        description                                        status                    publicScore  privateScore  \n--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  \n59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             \n59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             \n",
- "rc": 1
+ "state": "running"
 }
