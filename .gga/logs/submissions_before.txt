@@ -1,4 +1,1 @@
-fileName,date,description,status,publicScore,privateScore
-submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.PENDING,,
-submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.PENDING,,
-submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+401 Client Error: Unauthorized for url: https://www.kaggle.com/api/v1/competitions/submissions/list/generalist-gaming-agent?sortby=date&group=all

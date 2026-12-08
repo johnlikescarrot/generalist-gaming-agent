@@ -766,6 +766,21 @@
       ],
       "version": 2,
       "final_status": "error"
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T22:40:16Z",
+      "message": "APEX v1 (0.429 reference stack + knob overlay)",
+      "events": [
+        {
+          "t": "2026-12-08T22:40:16Z",
+          "event": "push",
+          "rc": 1,
+          "out": "401 Client Error: Unauthorized for url: https://www.kaggle.com/api/v1/kernels/push"
+        }
+      ],
+      "final_status": "push-failed"
     }
   ]
 }
