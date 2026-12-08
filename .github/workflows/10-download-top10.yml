@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       top_n:
-        description: "how many top-scoring public kernels to fetch"
+        description: "how many ranked entries"
         default: "10"
         required: false
   push:
@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -37,13 +39,11 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
         run: |
           mkdir -p ci_logs
-          python scripts/download_top10.py --top-n "${{ inputs.top_n || '10' }}" --out research/top10 2>&1 | tee ci_logs/download.txt
+          python scripts/download_top10.py --out research/top10 2>&1 | tee ci_logs/download.txt
       - name: Prune oversized files
         if: always()
         run: |
-          echo "--- largest files before prune ---"
-          find research/top10 -type f -printf '%s %p\n' 2>/dev/null | sort -rn | head -20
-          find research/top10 -type f -size +6M -delete
+          find research/top10 -type f -size +8M -delete 2>/dev/null || true
           du -sh research/top10 2>/dev/null || true
       - name: Commit results
         if: always()
@@ -52,4 +52,9 @@ jobs:
           git config user.email "ci-bot@users.noreply.github.com"
           git add -f ci_logs research/top10
           git commit -m "research: download top-10 public kernels [skip ci]" || echo "nothing to commit"
-          git push origin HEAD:arena/d59eee47-generalist-gaming-agent || echo "PUSH FAILED"
+          for i in 1 2 3 4 5; do
+            git fetch origin arena/d59eee47-generalist-gaming-agent
+            git rebase origin/arena/d59eee47-generalist-gaming-agent || git rebase --abort
+            if git push origin HEAD:arena/d59eee47-generalist-gaming-agent; then echo "PUSHED"; break; fi
+            sleep 8
+          done

@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -40,4 +42,9 @@ jobs:
           git config user.email "ci-bot@users.noreply.github.com"
           git add -f ci_logs research/harness
           git commit -m "research: harvest harness protocol [skip ci]" || echo "nothing to commit"
-          git push origin HEAD:arena/d59eee47-generalist-gaming-agent || echo "PUSH FAILED"
+          for i in 1 2 3 4 5; do
+            git fetch origin arena/d59eee47-generalist-gaming-agent
+            git rebase origin/arena/d59eee47-generalist-gaming-agent || git rebase --abort
+            if git push origin HEAD:arena/d59eee47-generalist-gaming-agent; then echo "PUSHED"; break; fi
+            sleep 8
+          done

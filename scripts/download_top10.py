@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
-"""Download the top-N public kernels for the Generalist Gaming Agent competition.
+"""Download the top-scoring public kernels for the Generalist Gaming Agent
+competition (165501) via the Kaggle HTTP API.
 
-Runs inside GitHub Actions (the Arena sandbox has no Kaggle access). Everything
-downloaded is written under --out and then committed back to the session branch
-so the sandbox can analyse it. Large binaries are skipped by design.
+Runs inside GitHub Actions — the Arena sandbox has no Kaggle access — and
+commits the results back to the session branch, which is the only channel the
+sandbox can read.
 
-Usage: python scripts/download_top10.py --top-n 10 --out research/top10
+Ranking note: /api/v1/kernels/list ignores sortBy and is heavily rate limited
+(429), so the authoritative ordering is the explicit list in
+research/notebooks.json, transcribed from the score-sorted Code page.
+
+Usage: python scripts/download_top10.py --out research/top10
 """
 from __future__ import annotations
 
 import argparse
-import csv
 import io
 import json
-import os
 import re
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -23,68 +27,65 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kaggle_client import api_json, api_raw, log, run, write_json  # noqa: E402
 
 COMPETITION = "generalist-gaming-agent"
-MAX_FILE_MB = 8.0
-TEXT_EXTS = {
-    ".py", ".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".cfg", ".ini",
-    ".html", ".htm", ".js", ".css", ".csv", ".tsv", ".log", ".sh", ".ipynb",
-}
-# Competition data is often large archives; keep only small text assets.
+ROOT = Path(__file__).resolve().parents[1]
+MAX_FILE_MB = 6.0
+PULL_MAX_MB = 20.0
 
 
-def list_kernels(page_size: int = 100) -> list[dict]:
-    items: list[dict] = []
-    for page in range(1, 4):
+def retry(fn, tries: int = 5, base: float = 4.0, label: str = "call"):
+    last = None
+    for i in range(tries):
         try:
-            chunk = api_json("/kernels/list", {
-                "competition": COMPETITION,
-                "sortBy": "scoreDescending",
-                "page": page,
-                "pageSize": page_size,
-            })
+            return fn()
         except Exception as exc:  # noqa: BLE001
-            log(f"kernels/list page {page} failed: {exc}")
-            break
-        if not isinstance(chunk, list) or not chunk:
-            break
-        items.extend(chunk)
-        if len(chunk) < page_size:
-            break
-    return items
+            last = exc
+            msg = str(exc)
+            wait = base * (2 ** i)
+            log(f"  retry {label} ({i + 1}/{tries}) after {wait:.0f}s: {msg[:160]}")
+            time.sleep(wait)
+    raise RuntimeError(f"{label} failed after {tries} tries: {last}")
 
 
-def slug_from_ref(ref: str) -> str:
-    return ref.split("/", 1)[-1]
+def load_entries() -> list[dict]:
+    entries = json.loads((ROOT / "research/notebooks.json").read_text())
+    return sorted(entries, key=lambda e: e["rank"])
 
 
 def pull_kernel(ref: str, dest: Path) -> dict:
-    """Fetch the notebook + metadata. Tries HTTP zip first, then the CLI."""
     dest.mkdir(parents=True, exist_ok=True)
-    info: dict = {"ref": ref, "method": None}
+    info: dict = {"ref": ref, "method": "http", "cli_rc": None}
     try:
-        raw = api_raw(f"/kernels/pull/{ref}", timeout=180)
+        raw = retry(lambda: api_raw(f"/kernels/pull/{ref}", timeout=240), label=f"pull {ref}")
+        if len(raw) > PULL_MAX_MB * 1e6:
+            info["note"] = f"zip {len(raw) / 1e6:.1f}MB"
         with zipfile.ZipFile(io.BytesIO(raw)) as zf:
-            zf.extractall(dest)
-        info["method"] = "http"
+            for zi in zf.infolist():
+                if zi.file_size > PULL_MAX_MB * 1e6:
+                    info.setdefault("skipped", []).append(zi.filename)
+                    continue
+                zf.extract(zi, dest)
     except Exception as exc:  # noqa: BLE001
-        log(f"http pull failed for {ref}: {exc}; falling back to CLI")
+        log(f"http pull failed for {ref}: {exc}; trying CLI")
+        info["method"] = "cli"
+        info["error"] = str(exc)[:300]
         rc, _ = run(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m"], timeout=300)
         info["cli_rc"] = rc
-        info["method"] = "cli"
     info["files"] = sorted(p.name for p in dest.rglob("*") if p.is_file())
     return info
 
 
 def pull_output(ref: str, dest: Path) -> dict:
-    """List outputs; download small text-ish files so we can read logs/metrics."""
     info: dict = {"kept": [], "skipped_big": [], "errors": []}
     outdir = dest / "output"
     outdir.mkdir(parents=True, exist_ok=True)
     try:
-        listing = api_json(f"/kernels/output/{ref}", timeout=120)
+        listing = retry(lambda: api_json(f"/kernels/output/{ref}", timeout=180), label=f"outlist {ref}")
     except Exception as exc:  # noqa: BLE001
         listing = None
-        info["errors"].append(f"list: {exc}")
-    files = []
+        info["errors"].append(f"list: {exc}"[:300])
+    write_json(outdir / "_listing.json", listing if listing is not None else {})
+
+    files: list = []
     if isinstance(listing, dict):
         for key in ("files", "outputFiles", "kernelOutputFiles"):
             if isinstance(listing.get(key), list):
@@ -93,30 +94,27 @@ def pull_output(ref: str, dest: Path) -> dict:
     elif isinstance(listing, list):
         files = listing
     info["listing_count"] = len(files)
-    write_json(outdir / "_listing.json", listing if listing is not None else {})
 
     for item in files:
         if isinstance(item, str):
-            entry = {"name": item, "size": None}
+            name, size = item, 0
         else:
-            entry = {
-                "name": item.get("name") or item.get("fileName") or item.get("path"),
-                "size": item.get("totalBytes") or item.get("size") or item.get("bytes"),
-            }
-        name = entry.get("name")
+            name = item.get("name") or item.get("fileName") or item.get("path")
+            size = item.get("totalBytes") or item.get("size") or item.get("bytes") or 0
         if not name:
             continue
-        size = entry.get("size") or 0
+        safe = name.lstrip("/").replace("..", "_")
         if size and size > MAX_FILE_MB * 1e6:
             info["skipped_big"].append({"name": name, "mb": round(size / 1e6, 2)})
             continue
-        target = outdir / name
+        target = outdir / safe
         if target.exists():
             continue
         try:
-            raw = api_raw(f"/kernels/output/{ref}/{name}", timeout=180)
+            raw = retry(lambda: api_raw(f"/kernels/output/{ref}/{name}", timeout=180),
+                        tries=3, label=f"out {name}")
         except Exception as exc:  # noqa: BLE001
-            info["errors"].append(f"{name}: {exc}")
+            info["errors"].append(f"{name}: {str(exc)[:120]}")
             continue
         if len(raw) > MAX_FILE_MB * 1e6:
             info["skipped_big"].append({"name": name, "mb": round(len(raw) / 1e6, 2)})
@@ -125,10 +123,9 @@ def pull_output(ref: str, dest: Path) -> dict:
         target.write_bytes(raw)
         info["kept"].append({"name": name, "bytes": len(raw)})
 
-    # Logs: not part of the public API surface, try the documented CLI + guesses.
     for lp in (f"/kernels/log/{ref}", f"/kernels/logs/{ref}"):
         try:
-            raw = api_raw(lp, timeout=60)
+            raw = api_raw(lp, timeout=90)
             (dest / "execution.log").write_bytes(raw)
             info["log_endpoint"] = lp
             break
@@ -140,14 +137,14 @@ def pull_output(ref: str, dest: Path) -> dict:
     return info
 
 
-CONST_RE = re.compile(r"^([A-Z][A-Z0-9_]{2,})\s*(?::[^=]+)?=\s*(.+)$", re.M)
+CONST_RE = re.compile(r"^([A-Z][A-Z0-9_]{2,})\s*(?::[^=\n]+)?=\s*(.+)$", re.M)
 
 
 def summarise(ipynb: Path) -> dict:
     try:
         nb = json.loads(ipynb.read_text(errors="replace"))
     except Exception as exc:  # noqa: BLE001
-        return {"error": str(exc)}
+        return {"error": str(exc)[:300]}
     cells = nb.get("cells", [])
     code_cells = [c for c in cells if c.get("cell_type") == "code"]
     md_cells = [c for c in cells if c.get("cell_type") == "markdown"]
@@ -163,100 +160,67 @@ def summarise(ipynb: Path) -> dict:
         "code_lines": code.count("\n") + 1,
         "code_chars": len(code),
         "markdown_chars": len(md),
-        "constants": dict(list(consts.items())[:200]),
-        "model_refs": sorted(set(re.findall(r"[\w.-]+/[\w.-]*(?:qwen|gemma|llama|phi|mistral)[\w.-]*", code, re.I)))[:20],
+        "constants": dict(list(consts.items())[:150]),
+        "model_refs": sorted({
+            m for m in re.findall(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]*", code)
+            if re.search(r"qwen|gemma|llama|phi|mistral|drex", m, re.I)
+        })[:20],
         "imports": sorted(set(re.findall(r"^\s*(?:import|from)\s+([\w.]+)", code, re.M)))[:80],
         "mentions": sorted({
             kw for kw in (
-                "SGLang", "vLLM", "GGAInferenceServer", "agent.py", "%%writefile",
-                "coach", "actor", "turn_mode", "TURN_SETTLE", "submission.parquet",
-                "notebook", "frames", "grid", "crop", "solver",
+                "SGLang", "vLLM", "GGAInferenceServer", "%%writefile", "coach", "actor",
+                "turn_mode", "TURN_SETTLE", "submission.parquet", "frames", "grid",
+                "crop", "solver", "transformers", "llama.cpp", "torch",
             ) if kw.lower() in code.lower()
         }),
     }
 
 
-def competition_files() -> dict:
-    """Inventory of the competition's own files (metadata only, no big downloads)."""
-    result: dict = {}
-    for path in ("/competitions/files", "/competitions/list"):
-        try:
-            if path == "/competitions/files":
-                data = api_json(path, {"competitionName": COMPETITION})
-            else:
-                continue
-            result["files"] = data
-            break
-        except Exception as exc:  # noqa: BLE001
-            result["files_error"] = str(exc)
-    try:
-        result["competition"] = api_json(f"/competitions/view/{COMPETITION}")
-    except Exception as exc:  # noqa: BLE001
-        result["competition_error"] = str(exc)
-    rc, out = run(["kaggle", "competitions", "files", COMPETITION, "--csv"], timeout=180)
-    result["cli_files_csv"] = out[:20000]
-    return result
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--top-n", type=int, default=10)
     ap.add_argument("--out", default="research/top10")
+    ap.add_argument("--only", default="", help="comma-separated ranks to fetch")
     ap.add_argument("--skip-outputs", action="store_true")
-    ap.add_argument("--skip-competition", action="store_true")
     args = ap.parse_args()
 
     root = Path(args.out)
     root.mkdir(parents=True, exist_ok=True)
-    items = list_kernels()
-    write_json(root / "_kernels_list_raw.json", items[:300])
+    want = {int(x) for x in args.only.split(",") if x.strip()} if args.only else None
+    entries = load_entries()
 
     index = []
-    used = set()
-    rank = 0
-    for it in items:
-        ref = (it.get("ref") or "").strip()
-        if not ref or ref in used:
+    for entry in entries:
+        if want and entry["rank"] not in want:
             continue
-        used.add(ref)
-        rank += 1
-        if rank > args.top_n:
-            break
+        ref = entry["ref"]
         author, _, slug = ref.partition("/")
         safe_slug = re.sub(r"[^A-Za-z0-9_.-]+", "-", slug)[:80]
-        dest = root / f"{rank:02d}_{author}__{safe_slug}"
-        log(f"\n=== #{rank} {ref} ===")
-        entry = {
-            "rank": rank,
-            "ref": ref,
-            "author": author,
-            "slug": slug,
-            "title": it.get("title"),
-            "votes": it.get("totalVotes"),
-            "last_run": it.get("lastRunTime"),
-            "list_item": it,
-            "dir": str(dest),
-        }
-        entry["pull"] = pull_kernel(ref, dest)
+        dest = root / f"{entry['rank']:02d}_{author}__{safe_slug}"
+        log(f"\n=== #{entry['rank']} {ref} (score {entry.get('score')}) ===")
+        rec = {**entry, "dir": str(dest), "author": author, "slug": slug}
+        rec["pull"] = pull_kernel(ref, dest)
         metas = sorted(dest.glob("*metadata*.json"))
         if metas:
             try:
-                entry["metadata"] = json.loads(metas[0].read_text(errors="replace"))
+                rec["metadata"] = json.loads(metas[0].read_text(errors="replace"))
             except Exception as exc:  # noqa: BLE001
-                entry["metadata_error"] = str(exc)
+                rec["metadata_error"] = str(exc)[:200]
         nbs = sorted(dest.glob("*.ipynb"))
-        entry["notebooks"] = [p.name for p in nbs]
+        rec["notebooks"] = [p.name for p in nbs]
         if nbs:
-            entry["summary"] = summarise(nbs[0])
+            rec["summary"] = summarise(nbs[0])
         if not args.skip_outputs:
-            entry["output"] = pull_output(ref, dest)
-        index.append(entry)
+            rec["output"] = pull_output(ref, dest)
+        index.append(rec)
         write_json(root / "index.json", {"competition": COMPETITION, "kernels": index})
+        time.sleep(6)  # be polite; /kernels/list 429s aggressively
 
-    comp = {} if args.skip_competition else competition_files()
-    write_json(root / "competition.json", comp)
-
-    print("\nDONE")
+    write_json(root / "index.json", {"competition": COMPETITION, "kernels": index})
+    for rec in index:
+        s = rec.get("summary") or {}
+        log(f"#{rec['rank']} {rec['ref']} score={rec.get('score')} lines={s.get('code_lines')} "
+            f"models={s.get('model_refs')} mentions={s.get('mentions')}")
+    print("DONE", flush=True)
     return 0
 
 

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Harvest the competition harness (gga/, kaggle_evaluation/, games.json, starter
-notebooks, models listing) so the sandbox can study the exact protocol.
+"""Harvest the competition harness so the sandbox can study the exact protocol.
 
-Runs in GitHub Actions. Writes text-only extracts under --out.
+Needed: gga/protocol.py, gga/game.py, kaggle_evaluation/gga/gga_inference_server.py,
+games.json, and the two pinned starter notebooks (which show the exact submission
+contract). Everything is text-only and size-capped.
 """
 from __future__ import annotations
 
 import argparse
-import csv
 import io
 import json
-import re
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -19,84 +19,126 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kaggle_client import api_json, api_raw, log, run, write_json  # noqa: E402
 
 COMPETITION = "generalist-gaming-agent"
-TEXT_EXTS = {".py", ".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".cfg",
-             ".ini", ".html", ".htm", ".js", ".css", ".csv", ".sha256", ".sh"}
-MAX_TEXT_BYTES = 3_000_000
+STARTERS = [
+    "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+    "martynaplomecka/gga-starter-drex-max-decision-model",
+]
+MAX_BYTES = 2_500_000
 
 
-def competition_files(out: Path) -> dict:
-    """kaggle competitions download -> keep the text parts only."""
-    info: dict = {}
-    tmp = out / "_tmp"
-    tmp.mkdir(parents=True, exist_ok=True)
-    rc, cli = run(["kaggle", "competitions", "files", COMPETITION, "--csv"], timeout=300)
-    (out / "files_listing.csv").write_text(cli, encoding="utf-8")
-    info["listing_rc"] = rc
+def retry(fn, tries: int = 4, base: float = 4.0, label: str = "call"):
+    last = None
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            wait = base * (2 ** i)
+            log(f"  retry {label} ({i + 1}/{tries}) {wait:.0f}s: {str(exc)[:140]}")
+            time.sleep(wait)
+    raise RuntimeError(str(last))
 
-    # Targeted per-file download of small harness files via the API.
-    wanted_by_api = []
-    try:
-        listing = api_json(f"/competitions/files", {"competitionName": COMPETITION}, timeout=180)
-        write_json(out / "files_listing.json", listing)
-        for key in ("files", "datasetFiles"):
-            for f in listing.get(key, []) if isinstance(listing, dict) else []:
-                name = f.get("name") or f.get("fileName")
-                size = f.get("totalBytes") or f.get("size") or 0
-                if name:
-                    wanted_by_api.append((name, size))
-    except Exception as exc:  # noqa: BLE001
-        info["api_listing_error"] = str(exc)
 
-    info["file_count"] = len(wanted_by_api)
-    kept = []
-    for name, size in wanted_by_api:
-        suffix = Path(name).suffix.lower()
-        if suffix not in TEXT_EXTS:
-            continue
-        if size and size > MAX_TEXT_BYTES:
-            continue
-        if not (name.startswith(("gga/", "kaggle_evaluation/", "submission/"))
-                or "/" not in name):
+def list_files(out: Path) -> list[dict]:
+    """kaggle competitions files --csv, with page-token following."""
+    rows: list[dict] = []
+    rc, txt = run(["kaggle", "competitions", "files", COMPETITION, "--csv"], timeout=300)
+    (out / "files_page1.txt").write_text(txt, encoding="utf-8")
+    import csv as _csv
+    lines = [ln for ln in txt.splitlines() if ln.strip()]
+    # First line may be a "Next Page Token = ..." notice
+    token = None
+    for i, ln in enumerate(lines):
+        if ln.startswith("Next Page Token"):
+            token = ln.split("=", 1)[1].strip()
+            lines = lines[i + 1:]
+            break
+    if lines:
+        rows.extend(_csv.DictReader(lines))
+    page = 1
+    while token and page < 25:
+        page += 1
+        rc, txt = run(["kaggle", "competitions", "files", COMPETITION, "--page-token", token,
+                       "--csv"], timeout=300)
+        (out / f"files_page{page}.txt").write_text(txt, encoding="utf-8")
+        lines = [ln for ln in txt.splitlines() if ln.strip()]
+        token = None
+        for i, ln in enumerate(lines):
+            if ln.startswith("Next Page Token"):
+                token = ln.split("=", 1)[1].strip()
+                lines = lines[i + 1:]
+                break
+        if lines and lines[0].startswith("name,"):
+            rows.extend(_csv.DictReader(lines))
+    log(f"competition file rows: {len(rows)}")
+    return rows
+
+
+WANT_PREFIX = ("gga/", "kaggle_evaluation/", "submission/", "kit/")
+WANT_SUFFIX = (".py", ".json", ".md", ".yaml", ".yml", ".sha256", ".txt", ".toml")
+
+
+def fetch_harness(files: list[dict], out: Path) -> dict:
+    info: dict = {"kept": [], "errors": [], "count": len(files)}
+    for row in files:
+        name = (row.get("name") or "").strip()
+        if not name:
             continue
         try:
-            raw = api_raw(f"/competitions/files/{COMPETITION}/{name}", timeout=180)
-        except Exception as exc:  # noqa: BLE001
-            info.setdefault("errors", []).append(f"{name}: {exc}")
+            size = int(float(row.get("size") or 0))
+        except ValueError:
+            size = 0
+        is_root = "/" not in name
+        if not (is_root or name.startswith(WANT_PREFIX)) or not name.endswith(WANT_SUFFIX):
             continue
-        if len(raw) > MAX_TEXT_BYTES:
+        if size > MAX_BYTES:
+            continue
+        try:
+            raw = retry(lambda: api_raw(f"/competitions/files/{COMPETITION}/{name}", timeout=180),
+                        tries=3, label=name)
+        except Exception as exc:  # noqa: BLE001
+            info["errors"].append(f"{name}: {str(exc)[:140]}")
+            continue
+        if len(raw) > MAX_BYTES:
             continue
         target = out / "harness" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
-        kept.append(name)
-    info["kept"] = kept
-    log(f"harness files kept: {len(kept)} -> {kept[:40]}")
+        info["kept"].append(name)
+        time.sleep(0.4)
     return info
 
 
-def starter_notebooks(out: Path) -> dict:
-    info: dict = {}
-    rc, txt = run(["kaggle", "kernels", "list", "--competition", COMPETITION,
-                   "--page-size", "200", "--csv"], timeout=300)
-    (out / "all_kernels.csv").write_text(txt, encoding="utf-8")
-    rows = list(csv.DictReader(io.StringIO(txt)))
-    info["rows"] = len(rows)
-    info["columns"] = list(rows[0].keys()) if rows else []
-    write_json(out / "all_kernels.json", rows[:300])
+def fetch_starter(ref: str, out: Path) -> dict:
+    dest = out / "starters" / ref.replace("/", "__")
+    dest.mkdir(parents=True, exist_ok=True)
+    info = {"ref": ref, "ok": False}
+    try:
+        raw = retry(lambda: api_raw(f"/kernels/pull/{ref}", timeout=240), label=ref)
+        with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+            for zi in zf.infolist():
+                if zi.file_size <= MAX_BYTES:
+                    zf.extract(zi, dest)
+        info["ok"] = True
+        info["files"] = sorted(p.name for p in dest.rglob("*") if p.is_file())
+    except Exception as exc:  # noqa: BLE001
+        info["error"] = str(exc)[:300]
     return info
 
 
-def models(out: Path) -> dict:
-    info: dict = {}
-    for path, params in (("/models/listCompetitionModels", {"competitionName": COMPETITION}),
-                         ("/models/list", {"search": COMPETITION})):
+def disks(out: Path) -> dict:
+    """Disk usage of the data explorer, which tells us what the kit/ contains."""
+    info = {}
+    for path, params in (
+        ("/competitions/list", {"search": COMPETITION}),
+        ("/competitions/view", {"competitionName": COMPETITION}),
+    ):
         try:
-            data = api_json(path, params, timeout=120)
-            write_json(out / "models.json", data)
             info[path] = "ok"
-            break
+            write_json(out / (path.strip("/").replace("/", "_") + ".json"),
+                       api_json(path, params, timeout=120))
         except Exception as exc:  # noqa: BLE001
-            info[path] = str(exc)
+            info[path] = str(exc)[:160]
     return info
 
 
@@ -106,14 +148,16 @@ def main() -> int:
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    result = {
-        "competition": COMPETITION,
-        "harness": competition_files(out),
-        "kernels": starter_notebooks(out),
-        "models": models(out),
-    }
+    result = {"competition": COMPETITION}
+    files = list_files(out)
+    write_json(out / "files_all.json", files[:5000])
+    result["harness"] = fetch_harness(files, out)
+    result["starters"] = [fetch_starter(r, out) for r in STARTERS]
+    result["api"] = disks(out)
     write_json(out / "result.json", result)
-    print(json.dumps(result, indent=2)[:4000])
+    log(json.dumps({k: (v if k != "harness" else {kk: (vv[:60] if isinstance(vv, list) else vv)
+                                                   for kk, vv in v.items()})
+                    for k, v in result.items()}, indent=2)[:3000])
     return 0
 
 
