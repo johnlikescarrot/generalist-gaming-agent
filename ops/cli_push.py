@@ -190,6 +190,21 @@ def cmd_submit_ref(kernel: str, version: str, msg: str) -> None:
         print("subs error:", type(e).__name__, str(e)[:200])
 
 
+def cmd_versions(user: str, slug: str) -> None:
+    """Show the versions of a kernel (to submit the newest / best one)."""
+    a = api()
+    try:
+        ks = a.kernels_list(user=user, page_size=100, sort_by="dateRun")
+    except Exception as e:
+        print("list error:", type(e).__name__, str(e)[:200]); ks = []
+    for k in ks:
+        ref = getattr(k, "ref", "")
+        if slug in ref:
+            d = k.to_dict() if hasattr(k, "to_dict") else {}
+            print("KERNEL:", ref)
+            for key in ("lastRunTime", "scriptVersionId", "totalVotes", "language", "kernelType"):
+                print("   ", key, "=", d.get(key))
+    # the competition view gives public score per submission, the kernel page gives versions
 def cmd_sessions() -> None:
     """List my recent kernels and their run status (to see what occupies GPU sessions)."""
     a = api()
@@ -210,6 +225,8 @@ def main() -> None:
         push(a[0], a[1])
     elif c == "submit":
         submit(a[0], a[1], a[2] if len(a) > 2 else "gga auto")
+    elif c == "versions":
+        cmd_versions(a[0], a[1])
     elif c == "submit-ref":
         cmd_submit_ref(a[0], a[1], a[2] if len(a) > 2 else "gga auto")
     elif c == "sessions":
