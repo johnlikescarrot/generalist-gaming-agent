@@ -126,6 +126,9 @@ def main() -> int:
             lines.append("## stdout\n" + res.stdout[-8000:])
             lines.append("## stderr\n" + res.stderr[-4000:])
             lines.append(f"## rc={res.returncode}")
+            poll = sh("python -u scripts/poll_scores.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN},
+                      cwd=str(ROOT))
+            lines.append("## poll\n" + poll.stdout[-2000:] + poll.stderr[-1000:])
             if TOKEN:
                 home = Path.home() / ".kaggle"
                 home.mkdir(parents=True, exist_ok=True)

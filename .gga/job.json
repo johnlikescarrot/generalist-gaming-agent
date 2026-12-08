@@ -1,1 +1,1 @@
-{"op": "submit", "id": "submit-007", "entry": "ozertuu__gga-agent-0-429", "submit_args": ["--no-run", "--message", "baseline v1: 0.429 stack reproduction (quick-save; competition rerun executes it)"]}
+{"op": "collect", "id": "collect-011", "batch": [7, 16]}
