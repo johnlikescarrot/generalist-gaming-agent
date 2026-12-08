@@ -1,0 +1,57 @@
+name: Download top-10 Kaggle notebooks
+
+on:
+  workflow_dispatch:
+    inputs:
+      top_n:
+        description: "How many top-scoring entries to download"
+        required: false
+        default: "10"
+        type: string
+      skip_competition_data:
+        description: "Skip downloading competition data"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      TOP_N: ${{ inputs.top_n }}
+      SKIP_COMPETITION_DATA: ${{ inputs.skip_competition_data }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle requests
+      - name: Download top entries
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Set the repository Actions secret KAGGLE_API_TOKEN before running this workflow."
+            exit 1
+          fi
+          if [ "$SKIP_COMPETITION_DATA" = "true" ]; then
+            python scripts/download_top10.py --top-n "$TOP_N" --out top10 --skip-competition-data
+          else
+            python scripts/download_top10.py --top-n "$TOP_N" --out top10
+          fi
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f top10/INDEX.md ]; then cat top10/INDEX.md >> "$GITHUB_STEP_SUMMARY"; fi
+          ls -lahR top10 | head -n 200 >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: top10-bundle
+          path: top10
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,88 @@
+name: Push kernel and optionally submit to competition
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_dir:
+        description: "Directory in repo containing the .ipynb to push"
+        required: true
+        default: "submissions/v1"
+        type: string
+      slug:
+        description: "Kernel slug (URL part after username/)"
+        required: true
+        default: "gga-improved-v1"
+        type: string
+      title:
+        description: "Kernel title"
+        required: true
+        default: "GGA Improved Agent v1"
+        type: string
+      username:
+        description: "Kaggle username (leave empty to auto-detect)"
+        required: false
+        default: ""
+        type: string
+      metadata_from:
+        description: "Path to a top-10 kernel-metadata.json to copy data/model/kernel sources from (optional)"
+        required: false
+        default: ""
+        type: string
+      submit:
+        description: "Submit the pushed kernel version after it completes (counts toward the daily limit)"
+        required: true
+        default: false
+        type: boolean
+      message:
+        description: "Submission message"
+        required: false
+        default: "GGA improved agent v1"
+        type: string
+      wait_min:
+        description: "Minutes to wait for kernel run to complete"
+        required: false
+        default: "45"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  push-submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KERNEL_DIR: ${{ inputs.kernel_dir }}
+      KERNEL_SLUG: ${{ inputs.slug }}
+      KERNEL_TITLE: ${{ inputs.title }}
+      KAGGLE_USERNAME: ${{ inputs.username }}
+      METADATA_FROM: ${{ inputs.metadata_from }}
+      SUBMIT_ENABLED: ${{ inputs.submit }}
+      SUBMIT_MESSAGE: ${{ inputs.message }}
+      WAIT_MIN: ${{ inputs.wait_min }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle requests
+      - name: Push kernel (+ optional submission)
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Set the repository Actions secret KAGGLE_API_TOKEN before running this workflow."
+            exit 1
+          fi
+          args=(--dir "$KERNEL_DIR" --title "$KERNEL_TITLE" --slug "$KERNEL_SLUG" --message "$SUBMIT_MESSAGE" --wait-min "$WAIT_MIN")
+          if [ -n "$KAGGLE_USERNAME" ]; then args+=(--username "$KAGGLE_USERNAME"); fi
+          if [ -n "$METADATA_FROM" ]; then args+=(--metadata-from "$METADATA_FROM"); fi
+          if [ "$SUBMIT_ENABLED" = "true" ]; then args+=(--submit); fi
+          python scripts/push_and_submit.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: push-submit-result
+          path: "**/push_submit_result.json"
+          retention-days: 14
+          if-no-files-found: warn
