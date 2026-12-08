@@ -134,8 +134,12 @@ def summarize(path: Path, ref: str | None = None, score: float | None = None) ->
                 )
             )
         ),
-        "has_agent_write": bool(re.search(r"%%writefile\s+/kaggle/working/agent\.py", code)),
-        "has_server": "GGAInferenceServer" in code and "server.run()" in code,
+        "has_agent_write": bool(
+            re.search(r"%%writefile\s+/kaggle/working/agent\.py", code)
+            or ("agent.py" in code and "%%writefile" in code)
+            or ("/kaggle/working/agent.py" in code and "write_text" in code)
+        ),
+        "has_server": "GGAInferenceServer" in code and bool(re.search(r"server\.run\s*\(", code)),
         "has_internet_install": bool(re.search(r"pip\s+install|https?://", code)),
         "credential_literal": bool(TOKEN_RE.search(code + markdown)),
         "markdown_excerpt": re.sub(r"\s+", " ", markdown)[:1800],
@@ -355,7 +359,10 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
     if not baseline:
         raise RuntimeError("No ranked notebook matched the artifact; cannot build a candidate")
     if not baseline.get("has_agent_write") or not baseline.get("has_server"):
-        raise RuntimeError(f"Selected baseline {baseline['ref']} is not a complete GGA submission notebook")
+        raise RuntimeError(
+            f"Selected baseline {baseline['ref']} is not a complete GGA submission notebook: "
+            f"agent_write={baseline.get('has_agent_write')} server={baseline.get('has_server')}"
+        )
 
     if output_dir.exists():
         shutil.rmtree(output_dir)
@@ -371,9 +378,23 @@ def build_candidate(selected: list[dict[str, Any]], output_dir: Path) -> dict[st
         if cell.get("cell_type") != "code":
             continue
         text = source(cell)
-        if "%%writefile /kaggle/working/agent.py" in text:
+        if "agent.py" in text and ("%%writefile" in text or "write_text" in text):
             cell["source"] = (text.rstrip() + ACTION_GUARD).splitlines(keepends=True)
             patched += 1
+    if patched == 0:
+        # Some notebooks build agent.py dynamically. Insert a final append cell
+        # immediately before the inference-server cell instead of changing policy.
+        for index, cell in enumerate(cells):
+            if cell.get("cell_type") == "code" and "GGAInferenceServer" in source(cell):
+                append_cell = code_cell(
+                    "from pathlib import Path\n"
+                    "_agent_path = Path('/kaggle/working/agent.py')\n"
+                    "if _agent_path.exists():\n"
+                    "    _agent_path.write_text(_agent_path.read_text() + " + repr(ACTION_GUARD) + ")\n"
+                )
+                cells.insert(index, append_cell)
+                patched = 1
+                break
     if patched != 1:
         raise RuntimeError(f"Expected one agent.py writer cell, found {patched}")
     notebook["cells"] = cells
