@@ -1,5 +1,5 @@
-SKIP # run 20261208T165621316505931
-=== RUN ops/cli_push.py quick notebooks/v2.ipynb "GGA v3 opener guard" "s10 v3: opener/restart guard on the proven 0.429 stack"
+SKIP # run 20261208T170800795775119
+=== RUN ops/cli_push.py pipeline notebooks/v2.ipynb "GGA v3 opener guard" "s10 v3: opener/restart guard on the proven 0.429 stack" 300
 built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/gga-v3-opener-guard (35 cells)
 {
  "id": "sonnguyen10/gga-v3-opener-guard",
@@ -32,29 +32,29 @@ PUSH_RESPONSE[5]: {"error": "Maximum batch GPU session count of 2 reached."}
 waiting for a free GPU session slot (up to 100 min)...
 PUSH_RESPONSE[6]: {"error": "Maximum batch GPU session count of 2 reached."}
 waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[7]: {"ref": "/code/sonnguyen10/gga-v3-opener-guard", "url": "https://www.kaggle.com/code/sonnguyen10/gga-v3-opener-guard", "versionNumber": 1, "kernelId": 150552357}
-VERSION: 1
-QUICK: submitting sonnguyen10/gga-v3-opener-guard version 1
-Traceback (most recent call last):
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/cli_push.py", line 320, in <module>
-    main()
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/cli_push.py", line 281, in main
-    submit(kernel, str(ver), msg)
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/cli_push.py", line 166, in submit
-    r = a.competition_submit_code(
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 2197, in competition_submit_code
-    submit_response = kaggle.competitions.competition_api_client.create_code_submission(submit_request)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kagglesdk/competitions/services/competition_api_service.py", line 131, in create_code_submission
-    return self._client.call("competitions.CompetitionApiService", "CreateCodeSubmission", request, ApiCreateCodeSubmissionResponse)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
-    response = self._prepare_response(response_type, http_response)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
-    http_response.raise_for_status()
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
-=== EXIT=1 for: ops/cli_push.py quick notebooks/v2.ipynb "GGA v3 opener guard" "s10 v3: opener/restart guard on the proven 0.429 stack"
+PUSH_RESPONSE[7]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[8]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[9]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[10]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[11]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[12]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[13]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[14]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[15]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[16]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[17]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[18]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
+PUSH_RESPONSE[19]: {"error": "Maximum batch GPU session count of 2 reached."}
+waiting for a free GPU session slot (up to 100 min)...
