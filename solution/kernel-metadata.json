@@ -1,0 +1,15 @@
+{
+  "id": "__USER__/generalist-agent-solution",
+  "title": "Generalist Gaming Agent - high-performance solution",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["generalist-gaming-agent"],
+  "kernel_sources": [],
+  "keywords": ["generalist-gaming-agent"]
+}
