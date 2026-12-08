@@ -1,10 +1,26 @@
-kernels/list failed via {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30}: HTTP Error 429: Too Many Requests
-kernels/list failed via {'group': 'competition', 'competitionId': 165501, 'sortBy': 'scoreDescending', 'pageSize': 30}: HTTP Error 429: Too Many Requests
-kernels/list failed via {'search': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30}: HTTP Error 429: Too Many Requests
-file list fail /competitions/data/list/generalist-gaming-agent: HTTP Error 429: Too Many Requests
-file list fail /competitions/data/list/165501: HTTP Error 429: Too Many Requests
-file list fail /competitions/data/list: HTTP Error 404: Not Found
+  [429] /kernels/list attempt 1/7; sleep 5s {"code":429,"message":"TooManyRequests"}
+  [429] /kernels/list attempt 2/7; sleep 10s {"code":429,"message":"TooManyRequests"}
+  [429] /kernels/list attempt 3/7; sleep 20s {"code":429,"message":"TooManyRequests"}
+  [429] /kernels/list attempt 4/7; sleep 40s {"code":429,"message":"TooManyRequests"}
+kernels/list ok via {'competition': 'generalist-gaming-agent', 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 30} -> 30 items
 
-=== done ===
-exit=0
-24K	top10
+=== 0.000 ozertuu/gga-agent-0-429 ===
+  [429] /kernels/pull/ozertuu/gga-agent-0-429 attempt 1/7; sleep 5s {"code":429,"message":"TooManyRequests"}
+  [429] /kernels/pull/ozertuu/gga-agent-0-429 attempt 2/7; sleep 10s {"code":429,"message":"TooManyRequests"}
+  [429] /kernels/pull/ozertuu/gga-agent-0-429 attempt 3/7; sleep 20s {"code":429,"message":"TooManyRequests"}
+entry failed ozertuu/gga-agent-0-429: File is not a zip file
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/download_top10.py", line 348, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/download_top10.py", line 329, in main
+    write_index(out, [by_ref.get(K.kernel_ref(i), {"ref": K.kernel_ref(i), "score": K.num(i.get("score"))})
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/download_top10.py", line 271, in write_index
+    f"{e.get('enable_gpu')} | {j(e.get('dataset_sources'))} | "
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/download_top10.py", line 268, in <lambda>
+    j = lambda v: (", ".join(v) or "-").__str__()[:80]  # noqa: E731
+                   ^^^^^^^^^^^^
+TypeError: can only join an iterable
+exit=1
+692K	top10
