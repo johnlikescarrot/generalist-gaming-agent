@@ -1,18 +1,33 @@
-# Build scratch space; downloaded research bundles stay out of Git.
-build/
-research/
-top10/
-collection/
-out/tmp/
-
-# Local automation caches
+# Local credentials, environments, and caches
+.arena/
 .venv/
 .cache/
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
+
+# Downloaded competition material and generated research stays out of Git.
+artifacts/
+analysis/generated/
+top10/
+collection/
+entries/
+research/top10/
+research/analysis/
+build/
+out/
+tmp/
+*.log
+download.log
+probe.json
+ERROR.txt
 entries/**/output/*.mp4
 
 # Generated evaluation output
 runs/
 *.parquet
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
