@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['arena/e00e0092-generalist-gaming-agent']
-    paths: ['.gga/trigger', '.gga/pipeline.json', 'scripts/pipeline.py', 'scripts/build_notebook.py', 'notebooks/**', '.github/workflows/kaggle.yml']
+    paths: ['scripts/task_to_script.py', 'scripts/ops.sh', '.gga/trigger', '.gga/pipeline.json', 'scripts/pipeline.py', 'scripts/build_notebook.py', 'notebooks/**', '.github/workflows/kaggle.yml']
 permissions:
   contents: write
 concurrency:
