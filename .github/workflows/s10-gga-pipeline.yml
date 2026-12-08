@@ -1,4 +1,4 @@
-name: gga
+name: s10 gga pipeline
 on:
   workflow_dispatch:
     inputs:
