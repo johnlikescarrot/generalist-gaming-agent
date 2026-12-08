@@ -39,7 +39,22 @@ def dump(name: str, obj) -> None:
     print(f"\n===== {name} =====\n{text[:20000]}", flush=True)
 
 
+def gpu_report() -> dict:
+    """What the kernel was actually given: the allocation, not the settings."""
+    import subprocess
+    out = {}
+    for cmd in (["nvidia-smi"], ["nvidia-smi", "-L"], ["printenv"], ["python", "-c",
+                "import torch;print(torch.__version__, torch.cuda.is_available(), torch.cuda.device_count())"]):
+        try:
+            cp = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            out[" ".join(cmd[:2])] = (cp.stdout or cp.stderr)[:4000]
+        except Exception as e:
+            out[" ".join(cmd[:2])] = f"error {e!r}"
+    return out
+
+
 def main() -> None:
+    dump("gpu_report", gpu_report())
     root = Path("/kaggle/input")
     print("input tree (2 levels):", flush=True)
     for p in sorted(root.glob("*/*"))[:60]:

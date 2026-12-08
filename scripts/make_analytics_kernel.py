@@ -23,7 +23,7 @@ meta = {
     "language": "python",
     "kernel_type": "notebook",
     "is_private": True,
-    "enable_gpu": False,
+    "enable_gpu": True,
     "enable_tpu": False,
     "enable_internet": False,
     "keywords": [],
@@ -31,7 +31,7 @@ meta = {
     "kernel_sources": [],
     "competition_sources": ["generalist-gaming-agent"],
     "model_sources": [],
-    "machine_shape": "None",
+    "machine_shape": "NvidiaRtxPro6000",
 }
 (dest / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
 print("wrote", dest)
