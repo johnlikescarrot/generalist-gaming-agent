@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime, timezone
 import shutil
 import subprocess
 import sys
@@ -107,6 +108,10 @@ def main() -> int:
     lines: list[str] = [f"# job {job_id}", f"cwd={ROOT}", f"branch={os.environ.get('GH_BRANCH')}"]
     try:
         op = job.get("op", "probe")
+        # heartbeat: prove this job actually ran, even if later steps misbehave
+        hb = REPORTS / f"HB-{job_id}.txt"
+        hb.write_text(f"{datetime.now(timezone.utc).isoformat()} op={op} sha={os.environ.get('GITHUB_SHA','?')[:8]}\n")
+        lines.append(f"heartbeat {hb.name}")
         if op == "probe":
             lines.append("## environment")
             lines.append(sh("python -V; pip list 2>/dev/null | head -40").stdout)
