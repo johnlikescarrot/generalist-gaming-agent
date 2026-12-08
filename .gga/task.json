@@ -1,0 +1,7 @@
+{
+  "commands": [
+    "python3 scripts/kg.py whoami",
+    "python3 scripts/kg.py listmine",
+    "python3 scripts/kg.py submissions"
+  ]
+}
