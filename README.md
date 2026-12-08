@@ -7,6 +7,7 @@ Research and tooling for the [Kaggle Generalist Gaming Agent competition](https:
 - **Collect top GGA notebook entries** (`.github/workflows/collect-kaggle-top-entries.yml`): manually collects the live score-sorted top ten source notebooks, Kaggle metadata, latest downloadable run outputs and API logs; generates a notebook inventory/keyword report. Results are a seven-day Actions artifact.
 - **Download top-10 Kaggle notebooks** (`.github/workflows/download-top10.yml`): manually runs the additional collector in `scripts/download_top10.py`, including its notebook/output/log collection and optional bounded text-only competition-harness extract. Results are also stored as an artifact, not committed back to this branch.
 - **Collect public notebook snapshot** (`.github/workflows/collect.yml`): legacy, manually triggered snapshot collector.
+- **GGA job runner** (`.github/workflows/gga.yml`): manual-only doctor/collect/analyze/push/submit task runner. It now reads credentials only from Actions secrets and publishes artifacts rather than committing results or credentials to a branch.
 - **Push Kaggle notebook and optionally submit** (`.github/workflows/push-submit.yml`): manually pushes a notebook from the repository and can submit its completed Kaggle version only when the dispatch input `submit` is explicitly enabled. This has not been validated against Kaggle in this repository.
 
 ## Authentication and safety
