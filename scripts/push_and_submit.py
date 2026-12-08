@@ -183,20 +183,21 @@ def main():
         (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
 
     # If a previous dispatch already saved this kernel (e.g. version saved but GPU
-    # session denied -> queued), reuse it instead of re-pushing (re-push returns 409).
+    # session denied -> queued), reuse it instead of re-pushing (re-push can 409).
     rc, out = status_text()
     state = status_state(out)
     result["pre_push_status"] = {"rc": rc, "state": state, "tail": out[-1000:]}
     pushed = state in ("complete", "queued_or_running") and not args.force_run
     if args.force_run:
         print("force-run: skipping reuse of existing kernel", flush=True)
-    no_run_clean = False
-    if pushed:
+    elif pushed:
         print(f"kernel already exists (state={state}); reusing, skipping push", flush=True)
 
-    for attempt in range(1, 4):
-        if pushed:
-            break
+    no_run_clean = False
+    push_deadline = time.time() + args.wait_min * 60
+    attempt = 0
+    while not pushed and time.time() < push_deadline:
+        attempt += 1
         rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
         result["push_attempts"].append({"attempt": attempt, "rc": rc, "tail": out[-800:]})
         result["push_output_tail"] = out[-3000:]
@@ -207,13 +208,13 @@ def main():
         rc2, out2 = status_text()
         st2 = status_state(out2)
         result[f"post_push_{attempt}_status"] = {"rc": rc2, "state": st2, "tail": out2[-1000:]}
-        if st2 in ("complete", "queued_or_running"):
-            print(f"kernel saved by push attempt {attempt} (state={st2}); proceeding to wait", flush=True)
+        if st2 == "queued_or_running":
+            print(f"kernel version queued/running after push attempt {attempt}; proceeding to wait", flush=True)
             pushed = True
             break
         wait = 240 if "maximum batch gpu" in low or "gpu session" in low else 90
         print(f"push attempt {attempt} failed (rc={rc}, state={st2}); retry in {wait}s", flush=True)
-        if attempt < 3:
+        if time.time() + wait < push_deadline:
             time.sleep(wait)
 
     if not pushed and args.allow_no_run_fallback:
@@ -231,7 +232,8 @@ def main():
     result["no_run_clean"] = no_run_clean
     save()
     if not pushed:
-        raise SystemExit("kaggle kernels push failed after retries (see push_attempts in result json)")
+        print("PUSH NOT ACCEPTED within window (likely GPU sessions busy). Re-dispatch later.", flush=True)
+        return
 
     if no_run_clean:
         ok, status_out, final_state = True, "skipped wait: version saved with --no-run", "complete"
@@ -262,7 +264,12 @@ def main():
         result["pre_submit_submissions"] = {"rc": rc, "tail": out[-2500:]}
         rc, out = status_text()
         result["pre_submit_status"] = {"rc": rc, "state": status_state(out), "tail": out[-1000:]}
+        rc, out = run(["kaggle", "kernels", "files", ref], timeout=180)
+        result["pre_submit_files"] = {"rc": rc, "tail": out[-2000:]}
         save()
+        if no_run_clean:
+            print("SKIP SUBMIT: --no-run version has no outputs (submission.parquet missing -> 400). Re-dispatch with force-run when GPU frees.", flush=True)
+            return
         version = find_version(ref, args.slug)
         result["version"] = version
         sok, sout = submit(ref, version, args.message)
