@@ -13,6 +13,20 @@
           "out": "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/bin/kaggle\", line 3, in <module>\n    from kaggle.cli import main\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py\", line 6, in <module>\n    api.authenticate()\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py\", line 434, in authenticate\n    raise IOError('Could not find {}. Make sure it\\'s located in'\nOSError: Could not find kaggle.json. Make sure it's located in /home/runner/.config/kaggle. Or use the environment method. See setup instructions at https://github.com/Kaggle/kaggle-api/"
         }
       ]
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T15:23:09Z",
+      "message": "APEX v1 (reference 0.429 stack + env knobs)",
+      "events": [
+        {
+          "t": "2026-12-08T15:23:10Z",
+          "event": "push",
+          "rc": 2,
+          "out": "usage: kaggle [-h] [-v] [-W]\n              {competitions,c,datasets,d,kernels,k,models,m,files,f,config}\n              ...\nkaggle: error: unrecognized arguments: --accelerator NvidiaRtxPro6000"
+        }
+      ]
     }
   ]
 }
