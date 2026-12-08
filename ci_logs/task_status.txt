@@ -1,11 +1,7 @@
-<<<<<<< HEAD
-status https://www.kaggle.com/api/v1/kernels/status?userName=sonnguyen10&kernelSlug=gga-arena-submission -> None b'URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'
-status https://www.kaggle.com/api/i/kernels.KernelsApiService/GetKernelSessionStatus?userName=sonnguyen10&kernelSlug=gga-arena-submission -> None b'URLError: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>'
-output -> None
-submissions -> None
-=======
-== arena task: status {'what': 'status'}
+== arena task: status {'what': 'all'}
 rc=0
 
-kernel status -> 200 b'{"status":"running","failureMessage":"","hasFailureMessage":false}'
->>>>>>> 685fdb157ea538ef308b766d7ff0045e6a4d0a60
+kernel status -> 200 b'{"status":"complete","failureMessage":"","hasFailureMessage":false}'
+kernel output -> 429 bytes=40
+log parse: JSONDecodeError Expecting value: line 1 column 1 (char 0) b'{"code":429,"message":"TooManyRequests"}'
+submissions -> 429 b'{"code":429,"message":"TooManyRequests"}'
