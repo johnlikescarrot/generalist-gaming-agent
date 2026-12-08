@@ -124,14 +124,14 @@ def markdown_report(root: Path, report: dict[str, Any]) -> str:
         "",
         f"Collected: {ranking.get('collected_at_utc', 'unknown')}  ",
         f"Requested entries: {ranking.get('requested_entries', 0)}; returned: {ranking.get('entries_returned', 0)}  ",
-        "Rank order: Kaggle kernel-list API `scoreDescending`. Numeric scores are not present in the CLI response, so this report does not infer or fabricate them.",
+        "Rank order: Kaggle kernel-list API `scoreDescending`; public numeric score/version is best-effort page metadata and may be unavailable.",
         "",
         "> Safety: notebooks and scripts are inspected as text/AST only; none of the downloaded code is executed.",
         "",
         "## Ranked entries",
         "",
-        "| Rank | Entry | Author | Source | Outputs | Logs | Imports |",
-        "|---:|---|---|:---:|:---:|:---:|---|",
+        "| Rank | Public score | Entry | Author | Source | Outputs | Logs | Imports |",
+        "|---:|---:|---|---|:---:|:---:|:---:|---|",
     ]
     for entry in report["entries"]:
         title = str(entry.get("title") or entry.get("ref") or "(untitled)").replace("|", "\\|")
@@ -141,7 +141,9 @@ def markdown_report(root: Path, report: dict[str, Any]) -> str:
         output = "ok" if entry.get("output_download_ok") else "unavailable"
         logs = "ok" if entry.get("logs_download_ok") else "unavailable"
         imports = ", ".join(entry.get("imports", {}).keys()) or "—"
-        lines.append(f"| {entry.get('rank', '')} | [{title}]({url}) | {entry.get('author') or '—'} | {source} | {output} | {logs} | {imports} |")
+        score = entry.get("numeric_score")
+        score_text = f"{score:.3f}" if isinstance(score, (int, float)) else "—"
+        lines.append(f"| {entry.get('rank', '')} | {score_text} | [{title}]({url}) | {entry.get('author') or '—'} | {source} | {output} | {logs} | {imports} |")
     lines += ["", "## Aggregate static signals", ""]
     aggregate = Counter()
     for entry in report["entries"]:

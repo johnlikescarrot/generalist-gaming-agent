@@ -93,6 +93,37 @@ def parse_kernel_list(text: str) -> list[dict[str, Any]]:
     return rows
 
 
+def enrich_public_score(row: dict[str, Any]) -> dict[str, Any]:
+    """Best-effort scrape of the public notebook page for score/version metadata."""
+    parts = row["ref"].split("/")
+    base_ref = "/".join(parts[:2])
+    details: dict[str, Any]
+    try:
+        scripts_path = str(Path(__file__).resolve().parents[1] / "scripts")
+        if scripts_path not in sys.path:
+            sys.path.insert(0, scripts_path)
+        from kaggle_utils import fetch_public_score
+
+        details = fetch_public_score(base_ref)
+    except Exception as exc:
+        details = {"score": None, "best_version": None, "error": str(exc)}
+
+    score = details.get("score")
+    try:
+        row["numeric_score"] = float(score) if score is not None else None
+    except (TypeError, ValueError):
+        row["numeric_score"] = None
+    best_version = details.get("best_version")
+    try:
+        best_version = int(best_version) if best_version is not None else None
+    except (TypeError, ValueError):
+        best_version = None
+    row["best_version"] = best_version
+    row["score_details"] = details
+    row["download_ref"] = f"{base_ref}/{best_version}" if best_version and len(parts) == 2 else row["ref"]
+    return row
+
+
 _LAST_KAGGLE_CALL = 0.0
 _RATE_LIMIT_DELAYS = (60, 120, 240, 300)
 
@@ -255,6 +286,57 @@ def download_external_source(
     return status
 
 
+def download_kernel_outputs(
+    ref: str,
+    output_dir: Path,
+    log_dir: Path,
+    env: dict[str, str],
+    token: str,
+) -> dict[str, Any]:
+    """Download every output page using the CLI's opaque page tokens."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    log_dir.mkdir(parents=True, exist_ok=True)
+    page_token: str | None = None
+    seen_tokens: set[str] = set()
+    page_results: list[dict[str, Any]] = []
+    for page in range(1, 101):
+        args = [
+            "kernels", "output", ref, "--path", str(output_dir), "--force", "--quiet", "--page-size", "200",
+        ]
+        if page_token:
+            args.extend(["--page-token", page_token])
+        result = run_kaggle(args, env=env, token=token)
+        page_status = save_command_result(log_dir, f"output-page-{page:03d}", result, token)
+        page_results.append(page_status)
+        if not page_status["ok"]:
+            break
+        output = f"{result.stdout}\n{result.stderr}"
+        match = re.search(r"next page token:\s*(\S+)", output, flags=re.IGNORECASE)
+        next_token = match.group(1) if match else None
+        if not next_token:
+            break
+        if next_token in seen_tokens:
+            page_results[-1]["ok"] = False
+            page_results[-1]["error"] = "Kaggle repeated an output page token"
+            break
+        seen_tokens.add(next_token)
+        page_token = next_token
+    else:
+        page_results[-1]["ok"] = False
+        page_results[-1]["error"] = "output pagination exceeded 100 pages"
+
+    status = {
+        "ref": ref,
+        "pages": len(page_results),
+        "files": sum(1 for path in output_dir.rglob("*") if path.is_file()),
+        "ok": bool(page_results) and all(page.get("ok") for page in page_results),
+        "rate_limit_retries": sum(page.get("rate_limit_retries", 0) for page in page_results),
+        "page_results": page_results,
+    }
+    (log_dir / "output-download-status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
+    return status
+
+
 def download_kernel_dependency(
     ref: str,
     root: Path,
@@ -267,9 +349,7 @@ def download_kernel_dependency(
     pull = run_kaggle(["kernels", "pull", ref, "--path", str(source_dir), "--metadata"], env=env, token=token)
     pull_status = save_command_result(directory, "pull", pull, token)
     output_dir = directory / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output = run_kaggle(["kernels", "output", ref, "--path", str(output_dir), "--force", "--quiet"], env=env, token=token)
-    output_status = save_command_result(directory, "output-download", output, token)
+    output_status = download_kernel_outputs(ref, output_dir, directory / "output-download-logs", env, token)
     logs = run_kaggle(["kernels", "logs", ref], env=env, token=token)
     (directory / "kernel-run.log").write_text(redact(logs.stdout, token), encoding="utf-8")
     (directory / "kernel-run.stderr.txt").write_text(redact(logs.stderr, token), encoding="utf-8")
@@ -307,7 +387,7 @@ def collect(output: Path, *, limit: int = TOP_N) -> int:
     entries_dir.mkdir(parents=True, exist_ok=True)
 
     command = [
-        "kernels", "list", "--competition", COMPETITION,
+        "kernels", "list", "--competition", COMPETITION, "--kernel-type", "notebook",
         "--sort-by", "scoreDescending", "--page-size", str(limit), "--format", "json",
     ]
     listing = run_kaggle(command, env=env, token=token)
@@ -334,11 +414,16 @@ def collect(output: Path, *, limit: int = TOP_N) -> int:
         if len(ranked) >= limit:
             break
 
+    for position, row in enumerate(ranked):
+        enrich_public_score(row)
+        if position + 1 < len(ranked):
+            time.sleep(1)
+
     ranking = {
         "competition": COMPETITION,
         "collected_at_utc": utc_now(),
         "sort": "scoreDescending",
-        "rank_basis": "Kaggle kernels list API ordering; the current CLI response does not expose numeric score values",
+        "rank_basis": "Kaggle kernels list API ordering, with best-effort numeric score/version enrichment from each public code page",
         "requested_entries": limit,
         "entries_returned": len(ranked),
         "entries": [],
@@ -360,16 +445,16 @@ def collect(output: Path, *, limit: int = TOP_N) -> int:
         source_dir.mkdir(parents=True, exist_ok=True)
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        pull = run_kaggle(["kernels", "pull", ref, "--path", str(source_dir), "--metadata"], env=env, token=token)
+        download_ref = row.get("download_ref") or ref
+        pull = run_kaggle(["kernels", "pull", download_ref, "--path", str(source_dir), "--metadata"], env=env, token=token)
         pull_status = save_command_result(entry_dir, "source-download", pull, token)
         if not pull_status["ok"]:
             issues.append(f"source download failed for rank {position}: {ref}")
 
-        output_result = run_kaggle(
-            ["kernels", "output", ref, "--path", str(output_dir), "--force", "--quiet"], env=env, token=token
+        output_status = download_kernel_outputs(
+            download_ref, output_dir, entry_dir / "output-download-logs", env, token
         )
-        output_status = save_command_result(entry_dir, "output-download", output_result, token)
-        logs_result = run_kaggle(["kernels", "logs", ref], env=env, token=token)
+        logs_result = run_kaggle(["kernels", "logs", download_ref], env=env, token=token)
         (entry_dir / "kernel-run.log").write_text(redact(logs_result.stdout, token), encoding="utf-8")
         (entry_dir / "kernel-run.stderr.txt").write_text(redact(logs_result.stderr, token), encoding="utf-8")
         if logs_result.returncode != 0:
@@ -380,17 +465,22 @@ def collect(output: Path, *, limit: int = TOP_N) -> int:
         results.append({
             "rank": position,
             "ref": ref,
+            "download_ref": download_ref,
             "title": row.get("title"),
             "author": row.get("author"),
             "lastRunTime": row.get("lastRunTime"),
             "totalVotes": row.get("totalVotes"),
-            "numeric_score": None,
+            "numeric_score": row.get("numeric_score"),
+            "best_version": row.get("best_version"),
+            "score_details": row.get("score_details"),
             "directory": str(entry_dir.relative_to(output)),
             "source_download": pull_status,
             "output_download": output_status,
             "logs_download": {"ok": logs_result.returncode == 0, "returncode": logs_result.returncode},
         })
-        print(f"[{position:02d}/{len(ranked):02d}] {ref}: source={'ok' if pull_status['ok'] else 'FAILED'}")
+        score = row.get("numeric_score")
+        score_label = f" score={score:.3f}" if isinstance(score, (int, float)) else " score=unknown"
+        print(f"[{position:02d}/{len(ranked):02d}] {ref}:{score_label} source={'ok' if pull_status['ok'] else 'FAILED'}")
 
     # Download competition data once, then every direct input source listed in
     # each retrieved kernel's metadata. Archives are kept intact for auditability.
@@ -481,7 +571,7 @@ def collect(output: Path, *, limit: int = TOP_N) -> int:
         "all_requested_downloads_succeeded": not issues and not optional_failures and len(results) == limit,
         "optional_or_missing_outputs_and_logs": optional_failures,
         "notes": [
-            "Rank reflects Kaggle's scoreDescending API order; numeric scores are not exposed by the Kaggle CLI response.",
+            "Rank reflects Kaggle's scoreDescending API order; numeric public score and best version are enriched from each notebook page when available.",
             "Notebook code was downloaded but never executed.",
             "Kaggle input archives and notebook outputs are stored under inputs/ and entries/.",
             "The browser URL's excludeNonAccessedDatasources filter has no equivalent option in the current Kaggle CLI; inaccessible inputs are recorded as download failures.",

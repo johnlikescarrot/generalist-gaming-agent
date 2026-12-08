@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: kaggle-top-entry-collection
+  cancel-in-progress: false
+
 jobs:
   collect:
     name: Download and inventory the top ten entries

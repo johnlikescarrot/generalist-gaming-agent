@@ -2,6 +2,7 @@ import importlib.util
 import json
 import subprocess
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -33,6 +34,16 @@ class CollectionHelpersTest(unittest.TestCase):
         rows = collector.parse_kernel_list(text)
         self.assertEqual(rows[0]["ref"], "a/b")
 
+    def test_score_enrichment_pins_best_public_version(self):
+        fake = types.SimpleNamespace(
+            fetch_public_score=lambda ref: {"score": 0.429, "best_version": 7, "source": ref}
+        )
+        with patch.dict("sys.modules", {"kaggle_utils": fake}):
+            row = collector.enrich_public_score({"ref": "owner/entry"})
+        self.assertEqual(row["numeric_score"], 0.429)
+        self.assertEqual(row["best_version"], 7)
+        self.assertEqual(row["download_ref"], "owner/entry/7")
+
     def test_cli_retries_429_with_capped_backoff(self):
         collector._LAST_KAGGLE_CALL = 0.0
         limited = subprocess.CompletedProcess(["kaggle"], 1, stdout="", stderr="429 Too Many Requests")
@@ -48,6 +59,27 @@ class CollectionHelpersTest(unittest.TestCase):
         sleep.assert_called_once_with(60)
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.rate_limit_retries, 1)
+
+    def test_output_download_follows_page_tokens(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            calls = []
+
+            def fake_run(args, *, env, token, cwd=None):
+                calls.append(args)
+                if len(calls) == 1:
+                    return subprocess.CompletedProcess(args, 0, stdout="Next page token: p2\n", stderr="")
+                (root / "outputs" / "second.csv").write_text("x\n", encoding="utf-8")
+                return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+            with patch.object(collector, "run_kaggle", side_effect=fake_run):
+                status = collector.download_kernel_outputs(
+                    "owner/kernel", root / "outputs", root / "logs", {}, "secret"
+                )
+        self.assertTrue(status["ok"])
+        self.assertEqual(status["pages"], 2)
+        self.assertEqual(status["files"], 1)
+        self.assertIn(["--page-token", "p2"], [calls[1][i:i + 2] for i in range(len(calls[1]) - 1)])
 
     def test_reject_path_traversal(self):
         with self.assertRaises(ValueError):
