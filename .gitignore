@@ -1,0 +1,6 @@
+# large downloaded artifacts stay out of git (available as workflow artifacts)
+research/entries/*/output/
+research/entries/*/source/*.ipynb
+__pycache__/
+*.pyc
+.venv/
