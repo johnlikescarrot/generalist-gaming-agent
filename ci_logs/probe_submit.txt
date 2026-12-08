@@ -11,13 +11,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="pXYt52MqQXP6QOdkgkb5fQ==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796764676250;
-    window["pageRequestEndTime"] = 1796764676260;
+  <script nonce="V5i5dT21nOjtRPX0fOy03g==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764803076;
+    window["pageRequestEndTime"] = 1796764803088;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="pXYt52MqQXP6QOdkgkb5fQ==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="pXYt52MqQXP6QOdkgkb5fQ==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="V5i5dT21nOjtRPX0fOy03g==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="V5i5dT21nOjtRPX0fOy03g==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -43,15 +43,15 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="74iStzAIHS4oddh3HEOiAg==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796764676721;
-    window["pageRequestEndTime"] = 1796764676732;
+  <script nonce="f&#x2B;gtvtuEb9dJQRqLSjnCsg==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764803400;
+    window["pageRequestEndTime"] = 1796764803411;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="74iStzAIHS4oddh3HEOiAg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="74iStzAIHS4oddh3HEOiAg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="f&#x2B;gtvtuEb9dJQRqLSjnCsg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="f&#x2B;gtvtuEb9dJQRqLSjnCsg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
-  <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" 
+  <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dy
 === try CreateCodeSubmission (form) ===
 404 
 
@@ -65,13 +65,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="1XTFC38OxnqUVFhPH55Atg==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796764676849;
-    window["pageRequestEndTime"] = 1796764676855;
+  <script nonce="WFfzYjkf0tE&#x2B;0aRCmzkuJQ==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764803495;
+    window["pageRequestEndTime"] = 1796764803505;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="1XTFC38OxnqUVFhPH55Atg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="1XTFC38OxnqUVFhPH55Atg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="WFfzYjkf0tE&#x2B;0aRCmzkuJQ==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="WFfzYjkf0tE&#x2B;0aRCmzkuJQ==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -88,7 +88,7 @@
     rel="stylesheet" media="print" id="async-google-font-1" />
   <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:FILL,wght@0..1,200..700&display=block"
     rel="stylesheet" media="print" id="async-google-font-2" />
-  <script nonce="1XTFC38OxnqUVFhPH55Atg==" type="text/javascript">
+  <script nonce="WFfzYjkf0tE&#x2B;0aRCmzkuJQ==" type="text/javascript">
     const styleSheetIds = ["async-google-font-1", "async-google-font-2"];
     styleSheetIds.forEach(function (id) {
       document.getElementById(id).addEventListener("load", function() {
@@ -97,7 +97,7 @@
     });
   </script>
 
-    <script nonce="1XTFC38OxnqUVFhP
+    <script non
 === try newest-style endpoint ===
 400 {"code":400,"message":"Invalid field \u0027kernelRef\u0027"}
 === submissions list ===
@@ -184,3 +184,14 @@ usage: kaggle kernels [-h]
 kaggle kernels: error: argument command: invalid choice: 'history' (choose from 'list', 'files', 'get', 'init', 'push', 'pull', 'output', 'status', 'logs', 'update', 'delete', 'topics')
 === kernels status ===
 sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
+=== python client submit ===
+authenticated; submitting sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns v2
+competition_submit_code failed (1): KaggleApi.competition_submit_code() got an unexpected keyword argument 'kernel_ref'
+competitions_submissions_submit: not exposed by this client version
+
+existing submissions:
+  59556479 2026-12-08 16:35:18.197000 SubmissionStatus.PENDING  s10 v2: opener/restart guard + proven 0.429 stack
+  59555397 2026-12-08 16:11:14.737000 SubmissionStatus.PENDING  probe: can we submit a public kernel
+
+ALL ERRORS:
+KaggleApi.competition_submit_code() got an unexpected keyword argument 'kernel_ref'
