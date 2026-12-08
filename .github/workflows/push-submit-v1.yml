@@ -48,6 +48,16 @@ on:
         required: false
         default: "45"
         type: string
+      force_run:
+        description: "Skip reuse; push a new version WITH run (submit requires a completed run)"
+        required: false
+        default: false
+        type: boolean
+      allow_no_run_fallback:
+        description: "Allow --no-run fallback if GPU sessions exhausted"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -72,6 +82,8 @@ jobs:
           if [ -n "${{ inputs.username }}" ]; then ARGS="$ARGS --username '${{ inputs.username }}'"; fi
           if [ -n "${{ inputs.metadata_from }}" ]; then ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"; fi
           if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; else ARGS="$ARGS --no-submit"; fi
+          if [ "${{ inputs.force_run }}" = "true" ]; then ARGS="$ARGS --force-run"; fi
+          if [ "${{ inputs.allow_no_run_fallback }}" = "true" ]; then ARGS="$ARGS --allow-no-run-fallback"; fi
           eval "python scripts/push_and_submit.py $ARGS"
       - uses: actions/upload-artifact@v4
         if: always()
