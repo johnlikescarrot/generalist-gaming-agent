@@ -157,12 +157,14 @@ BUSY_MARKERS = ("maximum batch gpu session", "maximum batch", "session count", "
                 "quota", "429 too many", "internal server error", "504", "service unavailable")
 
 
-def push(variant: str, attempts: int = 4, wait_s: int = 240) -> int:
+def push(variant: str, attempts: int | None = None, wait_s: int | None = None) -> int:
     """Push the kernel; retry while the account's GPU session quota is full.
 
     Kaggle allows 2 concurrent GPU sessions per account (and the same account is
     used by other work), so a push can be refused until a session frees up.
     """
+    attempts = attempts or int(os.environ.get("GGA_PUSH_ATTEMPTS", "10"))
+    wait_s = wait_s or int(os.environ.get("GGA_PUSH_WAIT_S", "600"))
     dest = prepare(variant)
     for attempt in range(1, attempts + 1):
         cp = sh(["kaggle", "kernels", "push", "-p", str(dest)], check=False)

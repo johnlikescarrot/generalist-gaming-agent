@@ -28,10 +28,12 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 500
+    timeout-minutes: 720
     env:
       KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
       KAGGLE_OWNER: sonnguyen10
+      GGA_PUSH_ATTEMPTS: '16'
+      GGA_PUSH_WAIT_S: '600'
     steps:
       - uses: actions/checkout@v4
         with:
