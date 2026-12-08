@@ -1,9 +1,33 @@
 prepared /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/v1 (291203 chars, 34 cells)
 Kernel push error: Maximum batch GPU session count of 2 reached.
-[push] attempt 1 busy=True; sleeping 240s
+[push] attempt 1 busy=True; sleeping 600s
 Kernel push error: Maximum batch GPU session count of 2 reached.
-[push] attempt 2 busy=True; sleeping 240s
+[push] attempt 2 busy=True; sleeping 600s
 Kernel push error: Maximum batch GPU session count of 2 reached.
-[push] attempt 3 busy=True; sleeping 240s
+[push] attempt 3 busy=True; sleeping 600s
 Kernel push error: Maximum batch GPU session count of 2 reached.
-kernels push failed after 4 attempts (busy=True)
+[push] attempt 4 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 5 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 6 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 7 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 8 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 9 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 10 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 11 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 12 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 13 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 14 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+[push] attempt 15 busy=True; sleeping 600s
+Kernel push error: Maximum batch GPU session count of 2 reached.
+kernels push failed after 16 attempts (busy=True)
