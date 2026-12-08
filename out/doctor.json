@@ -1,0 +1,11 @@
+{
+  "env": {
+    "KAGGLE_API_TOKEN": true,
+    "GH_PAT": false,
+    "HF_TOKEN": false
+  },
+  "username": "sonnguyen10",
+  "limits": "{\"numToday\": 0, \"numTotal\": 0, \"numAllowedNow\": 5, \"limitedByTotal\": false}",
+  "n_submissions": 0,
+  "submissions": []
+}
