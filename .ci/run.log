@@ -1,41 +1,17 @@
-== task at 2026-12-08T15:48:08Z ==
-SPEC {"task": "models", "seq": 1}
-running task: models
-LiquidAI/LFM2.5-VL-1.6B 0
-  [429] backoff 5s (attempt 0)
-  [429] backoff 10s (attempt 1)
-  [429] backoff 20s (attempt 2)
-  [429] backoff 40s (attempt 3)
-lfm2.5-vl 1
-lfm2-vl 1
-  [429] backoff 5s (attempt 0)
-  [429] backoff 10s (attempt 1)
-  [429] backoff 20s (attempt 2)
-  [429] backoff 40s (attempt 3)
-Qwen3-VL-4B 12
-Qwen3-VL-2B 5
-qwen3-vl-4b-instruct 12
-Qwen2.5-VL-3B 8
-Qwen2.5-VL-7B 12
-gemma-3-4b-it 12
-  [429] backoff 5s (attempt 0)
-  [429] backoff 10s (attempt 1)
-  [429] backoff 20s (attempt 2)
-  [429] backoff 40s (attempt 3)
-Gemma-3-4b 12
-SmolVLM 6
-InternVL3-2B 0
-MiniCPM-V 5
-  [429] backoff 5s (attempt 0)
-moondream2 1
-  [429] backoff 5s (attempt 0)
-  [429] backoff 10s (attempt 1)
-Qwen3-VL-8B-Instruct 6
-qwen3-vl 12
-  [429] backoff 5s (attempt 0)
-  [429] backoff 10s (attempt 1)
-GGUF Qwen2.5-VL 5
-== task finished rc=0 at 2026-12-08T15:52:32Z ==
+== task at 2026-12-08T16:11:54Z ==
+SPEC {"task": "modelinfo", "seq": 2}
+running task: modelinfo
+== qwen-lm/qwen-3-vl: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== qwen-lm/qwen2.5-vl: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== google/gemma-3: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== google/gemma-4: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== keras/qwen3-vl: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== cohereforai/aya-vision: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== romanromenskyi/lfm2-5-vl-3b-ipsupport: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== aishikai/qwen3-vl-4b-instruct-unsloth-bnb-4bit: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== dangkhoa2016/qwen-qwen3-vl-4b-instruct: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== professorice/qwen3-vl-4b-instruct: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
+== task finished rc=0 at 2026-12-08T16:11:55Z ==
 3.7M	entries
-208K	reports
+212K	reports
 872K	competition_data
