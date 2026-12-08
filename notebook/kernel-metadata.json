@@ -13,5 +13,7 @@
   "competition_sources": [
     "generalist-gaming-agent"
   ],
-  "model_sources": []
+  "model_sources": [
+    "qwen-lm/qwen-3-vl/Transformers/4b-instruct/1"
+  ]
 }

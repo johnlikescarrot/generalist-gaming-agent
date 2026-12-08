@@ -53,7 +53,8 @@ def main() -> int:
         "dataset_sources": json.loads(os.environ.get("DATASET_SOURCES", "[]")),
         "kernel_sources": json.loads(os.environ.get("KERNEL_SOURCES", "[]")),
         "competition_sources": ["generalist-gaming-agent"],
-        "model_sources": json.loads(os.environ.get("MODEL_SOURCES", "[]")),
+        "model_sources": json.loads(os.environ.get(
+            "MODEL_SOURCES", '["qwen-lm/qwen-3-vl/Transformers/4b-instruct/1"]')),
     }
     (NB / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
     # also emit a real .ipynb (one code cell per cell file) for the Kaggle UI

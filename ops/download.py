@@ -247,4 +247,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if os.environ.get("REFRESH") == "1":
+        st0 = load_state()
+        st0["kernels"] = []
+        save_state(st0)
     sys.exit(main())

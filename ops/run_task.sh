@@ -20,6 +20,16 @@ pathlib.Path(".ci/task.sh").write_text(spec["task"])
 print("SPEC", json.dumps(spec))
 PY
 TASK=$(cat .ci/task.sh)
+# pass simple scalar fields of the task spec through as env vars (SUBMIT, etc.)
+python3 - <<'PY2'
+import json, os, pathlib, re
+spec = json.loads(pathlib.Path(".ci/task.json").read_text() or "{}")
+with open(".ci/env.sh", "w") as f:
+    for k, v in spec.items():
+        if re.fullmatch(r"[A-Z][A-Z0-9_]{1,30}", k) and isinstance(v, (str, int, float, bool)):
+            f.write(f'export {k}="{v}"\n')
+PY2
+[ -f .ci/env.sh ] && . .ci/env.sh
 echo "running task: $TASK"
 case "$TASK" in
   download) python3 ops/download.py ;;
