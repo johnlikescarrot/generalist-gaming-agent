@@ -85,6 +85,29 @@ def main() -> int:
     print("=== submissions list ===", flush=True)
     code, body = backoff("GET", f"/competitions/submissions/list/{COMPETITION}")
     print(code, body[:2500], flush=True)
+
+    print("=== all public kernels for this competition (top scores + versions) ===", flush=True)
+    code, body = backoff("GET", "/kernels/list", params={"competition": COMPETITION,
+                                                         "sortBy": "scoreDescending",
+                                                         "pageSize": 40})
+    try:
+        items = json.loads(body)
+    except Exception:  # noqa: BLE001
+        items = []
+    for it in items if isinstance(items, list) else []:
+        ref = it.get("ref") or ""
+        ver = it.get("currentVersionNumber") or it.get("versionNumber")
+        total = it.get("totalVotes")
+        print(f"  {ref} votes={total} version={ver} last={it.get('lastRunTime')}", flush=True)
+    print("=== our kernels ===", flush=True)
+    code, body = backoff("GET", "/kernels/list", params={"user": user, "pageSize": 60})
+    try:
+        mine = json.loads(body)
+    except Exception:  # noqa: BLE001
+        mine = []
+    for it in mine if isinstance(mine, list) else []:
+        print(f"  {it.get('ref')} version={it.get('currentVersionNumber')} "
+              f"last={it.get('lastRunTime')} title={it.get('title')}", flush=True)
     return 0
 
 
