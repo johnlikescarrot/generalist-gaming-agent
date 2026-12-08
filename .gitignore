@@ -8,3 +8,5 @@ entries/**/output/*.mp4
 out/**/*.zip
 out/**/*.jsonl.gz
 entries/**/*.zip
+competition/_tmp/
+entries_top/**/outputs/*.mp4
