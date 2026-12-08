@@ -1,0 +1,32 @@
+name: s10 probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".ci/probe"
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          python3 -m pip install -q --upgrade requests urllib3 "kaggle>=1.7.4.5" six python-slugify
+          mkdir -p artifacts
+          set +e
+          python3 -u ops/cli_push.py sessions > artifacts/probe.log 2>&1
+          python3 -u ops/push.py subs >> artifacts/probe.log 2>&1
+          tail -c 6000 artifacts/probe.log
+      - name: commit
+        if: always()
+        run: |
+          git config user.name gga-bot
+          git config user.email gga-bot@users.noreply.github.com
+          git add -A artifacts && git commit -qm "ci: probe artifacts [skip ci]" || true
+          git pull -q --rebase --autostash origin "${{ github.ref_name }}" >/dev/null 2>&1 || true
+          git push -q origin "HEAD:${{ github.ref_name }}" || true
