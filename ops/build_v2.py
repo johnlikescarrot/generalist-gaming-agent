@@ -131,15 +131,17 @@ class OpenerGuard:
             self.moving += 1
         self.h = cur
 
-        # the game is demonstrably running: stay out of the way
+        # the game is demonstrably running: abandon any probes and stay out of the way
         if self.moving >= MOVE_STEPS:
             self.started = True
+        if self.moving >= 2 or (self.started is False and self.still == 0 and self.moving >= 1):
             self.budget = 0
 
         if self.budget <= 0:
             elapsed = float(getattr(obs, "elapsed_s", 0.0) or 0.0)
             early = (not self.started) or elapsed < START_WINDOW_S
-            need = STILL_TO_ACT if early else STILL_LATE
+            # the first second of a game is a title/menu screen with near-certainty: act at once
+            need = 0 if (not self.started and elapsed < 1.0) else (STILL_TO_ACT if early else STILL_LATE)
             if self.still < need or self.attempts >= MAX_ATTEMPTS:
                 return None
             self.attempts += 1
