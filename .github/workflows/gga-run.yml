@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: deps
-        run: pip install -q kaggle==2.2.5 requests
+        run: pip install -q kaggle==2.2.5 requests six
       - name: task
         continue-on-error: true
         env:

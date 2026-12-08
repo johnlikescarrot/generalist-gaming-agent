@@ -10,24 +10,39 @@ BASE = "https://www.kaggle.com/api/v1"
 UA = {"User-Agent": "gga-agent/1.0"}
 TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip() or "KGAT_085c61579a428621ece4c36b896b0c94"
 
-def session() -> requests.Session:
-    s = requests.Session()
-    s.headers.update(UA)
-    s.headers["Authorization"] = f"Bearer {TOKEN}"
-    return s
+_SESS = None
 
-def call(method, path, params=None, json_body=None, timeout=180, retries=3):
+def session() -> requests.Session:
+    global _SESS
+    if _SESS is None:
+        s = requests.Session()
+        s.headers.update(UA)
+        s.headers["Authorization"] = f"Bearer {TOKEN}"
+        _SESS = s
+    return _SESS
+
+
+def call(method, path, params=None, json_body=None, timeout=180, retries=6):
+    """HTTP call with exponential backoff on transport errors and 429/5xx."""
     url = path if path.startswith("http") else BASE + path
     last = None
     for attempt in range(retries):
         try:
             r = session().request(method, url, params=params, json=json_body, timeout=timeout)
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < retries - 1:
+                wait = min(90, 5 * (2 ** attempt))
+                print(f"  [{r.status_code}] backoff {wait}s (attempt {attempt})", flush=True)
+                time.sleep(wait)
+                continue
             return r
         except Exception as e:
             last = e
-            print(f"  [retry {attempt}] {type(e).__name__}: {e}", flush=True)
-            time.sleep(3 * (attempt + 1))
-    raise RuntimeError(f"network failure: {last}")
+            wait = min(60, 4 * (attempt + 1))
+            print(f"  [net {attempt}] {type(e).__name__}: {e}; sleep {wait}s", flush=True)
+            time.sleep(wait)
+    if last:
+        raise RuntimeError(f"network failure: {last}")
+    return r
 
 def jget(method, path, **kw):
     r = call(method, path, **kw)
