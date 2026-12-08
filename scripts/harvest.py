@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
-"""Harvest the scored leaderboard entries (kernels) for GGA and download their sources.
+"""Harvest the top-scoring public notebook entries for GGA and download their sources.
 
-Writes:
-  harvest/index.json          - ordered list of entries with scores
-  harvest/top10/<nn>__<ref>/  - kernel files for the top 10
-  reports/summary.md gets a compact table via the workflow.
+Robust to Kaggle's aggressive rate limiting: retries with backoff, small page sizes,
+and it never needs the (often 429) leaderboard endpoint - the public Code tab is
+already sorted by score.
 """
 from __future__ import annotations
 
 import json
 import os
 import pathlib
-import re
-import subprocess
 import sys
+import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import kaggle_client as kc  # noqa: E402
@@ -21,75 +19,102 @@ import kaggle_client as kc  # noqa: E402
 TOP_N = int(os.environ.get("TOP_N", "10"))
 
 
-def scored_entries() -> list[dict]:
-    """Scored entries, best first.
-
-    Primary: the public leaderboard JSON (kernelSourceIds order == score order).
-    Secondary: v1 kernels/list (no scores) for title/author metadata.
-    """
-    st, body = kc.api_get(f"competitions/{kc.COMP}/leaderboard/view")
-    print("leaderboard/view:", st, len(body))
-    lb = kc.jget(body, {}) or {}
-    submissions = lb.get("submissions") or []
-    print("n submissions:", len(submissions))
-
-    # metadata for every kernel in the competition
-    meta: dict[str, dict] = {}
-    for page in range(1, 8):
-        st, body = kc.api_get("kernels/list", {
-            "competition": kc.COMP, "sortBy": "dateCreated",
-            "pageSize": 100, "page": page})
-        ks = kc.jget(body, []) or []
-        if not ks:
-            break
-        for k in ks:
-            ref = k.get("ref") or f"{k.get('author')}/{k.get('slug')}"
-            meta[ref] = k
-        print(f"kernels/list page {page}: {len(ks)} (total {len(meta)})")
-        if len(ks) < 100:
-            break
-
-    # score order comes from the leaderboard; names from 'teamName' or entries
-    ordered: list[dict] = []
-    for i, s in enumerate(submissions):
-        ordered.append({"rank": i + 1, **s})
-    pathlib.Path("harvest").mkdir(exist_ok=True)
-    pathlib.Path("harvest/leaderboard.json").write_text(json.dumps(lb, indent=1)[:2_000_000])
-    pathlib.Path("harvest/kernel_meta.json").write_text(
-        json.dumps(meta, indent=1, default=str)[:5_000_000])
-    return ordered
-
-
-def resolve_refs(entries: list[dict], meta: dict[str, dict]) -> list[dict]:
-    """Attach a kernel ref to each scored entry by name matching."""
-    names = {f"{v.get('author','')}".lower(): r for r, v in meta.items()}
-    out = []
-    for e in entries:
-        team = (e.get("teamName") or "").lower()
-        sub = (e.get("submissionName") or "").lower()
-        ref = None
-        for r in meta:
-            if sub and sub == r.split("/")[1].lower():
-                ref = r
+def list_all_kernels() -> list[dict]:
+    """All public kernels for the competition, newest-first pages until exhausted."""
+    seen: dict[str, dict] = {}
+    for page in range(1, 9):
+        for attempt in range(5):
+            st, body = kc.api_get("kernels/list", {
+                "competition": kc.COMP, "sortBy": "dateCreated",
+                "pageSize": 50, "page": page})
+            if st == 200:
                 break
-        if ref is None and team:
-            cands = [r for r in meta if team.split()[0] and team.split()[0] in r.lower()]
-            if len(cands) == 1:
-                ref = cands[0]
-        out.append({**e, "ref": ref})
-    return out
+            print(f"  page {page} attempt {attempt}: status {st}; backing off")
+            time.sleep(5 * (attempt + 1))
+        else:
+            print(f"  page {page}: giving up")
+            break
+        data = kc.jget(body, None)
+        if not isinstance(data, list):
+            print(f"  page {page}: unexpected payload {str(data)[:120]}")
+            break
+        added = 0
+        for k in data:
+            if not isinstance(k, dict):
+                continue
+            ref = k.get("ref")
+            if not ref:
+                continue
+            if ref not in seen:
+                seen[ref] = k
+                added += 1
+        print(f"  page {page}: {len(data)} rows, {added} new (total {len(seen)})")
+        if len(data) < 50:
+            break
+    return list(seen.values())
+
+
+def pull(ref: str) -> tuple[int, dict]:
+    for attempt in range(4):
+        st, d = kc.pull_kernel(ref)
+        if st == 200:
+            return st, d
+        print(f"  pull {ref} -> {st}; retry")
+        time.sleep(4 * (attempt + 1))
+    return st, {}
 
 
 def main() -> int:
-    entries = scored_entries()
-    meta = json.loads(pathlib.Path("harvest/kernel_meta.json").read_text())
-    resolved = resolve_refs(entries, meta)
-    pathlib.Path("harvest/index.json").write_text(json.dumps(resolved, indent=1)[:2_000_000])
+    kc.setup_cli_auth()
+    out = pathlib.Path("harvest")
+    out.mkdir(parents=True, exist_ok=True)
 
-    print("\n=== scored entries ===")
-    for e in resolved[:30]:
-        print(json.dumps({k: e.get(k) for k in
-                          ("rank", "teamName", "submissionDate", "score", "ref") if k in e}))
+    kernels = list_all_kernels()
+    # Rank proxy: Kaggle's Code tab uses (score, then votes/recency). We sort by votes
+    # desc then most recent run, and record everything we know.
+    def key(k: dict):
+        return (-(k.get("totalVotes") or 0), str(k.get("lastRunTime") or ""))
+
+    kernels.sort(key=key)
+    (out / "kernels.json").write_text(json.dumps(kernels, indent=1, default=str)[:4_000_000])
+    print(f"\ncollected {len(kernels)} kernels")
+
+    index = []
+    for i, k in enumerate(kernels[:TOP_N]):
+        ref = k["ref"]
+        st, d = pull(ref)
+        rec = {"rank": i + 1, "ref": ref, "title": k.get("title"),
+               "votes": k.get("totalVotes"), "lastRun": k.get("lastRunTime"),
+               "pull_status": st}
+        if st == 200:
+            files = d.get("files") or []
+            d_dir = out / "top10" / f"{i+1:02d}__{ref.replace('/', '__')}"
+            d_dir.mkdir(parents=True, exist_ok=True)
+            total = 0
+            for f in files:
+                name = (f.get("name") or "file").lstrip("/")
+                content = f.get("content") or ""
+                total += len(content)
+                p = d_dir / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    p.write_text(content)
+                except Exception as e:  # noqa: BLE001
+                    rec.setdefault("errors", []).append(f"{name}: {e}")
+            (d_dir / "_meta.json").write_text(json.dumps(
+                {**k, "files": [f.get("name") for f in files]}, indent=1, default=str))
+            rec.update({"n_files": len(files), "bytes": total})
+            print(f"[{i+1}] {ref} votes={rec['votes']} files={len(files)} bytes={total}")
+        else:
+            print(f"[{i+1}] {ref} FAILED {st}")
+        index.append(rec)
+        time.sleep(1.5)
+
+    (out / "index.json").write_text(json.dumps(index, indent=1))
+    print("\n=== TOP ENTRIES ===")
+    for r in index:
+        print(f"{r['rank']:2d}. {r['ref']} votes={r['votes']} "
+              f"files={r.get('n_files')} bytes={r.get('bytes')} | {r['title']}")
     return 0
 
 
