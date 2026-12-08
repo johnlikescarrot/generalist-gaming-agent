@@ -60,6 +60,25 @@ def run(cmd, timeout=900, check=False):
     return p.returncode, (p.stdout or "") + (p.stderr or "")
 
 
+def run_retry(cmd, timeout=300, tries=3, wait=25):
+    """Run a CLI command with retries (Kaggle 429s are transient)."""
+    last = (1, "")
+    for i in range(tries):
+        try:
+            rc, out = run(cmd, timeout=timeout)
+        except subprocess.TimeoutExpired as e:
+            rc, out = 124, str(e)
+        if rc == 0:
+            return rc, out
+        last = (rc, out)
+        if i + 1 < tries:
+            log(f"retry {i + 1}/{tries - 1} in {wait}s: {' '.join(cmd)}")
+            import time as _t
+
+            _t.sleep(wait * (i + 1))
+    return last
+
+
 def api():
     from kaggle.api.kaggle_api_extended import KaggleApi
 
@@ -276,47 +295,48 @@ def mode_collect(args):
         dest.mkdir(parents=True, exist_ok=True)
         write_json(dest / "meta.json", row)
         st = {"ref": ref, "rank": i, "steps": {}}
-        try:
-            rc, txt = run(["kaggle", "kernels", "pull", ref, "-p", str(dest), "--metadata"],
-                          timeout=ns.per_entry_timeout)
-            if rc != 0 or not list(dest.glob("*.ipynb")):
-                rc, txt = run(["kaggle", "kernels", "pull", ref, "-p", str(dest)],
-                              timeout=ns.per_entry_timeout)
+        have_code = bool(list(dest.glob("*.ipynb")) or list(dest.glob("*.py")))
+
+        # 1) code (retry: pull is the flakiest call)
+        if not have_code:
+            rc, txt = run_retry(["kaggle", "kernels", "pull", ref, "-p", str(dest), "--metadata"],
+                                timeout=ns.per_entry_timeout, tries=3, wait=20)
+            if rc != 0 or not (list(dest.glob("*.ipynb")) or list(dest.glob("*.py"))):
+                rc, txt = run_retry(["kaggle", "kernels", "pull", ref, "-p", str(dest)],
+                                    timeout=ns.per_entry_timeout, tries=3, wait=20)
             st["steps"]["code_rc"] = rc
-            st["files"] = [f.name for f in dest.iterdir() if f.is_file()]
-        except subprocess.TimeoutExpired:
-            st["steps"]["code_rc"] = "timeout"
-        if ns.with_logs:
-            try:
-                rc, logs = run(["kaggle", "kernels", "logs", ref], timeout=ns.per_entry_timeout)
-                if logs.strip():
-                    (dest / "log.txt").write_text(logs)
-                st["steps"]["log_chars"] = len(logs)
-            except subprocess.TimeoutExpired:
-                st["steps"]["log_chars"] = "timeout"
+        else:
+            st["steps"]["code_rc"] = "already"
+        st["files"] = sorted(f.name for f in dest.iterdir() if f.is_file())
+
+        # 2) logs
+        if ns.with_logs and not (dest / "log.txt").exists():
+            rc, logs = run_retry(["kaggle", "kernels", "logs", ref],
+                                 timeout=ns.per_entry_timeout, tries=2, wait=15)
+            if logs.strip() and "failed" not in logs.lower()[:200]:
+                (dest / "log.txt").write_text(logs)
+            st["steps"]["log_chars"] = len(logs)
+
+        # 3) outputs (small files only)
         if ns.with_output:
             od = dest / "output"
-            try:
-                rc, _ = run(["kaggle", "kernels", "output", ref, "-p", str(od), "-q"],
-                            timeout=ns.per_entry_timeout)
-                got = []
-                if od.exists():
-                    for f in sorted(od.rglob("*")):
-                        if f.is_file():
-                            mb = f.stat().st_size / 1e6
-                            rel = str(f.relative_to(dest))
-                            if mb > 10:
-                                got.append({"file": rel, "mb": round(mb, 1), "pruned": True})
-                                f.unlink()
-                            else:
-                                got.append({"file": rel, "mb": round(mb, 3)})
-                st["steps"]["output_files"] = got
-            except subprocess.TimeoutExpired:
-                st["steps"]["output_files"] = "timeout"
+            rc, _ = run_retry(["kaggle", "kernels", "output", ref, "-p", str(od), "-q"],
+                              timeout=ns.per_entry_timeout, tries=2, wait=15)
+            got = []
+            if od.exists():
+                for f in sorted(od.rglob("*")):
+                    if f.is_file():
+                        mb = f.stat().st_size / 1e6
+                        rel = str(f.relative_to(dest))
+                        if mb > 10:
+                            got.append({"file": rel, "mb": round(mb, 1), "pruned": True})
+                            f.unlink()
+                        else:
+                            got.append({"file": rel, "mb": round(mb, 3)})
+            st["steps"]["output_files"] = got
         statuses.append(st)
         write_json(dest / "status.json", st)
-        statuses_all = statuses
-        write_json(OUT / "collect_status.json", statuses_all)
+        write_json(OUT / "collect_status.json", statuses)
     log("collect complete")
     return {"collected": len(rows[: ns.top_n])}
 
