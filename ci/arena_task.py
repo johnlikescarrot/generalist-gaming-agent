@@ -1,8 +1,9 @@
 """Run a task described by ci/trigger/task.json (push-triggered runner; no workflow_dispatch needed)."""
 import json, os, pathlib, subprocess, sys, time
 
-spec = json.loads(pathlib.Path("ci/trigger/task.json").read_text())
-task = spec["task"]
+trig = pathlib.Path("ci/trigger/task.json")
+spec = json.loads(trig.read_text()) if trig.exists() else {}
+task = os.environ.get("TASK_INPUT") or spec.get("task") or "status"
 args = spec.get("args") or {}
 for k, v in args.items():
     os.environ[k.upper()] = str(v)
