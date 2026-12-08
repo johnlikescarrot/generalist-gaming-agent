@@ -4,3 +4,8 @@ staged files: 6
  out/publish/push_gga-base-0429.json            | 10 ++--
  6 files changed, 114 insertions(+), 5 deletions(-)
 == publish start 16:51:17 ==
+staged files: 4
+ build/push_gga-base-0429/kernel-metadata.json |  2 +-
+ out/publish/push_gga-base-0429.json           |  8 +--
+ 4 files changed, 87 insertions(+), 5 deletions(-)
+== publish start 16:55:19 ==
