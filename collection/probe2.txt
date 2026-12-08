@@ -1,0 +1,55 @@
+### GET /competitions/list?search=generalist-gaming-agent
+status=429
+{"code":429,"message":"TooManyRequests"}
+
+### GET /competitions/list?competition=generalist-gaming-agent
+status=429
+{"code":429,"message":"TooManyRequests"}
+
+### GET /competitions/submissions/list/generalist-gaming-agent
+status=429
+{"code":429,"message":"TooManyRequests"}
+
+### GET /datasets/view/dfranzen/pennyroyal-v253
+status=429
+{"code":429,"message":"TooManyRequests"}
+
+### GET /datasets/list?search=pennyroyal
+status=429
+{"code":429,"message":"TooManyRequests"}
+
+### GET /models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround
+status=404
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce
+
+### GET /kernels/list?mine=true&page=1&page_size=10
+status=429
+{"code":429,"message":"TooManyRequests"}
+
+### GET /users/account
+status=404
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kaggle: Your Home for Data Science</title>
+  <meta charset="utf-8" />
+    <meta name="robots" content="index, follow" />
+  <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+  <meta name="theme-color" content="#008ABC" />
+  <script nonce
