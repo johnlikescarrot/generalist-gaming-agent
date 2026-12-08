@@ -6,8 +6,8 @@ data (harness/protocol + inventory). Writes top10/INDEX.md + index.json.
 
 Auth: env KAGGLE_API_TOKEN (KGAT_...) as Bearer, or KAGGLE_USERNAME/KAGGLE_KEY.
 """
-import argparse, csv, io, json, os, re, subprocess, sys, time, urllib.request, urllib.error, zipfile
-from pathlib import Path
+import argparse, csv, io, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.error, zipfile
+from pathlib import Path, PurePosixPath
 
 COMPETITION = "generalist-gaming-agent"
 COMP_ID = 165501
@@ -81,20 +81,51 @@ def kernel_ref(item):
     return f"{author}/{slug}"
 
 
+def safe_archive_path(root: Path, member: str):
+    """Resolve a ZIP member inside root; reject absolute paths and traversal."""
+    pure = PurePosixPath(member.replace("\\", "/"))
+    if pure.is_absolute() or not pure.parts or any(part in ("", ".", "..") for part in pure.parts):
+        return None
+    if ":" in pure.parts[0]:
+        return None
+    root_resolved = root.resolve()
+    target = (root_resolved / Path(*pure.parts)).resolve()
+    if target != root_resolved and root_resolved not in target.parents:
+        return None
+    return target
+
+
 def pull_kernel(ref, dest: Path):
     dest.mkdir(parents=True, exist_ok=True)
+    errors = []
     rc, out = run(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m"], timeout=300)
-    ipynbs = list(dest.glob("*.ipynb"))
+    if rc != 0:
+        errors.append(f"CLI pull rc={rc}: {out[-500:]}")
+    ipynbs = list(dest.rglob("*.ipynb"))
     if not ipynbs:
         # Direct API fallback: GET /kernels/pull/<ref> returns a zip
         try:
             raw = api_get(f"/kernels/pull/{ref}", timeout=180)
-            with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                z.extractall(dest)
-            ipynbs = list(dest.glob("*.ipynb"))
+            if raw[:1] == b"{":
+                errors.append(f"API pull JSON: {raw[:500]!r}")
+            else:
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    for member in z.infolist():
+                        target = safe_archive_path(dest, member.filename)
+                        if target is None:
+                            errors.append(f"Skipped unsafe archive path: {member.filename!r}")
+                            continue
+                        if member.is_dir():
+                            target.mkdir(parents=True, exist_ok=True)
+                            continue
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        with z.open(member) as source, target.open("wb") as output:
+                            shutil.copyfileobj(source, output)
+                ipynbs = list(dest.rglob("*.ipynb"))
         except Exception as e:
+            errors.append(f"API pull fallback failed: {e}")
             print(f"pull fallback failed for {ref}: {e}", file=sys.stderr)
-    return ipynbs
+    return ipynbs, errors
 
 
 def pull_output(ref, dest: Path):
@@ -104,6 +135,10 @@ def pull_output(ref, dest: Path):
         info["listed"] = api_json(f"/kernels/output/{ref}")
     except Exception as e:
         info["listed_error"] = str(e)
+    rc, out = run(["kaggle", "kernels", "files", ref], timeout=120)
+    if rc == 0 and out.strip():
+        (dest / "output_files_list.txt").write_text(out)
+        info["files_list_tail"] = out[-2000:]
     outdir = dest / "output"
     rc, out = run(["kaggle", "kernels", "output", ref, "-p", str(outdir)], timeout=300)
     if outdir.exists():
@@ -154,13 +189,17 @@ def extract_competition_text(root: Path):
                 continue
             if Path(zi.filename).suffix.lower() in TEXT_EXTS:
                 try:
+                    p = safe_archive_path(dest, zi.filename)
+                    if p is None:
+                        raise ValueError("unsafe archive path")
                     data = z.read(zi.filename)
-                    p = dest / zi.filename; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(data)
                     res["extracted"].append(zi.filename)
                 except Exception as e:
                     print(f"extract skip {zi.filename}: {e}", file=sys.stderr)
     res["inventory_csv"] = str(inv)
-    run(["rm", "-rf", str(tmp)], timeout=60)
+    shutil.rmtree(tmp, ignore_errors=True)
     return res
 
 
@@ -202,6 +241,13 @@ def main():
     if not (TOKEN or (USER and KEY)):
         raise SystemExit("Missing KAGGLE_API_TOKEN (or KAGGLE_USERNAME/KAGGLE_KEY) env var")
 
+    snapshot_scores = {}
+    snap = Path("research/notebooks.json")
+    if snap.exists():
+        try:
+            snapshot_scores = {e["ref"]: e.get("score") for e in json.loads(snap.read_text())}
+        except Exception:
+            pass
     items = list_kernels()
     (root / "kernels_list_raw.json").write_text(json.dumps(items, indent=2)[:2_000_000])
     seen, refs = set(), []
@@ -222,10 +268,11 @@ def main():
         print(f"\n=== #{rank} {ref} score={it.get('publicScore') or it.get('score')} votes={it.get('totalVotes')} ===")
         entry = {
             "rank": rank, "ref": ref, "title": it.get("title"), "author": it.get("author") or author,
-            "public_score": it.get("publicScore", it.get("score")), "total_votes": it.get("totalVotes"),
+            "public_score": it.get("publicScore", it.get("score")) or snapshot_scores.get(ref), "total_votes": it.get("totalVotes"),
             "last_run_time": it.get("lastRunTime"), "list_item": it, "dir": str(dest),
         }
-        ipynbs = pull_kernel(ref, dest)
+        ipynbs, pull_errors = pull_kernel(ref, dest)
+        entry["pull_errors"] = pull_errors
         entry["notebooks"] = [str(p) for p in ipynbs]
         meta_files = list(dest.glob("*metadata*.json"))
         if meta_files:

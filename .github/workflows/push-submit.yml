@@ -67,7 +67,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Kaggle CLI
-        run: python -m pip install --disable-pip-version-check "kaggle>=2.2.5,<3" requests
+        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six requests
       - name: Push notebook and optionally submit
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::Add a fresh KAGGLE_API_TOKEN repository Actions secret"; exit 1; fi
