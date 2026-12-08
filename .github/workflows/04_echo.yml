@@ -1,4 +1,4 @@
-name: "01 Echo channel test"
+name: "04 Echo channel test"
 on:
   workflow_dispatch:
 jobs:
