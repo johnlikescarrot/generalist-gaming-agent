@@ -78,7 +78,7 @@ def materialise(score: float, d: Path, best: dict) -> int:
 
     owner = owner_of(ref)
     km = {
-        "id": f"{owner}/gga-agent",
+        "id": f"{owner or 'sonnguyen10'}/gga-agent",
         "title": "GGA agent",
         "code_file": "gga_agent.ipynb",
         "language": "python",

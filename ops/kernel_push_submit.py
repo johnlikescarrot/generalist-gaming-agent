@@ -94,7 +94,7 @@ def push(nb_dir: Path) -> dict:
     meta = json.loads((nb_dir / "kernel-metadata.json").read_text())
     code = nb_dir / meta["code_file"]
     payload = {
-        "id": meta["id"],
+        "slug": meta["id"].split("/")[-1],
         "title": meta.get("title") or "GGA agent",
         "codeFile": code.name,
         "language": meta.get("language", "python"),
