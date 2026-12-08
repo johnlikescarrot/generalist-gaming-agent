@@ -80,8 +80,6 @@ def main():
     print("wrote", outp, "patches:", sorted(set(applied)))
 
 
-if __name__ == "__main__":
-    main()
 
 
 # ------------------------------------------------------- V34 fast-start/instant-replay guard
@@ -123,3 +121,7 @@ def patch_v34(src):
 
 
 PATCHES["v34"] = patch_v34
+
+
+if __name__ == "__main__":
+    main()
