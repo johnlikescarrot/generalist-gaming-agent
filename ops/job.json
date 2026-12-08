@@ -9,5 +9,5 @@
   "submit": true,
   "wait_min": 240,
   "timeout_s": 14400,
-  "n": 10
+  "n": 11
 }
