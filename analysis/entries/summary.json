@@ -1,0 +1,62 @@
+{
+  "01_ozertuu__gga-agent-0-429": {
+    "code_cells": 21,
+    "lines": 5586,
+    "added": 0,
+    "removed": 0
+  },
+  "02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode": {
+    "code_cells": 21,
+    "lines": 5404,
+    "added": 74,
+    "removed": 256
+  },
+  "03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin": {
+    "code_cells": 21,
+    "lines": 5404,
+    "added": 74,
+    "removed": 256
+  },
+  "04_dosjannazirbayev__notebook47bfca4f36": {
+    "code_cells": 22,
+    "lines": 6397,
+    "added": 1111,
+    "removed": 300
+  },
+  "05_flexonafft__qwen-you-have-10-minutes-gga": {
+    "code_cells": 22,
+    "lines": 5435,
+    "added": 568,
+    "removed": 719
+  },
+  "06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor": {
+    "code_cells": 21,
+    "lines": 5345,
+    "added": 74,
+    "removed": 315
+  },
+  "07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388": {
+    "code_cells": 21,
+    "lines": 5716,
+    "added": 142,
+    "removed": 12
+  },
+  "08_ozertuu__gga-sglang-cache-builder": {
+    "code_cells": 21,
+    "lines": 5741,
+    "added": 192,
+    "removed": 37
+  },
+  "09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach": {
+    "code_cells": 22,
+    "lines": 5527,
+    "added": 196,
+    "removed": 255
+  },
+  "10_dennis6886__gga-agent-qwen-actor-and-background-coach": {
+    "code_cells": 22,
+    "lines": 5604,
+    "added": 20,
+    "removed": 2
+  }
+}
