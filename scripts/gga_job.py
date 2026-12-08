@@ -49,7 +49,7 @@ def write_json(path: Path, obj) -> None:
 
 def run(cmd, timeout=900, check=False):
     log("+ " + " ".join(cmd))
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=timeout)
     tail = (p.stdout or "")[-3000:]
     if tail:
         print(tail)
@@ -453,31 +453,74 @@ def mode_research(args):
     return {}
 
 
+def _kernel_status(ref, timeout=120):
+    rc, out = run(["kaggle", "kernels", "status", ref], timeout=timeout)
+    return out
+
+
+def wait_for_kernel(ref, max_minutes=60, poll_s=60):
+    """Poll `kernels status` until the latest version finishes. Returns the final status text."""
+    import time as _t
+
+    deadline = _t.time() + max_minutes * 60
+    last = ""
+    while _t.time() < deadline:
+        txt = _kernel_status(ref)
+        low = txt.lower()
+        last = txt
+        log(f"status: {txt.strip()[-300:]}")
+        if any(k in low for k in ("complete", "success", "error", "fail", "cancel")):
+            return txt
+        _t.sleep(poll_s)
+    return last or "timeout"
+
+
 def mode_push(args):
-    """Push notebooks/<name>/ to Kaggle as a kernel; optionally submit a version."""
+    """Push notebooks/<name>/ to Kaggle, optionally wait and submit a version."""
     p = argparse.ArgumentParser()
     p.add_argument("--dir", required=True)
     p.add_argument("--submit", action="store_true")
-    p.add_argument("--message", default="gga agent")
+    p.add_argument("--wait", type=int, default=0, help="minutes to wait for the run to finish")
     p.add_argument("--version", default=None)
+    p.add_argument("--message", default="gga agent")
+    p.add_argument("--no-run", dest="run", action="store_false", default=True)
     ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
+
     d = ROOT / ns.dir
-    if not (d / "kernel-metadata.json").exists():
-        raise SystemExit(f"missing {d}/kernel-metadata.json")
-    rc, out = run(["kaggle", "kernels", "push", "-p", str(d)], timeout=1800)
-    ref = None
-    m = re.search(r"(?:kaggle\.com/code/)?([\w.-]+/[\w.-]+)", out)
-    if m:
-        ref = m.group(1)
-    result = {"dir": ns.dir, "push_rc": rc, "ref": ref, "submitted": None}
-    if ns.submit and rc == 0 and ref:
-        cmd = ["kaggle", "competitions", "submit", COMP, "-k", ref, "-m", ns.message]
+    meta_path = d / "kernel-metadata.json"
+    if not meta_path.exists():
+        raise SystemExit(f"missing {meta_path}")
+    meta = json.loads(meta_path.read_text())
+    ref = meta["id"]
+    cmd = ["kaggle", "kernels", "push", "-p", str(d)]
+    if not ns.run:
+        cmd.append("--no-run")
+    rc, out = run(cmd, timeout=1800)
+    result = {"dir": ns.dir, "ref": ref, "push_rc": rc, "push_tail": out[-1500:], "submitted": None}
+    if rc != 0:
+        write_json(OUT / "push_result.json", result)
+        return result
+
+    status = ""
+    if ns.wait:
+        status = wait_for_kernel(ref, max_minutes=ns.wait)
+        result["status"] = status[-1500:]
+        # keep the run log next to the notebook (small text, useful for debugging)
+        try:
+            rc2, logs = run(["kaggle", "kernels", "logs", ref], timeout=300)
+            (d / "run_log.txt").write_text(logs[:400000])
+            result["log_chars"] = len(logs)
+        except Exception as e:  # noqa: BLE001
+            result["log_error"] = str(e)
+
+    if ns.submit:
+        cmd2 = ["kaggle", "competitions", "submit", COMP, "-k", ref, "-m", ns.message]
         if ns.version:
-            cmd += ["-v", str(ns.version)]
-        rc2, out2 = run(cmd, timeout=3600)
-        result["submit_rc"] = rc2
-        result["submit_out"] = out2[-2000:]
-    write_json(OUT / f"push_{datetime.now(timezone.utc):%Y%m%dT%H%M%S}.json", result)
+            cmd2 += ["-v", str(ns.version)]
+        rc3, out3 = run(cmd2, timeout=3600)
+        result["submit_rc"] = rc3
+        result["submit_tail"] = out3[-2000:]
+    write_json(OUT / "push_result.json", result)
     return result
 
 
@@ -495,6 +538,50 @@ def mode_submit(args):
     return {"rc": rc}
 
 
+
+def mode_submissions(args):
+    """Poll our submissions; writes out/submissions.json + reports/submissions.md."""
+    p = argparse.ArgumentParser()
+    p.add_argument("--watch", type=int, default=0, help="minutes to poll for pending scores")
+    p.add_argument("--interval", type=int, default=180)
+    ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
+    import time as _t
+
+    deadline = _t.time() + ns.watch * 60
+    rows = []
+    while True:
+        a = api()
+        subs = a.competition_submissions(COMP) or []
+        rows = []
+        for s in subs:
+            rows.append({
+                "ref": str(getattr(s, "ref", "")),
+                "file": str(getattr(s, "file_name", "")),
+                "date": str(getattr(s, "date", "")),
+                "status": str(getattr(s, "status", "")),
+                "public": str(getattr(s, "public_score", "")),
+                "private": str(getattr(s, "private_score", "")),
+                "error": str(getattr(s, "error_description", ""))[:300],
+                "desc": str(getattr(s, "description", ""))[:160],
+            })
+        write_json(OUT / "submissions.json", rows)
+        pending = [r for r in rows if r["public"] in ("", "None", "nan")]
+        log(f"{len(rows)} submissions, {len(pending)} without a score yet")
+        if not pending or _t.time() > deadline or ns.watch == 0:
+            break
+        _t.sleep(ns.interval)
+    lines = ["# Submissions (newest first)", "", "| date | public | status | kernel/desc |", "|---|---|---|---|"]
+    for r in rows:
+        lines.append(f"| {r['date'][:19]} | {r['public']} | {r['status']} | {r['desc'] or r['file']} |")
+    (REPORTS / "submissions.md").write_text("\n".join(lines) + "\n")
+    try:
+        lim = a.competition_get_submission_limits(COMP)
+        write_json(OUT / "limits.json", str(lim))
+    except Exception:  # noqa: BLE001
+        pass
+    return {"n": len(rows)}
+
+
 MODES = {
     "doctor": mode_doctor,
     "research": mode_research,
@@ -503,6 +590,7 @@ MODES = {
     "analyze": mode_analyze,
     "push": mode_push,
     "submit": mode_submit,
+    "submissions": mode_submissions,
 }
 
 

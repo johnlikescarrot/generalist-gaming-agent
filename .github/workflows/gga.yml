@@ -32,7 +32,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 600
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
       GH_PAT: ${{ secrets.GH_PAT }}
@@ -98,7 +98,8 @@ jobs:
         run: |
           set -euo pipefail
           python -c "import os;print('kaggle token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
-          python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+          set -o pipefail
+          python scripts/gga_job.py --mode "$MODE" --args "$ARGS" 2>&1 | tee job.log || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
 
       - name: Upload artifacts
         if: always() && steps.req.outputs.skip != 'true'
@@ -123,11 +124,15 @@ jobs:
           set -euo pipefail
           git config user.name "gga-bot"
           git config user.email "gga-bot@users.noreply.github.com"
-          mkdir -p jobs/results
+          mkdir -p jobs/results logs
           printf '{"id":"%s","mode":"%s","run_id":"%s","status":"%s"}\n' \
             "$REQ_ID" "$MODE" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
-          git add -f out entries notebooks reports 2>/dev/null || true
-          git add -A jobs 2>/dev/null || true
+          # diagnostics: keep the job log in git as well (logs/ is small text)
+          cp -f "${GITHUB_WORKSPACE}/job.log" "logs/${REQ_ID}.log" 2>/dev/null || true
+          for d in out entries notebooks reports; do
+            if [ -d "$d" ]; then git add -f "$d" || echo "::warning::git add $d failed"; fi
+          done
+          git add -A jobs || true
           if [ -n "${REQ_FILE:-}" ] && [ -f "$REQ_FILE" ]; then git rm -q -f "$REQ_FILE"; fi
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -q -m "chore(gga): $MODE results [$REQ_ID]"
