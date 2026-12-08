@@ -431,6 +431,10 @@ def main(argv: list[str]) -> int:
         import subprocess
         return subprocess.run([sys.executable, str(ROOT / "scripts" / "running_kernels.py")],
                               cwd=ROOT).returncode
+    if cmd == "kops-cli2":
+        import subprocess
+        return subprocess.run([sys.executable, str(ROOT / "scripts" / "cli_submit.py")],
+                              cwd=ROOT).returncode
     if cmd == "kops-cli":
         import subprocess
         return subprocess.run([sys.executable, str(ROOT / "scripts" / "cli_probe.py")],
