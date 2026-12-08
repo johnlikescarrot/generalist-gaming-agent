@@ -100,7 +100,7 @@ jobs:
         # retries; a slow successful push still continues in the background.
         continue-on-error: true
         timeout-minutes: 20
-        run: python scripts/kaggle_publish.py push || true
+        run: python scripts/kaggle_publish.py push
 
       - name: Save push diagnostics before anything else
         if: always() && (inputs.mode == 'push' || inputs.mode == 'push-and-submit')

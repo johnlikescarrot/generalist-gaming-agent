@@ -107,6 +107,27 @@ def save_json(path: Path, data) -> None:
 
 
 # --------------------------------------------------------------------------- push
+def slugify(value: str) -> str:
+    """Kaggle's slug rule: lowercase, runs of non-alphanumerics -> one hyphen."""
+    slug = re.sub(r"[^a-z0-9]+", "-", (value or "").lower()).strip("-")
+    return slug
+
+
+def title_for_slug(slug: str) -> str:
+    return " ".join(part.capitalize() if part.islower() else part for part in slug.split("-"))
+
+
+def align_title(meta: dict, ref: str) -> dict:
+    """Make the title resolve to the kernel id, as Kaggle requires."""
+    slug = ref.split("/", 1)[1]
+    title = str(meta.get("title") or "")
+    if slugify(title) != slugify(slug):
+        fixed = title_for_slug(slugify(slug))
+        log(f"title {title!r} does not resolve to id {ref!r}; using {fixed!r}")
+        meta["title"] = fixed
+    return meta
+
+
 def default_metadata(ref: str, code_file: str, title: str, sidecar: str | None = None) -> dict:
     meta = {
         "id": ref,
