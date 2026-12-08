@@ -85,7 +85,7 @@ def list_kernels():
             last_err = e
             print(f"kernels/list {params} failed: {e}", file=sys.stderr)
     # CLI fallback
-    rc, out = run(["kaggle", "kernels", "list", "--competition", COMPETITION,
+    rc, out = run_retry(["kaggle", "kernels", "list", "--competition", COMPETITION,
                    "--sort-by", "scoreDescending", "--page-size", "30", "-v"], timeout=180)
     print("CLI kernels list raw (saved for inspection):\n", out[:8000])
     raise RuntimeError(f"Could not list kernels via API: {last_err}")
@@ -99,10 +99,26 @@ def kernel_ref(item):
     return f"{author}/{slug}"
 
 
+def run_retry(cmd, timeout=600, cwd=None, tries=5):
+    """Run a Kaggle CLI command, retrying with backoff on rate limits (429)."""
+    rc, out = 1, ""
+    for attempt in range(tries):
+        rc, out = run(cmd, timeout=timeout, cwd=cwd)
+        if rc == 0 or ("429" not in out and "rate limit" not in out.lower()):
+            return rc, out
+        wait = min(300, 30 * (2 ** attempt)) + random.uniform(0, 10)
+        print(f"CLI 429, retry {attempt + 1}/{tries} in {wait:.0f}s: {' '.join(cmd)}", flush=True)
+        time.sleep(wait)
+    return rc, out
+
+
 def pull_kernel(ref, dest: Path):
     dest.mkdir(parents=True, exist_ok=True)
     errors = []
-    rc, out = run(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m"], timeout=300)
+    # Skip re-pull if a notebook is already present (idempotent re-runs)
+    if list(dest.rglob("*.ipynb")):
+        return list(dest.rglob("*.ipynb")), errors
+    rc, out = run_retry(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m"], timeout=300)
     if rc != 0:
         errors.append(f"CLI pull rc={rc}: {out[-500:]}")
     ipynbs = list(dest.rglob("*.ipynb"))
@@ -129,12 +145,12 @@ def pull_output(ref, dest: Path):
         info["listed"] = api_json(f"/kernels/output/{ref}")
     except Exception as e:
         info["listed_error"] = str(e)
-    rc, out = run(["kaggle", "kernels", "files", ref], timeout=120)
+    rc, out = run_retry(["kaggle", "kernels", "files", ref], timeout=120)
     if rc == 0 and out.strip():
         (dest / "output_files_list.txt").write_text(out)
         info["files_list_tail"] = out[-2000:]
     outdir = dest / "output"
-    rc, out = run(["kaggle", "kernels", "output", ref, "-p", str(outdir)], timeout=300)
+    rc, out = run_retry(["kaggle", "kernels", "output", ref, "-p", str(outdir)], timeout=300)
     if outdir.exists():
         for f in sorted(outdir.rglob("*")):
             if f.is_file():
@@ -167,8 +183,12 @@ def pull_output(ref, dest: Path):
 def extract_competition_text(root: Path):
     """Download competition data in the runner, extract inventory + text files only."""
     res = {"inventory_csv": None, "extracted": [], "error": None}
+    if (root / "_competition_inventory.csv").exists() and (root / "_competition_data_text").exists():
+        res["inventory_csv"] = str(root / "_competition_inventory.csv")
+        res["extracted"] = ["(cached from previous run)"]
+        return res
     tmp = root / "_comp_tmp"; tmp.mkdir(parents=True, exist_ok=True)
-    rc, out = run(["kaggle", "competitions", "download", COMPETITION, "-p", str(tmp)], timeout=900)
+    rc, out = run_retry(["kaggle", "competitions", "download", COMPETITION, "-p", str(tmp)], timeout=900)
     zips = list(tmp.glob("*.zip"))
     if not zips:
         res["error"] = f"competition download produced no zip (rc={rc}): {out[-1000:]}"
