@@ -2,7 +2,17 @@
 """Report Kaggle GPU session quota and any running sessions (diagnostics)."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from scripts.kaggle_common import api, log, rest
+from scripts.kaggle_common import api, log as _log, rest
+
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research", "runs")
+os.makedirs(OUT, exist_ok=True)
+_P = open(os.path.join(OUT, "session_probe.txt"), "w", encoding="utf-8")
+
+
+def log(msg):
+    _log(msg)
+    _P.write(str(msg) + "\n")
+    _P.flush()
 
 k = api()
 try:
