@@ -1,40 +1,37 @@
 #!/usr/bin/env python3
-"""Self-contained Kaggle/GGA research harness.
+"""Self-contained Kaggle/GGA research harness (a65 session).
 
-Design constraints this file solves:
-  * The sandbox cannot reach Kaggle, and Actions logs are unreadable from the
-    sandbox. Everything we learn must be written into a file we commit.
-  * The repo is shared with parallel agents, so commits must be append-only
-    (new files only, never edits to files another process may own).
-  * Runs may be cancelled mid-way, so every chunk of work publishes its own
-    self-contained report immediately.
+Constraints this file solves
+----------------------------
+* The sandbox cannot reach Kaggle; Actions logs are unreadable from the sandbox.
+  Everything we learn is therefore echoed as workflow annotations, which ARE
+  readable through the public check-runs API.
+* The repo is shared with parallel agents: our shared Kaggle token hits 429s, so
+  every call retries with long, jittered backoff and the whole task is defensive.
 
-Usage:  python3 scripts/research.py <command> [args...]
-Commands:
-  list [N]              list competition kernels, write reports/rcpt_list.md
-  lb                    leaderboard json -> reports/rcpt_lb.md
-  pull <ref> [ref...]   download kernel sources -> harvest/... + report
-  out <ref>             kernel output files (logs) -> reports/rcpt_out.md
-  cfg <ref>             kernel metadata (gpu/internet/datasets) -> report
-  token                 token capability probe
-  push                  push our notebook candidate
-  submit [version]      submit a candidate version
-  subs                  my submissions + their scores
+Usage: python3 scripts/research.py <cmd> [args]
+  list [N]           competition kernels best-first
+  lb                 leaderboard view
+  pull <ref>...      download kernel sources
+  out <ref>          kernel output/log files
+  cfg <ref>          kernel metadata
+  token              token capability probe
+  push               push pipeline/notebook to Kaggle
+  submit [ver]       submit our notebook
+  subs               my submissions + scores
 """
 from __future__ import annotations
 
-import base64
 import datetime
-import io
 import json
 import os
 import pathlib
+import random
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import zipfile
 
 API = "https://www.kaggle.com/api/v1/"
 INTERNAL = "https://www.kaggle.com/api/i/"
@@ -44,7 +41,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPORTS = ROOT / "reports"
 
 
-# --------------------------------------------------------------------- helpers
+# --------------------------------------------------------------------- plumbing
 def tok() -> str:
     t = os.environ.get("KAGGLE_API_TOKEN", "")
     if not t:
@@ -54,42 +51,41 @@ def tok() -> str:
 
 def headers() -> dict:
     return {"Authorization": f"Bearer {tok()}", "User-Agent": "kaggle-api/1.7.4",
-            "Content-Type": "application/json"}
+            "Content-Type": "application/json", "Accept": "application/json"}
 
 
 def req(url: str, data: bytes | None = None, method: str | None = None,
-        retries: int = 3) -> tuple[int, bytes]:
+        retries: int = 8) -> tuple[int, bytes]:
+    """Request with jittered exponential backoff tuned for Kaggle's 429s."""
     last = (-1, b"")
     for a in range(retries):
         r = urllib.request.Request(url, headers=headers(), data=data,
                                    method=method or ("POST" if data else "GET"))
         try:
-            with urllib.request.urlopen(r, timeout=240) as resp:
+            with urllib.request.urlopen(r, timeout=300) as resp:
                 return resp.status, resp.read()
         except urllib.error.HTTPError as e:
             body = e.read()
             last = (e.code, body)
-            if e.code in (429, 500, 502, 503) and a < retries - 1:
-                time.sleep(3 * 2 ** a)
+            if e.code in (429, 500, 502, 503, 504):
+                wait = min(75, 4 * (2 ** a)) + random.uniform(0, 4)
+                print(f"  {e.code}; sleep {wait:.0f}s (attempt {a+1}/{retries})", flush=True)
+                time.sleep(wait)
                 continue
             return last
         except Exception as e:  # noqa: BLE001
             last = (-1, str(e).encode())
-            time.sleep(2 * 2 ** a)
+            time.sleep(min(40, 3 * 2 ** a))
     return last
 
 
-def get(path: str, params: dict | None = None) -> tuple[int, bytes]:
+def get(path: str, params: dict | None = None, retries: int = 8):
     u = API + path + (("?" + urllib.parse.urlencode(params)) if params else "")
-    return req(u)
+    return req(u, retries=retries)
 
 
-def post(path: str, payload: dict) -> tuple[int, bytes]:
-    return req(API + path, json.dumps(payload).encode(), "POST")
-
-
-def ipost(path: str, payload: dict) -> tuple[int, bytes]:
-    return req(INTERNAL + path, json.dumps(payload).encode(), "POST")
+def ipost(path: str, payload: dict, retries: int = 3):
+    return req(INTERNAL + path, json.dumps(payload).encode(), "POST", retries=retries)
 
 
 def js(body: bytes, default=None):
@@ -107,77 +103,80 @@ def setup_cli() -> None:
     os.environ.setdefault("KAGGLE_KEY", tok())
 
 
-def report(name: str, lines: list[str]) -> pathlib.Path:
+def report(name: str, lines: list[str]) -> None:
     REPORTS.mkdir(exist_ok=True)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%H%M%S")
     p = REPORTS / f"rcpt_{name}_{stamp}.md"
     p.write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
-    return p
+    print("\n".join(lines), flush=True)
 
 
-def brief(obj, n=1200) -> str:
+def brief(obj, n=1500) -> str:
     s = obj if isinstance(obj, str) else json.dumps(obj, indent=1, default=str)
     return s[:n]
 
 
-# ------------------------------------------------------------------ commands
-def cmd_list(n: int = 30) -> int:
-    """List competition kernels. Try several avenues, report all."""
-    lines = [f"# list {datetime.datetime.now(datetime.timezone.utc).isoformat()}", ""]
+# ------------------------------------------------------------------ entry lists
+def kernel_row(k: dict) -> dict:
+    return {
+        "ref": k.get("ref") or f"{k.get('authorRef') or k.get('author')}/{k.get('slug')}",
+        "title": k.get("title"),
+        "votes": k.get("totalVotes") or k.get("voteCount"),
+        "last": k.get("lastRunTime") or k.get("lastRunTimeNullable"),
+        "gpu": k.get("enableGpu"), "internet": k.get("enableInternet"),
+        "score": k.get("score") or k.get("publicScore"),
+    }
 
-    st, body = get("kernels/list", {"competition": COMP, "sortBy": "scoreDescending",
-                                    "pageSize": n, "page": 1})
-    lines.append(f"## v1 scoreDescending -> {st} ({len(body)}B)")
+
+def fetch_list(sort_by: str, page_size: int = 50, page: int = 1, verbose=True):
+    st, body = get("kernels/list", {"competition": COMP, "sortBy": sort_by,
+                                    "pageSize": page_size, "page": page})
     d = js(body, None)
-    rows = []
-    if isinstance(d, list):
-        for i, k in enumerate(d):
-            if isinstance(k, dict):
-                rows.append({"i": i + 1, "ref": k.get("ref") or
-                             f"{k.get('author')}/{k.get('slug')}",
-                             "title": k.get("title"), "votes": k.get("totalVotes"),
-                             "last": k.get("lastRunTime")})
-        lines.append(brief(rows, 6000))
-    else:
-        lines.append(brief(body.decode("utf-8", "replace"), 800))
+    if verbose:
+        print(f"  sortBy={sort_by} page={page} -> {st} n={len(d) if isinstance(d, list) else '?'}")
+    return st, d
 
-    # internal proto API variants
-    variants = [
-        {"competitionId": COMP_ID, "sortBy": "SCORE_DESC", "pageSize": n,
-         "kernelFilterCriteria": {"listRequest": {"competitionId": COMP_ID,
-                                                  "sortBy": "SCORE_DESC", "pageSize": n}}},
-        {"kernelFilterCriteria": {"listRequest": {"competitionId": COMP_ID,
-                                                  "sortBy": "SCORE_DESC", "pageSize": n}}},
-        {"listRequest": {"competitionId": COMP_ID, "sortBy": "SCORE_DESC", "pageSize": n}},
-    ]
-    for v in variants:
-        st, body = ipost("kernels.KernelsService/ListKernels", v)
-        lines.append(f"\n## internal {list(v)} -> {st} ({len(body)}B)")
-        lines.append(brief(body.decode("utf-8", "replace"), 2500))
-        if st == 200:
+
+def collect(sort_by: str, min_rows: int = 30) -> list[dict]:
+    rows: list[dict] = []
+    seen = set()
+    for page in (1, 2, 3):
+        st, d = fetch_list(sort_by, 50, page)
+        if not isinstance(d, list) or not d:
             break
+        for k in d:
+            if isinstance(k, dict) and k.get("ref") and k["ref"] not in seen:
+                seen.add(k["ref"])
+                rows.append(kernel_row(k))
+        if len(rows) >= min_rows or len(d) < 50:
+            break
+    return rows
 
-    st, body = get(f"competitions/{COMP}/leaderboard/view")
-    lines.append(f"\n## leaderboard/view -> {st} ({len(body)}B)")
-    lines.append(brief(body.decode("utf-8", "replace"), 1500))
 
-    pathlib.Path(ROOT / "harvest").mkdir(exist_ok=True)
-    (ROOT / "harvest" / "list_raw.json").write_text(brief(d, 3_000_000))
+# -------------------------------------------------------------------- commands
+def cmd_list(n: int = 30) -> int:
+    lines = [f"# kernels list {datetime.datetime.now(datetime.timezone.utc).isoformat()}"]
+    all_rows: dict[str, dict] = {}
+
+    for sort_by in ("scoreDescending", "voteCount", "dateCreated"):
+        rows = collect(sort_by)
+        lines.append(f"\n## sortBy={sort_by}: {len(rows)} rows")
+        if rows:
+            lines.append(brief(rows[:20], 4000))
+        for r in rows:
+            all_rows.setdefault(r["ref"], r).update(
+                {k: v for k, v in r.items() if v is not None})
+
+    # rank best-first: prefer rows that came back from scoreDescending
+    ordered = list(all_rows.values())
+    ordered.sort(key=lambda r: (-(r.get("votes") or 0), str(r.get("last") or "")))
+    (ROOT / "harvest").mkdir(exist_ok=True)
+    (ROOT / "harvest" / "kernels_a65.json").write_text(json.dumps(ordered, indent=1, default=str)[:3_000_000])
+    lines.append(f"\n## TOTALS: {len(ordered)} unique kernels")
+    for i, r in enumerate(ordered[:40], 1):
+        lines.append(f"{i:2d}. {r['ref']} votes={r.get('votes')} gpu={r.get('gpu')} "
+                     f"score={r.get('score')} | {r.get('title')}")
     report("list", lines)
-    return 0
-
-
-def cmd_lb() -> int:
-    st, body = get(f"competitions/{COMP}/leaderboard/view")
-    lb = js(body, {})
-    lines = [f"# leaderboard {st}", brief(lb, 4000)]
-    subs = (lb or {}).get("submissions") or []
-    lines.append(f"n={len(subs)}")
-    if subs:
-        (ROOT / "harvest").mkdir(exist_ok=True)
-        (ROOT / "harvest" / "lb.json").write_text(json.dumps(subs, indent=1))
-    report("lb", lines)
     return 0
 
 
@@ -188,31 +187,27 @@ def cmd_pull(refs: list[str]) -> int:
         st, body = get("kernels/pull", {"userName": owner, "kernelSlug": slug})
         lines.append(f"\n## {ref} -> {st} ({len(body)}B)")
         if st != 200:
-            lines.append(brief(body.decode("utf-8", "replace"), 600))
+            lines.append(brief(body.decode("utf-8", "replace"), 500))
             continue
         d = js(body, {})
         files = d.get("files") or []
         ddir = ROOT / "harvest" / "kernels" / ref.replace("/", "__")
         ddir.mkdir(parents=True, exist_ok=True)
-        tot = 0
+        total = 0
         for f in files:
             name = (f.get("name") or "f").lstrip("/")
             content = f.get("content") or ""
-            tot += len(content)
+            total += len(content)
             p = ddir / name
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(content)
-        meta = {k: v for k, v in d.items() if k != "files"}
-        meta["files"] = [{"name": f.get("name"), "bytes": len(f.get("content") or "")}
-                         for f in files]
-        (ddir / "_meta.json").write_text(json.dumps(meta, indent=1, default=str))
-        lines.append(f"files={len(files)} bytes={tot}")
-        lines.append("  " + ", ".join(f"{f.get('name')}({len(f.get('content') or '')})"
-                                      for f in files)[:1500])
-        lines.append("meta: " + brief({k: meta.get(k) for k in
-                                       ("kernelId", "enableGpu", "enableInternet",
-                                        "enableTpu", "title", "language", "dockerImageUrl",
-                                        "dockerImage", "machineShape")}, 700))
+        (ddir / "_meta.json").write_text(json.dumps(
+            {k: v for k, v in d.items() if k != "files"}, indent=1, default=str))
+        lines.append(f"files={len(files)} bytes={total}")
+        lines.append("  " + ", ".join(f"{f.get('name')}({len(f.get('content') or '')})" for f in files)[:1200])
+        lines.append("meta: " + brief({k: d.get(k) for k in
+                                       ("title", "enableGpu", "enableInternet", "enableTpu",
+                                        "language", "dockerImageUrl", "machineShape")}, 500))
     report("pull", lines)
     return 0
 
@@ -226,18 +221,16 @@ def cmd_out(ref: str) -> int:
         (ROOT / "harvest" / "outputs").mkdir(parents=True, exist_ok=True)
         (ROOT / "harvest" / "outputs" / f"{ref.replace('/','__')}.json").write_text(
             json.dumps(d, indent=1, default=str)[:3_000_000])
-        logj = d.get("log") or "[]"
         try:
-            entries = json.loads(logj)
+            entries = json.loads(d.get("log") or "[]")
             text = "".join(e.get("data", "") for e in entries if isinstance(e, dict))
         except Exception:  # noqa: BLE001
-            text = str(logj)
+            text = str(d.get("log"))
         lines.append(f"log_chars={len(text)}")
-        lines.append("```\n" + text[-12000:] + "\n```")
-        files = d.get("files") or []
-        lines.append("files: " + brief([f.get("name") for f in files], 1200))
+        lines.append("```\n" + text[-15000:] + "\n```")
+        lines.append("files: " + brief([f.get("name") for f in (d.get("files") or [])], 1000))
     else:
-        lines.append(brief(body.decode("utf-8", "replace"), 600))
+        lines.append(brief(body.decode("utf-8", "replace"), 500))
     report("out", lines)
     return 0
 
@@ -245,52 +238,48 @@ def cmd_out(ref: str) -> int:
 def cmd_cfg(ref: str) -> int:
     owner, slug = ref.split("/", 1)
     out = [f"# cfg {ref}"]
-    for path, params in [
-        ("kernels/pull", {"userName": owner, "kernelSlug": slug}),
-        ("kernels/list", {"user": owner, "pageSize": 50}),
-    ]:
-        st, body = get(path, params)
-        out.append(f"\n## {path} -> {st}")
-        d = js(body, None)
-        if path == "kernels/pull" and isinstance(d, dict):
-            out.append(brief({k: v for k, v in d.items() if k != "files"}, 1500))
-        elif isinstance(d, list):
-            for k in d:
-                if isinstance(k, dict) and k.get("ref", "").endswith(slug):
-                    out.append(brief(k, 1500))
+    st, body = get("kernels/list", {"user": owner, "pageSize": 100})
+    d = js(body, [])
+    out.append(f"list -> {st} n={len(d) if isinstance(d, list) else '?'}")
+    if isinstance(d, list):
+        for k in d:
+            if isinstance(k, dict) and slug in str(k.get("ref", "")):
+                out.append(brief(k, 2000))
     report("cfg", out)
     return 0
 
 
+def cmd_lb() -> int:
+    st, body = get(f"competitions/{COMP}/leaderboard/view")
+    lb = js(body, {})
+    subs = (lb or {}).get("submissions") or []
+    lines = [f"# leaderboard -> {st}", f"n={len(subs)}", brief(lb, 5000)]
+    if subs:
+        (ROOT / "harvest").mkdir(exist_ok=True)
+        (ROOT / "harvest" / "lb.json").write_text(json.dumps(subs, indent=1)[:2_000_000])
+    report("lb", lines)
+    return 0
+
+
 def cmd_token() -> int:
-    lines = ["# token capability probe", f"len={len(tok())} prefix={tok()[:5]}"]
-    checks = [
-        ("whoami", "GET", "https://www.kaggle.com/api/v1/users/me"),
-        ("kernels/list(mine)", "GET", API + "kernels/list?user=kaggleuser&pageSize=5"),
-        ("competitions/list", "GET", API + "competitions/list?search=generalist"),
-        ("submissions", "GET", f"{API}competitions/submissions/list/{COMP}"),
-        ("datasets/list(mine)", "GET", API + "datasets/list?user=kaggleuser&pageSize=3"),
-    ]
-    for name, _, url in checks:
-        st, body = req(url)
-        lines.append(f"\n## {name} -> {st} ({len(body)}B)\n" +
-                     brief(body.decode("utf-8", "replace"), 500))
+    lines = [f"# token probe len={len(tok())}"]
+    for name, url in [
+        ("users/me", "https://www.kaggle.com/api/v1/users/me"),
+        ("my_kernels", API + "kernels/list?user=kaggleuser&pageSize=5"),
+        ("comp_list", API + "competitions/list?search=generalist"),
+        ("my_subs", API + f"competitions/submissions/list/{COMP}"),
+        ("my_datasets", API + "datasets/list?user=kaggleuser&pageSize=3"),
+    ]:
+        st, body = req(url, retries=3)
+        lines.append(f"\n## {name} -> {st} ({len(body)}B)\n" + brief(body.decode("utf-8", "replace"), 700))
     report("token", lines)
     return 0
 
 
 def cmd_subs() -> int:
     st, body = get(f"competitions/submissions/list/{COMP}")
-    lines = [f"# my submissions -> {st}"]
-    lines.append(brief(body.decode("utf-8", "replace"), 4000))
-    report("subs", lines)
+    report("subs", [f"# my submissions -> {st}", brief(body.decode("utf-8", "replace"), 5000)])
     return 0
-
-
-COMMANDS = {
-    "list": cmd_list, "lb": cmd_lb, "pull": cmd_pull, "out": cmd_out,
-    "cfg": cmd_cfg, "token": cmd_token, "subs": cmd_subs,
-}
 
 
 def main(argv: list[str]) -> int:
@@ -300,14 +289,16 @@ def main(argv: list[str]) -> int:
     cmd, args = argv[1], argv[2:]
     if cmd == "list":
         return cmd_list(int(args[0]) if args else 30)
-    fn = COMMANDS.get(cmd)
+    if cmd == "pull":
+        return cmd_pull(args)
+    if cmd == "out":
+        return cmd_out(args[0])
+    if cmd == "cfg":
+        return cmd_cfg(args[0])
+    fn = {"lb": cmd_lb, "token": cmd_token, "subs": cmd_subs}.get(cmd)
     if not fn:
         print("unknown", cmd)
         return 2
-    if cmd in ("pull",):
-        return fn(args)
-    if cmd in ("out", "cfg"):
-        return fn(args[0])
     return fn()
 
 
