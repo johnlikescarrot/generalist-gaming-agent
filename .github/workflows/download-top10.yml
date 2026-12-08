@@ -41,7 +41,7 @@ jobs:
           set -o pipefail
           EXTRA=""
           if [ "${{ inputs.skip_competition_data }}" = "true" ]; then EXTRA="--skip-competition-data"; fi
-          { kaggle --version; curl -s -m 30 -H "Authorization: Bearer $KAGGLE_API_TOKEN" "https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sort_by=scoreDescending&page=1&page_size=2" -o probe.json || true; head -c 600 probe.json 2>/dev/null; echo; } 2>&1 | tee -a download.log || true
+          { kaggle --version; } 2>&1 | tee -a download.log || true
           python3 scripts/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA 2>&1 | tee -a download.log
       - name: Summary
         if: always()
