@@ -143,7 +143,15 @@ def resolve_kernel_ref() -> str:
 
 
 def discover_username() -> str | None:
-    """The account behind the token, from the CLI's own kernel listing."""
+    """The account behind the token.
+
+    The workbook exports the resolved owner, so a push and a later submit always
+    agree even when Kaggle's listing is rate limited.
+    """
+    for path in (SUB_DIR / "owner.json",):
+        data = load_json(path, {})
+        if data.get("username"):
+            return str(data["username"])
     code, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "1", "--csv"], timeout=120)
     if code == 0:
         for line in out.splitlines()[1:]:
@@ -173,6 +181,7 @@ def cmd_push() -> int:
             os.environ["KAGGLE_USERNAME"] = found
             log(f"credential owner: {found}")
     ref = resolve_kernel_ref()
+    save_json(SUB_DIR / "owner.json", {"username": ref.split("/")[0], "ref": ref, "at": now()})
     nb = Path(os.environ["NOTEBOOK_PATH"])
     title = os.environ.get("KERNEL_TITLE", "GGA agent")
     work = ROOT / "build" / f"kernel_push_{re.sub(r'[^A-Za-z0-9]+', '_', nb.name)[:40]}"
@@ -247,6 +256,9 @@ def cmd_submit() -> int:
     if version is None:
         version = kernel_version(ref)
     if version is None:
+        save_json(SUB_DIR / "last_submit.json",
+                  {"at": now(), "ref": ref, "state": "no-version",
+                   "reason": "kernels list did not return this ref", "submitted": False})
         log("could not determine kernel version; aborting submit")
         return 6
     log(f"target kernel version: {version}")
