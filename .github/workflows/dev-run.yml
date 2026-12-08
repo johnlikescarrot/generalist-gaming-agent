@@ -57,13 +57,32 @@ jobs:
         id: devrun
         env:
           WAIT_MIN: ${{ inputs.wait_run_min || '60' }}
-        run: python scripts/dev_run.py --wait-run-min "$WAIT_MIN"
+        run: |
+          set +e
+          mkdir -p scores devlogs
+          python -u scripts/dev_run.py --wait-run-min "$WAIT_MIN" 2>&1 | tee /tmp/devrun.log
+          rc=${PIPESTATUS[0]}
+          echo "dev_run exit=$rc" >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -f scores/dev_state.json ]; then
+            python3 - <<'PY'
+          import json, pathlib, datetime
+          tail = pathlib.Path('/tmp/devrun.log').read_text(errors='replace')[-3500:]
+          pathlib.Path('scores').mkdir(exist_ok=True)
+          pathlib.Path('scores/dev_state.json').write_text(json.dumps({
+              "at": datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+              "action": "script-exit-no-state", "run_state": "failed",
+              "run_detail": "script exited without writing state",
+              "log_tail": tail}, indent=2) + "\n")
+          PY
+          fi
+          exit $rc
       - name: Open pull request with logs
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          mkdir -p scores devlogs
           if [ ! -f scores/dev_state.json ]; then
             echo "No dev state written."
             exit 0

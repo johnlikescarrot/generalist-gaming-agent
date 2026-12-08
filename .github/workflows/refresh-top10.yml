@@ -52,7 +52,16 @@ jobs:
             echo "username secret not set"
           fi
       - name: Download entries
-        run: python scripts/download_refresh.py --out downloads
+        run: |
+          set +e
+          python -u scripts/download_refresh.py --out downloads 2>&1 | tee /tmp/download.log
+          rc=${PIPESTATUS[0]}
+          echo "download exit=$rc" >> "$GITHUB_STEP_SUMMARY"
+          if [ $rc -ne 0 ]; then
+            mkdir -p downloads
+            { echo "download_refresh failed (exit $rc) at $(date -u +%FT%TZ)"; echo '--- log tail ---'; tail -c 3500 /tmp/download.log; } > downloads/FAILURE.txt
+          fi
+          exit $rc
       - name: Open pull request
         if: always()
         env:

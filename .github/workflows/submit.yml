@@ -69,7 +69,21 @@ jobs:
         run: |
           EXTRA=""
           if [ "$FORCE" = "true" ]; then EXTRA="--force"; fi
-          python scripts/submit_notebook.py --mode "$MODE" --wait-run-min 45 --poll-min 12 $EXTRA
+          set +e
+          python -u scripts/submit_notebook.py --mode "$MODE" --wait-run-min 45 --poll-min 12 $EXTRA 2>&1 | tee /tmp/submit.log
+          rc=${PIPESTATUS[0]}
+          echo "submit exit=$rc" >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -f scores/pr_title.txt ]; then
+            mkdir -p scores
+            { echo "submit script exit=$rc without writing state"; echo '--- log tail ---'; tail -c 3500 /tmp/submit.log; } > scores/last_error.txt
+            python3 - <<'PY'
+          import pathlib, datetime
+          log = pathlib.Path('/tmp/submit.log').read_text(errors='replace')[-3500:]
+          pathlib.Path('scores/pr_title.txt').write_text('submit failed before writing state\n')
+          pathlib.Path('scores/pr_body.md').write_text('```\n' + log + '\n```\n')
+          PY
+          fi
+          exit $rc
       - name: Open pull request with score update
         if: always()
         env:
