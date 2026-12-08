@@ -1,7 +1,31 @@
 $ kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/flexonafft__qwen-you-have-10-minutes-gga/output flexonafft/qwen-you-have-10-minutes-gga
---- rc=1
+--- rc=0 attempt=2
+agent.cpython-313.pyc: Skipping, found more recently modified local copy (use --force to force download)
+agent.py: Skipping, found more recently modified local copy (use --force to force download)
+o1_actions.cpython-313.pyc: Skipping, found more recently modified local copy (use --force to force download)
+o1_agent.cpython-313.pyc: Skipping, found more recently modified local copy (use --force to force download)
+o1_perception.cpython-313.pyc: Skipping, found more recently modified local copy (use --force to force download)
+o1_actions.py: Skipping, found more recently modified local copy (use --force to force download)
+o1_agent.py: Skipping, found more recently modified local copy (use --force to force download)
+o1_perception.py: Skipping, found more recently modified local copy (use --force to force download)
+o1_pickers.py: Skipping, found more recently modified local copy (use --force to force download)
+scripted_agent.py: Skipping, found more recently modified local copy (use --force to force download)
+serve.log: Skipping, found more recently modified local copy (use --force to force download)
+__init__.py: Skipping, found more recently modified local copy (use --force to force download)
+__init__.cpython-313.pyc: Skipping, found more recently modified local copy (use --force to force download)
+dispatch.cpython-313.pyc: Skipping, found more recently modified local copy (use --force to force download)
+asteroid_capitalist.py: Skipping, found more recently modified local copy (use --force to force download)
+blarglike.py: Skipping, found more recently modified local copy (use --force to force download)
+cavebots.py: Skipping, found more recently modified local copy (use --force to force download)
+dispatch.py: Skipping, found more recently modified local copy (use --force to force download)
+generic.py: Skipping, found more recently modified local copy (use --force to force download)
+off_line.py: Skipping, found more recently modified local copy (use --force to force download)
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/flexonafft__qwen-you-have-10-minutes-gga/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/flexonafft__qwen-you-have-10-minutes-gga/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/flexonafft__qwen-you-have-10-minutes-gga/output/qwen-you-have-10-minutes-gga.log 
 
 --- stderr
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
 
-You have been rate limited. Wait a little while before retrying.
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 5.21MB/s]

@@ -1,7 +1,5 @@
 $ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/flexonafft__qwen-you-have-10-minutes-gga flexonafft/qwen-you-have-10-minutes-gga
---- rc=1
+--- rc=0 attempt=0
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/flexonafft__qwen-you-have-10-minutes-gga
 
 --- stderr
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
-
-You have been rate limited. Wait a little while before retrying.
