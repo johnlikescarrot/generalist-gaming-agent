@@ -7,10 +7,6 @@ on:
         description: 'How many top-scoring entries to download'
         required: false
         default: '10'
-      kaggle_token:
-        description: 'Optional Kaggle API token (only if no repo secret is configured)'
-        required: false
-        default: ''
 
 permissions:
   contents: write
@@ -39,10 +35,8 @@ jobs:
         id: cred
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          INPUT_TOKEN: ${{ inputs.kaggle_token }}
         run: |
           TOKEN="${SECRET_TOKEN}"
-          if [ -z "$TOKEN" ]; then TOKEN="${INPUT_TOKEN}"; fi
           if [ -z "$TOKEN" ]; then
             echo "present=false" >> "$GITHUB_OUTPUT"
             mkdir -p collection/logs

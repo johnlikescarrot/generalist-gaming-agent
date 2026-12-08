@@ -3,11 +3,6 @@ name: Push kernel and submit to competition
 on:
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
-        required: false
-        default: ""
-        type: string
       kernel_dir:
         description: "Directory in repo containing the .ipynb to push"
         required: true
@@ -57,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,13 +61,23 @@ jobs:
       - name: Install Kaggle CLI
         run: pip install -q 'kaggle==2.2.5' six requests
       - name: Push kernel (+ submit)
+        env:
+          KERNEL_DIR: ${{ inputs.kernel_dir }}
+          KERNEL_TITLE: ${{ inputs.title }}
+          KERNEL_SLUG: ${{ inputs.slug }}
+          MESSAGE: ${{ inputs.message }}
+          WAIT_MIN: ${{ inputs.wait_min }}
+          KAGGLE_USERNAME_INPUT: ${{ inputs.username }}
+          METADATA_FROM: ${{ inputs.metadata_from }}
+          SUBMIT: ${{ inputs.submit }}
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
-          ARGS="--dir '${{ inputs.kernel_dir }}' --title '${{ inputs.title }}' --slug '${{ inputs.slug }}' --message '${{ inputs.message }}' --wait-min '${{ inputs.wait_min }}'"
-          if [ -n "${{ inputs.username }}" ]; then ARGS="$ARGS --username '${{ inputs.username }}'"; fi
-          if [ -n "${{ inputs.metadata_from }}" ]; then ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"; fi
-          if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; else ARGS="$ARGS --no-submit"; fi
-          eval "python scripts/push_and_submit.py $ARGS"
+          set -euo pipefail
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret)"; exit 1; fi
+          args=(--dir "$KERNEL_DIR" --title "$KERNEL_TITLE" --slug "$KERNEL_SLUG" --message "$MESSAGE" --wait-min "$WAIT_MIN")
+          if [ -n "$KAGGLE_USERNAME_INPUT" ]; then args+=(--username "$KAGGLE_USERNAME_INPUT"); fi
+          if [ -n "$METADATA_FROM" ]; then args+=(--metadata-from "$METADATA_FROM"); fi
+          if [ "$SUBMIT" = "true" ]; then args+=(--submit); else args+=(--no-submit); fi
+          python scripts/push_and_submit.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
