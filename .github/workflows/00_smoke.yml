@@ -2,48 +2,50 @@ name: "00 Smoke Test"
 on:
   workflow_dispatch:
   push:
-    paths: [".github/workflows/00_smoke.yml"]
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Env info
-        run: |
-          echo "runner: $(uname -a)"
-          echo "python: $(python3 --version)"
-          df -h / | tail -1
-      - name: Install kaggle cli
-        run: |
-          python3 -m pip install --quiet kaggle
-          python3 -c "import kaggle, sys; print('kaggle module ok')"
-          kaggle --version || true
-      - name: Kaggle auth check
-        env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
-        run: |
-          set -x
-          env | grep -c KAGGLE_API_TOKEN
-          python3 - <<'PY'
-          import os, json, urllib.request, base64
-          tok = os.environ["KAGGLE_API_TOKEN"]
-          print("token prefix:", tok[:5], "len:", len(tok))
-          # Kaggle KGAT tokens are used as bearer tokens
-          req = urllib.request.Request("https://www.kaggle.com/api/v1/competitions/list?pageSize=3",
-                                       headers={"Authorization": f"Bearer {tok}"})
-          try:
-              with urllib.request.urlopen(req, timeout=60) as r:
-                  print("status", r.status)
-                  print(r.read()[:500])
-          except Exception as e:
-              print("ERR", type(e).__name__, e)
-          PY
-
-      - name: channel check v2
-        run: |
-          echo "CHANNEL_V2_OK $(date -u)"
-          echo "token_len ${#KAGGLE_API_TOKEN}"
+        with:
+          ref: ${{ github.ref }}
+      - name: probe
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          RUNID: ${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          {
+            echo "# probe report"
+            echo "run_id=$RUNID"
+            echo "sha=${GITHUB_SHA}"
+            echo "ref=${GITHUB_REF_NAME}"
+            echo "date=$(date -u)"
+            echo "kaggle_secret_len=${#KAGGLE_API_TOKEN}"
+          } > reports/probe.md
+          python3 - <<'PY' >> reports/probe.md 2>&1
+          import os, json, urllib.request
+          tok = os.environ.get("KAGGLE_API_TOKEN","")
+          def call(url):
+              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}", "User-Agent":"kaggle-api/1.7"})
+              with urllib.request.urlopen(req, timeout=90) as r:
+                  return r.status, r.read()
+          try:
+              st, body = call("https://www.kaggle.com/api/v1/competitions/view/generalist-gaming-agent")
+              print("comp_view_status", st)
+              print(body[:400].decode("utf-8","replace"))
+          except Exception as e:
+              print("ERR comp_view", type(e).__name__, e)
+          PY
+          cat reports/probe.md
+      - name: push report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "gga-bot"
+          git config user.email "gga-bot@users.noreply.github.com"
+          git add reports/probe.md
+          git commit -q -m "report: probe [skip ci]" || echo "no changes"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "PUSH FAILED"
