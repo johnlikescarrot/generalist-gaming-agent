@@ -40,3 +40,9 @@ def kaggle_cli(args, timeout=3600):
     import subprocess
     p = subprocess.run(["kaggle"] + args, capture_output=True, text=True, timeout=timeout)
     return p.returncode, (p.stdout or "") + (p.stderr or "")
+
+
+def run_sh(args, timeout=3600):
+    import subprocess
+    p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    return p.returncode, (p.stdout or "") + (p.stderr or "")
