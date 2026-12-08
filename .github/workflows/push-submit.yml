@@ -1,92 +1,79 @@
-name: Push kernel and submit to competition
+name: Push notebook and submit
 
 on:
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
-        required: false
-        default: ""
-        type: string
-      kernel_dir:
-        description: "Directory in repo containing the .ipynb to push"
-        required: true
-        default: "submissions/v1"
-        type: string
+      notebook:
+        description: "Path to the .ipynb in the repo"
+        default: "submissions/v1/notebook.ipynb"
       slug:
-        description: "Kernel slug (url part after username/)"
-        required: true
-        default: "gga-improved-v1"
-        type: string
+        description: "Kernel slug"
+        default: "gga-v1"
       title:
         description: "Kernel title"
-        required: true
-        default: "GGA Improved Agent v1"
-        type: string
-      username:
-        description: "Kaggle username (leave empty to auto-detect)"
-        required: false
-        default: ""
-        type: string
+        default: "GGA v1"
       metadata_from:
-        description: "Path to a top-10 kernel-metadata.json to copy data/model/kernel sources from (optional)"
-        required: false
-        default: ""
-        type: string
+        description: "kernel-metadata.json to copy sources from"
+        default: "collection/01_gga-agent-0-429/kernel-metadata.json"
       submit:
-        description: "Submit the pushed kernel version to the competition after it completes"
-        required: false
-        default: true
+        description: "Submit to the competition after the run completes"
         type: boolean
+        default: true
+      wait_min:
+        description: "Minutes to wait for the kernel"
+        default: "150"
       message:
         description: "Submission message"
-        required: false
-        default: "GGA improved agent v1: coach+actor+controller synthesis of top-10 public entries"
-        type: string
-      wait_min:
-        description: "Minutes to wait for kernel run to complete"
-        required: false
-        default: "45"
-        type: string
+        default: "GGA v1"
+      dry_run:
+        description: "Only build metadata"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
+concurrency:
+  group: push-submit
+  cancel-in-progress: false
+
 jobs:
-  push-submit:
+  push:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 0 }
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install Kaggle CLI
-        run: pip install -q kaggle requests
-      - name: Push kernel (+ submit)
+        with: { python-version: '3.11' }
+      - run: pip install -q kaggle==2.2.5 six
+      - name: Push / submit
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
-          ARGS="--dir '${{ inputs.kernel_dir }}' --title '${{ inputs.title }}' --slug '${{ inputs.slug }}' --message '${{ inputs.message }}' --wait-min '${{ inputs.wait_min }}'"
-          if [ -n "${{ inputs.username }}" ]; then ARGS="$ARGS --username '${{ inputs.username }}'"; fi
-          if [ -n "${{ inputs.metadata_from }}" ]; then ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"; fi
-          if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; else ARGS="$ARGS --no-submit"; fi
-          eval "python scripts/push_and_submit.py $ARGS"
+          set +e
+          ARGS="--notebook '${{ inputs.notebook }}' --slug '${{ inputs.slug }}' --title '${{ inputs.title }}' --message '${{ inputs.message }}' --wait-min '${{ inputs.wait_min }}'"
+          [ -n "${{ inputs.metadata_from }}" ] && ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"
+          [ "${{ inputs.submit }}" = "true" ] && ARGS="$ARGS --submit"
+          [ "${{ inputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
+          eval "python scripts/push_submit.py $ARGS" 2>&1 | tee results/log.txt
+          exit ${PIPESTATUS[0]}
+        continue-on-error: true
+      - name: Commit results
+        if: always()
+        run: |
+          mkdir -p results
+          git config user.name arena-agent
+          git config user.email arena-agent@users.noreply.github.com
+          git add -A results SUBMISSIONS.md || true
+          git commit -m "results: ${{ inputs.slug }} push/submit [skip ci]" || echo none
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break
+            sleep 5
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: push-submit-result
-          path: "**/push_submit_result.json"
-          retention-days: 14
+          name: push-results
+          path: results
           if-no-files-found: warn
-
-      - name: Commit result json back to branch
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f "**/push_submit_result.json" || true
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Record push/submit result via GH Actions [skip ci]"
-          git push origin HEAD:${{ github.ref_name }}
