@@ -67,6 +67,9 @@ jobs:
           print(f"message={latest.get('message', '')}")
           PY
           cat "$GITHUB_OUTPUT"
+      - name: validate
+        if: ${{ steps.req.outputs.variant != 'none' && steps.req.outputs.variant != 'analytics' }}
+        run: python scripts/validate_kernel.py --variant "${{ steps.req.outputs.variant }}"
       - name: build only
         if: ${{ steps.req.outputs.variant != 'none' && steps.req.outputs.variant != 'analytics' }}
         run: python scripts/kaggle_hpa.py prepare --variant "${{ steps.req.outputs.variant }}"

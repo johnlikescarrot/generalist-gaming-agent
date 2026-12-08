@@ -67,6 +67,9 @@ jobs:
           echo "variant=$V" >> "$GITHUB_OUTPUT"
           echo "need=$NEED" >> "$GITHUB_OUTPUT"
           echo "variant=$V need=$NEED"
+      - name: validate
+        if: ${{ steps.decide.outputs.need == 'yes' }}
+        run: python scripts/validate_kernel.py --variant "${{ steps.decide.outputs.variant }}"
       - name: build and push
         id: push
         if: ${{ steps.decide.outputs.need == 'yes' }}

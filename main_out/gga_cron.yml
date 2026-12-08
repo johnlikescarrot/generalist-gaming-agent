@@ -1,0 +1,113 @@
+name: gga-cron
+
+# Continuous submission loop. Every 30 minutes:
+#   1. look at the account's submissions for this competition,
+#   2. if the newest submission is older than STALE_HOURS (or there is none),
+#      build + push + submit the variant named in state/best_variant.txt.
+# This keeps a fresh scored entry on the leaderboard without a human in the loop,
+# and survives the 2-concurrent-GPU-session limit (a busy quota simply retries
+# on the next tick).
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-cron
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+      KAGGLE_OWNER: sonnguyen10
+      GGA_PUSH_ATTEMPTS: '3'
+      GGA_PUSH_WAIT_S: '240'
+      STALE_HOURS: '6'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0091c3d9-generalist-gaming-agent
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet kaggle six python-dateutil
+      - name: decide
+        id: decide
+        run: |
+          source scripts/kaggle_env.sh
+          python scripts/rank_submissions.py 2>&1 | tail -20 || true
+          V=$(cat state/best_variant.txt 2>/dev/null || echo v1)
+          NEED=$(python - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          stale = float(os.environ.get("STALE_HOURS", "6")) * 3600
+          p = Path("reports/submissions.json")
+          rows = json.loads(p.read_text()) if p.exists() else []
+          if not rows:
+              print("yes"); raise SystemExit
+          times = []
+          for r in rows:
+              t = (r.get("date") or "").strip()
+              try:
+                  times.append(time.mktime(time.strptime(t[:19], "%Y-%m-%d %H:%M:%S")))
+              except Exception:
+                  pass
+          age = (time.time() - max(times)) if times else 1e9
+          print("yes" if age > stale else "no")
+          PY
+          )
+          echo "variant=$V" >> "$GITHUB_OUTPUT"
+          echo "need=$NEED" >> "$GITHUB_OUTPUT"
+          echo "variant=$V need=$NEED"
+      - name: validate
+        if: ${{ steps.decide.outputs.need == 'yes' }}
+        run: python scripts/validate_kernel.py --variant "${{ steps.decide.outputs.variant }}"
+      - name: build and push
+        id: push
+        if: ${{ steps.decide.outputs.need == 'yes' }}
+        env:
+          VARIANT: ${{ steps.decide.outputs.variant }}
+        run: |
+          source scripts/kaggle_env.sh
+          python scripts/kaggle_hpa.py push --variant "$VARIANT" 2>&1 | tee -a "logs_$VARIANT.log"
+          V=$(python -c "import json;print(json.load(open('reports/${VARIANT}_push.json'))['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: wait, submit, score
+        if: ${{ steps.decide.outputs.need == 'yes' }}
+        env:
+          VARIANT: ${{ steps.decide.outputs.variant }}
+        run: |
+          source scripts/kaggle_env.sh
+          DEADLINE=$(( $(date +%s) + 140 * 60 ))
+          STATE=timeout
+          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+            python scripts/kaggle_hpa.py status --variant "$VARIANT" >/dev/null 2>&1 || true
+            STATE=$(python -c "import json;print(json.load(open('reports/${VARIANT}_status.json'))['state'])" 2>/dev/null || echo unknown)
+            echo "state=$STATE"
+            case "$STATE" in complete|error) break ;; esac
+            sleep 150
+          done
+          if [ "$STATE" = "complete" ]; then
+            python scripts/kaggle_hpa.py submit --variant "$VARIANT" --version "${{ steps.push.outputs.version }}" \
+              --message "$VARIANT cron $(date -u +%H:%M)" 2>&1 | tee -a "logs_submit_$VARIANT.log"
+          fi
+          python scripts/rank_submissions.py 2>&1 | tail -20 || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "gga-agent-bot"
+          git config user.email "gga-agent-bot@users.noreply.github.com"
+          git pull --no-rebase --no-edit origin arena/0091c3d9-generalist-gaming-agent || true
+          mkdir -p reports
+          mv -f logs_*.log reports/ 2>/dev/null || true
+          git add -A reports kernels state 2>/dev/null || true
+          git commit -q -m "cron: ${{ steps.decide.outputs.variant }} (need=${{ steps.decide.outputs.need }}) [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:arena/0091c3d9-generalist-gaming-agent || echo "push skipped"
