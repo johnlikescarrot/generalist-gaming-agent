@@ -1,0 +1,48 @@
+name: probe
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/e00e0092-generalist-gaming-agent']
+    paths: ['.github/workflows/probe.yml', '.probe/**']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/e00e0092-generalist-gaming-agent
+      - name: probe
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p .probe
+          exec > >(tee .probe/probe.txt) 2>&1
+          echo "date: $(date -u)"
+          echo "secret_present: $([ -n "$KAGGLE_API_TOKEN" ] && echo YES || echo NO)"
+          echo "secret_len: ${#KAGGLE_API_TOKEN}"
+          for h in www.kaggle.com api.kaggle.com storage.googleapis.com; do
+            echo -n "$h: "; curl -s -o /dev/null -w "%{http_code} %{time_total}\n" --max-time 20 https://$h/ || echo "curl fail $?"
+          done
+          python3 -V
+          python3 -m pip install -q 'kaggle==2.2.5'
+          echo "--- competitions list ---"
+          kaggle competitions list -s generalist 2>&1 | head -20
+          echo "--- kernels list ---"
+          kaggle kernels list -c generalist-gaming-agent --sort-by scoreDescending --page-size 100 --csv 2>&1 | head -30
+          echo "--- submissions ---"
+          kaggle competitions submissions -c generalist-gaming-agent 2>&1 | head -20
+          echo "--- leaderboard ---"
+          kaggle competitions leaderboard -c generalist-gaming-agent --download 2>&1 | tail -5
+          echo "--- files ---"
+          ls -la; kaggle competitions files -c generalist-gaming-agent 2>&1 | head -20
+      - name: commit results
+        if: always()
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add .probe
+          git commit -m "probe: results [skip ci]" || echo "no changes"
+          git push origin HEAD:arena/e00e0092-generalist-gaming-agent || echo "PUSH FAILED"
