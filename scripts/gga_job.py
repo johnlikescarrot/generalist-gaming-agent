@@ -618,6 +618,25 @@ def mode_submissions(args):
     return {"n": len(rows)}
 
 
+
+def mode_mine(args):
+    """List my kernels (with versions) and their latest run status."""
+    p = argparse.ArgumentParser()
+    p.add_argument("--ref", default=None)
+    ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
+    out = {}
+    rc, txt = run(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--format", "json"], timeout=180)
+    out["list_json_rc"] = rc
+    out["list_json"] = txt[-8000:]
+    rc2, txt2 = run(["kaggle", "kernels", "list", "--mine", "--page-size", "100"], timeout=180)
+    out["list_table"] = txt2[-8000:]
+    if ns.ref:
+        out["status"] = _kernel_status(ns.ref)
+        out["version_probe"] = kernel_version(ns.ref)
+    write_json(OUT / "mine.json", out)
+    return out
+
+
 MODES = {
     "doctor": mode_doctor,
     "research": mode_research,
@@ -627,6 +646,7 @@ MODES = {
     "push": mode_push,
     "submit": mode_submit,
     "submissions": mode_submissions,
+    "mine": mode_mine,
 }
 
 
