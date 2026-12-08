@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Push the solution notebook to Kaggle, submit it to the competition, record the
-score, and open a score-labelled PR (auto-merged by the workflow).
+"""Push the solution notebook to Kaggle, submit it to the competition, poll the
+score of our latest submission, record results, and open a score-labelled PR
+(auto-merged by the workflow).
 
 Runs inside GitHub Actions with KAGGLE_API_TOKEN set.
+
+Scoring on this competition takes ~6h, so runs are split: a changed notebook is
+submitted immediately; unchanged runs poll for the pending score instead of
+burning one of the 5 daily submission slots.
 """
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -19,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOL = ROOT / "solution"
 SCORES = ROOT / "scores"
 MARKER = "SOLUTION_READY"
+DESC_PREFIX = "generalist-agent solution v"
 
 
 def run(args, timeout=1200):
@@ -75,44 +82,71 @@ def discover_username() -> str | None:
     env_user = os.environ.get("KAGGLE_USERNAME")
     if env_user:
         return env_user
-    p = run(["kaggle", "kernels", "list", "--mine", "--format", "json", "--page-size", "5"])
-    items = parse_json(p.stdout if p else None)
-    if isinstance(items, list):
-        for k in items:
-            ref = k.get("ref") or k.get("kernelRef") or ""
-            if "/" in str(ref):
-                return str(ref).split("/")[0]
-            if k.get("author"):
-                return str(k["author"])
-    p = run(["kaggle", "datasets", "list", "--mine", "--format", "json", "--page-size", "5"])
-    items = parse_json(p.stdout if p else None)
-    if isinstance(items, list):
-        for d in items:
-            ref = d.get("ref") or d.get("datasetRef") or ""
-            if "/" in str(ref):
-                return str(ref).split("/")[0]
+    for cmd in (
+        ["kaggle", "kernels", "list", "--mine", "--format", "json", "--page-size", "5"],
+        ["kaggle", "datasets", "list", "--mine", "--format", "json", "--page-size", "5"],
+    ):
+        p = run(cmd, timeout=300)
+        items = parse_json(p.stdout if p else None)
+        if isinstance(items, list):
+            for k in items:
+                ref = k.get("ref") or k.get("kernelRef") or ""
+                if "/" in str(ref):
+                    return str(ref).split("/")[0]
+                if k.get("author"):
+                    return str(k["author"])
     return None
 
 
-def extract_score() -> str | None:
-    p = run(["kaggle", "competitions", "submissions", COMP, "--format", "json", "--page-size", "10"])
+def fetch_submissions():
+    p = run(["kaggle", "competitions", "submissions", COMP, "--format", "json", "--page-size", "20"], timeout=300)
     items = parse_json(p.stdout if p else None)
-    if not isinstance(items, list) or not items:
-        return None
-    save(SCORES / "last_submissions.json", items)
-    best = None
+    if isinstance(items, list):
+        save(SCORES / "last_submissions.json", items)
+        return items
+    return []
+
+
+def ours(items):
+    """Our submissions, newest first (the API returns newest first)."""
+    out = []
     for it in items:
         if not isinstance(it, dict):
             continue
-        sc = it.get("publicScore") or it.get("privateScore")
-        st = str(it.get("status", "")).lower()
-        if sc in (None, ""):
-            continue
-        if "complete" in st or "success" in st:
+        desc = str(it.get("description", ""))
+        if desc.startswith(DESC_PREFIX):
+            out.append(it)
+    return out
+
+
+def score_of(item) -> str | None:
+    if not item:
+        return None
+    sc = item.get("publicScore") or item.get("privateScore")
+    st = str(item.get("status", "")).lower()
+    if sc not in (None, ""):
+        if "complete" in st or "success" in st or st in ("", "pending"):
             return str(sc)
-        if best is None:
-            best = str(sc)
-    return best
+    return None
+
+
+def version_of(item) -> int | None:
+    if not item:
+        return None
+    m = re.search(r"v(\d+)", str(item.get("description", "")))
+    return int(m.group(1)) if m else None
+
+
+def append_record(record: dict):
+    with (SCORES / "submissions.jsonl").open("a") as fh:
+        fh.write(json.dumps(record) + "\n")
+
+
+def write_step_summary(text: str):
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a") as fh:
+            fh.write(text)
 
 
 def main() -> int:
@@ -128,33 +162,59 @@ def main() -> int:
         save(SCORES / "LAST_RUN.md", f"skipped: no {MARKER} marker at {dt.datetime.now(dt.timezone.utc).isoformat()}\n")
         return 0
 
-    # change detection: skip if the notebook is unchanged and was submitted <6h ago
-    import hashlib
-
     nb_sha = hashlib.sha256(nb_path.read_bytes()).hexdigest()
+    now = dt.datetime.now(dt.timezone.utc)
     last_path = SCORES / "last_result.json"
-    if os.environ.get("FORCE_SUBMIT", "false").lower() != "true" and last_path.exists():
+    last = None
+    if last_path.exists():
         try:
             last = json.loads(last_path.read_text())
-            if last.get("sha") == nb_sha and last.get("ts"):
-                last_ts = dt.datetime.fromisoformat(last["ts"])
-                age_h = (dt.datetime.now(dt.timezone.utc) - last_ts).total_seconds() / 3600.0
-                if age_h < 6.0:
-                    print(f"SKIP: notebook unchanged (sha {nb_sha[:12]}), last submit {age_h:.1f}h ago (<6h).")
-                    save(
-                        SCORES / "LAST_RUN.md",
-                        f"# Last run\n\n- time: {dt.datetime.now(dt.timezone.utc).isoformat()}\n"
-                        f"- action: skipped (unchanged, last submit {age_h:.1f}h ago)\n"
-                        f"- last score: **{last.get('score')}** (v{last.get('version')})\n",
-                    )
-                    return 0
         except Exception as exc:  # noqa: BLE001
             print(f"could not parse last_result.json: {exc}")
 
-    # quota check (best-effort: format unknown, so only skip on explicit zero)
-    p = run(["kaggle", "competitions", "submission-limits", COMP, "--json"])
-    save(SCORES / "last_limits.txt", ((p.stdout if p else "") or "") + "\n" + ((p.stderr if p else "") or ""))
+    # -------------------------------------------------- poll pending score
+    items = fetch_submissions()
+    mine = ours(items)
+    latest = mine[0] if mine else None
+    latest_score = score_of(latest)
+    print(f"our latest submission: {latest} -> score={latest_score}")
 
+    force = os.environ.get("FORCE_SUBMIT", "false").lower() == "true"
+    unchanged = last is not None and last.get("sha") == nb_sha
+    if unchanged and not force and last:
+        age_h = (now - dt.datetime.fromisoformat(last["ts"])).total_seconds() / 3600.0 if last.get("ts") else 99.0
+        pending_here = last.get("score") in (None, "", "pending")
+        if pending_here and age_h < 10.0 and latest_score is None:
+            # our previous submission is still being scored (~6h) - just poll
+            print(f"SKIP: awaiting score of v{last.get('version')} ({age_h:.1f}h old).")
+            save(
+                SCORES / "LAST_RUN.md",
+                f"# Last run\n\n- time: {now.isoformat()}\n- action: polled (awaiting score)\n"
+                f"- version: {last.get('version')}\n- current score: **{latest_score or 'pending'}**\n",
+            )
+            if latest_score and latest_score != last.get("score"):
+                rec = dict(last)
+                rec["score"] = latest_score
+                rec["scored_at"] = now.isoformat()
+                append_record(rec)
+                save(SCORES / "last_result.json", rec)
+                write_step_summary(f"## Score arrived: **{latest_score}** (v{rec.get('version')})\n")
+            return 0
+        if latest_score is not None and age_h < 6.0:
+            print(f"SKIP: unchanged, scored {latest_score} {age_h:.1f}h ago (<6h).")
+            save(
+                SCORES / "LAST_RUN.md",
+                f"# Last run\n\n- time: {now.isoformat()}\n- action: skipped (recently scored)\n"
+                f"- score: **{latest_score}** (v{last.get('version')})\n",
+            )
+            if latest_score != last.get("score"):
+                rec = dict(last)
+                rec["score"] = latest_score
+                append_record(rec)
+                save(SCORES / "last_result.json", rec)
+            return 0
+
+    # ---------------------------------------------------------------- push
     user = discover_username()
     if not user:
         print("FATAL: could not discover Kaggle username", file=sys.stderr)
@@ -162,13 +222,11 @@ def main() -> int:
     kernel_ref = f"{user}/generalist-agent-solution"
     print("kernel:", kernel_ref)
 
-    # write kernel metadata with the real username
     meta_path = SOL / "kernel-metadata.json"
     meta = json.loads(meta_path.read_text())
     meta["id"] = kernel_ref
     meta_path.write_text(json.dumps(meta, indent=2))
 
-    # ------------------------------------------------------------------ push
     push = run(["kaggle", "kernels", "push", "-p", str(SOL)], timeout=3600)
     if push is None or push.returncode != 0:
         print("FATAL: kernels push failed", file=sys.stderr)
@@ -183,15 +241,17 @@ def main() -> int:
     version = int(m.group(1))
     print("pushed kernel version:", version)
 
-    # ---------------------------------------------------------------- submit
+    # -------------------------------------------------------------- submit
+    # Scoring takes ~6h; do not block the job for it. A bounded wait catches
+    # immediate rejections (bad metadata, quota); the next scheduled run polls.
     submit_args = [
         "kaggle", "competitions", "submit", COMP,
         "-k", kernel_ref,
         "-v", str(version),
-        "-m", f"generalist-agent solution v{version}",
-        "--wait", "9000", "--poll-interval", "60",
+        "-m", f"{DESC_PREFIX}{version}",
+        "--wait", "300", "--poll-interval", "30",
     ]
-    sub = run(submit_args, timeout=10800)
+    sub = run(submit_args, timeout=900)
     sub_blob = ((sub.stdout if sub else "") or "") + "\n" + ((sub.stderr if sub else "") or "")
     save(SCORES / "last_submit.txt", sub_blob)
 
@@ -199,41 +259,34 @@ def main() -> int:
         low = sub_blob.lower()
         if any(t in low for t in ("limit", "quota", "daily allowance", "exceeded")):
             print("Submission skipped: daily quota exhausted.")
-            save(SCORES / "LAST_RUN.md", f"quota exhausted at {dt.datetime.now(dt.timezone.utc).isoformat()}\n")
+            save(SCORES / "LAST_RUN.md", f"quota exhausted at {now.isoformat()}\n")
             return 0
-        print("FATAL: submission failed", file=sys.stderr)
-        return 1
+        print("WARNING: submit command failed; checking whether it registered anyway", file=sys.stderr)
 
-    score = extract_score()
-    if score is None:
-        # maybe still scoring; record what we have
-        m2 = re.search(r"score\s*[=:]\s*([0-9.]+)", sub_blob, re.I)
-        score = m2.group(1) if m2 else "pending"
+    # find our submission for this version
+    items = fetch_submissions()
+    mine = ours(items)
+    target = next((it for it in mine if version_of(it) == version), None)
+    score = score_of(target) or "pending"
 
     record = {
-        "ts": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "ts": now.isoformat(),
         "kernel": kernel_ref,
         "version": version,
         "score": score,
         "sha": nb_sha,
         "git_sha": os.environ.get("GITHUB_SHA", ""),
     }
-    with (SCORES / "submissions.jsonl").open("a") as fh:
-        fh.write(json.dumps(record) + "\n")
+    append_record(record)
+    save(SCORES / "last_result.json", record)
 
     save(
         SCORES / "LAST_RUN.md",
-        f"# Last run\n\n- time: {record['ts']}\n- kernel: `{kernel_ref}` v{version}\n- score: **{score}**\n",
+        f"# Last run\n\n- time: {record['ts']}\n- kernel: `{kernel_ref}` v{version}\n"
+        f"- score: **{score}** (pending scores arrive ~6h after submission)\n",
     )
-
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a") as fh:
-            fh.write(f"## Submission v{version}\n\n- score: **{score}**\n- kernel: `{kernel_ref}`\n")
-
+    write_step_summary(f"## Submission v{version}\n\n- score: **{score}**\n- kernel: `{kernel_ref}`\n")
     print(f"SCORE={score} VERSION={version}")
-    # exported for the workflow step that opens the PR
-    save(SCORES / "last_result.json", record)
     return 0
 
 

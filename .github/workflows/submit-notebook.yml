@@ -53,8 +53,21 @@ jobs:
             echo "No submission result recorded; skipping PR."
             exit 0
           fi
+          # Only open a PR when the recorded score/version actually changed
+          if [ -f scores/.last_pr_version ]; then
+            prev="$(cat scores/.last_pr_version)"
+            cur="$(python -c "import json;print(json.load(open('scores/last_result.json'))['version'])")"
+            prevscore="$(cat scores/.last_pr_score 2>/dev/null || echo none)"
+            curscore="$(python -c "import json;print(json.load(open('scores/last_result.json'))['score'])")"
+            if [ "$prev" = "$cur" ] && [ "$prevscore" = "$curscore" ]; then
+              echo "No score/version change since last PR; skipping."
+              exit 0
+            fi
+          fi
           SCORE="$(python -c "import json;print(json.load(open('scores/last_result.json'))['score'])")"
           VERSION="$(python -c "import json;print(json.load(open('scores/last_result.json'))['version'])")"
+          printf '%s' "$VERSION" > scores/.last_pr_version
+          printf '%s' "$SCORE" > scores/.last_pr_score
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scores solution/kernel-metadata.json
