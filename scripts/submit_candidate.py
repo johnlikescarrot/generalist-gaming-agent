@@ -130,8 +130,6 @@ def wait_for_kernel(api, ref: str, wait_min: int) -> tuple[bool, str]:
         last = status_name(getattr(status, "status", status))
         failure = str(getattr(status, "failure_message", "") or "")
         print(f"Kernel {ref}: {last}" + (f" ({failure})" if failure else ""), flush=True)
-        if last in {"COMPLETE", "COMPLETED", "SUCCESS", "DONE"}:
-            return True, last
         if last in {"ERROR", "FAILED", "CANCELLED", "CANCELED"} or failure:
             return False, last + (f": {failure}" if failure else "")
         time.sleep(20)
