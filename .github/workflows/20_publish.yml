@@ -1,0 +1,38 @@
+name: 20 Publish kernel
+on:
+  workflow_dispatch:
+    inputs:
+      title: {description: "kernel title", default: "GGA Arena Submission"}
+      slug: {description: "kernel slug", default: "gga-arena-submission"}
+      datasets: {description: "dataset sources json", default: ""}
+      kernels: {description: "kernel sources json", default: ""}
+  push:
+    branches: ['arena/bb024b4e-generalist-gaming-agent']
+    paths: ['notebook/gga_submission.ipynb', 'ci/publish.py', '.github/workflows/20_publish.yml']
+permissions: {contents: write}
+concurrency: {group: publish-gga, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/bb024b4e-generalist-gaming-agent}
+      - name: publish
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          TITLE: ${{ github.event.inputs.title || 'GGA Arena Submission' }}
+          KERNEL_SLUG: ${{ github.event.inputs.slug || 'gga-arena-submission' }}
+          DATASETS: ${{ github.event.inputs.datasets }}
+          KERNELS: ${{ github.event.inputs.kernels }}
+        run: |
+          mkdir -p ci_state
+          [ -n "$DATASETS" ] && export DATASETS || export DATASETS='["dfranzen/pennyroyal-v253"]'
+          [ -n "$KERNELS" ] && export KERNELS || export KERNELS='["ozertuu/gga-sglang-cache-builder"]'
+          python3 ci/publish.py 2>&1 | tee ci_state/publish.log
+      - name: record
+        if: always()
+        run: |
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add ci_state && git commit -m "ci: publish state [skip ci]" || echo none
+          bash ci/push.sh || true
