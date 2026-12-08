@@ -181,6 +181,34 @@
         "sonnguyen10/gga-arena-ci-selftest": "2026-12-08 15:17:36.413000",
         "sonnguyen10/gga-v1-baseline-0429": "2026-12-08 15:13:37.140000"
       }
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T16:36:38Z",
+      "message": "APEX v1 (0.429 reference stack + knob overlay)",
+      "events": [],
+      "pre_kernels": {
+        "sonnguyen10/generalist-agent-solution": "2026-12-08 16:34:56.423000",
+        "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns": "2026-12-08 16:06:27.987000",
+        "sonnguyen10/gga-arena-submission": "2026-12-08 15:52:39.237000",
+        "sonnguyen10/gga-arena-ci-selftest": "2026-12-08 15:17:36.413000",
+        "sonnguyen10/gga-v1-baseline-0429": "2026-12-08 15:13:37.140000"
+      }
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T16:40:50Z",
+      "message": "APEX v1 (0.429 reference stack + knob overlay)",
+      "events": [
+        {
+          "t": "2026-12-08T16:40:52Z",
+          "event": "push",
+          "rc": 0,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        }
+      ]
     }
   ]
 }

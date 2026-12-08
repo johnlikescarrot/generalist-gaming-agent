@@ -20,8 +20,8 @@ sonnguyen10/gga-arena-ci-selftest has status "KernelWorkerStatus.ERROR"
 + sleep 3
 + for r in sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-arena-submission sonnguyen10/gga-arena-ci-selftest sonnguyen10/gga-v1-baseline-0429
 + echo -n 'sonnguyen10/gga-v1-baseline-0429 : '
-sonnguyen10/gga-v1-baseline-0429 : + tail -1
-+ kaggle kernels status sonnguyen10/gga-v1-baseline-0429
+sonnguyen10/gga-v1-baseline-0429 : + kaggle kernels status sonnguyen10/gga-v1-baseline-0429
++ tail -1
 sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
 + sleep 3
 + sleep 3
@@ -30,4 +30,5 @@ sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
 + kaggle competitions submissions -c generalist-gaming-agent --csv
 + head -6
 fileName,date,description,status,publicScore,privateScore
+submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.PENDING,,
 submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.PENDING,,
