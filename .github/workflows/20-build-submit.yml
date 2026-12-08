@@ -88,7 +88,8 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
         run: |
-          python scripts/probe_submit.py "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns" "${{ inputs.version }}"
+          mkdir -p ci_logs
+          python scripts/probe_submit.py "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns" "${{ inputs.version }}" 2>&1 | tee ci_logs/probe_submit.txt
         continue-on-error: true
 
       - name: Push and submit
@@ -111,7 +112,7 @@ jobs:
         if: always()
         run: |
           git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
-          git add -f submissions
+          git add -f submissions ci_logs
           git commit -m "submission: ${{ steps.build.outputs.name }} result [skip ci]" || echo "nothing"
           for i in 1 2 3 4 5; do
             git fetch origin arena/d59eee47-generalist-gaming-agent
