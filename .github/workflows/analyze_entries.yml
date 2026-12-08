@@ -27,8 +27,11 @@ jobs:
       - run: pip install --quiet kaggle six python-dateutil
       - name: fetch sources
         run: |
+          mkdir -p logs
           source scripts/kaggle_env.sh
-          python scripts/fetch_entry_sources.py --entries entries
+          set -o pipefail
+          python scripts/fetch_entry_sources.py --entries entries 2>&1 | tee logs/fetch_entry_sources.log
+          python scripts/analyze_entries.py --entries entries 2>&1 | tee logs/analyze.log
       - name: shrink bundles (keep only source + logs + small json)
         run: |
           find entries -type d -name __pycache__ -prune -exec rm -rf {} + || true
