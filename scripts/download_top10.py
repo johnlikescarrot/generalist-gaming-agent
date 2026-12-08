@@ -30,8 +30,17 @@ def api_get(path, params=None, timeout=60):
     elif USER and KEY:
         import base64
         req.add_header("Authorization", "Basic " + base64.b64encode(f"{USER}:{KEY}".encode()).decode())
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < 5:
+                wait = 20 * (2 ** attempt)
+                print(f"HTTP {e.code} on {path}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            raise
 
 
 def api_json(path, params=None):
@@ -40,13 +49,20 @@ def api_json(path, params=None):
 
 def run(cmd, timeout=600, cwd=None):
     print("+", " ".join(cmd), flush=True)
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
-        print((p.stdout or "")[-4000:]); print((p.stderr or "")[-2000:], file=sys.stderr)
-        return p.returncode, (p.stdout or "") + (p.stderr or "")
-    except subprocess.TimeoutExpired as e:
-        print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
-        return 124, str(e)
+    for attempt in range(4):
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
+            print((p.stdout or "")[-4000:]); print((p.stderr or "")[-2000:], file=sys.stderr)
+            out = (p.stdout or "") + (p.stderr or "")
+            if p.returncode != 0 and ("429" in out or "TooManyRequests" in out or "rate limit" in out.lower()) and attempt < 3:
+                wait = 30 * (2 ** attempt)
+                print(f"rate-limited on {cmd[:3]}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            return p.returncode, out
+        except subprocess.TimeoutExpired as e:
+            print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
+            return 124, str(e)
 
 
 def list_kernels():
@@ -158,6 +174,12 @@ def pull_output(ref, dest: Path):
                 except OSError: pass
         if outdir.exists() and not any(outdir.iterdir()):
             outdir.rmdir()
+    # Logs via CLI (kaggle 2.x `kernels logs`)
+    rc, out = run(["kaggle", "kernels", "logs", ref], timeout=180)
+    if rc == 0 and out.strip():
+        (dest / "log.txt").write_text(out[-2_000_000:])
+        info["log_cli"] = "kaggle kernels logs"
+        return info
     # Logs: try a few known endpoints, save any text we get
     for lp in [f"/kernels/log/{ref}", f"/kernels/logs/{ref}"]:
         try:
@@ -248,7 +270,15 @@ def main():
             snapshot_scores = {e["ref"]: e.get("score") for e in json.loads(snap.read_text())}
         except Exception:
             pass
-    items = list_kernels()
+    try:
+        items = list_kernels()
+    except Exception as e:
+        print(f"list_kernels failed ({e}); falling back to research/notebooks.json snapshot", file=sys.stderr)
+        snap_path = Path("research/notebooks.json")
+        if not snap_path.exists():
+            raise
+        items = [{"ref": e2["ref"], "publicScore": e2.get("score")} for e2 in json.loads(snap_path.read_text())]
+        time.sleep(30)
     (root / "kernels_list_raw.json").write_text(json.dumps(items, indent=2)[:2_000_000])
     seen, refs = set(), []
     for it in items:
@@ -281,6 +311,7 @@ def main():
         if ipynbs:
             entry["summary"] = summarize_notebook(ipynbs[0])
         entry["output"] = pull_output(ref, dest)
+        time.sleep(5)
         index.append(entry)
         (root / "index.json").write_text(json.dumps(index, indent=2, default=str)[:4_000_000])
 

@@ -6,12 +6,12 @@ The repository includes an experimental exploration-first policy in `notebook/ag
 
 ## GitHub Actions
 
-- **Collect top GGA notebook entries** (`collect-kaggle-top-entries.yml`), **Collect top Kaggle code entries** (`collect-entries.yml`), **Kaggle top-entry research** (`kaggle-top-entry-research.yml`), and **Download top-10 Kaggle notebooks** (`download-top10.yml`) are manually triggered collection variants. They archive source/metadata and available outputs/logs; some limit or summarize large output files. They do not mirror all attached input datasets or model weights.
+- **Collect top GGA notebook entries** (`collect-kaggle-top-entries.yml`), **Collect top Kaggle code entries** (`collect-entries.yml`), **Kaggle top-entry research** (`kaggle-top-entry-research.yml`), **Archive top 10 GGA notebooks** (`archive-top10.yml`), and **Download top-10 Kaggle notebooks** (`download-top10.yml`) are manually triggered collection variants. They archive source/metadata and available outputs/logs; some limit or summarize large output files. They do not mirror all attached input datasets or model weights.
 - **GGA job runner** (`gga.yml`) and **Publish and submit notebook** (`publish-submit.yml`) provide manually dispatched Kaggle operations. Submitting is an explicit mode; results are uploaded as artifacts, not pushed into Git.
 - **Push Kaggle notebook and optionally submit** (`push-submit.yml`) is an additional manual path. Kaggle-side submission through this CLI interface has not been validated here.
 - **CI** (`ci.yml`) runs policy tests and validates that the notebook is in sync with the source.
 
-No workflow is scheduled or runs an unbounded submission loop. Kaggle-hosted execution and reruns are required to evaluate a score.
+No Kaggle workflow is scheduled or runs an unbounded submission loop. CI runs on pushes and pull requests; Kaggle-hosted execution and reruns are required to evaluate a score.
 
 ## Authentication and safety
 
