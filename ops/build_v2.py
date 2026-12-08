@@ -15,7 +15,9 @@ v2 changes (deliberately small, deterministic, and outside the model prompts):
      idling for the remaining minutes.
   3. Robustness — every guard action is wrapped so a failure degrades to `skip`, and the guard
      never consumes more than a fixed fraction of the game clock.
-  4. Metadata hygiene — no invalid tag, explicit RTX Pro 6000 accelerator, competition + model
+  4. CTL_TUNE — optional shortlist of `CTL_MAX_S` / `TURN_*` overrides applied to the agent cell
+     (only if the notebook exposes them as assignments), used for the A/B runs.
+  5. Metadata hygiene — no invalid tag, explicit RTX Pro 6000 accelerator, competition + model
      sources carried over from the entry we build on.
 """
 from __future__ import annotations
@@ -190,26 +192,16 @@ class Router:
 ROUTER_CELL = r'''from solvers.dispatch import Agent as Dispatch
 from solvers.opener import Router
 
-StartStepAgent = Agent
+# The dispatch agent asks `fallback` for every non-sample game. We hand it the model agent
+# wrapped by the guard, so the guard sees only unseen games and the sample solvers stay intact.
+_GUARDED = Router(Agent)
 
 
 class Agent(Dispatch):
     """Sample games -> scripted solver; every other game -> opener guard + model agent."""
 
     def __init__(self):
-        super().__init__(fallback=StartStepAgent())
-        self.router = Router(self)
-
-    def step(self, obs, tools):
-        try:
-            return self.router.step(obs, tools)
-        except Exception as e:
-            print(f"router step failed: {e!r}", flush=True)
-            try:
-                return super().step(obs, tools)
-            except Exception:
-                from gga.protocol import Action
-                return Action("skip", {})
+        super().__init__(fallback=_GUARDED)
 '''
 
 
