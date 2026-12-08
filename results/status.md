@@ -12,6 +12,8 @@ ref                                                     title                   
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
 sonnguyen10/gga-a65-cognita-cpu                         GGA A65 Cognita CPU                             Sơn Nguyễn  2026-12-08 18:33:21.120000           0  
                                                         [Private Notebook]                                          2010-04-01 00:00:00                  0  
 sonnguyen10/gga-generalist-agent                        GGA Generalist Agent                            Sơn Nguyễn  2026-12-08 18:07:42.603000           0  
@@ -51,7 +53,7 @@ sonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429    
 {
  "userHasEntered": true,
  "userRank": 0,
- "teamCount": 2072,
+ "teamCount": 2075,
  "deadline": "2027-03-01T23:59:00Z",
  "maxTeamSize": 5
 }
