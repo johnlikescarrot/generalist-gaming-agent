@@ -1,11 +1,34 @@
 name: probe
 on:
   workflow_dispatch:
-  push:
-    branches: ['**']
 jobs:
   p:
     runs-on: ubuntu-latest
+    env:
+      KAGGLE_API_TOKEN: KGAT_085c61579a428621ece4c36b896b0c94
     steps:
-      - run: echo "hello from gha"; python3 -V; whoami
-      - run: git --version
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: install
+        run: pip install -q kaggle
+      - name: auth + whoami
+        run: |
+          python - <<'PY'
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api = KaggleApi(); api.authenticate()
+          print("USER:", api.config_values.get("username"))
+          print("AUTH:", api.config_values.get("auth_method"))
+          PY
+      - name: comp info
+        run: |
+          kaggle competitions list --search generalist-gaming-agent --csv 2>&1 | head -10
+          echo "=== files ==="
+          kaggle competitions files generalist-gaming-agent --csv 2>&1 | head -60
+          echo "=== submissions ==="
+          kaggle competitions submissions generalist-gaming-agent --csv 2>&1 | head -40
+          echo "=== leaderboard ==="
+          kaggle competitions leaderboard generalist-gaming-agent --csv 2>&1 | head -20
+      - name: kernels
+        run: |
+          kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 15 --csv 2>&1 | head -30
