@@ -34,8 +34,18 @@ print("kaggle version:")
 run(["--version"])
 print("\n=== whoami ===")
 run(["config", "view"])
-print("\n=== kernels push (script) ===")
-run(["kernels", "push", "-p", str(WORK)])
+print("\n=== our kernel status ===")
+run(["kernels", "status", "sonnguyen10/gga-a65-cognita-cpu/1"])
+print("\n=== our kernel output ===")
+run(["kernels", "output", "sonnguyen10/gga-a65-cognita-cpu", "-p", "/tmp/a65out"])
+import pathlib as _p
+for f in sorted(_p.Path("/tmp/a65out").rglob("*")):
+    if f.is_file():
+        print("FILE:", f, f.stat().st_size)
+        try:
+            print(f.read_text(errors="replace")[:2500])
+        except Exception:
+            pass
 print("\n=== competitions list ===")
 run(["competitions", "list", "-s", "generalist"])
 print("\n=== submissions ===")

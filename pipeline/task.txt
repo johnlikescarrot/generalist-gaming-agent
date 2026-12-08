@@ -1,1 +1,1 @@
-gpupush submissions/a65-cognita-cpu
+kops-cli
