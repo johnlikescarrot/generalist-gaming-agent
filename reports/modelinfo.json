@@ -1,32 +1,1196 @@
 {
  "qwen-lm/qwen-3-vl": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 24,
+  "instances": [
+   {
+    "slug": "235b-a22b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 942695934009,
+    "version": 2,
+    "id": 440180,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "235b-a22b-instruct-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 475219172617,
+    "version": 1,
+    "id": 449210,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "235b-a22b-thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 942695936394,
+    "version": 2,
+    "id": 440216,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "235b-a22b-thinking-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 475219185497,
+    "version": 1,
+    "id": 449043,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "2b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8526206868,
+    "version": 1,
+    "id": 463107,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "2b-instruct-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 6956672710,
+    "version": 1,
+    "id": 463117,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "2b-thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8526207474,
+    "version": 1,
+    "id": 463114,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "2b-thinking-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 6956673184,
+    "version": 1,
+    "id": 463120,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "30b-a3b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 124299254843,
+    "version": 1,
+    "id": 449104,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "30b-a3b-instruct-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 64526033084,
+    "version": 1,
+    "id": 449051,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "30b-a3b-thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 124299255370,
+    "version": 1,
+    "id": 449177,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "30b-a3b-thinking-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 64526028061,
+    "version": 1,
+    "id": 449094,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "32b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 133445863396,
+    "version": 1,
+    "id": 463152,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "32b-instruct-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 71053583864,
+    "version": 1,
+    "id": 463150,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "32b-thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 133445864030,
+    "version": 1,
+    "id": 463153,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "32b-thinking-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 71053571442,
+    "version": 1,
+    "id": 463151,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "4b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8887291158,
+    "version": 1,
+    "id": 457027,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "4b-instruct-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 12062063040,
+    "version": 1,
+    "id": 457028,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "4b-thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8887291049,
+    "version": 1,
+    "id": 457024,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "4b-thinking-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 12062063690,
+    "version": 1,
+    "id": 457029,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "8b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 17545914309,
+    "version": 1,
+    "id": 457026,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "8b-instruct-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 21200194392,
+    "version": 1,
+    "id": 457030,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "8b-thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 17545914204,
+    "version": 1,
+    "id": 457025,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "8b-thinking-fp8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 21200195035,
+    "version": 1,
+    "id": 457031,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   }
+  ]
  },
  "qwen-lm/qwen2.5-vl": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 8,
+  "instances": [
+   {
+    "slug": "32b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 68299246639,
+    "version": 2,
+    "id": 269160,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "32b-instruct-awq",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 20722786167,
+    "version": 2,
+    "id": 269257,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "3b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 7520918159,
+    "version": 2,
+    "id": 208789,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "3b-instruct-awq",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 3417689130,
+    "version": 2,
+    "id": 269237,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "72b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 146833335063,
+    "version": 2,
+    "id": 209241,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "72b-instruct-awq",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 43021049500,
+    "version": 2,
+    "id": 269271,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "7b-instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 16595979835,
+    "version": 2,
+    "id": 208790,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "7b-instruct-awq",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 6939964776,
+    "version": 2,
+    "id": 269240,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   }
+  ]
  },
  "google/gemma-3": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 50,
+  "instances": [
+   {
+    "slug": "gemma-3-12b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 24916102438,
+    "version": 1,
+    "id": 242155,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-12b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 24916102438,
+    "version": 1,
+    "id": 241881,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-1b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 2071681378,
+    "version": 1,
+    "id": 242242,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-1b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 2138790496,
+    "version": 1,
+    "id": 242478,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-27b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 55137694291,
+    "version": 1,
+    "id": 241952,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-27b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 55137694291,
+    "version": 1,
+    "id": 241914,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-4b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 8638395890,
+    "version": 1,
+    "id": 241319,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-4b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH",
+    "bytes": 8638395890,
+    "version": 1,
+    "id": 241307,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-12b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 24414136008,
+    "version": 1,
+    "id": 239473,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-12b-it-qat-int4-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 24414137010,
+    "version": 1,
+    "id": 287641,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-12b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 24414137010,
+    "version": 1,
+    "id": 287642,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-12b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 24414133048,
+    "version": 1,
+    "id": 242103,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-1b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 2039043400,
+    "version": 1,
+    "id": 239467,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-1b-it-qat-int4-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 2039043563,
+    "version": 1,
+    "id": 287644,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-1b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 2039043563,
+    "version": 1,
+    "id": 287646,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-1b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 2039041951,
+    "version": 1,
+    "id": 242078,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-270m",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 575456298,
+    "version": 2,
+    "id": 410133,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-270m-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 575456338,
+    "version": 1,
+    "id": 410134,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-270m-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 575456338,
+    "version": 1,
+    "id": 410129,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-270m-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 575454791,
+    "version": 1,
+    "id": 410127,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-27b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 54904341526,
+    "version": 1,
+    "id": 239490,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-27b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 54904342473,
+    "version": 1,
+    "id": 287647,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-27b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 54904338566,
+    "version": 1,
+    "id": 241906,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-4b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8639602756,
+    "version": 1,
+    "id": 239470,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma-3-4b-it-qat-int4-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8639603818,
+    "version": 1,
+    "id": 287643,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-4b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8639603818,
+    "version": 1,
+    "id": 287645,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-4b-pt",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8639599796,
+    "version": 1,
+    "id": 242090,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "3.0-12b-it-sfp",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GEMMA_CPP",
+    "bytes": 13630487474,
+    "version": 1,
+    "id": 241308,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "3.0-1b-it-sfp",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GEMMA_CPP",
+    "bytes": 1306787840,
+    "version": 2,
+    "id": 241300,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "3.0-270m-it-sfp",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GEMMA_CPP",
+    "bytes": 440664064,
+    "version": 1,
+    "id": 410130,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "3.0-27b-it-sfp",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GEMMA_CPP",
+    "bytes": 29280492978,
+    "version": 1,
+    "id": 241519,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "3.0-4b-it-sfp",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GEMMA_CPP",
+    "bytes": 5405897906,
+    "version": 1,
+    "id": 241303,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-12b-it-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 8928674144,
+    "version": 3,
+    "id": 269134,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-12b-pt-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 8928672768,
+    "version": 1,
+    "id": 269138,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-1b-it-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 1003541152,
+    "version": 3,
+    "id": 269119,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-1b-pt-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 1003539776,
+    "version": 1,
+    "id": 269120,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-27b-it-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 18087369664,
+    "version": 4,
+    "id": 269146,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-27b-pt-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 18087368288,
+    "version": 1,
+    "id": 269156,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-4b-it-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 4006302432,
+    "version": 3,
+    "id": 269123,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-4b-pt-qat-q4_0",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 4006301056,
+    "version": 1,
+    "id": 269121,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-270m-it-int8",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TF_LITE",
+    "bytes": 607956053,
+    "version": 1,
+    "id": 410132,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma3-1b-it-int4",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TF_LITE",
+    "bytes": 1104632971,
+    "version": 1,
+    "id": 242281,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-3-270m",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 423723471,
+    "version": 1,
+    "id": 410128,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma-3-270m-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 423739741,
+    "version": 1,
+    "id": 410135,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma3-12b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 19768867415,
+    "version": 1,
+    "id": 237760,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma3-12b-int4",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 18475888929,
+    "version": 2,
+    "id": 242511,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma3-12b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 19768382744,
+    "version": 1,
+    "id": 237764,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma3-12b-it-int4",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 18534369725,
+    "version": 2,
+    "id": 242489,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"
+   },
+   {
+    "slug": "gemma3-1b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 1561201311,
+    "version": 1,
+    "id": 237773,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "gemma3-1b-int4",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 1238750870,
+    "version": 2,
+    "id": 242768,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   }
+  ]
  },
  "google/gemma-4": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 47,
+  "instances": [
+   {
+    "slug": "gemma-4-12b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 23951754201,
+    "version": 2,
+    "id": 680409,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-12b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 23951772534,
+    "version": 2,
+    "id": 680410,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-12b-it-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 877921975,
+    "version": 2,
+    "id": 680403,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-12b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 3128668544,
+    "version": 2,
+    "id": 681784,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-12b-it-qat-q4_0-unquantized-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 877939354,
+    "version": 2,
+    "id": 681786,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 51644311062,
+    "version": 1,
+    "id": 619361,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 51644324361,
+    "version": 1,
+    "id": 619366,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b-it-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 871629371,
+    "version": 1,
+    "id": 653224,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 51644336598,
+    "version": 2,
+    "id": 681785,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b-it-qat-q4_0-unquantized-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 871647709,
+    "version": 2,
+    "id": 681790,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 62578656846,
+    "version": 1,
+    "id": 619349,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 62578670545,
+    "version": 1,
+    "id": 619353,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b-it-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 971244060,
+    "version": 1,
+    "id": 653225,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 62578682779,
+    "version": 2,
+    "id": 681783,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b-it-qat-q4_0-unquantized-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 971262426,
+    "version": 2,
+    "id": 681796,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 10278821003,
+    "version": 1,
+    "id": 619383,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 10278834183,
+    "version": 1,
+    "id": 619384,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 189766843,
+    "version": 1,
+    "id": 653222,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-qat-mobile-transformers",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 2490338007,
+    "version": 2,
+    "id": 681792,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 10241077358,
+    "version": 2,
+    "id": 681789,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-qat-q4_0-unquantized-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 189785201,
+    "version": 2,
+    "id": 681799,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 16024795160,
+    "version": 1,
+    "id": 619371,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 16024808340,
+    "version": 1,
+    "id": 619374,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 191339707,
+    "version": 1,
+    "id": 653223,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it-qat-mobile-transformers",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 3557320778,
+    "version": 1,
+    "id": 681801,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it-qat-q4_0-unquantized",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 15914702139,
+    "version": 2,
+    "id": 681798,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it-qat-q4_0-unquantized-assistant",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 191358065,
+    "version": 2,
+    "id": 681797,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-12b-it-qat-q4_0-gguf",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 7151021483,
+    "version": 2,
+    "id": 681791,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b-it-qat-q4_0-gguf",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 15634217687,
+    "version": 2,
+    "id": 681781,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b-it-qat-q4_0-gguf",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 18851753971,
+    "version": 2,
+    "id": 681800,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-qat-q4_0-gguf",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 4336375915,
+    "version": 2,
+    "id": 681787,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it-qat-q4_0-gguf",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_GGUF",
+    "bytes": 6146519531,
+    "version": 2,
+    "id": 681795,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 95588367157,
+    "version": 1,
+    "id": 628377,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-26b-a4b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 95690135022,
+    "version": 1,
+    "id": 628371,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 115812848971,
+    "version": 1,
+    "id": 624989,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 115776529363,
+    "version": 1,
+    "id": 624990,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 18259285084,
+    "version": 1,
+    "id": 624832,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 18245165348,
+    "version": 1,
+    "id": 624824,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 28902357123,
+    "version": 1,
+    "id": 624843,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_FLAX",
+    "bytes": 28905240703,
+    "version": 1,
+    "id": 624839,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-onnx",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_ONNX",
+    "bytes": 47667021858,
+    "version": 1,
+    "id": 619406,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-12b-it-qat-w4a16-ct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_OTHER",
+    "bytes": 10296456900,
+    "version": 2,
+    "id": 681788,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-31b-it-qat-w4a16-ct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_OTHER",
+    "bytes": 23297590856,
+    "version": 2,
+    "id": 681780,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-qat-mobile-ct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_OTHER",
+    "bytes": 2704256245,
+    "version": 2,
+    "id": 681779,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e2b-it-qat-w4a16-ct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_OTHER",
+    "bytes": 8348548407,
+    "version": 2,
+    "id": 681794,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it-qat-mobile-ct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_OTHER",
+    "bytes": 3766827312,
+    "version": 2,
+    "id": 681793,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "gemma-4-e4b-it-qat-w4a16-ct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_OTHER",
+    "bytes": 11546103780,
+    "version": 2,
+    "id": 681782,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   }
+  ]
  },
  "keras/qwen3-vl": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 8,
+  "instances": [
+   {
+    "slug": "qwen3_vl_2b_instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 4263095095,
+    "version": 1,
+    "id": 790135,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "qwen3_vl_2b_thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 4263095095,
+    "version": 1,
+    "id": 790140,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "qwen3_vl_32b_instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 66724390038,
+    "version": 1,
+    "id": 790471,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "qwen3_vl_32b_thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 66724390038,
+    "version": 1,
+    "id": 790515,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "qwen3_vl_4b_instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 8883961847,
+    "version": 1,
+    "id": 790163,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "qwen3_vl_4b_thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 8883961847,
+    "version": 1,
+    "id": 790196,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "qwen3_vl_8b_instruct",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 17542722897,
+    "version": 1,
+    "id": 790208,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   },
+   {
+    "slug": "qwen3_vl_8b_thinking",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS",
+    "bytes": 17542722897,
+    "version": 1,
+    "id": 790439,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   }
+  ]
  },
  "cohereforai/aya-vision": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 2,
+  "instances": [
+   {
+    "slug": "32b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 66294896352,
+    "version": 1,
+    "id": 234694,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   },
+   {
+    "slug": "8b",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 17284885714,
+    "version": 1,
+    "id": 234687,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   }
+  ]
  },
  "aishikai/qwen3-vl-4b-instruct-unsloth-bnb-4bit": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 1,
+  "instances": [
+   {
+    "slug": "bnb-4bit",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 4314818794,
+    "version": 1,
+    "id": 728856,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   }
+  ]
  },
  "dangkhoa2016/qwen-qwen3-vl-4b-instruct": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 1,
+  "instances": [
+   {
+    "slug": "default",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8887292644,
+    "version": 1,
+    "id": 755402,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   }
+  ]
  },
  "professorice/qwen3-vl-4b-instruct": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 1,
+  "instances": [
+   {
+    "slug": "official",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8887292732,
+    "version": 1,
+    "id": 764406,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"
+   }
+  ]
  },
  "emilylisa/qwen3-vl-4b-instruct": {
-  "instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"
+  "count": 1,
+  "instances": [
+   {
+    "slug": "default",
+    "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS",
+    "bytes": 8887284080,
+    "version": 1,
+    "id": 711825,
+    "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"
+   }
+  ]
  }
 }

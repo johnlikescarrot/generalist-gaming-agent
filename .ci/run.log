@@ -1,17 +1,17 @@
-== task at 2026-12-08T16:22:30Z ==
-SPEC {"task": "modelinfo", "seq": 4}
+== task at 2026-12-08T16:27:40Z ==
+SPEC {"task": "modelinfo", "seq": 5}
 running task: modelinfo
-== qwen-lm/qwen-3-vl {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== qwen-lm/qwen2.5-vl {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== google/gemma-3 {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== google/gemma-4 {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== keras/qwen3-vl {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== cohereforai/aya-vision {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== aishikai/qwen3-vl-4b-instruct-unsloth-bnb-4bit {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== dangkhoa2016/qwen-qwen3-vl-4b-instruct {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== professorice/qwen3-vl-4b-instruct {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== emilylisa/qwen3-vl-4b-instruct {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
-== task finished rc=0 at 2026-12-08T16:22:35Z ==
+== qwen-lm/qwen-3-vl {"count": 24, "instances": [{"slug": "235b-a22b-instruct", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 942695934009, "version": 2, "id": 440180, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}, {"slug": "235b-a22b-instruct-fp8", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 475219172617, "version": 1, "id": 449210, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}, {"slug": "235b-a22b-thinking", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 942695936394, "version": 2, "id": 440216, "type": "ModelInst
+== qwen-lm/qwen2.5-vl {"count": 8, "instances": [{"slug": "32b-instruct", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 68299246639, "version": 2, "id": 269160, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}, {"slug": "32b-instruct-awq", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 20722786167, "version": 2, "id": 269257, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}, {"slug": "3b-instruct", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 7520918159, "version": 2, "id": 208789, "type": "ModelInstanceType.MODEL_INSTANCE_
+== google/gemma-3 {"count": 50, "instances": [{"slug": "gemma-3-12b-it", "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH", "bytes": 24916102438, "version": 1, "id": 242155, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KAGGLE_VARIANT"}, {"slug": "gemma-3-12b-pt", "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH", "bytes": 24916102438, "version": 1, "id": 241881, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"}, {"slug": "gemma-3-1b-it", "framework": "ModelFramework.MODEL_FRAMEWORK_PY_TORCH", "bytes": 2071681378, "version": 1, "id": 242242, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_KA
+== google/gemma-4 {"count": 47, "instances": [{"slug": "gemma-4-12b", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 23951754201, "version": 2, "id": 680409, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}, {"slug": "gemma-4-12b-it", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 23951772534, "version": 2, "id": 680410, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}, {"slug": "gemma-4-12b-it-assistant", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 877921975, "version": 2, "id": 680403, "type": "ModelInstanceType.MODEL
+== keras/qwen3-vl {"count": 8, "instances": [{"slug": "qwen3_vl_2b_instruct", "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS", "bytes": 4263095095, "version": 1, "id": 790135, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"}, {"slug": "qwen3_vl_2b_thinking", "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS", "bytes": 4263095095, "version": 1, "id": 790140, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"}, {"slug": "qwen3_vl_32b_instruct", "framework": "ModelFramework.MODEL_FRAMEWORK_KERAS", "bytes": 66724390038, "version": 1, "id": 790471, "type": "ModelInstanceType.MODEL_INSTANCE_TY
+== cohereforai/aya-vision {"count": 2, "instances": [{"slug": "32b", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 66294896352, "version": 1, "id": 234694, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}, {"slug": "8b", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 17284885714, "version": 1, "id": 234687, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}]}
+== aishikai/qwen3-vl-4b-instruct-unsloth-bnb-4bit {"count": 1, "instances": [{"slug": "bnb-4bit", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 4314818794, "version": 1, "id": 728856, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}]}
+== dangkhoa2016/qwen-qwen3-vl-4b-instruct {"count": 1, "instances": [{"slug": "default", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 8887292644, "version": 1, "id": 755402, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}]}
+== professorice/qwen3-vl-4b-instruct {"count": 1, "instances": [{"slug": "official", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 8887292732, "version": 1, "id": 764406, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_BASE_MODEL"}]}
+== emilylisa/qwen3-vl-4b-instruct {"count": 1, "instances": [{"slug": "default", "framework": "ModelFramework.MODEL_FRAMEWORK_TRANSFORMERS", "bytes": 8887284080, "version": 1, "id": 711825, "type": "ModelInstanceType.MODEL_INSTANCE_TYPE_UNSPECIFIED"}]}
+== task finished rc=0 at 2026-12-08T16:27:44Z ==
 3.7M	entries
-212K	reports
+244K	reports
 872K	competition_data
