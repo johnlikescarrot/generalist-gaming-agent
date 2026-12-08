@@ -81,13 +81,25 @@ def list_entries(sort_by="scoreDescending", pages=2, page_size=50):
 
 
 def strip_notebook(nb):
+    """Drop outputs but keep the notebook nbformat-valid.
+
+    nbformat requires per-cell `metadata` (and `id` when nbformat_minor >= 5), so
+    removing those keys makes papermill/kaggle reject the file with
+    "The notebook is invalid and is missing an expected key: metadata".
+    """
     for cell in nb.get("cells", []):
+        cell.setdefault("metadata", {})
         if cell.get("cell_type") == "code":
             cell["outputs"] = []
             cell["execution_count"] = None
-        cell.pop("metadata", None)
-    nb["metadata"] = {k: v for k, v in (nb.get("metadata") or {}).items()
-                      if k in ("kernelspec", "language_info")}
+    meta = nb.get("metadata") or {}
+    nb["metadata"] = {
+        "kernelspec": meta.get("kernelspec") or {"display_name": "Python 3",
+                                                 "language": "python", "name": "python3"},
+        "language_info": meta.get("language_info") or {"name": "python"},
+    }
+    nb.setdefault("nbformat", 4)
+    nb.setdefault("nbformat_minor", 4)
     nb.pop("worksheets", None)
     return nb
 
