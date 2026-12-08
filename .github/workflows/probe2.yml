@@ -1,27 +1,41 @@
 name: probe2
 on:
   workflow_dispatch:
-    inputs:
-      cmd:
-        description: cmd
-        default: "version"
 jobs:
   p:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - name: setup
         run: |
           python3 -m pip install -q --upgrade kaggle
-          python3 -c "import kaggle, importlib.metadata as m; print('kaggle', m.version('kaggle'))"
-          kaggle --help 2>&1 | head -40
-      - name: auth-check
+          python3 -c "import importlib.metadata as m; print('kaggle', m.version('kaggle'))"
+      - name: probe
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          KG: ${{ inputs.cmd }}
         run: |
-          echo "token set? ${#KAGGLE_API_TOKEN}"
-          echo "cmd=$KG"
-          if [ -n "$KAGGLE_API_TOKEN" ]; then
-            kaggle competitions list --page-size 3 2>&1 | head -20
-          fi
+          mkdir -p results
+          {
+            echo "token_len=${#KAGGLE_API_TOKEN}"
+            echo "token_prefix=${KAGGLE_API_TOKEN:0:5}"
+            python3 -c "import importlib.metadata as m; print('kaggle_version=' + m.version('kaggle'))"
+            echo "--- competitions list ---"
+            kaggle competitions list --page-size 2 2>&1 | head -10
+            echo "--- kernels list (competition) ---"
+            kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 5 2>&1 | head -20
+            echo "--- kernel files ---"
+            kaggle kernels files ozertuu/gga-agent-0-429 2>&1 | head -20
+          } > results/probe.txt 2>&1
+          cat results/probe.txt
+      - name: commit
+        if: always()
+        run: |
+          git config user.name arena-agent
+          git config user.email arena-agent@users.noreply.github.com
+          git add results/probe.txt || true
+          git commit -m "probe results [skip ci]" || echo "nothing to commit"
+          git push
