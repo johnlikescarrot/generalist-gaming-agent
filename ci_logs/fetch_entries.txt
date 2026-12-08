@@ -1,11 +1,11 @@
 score-sorted candidates: 30
    1. ozertuu/gga-agent-0-429                                      votes= 177 title='GGA Agent 0.429+'
-   2. kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode  votes=  84 title='GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode'
-   3. shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin   votes=  12 title='GGA rebuild 0.399 credited (kindasomethin)'
+   2. kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode  votes=  85 title='GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode'
+   3. shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin   votes=  13 title='GGA rebuild 0.399 credited (kindasomethin)'
    4. dosjannazirbayev/notebook47bfca4f36                          votes=  28 title='notebook47bfca4f36'
    5. flexonafft/qwen-you-have-10-minutes-gga                      votes=  70 title='Qwen, You Have 10 Minutes | GGA'
    6. kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor   votes= 140 title='GGA 0.388 | Stateful Thinking Coach + Fast Actor'
-   7. goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388         votes=   1 title='GGA | Coach Agent Fixes + Noise A/B | LB 0.388'
+   7. goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388         votes=   2 title='GGA | Coach Agent Fixes + Noise A/B | LB 0.388'
    8. ozertuu/gga-sglang-cache-builder                             votes=  10 title='GGA SGLang Cache Builder'
    9. areebbb/gga-0-387-when-should-an-agent-ignore-its-coach      votes=  69 title='GGA 0.387 | When Should an Agent Ignore Its Coach?'
   10. dennis6886/gga-agent-qwen-actor-and-background-coach         votes=  66 title='GGA Agent | Qwen actor and background coach'
@@ -34,38 +34,21 @@ score-sorted candidates: 30
 [2/10] pull kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
    st=200 chars=304277 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [3/10] pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin
-    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/pull/shoryakumarmishra/gga-rebuild-0-399-credited-ki)
-    [429] retry in 8s (https://www.kaggle.com/api/v1/kernels/pull/shoryakumarmishra/gga-rebuild-0-399-credited-ki)
-    [429] retry in 14s (https://www.kaggle.com/api/v1/kernels/pull/shoryakumarmishra/gga-rebuild-0-399-credited-ki)
-    [429] retry in 26s (https://www.kaggle.com/api/v1/kernels/pull/shoryakumarmishra/gga-rebuild-0-399-credited-ki)
-    [429] retry in 50s (https://www.kaggle.com/api/v1/kernels/pull/shoryakumarmishra/gga-rebuild-0-399-credited-ki)
     [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=shoryakumarmishra&kernelSlug=gga-reb)
-    [429] retry in 8s (https://www.kaggle.com/api/v1/kernels/output?userName=shoryakumarmishra&kernelSlug=gga-reb)
-   st=429 chars=None models=None
+   st=200 chars=304277 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [4/10] pull dosjannazirbayev/notebook47bfca4f36
+    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=dosjannazirbayev&kernelSlug=notebook)
    st=200 chars=362704 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [5/10] pull flexonafft/qwen-you-have-10-minutes-gga
    st=200 chars=255967 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [6/10] pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor
-    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=kindasomethin&kernelSlug=gga-0-388-s)
-    [429] retry in 8s (https://www.kaggle.com/api/v1/kernels/output?userName=kindasomethin&kernelSlug=gga-0-388-s)
-    [429] retry in 14s (https://www.kaggle.com/api/v1/kernels/output?userName=kindasomethin&kernelSlug=gga-0-388-s)
-    [429] retry in 26s (https://www.kaggle.com/api/v1/kernels/output?userName=kindasomethin&kernelSlug=gga-0-388-s)
    st=200 chars=300845 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [7/10] pull goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
    st=200 chars=581168 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [8/10] pull ozertuu/gga-sglang-cache-builder
+    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=ozertuu&kernelSlug=gga-sglang-cache-)
    st=200 chars=321113 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [9/10] pull areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
-    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/pull/areebbb/gga-0-387-when-should-an-agent-ignore-i)
-    [429] retry in 8s (https://www.kaggle.com/api/v1/kernels/pull/areebbb/gga-0-387-when-should-an-agent-ignore-i)
-    [429] retry in 14s (https://www.kaggle.com/api/v1/kernels/pull/areebbb/gga-0-387-when-should-an-agent-ignore-i)
-    [429] retry in 26s (https://www.kaggle.com/api/v1/kernels/pull/areebbb/gga-0-387-when-should-an-agent-ignore-i)
-    [429] retry in 5s (https://www.kaggle.com/api/v1/kernels/output?userName=areebbb&kernelSlug=gga-0-387-when-sh)
-    [429] retry in 8s (https://www.kaggle.com/api/v1/kernels/output?userName=areebbb&kernelSlug=gga-0-387-when-sh)
-    [429] retry in 14s (https://www.kaggle.com/api/v1/kernels/output?userName=areebbb&kernelSlug=gga-0-387-when-sh)
-    [429] retry in 26s (https://www.kaggle.com/api/v1/kernels/output?userName=areebbb&kernelSlug=gga-0-387-when-sh)
-    [429] retry in 50s (https://www.kaggle.com/api/v1/kernels/output?userName=areebbb&kernelSlug=gga-0-387-when-sh)
    st=200 chars=351953 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
 [10/10] pull dennis6886/gga-agent-qwen-actor-and-background-coach
    st=200 chars=293843 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
