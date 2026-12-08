@@ -30,7 +30,7 @@ def short_dir(ref: str) -> str:
     return ref.replace("/", "__")
 
 
-def get_kernel_meta(ref: str) -> dict | None:
+def get_kernel_meta(ref: str, errs: list | None = None) -> dict | None:
     try:
         return K.api_json(f"/kernels/pull/{ref}", timeout=180)
     except Exception as e:  # noqa: BLE001
@@ -47,13 +47,15 @@ def get_kernel_meta(ref: str) -> dict | None:
     return None
 
 
-def extract_code_files(meta: dict, dest: Path, max_bytes: int = 12_000_000) -> list[Path]:
+def extract_code_files(meta: dict, dest: Path, max_bytes: int = 12_000_000, errs: list | None = None) -> list[Path]:
     """Pull the notebook+metadata bundle; extract code/metadata files."""
     got = []
     try:
         raw = K.api_get(f"/kernels/pull/{meta['ref']}", timeout=300)
     except Exception as e:  # noqa: BLE001
         print(f"  bundle fail {meta['ref']}: {e}", flush=True)
+        if errs is not None:
+            errs.append(f"bundle: {e}")
         return got
     dest.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -137,8 +139,8 @@ def collect_entry(item: dict, out: Path, do_output=True, do_logs=True) -> dict:
     dest = out / "a" / short_dir(ref)
     dest.mkdir(parents=True, exist_ok=True)
     print(f"\n=== {K.num(item.get('score')):.3f} {ref} ===", flush=True)
-
-    meta = get_kernel_meta(ref) or {}
+    errs: list[str] = []
+    meta = get_kernel_meta(ref, errs) or {}
     entry = {
         "ref": ref,
         "title": meta.get("title") or item.get("title"),
@@ -159,8 +161,11 @@ def collect_entry(item: dict, out: Path, do_output=True, do_logs=True) -> dict:
     (dest / "meta.json").write_text(json.dumps({**entry, "raw_meta": meta}, indent=1))
 
     m2 = {"ref": ref, **meta}
-    files = extract_code_files(m2, dest)
+    if not meta:
+        errs.append("no kernel metadata")
+    files = extract_code_files(m2, dest, errs=errs)
     entry["code_files"] = [p.name for p in files]
+    entry["errors"] = errs
     if do_output:
         entry["output"] = download_outputs(ref, dest)
     if do_logs:
