@@ -1,0 +1,222 @@
+[
+  {
+    "dir": "01_ozertuu__gga-agent-0-429",
+    "features": {
+      "adaptive_turn_live": false,
+      "reflect_field": false,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": false,
+      "lead_removed": false,
+      "ctl_trial_removed": false,
+      "motion_mask_removed": false,
+      "field_parse_case_sensitive": true,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "# GGA Generalist Agent: 0.429 Turn Mode v2 + Controller Trial/Lead + Fast Cache & Grid"
+  },
+  {
+    "dir": "02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "features": {
+      "adaptive_turn_live": false,
+      "reflect_field": false,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": true,
+      "lead_removed": true,
+      "ctl_trial_removed": true,
+      "motion_mask_removed": true,
+      "field_parse_case_sensitive": false,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "gga-ctl17-f6: C15 (C14 + turns mode v2) + bigger coach memory (64k context, trim at 44k) + game-over frame for the coach"
+  },
+  {
+    "dir": "03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin",
+    "features": {
+      "adaptive_turn_live": false,
+      "reflect_field": false,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": true,
+      "lead_removed": true,
+      "ctl_trial_removed": true,
+      "motion_mask_removed": true,
+      "field_parse_case_sensitive": false,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "gga-ctl17-f6: C15 (C14 + turns mode v2) + bigger coach memory (64k context, trim at 44k) + game-over frame for the coach"
+  },
+  {
+    "dir": "04_dosjannazirbayev__notebook47bfca4f36",
+    "features": {
+      "adaptive_turn_live": false,
+      "reflect_field": true,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": true,
+      "start_step_cap": true,
+      "full_commit_false": false,
+      "lead_removed": false,
+      "ctl_trial_removed": true,
+      "motion_mask_removed": false,
+      "field_parse_case_sensitive": true,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": true,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "# GGA v34 (PRIVATE): Verified Multi-Genre Upgrade on v32 (0.401) Backbone"
+  },
+  {
+    "dir": "05_flexonafft__qwen-you-have-10-minutes-gga",
+    "features": {
+      "adaptive_turn_live": true,
+      "reflect_field": true,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": false,
+      "lead_removed": true,
+      "ctl_trial_removed": true,
+      "motion_mask_removed": true,
+      "field_parse_case_sensitive": false,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "# Qwen, You Have 10 Minutes | GGA"
+  },
+  {
+    "dir": "06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor",
+    "features": {
+      "adaptive_turn_live": false,
+      "reflect_field": false,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": true,
+      "lead_removed": true,
+      "ctl_trial_removed": true,
+      "motion_mask_removed": true,
+      "field_parse_case_sensitive": false,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": false,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "# GGA 0.388 | Stateful Thinking Coach + Fast Actor"
+  },
+  {
+    "dir": "07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388",
+    "features": {
+      "adaptive_turn_live": false,
+      "reflect_field": true,
+      "ctl_resume_on_scene": true,
+      "stall_recovery": true,
+      "start_step_cap": true,
+      "full_commit_false": true,
+      "lead_removed": false,
+      "ctl_trial_removed": false,
+      "motion_mask_removed": false,
+      "field_parse_case_sensitive": true,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "![fig_hero](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABgoAAAIdCAMAAADbFdbGAAAAwFBMVEX////9/f38/Pz6+vr4+Pj29vb09PTx8fHu7u7r6+vq6uro6Ojm5u"
+  },
+  {
+    "dir": "08_ozertuu__gga-sglang-cache-builder",
+    "features": {
+      "adaptive_turn_live": true,
+      "reflect_field": false,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": false,
+      "lead_removed": false,
+      "ctl_trial_removed": false,
+      "motion_mask_removed": false,
+      "field_parse_case_sensitive": true,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "# GGA Generalist Agent + SGLang Prebuilt Cache (Pure 0.429+ \u00b7 Turn-Live Guard + Fast Follow-up)"
+  },
+  {
+    "dir": "09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach",
+    "features": {
+      "adaptive_turn_live": false,
+      "reflect_field": false,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": false,
+      "lead_removed": true,
+      "ctl_trial_removed": true,
+      "motion_mask_removed": true,
+      "field_parse_case_sensitive": false,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "# When should a stalled game trust its coach?"
+  },
+  {
+    "dir": "10_dennis6886__gga-agent-qwen-actor-and-background-coach",
+    "features": {
+      "adaptive_turn_live": true,
+      "reflect_field": false,
+      "ctl_resume_on_scene": false,
+      "stall_recovery": false,
+      "start_step_cap": false,
+      "full_commit_false": false,
+      "lead_removed": false,
+      "ctl_trial_removed": false,
+      "motion_mask_removed": false,
+      "field_parse_case_sensitive": true,
+      "drafter_view": true,
+      "grid_overlay": true,
+      "turn_settle": true,
+      "score_parser": false,
+      "controller_vm": true,
+      "background_coach": true
+    },
+    "md_head": "## Fast-actor handoff after 4 live frames"
+  }
+]

@@ -24,10 +24,10 @@ git add -A jobs 2>&1 | tail -2
 echo "staged files: $(git diff --cached --name-only | wc -l)"
 git diff --cached --stat | tail -3
 if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-git commit -q -m "chore(gga): ${MODE:-job} results [${REQ_ID:-unknown}] [skip ci]" || true
+git commit -m "chore(gga): ${MODE:-job} results [${REQ_ID:-unknown}] [skip ci]" || true
 for i in 1 2 3 4; do
-  git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" 2>&1 | tail -2 || true
-  if git push -q origin "HEAD:${GITHUB_REF_NAME}" 2>&1 | tail -5; then echo "pushed on attempt $i"; exit 0; fi
+  git pull --rebase --autostash origin "${GITHUB_REF_NAME}" 2>&1 | tail -3 || true
+  if git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1 | tail -6; then echo "pushed on attempt $i"; exit 0; fi
   sleep 8
 done
 echo "::warning::could not push results"
