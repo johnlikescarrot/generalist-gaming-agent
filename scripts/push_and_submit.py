@@ -195,11 +195,12 @@ def main():
 
     no_run_clean = False
     push_deadline = time.time() + args.wait_min * 60
+    t_start = time.time()
     attempt = 0
-    while not pushed and time.time() < push_deadline:
+    while not pushed and time.time() < push_deadline and attempt < 80:
         attempt += 1
         rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
-        result["push_attempts"].append({"attempt": attempt, "rc": rc, "tail": out[-800:]})
+        result["push_attempts"].append({"attempt": attempt, "rc": rc, "elapsed_s": round(time.time() - t_start), "tail": out[-800:]})
         result["push_output_tail"] = out[-3000:]
         low = out.lower()
         if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
@@ -212,10 +213,10 @@ def main():
             print(f"kernel version queued/running after push attempt {attempt}; proceeding to wait", flush=True)
             pushed = True
             break
-        wait = 240 if "maximum batch gpu" in low or "gpu session" in low else 90
-        print(f"push attempt {attempt} failed (rc={rc}, state={st2}); retry in {wait}s", flush=True)
-        if time.time() + wait < push_deadline:
-            time.sleep(wait)
+        wait = 300 if "maximum batch gpu" in low or "gpu session" in low else 120
+        print(f"push attempt {attempt} failed (rc={rc}, state={st2}, elapsed={round(time.time()-t_start)}s); retry in {wait}s", flush=True)
+        save()
+        time.sleep(wait)
 
     if not pushed and args.allow_no_run_fallback:
         print("falling back to push --no-run (save version without GPU session)", flush=True)
@@ -238,7 +239,7 @@ def main():
     if no_run_clean:
         ok, status_out, final_state = True, "skipped wait: version saved with --no-run", "complete"
     else:
-        deadline = time.time() + args.wait_min * 60
+        deadline = time.time() + min(args.wait_min, 75) * 60
         ok, status_out, final_state = False, "", "unknown"
         while time.time() < deadline:
             rc, out = status_text()
