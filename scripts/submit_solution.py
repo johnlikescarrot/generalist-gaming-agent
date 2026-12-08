@@ -76,12 +76,35 @@ def discover_username() -> str | None:
         try:
             u = json.loads(intel_me.read_text()).get("username")
             if u:
+                checkpoint(f"username from intel/me.json: {u}")
                 return str(u)
         except Exception:  # noqa: BLE001
             pass
     env_user = os.environ.get("KAGGLE_USERNAME")
     if env_user:
+        checkpoint(f"username from env: {env_user}")
         return env_user
+    # direct API probe (Bearer auth), independent of CLI quirks
+    tok = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+    if tok:
+        import urllib.request
+
+        for path in ("/kernels/list?mine=true&page=1&page_size=5",
+                     "/datasets/list?mine=true&page=1&page_size=5"):
+            try:
+                req = urllib.request.Request(
+                    "https://www.kaggle.com/api/v1" + path,
+                    headers={"Accept": "application/json", "Authorization": f"Bearer {tok}"},
+                )
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = json.loads(resp.read().decode("utf-8", "replace"))
+                text = json.dumps(data)
+                m = re.search(r'"ref"\s*:\s*"([^"/]+)/', text)
+                if m:
+                    checkpoint(f"username via API probe {path}: {m.group(1)}")
+                    return m.group(1)
+            except Exception as exc:  # noqa: BLE001
+                print(f"API probe {path} failed: {exc}", file=sys.stderr)
     for cmd in (
         ["kaggle", "kernels", "list", "--mine", "--format", "json", "--page-size", "5"],
         ["kaggle", "datasets", "list", "--mine", "--format", "json", "--page-size", "5"],
@@ -92,8 +115,10 @@ def discover_username() -> str | None:
             for k in items:
                 ref = k.get("ref") or k.get("kernelRef") or ""
                 if "/" in str(ref):
+                    checkpoint(f"username via CLI {cmd[2]}: {ref.split('/')[0]}")
                     return str(ref).split("/")[0]
                 if k.get("author"):
+                    checkpoint(f"username via CLI author: {k['author']}")
                     return str(k["author"])
     return None
 
@@ -149,12 +174,21 @@ def write_step_summary(text: str):
             fh.write(text)
 
 
+def checkpoint(text: str):
+    """Append a progress line so failures are diagnosable from the committed file."""
+    SCORES.mkdir(parents=True, exist_ok=True)
+    with (SCORES / "progress.txt").open("a") as fh:
+        fh.write(f"{dt.datetime.now(dt.timezone.utc).isoformat()} {text}\n")
+    print(f"[progress] {text}", flush=True)
+
+
 def main() -> int:
     SCORES.mkdir(parents=True, exist_ok=True)
     nb_path = SOL / "notebook.ipynb"
     if not nb_path.exists():
         print("FATAL: solution/notebook.ipynb missing", file=sys.stderr)
         return 1
+    checkpoint("start")
 
     nb_text = nb_path.read_text(encoding="utf-8", errors="replace")
     if MARKER not in nb_text:
@@ -173,6 +207,7 @@ def main() -> int:
             print(f"could not parse last_result.json: {exc}")
 
     # -------------------------------------------------- poll pending score
+    checkpoint("polling submissions")
     items = fetch_submissions()
     mine = ours(items)
     latest = mine[0] if mine else None
@@ -215,31 +250,40 @@ def main() -> int:
             return 0
 
     # ---------------------------------------------------------------- push
+    checkpoint("discovering username")
     user = discover_username()
     if not user:
         print("FATAL: could not discover Kaggle username", file=sys.stderr)
+        save(SCORES / "last_error.txt", "could not discover Kaggle username "
+             "(no intel/me.json, no KAGGLE_USERNAME, API/CLI probes empty). "
+             f"token_present={bool(os.environ.get('KAGGLE_API_TOKEN'))}\n")
         return 1
     kernel_ref = f"{user}/generalist-agent-solution"
-    print("kernel:", kernel_ref)
+    checkpoint(f"kernel_ref={kernel_ref}")
 
     meta_path = SOL / "kernel-metadata.json"
     meta = json.loads(meta_path.read_text())
     meta["id"] = kernel_ref
     meta_path.write_text(json.dumps(meta, indent=2))
 
+    checkpoint("kernels push starting")
     push = run(["kaggle", "kernels", "push", "-p", str(SOL)], timeout=3600)
     if push is None or push.returncode != 0:
         print("FATAL: kernels push failed", file=sys.stderr)
         save(SCORES / "LAST_RUN.md", "push failed\n")
+        save(SCORES / "last_error.txt",
+             "kernels push failed\n" + (((push.stdout if push else "") or "")[-3000:])
+             + "\n" + (((push.stderr if push else "") or "")[-3000:]))
         return 1
     blob = (push.stdout or "") + "\n" + (push.stderr or "")
     save(SCORES / "last_push.txt", blob)
     m = re.search(r"version\s+(\d+)", blob, re.I)
     if not m:
         print("FATAL: could not parse kernel version from push output", file=sys.stderr)
+        save(SCORES / "last_error.txt", "could not parse kernel version from push output:\n" + blob[-3000:])
         return 1
     version = int(m.group(1))
-    print("pushed kernel version:", version)
+    checkpoint(f"pushed kernel version {version}")
 
     # -------------------------------------------------------------- submit
     # Scoring takes ~6h; do not block the job for it. A bounded wait catches
@@ -251,9 +295,11 @@ def main() -> int:
         "-m", f"{DESC_PREFIX}{version}",
         "--wait", "300", "--poll-interval", "30",
     ]
+    checkpoint("submit starting")
     sub = run(submit_args, timeout=900)
     sub_blob = ((sub.stdout if sub else "") or "") + "\n" + ((sub.stderr if sub else "") or "")
     save(SCORES / "last_submit.txt", sub_blob)
+    checkpoint("submit command finished")
 
     if sub is not None and sub.returncode != 0:
         low = sub_blob.lower()
@@ -291,4 +337,16 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        import traceback
+
+        tb = traceback.format_exc()
+        print(tb, file=sys.stderr)
+        try:
+            SCORES.mkdir(parents=True, exist_ok=True)
+            (SCORES / "last_error.txt").write_text(tb)
+        except Exception:  # noqa: BLE001
+            pass
+        sys.exit(1)
