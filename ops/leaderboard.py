@@ -26,11 +26,11 @@ def main() -> int:
     (ROOT / "submissions" / "leaderboard.json").write_text(json.dumps(d, indent=1)[:400000])
     lines = ["# Public leaderboard snapshot", "",
              f"source: GetLeaderboard, {len(entries)} entries", "",
-             "| rank | score | team |", "|---:|---:|---|"]
-    for e in entries[:40]:
-        lines.append(f"| {e.get('rank') or e.get('displayRank') or '?'} | "
-                     f"{e.get('score') or e.get('publicScore')} | "
-                     f"{e.get('teamName') or e.get('displayName') or ''} |")
+             "| rank | score | team | last submission |", "|---:|---:|---|---|"]
+    for i, e in enumerate(entries[:40], 1):
+        lines.append(f"| {i} | {e.get('score') or e.get('publicScore')} | "
+                     f"{e.get('teamName') or e.get('displayName') or ''} | "
+                     f"{e.get('submissionDate') or ''} |")
     (ROOT / "submissions" / "leaderboard.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:15]))
     return 0
