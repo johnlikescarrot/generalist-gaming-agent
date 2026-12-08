@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
 
+permissions:
+  contents: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -17,6 +20,7 @@ jobs:
           RUNID: ${{ github.run_id }}
         run: |
           set +e
+          mkdir -p reports
           {
             echo "# probe report"
             echo "run_id=$RUNID"
@@ -24,6 +28,7 @@ jobs:
             echo "ref=${GITHUB_REF_NAME}"
             echo "date=$(date -u)"
             echo "kaggle_secret_len=${#KAGGLE_API_TOKEN}"
+            echo "git_env_token_len=${#GH_TOKEN}${#ACTIONS_RUNTIME_TOKEN}"
           } > reports/probe.md
           cat > /tmp/p.py <<'PY'
           import os, json, urllib.request
@@ -35,7 +40,7 @@ jobs:
           try:
               st, body = call("https://www.kaggle.com/api/v1/competitions/view/generalist-gaming-agent")
               print("comp_view_status", st)
-              print(body[:400].decode("utf-8","replace"))
+              print(body[:300].decode("utf-8","replace"))
           except Exception as e:
               print("ERR comp_view", type(e).__name__, e)
           PY
@@ -51,4 +56,5 @@ jobs:
           git config user.email "gga-bot@users.noreply.github.com"
           git add -A reports/ || true
           git commit -q -m "report: probe [skip ci]" || echo "no changes"
-          git push origin "HEAD:${GITHUB_REF_NAME}" || echo "PUSH FAILED"
+          echo "=== remote url ==="; git remote -v
+          git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1 | sed 's/ghs_[A-Za-z0-9]*/ghs_REDACTED/g' || echo "PUSH FAILED"
