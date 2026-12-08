@@ -1,23 +1,13 @@
 name: gga
 
 # All Kaggle/HF work happens inside GitHub Actions: the dev sandbox has no route
-# to kaggle.com or huggingface.co. Two entry points:
-#   * push a request file to jobs/pending/*.json  (works on any branch)
-#   * workflow_dispatch (only works once this file is on the default branch)
-# Results are published two ways: workflow artifacts and a commit back onto the
-# run's branch (out/, jobs/results/) so the agent can read them with `git pull`.
+# to kaggle.com or huggingface.co. Runs only when explicitly dispatched.
+# Results are published as workflow artifacts; credentials and result bundles
+# are not written back to repository branches.
 
 on:
-  push:
-    paths:
-      - "jobs/pending/**.json"
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (leave empty if the repository secret is set)"
-        required: false
-        default: ""
-        type: string
       mode:
         description: "probe | collect | analyze | push | submit | doctor"
         required: true
@@ -28,7 +18,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: gga-${{ github.ref_name }}
@@ -39,8 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
-      GH_PAT: ${{ secrets.GH_PAT }}
+      # Kaggle credentials come only from the repository Actions secret.
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     steps:
       - name: Pick up request
@@ -102,24 +92,3 @@ jobs:
             reports/
           if-no-files-found: ignore
           retention-days: 14
-
-      - name: Publish results back to branch
-        if: always() && (env.REQ_ID != '' || github.event_name == 'workflow_dispatch')
-        run: |
-          set -euo pipefail
-          git config user.name "gga-bot"
-          git config user.email "gga-bot@users.noreply.github.com"
-          mkdir -p jobs/results
-          printf '{"id":"%s","mode":"%s","args":"%s","run_id":"%s","status":"%s"}\n' \
-            "$REQ_ID" "$MODE" "$ARGS" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
-          git add -f out entries notebooks reports 2>/dev/null || true
-          git add -A jobs 2>/dev/null || true
-          if [ -n "${REQ_FILE:-}" ] && [ -f "$REQ_FILE" ]; then git rm -q -f "$REQ_FILE"; fi
-          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
-          git commit -q -m "chore(gga): $MODE results [$REQ_ID]"
-          for i in 1 2 3; do
-            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" || true
-            if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then echo "pushed"; exit 0; fi
-            sleep 5
-          done
-          echo "::warning::could not push results (workflow token may be read-only); see artifacts"

@@ -1,7 +1,8 @@
-# Submission ledger (organised by score, descending)
+# Submission ledger (public scores, descending)
 
-| Score | Notebook / kernel | PR | Status |
-|---|---|---|---|
-| 0.588 | leaderboard #1 (dfranzen, private) | — | target to beat |
-| 0.429 | ozertuu/gga-agent-0-429 (public best) | — | baseline |
-| pending | submissions/v1 (this repo) | TBD | push+submit via GH Actions |
+| Public score | Notebook / kernel | Status |
+|---:|---|---|
+| 0.429 | [ozertuu/gga-agent-0-429](https://www.kaggle.com/code/ozertuu/gga-agent-0-429) | Public reference at the 2026-12-08 snapshot; not our submission |
+| — | This repository | No candidate has been run or submitted to Kaggle |
+
+The requested >0.588 result is a target, not a current score. Public Code-tab scores are versioned/noisy and are not the hidden private leaderboard. See [the research snapshot](docs/top-entry-research.md) for the ten public entries observed and score caveats.

@@ -11,3 +11,21 @@ Traceback (most recent call last):
 ModuleNotFoundError: No module named 'six'
 
 [exit 1]
+$ kaggle competitions list --page-size 1 --csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListCompetitions
+
+You have been rate limited. Wait a little while before retrying.
+
+[exit 1]
+$ kaggle competitions list --page-size 1 --csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListCompetitions
+
+You have been rate limited. Wait a little while before retrying.
+
+[exit 1]
+$ kaggle competitions list --page-size 1 --csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListCompetitions
+
+You have been rate limited. Wait a little while before retrying.
+
+[exit 1]
