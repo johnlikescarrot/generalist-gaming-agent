@@ -29,6 +29,7 @@ case "$TASK" in
   doctor)   python3 ops/doctor.py ;;
   analyze)  python3 ops/analyze.py ;;
   models)   python3 ops/models.py ;;
+  modelinfo) python3 ops/modelinfo.py ;;
   smoke)    python3 ops/smokecheck.py ;;
   *) echo "unknown task $TASK"; exit 1 ;;
 esac

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: "download | probe | build | submit | doctor | analyze | models | smoke"
+        description: "download | probe | build | submit | doctor | analyze | models | modelinfo | smoke"
         default: "doctor"
   push:
     paths:
