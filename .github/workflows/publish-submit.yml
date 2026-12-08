@@ -109,7 +109,7 @@ jobs:
           git push -q origin HEAD:${{ github.ref_name }} 2>/dev/null || true
 
       - name: Submit the pushed version
-        if: (inputs.mode == 'submit' || inputs.mode == 'push-and-submit') && steps.push.outcome == 'success'
+        if: (inputs.mode == 'submit' || inputs.mode == 'push-and-submit') && steps.push.outcome != 'failure'
         run: python scripts/kaggle_publish.py submit
 
       - name: Record submission status
