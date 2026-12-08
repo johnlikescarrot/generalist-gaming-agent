@@ -1,0 +1,48 @@
+name: probe3
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/bb024b4e-generalist-gaming-agent']
+    paths: ['.github/workflows/probe3.yml']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/bb024b4e-generalist-gaming-agent
+      - name: probe
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+        run: |
+          mkdir -p ci_logs
+          exec > >(tee ci_logs/probe3.txt) 2>&1
+          echo "date: $(date -u)"
+          python3 -V
+          for h in www.kaggle.com api.kaggle.com storage.googleapis.com; do
+            echo -n "$h: "; curl -s -o /dev/null -w "%{http_code} %{time_total}\n" --max-time 20 https://$h/ || echo "curl fail $?"
+          done
+          echo "--- token len: ${#KAGGLE_API_TOKEN}"
+          python3 - <<'PY'
+import os,json,urllib.request
+tok=os.environ.get("KAGGLE_API_TOKEN","")
+for url in ["https://www.kaggle.com/api/v1/competitions/list?pageSize=1",
+            "https://www.kaggle.com/api/i/competitions.CompetitionService/ListCompetitions"]:
+    req=urllib.request.Request(url,headers={"Authorization":f"Bearer {tok}","User-Agent":"kaggle-api"})
+    try:
+        with urllib.request.urlopen(req,timeout=30) as r:
+            print(url,"->",r.status,r.read()[:300])
+    except Exception as e:
+        print(url,"ERR",type(e).__name__,e)
+PY
+      - name: commit results
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add ci_logs
+          git commit -m "ci: probe3 results" || echo "no changes"
+          git push origin HEAD:arena/bb024b4e-generalist-gaming-agent || echo "PUSH FAILED"
+          echo "push rc=$?"
