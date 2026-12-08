@@ -28,7 +28,7 @@ case "$TASK" in
   build)    python3 ops/build.py ;;
   doctor)   python3 ops/doctor.py ;;
   analyze)  python3 ops/analyze.py ;;
-  fetch)    python3 ops/fetch_entries.py ;;
+  models)   python3 ops/models.py ;;
   smoke)    python3 ops/smokecheck.py ;;
   *) echo "unknown task $TASK"; exit 1 ;;
 esac
