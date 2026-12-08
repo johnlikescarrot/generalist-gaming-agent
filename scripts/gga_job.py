@@ -138,10 +138,18 @@ def main() -> int:
                 extra = " ".join(job.get("submit_args") or [])
                 if job.get("entry"):
                     os.environ["GGA_ENTRY"] = job["entry"]
+                if job.get("patch"):
+                    os.environ["GGA_PATCH"] = job["patch"]
                 res2 = sh(f"python -u scripts/run_submission.py {extra}",
                           env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
                 lines.append("## submit\n" + res2.stdout[-8000:] + res2.stderr[-3000:])
                 lines.append(f"## submit rc={res2.returncode}")
+        elif op == "poll":
+            lines.append("## cli\n" + ensure_cli())
+            res = sh("python -u scripts/poll_scores.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN},
+                     cwd=str(ROOT))
+            lines.append(res.stdout + res.stderr)
+            lines.append(f"## rc={res.returncode}")
         elif op == "shell":
             env = os.environ.copy()
             env["KAGGLE_API_TOKEN"] = TOKEN

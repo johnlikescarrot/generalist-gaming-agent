@@ -96,6 +96,7 @@ def main() -> int:
     ap.add_argument("--message", default=None)
     ap.add_argument("--push-tries", type=int, default=1)
     ap.add_argument("--push-wait", type=int, default=300)
+    ap.add_argument("--no-run", action="store_true", help="quick save (do not execute the notebook now)")
     args = ap.parse_args()
 
     st = state()
@@ -106,7 +107,9 @@ def main() -> int:
     log(f"owner={owner}")
 
     entry = os.environ.get("GGA_ENTRY", "").strip()
-    rc, out = sh(["python", "scripts/build_notebook.py"] + (["--entry", entry] if entry else []), 300)
+    patch = os.environ.get("GGA_PATCH", "").strip()
+    args_build = (["--entry", entry] if entry else []) + (["--patch", patch] if patch else [])
+    rc, out = sh(["python", "scripts/build_notebook.py"] + args_build, 300)
     if rc != 0:
         log("build failed")
         return 3
@@ -118,7 +121,10 @@ def main() -> int:
         # with backoff instead of burning the job.
         rc, out, tries = 1, "", 1
         for attempt in range(1, args.push_tries + 1):
-            rc, out = sh(["kaggle", "kernels", "push", "-p", str(NB_DIR)], 900)
+            push_args = ["kaggle", "kernels", "push", "-p", str(NB_DIR)]
+            if attempt > 1 or args.no_run:
+                push_args.append("--no-run")   # Quick Save: the competition rerun executes it
+            rc, out = sh(push_args, 900)
             tries = attempt
             quota = re.search(r"session count|quota|too many", out, re.I)
             if rc == 0 and not quota and "push error" not in out.lower():
@@ -142,7 +148,7 @@ def main() -> int:
             log(f"pushed version {version}")
             return 0
 
-    deadline = time.time() + args.wait
+    deadline = 0 if args.no_run else time.time() + args.wait
     last = {}
     while time.time() < deadline:
         last = version_status(owner, int(version))

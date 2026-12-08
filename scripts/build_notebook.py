@@ -49,7 +49,8 @@ def load_entry(entry: str) -> tuple[Path, dict]:
     if not nbs:
         raise SystemExit(f"no notebook in {src}")
     meta = json.loads((src / "kernel-metadata.json").read_text())
-    score = (src / "SCORE.txt").read_text().strip() if (src / "SCORE.txt").exists() else "?"
+    score = (src / "SCORE.txt").read_text().strip() if (src / "SCORE.txt").exists() else ""
+    score = score or "n/a (listing did not report a score)"
     return nbs[0], {**meta, "display_score": score}
 
 
@@ -92,6 +93,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--entry", default=None)
     ap.add_argument("--changes", default=None, help="markdown bullet list for the header")
+    ap.add_argument("--patch", default=None, help="preset name under notebook/patches/")
     args = ap.parse_args()
 
     entry = args.entry or best_entry()
@@ -99,6 +101,11 @@ def main() -> int:
     nb = json.loads(nb_path.read_text())
 
     patches_file = NOTEBOOK_DIR / "patches.json"
+    if args.patch:
+        cand = NOTEBOOK_DIR / "patches" / (args.patch if args.patch.endswith(".json") else args.patch + ".json")
+        if not cand.exists():
+            raise SystemExit(f"no such patch preset: {cand}")
+        patches_file = cand
     applied = []
     if patches_file.exists():
         nb, applied = apply_patches(nb, json.loads(patches_file.read_text()))
@@ -123,6 +130,9 @@ def main() -> int:
 
     NOTEBOOK_DIR.mkdir(parents=True, exist_ok=True)
     OUT_NB.write_text(json.dumps(nb, indent=1, ensure_ascii=False))
+    (NOTEBOOK_DIR / "BUILD.txt").write_text(
+        f"entry={entry}\npatch={args.patch or 'none'}\ncells={len(nb['cells'])}\n"
+        f"built={datetime.now(timezone.utc).isoformat()}\napplied={applied}\n")
 
     user = os.environ.get("GGA_USER", "").strip()
     if not user:
