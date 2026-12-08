@@ -1,0 +1,184 @@
+  [429] /competitions/data/list/generalist-gaming-agent attempt 1/7; sleep 5s {"code":429,"message":"TooManyRequests"}
+  [429] /competitions/data/list/generalist-gaming-agent attempt 2/7; sleep 10s {"code":429,"message":"TooManyRequests"}
+  [429] /competitions/data/list/generalist-gaming-agent attempt 3/7; sleep 20s {"code":429,"message":"TooManyRequests"}
+  [429] /competitions/data/list/generalist-gaming-agent attempt 4/7; sleep 40s {"code":429,"message":"TooManyRequests"}
+list ok via /competitions/data/list/generalist-gaming-agent: 20
+[
+ {
+  "nameNullable": "__init__.py",
+  "ref": "",
+  "name": "__init__.py",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 0,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.777Z"
+ },
+ {
+  "nameNullable": "assets.sha256",
+  "ref": "",
+  "name": "assets.sha256",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 7999,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:21.254Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 34100,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.802Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/app.js",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/app.js",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 1371031,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.908Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 15756,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.828Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 6622,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.9Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 14867,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.921Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 7931,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.89Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 9797,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.91Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 78273,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:20.937Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg",
+  "hasName": true,
+  "description": "",
+  "hasDescription": false,
+  "totalBytes": 1730976,
+  "url": "",
+  "hasUrl": false,
+  "creationDate": "2026-11-16T13:38:21.03Z"
+ },
+ {
+  "nameNullable": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png",
+  "ref": "",
+  "name": "assets/Action/asteroid-capitalist/web_build/
+  __init__.py 0.0 MB
+  got __init__.py: 0.0 MB
+  assets.sha256 0.0 MB
+  got assets.sha256: 0.0 MB
+  assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/app.js 1.4 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/app.js: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg 0.1 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg 1.7 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png: HTTP Error 404: Not Found
+  assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png 0.0 MB
+  download fail assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png: HTTP Error 404: Not Found
+extracted 0 text files
+exit=0
