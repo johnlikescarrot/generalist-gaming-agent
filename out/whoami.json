@@ -1,0 +1,8 @@
+{
+  "kernels_mine_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "competitions_error": "HTTP Error 429: Too Many Requests",
+  "cli_mine_rc": 1,
+  "cli_mine": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels\n\nYou have been rate limited. Wait a little while before retrying.\n",
+  "cli_submissions_rc": 0,
+  "cli_submissions": "No submissions found\n"
+}

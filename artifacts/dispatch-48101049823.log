@@ -1,0 +1,14 @@
+  rate limited (attempt 1/5), sleeping 30s
+  rate limited (attempt 2/5), sleeping 60s
+  rate limited (attempt 3/5), sleeping 90s
+  rate limited (attempt 4/5), sleeping 120s
+  rate limited (attempt 5/5), sleeping 150s
+{
+  "kernels_mine_error": "HTTPError: HTTP Error 429: Too Many Requests",
+  "competitions_error": "HTTP Error 429: Too Many Requests",
+  "cli_mine_rc": 1,
+  "cli_mine": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels\n\nYou have been rate limited. Wait a little while before retrying.\n",
+  "cli_submissions_rc": 0,
+  "cli_submissions": "No submissions found\n"
+}
+no Kaggle username
