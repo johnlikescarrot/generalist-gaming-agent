@@ -182,37 +182,30 @@ def wait_complete(kid: str, user: str, wait_min: int) -> tuple[bool, str]:
 
 
 def submit_version(kid: str, version: int, message: str) -> tuple[bool, str]:
-    """Try the requested version, then fall back through 1..6.
-
-    A 400 from CreateCodeSubmission usually means that kernel *version* has no
-    usable run output (e.g. a re-push of identical code that never re-ran), not
-    that the submission is invalid. Sweeping versions finds the one that ran.
-    """
-    candidates = [v for v in [version, *range(6, 0, -1)] if v]
-    seen = set()
+    """`-f` is mandatory (the CLI errors "No file specified" without it) and `-v`
+    is mandatory for a code competition. Sweep nearby versions because a 400 from
+    CreateCodeSubmission usually means that version has no usable run output."""
+    candidates: list[int] = []
+    for v in [version, *range(8, 0, -1)]:
+        if v and v not in candidates:
+            candidates.append(v)
     log_all = []
     for ver in candidates:
-        if ver in seen:
-            continue
-        seen.add(ver)
-        cmds = [
-            ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", kid,
-             "-v", str(ver), "-m", message],
-        ]
-        for cmd in cmds:
-            for attempt in range(3):
-                rc, out = run(cmd, timeout=900)
-                log_all.append(f"[v{ver}] rc={rc}\n{out[-1200:]}")
-                low = out.lower()
-                if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
-                    print(f"SUBMIT OK on version {ver}", flush=True)
-                    return True, out
-                if "429" in out or "rate limit" in low:
-                    time.sleep(120)
-                    continue
-                if "already" in low and "submit" in low:
-                    return True, out
-                break
+        cmd = ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", kid,
+               "-v", str(ver), "-f", "submission.parquet", "-m", message]
+        for attempt in range(2):
+            rc, out = run(cmd, timeout=900)
+            log_all.append(f"[v{ver}] rc={rc} :: {out[-900:]}")
+            low = out.lower()
+            if rc == 0 and not re.search(r"\b(error|failed)\b", low[:800]):
+                print(f"SUBMIT OK on version {ver}", flush=True)
+                return True, out
+            if "429" in out or "rate limit" in low:
+                time.sleep(120)
+                continue
+            if "already" in low and "submit" in low:
+                return True, out
+            break
     return False, "\n---\n".join(log_all)
 
 

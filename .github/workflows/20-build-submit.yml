@@ -94,6 +94,10 @@ jobs:
           kaggle kernels history sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns 2>&1 | tee -a ci_logs/probe_submit.txt | head -20
           echo "=== kernels status ===" | tee -a ci_logs/probe_submit.txt
           kaggle kernels status sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns 2>&1 | tee -a ci_logs/probe_submit.txt
+          echo "=== our kernel files ===" | tee -a ci_logs/probe_submit.txt
+          kaggle kernels files sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns --csv 2>&1 | tee -a ci_logs/probe_submit.txt | head -20
+          echo "=== control: submit a known-good public kernel ===" | tee -a ci_logs/probe_submit.txt
+          kaggle competitions submit -c generalist-gaming-agent -k ozertuu/gga-agent-0-429 -v 1 -f submission.parquet -m "control probe" 2>&1 | tee -a ci_logs/probe_submit.txt
           echo "=== python client submit ===" | tee -a ci_logs/probe_submit.txt
           python scripts/submit_api.py "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns" "${{ inputs.version }}" "v1 probe via api" 2>&1 | tee -a ci_logs/probe_submit.txt
         continue-on-error: true
