@@ -1,12 +1,12 @@
 {
   "ref": "sonnguyen10/gga-base-0429",
   "slug": "gga-base-0429",
-  "title": "GGA base 0429 stack",
-  "push_rc": 1,
+  "title": "Gga Base 0429",
+  "push_rc": 0,
   "version": null,
   "metadata": {
     "id": "sonnguyen10/gga-base-0429",
-    "title": "GGA base 0429 stack",
+    "title": "Gga Base 0429",
     "code_file": "gga-agent-0-429.ipynb",
     "language": "python",
     "kernel_type": "notebook",
@@ -33,6 +33,6 @@
     "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
     "machine_shape": "NvidiaRtxPro6000"
   },
-  "output_tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\n",
-  "at": "2026-12-08T16:23:26Z"
+  "output_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "at": "2026-12-08T16:43:17Z"
 }
