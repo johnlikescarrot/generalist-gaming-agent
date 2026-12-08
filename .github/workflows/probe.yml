@@ -17,7 +17,7 @@ jobs:
           TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
         run: |
           mkdir -p probe_out
-          pip install -q kaggle 2>&1 | tail -3
+          pip install -q kaggle six python-dateutil 2>&1 | tail -3
           export KAGGLE_API_TOKEN=$(echo $TOK_B64 | base64 -d)
           python - <<'PY' > probe_out/auth.txt 2>&1
           import os,traceback
