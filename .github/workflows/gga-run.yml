@@ -36,6 +36,7 @@ jobs:
           case "$TASK" in
             download) python3 ops/download.py ;;
             probe)    python3 ops/probe.py ;;
+            smoke)    python3 ops/smokecheck.py ;;
             submit)   python3 ops/submit.py ;;
             build)    python3 ops/build.py ;;
             *) echo "unknown task $TASK"; exit 1 ;;
