@@ -60,6 +60,6 @@ Leader: **0.588**. Target: **> 0.588**.
   submission is rejected (400) until a version completes a run with outputs.
 - The 2 pending submissions above occupy both batch GPU sessions
   ("Maximum batch GPU session count of 2"), blocking new kernel runs.
-- Long retry job (push-submit-v1 run 48124435719) retries the v1 push every
+- Long retry job (push-submit-v1; superseded run ids 48124435719 cancelled, 48124660227 crashed on wait-min validation) retries the v1 push every
   300 s for up to 240 min, then runs + submits automatically when a GPU slot
   frees. v1 = ozertuu 0.429 base + top-10 ports (see ANALYSIS.md).
