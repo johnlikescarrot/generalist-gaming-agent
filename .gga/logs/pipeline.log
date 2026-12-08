@@ -3,16 +3,4 @@ Kernel push error: Maximum batch GPU session count of 2 reached.
 $ kaggle kernels status sonnguyen10/gga-apex
 404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-apex
 sonnguyen10/gga-apex error
-$ kaggle kernels list --mine --page-size 100 --csv
-ref,title,author,lastRunTime,totalVotes
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:18:41.677000,0
-sonnguyen10/gga-arena-ci-selftest,GGA Arena CI selftest,Sơn Nguyễn,2026-12-08 15:17:36.413000,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
-$ kaggle competitions submit -c generalist-gaming-agent -k sonnguyen10/gga-apex -f submission.parquet -m APEX v1 (reference 0.429 stack + env knobs) [2026-12-08T15:41:53Z]
-Code competition submissions require both the output file name and the version label
+not submitting: kernel did not complete sonnguyen10/gga-apex error
