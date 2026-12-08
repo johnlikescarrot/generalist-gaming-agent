@@ -1,0 +1,51 @@
+name: "a65 research harness"
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "pipeline/trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: a65-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Setup
+        run: |
+          python3 -m pip install -q --upgrade kaggle 2>&1 | tail -2
+          mkdir -p reports harvest
+          echo "TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)"
+
+      - name: Run stage
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GGA_RUN_ID: ${{ github.run_id }}
+        run: |
+          set +e
+          TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
+          python3 scripts/runner.py "$TASK" > "reports/log_${TASK}.txt" 2>&1
+          echo "rc=$?"
+          cat "reports/log_${TASK}.txt"
+
+      - name: Publish (append-only)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GGA_RUN_ID: ${{ github.run_id }}
+        run: |
+          set +e
+          bash scripts/publish.sh
