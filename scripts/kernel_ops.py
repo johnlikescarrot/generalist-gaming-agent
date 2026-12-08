@@ -106,7 +106,8 @@ def status(ref: str, version: int | None = None) -> dict:
 def submit(ref: str, version: int, message: str = "A65 Cognita") -> tuple[int, dict]:
     payload = {"competitionDataSources": [{"competitionId": 165501}],
                "kernelDataSource": f"{ref}/{version}",
-               "submissionMessage": message}
+               "submissionMessage": message,
+               "competitionId": 165501}
     st, body = req(API + f"competitions/submissions/submit/165501", json.dumps(payload).encode(),
                    "POST", ctype="application/json")
     print("submit ->", st, body[:800].decode("utf-8", "replace"))
@@ -135,8 +136,19 @@ def main() -> int:
         status(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)
         return 0
     if cmd == "submit":
-        st, d = submit(sys.argv[2], int(sys.argv[3]),
-                       sys.argv[4] if len(sys.argv) > 4 else "A65 Cognita")
+        ref = sys.argv[2]
+        ver = sys.argv[3] if len(sys.argv) > 3 else "latest"
+        if str(ver) == "latest":
+            owner = ref.split("/")[0]
+            slug = ref.split("/")[-1]
+            st, body = req(API + f"kernels/list?user={owner}&pageSize=100")
+            best = 1
+            for k in (js(body, []) or []):
+                if isinstance(k, dict) and str(k.get("ref", "")).endswith(slug):
+                    best = max(best, int(k.get("currentVersionNumber") or 1))
+            ver = best
+            print("resolved latest version:", ver)
+        st, d = submit(ref, int(ver), sys.argv[4] if len(sys.argv) > 4 else "A65 Cognita")
         return 0 if st in (200, 201) else 1
     if cmd == "subs":
         subs()
