@@ -1,0 +1,7 @@
+{
+  "list_json_rc": 1,
+  "list_json": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels\n\nYou have been rate limited. Wait a little while before retrying.\n",
+  "list_table": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels\n\nYou have been rate limited. Wait a little while before retrying.\n",
+  "status": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n",
+  "version_probe": null
+}
