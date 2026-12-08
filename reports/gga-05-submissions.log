@@ -1,0 +1,41 @@
+
+==== OK /competitions/submissions/list/generalist-gaming-agent None (1040 chars) ====
+[
+ {
+  "totalBytesNullable": 0,
+  "descriptionNullable": "probe: can we submit a public kernel",
+  "fileNameNullable": "submission.parquet",
+  "submittedByNullable": "sonnguyen10",
+  "submittedByRefNullable": "sonnguyen10",
+  "teamNameNullable": "S\u01a1n Nguy\u1ec5n",
+  "urlNullable": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+  "ref": 59555397,
+  "totalBytes": 0,
+  "hasTotalBytes": true,
+  "date": "2026-12-08T16:11:14.737Z",
+  "description": "probe: can we submit a public kernel",
+  "hasDescription": true,
+  "errorDescription": "",
+  "hasErrorDescription": false,
+  "fileName": "submission.parquet",
+  "hasFileName": true,
+  "publicScore": "",
+  "hasPublicScore": false,
+  "privateScore": "",
+  "hasPrivateScore": false,
+  "status": "pending",
+  "submittedBy": "sonnguyen10",
+  "hasSubmittedBy": true,
+  "submittedByRef": "sonnguyen10",
+  "hasSubmittedByRef": true,
+  "teamName": "S\u01a1n Nguy\u1ec5n",
+  "hasTeamName": true,
+  "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+  "hasUrl": true
+ }
+]
+  -> submittedBy = sonnguyen10
+FAIL /competitions/submissions/list/165501 None: HTTP Error 403: Forbidden
+FAIL /competitions/leaderboard/view/generalist-gaming-agent None: HTTP Error 404: Not Found
+FAIL /competitions/leaderboard/view/165501 None: HTTP Error 404: Not Found
+FAIL /competitions/submissions/list {'competitionRef': 'generalist-gaming-agent'}: HTTP Error 404: Not Found

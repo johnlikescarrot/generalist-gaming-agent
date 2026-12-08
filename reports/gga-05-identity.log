@@ -6,11 +6,11 @@ token_len 37 user '' key? False
 [
  {
   "id": 0,
-  "ref": "sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-991",
-  "title": "Santa 2026 | HYPERWALK Pollard-Rho | LB 124,991",
+  "ref": "sefacicek46/santa-2026-hyperwalk-pollard-rho-lb-124-989",
+  "title": "Santa 2026 | HYPERWALK Pollard-Rho | LB 124,989",
   "author": "Sefa \u00c7i\u00e7ek",
   "slug": "",
-  "lastRunTime": "2026-12-08T16:10:43.293Z",
+  "lastRunTime": "2026-12-08T16:25:35.633Z",
   "language": "",
   "hasLanguage": false,
   "kernelType": "",
@@ -85,7 +85,7 @@ token_len 37 user '' key? False
 
 == /competitions/data/list/generalist-gaming-agent None ==
 {
- "nextPageTokenNullable": "CfDJ8DXPm6Y-hepMoQLWDOQfJck9r9LVcZiSQ2vg_y_4vTCDmSCojBQi0GXn10PQaIDXC2O74CVT53daM4cOBrVXDdNulMvoQRkrCFx-q3TT8V4M8chVdGVFhqYshgonDm9UxmlJtcsFIDNNvW9RKbToAltqOhSW5M23B2GIyP_a59rW6h8s5v8_lMDPW_XKYFHs2rXnMh2evF_5QebKlnIvHpYvOVpYAFUCBw",
+ "nextPageTokenNullable": "CfDJ8DXPm6Y-hepMoQLWDOQfJcnTTXByI1e1wY2cxLGHecZFtpUwyQewoNk3gGEtxlT9u1FqD-XxuxChRBvF9jd4Wlb3sOal8KwqsAFxv0beIKiK4q--dI6EJJvsIrIhX97qespa85yt_qkolUNPM17dCiE4rSCwt7btayZwsSyBO6x6dY7UEWkaElxy6P4ZyZ6CEAjt94pFdgFjYqDD6GxC1bAj3AfDzj1UAA",
  "files": [
   {
    "nameNullable": "__init__.py",
