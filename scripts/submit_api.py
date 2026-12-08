@@ -28,6 +28,24 @@ def main() -> int:
         print("usage: submit_api.py <owner/slug> <version> [desc]", file=sys.stderr)
         return 2
 
+    # Intercept HTTP so the server's error body is visible: the CLI and the client
+    # both raise a bare "400 Client Error" for CreateCodeSubmission, which hides
+    # the actual reason (rule acceptance, kernel state, sample-output requirement).
+    try:
+        import requests
+
+        _orig = requests.Session.request
+
+        def _logged(self, method, url, **kw):  # noqa: ANN001
+            r = _orig(self, method, url, **kw)
+            if r.status_code >= 400:
+                print(f"\n[HTTP {r.status_code}] {method} {url}\nBODY: {r.text[:3000]}\n", flush=True)
+            return r
+
+        requests.Session.request = _logged
+    except Exception as exc:  # noqa: BLE001
+        print("could not install http logger:", exc, flush=True)
+
     from kaggle.api.kaggle_api_extended import KaggleApi
 
     api = KaggleApi()
