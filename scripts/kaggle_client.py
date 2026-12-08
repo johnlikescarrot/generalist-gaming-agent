@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 PACE_SECONDS = float(os.environ.get("KAGGLE_PACE_SECONDS", "4"))
-RATE_LIMIT_SLEEPS = [int(x) for x in os.environ.get("KAGGLE_429_SLEEPS", "60,120,240,300").split(",")]
+RATE_LIMIT_SLEEPS = [int(x) for x in os.environ.get("KAGGLE_429_SLEEPS", "20,45,90").split(",")]
 
 
 def _log_line(logfile: Path | None, text: str) -> None:

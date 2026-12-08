@@ -282,7 +282,7 @@ def cmd_status() -> int:
     status["submissions_exit"] = code
     status["submissions_csv"] = out
     (SUB_DIR / "submissions.csv").write_text(out, encoding="utf-8")
-    code, out = run(["kaggle", "competitions", "leaderboard", "-c", COMPETITION])
+    code, out = run(["kaggle", "competitions", "leaderboard", "-c", COMPETITION, "--show"])
     status["leaderboard_exit"] = code
     status["leaderboard_tail"] = out[-4000:]
     scores = []
