@@ -24,16 +24,27 @@ jobs:
     timeout-minutes: 350
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_TOK_B64: ${{ secrets.KAGGLE_TOK_B64 }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ github.ref_name }}', fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install -q kaggle==2.2.5 six
+      - name: Credentials
+        run: |
+          # the repo secret may be absent; scripts/kaggle_env.sh handles the fallback
+          source scripts/kaggle_env.sh
+          python - <<'PY2'
+import os
+t = os.environ.get("KAGGLE_API_TOKEN", "")
+print("token length:", len(t), "prefix:", t[:5])
+PY2
       - name: Show job
         run: cat ops/job.json
       - name: Run
         run: |
+          source scripts/kaggle_env.sh
           mkdir -p results
           set +e
           python scripts/ops_run.py --job ops/job.json 2>&1 | tee results/ops.log
