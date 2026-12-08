@@ -57,7 +57,24 @@ jobs:
         if: steps.cred.outputs.present == 'true'
         env:
           GGA_TOP_N: ${{ inputs.top_n }}
-        run: python scripts/collect_entries.py
+          KAGGLE_PACE_SECONDS: '5'
+        run: |
+          set -uo pipefail
+          git config user.name  'gga-research-bot'
+          git config user.email 'gga-research-bot@users.noreply.github.com'
+          python scripts/collect_entries.py &
+          pid=$!
+          # Commit partial progress every 90 s so a rate limit or timeout never
+          # loses what was already downloaded.
+          while kill -0 "$pid" 2>/dev/null; do
+            sleep 90
+            git add -A collection 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -q -m "WIP: collected entries (run ${{ github.run_id }})" || true
+              git push -q origin HEAD:${{ github.ref_name }} || true
+            fi
+          done
+          wait "$pid" || true
 
       - name: Commit results
         if: always()
