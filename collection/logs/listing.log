@@ -11,3 +11,21 @@ Traceback (most recent call last):
 ModuleNotFoundError: No module named 'six'
 
 [exit 1]
+$ kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 100 --csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+[exit 1]
+$ kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 100 --csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+[exit 1]
+$ kaggle kernels list --competition generalist-gaming-agent --sort-by scoreDescending --page-size 100 --csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
+
+[exit 1]
