@@ -1,1 +1,0 @@
-{"id":"009-diag","mode":"shell","shell_cmd":"echo diag-start; pwd; ls -la; mkdir -p out; echo hello > out/diag.txt; echo second > artifacts/${REQ_ID}-extra.txt; ls -la out artifacts"}
