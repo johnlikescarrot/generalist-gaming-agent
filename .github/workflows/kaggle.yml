@@ -31,6 +31,6 @@ jobs:
         run: |
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          git add -A .gga notebooks research 2>/dev/null || true
+          git add -A .gga notebooks research || true
           git commit -m "ci: kaggle task logs [skip ci]" || echo "no changes"
           git push origin HEAD:arena/e00e0092-generalist-gaming-agent || echo "PUSH FAILED"
