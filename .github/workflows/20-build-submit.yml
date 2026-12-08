@@ -1,0 +1,114 @@
+name: 20 build push submit
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "path to the variant spec json"
+        required: true
+        default: "submissions/variants/v1_coach_memory_turn_cadence.json"
+      submit:
+        description: "submit after the run completes"
+        type: boolean
+        default: true
+      wait_min:
+        description: "minutes to wait for the kernel run"
+        default: "200"
+      score_wait_min:
+        description: "minutes to wait for the public score (0 = do not wait)"
+        default: "0"
+      build_only:
+        description: "build only, no push"
+        type: boolean
+        default: false
+  push:
+    branches: ['arena/d59eee47-generalist-gaming-agent']
+    paths: ['.ci/build']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-submit
+  cancel-in-progress: false
+
+jobs:
+  build-submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Install tools
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q kaggle six requests
+
+      - name: Resolve Kaggle username
+        id: who
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+        run: |
+          set -euo pipefail
+          U=$(python scripts/resolve_user.py 2>ci_logs_whoami.err | tail -1)
+          echo "username=$U" >> "$GITHUB_OUTPUT"
+          echo "resolved: $U"
+
+      - name: Build variant
+        id: build
+        env:
+          VARIANT: ${{ inputs.variant }}
+          KAGGLE_USER: ${{ steps.who.outputs.username }}
+        run: |
+          set -euo pipefail
+          V="${VARIANT:-submissions/variants/v1_coach_memory_turn_cadence.json}"
+          python - "$V" "$KAGGLE_USER" <<'PY'
+          import json, pathlib, sys
+          spec_path, user = sys.argv[1], sys.argv[2]
+          p = pathlib.Path(spec_path)
+          spec = json.loads(p.read_text())
+          spec["username"] = user
+          p.write_text(json.dumps(spec, indent=2) + "\n")
+          print("username set to", user)
+          PY
+          python scripts/build_variant.py --spec "$V"
+          NAME=$(python -c "import json;print(json.load(open('$V'))['name'])")
+          echo "dir=submissions/$NAME" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          cat "submissions/$NAME/kernel-metadata.json"
+
+      - name: Push and submit
+        if: ${{ !inputs.build_only }}
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+        run: |
+          set -euo pipefail
+          ARGS="--dir submissions/${{ steps.build.outputs.name }} --wait-min ${{ inputs.wait_min || '200' }}"
+          if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; fi
+          SW="${{ inputs.score_wait_min }}"
+          if [ -n "$SW" ] && [ "$SW" != "0" ]; then ARGS="$ARGS --score-wait-min $SW"; fi
+          python scripts/push_submit.py $ARGS
+
+      - name: Record results
+        if: always()
+        run: |
+          mkdir -p submissions/results
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add -f submissions ci_logs_whoami.err 2>/dev/null || true
+          git commit -m "submission: ${{ steps.build.outputs.name }} build/submit result [skip ci]" || echo "nothing"
+          for i in 1 2 3 4 5; do
+            git fetch origin arena/d59eee47-generalist-gaming-agent
+            git rebase origin/arena/d59eee47-generalist-gaming-agent || git rebase --abort
+            git push origin HEAD:arena/d59eee47-generalist-gaming-agent && break
+            sleep 10
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: variant-and-result
+          path: submissions/
+          if-no-files-found: warn
+          retention-days: 14
