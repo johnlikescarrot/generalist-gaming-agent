@@ -1,4 +1,4 @@
-name: gga-hpa-push
+name: zz-hpa-push
 
 on:
   workflow_dispatch:
