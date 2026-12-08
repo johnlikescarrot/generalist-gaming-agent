@@ -1,0 +1,10 @@
+name: probe2
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'arena/**' ]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
