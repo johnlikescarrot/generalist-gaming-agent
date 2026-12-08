@@ -1,0 +1,53 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n"
+    },
+    {
+      "attempt": 2,
+      "exit": 1,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n"
+    },
+    {
+      "attempt": 3,
+      "exit": 1,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n"
+    }
+  ],
+  "exit": 1,
+  "metadata": {
+    "code_file": "gga-agent-0-429.ipynb",
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+    "enable_gpu": true,
+    "enable_internet": false,
+    "enable_tpu": false,
+    "id": "sonnguyen10/gga-agent-baseline",
+    "is_private": true,
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "kernel_type": "notebook",
+    "keywords": [
+      "gpu"
+    ],
+    "language": "python",
+    "machine_shape": "NvidiaRtxPro6000",
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "title": "GGA agent (baseline v1: 0.429 reproduction, credited)"
+  },
+  "notebook": "submissions/baseline-v1/gga-agent-0-429.ipynb",
+  "output_tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n",
+  "pushed_at": "2026-12-08T16:31:40Z",
+  "version": null
+}
