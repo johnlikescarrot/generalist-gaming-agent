@@ -1,0 +1,11 @@
+=== history ===
+usage: kaggle kernels [-h]
+                      {list,files,get,init,push,pull,output,status,logs,update,delete,topics}
+                      ...
+kaggle kernels: error: argument command: invalid choice: 'history' (choose from 'list', 'files', 'get', 'init', 'push', 'pull', 'output', 'status', 'logs', 'update', 'delete', 'topics')
+=== status ===
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
+=== my submissions ===
+ref,fileName,date,description,status,publicScore,privateScore
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.PENDING,,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.PENDING,,

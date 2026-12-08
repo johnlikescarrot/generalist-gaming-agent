@@ -3,156 +3,129 @@
   "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
   "dir": "submissions/v1_coach_memory_turn_cadence",
   "user": "sonnguyen10",
-  "started_utc": "2026-12-08T18:29:50.794212+00:00",
-  "pushed": false,
-  "completed": false,
+  "started_utc": "2026-12-08T20:32:57.754277+00:00",
+  "pushed": true,
+  "completed": true,
   "submitted": false,
-  "version": null,
+  "version": 2,
   "events": [
     {
-      "t": "2026-12-08T18:29:52.807360+00:00",
+      "t": "2026-12-08T20:32:59.489154+00:00",
       "attempt": 1,
       "rc": 0,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-08T18:34:54.377183+00:00",
+      "t": "2026-12-08T20:38:01.318436+00:00",
       "attempt": 2,
       "rc": 0,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-08T18:39:55.972844+00:00",
+      "t": "2026-12-08T20:43:03.000001+00:00",
       "attempt": 3,
       "rc": 0,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-08T18:44:57.612216+00:00",
+      "t": "2026-12-08T20:48:04.596381+00:00",
       "attempt": 4,
       "rc": 0,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-08T18:49:59.157023+00:00",
+      "t": "2026-12-08T20:53:06.144022+00:00",
       "attempt": 5,
       "rc": 0,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-08T18:55:00.743750+00:00",
+      "t": "2026-12-08T20:58:07.768690+00:00",
       "attempt": 6,
       "rc": 0,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-08T19:00:02.318315+00:00",
+      "t": "2026-12-08T21:03:09.527030+00:00",
       "attempt": 7,
       "rc": 0,
       "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-08T19:05:03.893642+00:00",
+      "t": "2026-12-08T21:08:11.905770+00:00",
       "attempt": 8,
       "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:10:05.449394+00:00",
-      "attempt": 9,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:15:07.094934+00:00",
-      "attempt": 10,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:20:08.550801+00:00",
-      "attempt": 11,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:25:10.152512+00:00",
-      "attempt": 12,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:30:11.712959+00:00",
-      "attempt": 13,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:35:13.394726+00:00",
-      "attempt": 14,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:40:14.992578+00:00",
-      "attempt": 15,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:45:16.668734+00:00",
-      "attempt": 16,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:50:18.317983+00:00",
-      "attempt": 17,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T19:55:19.976912+00:00",
-      "attempt": 18,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T20:00:21.569098+00:00",
-      "attempt": 19,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T20:05:23.121611+00:00",
-      "attempt": 20,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T20:10:24.644266+00:00",
-      "attempt": 21,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T20:15:26.142801+00:00",
-      "attempt": 22,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T20:20:27.990268+00:00",
-      "attempt": 23,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T20:25:29.415738+00:00",
-      "attempt": 24,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns\n"
     }
   ],
-  "push_tail": "timeout waiting for a free GPU session"
+  "push_tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns\n",
+  "status_tail": "{\"status\": \"complete\", \"failureMessage\": \"\", \"hasFailureMessage\": false}",
+  "submit_tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
+  "all_submissions": [
+    {
+      "totalBytesNullable": 0,
+      "descriptionNullable": "s10 v2: opener/restart guard + proven 0.429 stack",
+      "fileNameNullable": "submission.parquet",
+      "submittedByNullable": "sonnguyen10",
+      "submittedByRefNullable": "sonnguyen10",
+      "teamNameNullable": "S\u01a1n Nguy\u1ec5n",
+      "urlNullable": "/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166",
+      "ref": 59556479,
+      "totalBytes": 0,
+      "hasTotalBytes": true,
+      "date": "2026-12-08T16:35:18.197Z",
+      "description": "s10 v2: opener/restart guard + proven 0.429 stack",
+      "hasDescription": true,
+      "errorDescription": "",
+      "hasErrorDescription": false,
+      "fileName": "submission.parquet",
+      "hasFileName": true,
+      "publicScore": "",
+      "hasPublicScore": false,
+      "privateScore": "",
+      "hasPrivateScore": false,
+      "status": "pending",
+      "submittedBy": "sonnguyen10",
+      "hasSubmittedBy": true,
+      "submittedByRef": "sonnguyen10",
+      "hasSubmittedByRef": true,
+      "teamName": "S\u01a1n Nguy\u1ec5n",
+      "hasTeamName": true,
+      "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166",
+      "hasUrl": true
+    },
+    {
+      "totalBytesNullable": 0,
+      "descriptionNullable": "probe: can we submit a public kernel",
+      "fileNameNullable": "submission.parquet",
+      "submittedByNullable": "sonnguyen10",
+      "submittedByRefNullable": "sonnguyen10",
+      "teamNameNullable": "S\u01a1n Nguy\u1ec5n",
+      "urlNullable": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+      "ref": 59555397,
+      "totalBytes": 0,
+      "hasTotalBytes": true,
+      "date": "2026-12-08T16:11:14.737Z",
+      "description": "probe: can we submit a public kernel",
+      "hasDescription": true,
+      "errorDescription": "",
+      "hasErrorDescription": false,
+      "fileName": "submission.parquet",
+      "hasFileName": true,
+      "publicScore": "",
+      "hasPublicScore": false,
+      "privateScore": "",
+      "hasPrivateScore": false,
+      "status": "pending",
+      "submittedBy": "sonnguyen10",
+      "hasSubmittedBy": true,
+      "submittedByRef": "sonnguyen10",
+      "hasSubmittedByRef": true,
+      "teamName": "S\u01a1n Nguy\u1ec5n",
+      "hasTeamName": true,
+      "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+      "hasUrl": true
+    }
+  ],
+  "finished_utc": "2026-12-08T21:12:33.151348+00:00"
 }
