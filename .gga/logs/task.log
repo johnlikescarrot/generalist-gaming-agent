@@ -1,29 +1,30 @@
-+ mkdir -p research/listing
-+ python3 scripts/kg.py whoami
-+ tee research/account.txt
-username: sonnguyen10
-token_len: 37
-submissions today: 0 remaining: 5 total: 0 limited_by_total: False
-+ kaggle competitions leaderboard -c generalist-gaming-agent --download -p research/listing
-+ tail -3
-Downloading generalist-gaming-agent.zip to research/listing
-  0%|          | 0.00/63.1k [00:00<?, ?B/s]100%|██████████| 63.1k/63.1k [00:00<00:00, 2.89MB/s]
-
-+ cd research/listing
-+ unzip -o generalist-gaming-agent.zip
-+ ls
-cli.csv
-generalist-gaming-agent-publicleaderboard-2026-12-08T15:14:02.csv
-generalist-gaming-agent.zip
-leaderboard.log
-v1_compdata.json
-v1_competition.json
-v1_competition_id.json
-+ head -30 generalist-gaming-agent.csv
-+ kaggle competitions submissions -c generalist-gaming-agent --csv
-+ head -20
-No submissions found
++ mkdir -p research/kaggle
++ kaggle kernels status sonnguyen10/gga-v1-baseline-0429
++ tee research/kaggle/status_v1.txt
+sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
 + kaggle kernels list --mine --page-size 100 --csv
-+ head -20
-ref,title,author,lastRunTime,totalVotes
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
++ tee research/kaggle/mine.csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+
+You have been rate limited. Wait a little while before retrying.
++ kaggle competitions submissions -c generalist-gaming-agent --csv
++ tee research/kaggle/subs.csv
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions
+
+You have been rate limited. Wait a little while before retrying.
++ kaggle kernels output sonnguyen10/gga-v1-baseline-0429 -p /tmp/out_v1
++ tail -5
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
++ ls -la /tmp/out_v1
++ head
+total 8
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:16 .
+drwxrwxrwt 13 root   root   4096 Dec  8 15:16 ..
++ kaggle kernels logs sonnguyen10/gga-v1-baseline-0429
++ tail -80
++ tee research/kaggle/logs_v1_tail.txt
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
