@@ -1,1 +1,1 @@
-kops submit ozertuu/gga-agent-0-429 1 s10 v2: proven 0.429 stack (a65)
+kops

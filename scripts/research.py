@@ -420,6 +420,10 @@ def main(argv: list[str]) -> int:
     if cmd == "submit":
         return cmd_submit(args[0] if args else "")
     if cmd == "kops":
+        if not args:
+            import subprocess
+            return subprocess.run([sys.executable, str(ROOT / "scripts" / "token_matrix.py")],
+                                  cwd=ROOT).returncode
         return _kernel_ops(*args)
     fn = {"lb": cmd_lb, "token": cmd_token, "subs": cmd_subs}.get(cmd)
     if not fn:
