@@ -198,6 +198,51 @@
     "chars": 4809
    },
    "complete": true
+  },
+  "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": {
+   "rank": 7,
+   "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+   "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+   "votes": 2,
+   "last_run": "2026-12-08T13:22:03.887Z",
+   "pull_error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}",
+   "output": {
+    "error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}"
+   },
+   "logs": {
+    "chars": 187
+   },
+   "complete": false
+  },
+  "ozertuu/gga-sglang-cache-builder": {
+   "rank": 8,
+   "ref": "ozertuu/gga-sglang-cache-builder",
+   "title": "GGA SGLang Cache Builder",
+   "votes": 10,
+   "last_run": "2026-12-08T12:46:57.797Z",
+   "pull_error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}",
+   "output": {
+    "error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}"
+   },
+   "logs": {
+    "chars": 187
+   },
+   "complete": false
+  },
+  "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach": {
+   "rank": 9,
+   "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+   "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+   "votes": 69,
+   "last_run": "2026-12-08T14:33:45.077Z",
+   "pull_error": "429 {\"code\":429,\"message\":\"TooManyRequests\"}",
+   "output": {
+    "error": "zip: File is not a zip file"
+   },
+   "logs": {
+    "chars": 12995
+   },
+   "complete": false
   }
  },
  "compdata": {
