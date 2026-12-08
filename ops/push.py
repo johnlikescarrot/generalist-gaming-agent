@@ -46,17 +46,17 @@ def api(method, path, **kw):
     S = S or sess()
     url = path if path.startswith("http") else BASE + path
     kw.setdefault("timeout", 120)
-    wait = 20
-    for i in range(10):
+    wait = 15
+    for i in range(5):
         try:
             r = S.request(method, url, **kw)
         except Exception as e:
             print(f"[net retry {i}] {type(e).__name__}: {str(e)[:120]}", flush=True)
-            time.sleep(wait); wait = min(wait * 1.6, 90)
+            time.sleep(wait); wait = min(wait * 2, 60)
             continue
         if r.status_code == 429:
             print(f"[429 retry {i}] waiting {wait:.0f}s", flush=True)
-            time.sleep(wait); wait = min(wait * 1.6, 90)
+            time.sleep(wait); wait = min(wait * 2, 60)
             continue
         try:
             return r, r.json()
