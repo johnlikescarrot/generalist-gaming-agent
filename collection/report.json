@@ -1,0 +1,18 @@
+{
+  "competition": "generalist-gaming-agent",
+  "credentials": {
+    "token_present": true,
+    "legacy_key_present": false
+  },
+  "started_at": "2026-12-08T15:07:56Z",
+  "kaggle_version": "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/bin/kaggle\", line 3, in <module>\n    from kaggle.cli import main\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/__init__.py\", line 3, in <module>\n    from kaggle.api.kaggle_api_extended import KaggleApi\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py\", line 266, in <module>\n    from ..models.upload_file import UploadFile\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/models/upload_file.py\", line 22, in <module>\n    import six\nModuleNotFoundError: No module named 'six'",
+  "auth_probe": {
+    "exit": 1,
+    "output_tail": "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/bin/kaggle\", line 3, in <module>\n    from kaggle.cli import main\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/__init__.py\", line 3, in <module>\n    from kaggle.api.kaggle_api_extended import KaggleApi\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py\", line 266, in <module>\n    from ..models.upload_file import UploadFile\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/kaggle/models/upload_file.py\", line 22, in <module>\n    import six\nModuleNotFoundError: No module named 'six'\n"
+  },
+  "listing_rows": 0,
+  "selected": [],
+  "error": "empty listing; see logs/listing.log",
+  "entries": [],
+  "finished_at": "2026-12-08T15:07:57Z"
+}
