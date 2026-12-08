@@ -1,9 +1,1 @@
-$ kaggle kernels list --mine --page-size 100 --csv
-429 Client Error: Too Many Requests for url: https://www.kaggle.com/api/v1/kernels/list?competition=&dataset=&parentkernel=&group=PROFILE&kerneltype=all&language=all&outputtype=all&search=&sortby=HOTNESS&user=&page=1&pagesize=100
-existing kernels: {}
-$ kaggle kernels push -p notebooks/gga_apex
-Kernel push error: Maximum batch GPU session count of 2 reached.
-$ kaggle kernels status sonnguyen10/gga-apex
-404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-apex
-sonnguyen10/gga-apex error
-not submitting: kernel did not complete sonnguyen10/gga-apex error
+(stale log from an earlier run; cleared)

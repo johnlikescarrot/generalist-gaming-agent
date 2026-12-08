@@ -126,7 +126,7 @@ def mine_kernels():
 
 
 def main() -> int:
-    write_kaggle_json()
+    write_kaggle_json() or True
     cfg = json.loads(CFG.read_text())
     state = load_state()
     for kernel in cfg["kernels"]:
