@@ -37,6 +37,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kaggle_client import run as kaggle_run, write_access_token  # noqa: E402
+
 COMPETITION = "generalist-gaming-agent"
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.environ.get("COLLECTION_DIR", "collection"))
@@ -56,28 +59,8 @@ def log(msg: str) -> None:
 
 def run(args: list[str], *, logfile: Path | None = None, timeout: int = 1800,
         retries: int = 2) -> tuple[int, str]:
-    """Run a command, capturing combined output; retry on transient failures."""
-    attempt = 0
-    out = ""
-    while True:
-        attempt += 1
-        try:
-            proc = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                  text=True, errors="replace", timeout=timeout, check=False)
-            out = proc.stdout or ""
-            code = proc.returncode
-        except subprocess.TimeoutExpired:
-            out = f"TIMEOUT after {timeout}s: {' '.join(args)}\n"
-            code = 124
-        if logfile is not None:
-            logfile.parent.mkdir(parents=True, exist_ok=True)
-            with logfile.open("a", encoding="utf-8") as fh:
-                fh.write(f"$ {' '.join(args)}\n{out}\n[exit {code}]\n")
-        transient = any(s in out for s in ("502", "503", "504", "429", "Connection reset",
-                                           "Read timed out", "EOF occurred"))
-        if code == 0 or attempt > retries or not transient:
-            return code, out
-        time.sleep(5 * attempt)
+    """Throttled Kaggle CLI call (see scripts/kaggle_client.py)."""
+    return kaggle_run(args, logfile=logfile, timeout=timeout)
 
 
 def kaggle_json() -> dict:
@@ -91,8 +74,7 @@ def kaggle_json() -> dict:
     cfg_dir.mkdir(parents=True, exist_ok=True)
     # New-style token: the CLI reads KAGGLE_API_TOKEN / ~/.kaggle/access_token.
     if token:
-        (cfg_dir / "access_token").write_text(token + "\n", encoding="utf-8")
-        (cfg_dir / "access_token").chmod(0o600)
+        write_access_token(token)
     # Legacy basic-auth fallback (kept only if explicitly provided).
     if username and key:
         (cfg_dir / "kaggle.json").write_text(json.dumps({"username": username, "key": key}),
@@ -240,11 +222,10 @@ def main() -> int:
                     "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     code, ver = run(["kaggle", "--version"])
     report["kaggle_version"] = ver.strip()
-    # Auth probe: cheap and its message tells us whether the token works.
-    code, out = run(["kaggle", "competitions", "list", "--page-size", "1", "--csv"],
-                    logfile=OUT / "logs" / "auth.log")
-    report["auth_probe"] = {"exit": code, "output_tail": out[-1200:]}
-    log(f"auth probe exit={code}")
+    if os.environ.get("GGA_AUTH_PROBE") == "1":
+        code, out = run(["kaggle", "competitions", "list", "--page-size", "1", "--csv"],
+                        logfile=OUT / "logs" / "auth.log")
+        report["auth_probe"] = {"exit": code, "output_tail": out[-1200:]}
 
     rows = list_kernels()
     report["listing_rows"] = len(rows)
@@ -254,11 +235,24 @@ def main() -> int:
         report["error"] = "empty listing; see logs/listing.log"
     results = []
     for row in entries:
+        dest = OUT / "entries" / f"{safe(row['ref'].split('/', 1)[0])}__{safe(row['ref'].split('/', 1)[1])}"
+        prior = dest / "entry.json"
+        if prior.exists() and os.environ.get("GGA_FORCE") != "1":
+            try:
+                done = json.loads(prior.read_text(encoding="utf-8"))
+                if done.get("exit_codes", {}).get("pull") == 0:
+                    log(f"{row['ref']}: already collected, skipping")
+                    results.append(done)
+                    continue
+            except Exception:
+                pass
         try:
             results.append(fetch_entry(row))
         except Exception as exc:  # noqa: BLE001 - keep going, record failure
             results.append({"ref": row["ref"], "fatal": repr(exc)})
             log(f"{row['ref']} FATAL {exc!r}")
+        report["entries"] = results
+        (OUT / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     report["entries"] = results
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     (OUT / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
