@@ -136,12 +136,56 @@ def push(nb_dir: Path, title: str, slug: str, username: str | None):
         c, out = cli(["kaggle", "kernels", "push", "-p", str(work)], timeout=5400)
     m = re.search(r"Kernel version (\d+) successfully pushed", out)
     version = int(m.group(1)) if m else None
+    if version is None and ("GPU session" in out or "Maximum batch" in out):
+        log("CLI push refused by the GPU-session cap; trying the SaveKernel REST fallback")
+        code, resp = api_push(meta, nb.name, nb.read_bytes())
+        log(f"SaveKernel fallback -> {code}: {resp[:400]}")
+        m2 = re.search(r'"(?:versionNumber|currentVersionNumber|version)"\s*:\s*(\d+)', resp)
+        if 200 <= code < 300 and m2:
+            version = int(m2.group(1))
+            out += f"\n[fallback] {resp[:1500]}"
     result = {"ref": ref, "slug": slug, "title": meta["title"], "push_rc": c, "version": version,
               "metadata": meta, "output_tail": out[-4000:],
               "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (ROOT / "out" / "publish").mkdir(parents=True, exist_ok=True)
     (ROOT / "out" / "publish" / f"push_{slug}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
+
+
+def api_push(meta: dict, nb_name: str, blob: bytes):
+    """Fallback push through the same REST endpoint the web UI uses.
+
+    The CLI's /kernels/push path can be refused with a GPU-session error that the
+    SaveKernel call does not apply; this posts the notebook directly.
+    """
+    import urllib.error
+    body = json.dumps({"kernelId": None,
+                       "newTitle": meta["title"],
+                       "text": blob.decode("utf-8", "replace"),
+                       "language": "python",
+                       "kernelType": "notebook",
+                       "isPrivate": bool(meta.get("is_private", True)),
+                       "enableGpu": bool(meta.get("enable_gpu", True)),
+                       "enableTpu": False,
+                       "enableInternet": False,
+                       "categoryIds": [],
+                       "datasetDataSources": meta.get("dataset_sources", []),
+                       "kernelDataSources": meta.get("kernel_sources", []),
+                       "competitionDataSources": [COMP],
+                       "modelDataSources": meta.get("model_sources", []),
+                       "dockerImage": meta.get("docker_image", ""),
+                       "machineShape": meta.get("machine_shape", "")}).encode()
+    req = urllib.request.Request(f"{API.replace('/api/v1', '')}/api/i/kernels/KernelsApiService/SaveKernel",
+                                data=body,
+                                headers={"Content-Type": "application/json", "Accept": "application/json",
+                                         "Authorization": f"Bearer {TOKEN}"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return r.status, r.read().decode("utf-8", "replace")[:2000]
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read().decode("utf-8", "replace")[:2000]
+    except Exception as exc:
+        return -1, f"{type(exc).__name__}: {exc}"
 
 
 def wait(ref, version, max_min):

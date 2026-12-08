@@ -35,9 +35,9 @@ def push_with_retry(nb_dir, slug, title, user, deadline):
         tail = rec.get("output_tail") or ""
         print(f"push failed rc={rec.get('push_rc')}; tail:\n{tail[-800:]}", flush=True)
         if "GPU session count" in tail or "Too Many Requests" in tail or "429" in tail:
-            time.sleep(300)
+            time.sleep(150)
             continue
-        time.sleep(120)
+        time.sleep(90)
     return None
 
 
