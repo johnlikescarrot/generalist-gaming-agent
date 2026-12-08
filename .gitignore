@@ -1,5 +1,8 @@
 # Build scratch space; downloaded research bundles stay out of Git.
 build/
 research/
+out/tmp/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+entries/**/output/*.mp4
