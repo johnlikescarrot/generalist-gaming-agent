@@ -1,17 +1,17 @@
-== task at 2026-12-08T16:11:54Z ==
-SPEC {"task": "modelinfo", "seq": 2}
+== task at 2026-12-08T16:22:30Z ==
+SPEC {"task": "modelinfo", "seq": 4}
 running task: modelinfo
-== qwen-lm/qwen-3-vl: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== qwen-lm/qwen2.5-vl: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== google/gemma-3: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== google/gemma-4: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== keras/qwen3-vl: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== cohereforai/aya-vision: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== romanromenskyi/lfm2-5-vl-3b-ipsupport: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== aishikai/qwen3-vl-4b-instruct-unsloth-bnb-4bit: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== dangkhoa2016/qwen-qwen3-vl-4b-instruct: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== professorice/qwen3-vl-4b-instruct: {"error": "404 \r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"desc"}
-== task finished rc=0 at 2026-12-08T16:11:55Z ==
+== qwen-lm/qwen-3-vl {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== qwen-lm/qwen2.5-vl {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== google/gemma-3 {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== google/gemma-4 {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== keras/qwen3-vl {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== cohereforai/aya-vision {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== aishikai/qwen3-vl-4b-instruct-unsloth-bnb-4bit {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== dangkhoa2016/qwen-qwen3-vl-4b-instruct {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== professorice/qwen3-vl-4b-instruct {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== emilylisa/qwen3-vl-4b-instruct {"instances_error": "AttributeError: 'ApiListModelInstancesResponse' object has no attribute 'model_instances'"}
+== task finished rc=0 at 2026-12-08T16:22:35Z ==
 3.7M	entries
 212K	reports
 872K	competition_data
