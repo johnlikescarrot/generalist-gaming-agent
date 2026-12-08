@@ -25,6 +25,7 @@ jobs:
           set +e
           mkdir -p reports submissions
           python ops/poll_submissions.py > reports/gga-07-poll.log 2>&1
+          python ops/leaderboard.py >> reports/gga-07-poll.log 2>&1
           echo "exit=$?" >> reports/gga-07-poll.log
           cat reports/gga-07-poll.log
       - name: Commit
