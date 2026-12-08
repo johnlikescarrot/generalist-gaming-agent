@@ -1,6 +1,6 @@
 # Submissions (ordered by public score)
 
-Rendered 2026-12-08 17:21 UTC by `scripts/render_ledger.py`.
+Rendered 2026-12-08 17:29 UTC by `scripts/render_ledger.py`.
 
 _No scored submission yet._
 
@@ -28,11 +28,17 @@ _No scored submission yet._
 
 Leader: **0.588**. Target: **> 0.588**.
 
+## Quota
+
+- submissions today: 2 / 5
+- still being scored: 2
+
 ## Pushes from this repository
 
 | Kernel | Version | At | Exit |
 |---|---:|---|---:|
 | `sonnguyen10/gga-agent` | None | 2026-12-08T16:36:57Z | 0 |
+| `sonnguyen10/gga-agent` | None | 2026-12-08T17:25:24Z | 1 |
 | `sonnguyen10/gga-agent-baseline` | None | 2026-12-08T16:31:40Z | 1 |
 
 ## Candidates in this repository
