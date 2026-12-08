@@ -1,0 +1,5 @@
+# job send-001
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+heartbeat HB-send-001.txt
+unknown op 'send'
