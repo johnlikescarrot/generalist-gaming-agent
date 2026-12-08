@@ -89,7 +89,7 @@ def own_kernels(user):
     return owned
 
 
-def push_with_capacity_retry(work, result, budget_min=90, user=""):
+def push_with_capacity_retry(work, result, budget_min=45, user=""):
     """Kaggle allows 2 concurrent GPU sessions per account, and `kaggle kernels push`
     exits 0 even when the push is rejected. Retry the push; never delete anything
     except a kernel that is verifiably ours and in a dead state."""
@@ -126,8 +126,8 @@ def push_with_capacity_retry(work, result, budget_min=90, user=""):
                     run(["kaggle", "kernels", "delete", ref, "-y"], timeout=300)
                     result.setdefault("deleted", []).append(ref)
                     break
-        log(f"GPU session limit hit (attempt {attempts}); waiting 120s")
-        time.sleep(120)
+        log(f"GPU session limit hit (attempt {attempts}); waiting 240s")
+        time.sleep(240)
 
 
 def main():
