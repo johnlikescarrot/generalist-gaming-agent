@@ -1,0 +1,141 @@
+{
+  "rank": 3,
+  "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+  "owner": "shoryakumarmishra",
+  "slug": "gga-rebuild-0-399-credited-kindasomethin",
+  "title": "GGA rebuild 0.399 credited (kindasomethin)",
+  "author": "shoryakumar mishra",
+  "votes": 12,
+  "title_score": 0.399,
+  "last_run": "2026-12-05T08:51:40.573Z",
+  "url": "https://www.kaggle.com/code/shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+  "ok": true,
+  "source_ok": true,
+  "output_ok": true,
+  "output_files": [
+    "__pycache__/agent.cpython-313.pyc",
+    "agent.py",
+    "o1/__pycache__/o1_actions.cpython-313.pyc",
+    "o1/__pycache__/o1_agent.cpython-313.pyc",
+    "o1/__pycache__/o1_perception.cpython-313.pyc",
+    "o1/o1_actions.py",
+    "o1/o1_agent.py",
+    "o1/o1_perception.py",
+    "o1/o1_pickers.py",
+    "scripted_agent.py",
+    "solvers/__init__.py",
+    "solvers/__pycache__/__init__.cpython-313.pyc",
+    "solvers/__pycache__/dispatch.cpython-313.pyc",
+    "solvers/asteroid_capitalist.py",
+    "solvers/blarglike.py",
+    "solvers/cavebots.py",
+    "solvers/dispatch.py",
+    "solvers/generic.py",
+    "solvers/off_line.py",
+    "submission.parquet",
+    "gga-rebuild-0-399-credited-kindasomethin.log"
+  ],
+  "inputs": [
+    {
+      "name": "agent.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_actions.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_agent.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_perception.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_actions.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_perception.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_pickers.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "scripted_agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "__init__.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "__init__.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "dispatch.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "asteroid_capitalist.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "blarglike.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "cavebots.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "dispatch.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "generic.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "off_line.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "submission.parquet",
+      "size": null,
+      "type": ""
+    }
+  ],
+  "bytes": 990367
+}

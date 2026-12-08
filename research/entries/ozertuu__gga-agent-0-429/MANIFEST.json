@@ -1,0 +1,20 @@
+{
+  "rank": 1,
+  "ref": "ozertuu/gga-agent-0-429",
+  "owner": "ozertuu",
+  "slug": "gga-agent-0-429",
+  "title": "GGA Agent 0.429+",
+  "author": "Ertuğrul Özer",
+  "votes": 177,
+  "title_score": 0.429,
+  "last_run": "2026-12-08T00:02:38.287Z",
+  "url": "https://www.kaggle.com/code/ozertuu/gga-agent-0-429",
+  "ok": true,
+  "source_ok": true,
+  "output_ok": true,
+  "output_files": [
+    "gga-agent-0-429.log"
+  ],
+  "inputs": [],
+  "bytes": 631597
+}
