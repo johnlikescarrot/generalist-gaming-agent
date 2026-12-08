@@ -1,0 +1,34 @@
+{
+ "ggaagent2026": {
+  "status": 200,
+  "err": "Invalid slug: 'ggaagent2026'",
+  "ref": ""
+ },
+ "generalist-gaming-agent-hpa": {
+  "status": 200,
+  "err": "Invalid slug: 'generalist-gaming-agent-hpa'",
+  "ref": ""
+ },
+ "gga-hpa-agent": {
+  "status": 200,
+  "err": "Invalid slug: 'gga-hpa-agent'",
+  "ref": ""
+ },
+ "list-user": [
+  "",
+  "",
+  "sonnguyen10/gga-quick-save-probe-1601",
+  "",
+  "sonnguyen10/gga-v3-opener-guard",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "sonnguyen10/generalist-agent-solution",
+  "",
+  ""
+ ]
+}
