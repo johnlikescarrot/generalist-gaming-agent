@@ -48,6 +48,23 @@ score difference attributable to the change.
 * **Sample games ≠ private board**: the four sample games are only on the public
   board; the scripted solvers therefore do nothing for the private rank.
 
+## Run log so far (2026-12-08)
+
+| time (UTC) | what | outcome |
+| --- | --- | --- |
+| 16:11 | submission of a public kernel (`ozertuu/gga-agent-0-429` v21) | accepted, `SubmissionStatus.PENDING` |
+| 16:35 | submission of a sibling build | accepted, `PENDING` |
+| 17:10-19:34 | v1 build | push refused 16x: *"Maximum batch GPU session count of 2 reached"* (both GPU slots held by other sessions) |
+| 21:13 | v3 build | **pushed** (kernel `sonnguyen10/gga-hpa-v3` v1) but the kernel died at cell 2: `assert torch.cuda.is_available()` → `CUDA unavailable` |
+| 21:40 | analytics kernel (GPU on) | queued behind the GPU quota |
+
+The `CUDA unavailable` failure is a **GPU allocation** problem, not a code problem: the
+kernel got a machine without a visible device (the SGLang bundle imported fine:
+`sglang 0.5.19+gd00d88efc8d6 | torch 2.13.0+cu130`, then the assertion failed). A
+re-push re-allocates and is the fix; the analytics kernel now dumps `nvidia-smi`
+and `torch.cuda.*` into its log so the allocation can be confirmed before burning
+a 2-hour run.
+
 ## Re-running a variant
 
 ```bash
