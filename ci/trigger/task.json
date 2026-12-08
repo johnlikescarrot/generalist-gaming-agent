@@ -1,7 +1,8 @@
 {
- "task": "status",
+ "task": "submit",
  "args": {
-  "what": "all"
+  "version": "1",
+  "message": "arena-v1 base 0.429 stack"
  },
- "utc": "2026-12-08T16:18:33Z"
+ "utc": "2026-12-08T16:19:01Z"
 }
