@@ -1,5 +1,5 @@
 {
-  "id": "johnlikescarrot/gga-v1-baseline-0429",
+  "id": "sonnguyen10/gga-v1-baseline-0429",
   "title": "GGA v1 baseline 0429",
   "code_file": "gga-v1-baseline-0429.ipynb",
   "language": "python",
@@ -17,10 +17,10 @@
   ],
   "docker_image_pinning_type": "original",
   "dataset_sources": [
-    "20134793"
+    "dfranzen/pennyroyal-v253"
   ],
   "model_sources": [
-    "1007009",
-    "1007514"
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
   ]
 }

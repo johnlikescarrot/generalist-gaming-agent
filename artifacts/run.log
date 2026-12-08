@@ -1,7 +1,18 @@
+=== RUN ops/push.py me
+--- limits: HTTP 200
+{
+ "numToday": 0,
+ "numTotal": 0,
+ "numAllowedNow": 5,
+ "limitedByTotal": false
+}
+--- mykernels: HTTP 200
+[]
+=== EXIT=0 for: ops/push.py me
 === RUN ops/cli_push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429" "gga v1 baseline 0.429 stack" 120
 built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/gga-v1-baseline-0429 (34 cells)
 {
- "id": "johnlikescarrot/gga-v1-baseline-0429",
+ "id": "sonnguyen10/gga-v1-baseline-0429",
  "title": "GGA v1 baseline 0429",
  "code_file": "gga-v1-baseline-0429.ipynb",
  "language": "python",
@@ -19,26 +30,14 @@ built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/
  ],
  "docker_image_pinning_type": "original",
  "dataset_sources": [
-  "20134793"
+  "dfranzen/pennyroyal-v253"
  ],
  "model_sources": [
-  "1007009",
-  "1007514"
+  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+  "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
  ]
 }
 username: sonnguyen10 auth: ACCESS_TOKEN
-Traceback (most recent call last):
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/cli_push.py", line 173, in <module>
-    main()
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/cli_push.py", line 157, in main
-    ver = push(a[0], a[1])
-          ^^^^^^^^^^^^^^^^
-  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/cli_push.py", line 107, in push
-    resp = a.kernels_push(str(folder))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 7226, in kernels_push
-    self.validate_dataset_string(source)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 9641, in validate_dataset_string
-    raise ValueError("Dataset must be specified in the form of " "'{username}/{dataset-slug}'")
-ValueError: Dataset must be specified in the form of '{username}/{dataset-slug}'
-=== EXIT=1 for: ops/cli_push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429" "gga v1 baseline 0.429 stack" 120
+PUSH_RESPONSE: {"ref": "/code/sonnguyen10/gga-v1-baseline-0429", "url": "https://www.kaggle.com/code/sonnguyen10/gga-v1-baseline-0429", "versionNumber": 1, "invalidTags": ["games"], "kernelId": 150534345}
+VERSION: 1
+[15:13:38] KernelWorkerStatus.QUEUED
