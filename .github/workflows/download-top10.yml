@@ -5,11 +5,11 @@ on:
     inputs:
       top_n:
         description: "How many top-scoring entries to download (1–10)"
-        required: false
+        required: true
         default: "10"
         type: string
       skip_competition_data:
-        description: "Skip downloading competition data"
+        description: "Skip competition input files (normally included in the artifact)"
         required: false
         default: false
         type: boolean
@@ -20,30 +20,25 @@ permissions:
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      TOP_N: ${{ inputs.top_n }}
-      SKIP_COMPETITION_DATA: ${{ inputs.skip_competition_data }}
+      GGA_TOP_N: ${{ inputs.top_n }}
+      GGA_SKIP_COMPETITION_DATA: ${{ inputs.skip_competition_data }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install Kaggle CLI
-        run: python -m pip install --disable-pip-version-check 'kaggle==1.7.4.5' six requests
+        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six requests
       - name: Download top entries
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then
-            echo "::error::Set the repository Actions secret KAGGLE_API_TOKEN before running this workflow."
-            exit 1
-          fi
-          if [ "$SKIP_COMPETITION_DATA" = "true" ]; then
-            python scripts/download_top10.py --top-n "$TOP_N" --out top10 --skip-competition-data
-          else
-            python scripts/download_top10.py --top-n "$TOP_N" --out top10
-          fi
-      - name: Summary
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::Add a fresh KAGGLE_API_TOKEN repository Actions secret"; exit 1; fi
+          args=(--top-n "$GGA_TOP_N" --out top10)
+          if [ "$GGA_SKIP_COMPETITION_DATA" = "true" ]; then args+=(--skip-competition-data); fi
+          python scripts/download_top10.py "${args[@]}"
+      - name: Add collector summary
         if: always()
         run: |
           if [ -f top10/INDEX.md ]; then cat top10/INDEX.md >> "$GITHUB_STEP_SUMMARY"; fi
@@ -53,5 +48,5 @@ jobs:
         with:
           name: top10-bundle-${{ github.run_id }}
           path: top10/
-          retention-days: 14
+          retention-days: 7
           if-no-files-found: warn

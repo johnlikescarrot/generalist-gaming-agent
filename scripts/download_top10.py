@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Download the top-scoring public code entries for the Generalist Gaming Agent
 competition (165501) via the Kaggle API: notebooks, metadata (input sources),
-outputs, declared dataset/competition inputs, and logs where available, plus
-the competition archive, inventory, and safe text extracts. Writes
-`top10/INDEX.md` + `index.json`.
+outputs and logs where available, plus a text-only extract of the competition
+data (harness/protocol + inventory). Writes top10/INDEX.md + index.json.
 
 Auth: env KAGGLE_API_TOKEN (KGAT_...) as Bearer, or KAGGLE_USERNAME/KAGGLE_KEY.
 """
-import argparse, csv, io, json, os, re, subprocess, sys, time, urllib.request, urllib.error, zipfile
-from pathlib import Path
+import argparse, csv, io, json, os, re, shutil, subprocess, sys, time, urllib.request, urllib.error, zipfile
+from pathlib import Path, PurePosixPath
 
 COMPETITION = "generalist-gaming-agent"
 COMP_ID = 165501
@@ -30,8 +29,17 @@ def api_get(path, params=None, timeout=60):
     elif USER and KEY:
         import base64
         req.add_header("Authorization", "Basic " + base64.b64encode(f"{USER}:{KEY}".encode()).decode())
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < 5:
+                wait = 20 * (2 ** attempt)
+                print(f"HTTP {e.code} on {path}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            raise
 
 
 def api_json(path, params=None):
@@ -40,19 +48,26 @@ def api_json(path, params=None):
 
 def run(cmd, timeout=600, cwd=None):
     print("+", " ".join(cmd), flush=True)
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
-        print((p.stdout or "")[-4000:]); print((p.stderr or "")[-2000:], file=sys.stderr)
-        return p.returncode, (p.stdout or "") + (p.stderr or "")
-    except subprocess.TimeoutExpired as e:
-        print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
-        return 124, str(e)
+    for attempt in range(4):
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
+            print((p.stdout or "")[-4000:]); print((p.stderr or "")[-2000:], file=sys.stderr)
+            out = (p.stdout or "") + (p.stderr or "")
+            if p.returncode != 0 and ("429" in out or "TooManyRequests" in out or "rate limit" in out.lower()) and attempt < 3:
+                wait = 30 * (2 ** attempt)
+                print(f"rate-limited on {cmd[:3]}, retry in {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            return p.returncode, out
+        except subprocess.TimeoutExpired as e:
+            print(f"TIMEOUT {cmd}: {e}", file=sys.stderr)
+            return 124, str(e)
 
 
 def list_kernels():
     attempts = [
-        ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending", "page": 1, "page_size": 30, "excludeNonAccessedDatasources": "true"}),
         ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending", "page": 1, "page_size": 30}),
+        ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending", "page": 1, "page_size": 30, "excludeNonAccessedDatasources": "true"}),
         ("/kernels/list", {"sort_by": "scoreDescending", "page": 1, "page_size": 50, "search": COMPETITION}),
     ]
     last_err = None
@@ -81,6 +96,20 @@ def kernel_ref(item):
     return f"{author}/{slug}"
 
 
+def safe_archive_path(root: Path, member: str):
+    """Resolve a ZIP member inside root; reject absolute paths and traversal."""
+    pure = PurePosixPath(member.replace("\\", "/"))
+    if pure.is_absolute() or not pure.parts or any(part in ("", ".", "..") for part in pure.parts):
+        return None
+    if ":" in pure.parts[0]:
+        return None
+    root_resolved = root.resolve()
+    target = (root_resolved / Path(*pure.parts)).resolve()
+    if target != root_resolved and root_resolved not in target.parents:
+        return None
+    return target
+
+
 def pull_kernel(ref, dest: Path):
     dest.mkdir(parents=True, exist_ok=True)
     errors = []
@@ -90,7 +119,7 @@ def pull_kernel(ref, dest: Path):
         errors.append(f"CLI pull rc={rc}: {out[-500:]}")
     ipynbs = list(dest.rglob("*.ipynb"))
     if not ipynbs:
-        # Direct API fallback: GET /kernels/pull/<ref> returns a zip.
+        # Direct API fallback: GET /kernels/pull/<ref> returns a zip
         try:
             raw = api_get(f"/kernels/pull/{ref}", timeout=180)
             if raw[:1] == b"{":
@@ -98,10 +127,16 @@ def pull_kernel(ref, dest: Path):
             else:
                 with zipfile.ZipFile(io.BytesIO(raw)) as z:
                     for member in z.infolist():
-                        member_path = Path(member.filename)
-                        if member_path.is_absolute() or ".." in member_path.parts:
+                        target = safe_archive_path(dest, member.filename)
+                        if target is None:
+                            errors.append(f"Skipped unsafe archive path: {member.filename!r}")
                             continue
-                        z.extract(member, dest)
+                        if member.is_dir():
+                            target.mkdir(parents=True, exist_ok=True)
+                            continue
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        with z.open(member) as source, target.open("wb") as output:
+                            shutil.copyfileobj(source, output)
                 ipynbs = list(dest.rglob("*.ipynb"))
         except Exception as e:
             errors.append(f"API pull fallback failed: {e}")
@@ -123,14 +158,20 @@ def pull_output(ref, dest: Path):
     outdir = dest / "output"
     rc, out = run(["kaggle", "kernels", "output", ref, "-p", str(outdir)], timeout=300)
     (dest / "output-command.log").write_text(out, encoding="utf-8", errors="replace")
+    info["output_exit_code"] = rc
     if outdir.exists():
         for f in sorted(outdir.rglob("*")):
             if f.is_file():
                 mb = f.stat().st_size / 1e6
                 rel = str(f.relative_to(dest))
-                # Keep all published output files, including large outputs. The
-                # Actions artifact upload will report platform size-limit errors.
+                # Retain all outputs; Actions artifact quotas may still cap the final bundle.
                 info["downloaded"].append({"file": rel, "mb": round(mb, 3)})
+    # Logs via CLI (kaggle 2.x `kernels logs`)
+    rc, out = run(["kaggle", "kernels", "logs", ref], timeout=180)
+    if rc == 0 and out.strip():
+        (dest / "log.txt").write_text(out[-2_000_000:])
+        info["log_cli"] = "kaggle kernels logs"
+        return info
     # Logs: try a few known endpoints, save any text we get
     for lp in [f"/kernels/log/{ref}", f"/kernels/logs/{ref}"]:
         try:
@@ -144,7 +185,7 @@ def pull_output(ref, dest: Path):
 
 
 def download_declared_inputs(metadata, dest: Path, shared_cache: dict):
-    """Best-effort download of declared dataset/competition sources, once each."""
+    """Download declared dataset/competition sources once, when permissions allow."""
     results = []
     if not isinstance(metadata, dict):
         return results
@@ -160,23 +201,20 @@ def download_declared_inputs(metadata, dest: Path, shared_cache: dict):
             if not re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?", ref):
                 results.append({"type": kind, "ref": ref, "status": "skipped-invalid-ref"})
                 continue
-            cache_key = (kind, ref)
-            if cache_key in shared_cache:
-                results.append({"type": kind, "ref": ref, "status": "already-downloaded", "path": shared_cache[cache_key]})
+            key = (kind, ref)
+            if key in shared_cache:
+                results.append({"type": kind, "ref": ref, "status": "available-in-shared-inputs", "path": shared_cache[key]})
                 continue
-            safe = re.sub(r"[^A-Za-z0-9_.-]", "_", ref)
-            target = dest / kind / safe
+            target = dest / kind / re.sub(r"[^A-Za-z0-9_.-]", "_", ref)
             target.mkdir(parents=True, exist_ok=True)
-            if kind == "dataset":
-                cmd = ["kaggle", "datasets", "download", ref, "-p", str(target)]
-            else:
-                cmd = ["kaggle", "competitions", "download", ref, "-p", str(target)]
-            rc, out = run(cmd, timeout=1800)
+            command = (["kaggle", "datasets", "download", ref, "-p", str(target)]
+                       if kind == "dataset" else ["kaggle", "competitions", "download", ref, "-p", str(target)])
+            rc, out = run(command, timeout=1800)
             log = target / "download.log"
             log.write_text(out, encoding="utf-8", errors="replace")
             status = "downloaded" if rc == 0 else f"failed (exit {rc})"
             if rc == 0:
-                shared_cache[cache_key] = str(target)
+                shared_cache[key] = str(target)
             results.append({"type": kind, "ref": ref, "status": status, "path": str(target), "log": str(log)})
     return results
 
@@ -197,17 +235,20 @@ def extract_competition_text(root: Path):
         w = csv.writer(fh); w.writerow(["path", "size_bytes"])
         for zi in z.infolist():
             w.writerow([zi.filename, zi.file_size])
-            member = Path(zi.filename)
-            if zi.is_dir() or zi.file_size > 10_000_000 or member.is_absolute() or ".." in member.parts:
+            if zi.is_dir() or zi.file_size > 10_000_000:
                 continue
-            if member.suffix.lower() in TEXT_EXTS:
+            if Path(zi.filename).suffix.lower() in TEXT_EXTS:
                 try:
+                    p = safe_archive_path(dest, zi.filename)
+                    if p is None:
+                        raise ValueError("unsafe archive path")
                     data = z.read(zi.filename)
-                    p = dest / member; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(data)
                     res["extracted"].append(zi.filename)
                 except Exception as e:
                     print(f"extract skip {zi.filename}: {e}", file=sys.stderr)
-    res["archive_files"] = [str(p) for p in zips]
+    res["archive_files"] = [str(path) for path in zips]
     res["inventory_csv"] = str(inv)
     return res
 
@@ -259,7 +300,15 @@ def main():
             snapshot_scores = {e["ref"]: e.get("score") for e in json.loads(snap.read_text())}
         except Exception:
             pass
-    items = list_kernels()
+    try:
+        items = list_kernels()
+    except Exception as e:
+        print(f"list_kernels failed ({e}); falling back to research/notebooks.json snapshot", file=sys.stderr)
+        snap_path = Path("research/notebooks.json")
+        if not snap_path.exists():
+            raise
+        items = [{"ref": e2["ref"], "publicScore": e2.get("score")} for e2 in json.loads(snap_path.read_text())]
+        time.sleep(30)
     (root / "kernels_list_raw.json").write_text(json.dumps(items, indent=2)[:2_000_000])
     seen, refs = set(), []
     for it in items:
@@ -299,6 +348,7 @@ def main():
         if ipynbs:
             entry["summary"] = summarize_notebook(ipynbs[0])
         entry["output"] = pull_output(ref, dest)
+        time.sleep(5)
         index.append(entry)
         (root / "index.json").write_text(json.dumps(index, indent=2, default=str)[:4_000_000])
 
@@ -322,7 +372,7 @@ def main():
         o = e.get("output") or {}
         lines.append(f"- Published output files fetched: {[d['file'] for d in o.get('downloaded', [])]}")
         if e.get("declared_inputs"):
-            lines.append(f"- Declared data inputs: {e['declared_inputs']}")
+            lines.append(f"- Declared dataset/competition inputs: {e['declared_inputs']}")
         lines.append("")
     lines.append(f"## Competition inputs\n- archive(s): {comp.get('archive_files')}  inventory: {comp.get('inventory_csv')}  error: {comp.get('error')}")
     lines.append(f"- text files extracted for inspection: {len(comp.get('extracted', []))}")

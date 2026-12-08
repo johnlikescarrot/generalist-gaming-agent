@@ -1,33 +1,24 @@
-# Local credentials, environments, and caches
-.arena/
+# Local environments and caches
 .venv/
 .cache/
+.arena/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
-# Downloaded competition material and generated research stays out of Git.
+# Downloaded competition material and generated research artifacts
 artifacts/
-analysis/generated/
 top10/
 collection/
-entries/
 research/top10/
 research/analysis/
+entries/
 build/
 out/
 tmp/
 *.log
-download.log
+*.parquet
 probe.json
 ERROR.txt
 entries/**/output/*.mp4
-
-# Generated evaluation output
-runs/
-*.parquet
-
-# OS/editor noise
 .DS_Store
-.vscode/
-.idea/

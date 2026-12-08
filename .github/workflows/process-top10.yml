@@ -1,0 +1,93 @@
+name: Analyze top-10 and build candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful Archive top 10 GGA notebooks run ID containing the raw artifact
+        required: true
+      artifact_name:
+        description: Artifact name downloaded by gh run download
+        required: true
+        default: "top10-notebooks"
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gga-kaggle
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install analysis dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Download raw notebook artifact from Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          RAW_ARTIFACT: ${{ inputs.artifact_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo 'source_run_id must be numeric.' >&2
+            exit 1
+          fi
+          if [[ ! "$RAW_ARTIFACT" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo 'artifact_name contains unsupported characters.' >&2
+            exit 1
+          fi
+          mkdir -p artifacts/top10-notebooks
+          gh run download "$SOURCE_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "$RAW_ARTIFACT" \
+            --dir artifacts/top10-notebooks
+          find artifacts/top10-notebooks -type f | head -80
+
+      - name: Analyze all entries and build candidate
+        run: python scripts/process_archive.py
+
+      - name: Validate candidate and tests
+        run: |
+          python -m compileall -q scripts
+          PYTHONPATH=scripts python -m unittest discover -s tests -v
+
+      - name: Commit derived analysis and candidate
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add research/top10_analysis.md research/top10_metrics.json submissions/v2
+          if git diff --cached --quiet; then
+            echo "No derived changes to commit"
+            exit 0
+          fi
+          git commit -m "Analyze top-10 Actions artifact and build v2 baseline candidate"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh pr list --repo "${{ github.repository }}" \
+            --head "${{ github.ref_name }}" --base main --state open --json number --jq 'length')
+          if [ "$existing" = "0" ]; then
+            gh pr create --repo "${{ github.repository }}" --base main \
+              --head "${{ github.ref_name }}" \
+              --title "PR 1: top-10 analysis and v2 baseline candidate" \
+              --body "Generated from the GitHub Actions top-10 notebook artifact. Includes a ranked analysis, feature/constant comparison, provenance, and a private baseline candidate with safety/determinism changes only. Raw competition-derived outputs and logs are not committed. Public baseline: 0.429; candidate score: not yet measured."
+          fi
