@@ -20,15 +20,39 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
           TASK_INPUT: ${{ github.event.inputs.task }}
-        run: python3 ci/arena_task.py
-      - name: record
-        if: always()
-        shell: bash
         run: |
-          set -x
-          git rev-parse --abbrev-ref HEAD; git log --oneline -1
-          git status --porcelain | head -20
-          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
-          git add -A ci_state ci_logs entries harness notebook || true
-          git commit -m "ci: arena task results [skip ci]" || echo "nothing to commit"
-          git push origin HEAD:arena/bb024b4e-generalist-gaming-agent || true
+          set +e
+          { python3 ci/arena_task.py; echo "rc=$?"; } > /tmp/task_out.txt 2>&1
+          cat /tmp/task_out.txt | tail -40
+          {
+            echo "===== debug ====="
+            date -u
+            pwd
+            git log --oneline -1
+            git rev-parse --abbrev-ref HEAD
+            git remote -v
+            echo "--- status:"; git status --porcelain | head -20
+            echo "--- ls ci_logs ci_state:"; ls -la ci_logs ci_state 2>&1 | head -20
+            echo "--- task output:"; cat /tmp/task_out.txt | head -200
+            echo "===== push ====="
+            git config user.name ci-bot
+            git config user.email ci-bot@users.noreply.github.com
+            git add -A ci_state ci_logs entries harness notebook
+            git status --porcelain | head -20
+            git commit -m "ci: arena task (${{ github.event.inputs.task }}) [skip ci]" || echo "commit: nothing"
+            git push origin HEAD:arena/bb024b4e-generalist-gaming-agent 2>&1
+            echo "push rc=$?"
+          } > ci_debug.txt 2>&1
+      - name: upload debug
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-debug
+          path: ci_debug.txt
+          if-no-files-found: warn
+      - name: commit debug
+        if: always()
+        run: |
+          git add ci_debug.txt 2>/dev/null || true
+          git commit -m "ci: debug log [skip ci]" 2>/dev/null || echo nothing
+          git push origin HEAD:arena/bb024b4e-generalist-gaming-agent 2>&1 || true
