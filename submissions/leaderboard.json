@@ -1,0 +1,102 @@
+[
+  {
+    "teamNameNullable": "Daniel Franzen",
+    "scoreNullable": "0.588",
+    "teamId": 17457080,
+    "teamName": "Daniel Franzen",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-05T22:39:58.0366667Z",
+    "score": "0.588",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Majkel",
+    "scoreNullable": "0.505",
+    "teamId": 17451568,
+    "teamName": "Majkel",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-06T08:44:10.7766667Z",
+    "score": "0.505",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Elias T.-H. Shieh",
+    "scoreNullable": "0.494",
+    "teamId": 17459481,
+    "teamName": "Elias T.-H. Shieh",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-03T03:03:38.93Z",
+    "score": "0.494",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Android",
+    "scoreNullable": "0.490",
+    "teamId": 17471660,
+    "teamName": "Android",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-06T12:20:58.33Z",
+    "score": "0.490",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Keith Tyser",
+    "scoreNullable": "0.477",
+    "teamId": 17431467,
+    "teamName": "Keith Tyser",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-07T16:46:26.9933333Z",
+    "score": "0.477",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "root",
+    "scoreNullable": "0.473",
+    "teamId": 17481541,
+    "teamName": "root",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-08T06:59:15.1133333Z",
+    "score": "0.473",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Zero",
+    "scoreNullable": "0.448",
+    "teamId": 17431655,
+    "teamName": "Zero",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-07T12:11:05.5166667Z",
+    "score": "0.448",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Emre Cirak",
+    "scoreNullable": "0.446",
+    "teamId": 17430219,
+    "teamName": "Emre Cirak",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-08T08:58:19.6233333Z",
+    "score": "0.446",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Dries",
+    "scoreNullable": "0.444",
+    "teamId": 17430967,
+    "teamName": "Dries",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-08T11:34:13.1Z",
+    "score": "0.444",
+    "hasScore": true
+  },
+  {
+    "teamNameNullable": "Naoism",
+    "scoreNullable": "0.444",
+    "teamId": 17523007,
+    "teamName": "Naoism",
+    "hasTeamName": true,
+    "submissionDate": "2026-12-08T06:11:02.4566667Z",
+    "score": "0.444",
+    "hasScore": true
+  }
+]
