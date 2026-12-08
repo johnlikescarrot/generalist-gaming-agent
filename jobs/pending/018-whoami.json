@@ -1,0 +1,1 @@
+{"id":"018-whoami","mode":"shell","shell_cmd":"python3 scripts/gga_publish.py whoami"}
