@@ -172,8 +172,29 @@ def act_api(job, res):
     return 0
 
 
+def act_wait(job, res):
+    """Poll until the account has a free GPU session slot (or the budget runs out)."""
+    user = job.get("user") or username()
+    deadline = time.time() + job.get("max_min", 60) * 60
+    hist = []
+    while time.time() < deadline:
+        queues = {}
+        for ref in job.get("refs", []):
+            rc, txt = sh(["kaggle", "kernels", "status", ref], timeout=180)
+            queues[ref] = txt.strip()[-200:]
+            hist.append({"t": time.strftime("%H:%M:%S"), "ref": ref, "s": queues[ref]})
+        busy = sum(1 for v in queues.values() if "QUEUED" in v or "RUNNING" in v)
+        res["wait"] = {"queues": queues, "busy": busy, "history": hist[-60:]}
+        if busy < 2:
+            log(f"slot free (busy={busy})")
+            return 0
+        log(f"busy={busy}, waiting 180s")
+        time.sleep(180)
+    return 1
+
+
 ACTIONS = {"status": act_status, "push": act_push, "cancel": act_cancel,
-           "pull": act_pull, "api": act_api}
+           "pull": act_pull, "api": act_api, "wait": act_wait}
 
 
 def main():

@@ -1,1 +1,13 @@
-{"action":"api","paths":["/kernels/list?user=sonnguyen10&page_size=50"],"n":6,"ts":"now2"}
+{
+  "action": "push",
+  "notebook": "submissions/v1/notebook.ipynb",
+  "slug": "gga-v1-turnmode-429",
+  "title": "GGA v1 TurnMode 0.429",
+  "message": "v1: clean rebuild of the public 0.429 turn-mode stack",
+  "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
+  "user": "sonnguyen10",
+  "submit": true,
+  "wait_min": 240,
+  "timeout_s": 14400,
+  "n": 10
+}

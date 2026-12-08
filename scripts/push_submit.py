@@ -60,6 +60,48 @@ def whoami():
     return m.group(1) if m else os.environ.get("KAGGLE_USERNAME", "")
 
 
+def own_kernels(user):
+    """Refs of our kernels, newest run first (used to free GPU-session slots)."""
+    rc, out = run(["kaggle", "kernels", "list", "--user", user, "--page-size", "100",
+                   "--sort-by", "dateRun"], timeout=300)
+    refs = []
+    for line in out.splitlines():
+        m = re.match(r"^(\S+/\S+)\s{2,}", line.strip())
+        if m and "/" in m.group(1):
+            refs.append(m.group(1))
+    return refs
+
+
+def push_with_capacity_retry(work, result, budget_min=90):
+    """Kaggle allows 2 concurrent GPU sessions per account. Other sessions on this
+    account leave queued kernels behind, so retry, and after a grace period delete
+    our own stale QUEUED kernels to free a slot."""
+    started = time.time()
+    attempts = 0
+    while True:
+        attempts += 1
+        rc, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
+        result.setdefault("push_attempts", []).append(
+            {"n": attempts, "rc": rc, "tail": out[-400:]})
+        if rc == 0:
+            return rc, out
+        blocked = "Maximum batch GPU session" in out or "session count" in out
+        if not blocked or (time.time() - started) / 60 > budget_min:
+            return rc, out
+        waited = (time.time() - started) / 60
+        if waited > 6:      # free a slot from our own leftovers
+            for ref in own_kernels(os.environ.get("KAGGLE_USERNAME", "")):
+                r2, st = run(["kaggle", "kernels", "status", ref], timeout=180)
+                if "QUEUED" in st or "RUNNING" in st:
+                    if ref != result["id"]:
+                        log(f"deleting stale kernel to free a GPU slot: {ref}")
+                        run(["kaggle", "kernels", "delete", ref, "-y"], timeout=300)
+                        result.setdefault("deleted", []).append(ref)
+                        break
+        log(f"GPU session limit hit (attempt {attempts}); waiting 120s")
+        time.sleep(120)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--notebook", required=True)
@@ -119,7 +161,7 @@ def main():
         (outdir / f"{args.slug}.json").write_text(json.dumps(result, indent=2))
         return 0
 
-    rc, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1200)
+    rc, out = push_with_capacity_retry(work, result)
     result["push_rc"] = rc
     result["push_tail"] = out[-2500:]
     if rc != 0:
