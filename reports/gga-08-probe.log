@@ -1,0 +1,13 @@
+materialised ozertuu/gga-agent-0-429 (score 0.429) -> /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook
+datasets: ['dfranzen/pennyroyal-v253']
+models: ['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1']
+kernels: ['ozertuu/gga-sglang-cache-builder']
+  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+[0] {"id": "sonnguyen10/gga-agent"} -> 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+[1] {"id": "sonnguyen10/gga-agent", "slug": "gga-agent"} -> 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+  post /kernels/push HTTP 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+[2] {"id": "sonnguyen10/gga-agent", "kernelSlug": "gga-agent"} -> 400 {"code":400,"message":"Invalid value for \u0027id\u0027 in request body"}
+[3] {"slug": "gga-agent", "title": "gga agent"} -> 200 {"errorNullable":"Invalid slug: \u0027gga-agent\u0027","ref":"","url":"","versionNumber":0,"hasVersionNumber":false,"error":"Invalid slug: \u0027gga-agent\u0027","hasError":true,"invalidTags":[],"invalidDatasetSources":[],"invalidCompetitionSources":[],"invalidKernelSources":[],"invalidModelSources"
+SUCCESS payload keys: ['codeFile', 'competitionDataSources', 'competitionId', 'datasetDataSources', 'enableGpu', 'enableInternet', 'enableTpu', 'isPrivate', 'kernelDataSources', 'kernelType', 'language', 'machineShape', 'modelDataSources', 'slug', 'text', 'title']
+exit=0
