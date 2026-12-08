@@ -1,0 +1,7 @@
+$ kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/output areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+--- rc=1
+
+--- stderr
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.

@@ -1,0 +1,7 @@
+$ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures asteriospanoras/gga-best-public-agents-explained-in-pictures
+--- rc=1
+
+--- stderr
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.

@@ -1,0 +1,7 @@
+$ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/ctogaurav__gga-v39-fresh-stall ctogaurav/gga-v39-fresh-stall
+--- rc=1
+
+--- stderr
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.

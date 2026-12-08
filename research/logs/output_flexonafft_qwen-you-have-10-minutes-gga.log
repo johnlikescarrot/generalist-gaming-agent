@@ -1,0 +1,7 @@
+$ kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/flexonafft__qwen-you-have-10-minutes-gga/output flexonafft/qwen-you-have-10-minutes-gga
+--- rc=1
+
+--- stderr
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.

@@ -1,0 +1,7 @@
+$ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+--- rc=1
+
+--- stderr
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
