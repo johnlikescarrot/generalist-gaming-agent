@@ -1,5 +1,7 @@
 {
- "task": "probe11",
- "args": {},
- "utc": "2026-12-08T16:34:46Z"
+ "task": "status",
+ "args": {
+  "what": "all"
+ },
+ "utc": "2026-12-08T16:35:32Z"
 }
