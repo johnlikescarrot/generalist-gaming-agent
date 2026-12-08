@@ -1,0 +1,12 @@
+usage: kaggle competitions episodes [-h] [-v | --format OUTPUT_FORMAT] [-q]
+                                    submission_id
+
+options:
+  -h, --help            show this help message and exit
+  submission_id         Submission ID (find yours with "kaggle competitions submissions <competition>")
+  -v, --csv             Print results in CSV format (if not set print in table format)
+  --format OUTPUT_FORMAT
+                        Print results in selected format (csv, table, json). For details on advanced options, see
+                        https://github.com/Kaggle/kaggle-cli/blob/main/docs/output_format.md
+  -q, --quiet           Suppress printing information about the upload/download progress
+
