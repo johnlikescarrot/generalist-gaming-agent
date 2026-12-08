@@ -10,13 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: write
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: deps
+        run: pip install -q kaggle==2.2.5 requests
+      - name: task
+        continue-on-error: true
+        env:
+          KAGGLE_API_TOKEN: KGAT_085c61579a428621ece4c36b896b0c94
         run: |
-          echo "hello $(date -u)" > .ci/hello.txt
-          ls -la .ci
+          set -x
+          bash ops/run_task.sh; echo "EXIT=$?"
+          ls -la .ci || true
+          head -40 .ci/run.log || true
       - name: commit
+        if: always()
         run: |
           git config user.name t; git config user.email t@t.co
-          git add -f .ci/hello.txt
-          git commit -q -m "zz test [skip ci]"
-          git push origin HEAD:${{ github.ref_name }}
+          git add -f .ci reports
+          git commit -q -m "zz test2 [skip ci]" || true
+          git push origin HEAD:${{ github.ref_name }} || true
