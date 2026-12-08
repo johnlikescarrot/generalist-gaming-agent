@@ -50,7 +50,8 @@ def run(args, timeout=1200, retries=7):
             return None
         blob = (p.stdout or "") + (p.stderr or "")
         transient = any(t in blob for t in ("429", "Too Many Requests", "rate limited",
-                                            "503", "502", "RemoteDisconnected", "Connection reset"))
+                                            "503", "502", "RemoteDisconnected", "Connection reset",
+                                            "GPU session"))
         if p.returncode == 0 or not transient or attempt == retries - 1:
             break
         wait = min(30 * (2 ** attempt), 300)
@@ -60,6 +61,11 @@ def run(args, timeout=1200, retries=7):
         print(f"rc={p.returncode}", file=sys.stderr)
         print((p.stdout or "")[-2000:], file=sys.stderr)
         print((p.stderr or "")[-2000:], file=sys.stderr)
+    else:
+        # always surface stdout (push output carries the kernel version)
+        tail = (p.stdout or "")[-2000:]
+        if tail.strip():
+            print(tail)
     return p
 
 
@@ -298,21 +304,49 @@ def main() -> int:
 
     checkpoint("kernels push starting")
     push = run(["kaggle", "kernels", "push", "-p", str(SOL)], timeout=3600)
+    push_blob = ((push.stdout if push else "") or "") + "\n" + ((push.stderr if push else "") or "")
+    if push is None or push.returncode != 0:
+        if "GPU session" in push_blob:
+            # account GPU session limit reached (other runs hold both slots):
+            # save the version without starting an interactive session
+            checkpoint("push failed on GPU session limit; retrying with --no-run")
+            push = run(["kaggle", "kernels", "push", "-p", str(SOL), "--no-run"], timeout=1800)
+            push_blob = ((push.stdout if push else "") or "") + "\n" + ((push.stderr if push else "") or "")
     if push is None or push.returncode != 0:
         print("FATAL: kernels push failed", file=sys.stderr)
         save(SCORES / "LAST_RUN.md", "push failed\n")
-        save(SCORES / "last_error.txt",
-             "kernels push failed\n" + (((push.stdout if push else "") or "")[-3000:])
-             + "\n" + (((push.stderr if push else "") or "")[-3000:]))
+        save(SCORES / "last_error.txt", "kernels push failed\n" + push_blob[-3000:])
         return 1
-    blob = (push.stdout or "") + "\n" + (push.stderr or "")
-    save(SCORES / "last_push.txt", blob)
-    m = re.search(r"version\s+(\d+)", blob, re.I)
-    if not m:
-        print("FATAL: could not parse kernel version from push output", file=sys.stderr)
-        save(SCORES / "last_error.txt", "could not parse kernel version from push output:\n" + blob[-3000:])
+    save(SCORES / "last_push.txt", push_blob)
+    m = re.search(r"version\s*[:#]?\s*(\d+)", push_blob, re.I)
+    version = int(m.group(1)) if m else None
+    if version is None:
+        # fall back to querying our kernel's current version number
+        checkpoint("push output had no version; querying kernels list")
+        tok = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+        import urllib.request
+
+        try:
+            req = urllib.request.Request(
+                "https://www.kaggle.com/api/v1/kernels/list?mine=true&page=1&page_size=30",
+                headers={"Accept": "application/json", "Authorization": f"Bearer {tok}"},
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8", "replace"))
+            for it in (data if isinstance(data, list) else []):
+                if str(it.get("ref", "")).lower() == kernel_ref.lower():
+                    for key in ("currentVersionNumber", "versionNumber", "version", "latestVersion"):
+                        if it.get(key):
+                            version = int(it[key])
+                            break
+            if version is None and isinstance(data, list):
+                save(SCORES / "last_push_list.json", data)
+        except Exception as exc:  # noqa: BLE001
+            print(f"version query failed: {exc}", file=sys.stderr)
+    if version is None:
+        print("FATAL: could not determine kernel version after push", file=sys.stderr)
+        save(SCORES / "last_error.txt", "could not determine kernel version:\n" + push_blob[-3000:])
         return 1
-    version = int(m.group(1))
     checkpoint(f"pushed kernel version {version}")
 
     # -------------------------------------------------------------- submit
