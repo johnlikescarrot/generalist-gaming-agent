@@ -37,16 +37,42 @@ def main() -> int:
     owner, _, slug = ref.partition("/")
     errors = []
 
-    # 1) the officially generated client method
+    # 1) the officially generated client method -- kwargs differ per client
+    # version, so introspect and map instead of guessing.
+    import inspect
+    fn = getattr(api, "competition_submit_code")
+    sig = inspect.signature(fn)
+    print("competition_submit_code signature:", sig, flush=True)
+    names = list(sig.parameters)
+    mapping = {
+        "file_name": "submission.parquet",
+        "competition": COMPETITION,
+        "kernel": ref,
+        "kernel_ref": ref,
+        "version_number": version,
+        "kernel_version": version,
+        "kernel_version_number": version,
+        "submission_description": desc,
+        "description": desc,
+    }
+    kwargs = {}
+    for n in names:
+        if n in mapping:
+            kwargs[n] = mapping[n]
+        elif "desc" in n:
+            kwargs[n] = desc
+        elif "version" in n:
+            kwargs[n] = version
+        elif "kernel" in n or "ref" in n:
+            kwargs[n] = ref
+        elif "comp" in n:
+            kwargs[n] = COMPETITION
+        elif "file" in n:
+            kwargs[n] = "submission.parquet"
+    print("calling with:", kwargs, flush=True)
     for attempt in range(4):
         try:
-            r = api.competition_submit_code(
-                file_name="submission.parquet",
-                competition=COMPETITION,
-                kernel_ref=ref,
-                kernel_version=version,
-                submission_description=desc,
-            )
+            r = fn(**kwargs)
             print("competition_submit_code OK:", r, flush=True)
             print(json.dumps(getattr(r, "to_dict", lambda: r)() if hasattr(r, "to_dict") else
                              getattr(r, "__dict__", {}), default=str, indent=1)[:2000], flush=True)
