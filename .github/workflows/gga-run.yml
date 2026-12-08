@@ -6,14 +6,17 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "collect | doctor | probe | analyze | push | submit"
+        description: "collect | doctor | probe | analyze | push | submit | shell"
         required: false
         default: collect
       args:
         required: false
         default: "--top-n 10"
       script:
-        description: "optional python script to run after job mode (path in repo)"
+        required: false
+        default: ""
+      shell_cmd:
+        description: "extra shell command to run (e.g. a git command)"
         required: false
         default: ""
 permissions:
@@ -27,6 +30,7 @@ jobs:
     timeout-minutes: 350
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+      GGA_PUBLISH_GIT: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,16 +53,21 @@ jobs:
           python -m pip install -q --upgrade pip
           pip install -q "kaggle==2.2.5" six requests nbformat python-dateutil tqdm urllib3 certifi
       - name: Run job
-        if: env.REQ_ID != ''
+        if: env.REQ_ID != '' && env.MODE != 'shell'
         run: |
           set -u
           python -c "import os;print('token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
           python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
-      - name: Run extra script
+      - name: Run script
         if: env.REQ_ID != '' && env.SCRIPT != ''
         run: |
           set -u
           python "$SCRIPT" $ARGS || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+      - name: Run shell
+        if: env.REQ_ID != '' && env.SHELL_CMD != ''
+        run: |
+          set -u
+          bash -c "$SHELL_CMD" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         if: always() && env.REQ_ID != ''
         with:
@@ -74,19 +83,4 @@ jobs:
           retention-days: 14
       - name: Publish results to branch
         if: always() && env.REQ_ID != ''
-        run: |
-          set -u
-          git config user.name "gga-bot"; git config user.email "gga-bot@users.noreply.github.com"
-          mkdir -p jobs/results
-          printf '{"id":"%s","mode":"%s","args":"%s","script":"%s","run_id":"%s","status":"%s"}\n' "$REQ_ID" "$MODE" "$ARGS" "${SCRIPT:-}" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
-          git add -f out entries research reports top10 submissions 2>/dev/null || true
-          git add -A jobs 2>/dev/null || true
-          if [ -n "${REQ_FILE:-}" ] && [ -f "${REQ_FILE:-}" ]; then git rm -q -f "$REQ_FILE"; fi
-          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
-          git commit -q -m "chore(gga): ${MODE} results [${REQ_ID}] [skip ci]"
-          for i in 1 2 3 4; do
-            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" || true
-            if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then echo pushed; exit 0; fi
-            sleep 5
-          done
-          echo "::warning::could not push results"
+        run: bash scripts/publish.sh

@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 entries/**/output/*.mp4
 .ipynb_checkpoints/
+
+# GGA job artifacts: publish small text/reports only
+out/**/*.zip
+out/**/*.jsonl.gz
+entries/**/*.zip

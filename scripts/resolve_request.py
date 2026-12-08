@@ -21,6 +21,7 @@ if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
         "MODE": inp.get("mode") or "collect",
         "ARGS": inp.get("args") or "",
         "SCRIPT": inp.get("script") or "",
+        "SHELL_CMD": inp.get("shell_cmd") or "",
         "REQ_ID": "dispatch-" + os.environ.get("GITHUB_RUN_ID", "0"),
         "REQ_FILE": "",
     }
@@ -44,6 +45,7 @@ if files:
         "MODE": str(data.get("mode") or "collect"),
         "ARGS": str(data.get("args") or ""),
         "SCRIPT": str(data.get("script") or ""),
+        "SHELL_CMD": str(data.get("shell_cmd") or ""),
         "REQ_ID": str(data.get("id") or Path(req).stem),
         "REQ_FILE": req,
     })
