@@ -1,28 +1,640 @@
 {
  "job": {
-  "action": "cancel",
-  "refs": [
-   "sonnguyen10/gga-arena-submission",
-   "sonnguyen10/gga-v1-baseline-0429",
-   "sonnguyen10/gga-arena-ci-selftest"
-  ],
-  "n": 14,
-  "note": "free GPU session slots held by other sessions' kernels"
+  "action": "session",
+  "notebook": "submissions/v1/notebook.ipynb",
+  "slug": "gga-v1-429-turnmode",
+  "title": "GGA v1 429 TurnMode",
+  "message": "v1: public 0.429 turn-mode stack, clean rebuild",
+  "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
+  "user": "sonnguyen10",
+  "submit": true,
+  "wait_min": 300,
+  "timeout_s": 18000,
+  "n": 15
  },
- "at": "2026-12-08T15:56:50Z",
- "cancel": {
-  "sonnguyen10/gga-arena-submission": {
-   "rc": 0,
-   "status": "sonnguyen10/gga-arena-submission has status \"KernelWorkerStatus.RUNNING\"\n"
+ "at": "2026-12-08T15:58:41Z",
+ "user": "sonnguyen10",
+ "kernels_raw": "ref                                                     title                                           author      lastRunTime                 totalVotes  \n------------------------------------------------------  ----------------------------------------------  ----------  --------------------------  ----------  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/a65-probe-script                            a65 probe script                                S\u01a1n Nguy\u1ec5n  2026-12-08 17:14:25.687000           0  \nsonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          S\u01a1n Nguy\u1ec5n  2026-12-08 17:12:19.127000           0  \nsonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             S\u01a1n Nguy\u1ec5n  2026-12-08 17:05:45.923000           0  \nsonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  S\u01a1n Nguy\u1ec5n  2026-12-08 17:04:42.370000           0  \nsonnguyen10/gga-quick-save-probe-1601                   GGA quick save probe 1601                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:54:04.860000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/generalist-agent-solution                   Generalist Agent Solution                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:40:02.510000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-submission                        GGA Arena Submission                            S\u01a1n Nguy\u1ec5n  2026-12-08 15:52:39.237000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-ci-selftest                       GGA Arena CI selftest                           S\u01a1n Nguy\u1ec5n  2026-12-08 15:17:36.413000           0  \nsonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            S\u01a1n Nguy\u1ec5n  2026-12-08 15:13:37.140000           0  \n",
+ "kernels": [
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
   },
-  "sonnguyen10/gga-v1-baseline-0429": {
-   "rc": 0,
-   "status": "sonnguyen10/gga-v1-baseline-0429 has status \"KernelWorkerStatus.QUEUED\"\n"
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
   },
-  "sonnguyen10/gga-arena-ci-selftest": {
-   "rc": 0,
-   "status": "sonnguyen10/gga-arena-ci-selftest has status \"KernelWorkerStatus.ERROR\"\n"
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "sonnguyen10/a65-probe-script",
+   "title": "a65 probe script",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 17:14:25.687000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-v1-top10-synthesis",
+   "title": "GGA V1 Top10 Synthesis",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 17:12:19.127000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-v3-opener-guard",
+   "title": "GGA v3 opener guard",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 17:05:45.923000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
+   "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 17:04:42.370000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-quick-save-probe-1601",
+   "title": "GGA quick save probe 1601",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 16:54:04.860000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "sonnguyen10/generalist-agent-solution",
+   "title": "Generalist Agent Solution",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 16:40:02.510000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-arena-submission",
+   "title": "GGA Arena Submission",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 15:52:39.237000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "[Private Notebook]",
+   "title": "2010-04-01 00:00:00",
+   "author": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-arena-ci-selftest",
+   "title": "GGA Arena CI selftest",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 15:17:36.413000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-v1-baseline-0429",
+   "title": "GGA v1 baseline 0429",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 15:13:37.140000",
+   "totalVotes": "0"
   }
+ ],
+ "submissions_raw": "     ref  fileName            date                        description                                        status                    publicScore  privateScore  \n--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  \n59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             \n59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             \n",
+ "submissions_api": [
+  {
+   "totalBytesNullable": 0,
+   "descriptionNullable": "s10 v2: opener/restart guard + proven 0.429 stack",
+   "fileNameNullable": "submission.parquet",
+   "submittedByNullable": "sonnguyen10",
+   "submittedByRefNullable": "sonnguyen10",
+   "teamNameNullable": "S\u01a1n Nguy\u1ec5n",
+   "urlNullable": "/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166",
+   "ref": 59556479,
+   "totalBytes": 0,
+   "hasTotalBytes": true,
+   "date": "2026-12-08T16:35:18.197Z",
+   "description": "s10 v2: opener/restart guard + proven 0.429 stack",
+   "hasDescription": true,
+   "errorDescription": "",
+   "hasErrorDescription": false,
+   "fileName": "submission.parquet",
+   "hasFileName": true,
+   "publicScore": "",
+   "hasPublicScore": false,
+   "privateScore": "",
+   "hasPrivateScore": false,
+   "status": "pending",
+   "submittedBy": "sonnguyen10",
+   "hasSubmittedBy": true,
+   "submittedByRef": "sonnguyen10",
+   "hasSubmittedByRef": true,
+   "teamName": "S\u01a1n Nguy\u1ec5n",
+   "hasTeamName": true,
+   "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166",
+   "hasUrl": true
+  },
+  {
+   "totalBytesNullable": 0,
+   "descriptionNullable": "probe: can we submit a public kernel",
+   "fileNameNullable": "submission.parquet",
+   "submittedByNullable": "sonnguyen10",
+   "submittedByRefNullable": "sonnguyen10",
+   "teamNameNullable": "S\u01a1n Nguy\u1ec5n",
+   "urlNullable": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+   "ref": 59555397,
+   "totalBytes": 0,
+   "hasTotalBytes": true,
+   "date": "2026-12-08T16:11:14.737Z",
+   "description": "probe: can we submit a public kernel",
+   "hasDescription": true,
+   "errorDescription": "",
+   "hasErrorDescription": false,
+   "fileName": "submission.parquet",
+   "hasFileName": true,
+   "publicScore": "",
+   "hasPublicScore": false,
+   "privateScore": "",
+   "hasPrivateScore": false,
+   "status": "pending",
+   "submittedBy": "sonnguyen10",
+   "hasSubmittedBy": true,
+   "submittedByRef": "sonnguyen10",
+   "hasSubmittedByRef": true,
+   "teamName": "S\u01a1n Nguy\u1ec5n",
+   "hasTeamName": true,
+   "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+   "hasUrl": true
+  }
+ ],
+ "competition": {
+  "userHasEntered": true,
+  "userRank": 0,
+  "teamCount": 2068,
+  "deadline": "2027-03-01T23:59:00Z",
+  "maxTeamSize": 5
  },
- "rc": 0
+ "push_rc": 1,
+ "push_tail": "so-live-predict-fbm-mix-4-7n has status \"KernelWorkerStatus.ERROR\"\n\n+ kaggle kernels status lucifer19/santa-2026-the-elf-calculator-x-ray\nlucifer19/santa-2026-the-elf-calculator-x-ray has status \"KernelWorkerStatus.RUNNING\"\n\n+ kaggle kernels status romanrozen/santa-2026-polaris-frontier-merge\nromanrozen/santa-2026-polaris-frontier-merge has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status wakizashe/distilroberta-toxiccomments\nwakizashe/distilroberta-toxiccomments has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status selukarlak/ksmanagernotebook\nselukarlak/ksmanagernotebook has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status mohiadiy/3dfy-fixed\nmohiadiy/3dfy-fixed has status \"KernelWorkerStatus.CANCEL_ACKNOWLEDGED\"\n\n+ kaggle kernels status gamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-973\ngamerdsinghvi/santa-2026-triwalk-live-annealing-lb-124-973 has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status olegshutko/t2-gmemory-kaggle\nolegshutko/t2-gmemory-kaggle has status \"KernelWorkerStatus.CANCEL_ACKNOWLEDGED\"\n\n+ kaggle kernels status mohammed2khalid/notebook194b5a3e34\nmohammed2khalid/notebook194b5a3e34 has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status eldlabl0/santa-likes-elfs\neldlabl0/santa-likes-elfs has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status mohamedramadan2040/notebook-hr-job-emails\nmohamedramadan2040/notebook-hr-job-emails has status \"KernelWorkerStatus.RUNNING\"\n\n+ kaggle kernels status dipauhuy/eyesn12okawjwo3\ndipauhuy/eyesn12okawjwo3 has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status mohamedramadan2040/saudi-arabia-projects\nmohamedramadan2040/saudi-arabia-projects has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status masumhuq/s6e12-v34-fork-1207\nmasumhuq/s6e12-v34-fork-1207 has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status adityarizqiqa/project-akhir-pcvk-kelompok-2-pneumonia\nadityarizqiqa/project-akhir-pcvk-kelompok-2-pneumonia has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status anupbarman117/brain-tumor-preprocess-and-features\nanupbarman117/brain-tumor-preprocess-and-features has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status amrashraf13/house-price-prediction\namrashraf13/house-price-prediction has status \"KernelWorkerStatus.ERROR\"\n\n+ kaggle kernels status maleehanasirkhan/ai-project\nmaleehanasirkhan/ai-project has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status abazaaa/training-nlp\n404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n\n+ kaggle kernels status argebmunt/qplex-actionheads-h50self50\nargebmunt/qplex-actionheads-h50self50 has status \"KernelWorkerStatus.RUNNING\"\n\n+ kaggle kernels status priyangshumukherjee/high-res-detection-tradeoffs-and-failure-analysis\npriyangshumukherjee/high-res-detection-tradeoffs-and-failure-analysis has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status postman198/ohota-issledovaniya\npostman198/ohota-issledovaniya has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status zuhri2025/zuhri3skintype\nzuhri2025/zuhri3skintype has status \"KernelWorkerStatus.QUEUED\"\n\ndeleting long-queued kernel to free a GPU slot: zuhri2025/zuhri3skintype\n+ kaggle kernels delete zuhri2025/zuhri3skintype -y\n403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/DeleteKernel\n\nYou don't have access to this resource.\nIf this is a competition, you may need to accept its rules first at\n  https://www.kaggle.com/competitions/<competition>/rules\n\nGPU session limit hit (attempt 39); waiting 120s\n+ kaggle kernels push -p push/gga-v1-429-turnmode\nKernel push error: Maximum batch GPU session count of 2 reached.\n\npush failed (3)\n",
+ "push_result": {
+  "slug": "gga-v1-429-turnmode",
+  "id": "sonnguyen10/gga-v1-429-turnmode",
+  "metadata": {
+   "id": "sonnguyen10/gga-v1-429-turnmode",
+   "title": "GGA v1 429 TurnMode",
+   "code_file": "notebook.ipynb",
+   "language": "python",
+   "kernel_type": "notebook",
+   "is_private": true,
+   "enable_gpu": true,
+   "enable_tpu": false,
+   "enable_internet": false,
+   "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+   ],
+   "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+   ],
+   "competition_sources": [
+    "generalist-gaming-agent"
+   ],
+   "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+   ],
+   "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
+  },
+  "notebook": "submissions/v1/notebook.ipynb",
+  "started": "2026-12-08T16:02:14Z",
+  "push_attempts": [
+   {
+    "n": 1,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:02:16"
+   },
+   {
+    "n": 2,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:04:18"
+   },
+   {
+    "n": 3,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:06:20"
+   },
+   {
+    "n": 4,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:08:22"
+   },
+   {
+    "n": 5,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:10:24"
+   },
+   {
+    "n": 6,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:12:26"
+   },
+   {
+    "n": 7,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:14:28"
+   },
+   {
+    "n": 8,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:16:30"
+   },
+   {
+    "n": 9,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:18:41"
+   },
+   {
+    "n": 10,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:20:43"
+   },
+   {
+    "n": 11,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:22:55"
+   },
+   {
+    "n": 12,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:25:07"
+   },
+   {
+    "n": 13,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:27:23"
+   },
+   {
+    "n": 14,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:29:50"
+   },
+   {
+    "n": 15,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:32:31"
+   },
+   {
+    "n": 16,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:34:50"
+   },
+   {
+    "n": 17,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:37:11"
+   },
+   {
+    "n": 18,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:39:34"
+   },
+   {
+    "n": 19,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:41:50"
+   },
+   {
+    "n": 20,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:44:16"
+   },
+   {
+    "n": 21,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:46:35"
+   },
+   {
+    "n": 22,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:48:58"
+   },
+   {
+    "n": 23,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:51:15"
+   },
+   {
+    "n": 24,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:53:40"
+   },
+   {
+    "n": 25,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:56:08"
+   },
+   {
+    "n": 26,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "16:58:47"
+   },
+   {
+    "n": 27,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:01:15"
+   },
+   {
+    "n": 28,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:03:35"
+   },
+   {
+    "n": 29,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:05:54"
+   },
+   {
+    "n": 30,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:08:11"
+   },
+   {
+    "n": 31,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:10:32"
+   },
+   {
+    "n": 32,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:13:06"
+   },
+   {
+    "n": 33,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:15:39"
+   },
+   {
+    "n": 34,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:18:10"
+   },
+   {
+    "n": 35,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:20:28"
+   },
+   {
+    "n": 36,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:22:53"
+   },
+   {
+    "n": 37,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:25:12"
+   },
+   {
+    "n": 38,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:27:31"
+   },
+   {
+    "n": 39,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:29:51"
+   },
+   {
+    "n": 40,
+    "rc": 0,
+    "rejected": true,
+    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+    "t": "17:32:43"
+   }
+  ],
+  "deleted": [
+   "keerthanadwaraka/loan-prize-perdiction",
+   "mohiadiy/3dfy-fixed",
+   "zainabaalsaffar/dai501-project",
+   "zainabaalsaffar/dai501-project",
+   "zainabaalsaffar/dai501-project",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "zainabaalsaffar/dai501-project",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "rudrajit55555/ecommerce-customer-intelligence-retention",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "danielmelnk/la-assignment-2",
+   "zhitaozou/gga-vintel-0-429",
+   "danilfos/prozorro",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "malyshevdanil/s6e12-risk-conditional-attrition-ensemble",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "srinivas1k/notebookf836b52f78",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "shreyatalwadkar/multicolinearity",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "shreyatalwadkar/autocorrelation",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "phamgiahohuy/iwslt15trainlan3",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "phamgiahohuy/iwslt15trainlan3",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "phamgiahohuy/iwslt15trainlan3",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "phamgiahohuy/iwslt15trainlan3",
+   "muqadassmaryam22/notebook822f33de19",
+   "levankhai/malc-inspired-baseline",
+   "messamrazahashmi/test-notebook",
+   "foysalahmed69/notebook23438d94fc",
+   "messamrazahashmi/test-notebook",
+   "foysalahmed69/notebook23438d94fc",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "siefabulmagd/ecgmamba",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "siefabulmagd/ecgmamba",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "chlofleureau/bellabeat-case-study",
+   "sefianeettaalabi1/mm-ctr-the-multimodal-ctr-prediction-challenge-at",
+   "keenant/getting-started-with-uw-madison-grades",
+   "khoa36905/kitti50-tx-1130-s06",
+   "keenant/getting-started-with-uw-madison-grades",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "amrashraf13/house-price-prediction",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "amrashraf13/house-price-prediction",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "mohiadiy/3dfy-fixed",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "shafinahamedsiam/2023-1-60-007-md-shafin-ahamed-siam",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "lkekzlgn/rvc-raevenna",
+   "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+   "lkekzlgn/rvc-raevenna",
+   "zuhri2025/zuhri3skintype"
+  ],
+  "push_rc": 3,
+  "push_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+ },
+ "rc": 1
 }

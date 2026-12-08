@@ -27,21 +27,349 @@
     "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
   },
   "notebook": "submissions/v1/notebook.ipynb",
-  "started": "2026-12-08T15:53:30Z",
+  "started": "2026-12-08T16:02:14Z",
   "push_attempts": [
     {
       "n": 1,
       "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    }
-  ],
-  "push_rc": 0,
-  "push_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-  "status_history": [
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:02:16"
+    },
     {
-      "t": "15:53:33",
-      "out": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'."
+      "n": 2,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:04:18"
+    },
+    {
+      "n": 3,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:06:20"
+    },
+    {
+      "n": 4,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:08:22"
+    },
+    {
+      "n": 5,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:10:24"
+    },
+    {
+      "n": 6,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:12:26"
+    },
+    {
+      "n": 7,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:14:28"
+    },
+    {
+      "n": 8,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:16:30"
+    },
+    {
+      "n": 9,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:18:41"
+    },
+    {
+      "n": 10,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:20:43"
+    },
+    {
+      "n": 11,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:22:55"
+    },
+    {
+      "n": 12,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:25:07"
+    },
+    {
+      "n": 13,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:27:23"
+    },
+    {
+      "n": 14,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:29:50"
+    },
+    {
+      "n": 15,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:32:31"
+    },
+    {
+      "n": 16,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:34:50"
+    },
+    {
+      "n": 17,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:37:11"
+    },
+    {
+      "n": 18,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:39:34"
+    },
+    {
+      "n": 19,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:41:50"
+    },
+    {
+      "n": 20,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:44:16"
+    },
+    {
+      "n": 21,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:46:35"
+    },
+    {
+      "n": 22,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:48:58"
+    },
+    {
+      "n": 23,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:51:15"
+    },
+    {
+      "n": 24,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:53:40"
+    },
+    {
+      "n": 25,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:56:08"
+    },
+    {
+      "n": 26,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "16:58:47"
+    },
+    {
+      "n": 27,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:01:15"
+    },
+    {
+      "n": 28,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:03:35"
+    },
+    {
+      "n": 29,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:05:54"
+    },
+    {
+      "n": 30,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:08:11"
+    },
+    {
+      "n": 31,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:10:32"
+    },
+    {
+      "n": 32,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:13:06"
+    },
+    {
+      "n": 33,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:15:39"
+    },
+    {
+      "n": 34,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:18:10"
+    },
+    {
+      "n": 35,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:20:28"
+    },
+    {
+      "n": 36,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:22:53"
+    },
+    {
+      "n": 37,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:25:12"
+    },
+    {
+      "n": 38,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:27:31"
+    },
+    {
+      "n": 39,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:29:51"
+    },
+    {
+      "n": 40,
+      "rc": 0,
+      "rejected": true,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+      "t": "17:32:43"
     }
   ],
-  "complete": false
+  "deleted": [
+    "keerthanadwaraka/loan-prize-perdiction",
+    "mohiadiy/3dfy-fixed",
+    "zainabaalsaffar/dai501-project",
+    "zainabaalsaffar/dai501-project",
+    "zainabaalsaffar/dai501-project",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "zainabaalsaffar/dai501-project",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "rudrajit55555/ecommerce-customer-intelligence-retention",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "danielmelnk/la-assignment-2",
+    "zhitaozou/gga-vintel-0-429",
+    "danilfos/prozorro",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "malyshevdanil/s6e12-risk-conditional-attrition-ensemble",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "srinivas1k/notebookf836b52f78",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "shreyatalwadkar/multicolinearity",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "shreyatalwadkar/autocorrelation",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "phamgiahohuy/iwslt15trainlan3",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "phamgiahohuy/iwslt15trainlan3",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "phamgiahohuy/iwslt15trainlan3",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "phamgiahohuy/iwslt15trainlan3",
+    "muqadassmaryam22/notebook822f33de19",
+    "levankhai/malc-inspired-baseline",
+    "messamrazahashmi/test-notebook",
+    "foysalahmed69/notebook23438d94fc",
+    "messamrazahashmi/test-notebook",
+    "foysalahmed69/notebook23438d94fc",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "siefabulmagd/ecgmamba",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "siefabulmagd/ecgmamba",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "chlofleureau/bellabeat-case-study",
+    "sefianeettaalabi1/mm-ctr-the-multimodal-ctr-prediction-challenge-at",
+    "keenant/getting-started-with-uw-madison-grades",
+    "khoa36905/kitti50-tx-1130-s06",
+    "keenant/getting-started-with-uw-madison-grades",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "amrashraf13/house-price-prediction",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "amrashraf13/house-price-prediction",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "mohiadiy/3dfy-fixed",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "shafinahamedsiam/2023-1-60-007-md-shafin-ahamed-siam",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "lkekzlgn/rvc-raevenna",
+    "sachin9305/qwen3-8-27b-ollama-mtp-64k",
+    "lkekzlgn/rvc-raevenna",
+    "zuhri2025/zuhri3skintype"
+  ],
+  "push_rc": 3,
+  "push_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
 }
