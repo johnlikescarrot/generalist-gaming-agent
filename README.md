@@ -38,3 +38,34 @@ This repository is public. Its GitHub Actions artifacts may be accessible to rep
 The current Kaggle CLI provides score-descending ordering but does not expose numeric scores in its kernel-list response. The collector records server order and best-effort score/version metadata scraped from each public code page; failed lookups remain unknown rather than being inferred. The browser URL's `excludeNonAccessedDatasources=true` filter has no equivalent CLI option; inaccessible dependencies are reported in the collection manifest. Standard Kaggle API/CLI endpoints also cannot guarantee a complete copy of every historical run log or access-restricted source.
 
 See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), and [the submission ledger](SUBMISSIONS.md).
+
+## Current status (2026-12-08, this session)
+
+| Item | State |
+|---|---|
+| Public leader #1 | **0.588** (Daniel Franzen). Best *public notebook*: 0.429 (`ozertuu/gga-agent-0-429`). |
+| Baseline reproduced | `submissions/baseline-v1/` - the 0.429 notebook **verbatim** + its pinned environment (`dfranzen/intel-qwen3.8-flash-next-w4a16-autoround`, `dfranzen/albucino-qwen3-8-flash-next-drafter`, `dfranzen/pennyroyal-v253`, `ozertuu/gga-sglang-cache-builder`, RTX Pro 6000, internet off). |
+| First improvement | `submissions/v3-unstick/` - three additive hunks: throttle actor/coach work on a screen that has stopped moving (probe every 8 s of game time, never a full stop). One code cell differs; every cell parses. |
+| Independent fallback | `notebook/agent.py` - model-free frame-delta + UCB policy, tested offline in CI. |
+| Loop | `.github/workflows/autopilot.yml` (every 30 min) picks the best unscored candidate, waits for a free GPU session, pushes, waits for that version, submits **that exact version**, records `submissions/`. |
+| Ledger | `SUBMISSIONS.md`, regenerated each cycle by `scripts/render_ledger.py`, **ordered by public score**. |
+| Scores so far | none returned yet; 2 submissions are pending scoring (`59555397` probe, `59556479` an s10 variant). |
+
+### Hard limits this account hit (recorded, not hidden)
+
+* **2 concurrent batch GPU sessions.** While both are busy, `kernels push` prints
+  `Kernel push error: Maximum batch GPU session count of 2 reached.` **and still exits 0** - the
+  publisher now treats that text as failure and waits for a slot (`GPU_SLOT_WAITS`).
+* **5 submissions/day**, ~6 h until a score appears (32 games x 10 min + queue).
+* **Shared API token, aggressive 429s.** Every Kaggle call in `scripts/` is paced
+  (`KAGGLE_PACE_SECONDS`) and backs off (`KAGGLE_429_SLEEPS`); the workflows share one
+  `kaggle-api-global` concurrency group so concurrent writers cannot starve each other.
+* **Kernel title must slugify to the kernel id**, otherwise `SaveKernel` returns 400.
+  `align_title()` enforces it.
+
+### Why changes are kept minimal
+
+The four sample games already score near the cap and the private half is the 28 unseen games, so
+only universal behaviour matters. Public scores also move by 0.001-0.01 between reruns; with five
+submissions a day, a change is only worth a slot if it is a one-variable, diff-verifiable edit to a
+scored baseline (see `submissions/v3-unstick/CHANGES.md`).
