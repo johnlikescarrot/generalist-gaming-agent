@@ -10,7 +10,7 @@ for k, v in args.items():
 print("== arena task:", task, args, flush=True)
 
 SCRIPTS = {"publish": "ci/publish.py", "submit": "ci/submit.py", "fetch": "ci/fetch_entries.py",
-           "harvest": "ci/harvest.py", "probe10": "ci/probe10.py", "analyze": "ci/nb_extract.py", "build": "ci/build_notebook.py"}
+           "harvest": "ci/harvest.py", "probe10": "ci/probe10.py", "probe11": "ci/probe11.py", "analyze": "ci/nb_extract.py", "build": "ci/build_notebook.py"}
 if task == "status":
     cmd = [sys.executable, "ci/status.py", os.environ.get("WHAT", "all")]
 elif task == "build":
