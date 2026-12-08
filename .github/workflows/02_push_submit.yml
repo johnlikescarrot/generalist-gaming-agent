@@ -1,3 +1,4 @@
+# GGA push+submit pipeline
 name: "02 Push + submit candidate"
 
 on:
