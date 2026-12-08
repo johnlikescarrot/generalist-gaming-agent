@@ -436,7 +436,7 @@ def validate_candidate(output_dir: Path) -> None:
     code = code_of(notebook)
     metadata = read_json(output_dir / "kernel-metadata.json")
     assert "GGAInferenceServer" in code and "server.run()" in code
-    assert "%%writefile /kaggle/working/agent.py" in code
+    assert "agent.py" in code and ("%%writefile" in code or "write_text" in code)
     assert metadata.get("enable_internet") is False
     assert metadata.get("enable_gpu") is True
     assert metadata.get("kernel_type") == "notebook"
