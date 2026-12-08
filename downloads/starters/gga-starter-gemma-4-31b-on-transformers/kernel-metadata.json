@@ -1,0 +1,25 @@
+{
+  "id": "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+  "id_no": 145662549,
+  "title": "GGA Starter: Gemma 4 31B on Transformers",
+  "code_file": "gga-starter-gemma-4-31b-on-transformers.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "machine_shape": "NvidiaRtxPro6000"
+}
