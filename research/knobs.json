@@ -1,0 +1,2362 @@
+{
+  "entries": {
+    "ozertuu__gga-agent-0-429": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        "long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid"
+      ],
+      "CTL_CELL": [
+        "4",
+        "blobs: pixels within one 4 px cell of each other belong to one blob"
+      ],
+      "CTL_TOL": [
+        "30",
+        "default colour tolerance (largest |difference| over R, G, B)"
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        "a controller runs at most this long (game time) without the coach renewing it"
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        "consecutive failing calls before the controller is dropped"
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        "a call taking longer than this is a failure"
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        "lines of controller code one call may execute"
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        "an unchanged command is re-sent after this long (open-ended holds last 1.6 s)"
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        "longest controller source accepted (characters, without comment lines)"
+      ],
+      "CTL_STILL": [
+        "8",
+        "calls (0.2 s each) without a changed pixel in the game area before handing back"
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        "fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change"
+      ],
+      "CTL_TRACE": [
+        "50",
+        "recent calls summarised for the coach (what each query found, what was sent)"
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        "pixels unchanged this long are static (HUD text, labels, walls): blob.static"
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        "largest move (0-999 grid) of one object between two observations that is still tracked"
+      ],
+      "CTL_ME_N": [
+        "10",
+        "unambiguous observations of an object before it can be called the player"
+      ],
+      "CTL_ME_EV": [
+        "3",
+        "... over which the movement keys changed at least this many times"
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        "correlation of its motion (relative to the scene) with the movement keys"
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        "phase-correlation peak below which the scene's shift is unknown (no evidence then)"
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        "coach period while a controller plays"
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        "start-step candidates play freely this long into a game"
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None;  s.lead(blob, 0.2) -> predicted (x, y) ahead of moving blob\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        "a final open-ended hold lasts this long (covers the next think time, then releases)"
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        "screenshot long side handed to the processor"
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        "mean |diff| (0..1) under which the screen counts as unchanged"
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        "scene change (level / game over / menu) -> re-plan"
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        "frozen replies before scripted probes are interleaved"
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        "faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)"
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "SYSTEM_ACT + _TB_TIP",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "SYSTEM_PLAN + _TB_TIP",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        "coach replies older than this (game time since the request started) are dropped"
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        "the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this"
+      ],
+      "CROP": [
+        "True",
+        "send the model only the game area when the page around it is a flat colour"
+      ],
+      "CROP_TOL": [
+        "20",
+        "colour distance (max over RGB, 0-255) still counted as the page colour"
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        "crop only when that removes at least this share of the frame"
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        "... and the game area is at least this share of each frame side"
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        "margin kept around the game area, share of each frame side"
+      ],
+      "UPSCALE_TO": [
+        "448",
+        "a game area smaller than this (long side) is enlarged by an integer factor (<= 3)"
+      ],
+      "TURN_SETTLE_S": [
+        "0.8",
+        "turns mode: after the coach's move has played, wait this long, then for a still"
+      ],
+      "TURN_SETTLE_MAX_S": [
+        "3.0",
+        "screen (3 grid points) or this much longer, before asking the coach again"
+      ],
+      "TURN_QUIET_S": [
+        "3.0",
+        "motion later than this after a move, with no input, means the game is live"
+      ],
+      "TURN_LIVE_EPS": [
+        "0.008",
+        "... when the screen changes by more than this (mean |diff|, 0..1)"
+      ],
+      "JOURNAL_N": [
+        "8",
+        "coach replies kept as the coach's memory of this game"
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        "characters kept per field of a remembered reply"
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        "the remembered replies shown per coach request (oldest dropped first)"
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        "characters per SCREEN / LEARNED / PLAN line in the actor's notes"
+      ],
+      "DIFF_EPS": [
+        "24",
+        "CHANGES image: a pixel changed when a channel moved by more than this (0-255)"
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        "... and the image is left out when fewer than this share of pixels changed"
+      ]
+    },
+    "kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        "long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid"
+      ],
+      "CTL_CELL": [
+        "4",
+        "blobs: pixels within one 4 px cell of each other belong to one blob"
+      ],
+      "CTL_TOL": [
+        "30",
+        "default colour tolerance (largest |difference| over R, G, B)"
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        "a controller runs at most this long (game time) without the coach renewing it"
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        "consecutive failing calls before the controller is dropped"
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        "a call taking longer than this is a failure"
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        "lines of controller code one call may execute"
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        "an unchanged command is re-sent after this long (open-ended holds last 1.6 s)"
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        "longest controller source accepted (characters, without comment lines)"
+      ],
+      "CTL_STILL": [
+        "8",
+        "calls (0.2 s each) without a changed pixel in the game area before handing back"
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        "fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change"
+      ],
+      "CTL_TRACE": [
+        "50",
+        "recent calls summarised for the coach (what each query found, what was sent)"
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        "pixels unchanged this long are static (HUD text, labels, walls): blob.static"
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        "largest move (0-999 grid) of one object between two observations that is still tracked"
+      ],
+      "CTL_ME_N": [
+        "10",
+        "unambiguous observations of an object before it can be called the player"
+      ],
+      "CTL_ME_EV": [
+        "3",
+        "... over which the movement keys changed at least this many times"
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        "correlation of its motion (relative to the scene) with the movement keys"
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        "phase-correlation peak below which the scene's shift is unknown (no evidence then)"
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        "coach period while a controller plays"
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        "start-step candidates play freely this long into a game"
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        "a final open-ended hold lasts this long (covers the next think time, then releases)"
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        "screenshot long side handed to the processor"
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        "mean |diff| (0..1) under which the screen counts as unchanged"
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        "scene change (level / game over / menu) -> re-plan"
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        "frozen replies before scripted probes are interleaved"
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        "faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)"
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        "coach replies older than this (game time since the request started) are dropped"
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        "the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this"
+      ],
+      "CROP": [
+        "True",
+        "send the model only the game area when the page around it is a flat colour"
+      ],
+      "CROP_TOL": [
+        "20",
+        "colour distance (max over RGB, 0-255) still counted as the page colour"
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        "crop only when that removes at least this share of the frame"
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        "... and the game area is at least this share of each frame side"
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        "margin kept around the game area, share of each frame side"
+      ],
+      "UPSCALE_TO": [
+        "448",
+        "a game area smaller than this (long side) is enlarged by an integer factor (<= 3)"
+      ],
+      "TURN_SETTLE_S": [
+        "1.2",
+        "turns mode: after the coach's move has played, wait this long, then for a still"
+      ],
+      "TURN_SETTLE_MAX_S": [
+        "4.0",
+        "screen (3 grid points) or this much longer, before asking the coach again"
+      ],
+      "TURN_QUIET_S": [
+        "3.0",
+        "motion later than this after a move, with no input, means the game is live"
+      ],
+      "TURN_LIVE_EPS": [
+        "0.008",
+        "... when the screen changes by more than this (mean |diff|, 0..1)"
+      ],
+      "JOURNAL_N": [
+        "8",
+        "coach replies kept as the coach's memory of this game"
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        "characters kept per field of a remembered reply"
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        "the remembered replies shown per coach request (oldest dropped first)"
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        "characters per SCREEN / LEARNED / PLAN line in the actor's notes"
+      ],
+      "DIFF_EPS": [
+        "24",
+        "CHANGES image: a pixel changed when a channel moved by more than this (0-255)"
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        "... and the image is left out when fewer than this share of pixels changed"
+      ]
+    },
+    "shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        "long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid"
+      ],
+      "CTL_CELL": [
+        "4",
+        "blobs: pixels within one 4 px cell of each other belong to one blob"
+      ],
+      "CTL_TOL": [
+        "30",
+        "default colour tolerance (largest |difference| over R, G, B)"
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        "a controller runs at most this long (game time) without the coach renewing it"
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        "consecutive failing calls before the controller is dropped"
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        "a call taking longer than this is a failure"
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        "lines of controller code one call may execute"
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        "an unchanged command is re-sent after this long (open-ended holds last 1.6 s)"
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        "longest controller source accepted (characters, without comment lines)"
+      ],
+      "CTL_STILL": [
+        "8",
+        "calls (0.2 s each) without a changed pixel in the game area before handing back"
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        "fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change"
+      ],
+      "CTL_TRACE": [
+        "50",
+        "recent calls summarised for the coach (what each query found, what was sent)"
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        "pixels unchanged this long are static (HUD text, labels, walls): blob.static"
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        "largest move (0-999 grid) of one object between two observations that is still tracked"
+      ],
+      "CTL_ME_N": [
+        "10",
+        "unambiguous observations of an object before it can be called the player"
+      ],
+      "CTL_ME_EV": [
+        "3",
+        "... over which the movement keys changed at least this many times"
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        "correlation of its motion (relative to the scene) with the movement keys"
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        "phase-correlation peak below which the scene's shift is unknown (no evidence then)"
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        "coach period while a controller plays"
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        "start-step candidates play freely this long into a game"
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        "a final open-ended hold lasts this long (covers the next think time, then releases)"
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        "screenshot long side handed to the processor"
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        "mean |diff| (0..1) under which the screen counts as unchanged"
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        "scene change (level / game over / menu) -> re-plan"
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        "frozen replies before scripted probes are interleaved"
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        "faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)"
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        "coach replies older than this (game time since the request started) are dropped"
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        "the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this"
+      ],
+      "CROP": [
+        "True",
+        "send the model only the game area when the page around it is a flat colour"
+      ],
+      "CROP_TOL": [
+        "20",
+        "colour distance (max over RGB, 0-255) still counted as the page colour"
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        "crop only when that removes at least this share of the frame"
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        "... and the game area is at least this share of each frame side"
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        "margin kept around the game area, share of each frame side"
+      ],
+      "UPSCALE_TO": [
+        "448",
+        "a game area smaller than this (long side) is enlarged by an integer factor (<= 3)"
+      ],
+      "TURN_SETTLE_S": [
+        "1.2",
+        "turns mode: after the coach's move has played, wait this long, then for a still"
+      ],
+      "TURN_SETTLE_MAX_S": [
+        "4.0",
+        "screen (3 grid points) or this much longer, before asking the coach again"
+      ],
+      "TURN_QUIET_S": [
+        "3.0",
+        "motion later than this after a move, with no input, means the game is live"
+      ],
+      "TURN_LIVE_EPS": [
+        "0.008",
+        "... when the screen changes by more than this (mean |diff|, 0..1)"
+      ],
+      "JOURNAL_N": [
+        "8",
+        "coach replies kept as the coach's memory of this game"
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        "characters kept per field of a remembered reply"
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        "the remembered replies shown per coach request (oldest dropped first)"
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        "characters per SCREEN / LEARNED / PLAN line in the actor's notes"
+      ],
+      "DIFF_EPS": [
+        "24",
+        "CHANGES image: a pixel changed when a channel moved by more than this (0-255)"
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        "... and the image is left out when fewer than this share of pixels changed"
+      ]
+    },
+    "dosjannazirbayev__notebook47bfca4f36": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        "long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid"
+      ],
+      "CTL_CELL": [
+        "4",
+        "blobs: pixels within one 4 px cell of each other belong to one blob"
+      ],
+      "CTL_TOL": [
+        "30",
+        "default colour tolerance (largest |difference| over R, G, B)"
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        "a controller runs at most this long (game time) without the coach renewing it"
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        "consecutive failing calls before the controller is dropped"
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        "a call taking longer than this is a failure"
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        "lines of controller code one call may execute"
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        "an unchanged command is re-sent after this long (open-ended holds last 1.6 s)"
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        "longest controller source accepted (characters, without comment lines)"
+      ],
+      "CTL_STILL": [
+        "8",
+        "calls (0.2 s each) without a changed pixel in the game area before handing back"
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        "fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change"
+      ],
+      "CTL_TRACE": [
+        "50",
+        "recent calls summarised for the coach (what each query found, what was sent)"
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        "pixels unchanged this long are static (HUD text, labels, walls): blob.static"
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        "largest move (0-999 grid) of one object between two observations that is still tracked"
+      ],
+      "CTL_ME_N": [
+        "10",
+        "unambiguous observations of an object before it can be called the player"
+      ],
+      "CTL_ME_EV": [
+        "3",
+        "... over which the movement keys changed at least this many times"
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        "correlation of its motion (relative to the scene) with the movement keys"
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        "phase-correlation peak below which the scene's shift is unknown (no evidence then)"
+      ],
+      "V34_CTL_V2": [
+        "True",
+        "fast motion mask, moving-color palette, 3-frame trial(), CtlState skills, code-fence parse fix"
+      ],
+      "V34_TURNS_V3": [
+        "True",
+        "faster turn settle, half-token turn images, safe kb turns, anim-safe tap spacing, hard live bailout"
+      ],
+      "V34_DRAG_FIX": [
+        "True",
+        "native GGA drag (x,y,x2,y2) + commit window + scroll(dy=0) guard"
+      ],
+      "V34_SCORE_STAGNATION": [
+        "True",
+        "strict numeric SCORE parser, peak score memory, live-mode 45s stagnation warning"
+      ],
+      "V34_CYCLE_LOOP": [
+        "True",
+        "detect period-2/3 screen and alternating-command cycles"
+      ],
+      "V34_FAST_START": [
+        "True",
+        "static opening check + strict StartStep cap (never hijacks live gameplay)"
+      ],
+      "SCORE_STAGNANT_S": [
+        "45.0",
+        ""
+      ],
+      "SCORE_STAGNANT_TURNS": [
+        "3",
+        ""
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        "coach period while a controller plays"
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        "start-step candidates play freely this long into a game"
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        "a final open-ended hold lasts this long (covers the next think time, then releases)"
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        "screenshot long side handed to the processor"
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        "mean |diff| (0..1) under which the screen counts as unchanged"
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        "scene change (level / game over / menu) -> re-plan"
+      ],
+      "REFLECT_KEEP": [
+        "3",
+        "persistent failure lessons (cause -> change) kept per game"
+      ],
+      "REFLECT_MAX": [
+        "220",
+        "max characters per failure lesson"
+      ],
+      "DEATH_RE": [
+        "re.compile(r'game ?over|you (died|lose|lost)|try again|retry|continue\\?|restart|level failed|failed|'",
+        ""
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        "frozen replies before scripted probes are interleaved"
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        "faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)"
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "(_SP_V34.replace('\\nReply in exactly this format', CTL_COACH_V34 + '\\nReply in exactly this format')",
+        ""
+      ],
+      "SYSTEM_PLAN_V32": [
+        "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+        ""
+      ],
+      "CTL_COACH_V34": [
+        "(",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        "coach replies older than this (game time since the request started) are dropped"
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        "the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this"
+      ],
+      "CROP": [
+        "True",
+        "send the model only the game area when the page around it is a flat colour"
+      ],
+      "CROP_TOL": [
+        "20",
+        "colour distance (max over RGB, 0-255) still counted as the page colour"
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        "crop only when that removes at least this share of the frame"
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        "... and the game area is at least this share of each frame side"
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        "margin kept around the game area, share of each frame side"
+      ],
+      "UPSCALE_TO": [
+        "448",
+        "a game area smaller than this (long side) is enlarged by an integer factor (<= 3)"
+      ],
+      "TURN_SETTLE_S": [
+        "1.2",
+        "v32 default (v34 uses 0.6 when V34_TURNS_V3 is True)"
+      ],
+      "TURN_SETTLE_MAX_S": [
+        "4.0",
+        "v32 default (v34 uses 2.5 when V34_TURNS_V3 is True)"
+      ],
+      "TURN_QUIET_S": [
+        "3.0",
+        "motion later than this after a move, with no input, means the game is live"
+      ],
+      "TURN_LIVE_EPS": [
+        "0.008",
+        "... when the screen changes by more than this (mean |diff|, 0..1)"
+      ],
+      "MERGE_GAME_RE": [
+        "re.compile(r'\\b(2048|merge|combine tiles|double|threes)\\b', re.I)",
+        ""
+      ],
+      "TURN_BRIEF_RE": [
+        "re.compile(r'\\b(turn[- ]based|turns?|dungeon|roguelike|puzzle|limited moves?|battery|'",
+        ""
+      ],
+      "JOURNAL_N": [
+        "8",
+        "coach replies kept as the coach's memory of this game"
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        "characters kept per field of a remembered reply"
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        "the remembered replies shown per coach request (oldest dropped first)"
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        "characters per SCREEN / LEARNED / PLAN line in the actor's notes"
+      ],
+      "DIFF_EPS": [
+        "24",
+        "CHANGES image: a pixel changed when a channel moved by more than this (0-255)"
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        "... and the image is left out when fewer than this share of pixels changed"
+      ]
+    },
+    "flexonafft__qwen-you-have-10-minutes-gga": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        ""
+      ],
+      "CTL_CELL": [
+        "4",
+        ""
+      ],
+      "CTL_TOL": [
+        "30",
+        ""
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        ""
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        ""
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        ""
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        ""
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        ""
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        ""
+      ],
+      "CTL_STILL": [
+        "8",
+        ""
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        ""
+      ],
+      "CTL_TRACE": [
+        "50",
+        ""
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        ""
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        ""
+      ],
+      "CTL_ME_N": [
+        "10",
+        ""
+      ],
+      "CTL_ME_EV": [
+        "3",
+        ""
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        ""
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        ""
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        ""
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        ""
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        ""
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        ""
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        ""
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        ""
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        ""
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        ""
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        ""
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        ""
+      ],
+      "CROP": [
+        "True",
+        ""
+      ],
+      "CROP_TOL": [
+        "20",
+        ""
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        ""
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        ""
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        ""
+      ],
+      "UPSCALE_TO": [
+        "448",
+        ""
+      ],
+      "TURN_SETTLE_S": [
+        "1.2",
+        ""
+      ],
+      "TURN_SETTLE_MAX_S": [
+        "4.0",
+        ""
+      ],
+      "TURN_QUIET_S": [
+        "3.0",
+        ""
+      ],
+      "TURN_LIVE_EPS": [
+        "0.008",
+        ""
+      ],
+      "TURN_LIVE_FRAMES": [
+        "3",
+        ""
+      ],
+      "JOURNAL_N": [
+        "8",
+        ""
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        ""
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        ""
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        ""
+      ],
+      "DIFF_EPS": [
+        "24",
+        ""
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        ""
+      ]
+    },
+    "kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        "long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid"
+      ],
+      "CTL_CELL": [
+        "4",
+        "blobs: pixels within one 4 px cell of each other belong to one blob"
+      ],
+      "CTL_TOL": [
+        "30",
+        "default colour tolerance (largest |difference| over R, G, B)"
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        "a controller runs at most this long (game time) without the coach renewing it"
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        "consecutive failing calls before the controller is dropped"
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        "a call taking longer than this is a failure"
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        "lines of controller code one call may execute"
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        "an unchanged command is re-sent after this long (open-ended holds last 1.6 s)"
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        "longest controller source accepted (characters, without comment lines)"
+      ],
+      "CTL_STILL": [
+        "8",
+        "calls (0.2 s each) without a changed pixel in the game area before handing back"
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        "fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change"
+      ],
+      "CTL_TRACE": [
+        "50",
+        "recent calls summarised for the coach (what each query found, what was sent)"
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        "pixels unchanged this long are static (HUD text, labels, walls): blob.static"
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        "largest move (0-999 grid) of one object between two observations that is still tracked"
+      ],
+      "CTL_ME_N": [
+        "10",
+        "unambiguous observations of an object before it can be called the player"
+      ],
+      "CTL_ME_EV": [
+        "3",
+        "... over which the movement keys changed at least this many times"
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        "correlation of its motion (relative to the scene) with the movement keys"
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        "phase-correlation peak below which the scene's shift is unknown (no evidence then)"
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        "coach period while a controller plays"
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        "start-step candidates play freely this long into a game"
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        "a final open-ended hold lasts this long (covers the next think time, then releases)"
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        "screenshot long side handed to the processor"
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        "mean |diff| (0..1) under which the screen counts as unchanged"
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        "scene change (level / game over / menu) -> re-plan"
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        "frozen replies before scripted probes are interleaved"
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        "faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)"
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        "coach replies older than this (game time since the request started) are dropped"
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        "the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this"
+      ],
+      "CROP": [
+        "True",
+        "send the model only the game area when the page around it is a flat colour"
+      ],
+      "CROP_TOL": [
+        "20",
+        "colour distance (max over RGB, 0-255) still counted as the page colour"
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        "crop only when that removes at least this share of the frame"
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        "... and the game area is at least this share of each frame side"
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        "margin kept around the game area, share of each frame side"
+      ],
+      "UPSCALE_TO": [
+        "448",
+        "a game area smaller than this (long side) is enlarged by an integer factor (<= 3)"
+      ],
+      "JOURNAL_N": [
+        "8",
+        "coach replies kept as the coach's memory of this game"
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        "characters kept per field of a remembered reply"
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        "the remembered replies shown per coach request (oldest dropped first)"
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        "characters per SCREEN / LEARNED / PLAN line in the actor's notes"
+      ],
+      "DIFF_EPS": [
+        "24",
+        "CHANGES image: a pixel changed when a channel moved by more than this (0-255)"
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        "... and the image is left out when fewer than this share of pixels changed"
+      ]
+    },
+    "goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        "long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid"
+      ],
+      "CTL_CELL": [
+        "4",
+        "blobs: pixels within one 4 px cell of each other belong to one blob"
+      ],
+      "CTL_TOL": [
+        "30",
+        "default colour tolerance (largest |difference| over R, G, B)"
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        "a controller runs at most this long (game time) without the coach renewing it"
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        "consecutive failing calls before the controller is dropped"
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        "a call taking longer than this is a failure"
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        "lines of controller code one call may execute"
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        "an unchanged command is re-sent after this long (open-ended holds last 1.6 s)"
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        "longest controller source accepted (characters, without comment lines)"
+      ],
+      "CTL_STILL": [
+        "8",
+        "calls (0.2 s each) without a changed pixel in the game area before handing back"
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        "fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change"
+      ],
+      "CTL_TRACE": [
+        "50",
+        "recent calls summarised for the coach (what each query found, what was sent)"
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        "pixels unchanged this long are static (HUD text, labels, walls): blob.static"
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        "largest move (0-999 grid) of one object between two observations that is still tracked"
+      ],
+      "CTL_ME_N": [
+        "10",
+        "unambiguous observations of an object before it can be called the player"
+      ],
+      "CTL_ME_EV": [
+        "3",
+        "... over which the movement keys changed at least this many times"
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        "correlation of its motion (relative to the scene) with the movement keys"
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        "phase-correlation peak below which the scene's shift is unknown (no evidence then)"
+      ],
+      "OURS_FIELDS": [
+        "True",
+        ""
+      ],
+      "OURS_REFLECT": [
+        "True",
+        ""
+      ],
+      "OURS_CTL_RESUME": [
+        "True",
+        ""
+      ],
+      "OURS_CTL_QUIET": [
+        "True",
+        ""
+      ],
+      "OURS_START_CAP": [
+        "True",
+        ""
+      ],
+      "OURS_STALL_FRAME": [
+        "True",
+        ""
+      ],
+      "OURS_STALL_ACT": [
+        "True",
+        "[ours B7]"
+      ],
+      "OURS_STATS": [
+        "{'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0}",
+        ""
+      ],
+      "REFLECT_KEEP": [
+        "3",
+        "failure lessons kept per game"
+      ],
+      "REFLECT_MAX": [
+        "220",
+        "characters per lesson"
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        "coach period while a controller plays"
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        "start-step candidates play freely this long into a game"
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None;  s.lead(blob, 0.2) -> predicted (x, y) ahead of moving blob\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        "a final open-ended hold lasts this long (covers the next think time, then releases)"
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        "screenshot long side handed to the processor"
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        "mean |diff| (0..1) under which the screen counts as unchanged"
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        "scene change (level / game over / menu) -> re-plan"
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        "frozen replies before scripted probes are interleaved"
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        "faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)"
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "SYSTEM_ACT + _TB_TIP",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "SYSTEM_PLAN + _TB_TIP",
+        ""
+      ],
+      "SYSTEM_PLAN_REFLECT": [
+        "SYSTEM_PLAN.replace('\\nPLAN: the best concrete tactic', \"\\nREFLECT: only right after a game over, a lost life, a reset or a failed level: 'cause: <what ended the run>; change: <the one concrete change for the next try>'; otherwise none\\nPLAN: the best concrete tactic\")",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        "coach replies older than this (game time since the request started) are dropped"
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        "the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this"
+      ],
+      "CROP": [
+        "True",
+        "send the model only the game area when the page around it is a flat colour"
+      ],
+      "CROP_TOL": [
+        "20",
+        "colour distance (max over RGB, 0-255) still counted as the page colour"
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        "crop only when that removes at least this share of the frame"
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        "... and the game area is at least this share of each frame side"
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        "margin kept around the game area, share of each frame side"
+      ],
+      "UPSCALE_TO": [
+        "448",
+        "a game area smaller than this (long side) is enlarged by an integer factor (<= 3)"
+      ],
+      "TURN_SETTLE_S": [
+        "0.8",
+        "turns mode: after the coach's move has played, wait this long, then for a still"
+      ],
+      "TURN_SETTLE_MAX_S": [
+        "3.0",
+        "screen (3 grid points) or this much longer, before asking the coach again"
+      ],
+      "TURN_QUIET_S": [
+        "3.0",
+        "motion later than this after a move, with no input, means the game is live"
+      ],
+      "TURN_LIVE_EPS": [
+        "0.008",
+        "... when the screen changes by more than this (mean |diff|, 0..1)"
+      ],
+      "JOURNAL_N": [
+        "8",
+        "coach replies kept as the coach's memory of this game"
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        "characters kept per field of a remembered reply"
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        "the remembered replies shown per coach request (oldest dropped first)"
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        "characters per SCREEN / LEARNED / PLAN line in the actor's notes"
+      ],
+      "DIFF_EPS": [
+        "24",
+        "CHANGES image: a pixel changed when a channel moved by more than this (0-255)"
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        "... and the image is left out when fewer than this share of pixels changed"
+      ]
+    },
+    "ozertuu__gga-sglang-cache-builder": {
+      "NAMED_LOWER": [
+        "{k.lower(): k for k in NAMED_KEYS}",
+        ""
+      ],
+      "CTL_SIDE": [
+        "256",
+        "long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid"
+      ],
+      "CTL_CELL": [
+        "4",
+        "blobs: pixels within one 4 px cell of each other belong to one blob"
+      ],
+      "CTL_TOL": [
+        "30",
+        "default colour tolerance (largest |difference| over R, G, B)"
+      ],
+      "CTL_MAX_S": [
+        "75.0",
+        "a controller runs at most this long (game time) without the coach renewing it"
+      ],
+      "CTL_MAX_ERR": [
+        "3",
+        "consecutive failing calls before the controller is dropped"
+      ],
+      "CTL_SLOW_S": [
+        "0.12",
+        "a call taking longer than this is a failure"
+      ],
+      "CTL_MAX_LINES": [
+        "20000",
+        "lines of controller code one call may execute"
+      ],
+      "CTL_RESEND_S": [
+        "1.0",
+        "an unchanged command is re-sent after this long (open-ended holds last 1.6 s)"
+      ],
+      "CTL_SRC_MAX": [
+        "3000",
+        "longest controller source accepted (characters, without comment lines)"
+      ],
+      "CTL_STILL": [
+        "8",
+        "calls (0.2 s each) without a changed pixel in the game area before handing back"
+      ],
+      "CTL_STILL_PX": [
+        "4",
+        "fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change"
+      ],
+      "CTL_TRACE": [
+        "50",
+        "recent calls summarised for the coach (what each query found, what was sent)"
+      ],
+      "CTL_STATIC_S": [
+        "5.0",
+        "pixels unchanged this long are static (HUD text, labels, walls): blob.static"
+      ],
+      "CTL_TRACK_R": [
+        "120",
+        "largest move (0-999 grid) of one object between two observations that is still tracked"
+      ],
+      "CTL_ME_N": [
+        "10",
+        "unambiguous observations of an object before it can be called the player"
+      ],
+      "CTL_ME_EV": [
+        "3",
+        "... over which the movement keys changed at least this many times"
+      ],
+      "CTL_ME_R": [
+        "0.75",
+        "correlation of its motion (relative to the scene) with the movement keys"
+      ],
+      "CTL_SHIFT_MIN": [
+        "0.12",
+        "phase-correlation peak below which the scene's shift is unknown (no evidence then)"
+      ],
+      "V34_DRAG_FIX": [
+        "True",
+        ""
+      ],
+      "CTL_PLAN_EVERY_S": [
+        "6.0",
+        "coach period while a controller plays"
+      ],
+      "PROBE_OPEN_S": [
+        "15.0",
+        "start-step candidates play freely this long into a game"
+      ],
+      "MENU_SCREEN_RE": [
+        "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+        ""
+      ],
+      "CTL_COACH": [
+        "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None;  s.lead(blob, 0.2) -> predicted (x, y) ahead of moving blob\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+        ""
+      ],
+      "TRAIL_HOLD_MS": [
+        "1600",
+        "a final open-ended hold lasts this long (covers the next think time, then releases)"
+      ],
+      "MAX_PROGRAM_MS": [
+        "5000",
+        ""
+      ],
+      "IMG_SIDE": [
+        "1024",
+        "screenshot long side handed to the processor"
+      ],
+      "FROZEN_EPS": [
+        "0.004",
+        "mean |diff| (0..1) under which the screen counts as unchanged"
+      ],
+      "BIG_CHANGE": [
+        "0.22",
+        "scene change (level / game over / menu) -> re-plan"
+      ],
+      "UNSTICK_AFTER": [
+        "6",
+        "frozen replies before scripted probes are interleaved"
+      ],
+      "GRID_OVERLAY": [
+        "True",
+        "faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)"
+      ],
+      "COMMANDS": [
+        "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+        ""
+      ],
+      "SYSTEM_ACT": [
+        "SYSTEM_ACT + _TB_TIP",
+        ""
+      ],
+      "SYSTEM_PLAN": [
+        "SYSTEM_PLAN + _TB_TIP",
+        ""
+      ],
+      "UNSTICK": [
+        "[",
+        ""
+      ],
+      "COACH_STALE_S": [
+        "75.0",
+        "coach replies older than this (game time since the request started) are dropped"
+      ],
+      "BACKGROUND_COACH": [
+        "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+        ""
+      ],
+      "COMMIT_MAX_S": [
+        "1.5",
+        "the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this"
+      ],
+      "CROP": [
+        "True",
+        "send the model only the game area when the page around it is a flat colour"
+      ],
+      "CROP_TOL": [
+        "20",
+        "colour distance (max over RGB, 0-255) still counted as the page colour"
+      ],
+      "CROP_MIN_CUT": [
+        "0.15",
+        "crop only when that removes at least this share of the frame"
+      ],
+      "CROP_MIN_SIDE": [
+        "0.2",
+        "... and the game area is at least this share of each frame side"
+      ],
+      "CROP_MARGIN": [
+        "0.03",
+        "margin kept around the game area, share of each frame side"
+      ],
+      "UPSCALE_TO": [
+        "448",
+        "a game area smaller than this (long side) is enlarged by an integer factor (<= 3)"
+      ],
+      "TURN_SETTLE_S": [
+        "0.8",
+        "turns mode: after the coach's move has played, wait this long, then for a still"
+      ],
+      "TURN_SETTLE_MAX_S": [
+        "3.0",
+        "screen (3 grid points) or this much longer, before asking the coach again"
+      ],
+      "TURN_QUIET_S": [
+        "3.0",
+        "motion later than this after a move, with no input, means the game is live"
+      ],
+      "TURN_LIVE_EPS": [
+        "0.008",
+        "... when the screen changes by more than this (mean |diff|, 0..1)"
+      ],
+      "TURN_LIVE_FRAMES": [
+        "3",
+        "consecutive live-motion frames after quiet window -> auto-exit Turn Mode"
+      ],
+      "JOURNAL_N": [
+        "8",
+        "coach replies kept as the coach's memory of this game"
+      ],
+      "JOURNAL_FIELD_MAX": [
+        "400",
+        "characters kept per field of a remembered reply"
+      ],
+      "JOURNAL_MAX_CHARS": [
+        "4000",
+        "the remembered replies shown per coach request (oldest dropped first)"
+      ],
+      "JOURNAL_NOTE_MAX": [
+        "450",
+        "characters per SCREEN / LEARNED / PLAN line in the actor's notes"
+      ],
+      "DIFF_EPS": [
+        "24",
+        "CHANGES image: a pixel changed when a channel moved by more than this (0-255)"
+      ],
+      "DIFF_MIN_SHARE": [
+        "0.0005",
+        "... and the image is left out when fewer than this share of pixels changed"
+      ]
+    },
+    "areebbb__gga-0-387-when-should-an-agent-ignore-its-coach": {},
+    "dennis6886__gga-agent-qwen-actor-and-background-coach": {}
+  },
+  "matrix": {
+    "BACKGROUND_COACH": {
+      "ozertuu/gga-agent-0-429": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+      "dosjannazirbayev/notebook47bfca4f36": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+      "flexonafft/qwen-you-have-10-minutes-gga": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+      "ozertuu/gga-sglang-cache-builder": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))"
+    },
+    "BIG_CHANGE": {
+      "ozertuu/gga-agent-0-429": "0.22",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.22",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.22",
+      "dosjannazirbayev/notebook47bfca4f36": "0.22",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.22",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.22",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.22",
+      "ozertuu/gga-sglang-cache-builder": "0.22"
+    },
+    "COACH_STALE_S": {
+      "ozertuu/gga-agent-0-429": "75.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "75.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "75.0",
+      "dosjannazirbayev/notebook47bfca4f36": "75.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "75.0",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "75.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "75.0",
+      "ozertuu/gga-sglang-cache-builder": "75.0"
+    },
+    "COMMANDS": {
+      "ozertuu/gga-agent-0-429": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+      "dosjannazirbayev/notebook47bfca4f36": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+      "flexonafft/qwen-you-have-10-minutes-gga": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):",
+      "ozertuu/gga-sglang-cache-builder": "'''Commands (coordinates are on a 0-999 grid over the screenshot: x 0=left..999=right, y 0=top..999=bottom; the faint magenta lines and labels mark every 100 units; MS = milliseconds):"
+    },
+    "COMMIT_MAX_S": {
+      "ozertuu/gga-agent-0-429": "1.5",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "1.5",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "1.5",
+      "dosjannazirbayev/notebook47bfca4f36": "1.5",
+      "flexonafft/qwen-you-have-10-minutes-gga": "1.5",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "1.5",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "1.5",
+      "ozertuu/gga-sglang-cache-builder": "1.5"
+    },
+    "CROP": {
+      "ozertuu/gga-agent-0-429": "True",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "True",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "True",
+      "dosjannazirbayev/notebook47bfca4f36": "True",
+      "flexonafft/qwen-you-have-10-minutes-gga": "True",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "True",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "True",
+      "ozertuu/gga-sglang-cache-builder": "True"
+    },
+    "CROP_MARGIN": {
+      "ozertuu/gga-agent-0-429": "0.03",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.03",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.03",
+      "dosjannazirbayev/notebook47bfca4f36": "0.03",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.03",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.03",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.03",
+      "ozertuu/gga-sglang-cache-builder": "0.03"
+    },
+    "CROP_MIN_CUT": {
+      "ozertuu/gga-agent-0-429": "0.15",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.15",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.15",
+      "dosjannazirbayev/notebook47bfca4f36": "0.15",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.15",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.15",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.15",
+      "ozertuu/gga-sglang-cache-builder": "0.15"
+    },
+    "CROP_MIN_SIDE": {
+      "ozertuu/gga-agent-0-429": "0.2",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.2",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.2",
+      "dosjannazirbayev/notebook47bfca4f36": "0.2",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.2",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.2",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.2",
+      "ozertuu/gga-sglang-cache-builder": "0.2"
+    },
+    "CROP_TOL": {
+      "ozertuu/gga-agent-0-429": "20",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "20",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "20",
+      "dosjannazirbayev/notebook47bfca4f36": "20",
+      "flexonafft/qwen-you-have-10-minutes-gga": "20",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "20",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "20",
+      "ozertuu/gga-sglang-cache-builder": "20"
+    },
+    "CTL_CELL": {
+      "ozertuu/gga-agent-0-429": "4",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "4",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "4",
+      "dosjannazirbayev/notebook47bfca4f36": "4",
+      "flexonafft/qwen-you-have-10-minutes-gga": "4",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "4",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "4",
+      "ozertuu/gga-sglang-cache-builder": "4"
+    },
+    "CTL_COACH": {
+      "ozertuu/gga-agent-0-429": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None;  s.lead(blob, 0.2) -> predicted (x, y) ahead of moving blob\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+      "dosjannazirbayev/notebook47bfca4f36": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+      "flexonafft/qwen-you-have-10-minutes-gga": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None;  s.lead(blob, 0.2) -> predicted (x, y) ahead of moving blob\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\"",
+      "ozertuu/gga-sglang-cache-builder": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every half second, too slow to react. There, write CODE: a Python controller that runs every 0.2 s between replies and plays from the pixels. control(s) returns one line of commands (as above, 0-999 grid), '' to keep the current input, or 'DONE' to hand back. Return the whole input state every call, keys, pointer and fire together (hold ArrowLeft+Space; hold w+Mouse 610 340; wait 100 releases everything).\\n  s.me() -> the player once its motion has followed your movement keys (COLOURS says so); None while unsure (often): then find it by colour\\n  s.find((r, g, b), tol=30) -> blobs of that colour, largest first; blob.x, blob.y = centre, blob.w, blob.h = size, blob.n = pixels, blob.rgb = mean colour, blob.static = unchanged for 5 s (HUD text, labels, walls)\\n  s.moving() -> blobs that changed since the last call;  s.nearest(blobs, x, y) -> the closest blob or None;  s.lead(blob, 0.2) -> predicted (x, y) ahead of moving blob\\n  s.dist(a, b) -> distance of blobs or (x, y) points;  s.mem -> dict kept between calls;  s.t -> seconds running;  math, random\\nUse s.me() when COLOURS names the player, else its colour; if you cannot find it, fire or keep still rather than hold one direction (that pins it in a corner). Skip static blobs when looking for enemies or targets. Take colours from COLOURS (approximate: tol 30-60). No imports, no while loops, no comments; keep it short. CONTROLLER shows what each s.find / s.moving found in the recent calls and the commands sent: fix a colour that finds nothing or the wrong objects. Example (aim at the nearest red enemy and fire, keep a distance):\\ndef control(s):\\n    p = s.me() or s.nearest(s.find((240, 240, 240)), 500, 500)\\n    foes = [f for f in s.find((200, 40, 40), tol=50) if not f.static]\\n    if not p or not foes:\\n        return 'hold Mouse 500 500'\\n    f = s.nearest(foes, p.x, p.y)\\n    away = 'a' if f.x > p.x else 'd'\\n    return f'hold {away}+Mouse {f.x} {f.y}'\\nPaddle / catcher / steering: move toward the target's x (or the track's centre): 'hold ArrowLeft' when it is left of you, 'hold ArrowRight' when right, '' when close.\\nCODE: keep keeps the running controller (and resumes it after a pause), CODE: none stops it. Menus, puzzles that need thought, idle / clicker and management games: CODE: none (2048-like merge puzzles are the exception: a controller cycling the keys plays them fast).\\n\""
+    },
+    "CTL_MAX_ERR": {
+      "ozertuu/gga-agent-0-429": "3",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "3",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "3",
+      "dosjannazirbayev/notebook47bfca4f36": "3",
+      "flexonafft/qwen-you-have-10-minutes-gga": "3",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "3",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "3",
+      "ozertuu/gga-sglang-cache-builder": "3"
+    },
+    "CTL_MAX_LINES": {
+      "ozertuu/gga-agent-0-429": "20000",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "20000",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "20000",
+      "dosjannazirbayev/notebook47bfca4f36": "20000",
+      "flexonafft/qwen-you-have-10-minutes-gga": "20000",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "20000",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "20000",
+      "ozertuu/gga-sglang-cache-builder": "20000"
+    },
+    "CTL_MAX_S": {
+      "ozertuu/gga-agent-0-429": "75.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "75.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "75.0",
+      "dosjannazirbayev/notebook47bfca4f36": "75.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "75.0",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "75.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "75.0",
+      "ozertuu/gga-sglang-cache-builder": "75.0"
+    },
+    "CTL_ME_EV": {
+      "ozertuu/gga-agent-0-429": "3",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "3",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "3",
+      "dosjannazirbayev/notebook47bfca4f36": "3",
+      "flexonafft/qwen-you-have-10-minutes-gga": "3",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "3",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "3",
+      "ozertuu/gga-sglang-cache-builder": "3"
+    },
+    "CTL_ME_N": {
+      "ozertuu/gga-agent-0-429": "10",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "10",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "10",
+      "dosjannazirbayev/notebook47bfca4f36": "10",
+      "flexonafft/qwen-you-have-10-minutes-gga": "10",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "10",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "10",
+      "ozertuu/gga-sglang-cache-builder": "10"
+    },
+    "CTL_ME_R": {
+      "ozertuu/gga-agent-0-429": "0.75",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.75",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.75",
+      "dosjannazirbayev/notebook47bfca4f36": "0.75",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.75",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.75",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.75",
+      "ozertuu/gga-sglang-cache-builder": "0.75"
+    },
+    "CTL_PLAN_EVERY_S": {
+      "ozertuu/gga-agent-0-429": "6.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "6.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "6.0",
+      "dosjannazirbayev/notebook47bfca4f36": "6.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "6.0",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "6.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "6.0",
+      "ozertuu/gga-sglang-cache-builder": "6.0"
+    },
+    "CTL_RESEND_S": {
+      "ozertuu/gga-agent-0-429": "1.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "1.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "1.0",
+      "dosjannazirbayev/notebook47bfca4f36": "1.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "1.0",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "1.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "1.0",
+      "ozertuu/gga-sglang-cache-builder": "1.0"
+    },
+    "CTL_SHIFT_MIN": {
+      "ozertuu/gga-agent-0-429": "0.12",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.12",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.12",
+      "dosjannazirbayev/notebook47bfca4f36": "0.12",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.12",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.12",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.12",
+      "ozertuu/gga-sglang-cache-builder": "0.12"
+    },
+    "CTL_SIDE": {
+      "ozertuu/gga-agent-0-429": "256",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "256",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "256",
+      "dosjannazirbayev/notebook47bfca4f36": "256",
+      "flexonafft/qwen-you-have-10-minutes-gga": "256",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "256",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "256",
+      "ozertuu/gga-sglang-cache-builder": "256"
+    },
+    "CTL_SLOW_S": {
+      "ozertuu/gga-agent-0-429": "0.12",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.12",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.12",
+      "dosjannazirbayev/notebook47bfca4f36": "0.12",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.12",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.12",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.12",
+      "ozertuu/gga-sglang-cache-builder": "0.12"
+    },
+    "CTL_SRC_MAX": {
+      "ozertuu/gga-agent-0-429": "3000",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "3000",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "3000",
+      "dosjannazirbayev/notebook47bfca4f36": "3000",
+      "flexonafft/qwen-you-have-10-minutes-gga": "3000",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "3000",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "3000",
+      "ozertuu/gga-sglang-cache-builder": "3000"
+    },
+    "CTL_STATIC_S": {
+      "ozertuu/gga-agent-0-429": "5.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "5.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "5.0",
+      "dosjannazirbayev/notebook47bfca4f36": "5.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "5.0",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "5.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "5.0",
+      "ozertuu/gga-sglang-cache-builder": "5.0"
+    },
+    "CTL_STILL": {
+      "ozertuu/gga-agent-0-429": "8",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "8",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "8",
+      "dosjannazirbayev/notebook47bfca4f36": "8",
+      "flexonafft/qwen-you-have-10-minutes-gga": "8",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "8",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "8",
+      "ozertuu/gga-sglang-cache-builder": "8"
+    },
+    "CTL_STILL_PX": {
+      "ozertuu/gga-agent-0-429": "4",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "4",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "4",
+      "dosjannazirbayev/notebook47bfca4f36": "4",
+      "flexonafft/qwen-you-have-10-minutes-gga": "4",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "4",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "4",
+      "ozertuu/gga-sglang-cache-builder": "4"
+    },
+    "CTL_TOL": {
+      "ozertuu/gga-agent-0-429": "30",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "30",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "30",
+      "dosjannazirbayev/notebook47bfca4f36": "30",
+      "flexonafft/qwen-you-have-10-minutes-gga": "30",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "30",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "30",
+      "ozertuu/gga-sglang-cache-builder": "30"
+    },
+    "CTL_TRACE": {
+      "ozertuu/gga-agent-0-429": "50",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "50",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "50",
+      "dosjannazirbayev/notebook47bfca4f36": "50",
+      "flexonafft/qwen-you-have-10-minutes-gga": "50",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "50",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "50",
+      "ozertuu/gga-sglang-cache-builder": "50"
+    },
+    "CTL_TRACK_R": {
+      "ozertuu/gga-agent-0-429": "120",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "120",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "120",
+      "dosjannazirbayev/notebook47bfca4f36": "120",
+      "flexonafft/qwen-you-have-10-minutes-gga": "120",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "120",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "120",
+      "ozertuu/gga-sglang-cache-builder": "120"
+    },
+    "DIFF_EPS": {
+      "ozertuu/gga-agent-0-429": "24",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "24",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "24",
+      "dosjannazirbayev/notebook47bfca4f36": "24",
+      "flexonafft/qwen-you-have-10-minutes-gga": "24",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "24",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "24",
+      "ozertuu/gga-sglang-cache-builder": "24"
+    },
+    "DIFF_MIN_SHARE": {
+      "ozertuu/gga-agent-0-429": "0.0005",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.0005",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.0005",
+      "dosjannazirbayev/notebook47bfca4f36": "0.0005",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.0005",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.0005",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.0005",
+      "ozertuu/gga-sglang-cache-builder": "0.0005"
+    },
+    "FROZEN_EPS": {
+      "ozertuu/gga-agent-0-429": "0.004",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.004",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.004",
+      "dosjannazirbayev/notebook47bfca4f36": "0.004",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.004",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "0.004",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.004",
+      "ozertuu/gga-sglang-cache-builder": "0.004"
+    },
+    "GRID_OVERLAY": {
+      "ozertuu/gga-agent-0-429": "True",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "True",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "True",
+      "dosjannazirbayev/notebook47bfca4f36": "True",
+      "flexonafft/qwen-you-have-10-minutes-gga": "True",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "True",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "True",
+      "ozertuu/gga-sglang-cache-builder": "True"
+    },
+    "IMG_SIDE": {
+      "ozertuu/gga-agent-0-429": "1024",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "1024",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "1024",
+      "dosjannazirbayev/notebook47bfca4f36": "1024",
+      "flexonafft/qwen-you-have-10-minutes-gga": "1024",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "1024",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "1024",
+      "ozertuu/gga-sglang-cache-builder": "1024"
+    },
+    "JOURNAL_FIELD_MAX": {
+      "ozertuu/gga-agent-0-429": "400",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "400",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "400",
+      "dosjannazirbayev/notebook47bfca4f36": "400",
+      "flexonafft/qwen-you-have-10-minutes-gga": "400",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "400",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "400",
+      "ozertuu/gga-sglang-cache-builder": "400"
+    },
+    "JOURNAL_MAX_CHARS": {
+      "ozertuu/gga-agent-0-429": "4000",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "4000",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "4000",
+      "dosjannazirbayev/notebook47bfca4f36": "4000",
+      "flexonafft/qwen-you-have-10-minutes-gga": "4000",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "4000",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "4000",
+      "ozertuu/gga-sglang-cache-builder": "4000"
+    },
+    "JOURNAL_N": {
+      "ozertuu/gga-agent-0-429": "8",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "8",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "8",
+      "dosjannazirbayev/notebook47bfca4f36": "8",
+      "flexonafft/qwen-you-have-10-minutes-gga": "8",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "8",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "8",
+      "ozertuu/gga-sglang-cache-builder": "8"
+    },
+    "JOURNAL_NOTE_MAX": {
+      "ozertuu/gga-agent-0-429": "450",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "450",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "450",
+      "dosjannazirbayev/notebook47bfca4f36": "450",
+      "flexonafft/qwen-you-have-10-minutes-gga": "450",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "450",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "450",
+      "ozertuu/gga-sglang-cache-builder": "450"
+    },
+    "MAX_PROGRAM_MS": {
+      "ozertuu/gga-agent-0-429": "5000",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "5000",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "5000",
+      "dosjannazirbayev/notebook47bfca4f36": "5000",
+      "flexonafft/qwen-you-have-10-minutes-gga": "5000",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "5000",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "5000",
+      "ozertuu/gga-sglang-cache-builder": "5000"
+    },
+    "MENU_SCREEN_RE": {
+      "ozertuu/gga-agent-0-429": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+      "dosjannazirbayev/notebook47bfca4f36": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+      "flexonafft/qwen-you-have-10-minutes-gga": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'",
+      "ozertuu/gga-sglang-cache-builder": "re.compile(r'title|main menu|start menu|pause menu|game menu|menu screen|on the menu|'"
+    },
+    "NAMED_LOWER": {
+      "ozertuu/gga-agent-0-429": "{k.lower(): k for k in NAMED_KEYS}",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "{k.lower(): k for k in NAMED_KEYS}",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "{k.lower(): k for k in NAMED_KEYS}",
+      "dosjannazirbayev/notebook47bfca4f36": "{k.lower(): k for k in NAMED_KEYS}",
+      "flexonafft/qwen-you-have-10-minutes-gga": "{k.lower(): k for k in NAMED_KEYS}",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "{k.lower(): k for k in NAMED_KEYS}",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "{k.lower(): k for k in NAMED_KEYS}",
+      "ozertuu/gga-sglang-cache-builder": "{k.lower(): k for k in NAMED_KEYS}"
+    },
+    "PROBE_OPEN_S": {
+      "ozertuu/gga-agent-0-429": "15.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "15.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "15.0",
+      "dosjannazirbayev/notebook47bfca4f36": "15.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "15.0",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "15.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "15.0",
+      "ozertuu/gga-sglang-cache-builder": "15.0"
+    },
+    "REFLECT_KEEP": {
+      "dosjannazirbayev/notebook47bfca4f36": "3",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "3"
+    },
+    "REFLECT_MAX": {
+      "dosjannazirbayev/notebook47bfca4f36": "220",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "220"
+    },
+    "SYSTEM_ACT": {
+      "ozertuu/gga-agent-0-429": "SYSTEM_ACT + _TB_TIP",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+      "dosjannazirbayev/notebook47bfca4f36": "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+      "flexonafft/qwen-you-have-10-minutes-gga": "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "f'''You are an expert video-game player controlling a real-time browser game from screenshots. The game keeps running while you think, so act decisively and keep inputs going. The score counts in-game progress (points, money, levels, distance, ...); doing nothing scores 0.",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "SYSTEM_ACT + _TB_TIP",
+      "ozertuu/gga-sglang-cache-builder": "SYSTEM_ACT + _TB_TIP"
+    },
+    "SYSTEM_PLAN": {
+      "ozertuu/gga-agent-0-429": "SYSTEM_PLAN + _TB_TIP",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+      "dosjannazirbayev/notebook47bfca4f36": "(_SP_V34.replace('\\nReply in exactly this format', CTL_COACH_V34 + '\\nReply in exactly this format')",
+      "flexonafft/qwen-you-have-10-minutes-gga": "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "(SYSTEM_PLAN.replace('\\nReply in exactly this format', CTL_COACH + '\\nReply in exactly this format')",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "SYSTEM_PLAN + _TB_TIP",
+      "ozertuu/gga-sglang-cache-builder": "SYSTEM_PLAN + _TB_TIP"
+    },
+    "TRAIL_HOLD_MS": {
+      "ozertuu/gga-agent-0-429": "1600",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "1600",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "1600",
+      "dosjannazirbayev/notebook47bfca4f36": "1600",
+      "flexonafft/qwen-you-have-10-minutes-gga": "1600",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "1600",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "1600",
+      "ozertuu/gga-sglang-cache-builder": "1600"
+    },
+    "TURN_LIVE_EPS": {
+      "ozertuu/gga-agent-0-429": "0.008",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "0.008",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "0.008",
+      "dosjannazirbayev/notebook47bfca4f36": "0.008",
+      "flexonafft/qwen-you-have-10-minutes-gga": "0.008",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.008",
+      "ozertuu/gga-sglang-cache-builder": "0.008"
+    },
+    "TURN_LIVE_FRAMES": {
+      "flexonafft/qwen-you-have-10-minutes-gga": "3",
+      "ozertuu/gga-sglang-cache-builder": "3"
+    },
+    "TURN_QUIET_S": {
+      "ozertuu/gga-agent-0-429": "3.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "3.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "3.0",
+      "dosjannazirbayev/notebook47bfca4f36": "3.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "3.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "3.0",
+      "ozertuu/gga-sglang-cache-builder": "3.0"
+    },
+    "TURN_SETTLE_MAX_S": {
+      "ozertuu/gga-agent-0-429": "3.0",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "4.0",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "4.0",
+      "dosjannazirbayev/notebook47bfca4f36": "4.0",
+      "flexonafft/qwen-you-have-10-minutes-gga": "4.0",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "3.0",
+      "ozertuu/gga-sglang-cache-builder": "3.0"
+    },
+    "TURN_SETTLE_S": {
+      "ozertuu/gga-agent-0-429": "0.8",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "1.2",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "1.2",
+      "dosjannazirbayev/notebook47bfca4f36": "1.2",
+      "flexonafft/qwen-you-have-10-minutes-gga": "1.2",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "0.8",
+      "ozertuu/gga-sglang-cache-builder": "0.8"
+    },
+    "UNSTICK": {
+      "ozertuu/gga-agent-0-429": "[",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "[",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "[",
+      "dosjannazirbayev/notebook47bfca4f36": "[",
+      "flexonafft/qwen-you-have-10-minutes-gga": "[",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "[",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "[",
+      "ozertuu/gga-sglang-cache-builder": "["
+    },
+    "UNSTICK_AFTER": {
+      "ozertuu/gga-agent-0-429": "6",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "6",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "6",
+      "dosjannazirbayev/notebook47bfca4f36": "6",
+      "flexonafft/qwen-you-have-10-minutes-gga": "6",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "6",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "6",
+      "ozertuu/gga-sglang-cache-builder": "6"
+    },
+    "UPSCALE_TO": {
+      "ozertuu/gga-agent-0-429": "448",
+      "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode": "448",
+      "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": "448",
+      "dosjannazirbayev/notebook47bfca4f36": "448",
+      "flexonafft/qwen-you-have-10-minutes-gga": "448",
+      "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": "448",
+      "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": "448",
+      "ozertuu/gga-sglang-cache-builder": "448"
+    },
+    "V34_DRAG_FIX": {
+      "dosjannazirbayev/notebook47bfca4f36": "True",
+      "ozertuu/gga-sglang-cache-builder": "True"
+    }
+  }
+}
