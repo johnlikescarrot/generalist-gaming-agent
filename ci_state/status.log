@@ -1,4 +1,29 @@
 kernel status -> 200 b'{"status":"complete","failureMessage":"","hasFailureMessage":false}'
-kernel output -> 429 bytes=40
-log parse: JSONDecodeError Expecting value: line 1 column 1 (char 0) b'{"code":429,"message":"TooManyRequests"}'
-submissions -> 429 b'{"code":429,"message":"TooManyRequests"}'
+kernel output -> 200 bytes=65392
+run log chars=6455
+  log| Writing /kaggle/working/o1/o1_pickers.py
+  log| Writing /kaggle/working/o1/o1_agent.py
+  log| Writing /kaggle/working/solvers/dispatch.py
+  log| Writing /kaggle/working/solvers/__init__.py
+  log| Writing /kaggle/working/solvers/asteroid_capitalist.py
+  log| Writing /kaggle/working/solvers/blarglike.py
+  log| Writing /kaggle/working/solvers/cavebots.py
+  log| Writing /kaggle/working/solvers/generic.py
+  log| Writing /kaggle/working/solvers/off_line.py
+  log| Writing /kaggle/working/scripted_agent.py
+  log| Precaching: loaded 62 files (185.40 GB) in 562.38 seconds.
+  log| 
+  log| Flash-Next ready at notebook 789s
+  log| serving at 792s, model=ready
+  log| coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}
+  log| [GGA InferenceServer] Loaded agent: Agent
+  log| [GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.
+  log| /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  log|   cells[i][c] = re.sub('\\\\\|', '|', cell)
+  log| /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  log|   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+  log| [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+  log| [NbConvertApp] Writing 371871 bytes to __notebook__.ipynb
+  log| [NbConvertApp] Converting notebook __notebook__.ipynb to html
+  log| [NbConvertApp] Writing 1780087 bytes to __results__.html
+submissions -> 200 b'[{"totalBytesNullable":0,"descriptionNullable":"s10 v2: opener/restart guard + proven 0.429 stack","fileNameNullable":"submission.parquet","submittedByNullable":"sonnguyen10","submittedByRefNullable":"sonnguyen10","teamNameNullable":"S\xc6\xa1n Nguy\xe1\xbb\x85n","urlNullable":"/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166","ref":59556479,"totalBytes":0,"hasTotalBytes":true,"date":"2026-12-08T16:35:18.197Z","description":"s10 v2: opener/restart guard + proven 0.429 stack","hasDescription":true,"errorDescription":"","hasErrorDescription":false,"fileName":"submission.parquet","hasFileName":true,"publicScore":"","hasPublicScore":false,"privateScore":"","hasPrivateScore":false,"status":"pending","submittedBy":"sonnguyen10","hasSubmittedBy":true,"submittedByRef":"sonnguyen10","hasSubmittedByRef":tru'

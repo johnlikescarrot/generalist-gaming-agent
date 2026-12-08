@@ -1,56 +1,70 @@
 ===== debug =====
-Tue Dec  8 16:35:10 UTC 2026
+Tue Dec  8 16:35:52 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-0d29117 ci: trigger probe11
+4517bf3 ci: trigger status
 arena/bb024b4e-generalist-gaming-agent
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
 --- status:
- M ci/__pycache__/kg.cpython-314.pyc
  M ci_debug.txt
+ M ci_logs/task_status.txt
+ M ci_state/run_log.json
+ M ci_state/status.log
+ M ci_state/submissions.json
  M ci_state/task_history.jsonl
-?? ci_logs/task_probe11.txt
+?? ci_state/run_log.txt
 --- ls ci_logs ci_state:
 ci_logs:
 total 72
 drwxr-xr-x  2 runner runner 4096 Dec  8 16:35 .
-drwxr-xr-x 10 runner runner 4096 Dec  8 16:34 ..
--rw-r--r--  1 runner runner  381 Dec  8 16:34 download_entries.txt
--rw-r--r--  1 runner runner 6357 Dec  8 16:34 fetch_entries.txt
--rw-r--r--  1 runner runner 1384 Dec  8 16:34 probe3.txt
--rw-r--r--  1 runner runner 5295 Dec  8 16:34 probe4.txt
--rw-r--r--  1 runner runner 6388 Dec  8 16:34 probe5.txt
--rw-r--r--  1 runner runner 6865 Dec  8 16:34 probe6.txt
--rw-r--r--  1 runner runner 2611 Dec  8 16:34 probe7.txt
--rw-r--r--  1 runner runner 1621 Dec  8 16:34 probe8.txt
--rw-r--r--  1 runner runner  523 Dec  8 16:34 probe9.txt
+drwxr-xr-x 10 runner runner 4096 Dec  8 16:35 ..
+-rw-r--r--  1 runner runner  381 Dec  8 16:35 download_entries.txt
+-rw-r--r--  1 runner runner 6357 Dec  8 16:35 fetch_entries.txt
+-rw-r--r--  1 runner runner 1384 Dec  8 16:35 probe3.txt
+-rw-r--r--  1 runner runner 5295 Dec  8 16:35 probe4.txt
+-rw-r--r--  1 runner runner 6388 Dec  8 16:35 probe5.txt
+-rw-r--r--  1 runner runner 6865 Dec  8 16:35 probe6.txt
+-rw-r--r--  1 runner runner 2611 Dec  8 16:35 probe7.txt
+-rw-r--r--  1 runner runner 1621 Dec  8 16:35 probe8.txt
+-rw-r--r--  1 runner runner  523 Dec  8 16:35 probe9.txt
 -rw-r--r--  1 runner runner 1548 Dec  8 16:35 task_probe11.txt
--rw-r--r--  1 runner runner  457 Dec  8 16:34 task_publish.txt
--rw-r--r--  1 runner runner  342 Dec  8 16:34 task_status.txt
+-rw-r--r--  1 runner runner  457 Dec  8 16:35 task_publish.txt
+-rw-r--r--  1 runner runner 2770 Dec  8 16:35 task_status.txt
 
 ci_state:
-total 44
-drwxr-xr-x  2 runner runner 4096 Dec  8 16:34 .
+total 64
+drwxr-xr-x  2 runner runner  4096 Dec  8 16:35 .
 --- task output:
-== arena task: probe11 {}
-### https://www.kaggle.com/api/v1/kernels/sessions?userName=sonnguyen10&kernelSlug=gga-arena-submission -> 404 5573
-    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in '
-### https://www.kaggle.com/api/i/kernels.KernelsApiService/ListKernelSessions?userName=sonnguyen10 -> 404 5571
-    b'\r\n\r\n<!DOCTYPE html>\r\n<html lang="en">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset="utf-8" />\r\n    <meta name="robots" content="index, follow" />\r\n  <meta name="description" content="Discover what actually works in '
-### https://www.kaggle.com/api/v1/kernels/list?user=sonnguyen10&pageSize=20 -> 200 11331
-    b'[{"id":0,"ref":"","title":"[Private Notebook]","author":"","slug":"","lastRunTime":"2010-04-01T00:00:00Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":'
-### https://www.kaggle.com/api/v1/kernels/output?userName=sonnguyen10&kernelSlug=gga-arena-submission -> 200 65392
-    b'{"logNullable":"[{\\u0022stream_name\\u0022:\\u0022stderr\\u0022,\\u0022time\\u0022:4.439101208,\\u0022data\\u0022:\\u00220.00s - Debugger warning: It seems that frozen modules are being used, which may\\\\n\\u0022}\\n,{\\u0022stream_name\\u0022:\\u0022stderr\\u0022,'
+== arena task: status {'what': 'all'}
+kernel status -> 200 b'{"status":"complete","failureMessage":"","hasFailureMessage":false}'
+kernel output -> 200 bytes=65392
+run log chars=6455
+  log| Writing /kaggle/working/o1/o1_pickers.py
+  log| Writing /kaggle/working/o1/o1_agent.py
+  log| Writing /kaggle/working/solvers/dispatch.py
+  log| Writing /kaggle/working/solvers/__init__.py
+  log| Writing /kaggle/working/solvers/asteroid_capitalist.py
+  log| Writing /kaggle/working/solvers/blarglike.py
+  log| Writing /kaggle/working/solvers/cavebots.py
+  log| Writing /kaggle/working/solvers/generic.py
+  log| Writing /kaggle/working/solvers/off_line.py
+  log| Writing /kaggle/working/scripted_agent.py
+  log| Precaching: loaded 62 files (185.40 GB) in 562.38 seconds.
+  log| 
+  log| Flash-Next ready at notebook 789s
+  log| serving at 792s, model=ready
+  log| coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}
+  log| [GGA InferenceServer] Loaded agent: Agent
+  log| [GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.
+  log| /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  log|   cells[i][c] = re.sub('\\\\\|', '|', cell)
+  log| /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  log|   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+  log| [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+  log| [NbConvertApp] Writing 371871 bytes to __notebook__.ipynb
+  log| [NbConvertApp] Converting notebook __notebook__.ipynb to html
+  log| [NbConvertApp] Writing 1780087 bytes to __results__.html
+submissions -> 200 b'[{"totalBytesNullable":0,"descriptionNullable":"s10 v2: opener/restart guard + proven 0.429 stack","fileNameNullable":"submission.parquet","submittedByNullable":"sonnguyen10","submittedByRefNullable":"sonnguyen10","teamNameNullable":"S\xc6\xa1n Nguy\xe1\xbb\x85n","urlNullable":"/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166","ref":59556479,"totalBytes":0,"hasTotalBytes":true,"date":"2026-12-08T16:35:18.197Z","description":"s10 v2: opener/restart guard + proven 0.429 stack","hasDescription":true,"errorDescription":"","hasErrorDescription":false,"fileName":"submission.parquet","hasFileName":true,"publicScore":"","hasPublicScore":false,"privateScore":"","hasPrivateScore":false,"status":"pending","submittedBy":"sonnguyen10","hasSubmittedBy":true,"submittedByRef":"sonnguyen10","hasSubmittedByRef":tru'
 
 rc=0
 ===== push =====
-M  ci/__pycache__/kg.cpython-314.pyc
-M  ci_debug.txt
-A  ci_logs/task_probe11.txt
-M  ci_state/task_history.jsonl
-[arena/bb024b4e-generalist-gaming-agent 134504b] ci: arena task () [skip ci]
- 4 files changed, 27 insertions(+), 20 deletions(-)
- create mode 100644 ci_logs/task_probe11.txt
-To https://github.com/johnlikescarrot/generalist-gaming-agent
-   0d29117..134504b  HEAD -> arena/bb024b4e-generalist-gaming-agent
-push rc=0
