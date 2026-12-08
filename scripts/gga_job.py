@@ -76,6 +76,26 @@ def ensure_cli() -> str:
     return f"{probe.stdout.strip()} {probe.stderr.strip()[:300]}"
 
 
+def save_username() -> str:
+    """Persist the token's Kaggle username (needed to name our notebook)."""
+    code = (
+        "from kagglesdk.kaggle_http_client import KaggleHttpClient as C\n"
+        "from kagglesdk.models.types.api_get_model_request import ApiGetModelRequest\n"
+        "with C() as c:\n"
+        "    c._init_session()\n"
+        "    r = c._prepare_request('api.v1.DiagnosticsService','Hello', ApiGetModelRequest())\n"
+        "    print(c._session.send(r).json().get('userName',''))"
+    )
+    res = sh(f"python -c {json.dumps(code)}")
+    user = (res.stdout or "").strip().splitlines()[-1].strip() if (res.stdout or "").strip() else ""
+    if user and " " not in user:
+        p = ROOT / ".gga/username.txt"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(user + "\n")
+        return user
+    return f"unknown ({res.stdout[-200:]} {res.stderr[-200:]})"
+
+
 def main() -> int:
     REPORTS.mkdir(parents=True, exist_ok=True)
     try:
@@ -97,6 +117,7 @@ def main() -> int:
             lines.append(sh("ls -la /kaggle/input 2>&1 | head; ls -la /kaggle 2>&1 | head").stdout)
         elif op == "collect":
             lines.append("## cli\n" + ensure_cli())
+            lines.append("## username\n" + save_username())
             batch = job.get("batch")
             if batch:
                 os.environ["GGA_BATCH_START"] = str(batch[0])
@@ -109,6 +130,17 @@ def main() -> int:
             if TOKEN:
                 home = Path.home() / ".kaggle"
                 home.mkdir(parents=True, exist_ok=True)
+        elif op in ("submit", "build"):
+            lines.append("## cli\n" + ensure_cli())
+            lines.append("## username\n" + save_username())
+            res = sh("python scripts/build_notebook.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
+            lines.append("## build\n" + res.stdout + res.stderr)
+            if op == "submit" and res.returncode == 0:
+                extra = " ".join(job.get("submit_args") or [])
+                res2 = sh(f"python scripts/submit_notebook.py {extra}",
+                          env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
+                lines.append("## submit\n" + res2.stdout[-6000:] + res2.stderr[-3000:])
+                lines.append(f"## submit rc={res2.returncode}")
         elif op == "shell":
             env = os.environ.copy()
             env["KAGGLE_API_TOKEN"] = TOKEN
