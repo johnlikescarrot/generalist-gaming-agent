@@ -206,82 +206,125 @@ def main():
     def save():
         (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
 
-    # If a previous dispatch already saved this kernel (e.g. version saved but GPU
-    # session denied -> queued), reuse it instead of re-pushing (re-push can 409).
-    rc, out = status_text()
-    state = status_state(out)
-    result["pre_push_status"] = {"rc": rc, "state": state, "tail": out[-1000:]}
-    pushed = state in ("complete", "queued_or_running") and not args.force_run
-    if args.force_run:
-        print("force-run: skipping reuse of existing kernel", flush=True)
-    elif pushed:
-        print(f"kernel already exists (state={state}); reusing, skipping push", flush=True)
-
-    no_run_clean = False
-    push_deadline = time.time() + args.wait_min * 60
+    # Push (GPU-session retries) -> wait for completion. If the run ends in
+    # ERROR with a transient infra signature (e.g. worker without visible
+    # CUDA: "AssertionError: CUDA unavailable" in the proven backend cell),
+    # pull the log and re-push a fresh version, up to 15 kernel attempts.
+    # The identical backend cell passes on good workers (RTX PRO 6000 seen),
+    # so re-rolling the worker assignment is the right fix. A completed run
+    # with outputs is required before submitting.
     t_start = time.time()
-    attempt = 0
-    while not pushed and time.time() < push_deadline and attempt < 80:
-        attempt += 1
-        rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
-        result["push_attempts"].append({"attempt": attempt, "rc": rc, "elapsed_s": round(time.time() - t_start), "tail": out[-800:]})
-        result["push_output_tail"] = out[-3000:]
-        low = out.lower()
-        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
-            pushed = True
-            break
-        rc2, out2 = status_text()
-        st2 = status_state(out2)
-        result[f"post_push_{attempt}_status"] = {"rc": rc2, "state": st2, "tail": out2[-1000:]}
-        if st2 == "queued_or_running":
-            print(f"kernel version queued/running after push attempt {attempt}; proceeding to wait", flush=True)
-            pushed = True
-            break
-        wait = 300 if "maximum batch gpu" in low or "gpu session" in low else 120
-        print(f"push attempt {attempt} failed (rc={rc}, state={st2}, elapsed={round(time.time()-t_start)}s); retry in {wait}s", flush=True)
-        save()
-        time.sleep(wait)
-
-    if not pushed and args.allow_no_run_fallback:
-        print("falling back to push --no-run (save version without GPU session)", flush=True)
-        rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir), "--no-run"], timeout=600)
-        result["push_attempts"].append({"attempt": "no-run", "rc": rc, "tail": out[-800:]})
-        result["push_output_tail"] = out[-3000:]
-        low = out.lower()
-        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
-            pushed, no_run_clean = True, True
-        else:
-            rc2, out2 = status_text()
-            if status_state(out2) in ("complete", "queued_or_running"):
+    job_deadline = t_start + 335 * 60
+    TRANSIENT_SIGS = ["cuda unavailable", "no cuda gpus", "libcuda.so",
+                      "cuda driver", "failed to load cuda", "nvidia-smi",
+                      "no supported device", "cuda initialization",
+                      "no kernel image is available", "invalid device function"]
+    kernel_attempt = 0
+    ok, final_state, status_out, no_run_clean = False, "unknown", "", False
+    while True:
+        kernel_attempt += 1
+        rc, out = status_text()
+        state = status_state(out)
+        result[f"pre_push_status_{kernel_attempt}"] = {"rc": rc, "state": state, "tail": out[-1000:]}
+        pushed = state in ("complete", "queued_or_running") and not args.force_run
+        if args.force_run and kernel_attempt == 1:
+            print("force-run: skipping reuse of existing kernel", flush=True)
+        elif pushed:
+            print(f"kernel already exists (state={state}); reusing, skipping push", flush=True)
+        no_run_clean = False
+        push_deadline = min(t_start + args.wait_min * 60, job_deadline - 75 * 60)
+        attempt = 0
+        while not pushed and time.time() < push_deadline and attempt < 80:
+            attempt += 1
+            rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
+            result["push_attempts"].append({"kernel_attempt": kernel_attempt, "attempt": attempt, "rc": rc, "elapsed_s": round(time.time() - t_start), "tail": out[-800:]})
+            result["push_output_tail"] = out[-3000:]
+            low = out.lower()
+            if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
                 pushed = True
-    result["no_run_clean"] = no_run_clean
-    save()
-    if not pushed:
-        print("PUSH NOT ACCEPTED within window (likely GPU sessions busy). Re-dispatch later.", flush=True)
-        return
-
-    if no_run_clean:
-        ok, status_out, final_state = True, "skipped wait: version saved with --no-run", "complete"
-    else:
-        deadline = min(time.time() + min(args.wait_min, 75) * 60, t_start + 335 * 60)
-        ok, status_out, final_state = False, "", "unknown"
-        while time.time() < deadline:
-            rc, out = status_text()
-            status_out = out
-            final_state = status_state(out)
-            if final_state == "complete":
-                ok = True
                 break
-            if final_state == "error":
+            rc2, out2 = status_text()
+            st2 = status_state(out2)
+            result[f"post_push_{kernel_attempt}_{attempt}_status"] = {"rc": rc2, "state": st2, "tail": out2[-1000:]}
+            if st2 == "queued_or_running":
+                print(f"kernel version queued/running after push attempt {attempt}; proceeding to wait", flush=True)
+                pushed = True
                 break
-            print(f"... kernel state={final_state}, waiting 60s", flush=True)
+            wait_s = 300 if "maximum batch gpu" in low or "gpu session" in low else 120
+            print(f"push attempt {attempt} failed (rc={rc}, state={st2}, elapsed={round(time.time()-t_start)}s); retry in {wait_s}s", flush=True)
+            save()
+            time.sleep(wait_s)
+        if not pushed and args.allow_no_run_fallback:
+            print("falling back to push --no-run (save version without GPU session)", flush=True)
+            rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir), "--no-run"], timeout=600)
+            result["push_attempts"].append({"kernel_attempt": kernel_attempt, "attempt": "no-run", "rc": rc, "tail": out[-800:]})
+            result["push_output_tail"] = out[-3000:]
+            low = out.lower()
+            if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
+                pushed, no_run_clean = True, True
+            else:
+                rc2, out2 = status_text()
+                if status_state(out2) in ("complete", "queued_or_running"):
+                    pushed = True
+        result["no_run_clean"] = no_run_clean
+        save()
+        if not pushed:
+            print("PUSH NOT ACCEPTED within window (likely GPU sessions busy). Re-dispatch later.", flush=True)
+            return
+        if no_run_clean:
+            ok, status_out, final_state = True, "skipped wait: version saved with --no-run", "complete"
+        else:
+            time.sleep(20)
+            deadline = min(time.time() + 75 * 60, job_deadline - 5 * 60)
+            ok, status_out, final_state = False, "", "unknown"
+            while time.time() < deadline:
+                rc, out = status_text()
+                status_out = out
+                final_state = status_state(out)
+                if final_state == "complete":
+                    ok = True
+                    break
+                if final_state == "error":
+                    break
+                print(f"... kernel state={final_state}, waiting 60s", flush=True)
+                time.sleep(60)
+        result["kernel_complete"] = ok
+        result["final_state"] = final_state
+        result["status_tail"] = status_out[-2000:]
+        result["kernel_attempts"] = result.get("kernel_attempts", []) + [
+            {"kernel_attempt": kernel_attempt, "ok": ok, "final_state": final_state, "elapsed_s": round(time.time() - t_start)}]
+        save()
+        if ok:
+            break
+        if final_state != "error":
+            print(f"KERNEL NOT COMPLETE (state={final_state}). Re-dispatch this workflow to poll + submit without re-pushing.", flush=True)
+            return
+        sig = ""
+        try:
+            import shutil, tempfile
+            kout = Path(tempfile.mkdtemp(prefix="kout_"))
+            run(["kaggle", "kernels", "output", ref, "-p", str(kout)], timeout=600)
+            log_text = ""
+            for lf in sorted(kout.rglob("*")):
+                if lf.is_file() and lf.suffix.lower() in (".log", ".txt") and lf.stat().st_size < 20_000_000:
+                    log_text += lf.read_text(errors="replace")[-200000:]
+            low_log = log_text.lower()
+            for s_ in TRANSIENT_SIGS:
+                if s_ in low_log:
+                    sig = s_
+                    break
+            result[f"error_log_tail_{kernel_attempt}"] = log_text[-3000:]
+            shutil.rmtree(kout, ignore_errors=True)
+        except Exception as e:
+            print(f"log pull failed: {e}", flush=True)
+        result["last_error_signature"] = sig
+        save()
+        if sig and kernel_attempt < 15 and time.time() < job_deadline - 20 * 60:
+            print(f"transient infra error ({sig!r}) on kernel attempt {kernel_attempt}; re-pushing new version", flush=True)
+            args.force_run = True
             time.sleep(60)
-    result["kernel_complete"] = ok
-    result["final_state"] = final_state
-    result["status_tail"] = status_out[-2000:]
-    save()
-    if not ok:
-        print(f"KERNEL NOT COMPLETE (state={final_state}). Re-dispatch this workflow to poll + submit without re-pushing.", flush=True)
+            continue
+        print(f"KERNEL ERROR (signature={sig!r}). Not retrying automatically; see diag workflow.", flush=True)
         return
 
     if args.submit and not args.no_submit:
