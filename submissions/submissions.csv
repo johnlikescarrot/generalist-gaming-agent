@@ -1,1 +1,3 @@
-No submissions found
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions
+
+You have been rate limited. Wait a little while before retrying.

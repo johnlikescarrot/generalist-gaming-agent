@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-08T15:29:07Z",
+  "at": "2026-12-08T15:47:52Z",
   "best_score": null,
   "leaderboard_exit": 1,
   "leaderboard_tail": "Either --show or --download must be specified\n",
   "parsed_scores": [],
-  "submissions_csv": "No submissions found\n",
-  "submissions_exit": 0
+  "submissions_csv": "429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions\n\nYou have been rate limited. Wait a little while before retrying.\n",
+  "submissions_exit": 1
 }
