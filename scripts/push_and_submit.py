@@ -40,15 +40,17 @@ def probe_username():
                 print(f"username from {path}: {m.group(1)}")
                 return m.group(1)
             m = re.search(r'"ref"\s*:\s*"([^"/]+)/', text)
-            if m:
+            if m and m.group(1) not in ("api.kaggle.com", "www.kaggle.com", "kaggle.com"):
                 print(f"username from {path} ref: {m.group(1)}")
                 return m.group(1)
         except Exception as e:
             print(f"probe {path} failed: {e}", file=sys.stderr)
     rc, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "5", "-v"], timeout=180)
-    m = re.search(r"\b([\w.-]+)/[\w.-]+", out)
-    if m:
-        return m.group(1)
+    for line in out.splitlines():
+        line = line.strip()
+        m = re.match(r"^([\w.-]+)/[\w.-]+(?:,|$)", line)
+        if m and m.group(1) not in ("api.kaggle.com", "www.kaggle.com", "kaggle.com"):
+            return m.group(1)
     return None
 
 
@@ -158,12 +160,24 @@ def main():
     (kdir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
     print("kernel-metadata.json:\n", json.dumps(meta, indent=2))
 
-    rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
     ref = meta["id"]
-    result = {"ref": ref, "push_output_tail": out[-3000:], "metadata": meta}
-    if rc != 0:
-        (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
-        raise SystemExit(f"kaggle kernels push failed rc={rc}")
+    result = {"ref": ref, "metadata": meta, "push_attempts": []}
+    pushed = False
+    for attempt in range(1, 9):
+        rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
+        result["push_attempts"].append({"attempt": attempt, "rc": rc, "tail": out[-800:]})
+        result["push_output_tail"] = out[-3000:]
+        low = out.lower()
+        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low:
+            pushed = True
+            break
+        wait = 240 if "maximum batch gpu" in low or "gpu session" in low else 60
+        print(f"push attempt {attempt} failed (rc={rc}); retry in {wait}s", flush=True)
+        if attempt < 8:
+            time.sleep(wait)
+    (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
+    if not pushed:
+        raise SystemExit("kaggle kernels push failed after retries (see push_attempts in result json)")
 
     ok, status_out = wait_complete(ref, args.wait_min)
     result["kernel_complete"] = ok
