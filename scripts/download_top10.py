@@ -18,6 +18,7 @@ import argparse
 import csv
 import hashlib
 import json
+import random
 import re
 import sys
 import time
@@ -56,6 +57,46 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _http_status(exc: Exception) -> int | None:
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    if status is not None:
+        return int(status)
+    return None
+
+
+def _retry_after(exc: Exception) -> float | None:
+    response = getattr(exc, "response", None)
+    headers = getattr(response, "headers", None) or {}
+    value = headers.get("Retry-After") or headers.get("retry-after")
+    if value is None:
+        return None
+    try:
+        return max(0.0, float(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def retry_kaggle(label: str, func: Any, *, attempts: int = 6, base_delay: float = 15.0) -> Any:
+    """Retry transient Kaggle/API failures with paced exponential backoff."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return func()
+        except Exception as exc:
+            status = _http_status(exc)
+            transient = status in {429, 500, 502, 503, 504} or status is None
+            if attempt >= attempts or not transient:
+                raise
+            delay = min(base_delay * (2 ** (attempt - 1)), 240.0)
+            delay += random.uniform(0, max(1.0, delay * 0.2))
+            retry_after = _retry_after(exc)
+            if retry_after is not None:
+                delay = max(delay, min(retry_after, 900.0))
+            print(f"[retry] {label}: attempt {attempt}/{attempts} failed ({exc}); sleeping {delay:.1f}s", flush=True)
+            time.sleep(delay)
+    raise RuntimeError(f"Unreachable retry state for {label}")
+
+
 def json_dump(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
@@ -76,14 +117,17 @@ def safe_output_path(root: Path, remote_name: str) -> Path:
 
 
 def download_bytes(url: str, destination: Path, *, timeout: int = 180) -> None:
-    response = requests.get(url, stream=True, timeout=timeout)
-    response.raise_for_status()
-    temporary = destination.with_suffix(destination.suffix + ".part")
-    with temporary.open("wb") as handle:
-        for chunk in response.iter_content(chunk_size=1024 * 1024):
-            if chunk:
-                handle.write(chunk)
-    temporary.replace(destination)
+    def fetch() -> None:
+        response = requests.get(url, stream=True, timeout=timeout)
+        response.raise_for_status()
+        temporary = destination.with_suffix(destination.suffix + ".part")
+        with temporary.open("wb") as handle:
+            for chunk in response.iter_content(chunk_size=1024 * 1024):
+                if chunk:
+                    handle.write(chunk)
+        temporary.replace(destination)
+
+    retry_kaggle(f"download {destination.name}", fetch, attempts=5, base_delay=10.0)
 
 
 def download_all_outputs(api: Any, ref: str, destination: Path) -> tuple[list[Path], list[Path]]:
@@ -135,9 +179,19 @@ def download_all_outputs(api: Any, ref: str, destination: Path) -> tuple[list[Pa
 
 
 def kernel_to_dict(kernel: Any) -> dict[str, Any]:
-    if hasattr(kernel, "to_dict"):
-        return kernel.to_dict()
-    return {name: getattr(kernel, name) for name in dir(kernel) if not name.startswith("_") and not callable(getattr(kernel, name))}
+    data = kernel.to_dict() if hasattr(kernel, "to_dict") else {}
+    # The SDK's compact to_dict() omits some list-valued fields. Preserve the
+    # authoritative attachment lists explicitly for the input manifest.
+    for name in (
+        "id", "ref", "title", "author", "slug", "last_run_time", "language",
+        "kernel_type", "is_private", "enable_gpu", "enable_internet", "category_ids",
+        "dataset_data_sources", "kernel_data_sources", "competition_data_sources",
+        "total_votes", "model_data_sources", "enable_tpu", "current_version_number",
+        "docker_image", "machine_shape",
+    ):
+        if hasattr(kernel, name):
+            data[name] = getattr(kernel, name)
+    return data
 
 
 def extract_notebook_text(path: Path) -> tuple[str, str, int, int]:
@@ -384,7 +438,10 @@ def download_top10(out_dir: Path) -> list[KernelRecord]:
 
     api = KaggleApi()
     api.authenticate()
-    kernels = api.kernels_list(competition=COMPETITION, sort_by="scoreDescending", page_size=100) or []
+    kernels = retry_kaggle(
+        "list kernels",
+        lambda: api.kernels_list(competition=COMPETITION, sort_by="scoreDescending", page_size=100),
+    ) or []
     if not kernels:
         raise RuntimeError("Kaggle returned no public kernels for the competition")
 
@@ -419,23 +476,40 @@ def download_top10(out_dir: Path) -> list[KernelRecord]:
         print(f"[{rank:02d}/{TOP_N}] {ref} — {record.title}", flush=True)
 
         try:
-            api.kernels_pull(ref, path=str(source_dir), metadata=True, quiet=True)
+            retry_kaggle(
+                f"pull {ref}",
+                lambda: api.kernels_pull(ref, path=str(source_dir), metadata=True, quiet=True),
+            )
             record.source_files = sorted(path for path in source_dir.rglob("*") if path.is_file())
         except Exception as exc:  # per-entry isolation is deliberate
             record.errors.append(f"source: {type(exc).__name__}: {exc}")
 
+        pulled_metadata: dict[str, Any] = {}
+        pulled_metadata_path = source_dir / "kernel-metadata.json"
+        if pulled_metadata_path.exists():
+            try:
+                pulled_metadata = json.loads(pulled_metadata_path.read_text(encoding="utf-8"))
+                metadata["pulled_metadata"] = pulled_metadata
+            except Exception as exc:
+                record.errors.append(f"metadata: {type(exc).__name__}: {exc}")
+
+        attachment_metadata = pulled_metadata or metadata
         input_manifest = {
             "ref": ref,
-            "competition_sources": metadata.get("competition_data_sources", []),
-            "dataset_sources": metadata.get("dataset_data_sources", []),
-            "model_sources": metadata.get("model_data_sources", []),
-            "kernel_sources": metadata.get("kernel_data_sources", []),
+            "competition_sources": attachment_metadata.get("competition_sources", attachment_metadata.get("competition_data_sources", [])),
+            "dataset_sources": attachment_metadata.get("dataset_sources", attachment_metadata.get("dataset_data_sources", [])),
+            "model_sources": attachment_metadata.get("model_sources", attachment_metadata.get("model_data_sources", [])),
+            "kernel_sources": attachment_metadata.get("kernel_sources", attachment_metadata.get("kernel_data_sources", [])),
             "note": "Source manifests are saved verbatim. Large attached model weights are referenced, not duplicated, because they are shared Kaggle inputs rather than notebook output.",
         }
         json_dump(input_dir / "manifest.json", input_manifest)
+        time.sleep(2)
 
         try:
-            record.output_files, record.log_files = download_all_outputs(api, ref, output_dir)
+            record.output_files, record.log_files = retry_kaggle(
+                f"outputs {ref}",
+                lambda: download_all_outputs(api, ref, output_dir),
+            )
         except Exception as exc:
             record.errors.append(f"output: {type(exc).__name__}: {exc}")
 
@@ -457,7 +531,7 @@ def download_top10(out_dir: Path) -> list[KernelRecord]:
         )
 
         try:
-            status = api.kernels_status(ref)
+            status = retry_kaggle(f"status {ref}", lambda: api.kernels_status(ref))
             json_dump(entry_dir / "status.json", status.to_dict() if hasattr(status, "to_dict") else {"status": str(status)})
         except Exception as exc:
             record.errors.append(f"status: {type(exc).__name__}: {exc}")
@@ -465,7 +539,7 @@ def download_top10(out_dir: Path) -> list[KernelRecord]:
         json_dump(entry_dir / "kernel.json", metadata)
         json_dump(entry_dir / "errors.json", {"ref": ref, "errors": record.errors})
         records.append(record)
-        time.sleep(0.5)
+        time.sleep(8)
 
     return records
 
