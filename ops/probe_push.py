@@ -14,7 +14,7 @@ b64 = base64.b64encode(code).decode()
 user = json.loads((ROOT / "intel" / "me.json").read_text())["userName"]
 
 base = {
-    "title": "gga agent",
+    "title": "Gga Hpa Top Agent",
     "codeFile": nb["code_file"],
     "language": "python",
     "kernelType": "notebook",
@@ -35,7 +35,7 @@ variants = [
     {"id": f"{user}/gga-agent"},
     {"id": f"{user}/gga-agent", "slug": "gga-agent"},
     {"id": f"{user}/gga-agent", "kernelSlug": "gga-agent"},
-    {"slug": "gga-agent", "title": "gga agent"},
+    {"slug": "gga-agent", "title": "Gga Hpa Top Agent"},
     {"id": f"{user}/gga agent"},
     {"id": f"{user}/gga-agent", "categoryIds": [], "dockerImageVersionId": None},
 ]

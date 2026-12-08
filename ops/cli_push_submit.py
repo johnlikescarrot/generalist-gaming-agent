@@ -21,10 +21,13 @@ def run(cmd, timeout=1800):
 
 
 def set_meta(ref: str, title: str | None = None) -> dict:
+    """Kaggle requires title to slugify to the kernel id's slug."""
     p = NB / "kernel-metadata.json"
     m = json.loads(p.read_text())
     m["id"] = ref
-    m["title"] = title or m.get("title") or ref.split("/")[-1].replace("-", " ").title()
+    slug = ref.split("/")[-1]
+    m["title"] = title or slug.replace("-", " ").title()
+    assert m["title"].lower().replace(" ", "-") == slug.lower(), (m["title"], slug)
     p.write_text(json.dumps(m, indent=1))
     return m
 

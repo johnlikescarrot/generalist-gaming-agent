@@ -77,9 +77,11 @@ def materialise(score: float, d: Path, best: dict) -> int:
     (NB_DIR / "gga_agent.ipynb").write_text(json.dumps(nb))
 
     owner = owner_of(ref)
+    slug = "gga-hpa-top-agent"
     km = {
-        "id": f"{owner or 'sonnguyen10'}/gga-agent",
-        "title": "GGA agent",
+        "id": f"{owner or 'sonnguyen10'}/{slug}",
+        # Kaggle 400s unless the title slugifies to exactly the kernel id's slug.
+        "title": slug.replace("-", " ").title(),
         "code_file": "gga_agent.ipynb",
         "language": "python",
         "kernel_type": "notebook",

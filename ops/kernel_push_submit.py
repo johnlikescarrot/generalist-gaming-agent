@@ -95,7 +95,7 @@ def push(nb_dir: Path) -> dict:
     code = nb_dir / meta["code_file"]
     payload = {
         "slug": meta["id"].split("/")[-1],
-        "title": meta.get("title") or "GGA agent",
+        "title": meta.get("title") or meta["id"].split("/")[-1].replace("-", " ").title(),
         "codeFile": code.name,
         "language": meta.get("language", "python"),
         "kernelType": meta.get("kernel_type", "notebook"),
