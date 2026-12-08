@@ -10,7 +10,7 @@ kf.chmod(0o600)
 os.environ.setdefault("KAGGLE_USERNAME", "sonnguyen10")
 
 kdir = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "submissions/a65-cognita")
-deadline = time.time() + int(os.environ.get("A65_PUSH_WAIT_S", "3600"))
+deadline = time.time() + int(os.environ.get("A65_PUSH_WAIT_S", "1500"))
 delay = 90
 attempt = 0
 while time.time() < deadline:

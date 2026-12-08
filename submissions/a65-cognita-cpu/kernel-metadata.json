@@ -1,0 +1,16 @@
+{
+ "id": "sonnguyen10/gga-a65-cognita-cpu",
+ "title": "GGA A65 Cognita CPU",
+ "code_file": "notebook.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "kernel_sources": [],
+ "dataset_sources": [],
+ "model_sources": []
+}

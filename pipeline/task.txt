@@ -1,1 +1,1 @@
-pull huikang/gga-public-solver
+gpupush submissions/a65-cognita-cpu
