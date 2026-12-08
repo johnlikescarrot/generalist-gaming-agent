@@ -45,7 +45,7 @@ def run(args: list[str], log_name: str, retries: int = 1) -> tuple[int, str]:
     attempt = 0
     while True:
         try:
-            res = subprocess.run(args, text=True, capture_output=True, cwd=str(ROOT), timeout=600)
+            res = subprocess.run(args, text=True, capture_output=True, cwd=str(ROOT), timeout=240)
             blob = res.stdout + res.stderr
             rc = res.returncode
         except subprocess.TimeoutExpired:
@@ -148,6 +148,8 @@ def main() -> int:
         (dest / "PRUNED.txt").write_text("\n".join(removed))
         status[ref] = entry
         status_path.write_text(json.dumps(status, indent=2, ensure_ascii=False))
+        (OUT / "collect_steps.txt").write_text("\n".join(steps) + "\n")
+        (OUT / "PROGRESS.txt").write_text("\n".join(steps) + "\n")
         steps.append(f"{rank}. {ref} score={score} pull={entry.get('pull_ok')} out={entry.get('output_ok')}")
 
     # competition data: only in batch 0, text/code artifacts kept

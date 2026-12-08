@@ -8,11 +8,11 @@ permissions:
   contents: write
 concurrency:
   group: gga-${{ github.ref_name }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   job:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,7 +28,7 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
           GH_BRANCH: ${{ github.ref_name }}
-        run: python scripts/gga_job.py
+        run: python -u scripts/gga_job.py
       - name: commit back
         if: always()
         run: |
