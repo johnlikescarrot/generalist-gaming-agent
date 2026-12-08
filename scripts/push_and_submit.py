@@ -163,23 +163,53 @@ def main():
     ref = meta["id"]
     result = {"ref": ref, "metadata": meta, "push_attempts": []}
     pushed = False
-    for attempt in range(1, 9):
+    no_run = False
+
+    def status_ok():
+        rc, out = run(["kaggle", "kernels", "status", ref], timeout=120)
+        low = out.lower()
+        return rc == 0 and any(w in low for w in ("queued", "running", "complete", "incomplete"))
+
+    for attempt in range(1, 7):
         rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
         result["push_attempts"].append({"attempt": attempt, "rc": rc, "tail": out[-800:]})
         result["push_output_tail"] = out[-3000:]
         low = out.lower()
-        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low:
+        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low and "409" not in low:
             pushed = True
             break
+        if "409" in low or "kernel push error" in low:
+            # A previous attempt may have saved the version (e.g. saved but GPU session denied,
+            # or a save is already in flight). If the kernel exists, proceed to wait/submit.
+            if status_ok():
+                print("kernel exists after push error; proceeding via status check", flush=True)
+                pushed = True
+                break
         wait = 240 if "maximum batch gpu" in low or "gpu session" in low else 60
         print(f"push attempt {attempt} failed (rc={rc}); retry in {wait}s", flush=True)
-        if attempt < 8:
+        if attempt < 6:
             time.sleep(wait)
+    if not pushed:
+        # Fallback: save the version without running it (no GPU session needed);
+        # the competition rerun executes it for scoring.
+        print("falling back to push --no-run", flush=True)
+        rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir), "--no-run"], timeout=600)
+        result["push_attempts"].append({"attempt": "no-run", "rc": rc, "tail": out[-800:]})
+        result["push_output_tail"] = out[-3000:]
+        low = out.lower()
+        if rc == 0 and "kernel push error" not in low and "maximum batch gpu" not in low:
+            pushed, no_run = True, True
+        elif status_ok():
+            pushed, no_run = True, True
+    result["no_run"] = no_run
     (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
     if not pushed:
         raise SystemExit("kaggle kernels push failed after retries (see push_attempts in result json)")
 
-    ok, status_out = wait_complete(ref, args.wait_min)
+    if no_run:
+        ok, status_out = True, "skipped wait: version saved with --no-run"
+    else:
+        ok, status_out = wait_complete(ref, args.wait_min)
     result["kernel_complete"] = ok
     result["status_tail"] = status_out[-2000:]
     if not ok:
