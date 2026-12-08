@@ -218,7 +218,34 @@ def act_session(job, res):
     return rc2
 
 
-ACTIONS = {"status": act_status, "push": act_push, "cancel": act_cancel,
+def act_kernel(job, res):
+    """Diagnose one kernel: CLI status, API status, file list, output and log."""
+    ref = job["ref"]
+    out = {}
+    rc, txt = sh(["kaggle", "kernels", "status", ref], timeout=180)
+    out["cli_status"] = {"rc": rc, "out": txt[-1500:]}
+    for path in (f"/kernels/status/{ref}", f"/kernels/list/{ref}",
+                 f"/kernels/files/{ref}", f"/kernels/output/{ref}"):
+        s, body = api(path)
+        out[path] = {"status": s, "body": body[:2500]}
+    rc, txt = sh(["kaggle", "kernels", "output", ref, "-p", "results/kernel_output"], timeout=600)
+    out["cli_output"] = {"rc": rc, "out": txt[-1500:]}
+    try:
+        files = sorted(str(p.relative_to("results/kernel_output"))
+                       for p in Path("results/kernel_output").rglob("*") if p.is_file())
+        out["output_files"] = files[:40]
+        for f in files[:6]:
+            fp = Path("results/kernel_output") / f
+            if fp.suffix in (".log", ".txt") or fp.stat().st_size < 200_000:
+                (Path("results") / ("kout_" + fp.name.replace("/", "_"))).write_text(
+                    fp.read_text(errors="replace")[:200_000])
+    except Exception as e:
+        out["output_read_error"] = repr(e)
+    res["kernel"] = out
+    return 0
+
+
+ACTIONS = {"status": act_status, "kernel": act_kernel, "push": act_push, "cancel": act_cancel,
            "pull": act_pull, "api": act_api, "wait": act_wait,
            "submit": act_submit, "session": act_session}
 
