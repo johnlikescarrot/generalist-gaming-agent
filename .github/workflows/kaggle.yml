@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['arena/e00e0092-generalist-gaming-agent']
-    paths: ['scripts/task_to_script.py', 'scripts/ops.sh', '.gga/trigger', '.gga/pipeline.json', 'scripts/pipeline.py', 'scripts/build_notebook.py', 'notebooks/**', '.github/workflows/kaggle.yml']
+    paths: ['.gga/task.json', 'scripts/task_to_script.py', 'scripts/ops.sh', '.gga/trigger', '.gga/pipeline.json', 'scripts/pipeline.py', 'scripts/build_notebook.py', 'notebooks/**', '.github/workflows/kaggle.yml']
 permissions:
   contents: write
 concurrency:
@@ -42,12 +42,21 @@ jobs:
           chmod 600 ~/.kaggle/kaggle.json
           kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -5 | tee .gga/logs/submissions_before.txt
       - name: Push / poll / submit
+        if: ${{ vars.MODE != 'task' }}
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: sonnguyen10
           KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           python3 scripts/pipeline.py 2>&1 | tee .gga/logs/pipeline.log || echo "PIPELINE_EXIT=$?"
+      - name: Run task commands (.gga/task.json)
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: sonnguyen10
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python3 scripts/task_to_script.py .gga/task.json /tmp/cmd.sh
+          bash /tmp/cmd.sh 2>&1 | tee .gga/logs/task.log || echo "TASK_EXIT=$?"
       - name: Backup logs
         if: always()
         run: |
