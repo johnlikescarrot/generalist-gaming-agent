@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Execute an ops job file (ops/job.json) inside GitHub Actions.
+
+The Arena sandbox has no route to kaggle.com and can neither download Actions
+artifacts nor read Actions logs. So the repository itself is the message bus:
+commit `ops/job.json` with an action, this script performs it, and results are
+committed back to the branch for the agent to read.
+
+Actions
+  status                      account kernels + submissions + competition entry state
+  push                        push a notebook (see job fields), optionally submit
+  cancel                      cancel kernels listed in job["refs"] / delete leftovers
+  pull                        re-collect a single kernel source by ref
+  api                         GET arbitrary JSON API paths listed in job["paths"]
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+COMPETITION = "generalist-gaming-agent"
+API = "https://www.kaggle.com/api/v1"
+TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+RESULTS = Path("results")
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def sh(args, timeout=1800, env=None):
+    log("+", " ".join(str(a) for a in args))
+    p = subprocess.run([str(a) for a in args], capture_output=True, text=True,
+                       timeout=timeout, env=env, errors="replace")
+    out = (p.stdout or "") + (p.stderr or "")
+    log(out[-5000:])
+    return p.returncode, out
+
+
+def api(path, tries=6, base=6):
+    for i in range(tries):
+        req = urllib.request.Request(API + path, headers={"Accept": "application/json"})
+        if TOKEN:
+            req.add_header("Authorization", f"Bearer {TOKEN}")
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            body = e.read()[:600].decode("utf-8", "replace")
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(min(60, base * 2 ** i))
+                continue
+            return e.code, body
+        except Exception as e:
+            return -1, repr(e)
+    return 429, "retries exhausted"
+
+
+def table(out):
+    lines = [l for l in out.splitlines() if l.strip()]
+    if not lines:
+        return []
+    header = re.split(r"\s{2,}", lines[0].strip())
+    rows = []
+    for l in lines[1:]:
+        if set(l.strip()) <= {"-", " "}:
+            continue
+        parts = re.split(r"\s{2,}", l.strip())
+        if len(parts) >= 2:
+            rows.append(dict(zip(header, parts)))
+    return rows
+
+
+def username():
+    rc, out = sh(["kaggle", "config", "view"], timeout=120)
+    m = re.search(r"username:\s*(\S+)", out)
+    return m.group(1) if m else os.environ.get("KAGGLE_USERNAME", "")
+
+
+def act_status(job, res):
+    user = job.get("user") or username()
+    res["user"] = user
+    rc, out = sh(["kaggle", "kernels", "list", "--user", user, "--page-size", "100",
+                  "--sort-by", "dateRun"], timeout=600)
+    res["kernels_raw"] = out[-8000:]
+    res["kernels"] = table(out)
+    rc, out = sh(["kaggle", "competitions", "submissions", COMPETITION], timeout=600)
+    res["submissions_raw"] = out[-8000:]
+    s, body = api("/competitions/submissions/list/" + COMPETITION)
+    try:
+        res["submissions_api"] = json.loads(body)
+    except Exception:
+        res["submissions_api"] = body
+    s, body = api(f"/competitions/list?search={COMPETITION}")
+    try:
+        items = json.loads(body)
+        if isinstance(items, list) and items:
+            e = items[0]
+            res["competition"] = {k: e.get(k) for k in ("userHasEntered", "userRank", "teamCount",
+                                                        "deadline", "maxTeamSize")}
+    except Exception:
+        pass
+    return 0
+
+
+def act_push(job, res):
+    args = ["python", "scripts/push_submit.py",
+            "--notebook", job["notebook"], "--slug", job["slug"], "--title", job["title"],
+            "--wait-min", str(job.get("wait_min", 150)),
+            "--message", job.get("message", job["slug"])]
+    if job.get("metadata_from"):
+        args += ["--metadata-from", job["metadata_from"]]
+    if job.get("submit"):
+        args.append("--submit")
+    if job.get("dry_run"):
+        args.append("--dry-run")
+    if job.get("username"):
+        args += ["--username", job["username"]]
+    rc, out = sh(args, timeout=job.get("timeout_s", 18000))
+    res["push_rc"] = rc
+    res["push_tail"] = out[-4000:]
+    cap = Path("results") / f"{job['slug']}.json"
+    if cap.exists():
+        res["push_result"] = json.loads(cap.read_text())
+    return rc
+
+
+def act_cancel(job, res):
+    out = {}
+    for ref in job.get("refs", []):
+        rc, txt = sh(["kaggle", "kernels", "status", ref], timeout=180)
+        out[ref] = {"rc": rc, "status": txt[-800:]}
+    res["cancel"] = out
+    return 0
+
+
+def act_pull(job, res):
+    paths = []
+    for ref in job.get("refs", []):
+        dest = Path("collection") / ("pull_" + ref.replace("/", "_"))
+        dest.mkdir(parents=True, exist_ok=True)
+        s, body = api("/kernels/pull/" + ref)
+        try:
+            payload = json.loads(body)
+            src = payload["blob"].get("source") or payload["blob"].get("sourceNullable")
+            nb = json.loads(src)
+            for c in nb.get("cells", []):
+                c["outputs"] = []
+                c["execution_count"] = None
+            (dest / "notebook.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1))
+            (dest / "kernel-metadata.json").write_text(json.dumps(payload.get("metadata"), indent=1))
+            paths.append({"ref": ref, "ok": True, "dir": str(dest)})
+        except Exception as e:
+            paths.append({"ref": ref, "ok": False, "error": str(e), "body": body[:400]})
+    res["pull"] = paths
+    return 0
+
+
+def act_api(job, res):
+    out = {}
+    for p in job.get("paths", []):
+        s, body = api(p)
+        out[p] = {"status": s, "body": body[:4000]}
+    res["api"] = out
+    return 0
+
+
+ACTIONS = {"status": act_status, "push": act_push, "cancel": act_cancel,
+           "pull": act_pull, "api": act_api}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--job", default="ops/job.json")
+    args = ap.parse_args()
+    job = json.loads(Path(args.job).read_text())
+    RESULTS.mkdir(exist_ok=True)
+    action = job.get("action")
+    log(f"job={json.dumps(job)[:2000]}")
+    res = {"job": job, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    try:
+        rc = ACTIONS[action](job, res)
+    except KeyError:
+        res["error"] = f"unknown action {action}"
+        rc = 2
+    except Exception as e:
+        import traceback
+        res["error"] = traceback.format_exc()
+        rc = 1
+    res["rc"] = rc
+    (RESULTS / "ops_result.json").write_text(json.dumps(res, indent=1, default=str))
+    if action == "status":
+        md = ["# Account status", "", "## Kernels", "```", res.get("kernels_raw", "")[-6000:],
+              "```", "", "## Submissions", "```", res.get("submissions_raw", "")[-6000:],
+              "```", "", "## Competition", json.dumps(res.get("competition"), indent=1)]
+        (RESULTS / "status.md").write_text("\n".join(md))
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

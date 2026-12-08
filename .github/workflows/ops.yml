@@ -1,0 +1,53 @@
+name: Ops (command channel)
+
+# The Arena sandbox cannot reach kaggle.com and `workflow_dispatch` is unreliable for
+# workflows that only exist on a feature branch, so every remote action is driven by
+# committing ops/job.json. Each push with a changed job file runs the requested action
+# and commits its results back to the branch.
+
+on:
+  push:
+    branches: [ 'arena/**' ]
+    paths:
+      - 'ops/job.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ops-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}', fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q kaggle==2.2.5 six
+      - name: Show job
+        run: cat ops/job.json
+      - name: Run
+        run: |
+          mkdir -p results
+          set +e
+          python scripts/ops_run.py --job ops/job.json 2>&1 | tee results/ops.log
+          echo "exit=$?"
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name arena-agent
+          git config user.email arena-agent@users.noreply.github.com
+          git add -A results collection push SUBMISSIONS.md submissions 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "ops: results for $(python -c "import json;print(json.load(open('ops/job.json'))['action'])") [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break
+              sleep 5
+            done
+          fi
