@@ -1,0 +1,19 @@
+name: gga
+on:
+  push:
+    paths: ['.ci/job.json']
+    branches: ['**']
+  workflow_dispatch:
+    inputs:
+      mode:
+        default: probe
+        required: true
+jobs:
+  job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - name: Show mode
+        run: echo "mode=${{ github.event.inputs.mode }}"
