@@ -9,6 +9,7 @@ cell to tune runtime knobs via environment variables (no source rewrite needed).
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -36,6 +37,9 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "notebooks/gga_apex"))
     import overlay  # noqa: PLC0415
 
+    missing = overlay.check_anchors([c["source"] for c in cells])
+    if missing:
+        raise SystemExit(f"overlay anchors missing: {missing}")
     for cell in cells:
         cell["source"] = overlay.patch(cell["source"])
 
@@ -44,6 +48,9 @@ def main() -> int:
                                  "source": c["source"].splitlines(keepends=True),
                                  **({"outputs": [], "execution_count": None} if c["cell_type"] == "code" else {})}
                                 for c in cells]
+
+    if os.environ.get("GGA_PATCH_FALLBACK", "1") != "0":
+        out_cells = overlay.patch_fallback(out_cells)
 
     # env-tunable knobs, evaluated last so it can override constants imported earlier
     out_cells.append(code((ROOT / "notebooks/gga_apex/agent_env.py").read_text()))

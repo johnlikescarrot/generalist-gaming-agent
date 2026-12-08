@@ -1,55 +1,55 @@
-"""Runtime knobs for the APEX agent (env `GGA_*`), applied after all cells are defined.
+"""Runtime knobs for the GGA APEX agent (`GGA_*` environment variables).
 
-Everything here mutates module-level constants that the agent reads at call time, so
-a single notebook build can be scored under several configurations by editing the
-defaults below. Unknown/absent variables change nothing.
+This cell runs after every module is defined and mutates the constants the agent
+reads at call time, so one notebook build can be evaluated under several
+configurations. With no variables set it changes nothing (exact baseline).
+
+Set a knob by editing DEFAULTS below (Kaggle notebooks may run without internet,
+so the configuration is baked into the notebook rather than set at runtime).
 """
 import os
 
-
-def _f(name, default):
-    raw = os.environ.get(name)
-    if raw in (None, ""):
-        return default
-    try:
-        return float(raw)
-    except ValueError:
-        return default
-
-
-def _b(name, default):
-    raw = os.environ.get(name)
-    if raw in (None, ""):
-        return default
-    return raw.strip().lower() in {"1", "true", "yes", "on"}
-
-
-KNOBS = [
-    # (variable, target module, attribute, type)
-    ("GGA_ACT_SECONDS", None, "ACT_SECONDS", float),
-    ("GGA_PLAN_EVERY_S", None, "PLAN_EVERY_S", float),
-    ("GGA_COMMIT_MAX_S", None, "COMMIT_MAX_S", float),
-    ("GGA_TURN_SETTLE_S", None, "TURN_SETTLE_S", float),
-    ("GGA_CTL_MAX_S", None, "CTL_MAX_S", float),
-    ("GGA_CROP", None, "CROP", bool),
-    ("GGA_COACH_THINK", None, "COACH_THINK", float),
-]
+DEFAULTS = {
+    # name                      value   type    effect
+    "FULL_COMMIT":            (False, bool, "load the model in the commit run too"),
+    "SERVE_AT_S":             (13.0 * 60, float, "start serving this many seconds after notebook start"),
+    "ACT_SECONDS":            (None, float, "actor reply slot (None = backend default)"),
+    "PLAN_EVERY_S":           (None, float, "coach re-plan interval"),
+    "COMMIT_MAX_S":           (None, float, "timed part of a program runs this long"),
+    "TURN_SETTLE_S":          (None, float, "turns mode settle time"),
+    "CTL_MAX_S":              (None, float, "controller lifetime without renewal"),
+    "CROP":                   (None, bool, "send only the game area"),
+    "COACH_THINK":            (None, float, "coach thinking tokens"),
+}
 
 REPORT = {}
 
 
-def apply_knobs(globals_map):
-    """Override module-level constants that the harness reads every step."""
-    for var, _mod, attr, typ in KNOBS:
-        if attr not in globals_map:
+def _coerce(raw, default):
+    if isinstance(default, bool):
+        return str(raw).strip().lower() in {"1", "true", "yes", "on"}
+    if isinstance(default, float):
+        try:
+            return float(raw)
+        except (TypeError, ValueError):
+            return default
+    return raw
+
+
+def apply(globals_map):
+    for name, (default, _typ, _doc) in DEFAULTS.items():
+        env_name = f"GGA_{name}"
+        if name not in globals_map:
             continue
-        default = globals_map[attr]
-        new = _b(var, default) if typ is bool else _f(var, default)
-        if new != default:
-            globals_map[attr] = new
-            REPORT[attr] = {"from": default, "to": new}
-    print("APEX knobs:", REPORT or "baseline")
-    return REPORT
+        # a None default with no override means "leave what the backend chose"
+        if default is None and env_name not in os.environ:
+            continue
+        target = _coerce(os.environ.get(env_name, default), default)
+        current = globals_map[name]
+        if target != current:
+            globals_map[name] = target
+            REPORT[name] = {"from": current, "to": target}
+    print("GGA knobs:", REPORT or "baseline")
 
 
-apply_knobs(globals())
+apply(globals())

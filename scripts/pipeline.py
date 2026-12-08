@@ -96,6 +96,24 @@ def status(ref):
     return "unknown"
 
 
+QUOTA_SIGNS = ("session count", "Maximum batch GPU", "limit reached", "quota")
+
+
+def quota_exhausted(out: str) -> bool:
+    return any(sign.lower() in out.lower() for sign in QUOTA_SIGNS)
+
+
+def mine_kernels():
+    """ref -> last run time, from one listing call."""
+    rc, out = kg(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"])
+    rows = {}
+    for line in out.splitlines()[1:]:
+        parts = line.split(",")
+        if len(parts) >= 4 and "/" in parts[0]:
+            rows[parts[0].strip()] = parts[3].strip()
+    return rows
+
+
 def main() -> int:
     write_kaggle_json()
     cfg = json.loads(CFG.read_text())
@@ -111,12 +129,16 @@ def main() -> int:
         rc, out = push(kernel)
         record["events"].append({"t": now(), "event": "push", "rc": rc, "out": out[-1500:]})
         save_state(state)
+        if rc and quota_exhausted(out):
+            print("GPU session quota reached; stopping this run", flush=True)
+            record["final_status"] = "quota"
+            break
         if rc:
             print("push failed; skipping", ref)
             continue
 
         deadline = time.time() + 60 * kernel.get("poll_minutes", 90)
-        delay = kernel.get("poll_seconds", 180)
+        delay = kernel.get("poll_seconds", 240)
         final = None
         while time.time() < deadline:
             time.sleep(delay)
@@ -128,14 +150,19 @@ def main() -> int:
                 final = st
                 break
         record["final_status"] = final
-        # kernel versions are 1-based and increment by one per push; use the API to be safe
-        _, versions = kg(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"])
+        if final != "complete":
+            print("not submitting: kernel did not complete", ref, final)
+            continue
+        # a pushed version gets its version number from the push output; fall back to latest
         if kernel.get("submit"):
             rc, out = kg(["kaggle", "competitions", "submit", "-c", "generalist-gaming-agent",
-                           "-k", ref, "-f", "submission.parquet",
-                           "-m", kernel.get("message", "auto") + f" [{now()}]"])
-            record["submit"] = {"rc": rc, "out": out[-1500:]}
+                          "-k", ref, "-v", str(record.get("version", 1)),
+                          "-f", "submission.parquet",
+                          "-m", (kernel.get("message", "auto"))[:200]])
+            record["submit"] = {"rc": rc, "out": out[-1500:], "version": record.get("version", 1)}
             save_state(state)
+            if rc and "Too Many Requests" in out:
+                print("rate limited at submission; will retry next ops run")
     return 0
 
 
