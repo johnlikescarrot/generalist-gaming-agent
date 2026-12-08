@@ -35,17 +35,18 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GGA_RUN_ID: ${{ github.run_id }}
         run: |
-          set +e
+          mkdir -p reports
           TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
-          python3 scripts/runner.py "$TASK" > "reports/log_${TASK}.txt" 2>&1
+          LOG="reports/log_a65.txt"
+          python3 scripts/runner.py "$TASK" > "$LOG" 2>&1
           echo "rc=$?"
-          cat "reports/log_${TASK}.txt"
+          cat "$LOG"
+          exit 0
 
       - name: Publish (annotations fallback)
         if: always()
         run: |
-          TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
-          for f in reports/log_*.txt; do
+          for f in reports/log_a65.txt reports/rcpt_*.md; do
             [ -f "$f" ] && python3 scripts/announce.py "$f" || true
           done
           exit 0
