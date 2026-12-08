@@ -1,0 +1,18 @@
+{
+  "id": "sonnguyen10/gga-quick-save-probe-1601",
+  "title": "GGA quick save probe 1601",
+  "code_file": "gga-quick-save-probe-1601.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "machine_shape": "nvidiaRtxPro6000",
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "keywords": [
+    "agentic"
+  ],
+  "docker_image_pinning_type": "original"
+}
