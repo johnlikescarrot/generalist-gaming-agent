@@ -1,3 +1,1 @@
-status https://www.kaggle.com/api/v1/kernels/status?userName=sonnguyen10&kernelSlug=gga-arena-submission -> 200 b'{"status":"queued","failureMessage":"","hasFailureMessage":false}'
-log parse Expecting value: line 1 column 1 (char 0)
-submissions -> 200
+kernel status -> 200 b'{"status":"running","failureMessage":"","hasFailureMessage":false}'
