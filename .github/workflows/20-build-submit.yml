@@ -83,6 +83,14 @@ jobs:
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           cat "submissions/$NAME/kernel-metadata.json"
 
+      - name: Diagnose submission endpoint
+        if: ${{ inputs.skip_push }}
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+        run: |
+          python scripts/probe_submit.py "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns" "${{ inputs.version }}"
+        continue-on-error: true
+
       - name: Push and submit
         if: ${{ !inputs.build_only }}
         env:
