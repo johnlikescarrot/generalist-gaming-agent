@@ -120,9 +120,10 @@ def main() -> int:
         for attempt in range(1, args.push_tries + 1):
             rc, out = sh(["kaggle", "kernels", "push", "-p", str(NB_DIR)], 900)
             tries = attempt
-            if rc == 0:
+            quota = re.search(r"session count|quota|too many", out, re.I)
+            if rc == 0 and not quota and "push error" not in out.lower():
                 break
-            if re.search(r"session count|quota|too many", out, re.I):
+            if quota:
                 log(f"GPU session quota busy; attempt {attempt}/{args.push_tries}, waiting {args.push_wait}s")
                 time.sleep(args.push_wait)
                 continue
