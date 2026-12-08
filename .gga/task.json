@@ -1,0 +1,11 @@
+{
+  "commands": [
+    "mkdir -p research/kaggle",
+    "export KAGGLE_USERNAME=sonnguyen10 KAGGLE_KEY=$KAGGLE_API_TOKEN",
+    "sleep 2",
+    "echo '=== statuses ===' | tee research/kaggle/statuses.txt",
+    "for r in sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-arena-submission sonnguyen10/gga-arena-ci-selftest sonnguyen10/gga-v1-baseline-0429; do echo -n \"$r : \" | tee -a research/kaggle/statuses.txt; kaggle kernels status $r 2>&1 | tail -1 | tee -a research/kaggle/statuses.txt; sleep 3; done",
+    "sleep 3; echo '=== submissions ===' | tee -a research/kaggle/statuses.txt",
+    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | tee -a research/kaggle/statuses.txt | head -8"
+  ]
+}
