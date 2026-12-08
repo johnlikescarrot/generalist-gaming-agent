@@ -22,6 +22,7 @@ Usage: python3 scripts/research.py <cmd> [args]
 """
 from __future__ import annotations
 
+import base64
 import datetime
 import json
 import os
@@ -180,6 +181,71 @@ def cmd_list(n: int = 30) -> int:
     return 0
 
 
+def _decode_blob(blob: dict) -> bytes:
+    for key in ("content", "data", "bytes", "source", "archive", "blob", "payload"):
+        v = blob.get(key)
+        if isinstance(v, str) and v:
+            try:
+                return base64.b64decode(v)
+            except Exception:  # noqa: BLE001
+                return v.encode()
+        if isinstance(v, (bytes, bytearray)):
+            return bytes(v)
+    return b""
+
+
+def _extract_archive(data: bytes, dest: pathlib.Path) -> list[str]:
+    """Try tar(.gz/.bz2/.xz)/zip extraction; fall back to a raw single file."""
+    import io, tarfile, zipfile
+    dest.mkdir(parents=True, exist_ok=True)
+    names: list[str] = []
+    try:
+        with tarfile.open(fileobj=io.BytesIO(data)) as tf:
+            for m in tf.getmembers():
+                if m.isfile():
+                    f = tf.extractfile(m)
+                    if f is None:
+                        continue
+                    p = dest / m.name.lstrip("./")
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(f.read())
+                    names.append(m.name)
+            if names:
+                return names
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as zf:
+            for n in zf.namelist():
+                p = dest / n.lstrip("/")
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(zf.read(n))
+                names.append(n)
+            if names:
+                return names
+    except Exception:  # noqa: BLE001
+        pass
+    # plain text / json?
+    try:
+        txt = data.decode("utf-8")
+        if txt.lstrip().startswith("{"):
+            j = json.loads(txt)
+            for f in (j.get("files") or []):
+                n = (f.get("name") or "f").lstrip("/")
+                p = dest / n
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(f.get("content") or "")
+                names.append(n)
+            if names:
+                return names
+        (dest / "payload.txt").write_text(txt)
+        names.append("payload.txt")
+    except Exception:  # noqa: BLE001
+        (dest / "payload.bin").write_bytes(data)
+        names.append("payload.bin")
+    return names
+
+
 def cmd_pull(refs: list[str]) -> int:
     lines = [f"# pull {refs}"]
     for ref in refs:
@@ -187,33 +253,22 @@ def cmd_pull(refs: list[str]) -> int:
         st, body = get("kernels/pull", {"userName": owner, "kernelSlug": slug})
         lines.append(f"\n## {ref} -> {st} ({len(body)}B)")
         if st != 200:
-            lines.append(brief(body.decode("utf-8", "replace"), 500))
+            lines.append(brief(body.decode("utf-8", "replace"), 400))
             continue
         d = js(body, {})
-        print("DEBUG top-level keys:", list(d)[:20])
-        files = d.get("files") or d.get("kernelFiles") or []
-        if not files:
-            snap = d.get("blob") or d.get("source") or d.get("script")
-            print("DEBUG blob type:", type(snap).__name__, "len:", len(snap) if hasattr(snap, "__len__") else "?")
-            for kk, vv in list(d.items())[:12]:
-                print("   ", kk, type(vv).__name__, (len(vv) if hasattr(vv, "__len__") else vv))
+        meta = d.get("metadata") or {}
+        blob = d.get("blob") or {}
+        lines.append("blob keys: " + brief(list(blob), 300))
+        data = _decode_blob(blob)
+        lines.append(f"decoded {len(data)}B; magic={data[:8]!r}")
         ddir = ROOT / "harvest" / "kernels" / ref.replace("/", "__")
-        ddir.mkdir(parents=True, exist_ok=True)
-        total = 0
-        for f in files:
-            name = (f.get("name") or "f").lstrip("/")
-            content = f.get("content") or ""
-            total += len(content)
-            p = ddir / name
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(content)
-        (ddir / "_meta.json").write_text(json.dumps(
-            {k: v for k, v in d.items() if k != "files"}, indent=1, default=str))
-        lines.append(f"files={len(files)} bytes={total}")
-        lines.append("  " + ", ".join(f"{f.get('name')}({len(f.get('content') or '')})" for f in files)[:1200])
-        lines.append("meta: " + brief({k: d.get(k) for k in
-                                       ("title", "enableGpu", "enableInternet", "enableTpu",
-                                        "language", "dockerImageUrl", "machineShape")}, 500))
+        names = _extract_archive(data, ddir)
+        (ddir / "_meta.json").write_text(json.dumps(meta, indent=1, default=str)[:200_000])
+        lines.append(f"files={len(names)}: " + brief(names, 900))
+        lines.append("meta: " + brief({k: meta.get(k) for k in
+                                       ("title", "enableGpu", "enableGpuNullable",
+                                        "enableInternet", "language", "kernelType",
+                                        "dockerImage", "machineShape", "totalVotes")}, 600))
     report("pull", lines)
     return 0
 
