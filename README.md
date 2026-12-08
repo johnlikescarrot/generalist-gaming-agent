@@ -1,48 +1,46 @@
 # generalist-gaming-agent
 
-Work toward a >0.588 public score on Kaggle competition
-[Generalist Gaming Agent (165501)](https://www.kaggle.com/competitions/generalist-gaming-agent).
+Work on Kaggle's [Generalist Gaming Agent](https://www.kaggle.com/competitions/generalist-gaming-agent)
+competition (32 real-time browser games, one offline agent, 15 min startup, 90 s per
+decision, no internet).
 
-Current public leaderboard #1 is 0.588 (private notebook); best *public* notebook
-is 0.429 (`ozertuu/gga-agent-0-429`). All top public entries share one lineage:
-Qwen3.8-Flash-Next (W4A16 AutoRound + MTP drafter, dfranzen `pennyroyal-v253`
-cache dataset) served via SGLang, with a stateful background "thinking coach",
-a fast 1-image actor, program-commit windows, game-area crop, turn-mode
-guards, and a Python closed-loop controller (`ctl`) that acts every 0.2 s
-between model replies. See `docs/initial-research.md` and
-`research/notebooks.json` for the recorded top-10 snapshot (2026-12-08).
+## What is here
 
-## Pipeline (GitHub Actions — the Arena sandbox cannot reach kaggle.com)
+| Path | What it is |
+|---|---|
+| `collection/` | Snapshot of the **ten top-scoring public code entries**, pulled through the Kaggle JSON API (`/kernels/list`, `/kernels/pull`). Outputs stripped; `code.py` per entry is the concatenated cell source, `kernel-metadata.json` holds the required datasets/models/kernel sources. `INDEX.md` summarises. |
+| `ANALYSIS.md` | Deep comparison of the ten entries: the single shared lineage, per-entry delta inventory, the measured numbers each entry publishes, why the 0.588 leader is far above the public top ten, and the ranked improvement plan. |
+| `submissions/v1/` | Notebook re-based on entry #1 (public 0.429 turn-mode stack). |
+| `submissions/v2/` | Notebook re-based on entry #4 (the `v34` stack: adaptive coach thinking, `ctl` v2, turns v3, structured coach fallback, score-stagnation watch). |
+| `SUBMISSIONS.md` | Ledger of pushes/submissions ordered by score. |
+| `scripts/collect_top10.py` | Collector for the top entries (pure HTTP, backoff-aware). |
+| `scripts/push_submit.py` | Push a notebook as a kernel, wait for the run, submit the version. Handles Kaggle's **2 concurrent GPU session** cap. |
+| `scripts/ops_run.py` | Executes `ops/job.json` actions (`status`, `session`, `push`, `submit`, `cancel`, `pull`, `api`, `wait`). |
+| `scripts/account_status.py` | Account kernels/submissions snapshot. |
+| `.github/workflows/ops.yml` | The command channel: a push that changes `ops/job.json` runs the job and commits results back to the branch. |
 
-1. **Download top-10** — `.github/workflows/download-top10.yml`
-   (`scripts/download_top10.py`): lists kernels sorted by score descending,
-   pulls each notebook + metadata (input sources), best-effort outputs/logs,
-   and a text-only extract of the competition harness (`gga/protocol.py` etc.).
-   Results are uploaded as the `top10-bundle` artifact; `top10/INDEX.md`
-   summarises scores, sources and key constants per entry.
-   (An earlier collector, `.github/workflows/collect.yml` +
-   `scripts/collect.py`, pulls the snapshot list in `research/notebooks.json`.)
-2. **Analyse** — compare constants/prompts/controllers across the top 10
-   (see `ANALYSIS.md`), synthesise the best verified knobs into a new notebook
-   under `submissions/vN/`.
-3. **Push + submit** — `.github/workflows/push-submit.yml`
-   (`scripts/push_and_submit.py`): pushes the kernel (GPU, no internet,
-   competition + model/dataset sources from the top-1 metadata), waits for the
-   run to complete, then submits that version to the competition.
-   Kaggle reruns take ~6 h to score (32 games x 10 min); max 5 submissions/day.
+## Why the repository is the message bus
 
-Auth: set repo secret `KAGGLE_API_TOKEN`, or pass it as the
-`kaggle_api_token` workflow-dispatch input (used until the secret is set;
-rotate the token afterwards if passed as an input). Never commit tokens.
+The Arena sandbox has no network route to `kaggle.com` and cannot download Actions
+artifacts or read Actions logs. So every remote action is triggered by committing
+`ops/job.json`, and the workflow commits its results (`results/`, `collection/`) back
+to the branch. That keeps everything reviewable in git and survives tool-call limits.
 
-## Score log
+```bash
+# what the workflow does for you
+kaggle kernels push -p push/<slug>            # needs a free GPU session slot
+kaggle kernels status <owner>/<slug>
+kaggle competitions submit generalist-gaming-agent \
+    -k <owner>/<slug> -v <version> -f submission.parquet -m "<message>"
+```
 
-| Notebook | Public score | Notes |
-|---|---|---|
-| (public top-1 baseline) ozertuu/gga-agent-0-429 | 0.429 | reference |
-| submissions/v1 | pending (~6 h after submit) | synthesis of top-10 |
+## Operational notes
 
-See `ANALYSIS.md` for the full top-10 breakdown and `SUBMISSIONS.md` for the
-submission ledger (organised by score). Downloaded notebooks/outputs are
-expiring Actions artifacts, not committed to Git. Do not run downloaded code
-without reviewing it; respect each source's license and competition rules.
+* Kaggle throttles this token hard: every API call needs exponential backoff.
+* `kaggle` 2.2.5 imports `six` without declaring it — install both.
+* An account may hold **2 concurrent GPU sessions**; queued kernels from other
+  sessions count, and `kaggle kernels push` exits 0 even when it is rejected for
+  this reason. The push helper inspects the message, retries, and deletes its own
+  dead kernels to free a slot.
+* Scores take ~6 h to appear; local runs report no score. Public scores of the same
+  notebook vary by ~0.01.
