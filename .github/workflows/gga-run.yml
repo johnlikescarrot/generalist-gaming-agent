@@ -21,9 +21,8 @@ on:
         default: ""
 permissions:
   contents: write
-concurrency:
-  group: gga-run-${{ github.ref_name }}
-  cancel-in-progress: false
+# No workflow-level concurrency: Kaggle GPU sessions are serialized by Kaggle itself and
+# shell/analysis jobs must run in parallel with long submit waits.
 jobs:
   run:
     runs-on: ubuntu-latest
