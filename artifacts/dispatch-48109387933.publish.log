@@ -408,3 +408,14 @@ staged files: 3
 [arena/6ee7078b-generalist-gaming-agent 83fb98c] chore(gga): shell results [dispatch-48109387933] [skip ci]
  3 files changed, 9 insertions(+), 1 deletion(-)
 == publish start 20:45:09 ==
+staged files: 6
+ out/publish/push_gga-v3-adaptive.json           |  38 ++
+ out/publish/status.json                         |  13 +
+ 6 files changed, 912 insertions(+)
+[arena/6ee7078b-generalist-gaming-agent 724508c] chore(gga): shell results [dispatch-48109387933] [skip ci]
+ 6 files changed, 912 insertions(+)
+ create mode 100644 build/push_gga-v3-adaptive/gga-v3.ipynb
+ create mode 100644 build/push_gga-v3-adaptive/kernel-metadata.json
+ create mode 100644 out/publish/push_gga-v3-adaptive.json
+ create mode 100644 out/publish/status.json
+== publish start 20:49:11 ==
