@@ -64,7 +64,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Kaggle CLI
-        run: pip install -q 'kaggle==1.7.4.5' six requests
+        run: pip install -q 'kaggle==2.2.5' six requests
       - name: Push kernel (+ submit)
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
