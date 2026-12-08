@@ -31,12 +31,16 @@ from kaggle_common import (  # noqa: E402
     NOTEBOOK_DIR,
     SCORES_DIR,
     api,
+    cache_username,
     kernel_dir_with_owner,
+    kernel_owner_from_meta,
     kernel_slug_from_meta,
     now_iso,
     read_csv_rows,
     resolve_token,
     install_token_file,
+    retry,
+    username_from_ref,
     whoami,
     write_csv_rows,
 )
@@ -52,7 +56,8 @@ def sub_status_str(s) -> str:
 
 
 def collect(a, rows: dict[int, dict]) -> list:
-    subs = a.competition_submissions(COMPETITION, page_size=50) or []
+    subs = retry(lambda: a.competition_submissions(COMPETITION, page_size=50),
+                 attempts=5, label="submissions") or []
     subs = [s for s in subs if s is not None]
     for s in subs:
         ref = int(getattr(s, "ref", 0) or 0)
@@ -142,6 +147,42 @@ def write_outputs(state: dict, pr_title: str, pr_body: str) -> None:
 
 
 def main() -> None:
+    try:
+        _main()
+    except SystemExit as e:
+        if e.code not in (0, None):
+            _record_failure(str(e.code))
+        raise
+    except Exception as e:  # noqa: BLE001
+        _record_failure(f"{type(e).__name__}: {e}")
+        raise SystemExit(1) from e
+
+
+def _record_failure(detail: str) -> None:
+    """Persist the failure so the workflow's always-on PR step carries it back."""
+    try:
+        SCORES_DIR.mkdir(parents=True, exist_ok=True)
+        state = {
+            "updated_at": now_iso(),
+            "action_taken": "failed",
+            "detail": detail[:2000],
+        }
+        prev = {}
+        sp = SCORES_DIR / "state.json"
+        if sp.exists():
+            try:
+                prev = json.loads(sp.read_text())
+            except Exception:
+                prev = {}
+        prev.update({k: v for k, v in state.items() if k != "action_taken"} | {"action_taken": "failed", "detail": detail[:2000]})
+        sp.write_text(json.dumps(prev, indent=2, default=str) + "\n")
+        (SCORES_DIR / "pr_title.txt").write_text(f"submit failed: {detail[:120]}\n")
+        (SCORES_DIR / "pr_body.md").write_text(f"```\n{detail[:3500]}\n```\n")
+    except Exception:
+        pass
+
+
+def _main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["auto", "submit", "collect"], default="auto")
     ap.add_argument("--wait-run-min", type=int, default=45)
@@ -153,9 +194,9 @@ def main() -> None:
     tok = resolve_token()
     install_token_file(tok)
     a = api()
-    user = whoami(a)
+    user = whoami(a)  # may be None: the push response reveals the real owner
     slug = kernel_slug_from_meta(NOTEBOOK_DIR)
-    kernel_ref = f"{user}/{slug}"
+    kernel_ref = f"{user or kernel_owner_from_meta(NOTEBOOK_DIR) or 'unknown'}/{slug}"
 
     rows: list[dict] = read_csv_rows()
     row_map: dict[int, dict] = {}
@@ -261,7 +302,7 @@ def main() -> None:
 
     # ---------------------------------------------------------------- submit
     try:
-        lim = a.competition_get_submission_limits(COMPETITION)
+        lim = retry(lambda: a.competition_get_submission_limits(COMPETITION), attempts=4, label="limits")
         state["quota"] = {
             "num_today": lim.num_today,
             "num_total": lim.num_total,
@@ -319,7 +360,7 @@ def main() -> None:
     push_dir = kernel_dir_with_owner(NOTEBOOK_DIR, user)
     print(f"pushing kernel from {push_dir}")
     try:
-        resp = a.kernels_push(str(push_dir))
+        resp = retry(lambda: a.kernels_push(str(push_dir)), attempts=4, base=30, label="kernels_push")
     except Exception as e:  # noqa: BLE001
         state["action_taken"] = "run_failed_push"
         state["detail"] = str(e)
@@ -332,6 +373,15 @@ def main() -> None:
         write_outputs(state, f"KERNEL PUSH FAILED: {resp.error}", f"```\n{resp.error}\n```")
         print("push error:", resp.error)
         return
+    # The push response carries the REAL owner (server resolves it from the token).
+    pushed_ref = getattr(resp, "ref", "") or ""
+    real_user = username_from_ref(pushed_ref)
+    if real_user:
+        user = real_user
+        cache_username(real_user)
+        kernel_ref = pushed_ref if "/" in pushed_ref else f"{real_user}/{slug}"
+        state["kaggle_user"] = real_user
+        state["kernel"] = kernel_ref
     version = int(getattr(resp, "version_number", 0) or 0)
     print(f"pushed kernel version {version}; waiting up to {args.wait_run_min} min for the run")
     run_state, run_detail = wait_kernel_run(a, kernel_ref, args.wait_run_min)
@@ -362,13 +412,18 @@ def main() -> None:
     msg = f"arena {now_iso()} v{version}"
     print(f"submitting {kernel_ref} v{version}")
     try:
-        resp = a.competition_submit_code(
-            file_name=args.file_name,
-            message=msg,
-            competition=COMPETITION,
-            kernel=kernel_ref,
-            kernel_version=version,
-            quiet=False,
+        resp = retry(
+            lambda: a.competition_submit_code(
+                file_name=args.file_name,
+                message=msg,
+                competition=COMPETITION,
+                kernel=kernel_ref,
+                kernel_version=version,
+                quiet=False,
+            ),
+            attempts=4,
+            base=30,
+            label="submit",
         )
     except Exception as e:  # noqa: BLE001
         state["action_taken"] = "submit_failed"
@@ -383,7 +438,7 @@ def main() -> None:
     status, pub, err = "PENDING", "", ""
     while time.time() < deadline:
         try:
-            s = a.get_submission(ref)
+            s = retry(lambda: a.get_submission(ref), attempts=3, base=10)
             status = sub_status_str(s)
             pub = getattr(s, "public_score", "") or ""
             err = getattr(s, "error_description", "") or ""

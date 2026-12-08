@@ -244,6 +244,24 @@ def probe_competition_files(a) -> tuple[list[dict], list[dict]]:
 
 
 def main() -> None:
+    try:
+        _main()
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        out = pathlib.Path("downloads")
+        out.mkdir(parents=True, exist_ok=True)
+        man = {"generated_at": now_iso(), "error": f"{type(e).__name__}: {e}"[:1500], "entries": [], "probes": {}}
+        try:
+            prev = json.loads((out / "manifest.json").read_text())
+            prev.update(man)
+            (out / "manifest.json").write_text(json.dumps(prev, indent=2, default=str) + "\n")
+        except Exception:
+            (out / "manifest.json").write_text(json.dumps(man, indent=2) + "\n")
+        raise SystemExit(1) from e
+
+
+def _main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="downloads")
     ap.add_argument("--skip-competition-data", action="store_true")
@@ -255,7 +273,7 @@ def main() -> None:
     tok = resolve_token()
     install_token_file(tok)
     a = api()
-    user = whoami(a)
+    user = whoami(a) or "unknown"
     print(f"authenticated as {user}")
 
     manifest: dict = {
@@ -289,7 +307,9 @@ def main() -> None:
         manifest["probes"]["competition_data_download"] = dl
 
     # --- top-10 code entries ------------------------------------------------
-    kernels = a.kernels_list(competition=COMPETITION, sort_by="scoreDescending", page_size=20) or []
+    from kaggle_common import retry as _retry
+    kernels = _retry(lambda: a.kernels_list(competition=COMPETITION, sort_by="scoreDescending", page_size=20),
+                     attempts=5, label="kernels_list") or []
     kernels = [k for k in kernels if k is not None]
     manifest["probes"]["kernels_listed"] = [
         {"ref": f"{k.author}/{k.slug}", "title": k.title, "version": k.current_version_number}

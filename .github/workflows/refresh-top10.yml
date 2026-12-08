@@ -31,6 +31,7 @@ jobs:
       - name: Resolve Kaggle token
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
           INPUT_TOKEN: ${{ inputs.kaggle_token }}
         run: |
           set +x
@@ -44,14 +45,26 @@ jobs:
           else
             echo "::warning::No Kaggle token available (secret KAGGLE_API_TOKEN / input kaggle_token)"
           fi
+          if [ -n "${SECRET_USER:-}" ]; then
+            echo "KAGGLE_USERNAME=$SECRET_USER" >> "$GITHUB_ENV"
+            echo "username secret present (len ${#SECRET_USER})"
+          else
+            echo "username secret not set"
+          fi
       - name: Download entries
         run: python scripts/download_refresh.py --out downloads
       - name: Open pull request
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          TITLE="$(python scripts/pr_title.py --kind download)"
+          set -uo pipefail
+          mkdir -p downloads
+          TITLE="$(python scripts/pr_title.py --kind download || echo 'downloads: refresh failed')"
+          if [ ! -f downloads/manifest.json ]; then
+            echo "no manifest; recording failure marker"
+            echo "download failed at $(date -u +%FT%TZ) - see run logs" > downloads/FAILURE.txt
+          fi
           BR="refresh/top10-$(date -u +%Y%m%d-%H%M%S)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -58,80 +58,201 @@ def api():
     return a
 
 
-def whoami(a) -> str:
-    """Best-effort authenticated Kaggle username."""
-    # 1) author of one of my kernels
+# ------------------------------------------------------------------ resilience
+
+def is_transient(e: BaseException) -> bool:
+    text = f"{type(e).__name__}: {e}".lower()
+    return any(
+        t in text
+        for t in (
+            "429",
+            "too many requests",
+            "rate limit",
+            "502",
+            "503",
+            "504",
+            "remotedisconnected",
+            "connection reset",
+            "temporarily unavailable",
+            "timeout",
+            "timed out",
+        )
+    )
+
+
+def retry(fn, attempts: int = 6, base: int = 20, cap: int = 240, label: str = ""):
+    """Run fn() retrying with capped exponential backoff on transient errors
+    (Kaggle rate-limits this shared token heavily under concurrent runs)."""
+    import random
+    import time
+
+    last = None
+    for i in range(attempts):
+        try:
+            return fn()
+        except SystemExit:
+            raise
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if not is_transient(e) or i == attempts - 1:
+                raise
+            delay = min(cap, base * (2 ** i)) + random.randint(0, 10)
+            print(f"transient error ({type(e).__name__}: {str(e)[:160]}); "
+                  f"backoff {delay}s ({i + 1}/{attempts}){(' ' + label) if label else ''}",
+                  flush=True)
+            time.sleep(delay)
+    raise last  # pragma: no cover
+
+
+INTEL_ME = pathlib.Path("intel/me.json")
+
+
+def cache_username(user: str) -> None:
+    if not user:
+        return
     try:
-        ks = a.kernels_list(mine=True, page_size=5) or []
-        for k in ks:
+        INTEL_ME.parent.mkdir(parents=True, exist_ok=True)
+        INTEL_ME.write_text(json.dumps({
+            "username": user,
+            "source": "runtime",
+            "fetched_at": now_iso(),
+        }, indent=2) + "\n")
+    except Exception:
+        pass
+
+
+def username_from_ref(ref: str) -> str | None:
+    if ref and "/" in ref:
+        owner = ref.split("/", 1)[0].strip()
+        return owner or None
+    return None
+
+
+def kernel_owner_from_meta(src_dir: str | pathlib.Path = NOTEBOOK_DIR) -> str | None:
+    try:
+        meta = json.loads((pathlib.Path(src_dir) / "kernel-metadata.json").read_text())
+        kid = str(meta.get("id", ""))
+        if "/" in kid:
+            return kid.split("/", 1)[0]
+    except Exception:
+        pass
+    return None
+
+
+def whoami(a=None) -> str | None:
+    """Best-effort authenticated Kaggle username. NEVER exits.
+
+    Order: env KAGGLE_USERNAME -> intel/me.json -> my kernels -> my submissions
+    -> raw API probes (with backoff). Returns None when undetermined.
+    """
+    env_user = (os.environ.get("KAGGLE_USERNAME") or "").strip()
+    if env_user:
+        cache_username(env_user)
+        return env_user
+    try:
+        if INTEL_ME.exists():
+            cached = json.loads(INTEL_ME.read_text()).get("username")
+            if cached:
+                return str(cached)
+    except Exception:
+        pass
+    if a is None:
+        try:
+            a = api()
+        except Exception:
+            return None
+    # author of one of my kernels
+    try:
+        ks = retry(lambda: a.kernels_list(mine=True, page_size=5), attempts=4, label="kernels_list")
+        for k in ks or []:
             if k is not None and getattr(k, "author", None):
+                cache_username(k.author)
                 return k.author
     except Exception:
         pass
-    # 2) submitted_by on an existing competition submission
+    # submitted_by on an existing competition submission
     try:
-        subs = a.competition_submissions(COMPETITION, page_size=1) or []
-        for s in subs:
+        subs = retry(lambda: a.competition_submissions(COMPETITION, page_size=1), attempts=3, label="submissions")
+        for s in subs or []:
             if s is not None and getattr(s, "submitted_by", None):
+                cache_username(s.submitted_by)
                 return s.submitted_by
     except Exception:
         pass
-    # 3) raw endpoints
+    # raw endpoints (best effort)
     tok = resolve_token(required=False)
     if tok:
         import requests
 
         candidates = [
-            ("GET", "/api/i/users.UserService/GetCurrentUser", None),
-            ("GET", "/api/i/users.UserService/GetMyProfile", None),
-            ("GET", "/api/v1/users/me", None),
-            ("GET", "/api/v1/kernels/list?mine=true&page=1&pageSize=1", None),
+            "/api/v1/users/account",
+            "/api/v1/users/me",
+            "/api/i/users.UserService/GetCurrentUser",
+            "/api/v1/kernels/list?mine=true&page=1&page_size=1",
         ]
-        for method, path, body in candidates:
-            try:
-                r = requests.request(
-                    method,
-                    "https://www.kaggle.com" + path,
-                    headers={"Authorization": f"Bearer {tok}"},
-                    json=body,
-                    timeout=30,
-                )
-                if not r.ok:
-                    continue
-                data = r.json()
-                if isinstance(data, dict):
-                    for key in ("userName", "username", "user_name", "slug"):
-                        if data.get(key):
-                            return str(data[key])
-                    for nest in ("user", "currentUser", "profile"):
-                        u = data.get(nest)
-                        if isinstance(u, dict):
-                            for key in ("userName", "username", "slug"):
-                                if u.get(key):
-                                    return str(u[key])
-                if isinstance(data, list) and data and isinstance(data[0], dict):
-                    for key in ("author", "userName", "username"):
-                        if data[0].get(key):
-                            return str(data[0][key])
-            except Exception:
-                continue
-    sys.exit("ERROR: could not determine the authenticated Kaggle username")
+        for path in candidates:
+            for attempt in range(3):
+                try:
+                    r = requests.get(
+                        "https://www.kaggle.com" + path,
+                        headers={"Authorization": f"Bearer {tok}"},
+                        timeout=30,
+                    )
+                    if r.status_code == 429 and attempt < 2:
+                        import time as _t
+
+                        _t.sleep(20 * (attempt + 1))
+                        continue
+                    if not r.ok:
+                        break
+                    data = r.json()
+                    found = None
+                    if isinstance(data, dict):
+                        for key in ("userName", "username", "user_name"):
+                            if data.get(key):
+                                found = str(data[key])
+                                break
+                        if not found:
+                            for nest in ("user", "currentUser", "profile", "account"):
+                                u = data.get(nest)
+                                if isinstance(u, dict):
+                                    for key in ("userName", "username", "user_name"):
+                                        if u.get(key):
+                                            found = str(u[key])
+                                            break
+                    if isinstance(data, list) and data and isinstance(data[0], dict):
+                        for key in ("author", "userName", "username"):
+                            if data[0].get(key):
+                                found = str(data[0][key])
+                                break
+                    if found:
+                        cache_username(found)
+                        return found
+                    break
+                except Exception:
+                    break
+    return None
 
 
-def kernel_dir_with_owner(src_dir: str | pathlib.Path, owner: str) -> pathlib.Path:
-    """Copy a kernel folder to a temp location with the metadata id owned by `owner`."""
+def kernel_dir_with_owner(src_dir: str | pathlib.Path, owner: str | None) -> pathlib.Path:
+    """Copy a kernel folder to a temp location with the metadata id owned by `owner`.
+
+    When owner is None the metadata id is left untouched (the server resolves
+    the real owner from the API token; response.ref reveals it).
+    """
     src = pathlib.Path(src_dir)
     dst = pathlib.Path("/tmp/kernel-push")
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
-    meta_p = dst / "kernel-metadata.json"
-    meta = json.loads(meta_p.read_text())
-    kid = str(meta.get("id", ""))
-    slug = kid.split("/", 1)[1] if "/" in kid else kid
-    meta["id"] = f"{owner}/{slug}"
-    meta.setdefault("title", slug)
-    meta_p.write_text(json.dumps(meta, indent=2))
+    if owner:
+        meta_p = dst / "kernel-metadata.json"
+        meta = json.loads(meta_p.read_text())
+        kid = str(meta.get("id", ""))
+        slug = kid.split("/", 1)[1] if "/" in kid else kid
+        meta["id"] = f"{owner}/{slug}"
+        meta.setdefault("title", slug)
+        meta_p.write_text(json.dumps(meta, indent=2))
     return dst
 
 
