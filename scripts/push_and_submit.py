@@ -118,6 +118,8 @@ def main():
     ap.add_argument("--submit", action="store_true")
     ap.add_argument("--no-submit", action="store_true")
     ap.add_argument("--wait-min", type=int, default=45)
+    ap.add_argument("--force-run", action="store_true", help="skip reuse of existing kernel; push a new version WITH run (needed before submit if --no-run version rejected)")
+    ap.add_argument("--allow-no-run-fallback", action="store_true", help="allow --no-run fallback when GPU sessions exhausted")
     args = ap.parse_args()
 
     kdir = Path(args.dir)
@@ -185,7 +187,9 @@ def main():
     rc, out = status_text()
     state = status_state(out)
     result["pre_push_status"] = {"rc": rc, "state": state, "tail": out[-1000:]}
-    pushed = state in ("complete", "queued_or_running")
+    pushed = state in ("complete", "queued_or_running") and not args.force_run
+    if args.force_run:
+        print("force-run: skipping reuse of existing kernel", flush=True)
     no_run_clean = False
     if pushed:
         print(f"kernel already exists (state={state}); reusing, skipping push", flush=True)
@@ -212,7 +216,7 @@ def main():
         if attempt < 3:
             time.sleep(wait)
 
-    if not pushed:
+    if not pushed and args.allow_no_run_fallback:
         print("falling back to push --no-run (save version without GPU session)", flush=True)
         rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir), "--no-run"], timeout=600)
         result["push_attempts"].append({"attempt": "no-run", "rc": rc, "tail": out[-800:]})
@@ -254,6 +258,11 @@ def main():
         return
 
     if args.submit and not args.no_submit:
+        rc, out = run(["kaggle", "competitions", "submissions", COMPETITION], timeout=180)
+        result["pre_submit_submissions"] = {"rc": rc, "tail": out[-2500:]}
+        rc, out = status_text()
+        result["pre_submit_status"] = {"rc": rc, "state": status_state(out), "tail": out[-1000:]}
+        save()
         version = find_version(ref, args.slug)
         result["version"] = version
         sok, sout = submit(ref, version, args.message)
