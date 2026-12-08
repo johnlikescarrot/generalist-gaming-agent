@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 from datetime import datetime, timezone
 import shutil
 import subprocess
@@ -135,7 +136,7 @@ def main() -> int:
             res = sh(f"python scripts/build_notebook.py{' --entry ' + entry if entry else ''}", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
             lines.append("## build\n" + res.stdout + res.stderr)
             if op == "submit" and res.returncode == 0:
-                extra = " ".join(job.get("submit_args") or [])
+                extra = " ".join(shlex.quote(str(a)) for a in (job.get("submit_args") or []))
                 if job.get("entry"):
                     os.environ["GGA_ENTRY"] = job["entry"]
                 if job.get("patch"):
