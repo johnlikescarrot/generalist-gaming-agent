@@ -1,6 +1,7 @@
-# Generated downloads and build artifacts stay out of Git.
+# Competition-derived material and generated build outputs stay out of Git.
 collection/
 top10/
+artifacts/
 out/
 entries/
 reports/
