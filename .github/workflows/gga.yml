@@ -1,0 +1,121 @@
+name: gga
+
+# All Kaggle/HF work happens inside GitHub Actions: the dev sandbox has no route
+# to kaggle.com or huggingface.co. Two entry points:
+#   * push a request file to jobs/pending/*.json  (works on any branch)
+#   * workflow_dispatch (only works once this file is on the default branch)
+# Results are published two ways: workflow artifacts and a commit back onto the
+# run's branch (out/, jobs/results/) so the agent can read them with `git pull`.
+
+on:
+  push:
+    paths:
+      - "jobs/pending/**.json"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe | collect | analyze | push | submit | doctor"
+        required: true
+        default: probe
+      args:
+        description: "extra args (space separated, e.g. --top-n 10)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      # non-secret token supplied by the repo owner; secret wins if present
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+      GH_PAT: ${{ secrets.GH_PAT }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - name: Pick up request
+        id: req
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            echo "MODE=${{ inputs.mode }}" >> "$GITHUB_ENV"
+            echo "ARGS=${{ inputs.args }}" >> "$GITHUB_ENV"
+            echo "REQ_ID=dispatch-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
+            echo "REQ_FILE=" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          f=$(git show --name-only --pretty=format: "${GITHUB_SHA}" -- 'jobs/pending' | grep -E '^jobs/pending/.*\.json$' | tail -1)
+          if [ -z "${f:-}" ]; then echo "no request file in push"; echo "REQ_ID=" >> "$GITHUB_ENV"; exit 0; fi
+          echo "request: $f"
+          python - "$f" <<'PY' >> "$GITHUB_ENV"
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          print("MODE="+str(d.get("mode","probe")))
+          print("ARGS="+str(d.get("args","")))
+          print("REQ_ID="+str(d.get("id",sys.argv[1].split("/")[-1].replace(".json",""))))
+          print("REQ_FILE="+sys.argv[1])
+          PY
+
+      - uses: actions/checkout@v4
+        if: env.REQ_ID != '' || github.event_name == 'workflow_dispatch'
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        if: env.REQ_ID != '' || github.event_name == 'workflow_dispatch'
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        if: env.REQ_ID != '' || github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install -q kaggle==2.2.5 six requests nbformat huggingface_hub
+
+      - name: Run job
+        if: env.REQ_ID != '' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          python -c "import os;print('kaggle token present:',bool(os.environ.get('KAGGLE_API_TOKEN')))"
+          python scripts/gga_job.py --mode "$MODE" --args "$ARGS" || echo "JOB_FAILED=1" >> "$GITHUB_ENV"
+
+      - name: Upload artifacts
+        if: always() && (env.REQ_ID != '' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-${{ env.MODE }}-${{ github.run_id }}
+          path: |
+            out/
+            entries/
+            notebooks/
+            reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publish results back to branch
+        if: always() && (env.REQ_ID != '' || github.event_name == 'workflow_dispatch')
+        run: |
+          set -euo pipefail
+          git config user.name "gga-bot"
+          git config user.email "gga-bot@users.noreply.github.com"
+          mkdir -p jobs/results
+          printf '{"id":"%s","mode":"%s","args":"%s","run_id":"%s","status":"%s"}\n' \
+            "$REQ_ID" "$MODE" "$ARGS" "$GITHUB_RUN_ID" "${JOB_FAILED:-ok}" > "jobs/results/${REQ_ID}.json"
+          git add -f out entries notebooks reports 2>/dev/null || true
+          git add -A jobs 2>/dev/null || true
+          if [ -n "${REQ_FILE:-}" ] && [ -f "$REQ_FILE" ]; then git rm -q -f "$REQ_FILE"; fi
+          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
+          git commit -q -m "chore(gga): $MODE results [$REQ_ID]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" || true
+            if git push -q origin "HEAD:${GITHUB_REF_NAME}"; then echo "pushed"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::could not push results (workflow token may be read-only); see artifacts"
