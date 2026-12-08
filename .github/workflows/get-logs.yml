@@ -1,0 +1,63 @@
+name: Get run logs
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "GitHub Actions run id whose logs should be fetched"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: get-logs
+  cancel-in-progress: false
+
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download run logs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -uo pipefail
+          mkdir -p logs
+          gh run view "$RUN_ID" --repo "${{ github.repository }}" --log > "logs/run_${RUN_ID}.log" 2>&1 || true
+          gh run view "$RUN_ID" --repo "${{ github.repository }}" --log-failed > "logs/run_${RUN_ID}_failed.log" 2>&1 || true
+          gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}" > "logs/run_${RUN_ID}_meta.json" 2>&1 || true
+          gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/jobs" > "logs/run_${RUN_ID}_jobs.json" 2>&1 || true
+          echo "--- log sizes ---"
+          wc -c logs/run_${RUN_ID}*
+          echo "--- failed tail ---"
+          tail -c 4000 "logs/run_${RUN_ID}_failed.log" || true
+          echo "--- full tail ---"
+          tail -c 4000 "logs/run_${RUN_ID}.log" || true
+
+      - name: Commit and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A logs
+          if git diff --cached --quiet; then
+            echo "No log files to commit."
+            exit 0
+          fi
+          BR="logs/run-${{ inputs.run_id }}-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BR"
+          git commit -m "logs: run ${{ inputs.run_id }}"
+          git push origin "$BR"
+          PR_URL="$(gh pr create --base main --head "$BR" --title "logs: run ${{ inputs.run_id }}" --body "Downloaded Actions logs for run ${{ inputs.run_id }} (diagnostics).")"
+          PR_NUM="${PR_URL##*/}"
+          echo "Opened PR ${PR_NUM}"
+          gh pr merge "$PR_NUM" --merge
