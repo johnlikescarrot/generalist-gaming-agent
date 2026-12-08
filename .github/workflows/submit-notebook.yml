@@ -1,0 +1,88 @@
+name: Submit solution notebook
+
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_api_token:
+        description: "Kaggle API token (KGAT_...). Leave empty if the repository secret is set."
+        required: false
+        default: ""
+      force:
+        description: "Force a submission even if the notebook is unchanged"
+        required: false
+        default: "false"
+  schedule:
+    - cron: '47 */6 * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: submit-solution
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      FORCE_SUBMIT: ${{ inputs.force || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Kaggle CLI
+        run: pip install --quiet kaggle six
+
+      - name: Push and submit solution kernel
+        id: submit
+        run: python scripts/submit_solution.py
+
+      - name: Open and merge score PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ ! -f scores/last_result.json ]; then
+            echo "No submission result recorded; skipping PR."
+            exit 0
+          fi
+          # Only open a PR when the recorded score/version actually changed
+          if [ -f scores/.last_pr_version ]; then
+            prev="$(cat scores/.last_pr_version)"
+            cur="$(python -c "import json;print(json.load(open('scores/last_result.json'))['version'])")"
+            prevscore="$(cat scores/.last_pr_score 2>/dev/null || echo none)"
+            curscore="$(python -c "import json;print(json.load(open('scores/last_result.json'))['score'])")"
+            if [ "$prev" = "$cur" ] && [ "$prevscore" = "$curscore" ]; then
+              echo "No score/version change since last PR; skipping."
+              exit 0
+            fi
+          fi
+          SCORE="$(python -c "import json;print(json.load(open('scores/last_result.json'))['score'])")"
+          VERSION="$(python -c "import json;print(json.load(open('scores/last_result.json'))['version'])")"
+          printf '%s' "$VERSION" > scores/.last_pr_version
+          printf '%s' "$SCORE" > scores/.last_pr_score
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scores solution/kernel-metadata.json
+          if git diff --cached --quiet; then
+            echo "No score changes to commit."
+            exit 0
+          fi
+          SAFE_SCORE="$(echo "$SCORE" | tr -cd '0-9a-zA-Z._-')"
+          BR="score/solution-v${VERSION}-${SAFE_SCORE}-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BR"
+          git commit -m "score: ${SCORE} (solution v${VERSION})"
+          git push origin "$BR"
+          gh label create "scores" --color 5319E7 --description "Submission score records" || true
+          gh label create "score:${SAFE_SCORE}" --color FBCA04 --description "Notebook score ${SCORE}" || true
+          PR_URL="$(gh pr create --base main --head "$BR" --title "score: ${SCORE} — solution v${VERSION}" --body "Automated submission record.\n\n- score: **${SCORE}**\n- kernel version: ${VERSION}\n- target: >0.588")"
+          PR_NUM="${PR_URL##*/}"
+          echo "Opened PR ${PR_NUM}"
+          gh pr merge "$PR_NUM" --merge

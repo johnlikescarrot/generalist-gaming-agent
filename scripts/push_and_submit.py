@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Push a Kaggle kernel (notebook) and optionally submit its version to the
+Generalist Gaming Agent competition. Designed to run in GitHub Actions
+(the Arena sandbox cannot reach kaggle.com).
+
+Auth: env KAGGLE_API_TOKEN (KGAT_...) or KAGGLE_USERNAME/KAGGLE_KEY.
+Username resolution: --username > env KAGGLE_USERNAME > API probes > `kernels list --mine`.
+"""
+import argparse, json, os, re, subprocess, sys, time
+from pathlib import Path
+
+COMPETITION = "generalist-gaming-agent"
+API = "https://www.kaggle.com/api/v1"
+TOKEN = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+
+
+def run(cmd, timeout=600):
+    print("+", " ".join(cmd), flush=True)
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    print((p.stdout or "")[-6000:]); print((p.stderr or "")[-3000:], file=sys.stderr)
+    return p.returncode, (p.stdout or "") + (p.stderr or "")
+
+
+def probe_username():
+    import urllib.request
+    probes = [
+        "/users/account", "/user/account", "/account", "/users/me",
+        "/kernels/list?mine=true&page=1&page_size=1",
+    ]
+    for path in probes:
+        try:
+            req = urllib.request.Request(API + path, headers={"Accept": "application/json"})
+            if TOKEN:
+                req.add_header("Authorization", f"Bearer {TOKEN}")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            text = json.dumps(data)
+            m = re.search(r'"(?:userName|username|user_name)"\s*:\s*"([^"]+)"', text)
+            if m:
+                print(f"username from {path}: {m.group(1)}")
+                return m.group(1)
+            m = re.search(r'"ref"\s*:\s*"([^"/]+)/', text)
+            if m:
+                print(f"username from {path} ref: {m.group(1)}")
+                return m.group(1)
+        except Exception as e:
+            print(f"probe {path} failed: {e}", file=sys.stderr)
+    rc, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "5", "-v"], timeout=180)
+    m = re.search(r"\b([\w.-]+)/[\w.-]+", out)
+    if m:
+        return m.group(1)
+    return None
+
+
+def find_version(ref, slug):
+    rc, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "30", "-v"], timeout=180)
+    # CLI csv-ish output: try to locate version info via API list search
+    import urllib.request
+    for params in [f"search={slug}", "mine=true&page=1&page_size=30"]:
+        try:
+            req = urllib.request.Request(API + "/kernels/list?" + params, headers={"Accept": "application/json"})
+            if TOKEN:
+                req.add_header("Authorization", f"Bearer {TOKEN}")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            items = data if isinstance(data, list) else data.get("kernels", [])
+            for it in items:
+                if (it.get("ref") or "").lower() == ref.lower():
+                    for k in ("currentVersionNumber", "versionNumber", "version", "latestVersion"):
+                        if it.get(k):
+                            return int(it[k])
+        except Exception as e:
+            print(f"version probe {params} failed: {e}", file=sys.stderr)
+    m = re.search(r"version\s*[:#]?\s*(\d+)", out, re.I)
+    return int(m.group(1)) if m else 1
+
+
+def wait_complete(ref, timeout_min):
+    deadline = time.time() + timeout_min * 60
+    while time.time() < deadline:
+        rc, out = run(["kaggle", "kernels", "status", ref], timeout=120)
+        low = out.lower()
+        if "complete" in low and "incomplete" not in low:
+            return True, out
+        if any(w in low for w in ["error", "failed", "cancelled"]):
+            return False, out
+        print("... kernel not complete yet, waiting 60s")
+        time.sleep(60)
+    return False, "timeout waiting for kernel completion"
+
+
+def submit(ref, version, message):
+    forms = [
+        ["kaggle", "competitions", "submit", COMPETITION, "-k", ref, "-v", str(version), "-f", "submission.parquet", "-m", message],
+        ["kaggle", "competitions", "submit", "-c", COMPETITION, "-k", ref, "-v", str(version), "-f", "submission.parquet", "-m", message],
+    ]
+    run(["kaggle", "competitions", "submit", "--help"], timeout=60)
+    last = ""
+    for cmd in forms:
+        rc, out = run(cmd, timeout=300)
+        last = out
+        if rc == 0 and "error" not in out.lower()[:2000]:
+            return True, out
+        print(f"submit form failed rc={rc}: {cmd[:4]}...", file=sys.stderr)
+    return False, last
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", required=True, help="dir containing the .ipynb (+ optional kernel-metadata.json template)")
+    ap.add_argument("--title", required=True)
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--username", default="")
+    ap.add_argument("--message", default="GGA improved agent")
+    ap.add_argument("--metadata-from", default="", help="kernel-metadata.json from a top-10 download to copy sources from")
+    ap.add_argument("--submit", action="store_true")
+    ap.add_argument("--no-submit", action="store_true")
+    ap.add_argument("--wait-min", type=int, default=45)
+    args = ap.parse_args()
+
+    kdir = Path(args.dir)
+    ipynbs = sorted(kdir.glob("*.ipynb"))
+    if not ipynbs:
+        raise SystemExit(f"No .ipynb in {kdir}")
+    code_file = ipynbs[0].name
+
+    username = args.username or os.environ.get("KAGGLE_USERNAME", "").strip() or probe_username()
+    if not username:
+        raise SystemExit("Could not determine Kaggle username. Pass --username or set KAGGLE_USERNAME.")
+
+    meta = {
+        "id": f"{username}/{args.slug}", "title": args.title, "code_file": code_file,
+        "language": "python", "kernel_type": "notebook", "is_private": False,
+        "enable_gpu": True, "enable_internet": False,
+        "machine_shape": "NvidiaRtxPro6000",
+        "dataset_sources": [], "competition_sources": [COMPETITION],
+        "kernel_sources": [], "model_sources": [],
+    }
+    tmpl = kdir / "kernel-metadata.json"
+    if args.metadata_from:
+        src = json.loads(Path(args.metadata_from).read_text())
+        for k in ("dataset_sources", "model_sources", "kernel_sources", "docker_image", "machine_shape", "enable_tpu"):
+            if src.get(k):
+                meta[k] = src[k]
+    elif tmpl.exists():
+        old = json.loads(tmpl.read_text())
+        for k in ("dataset_sources", "model_sources", "kernel_sources"):
+            if old.get(k):
+                meta[k] = old[k]
+    else:
+        # Defaults from the public 0.429 stack (ozertuu/gga-agent-0-429); overridden by --metadata-from when downloaded.
+        meta["dataset_sources"] = ["dfranzen/pennyroyal-v253"]
+        meta["model_sources"] = [
+            "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+            "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
+        ]
+        meta["kernel_sources"] = ["ozertuu/gga-sglang-cache-builder"]
+    (kdir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
+    print("kernel-metadata.json:\n", json.dumps(meta, indent=2))
+
+    rc, out = run(["kaggle", "kernels", "push", "-p", str(kdir)], timeout=600)
+    ref = meta["id"]
+    result = {"ref": ref, "push_output_tail": out[-3000:], "metadata": meta}
+    if rc != 0:
+        (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
+        raise SystemExit(f"kaggle kernels push failed rc={rc}")
+
+    ok, status_out = wait_complete(ref, args.wait_min)
+    result["kernel_complete"] = ok
+    result["status_tail"] = status_out[-2000:]
+    if not ok:
+        (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
+        raise SystemExit("Kernel did not complete successfully; not submitting. See status tail in result json.")
+
+    if args.submit and not args.no_submit:
+        version = find_version(ref, args.slug)
+        result["version"] = version
+        sok, sout = submit(ref, version, args.message)
+        result["submitted"] = sok
+        result["submit_output_tail"] = sout[-3000:]
+        print(f"SUBMITTED={sok} ref={ref} version={version}")
+    (kdir / "push_submit_result.json").write_text(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=2)[:6000])
+
+
+if __name__ == "__main__":
+    main()

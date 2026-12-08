@@ -1,53 +1,40 @@
-# generalist-gaming-agent
+# Generalist Gaming Agent research
 
-Arena's working repo for the Kaggle competition
-[**Generalist Gaming Agent**](https://www.kaggle.com/competitions/generalist-gaming-agent)
-(build one offline agent that plays 32 real-time browser games).
+Research, tooling and the live submission pipeline for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08; the leaderboard's private **#1 sits at 0.588**, which is the target to beat (**> 0.588**). No score above 0.588 is claimed yet.
 
-**Goal: public leaderboard score > 0.588** (top public entry at setup: 0.429).
+The repository includes an experimental exploration-first policy in `notebook/agent.py` and generated submission notebook `notebook/gga_agent.ipynb`, candidate notebooks under `submissions/` (v1 top-10 synthesis, v2 0.429 baseline + guards), and a cells-based notebook pipeline under `notebook_cells/` (built by `scripts/build_cells_notebook.py` into `notebook/notebook.ipynb`, pushed by `submit.yml`). Run CI before use; local tests cannot reproduce the official hidden-game score.
 
-## Architecture
-
-All Kaggle access runs inside **GitHub Actions** (the sandbox cannot reach
-kaggle.com). Workflows open PRs; every PR is merged and organized by the score
-of the notebook it delivered (see `registry.md`).
+## Score-driven GitHub Actions (this branch)
 
 | workflow | trigger | what it does |
 |---|---|---|
-| `download-top10.yml` | weekly + manual | Downloads **all top-10 code entries** (source, outputs, logs) + the 2 official starters + competition harness source → PR under `downloads/` |
-| `submit.yml` | every 2h + manual | Collects scores of pending submissions, then pushes `notebook/` to Kaggle, waits for the run, **submits it**, records the score → PR under `scores/` (title = score) |
-| `dev-run.yml` | manual | Push + run the kernel for debugging (no submission), archives logs → PR under `devlogs/` |
-| `probe.yml` | manual | Input-visibility diagnostic (fake value only) |
+| `submit.yml` | every 2h + manual | Collects scores for **all** pending submissions (any session's), then — when quota allows and nothing is pending — builds `notebook/` from cells, pushes the kernel, waits for the run, submits it, and opens a PR **titled with the resulting score** (`scores/`, `registry.md`) |
+| `refresh-top10.yml` | weekly + manual | Re-pulls the top-10 code entries (source/outputs/logs) **plus the two official starter notebooks** and harness source; PR under `downloads/` |
+| `dev-run.yml` | manual | Push + run the kernel for debugging **without** consuming a submission; archives logs under `devlogs/` via PR |
+| `probe.yml` | manual | workflow_dispatch input-visibility diagnostic (fake value only) |
 
-### Kaggle token
+PRs are merged automatically per operator instruction and organized by the score of the notebook they delivered (see `registry.md`; `SUBMISSIONS.md` keeps the cross-session ledger).
 
-The token is provided to workflows in this order:
+## GitHub Actions (collection & research, from main)
 
-1. repo secret `KAGGLE_API_TOKEN` (preferred, if the GitHub connection allows managing secrets)
-2. `kaggle_token` workflow-dispatch input (passed at trigger time, registered with `::add-mask::` so it never appears in logs)
+- **Collect top GGA entries with declared inputs** (`collect-kaggle-top-entries.yml`) is the manual full-input collection path. It requests the ten score-descending entries, pulls their source and metadata, latest outputs and execution logs, and direct competition, dataset, model, and kernel references declared by each entry. It creates a static inventory without executing downloaded notebooks and uploads the bundle as a 30-day Actions artifact.
+- **Collect top Kaggle code entries** (`collect-entries.yml`), **Kaggle top-entry research** (`kaggle-top-entry-research.yml`), **Archive top 10 GGA notebooks** (`archive-top10.yml`), and **Download top-10 Kaggle notebooks** (`download-top10.yml`) are other manually triggered collection variants. They archive source/metadata and available outputs/logs; some limit or summarize large output files. They do not mirror every attached input dataset or model weight.
+- **Complete top-10 Kaggle source bundle** (`complete-top10.yml`) performs paced, resumable source-only pulls for entries that previously hit Kaggle HTTP 429. The tracked `top10/` bundle is the consolidated public corpus; `top10/COMPLETENESS.md` and `top10/COMPLETENESS.json` record notebook, metadata, output, and log coverage (**10/10 complete as of 2026-12-08**).
+- **GGA job runner** (`gga.yml`) and **Publish and submit notebook** (`publish-submit.yml`) provide manually dispatched Kaggle operations. Submitting is an explicit mode; results are uploaded as artifacts and recorded under `submissions/`.
+- **Submit GGA candidate through Kaggle** (`submit-candidate.yml`) pushes, submits, polls, or runs a read-only doctor for candidates in `research/candidates.json`. **Continuous Kaggle candidate dispatch** (`continuous-dispatch.yml`) dispatches the next candidate or score poll to the active Arena branch every two hours.
+- **Push Kaggle notebook and optionally submit** (`push-submit.yml`) is an additional manual path.
+- **CI** (`ci.yml`) runs policy tests and validates that the notebook is in sync with the source.
 
-## Repo layout
+The scheduled dispatcher is concurrency-limited and delegates to explicit submit/poll modes; it does not run an unbounded in-process submission loop. Kaggle-hosted execution and reruns are required to evaluate a score (~6h from submit to public score).
 
-```
-notebook/src/cells/   editable notebook cells (.md/.py, ordered by filename)
-notebook/notebook.ipynb   generated by scripts/build_notebook.py (what gets pushed)
-scripts/              kaggle_common, download_top10, submit_notebook, dev_run, build_notebook
-downloads/            top-10 entries, starters, harness source, API dumps (via PR)
-scores/               submissions.csv, state.json, PR title/body (via PR)
-devlogs/              kernel run logs (via PR)
-registry.md           all submissions sorted by public score (best first)
-analysis/             notes from reading the top entries
-```
+## Authentication, artifact visibility, and safety
 
-## Submit pipeline
+A Kaggle API token was exposed in a public workflow revision. **Revoke exposed tokens and generate a fresh one.** The token provided in the latest request should also be treated as compromised. Store a fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, dispatch inputs, commits, or logs. The exposed token may remain in public Git history; deleting a workflow line does not make that token safe to reuse.
 
-`submit.yml` → `scripts/submit_notebook.py`:
+Workflows read `secrets.KAGGLE_API_TOKEN` first and accept a masked `kaggle_token` dispatch input only as a fallback; values are registered with `::add-mask::` so they never appear in logs. The Kaggle API rate-limits (HTTP 429) under concurrent load — all scripts retry with backoff and keep call counts low.
 
-1. collect: upsert every submission into `scores/submissions.csv`
-2. skip if a submission is still pending (~6h to score) or today's quota is gone
-3. build notebook from cells → push kernel (runs it) → wait for run completion
-4. `CreateCodeSubmission(kernel version)` → poll briefly for instant errors
-5. write `scores/state.json` + PR title (`score 0.XXXX — submission #ref`)
+This repository is public. Its GitHub Actions artifacts may be accessible to repository readers. Before running a collection workflow, confirm Kaggle's competition and each data/model source's license and access terms permit storing the downloaded inputs and outputs in an artifact here. The workflows keep bulk model weights out of Git, but artifacts are still hosted by GitHub.
 
-The best-performing notebook always lives in `notebook/` on `main`; PRs that
-carry a better score get merged and become the new canonical notebook.
+The current Kaggle CLI provides score-descending ordering but does not expose numeric scores in its kernel-list response. The collector records server order and best-effort score/version metadata scraped from each public code page; failed lookups remain unknown rather than being inferred. The browser URL's `excludeNonAccessedDatasources=true` filter has no equivalent CLI option; inaccessible dependencies are reported in the collection manifest. Standard Kaggle API/CLI endpoints also cannot guarantee a complete copy of every historical run log or access-restricted source.
+
+See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), and [the submission ledger](SUBMISSIONS.md).

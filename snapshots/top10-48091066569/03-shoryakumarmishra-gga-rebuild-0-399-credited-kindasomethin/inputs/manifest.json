@@ -1,0 +1,8 @@
+{
+  "competition_sources": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": [],
+  "note": "Source manifests are saved verbatim. Large attached model weights are referenced, not duplicated, because they are shared Kaggle inputs rather than notebook output.",
+  "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin"
+}

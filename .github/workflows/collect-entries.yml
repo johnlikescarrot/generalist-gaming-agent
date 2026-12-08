@@ -1,0 +1,46 @@
+name: Collect top Kaggle code entries
+
+on:
+  workflow_dispatch:
+    inputs:
+      top_n:
+        description: "How many top-scoring entries to download (1–10)"
+        required: true
+        default: "10"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-entries-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GGA_TOP_N: ${{ inputs.top_n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check "kaggle==2.2.5" six requests
+      - name: Download top entries
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::Add a fresh KAGGLE_API_TOKEN repository Actions secret"; exit 1; fi
+          python scripts/collect_entries.py
+      - name: Upload collected bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: top-kaggle-entries-${{ github.run_id }}
+          path: collection/
+          if-no-files-found: warn
+          retention-days: 7

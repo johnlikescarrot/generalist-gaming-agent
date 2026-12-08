@@ -1,0 +1,14 @@
+{
+  "candidate": "v2",
+  "baseline_ref": "ozertuu/gga-agent-0-429",
+  "baseline_public_score": 0.429,
+  "baseline_sha256": "db9f3f0561d5f506b87dc6c257cc3241f180c9913b980fa34e1f8606a985671d",
+  "baseline_path": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/artifacts/top10-notebooks/01_0.429_ozertuu_gga-agent-0-429/gga-agent-0-429.ipynb",
+  "modifications": [
+    "attribution and provenance markdown",
+    "deterministic subprocess environment",
+    "exception and invalid-tool action guard"
+  ],
+  "policy_changed": false,
+  "raw_artifact_committed": false
+}

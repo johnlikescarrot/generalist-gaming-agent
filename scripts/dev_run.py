@@ -39,7 +39,7 @@ def main() -> None:
     kernel_ref = f"{user}/{slug}"
 
     # rebuild notebook from cells so the pushed source matches the repo
-    from build_notebook import build as build_nb
+    from build_cells_notebook import build as build_nb
 
     build_nb()
 

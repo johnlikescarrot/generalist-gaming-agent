@@ -1,0 +1,92 @@
+name: Push kernel and submit (v1 synthesis, token input + commit-back)
+
+on:
+  workflow_dispatch:
+    inputs:
+      kaggle_api_token:
+        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
+        required: false
+        default: ""
+        type: string
+      kernel_dir:
+        description: "Directory in repo containing the .ipynb to push"
+        required: true
+        default: "submissions/v1"
+        type: string
+      slug:
+        description: "Kernel slug (url part after username/)"
+        required: true
+        default: "gga-improved-v1"
+        type: string
+      title:
+        description: "Kernel title"
+        required: true
+        default: "GGA Improved Agent v1"
+        type: string
+      username:
+        description: "Kaggle username (leave empty to auto-detect)"
+        required: false
+        default: ""
+        type: string
+      metadata_from:
+        description: "Path to a top-10 kernel-metadata.json to copy data/model/kernel sources from (optional)"
+        required: false
+        default: ""
+        type: string
+      submit:
+        description: "Submit the pushed kernel version to the competition after it completes"
+        required: false
+        default: true
+        type: boolean
+      message:
+        description: "Submission message"
+        required: false
+        default: "GGA improved agent v1: coach+actor+controller synthesis of top-10 public entries"
+        type: string
+      wait_min:
+        description: "Minutes to wait for kernel run to complete"
+        required: false
+        default: "45"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  push-submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: pip install -q 'kaggle==2.2.5' six requests
+      - name: Push kernel (+ submit)
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
+          ARGS="--dir '${{ inputs.kernel_dir }}' --title '${{ inputs.title }}' --slug '${{ inputs.slug }}' --message '${{ inputs.message }}' --wait-min '${{ inputs.wait_min }}'"
+          if [ -n "${{ inputs.username }}" ]; then ARGS="$ARGS --username '${{ inputs.username }}'"; fi
+          if [ -n "${{ inputs.metadata_from }}" ]; then ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"; fi
+          if [ "${{ inputs.submit }}" = "true" ]; then ARGS="$ARGS --submit"; else ARGS="$ARGS --no-submit"; fi
+          eval "python scripts/push_and_submit.py $ARGS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: push-submit-result
+          path: "**/push_submit_result.json"
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Commit result json back to branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f "**/push_submit_result.json" || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Record push/submit result via GH Actions [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}

@@ -1,0 +1,30 @@
+1: [{"stream_name":"stderr","time":5.280881138,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+2: ,{"stream_name":"stderr","time":5.280948071,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+3: ,{"stream_name":"stderr","time":5.944821331,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+4: ,{"stream_name":"stderr","time":5.944996167,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+5: ,{"stream_name":"stderr","time":8.544013059,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+6: ,{"stream_name":"stderr","time":8.625870983,"data":"[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('id' was unexpected)\n"}
+7: ,{"stream_name":"stderr","time":8.625906295,"data":"\n"}
+8: ,{"stream_name":"stderr","time":8.625911002,"data":"Failed validating 'additionalProperties' in markdown_cell:\n"}
+9: ,{"stream_name":"stderr","time":8.625915044,"data":"\n"}
+10: ,{"stream_name":"stderr","time":8.625918637,"data":"On instance['cells'][1]:\n"}
+11: ,{"stream_name":"stderr","time":8.625922043,"data":"{'cell_type': 'markdown',\n"}
+12: ,{"stream_name":"stderr","time":8.625925414,"data":" 'id': 'b1ef67ce',\n"}
+13: ,{"stream_name":"stderr","time":8.625929058,"data":" 'metadata': {'papermill': {'duration': 0.002864,\n"}
+14: ,{"stream_name":"stderr","time":8.625932731,"data":"                            'end_time': '2026-11-27T10:47:11.276955+00:00',\n"}
+15: ,{"stream_name":"stderr","time":8.625936588,"data":"                            'exception': False,\n"}
+16: ,{"stream_name":"stderr","time":8.625940029,"data":"                            'start_time': '2026-11-27T10:47:11.274091+00:00',\n"}
+17: ,{"stream_name":"stderr","time":8.625943739,"data":"                            'status': 'completed'},\n"}
+18: ,{"stream_name":"stderr","time":8.625947185,"data":"              'tags': []},\n"}
+19: ,{"stream_name":"stderr","time":8.625950972,"data":" 'source': '\u003e **v10 Update (0.360 Stack + Fast SM120 Cache):** Incorporates '\n"}
+20: ,{"stream_name":"stderr","time":8.625955422,"data":"           '...'}\n"}
+21: ,{"stream_name":"stderr","time":11.737064603,"data":"[NbConvertApp] Writing 1715375 bytes to __results__.html\n"}
+22: ]
+0: 
+... matching log lines ...
+
+4: ,{"stream_name":"stderr","time":5.944996167,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+6: ,{"stream_name":"stderr","time":8.625870983,"data":"[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('id' was unexpected)\n"}
+8: ,{"stream_name":"stderr","time":8.625911002,"data":"Failed validating 'additionalProperties' in markdown_cell:\n"}
+15: ,{"stream_name":"stderr","time":8.625936588,"data":"                            'exception': False,\n"}
+17: ,{"stream_name":"stderr","time":8.625943739,"data":"                            'status': 'completed'},\n"}

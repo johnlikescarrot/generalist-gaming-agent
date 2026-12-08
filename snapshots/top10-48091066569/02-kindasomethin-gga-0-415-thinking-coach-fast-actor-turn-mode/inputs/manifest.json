@@ -1,0 +1,8 @@
+{
+  "competition_sources": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": [],
+  "note": "Source manifests are saved verbatim. Large attached model weights are referenced, not duplicated, because they are shared Kaggle inputs rather than notebook output.",
+  "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode"
+}

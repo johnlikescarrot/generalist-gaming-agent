@@ -1,0 +1,117 @@
+name: Publish and submit notebook
+
+# Kaggle-side execution is the only path to a score for this account: there is
+# no interactive GPU runner, and only the competition rerun plays all 32 games.
+# `push` uploads a notebook (with the kernel-metadata.json next to it), Kaggle
+# runs it on an RTX Pro 6000; `submit` waits for that version and submits it.
+# Every result is committed to submissions/ so it is visible in git.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'push | submit | status | push-and-submit'
+        required: true
+        default: 'status'
+        type: choice
+        options: [push, submit, status, push-and-submit]
+      notebook:
+        description: 'Notebook to publish (kernel-metadata.json beside it is reused)'
+        required: false
+        default: 'notebook/gga_agent.ipynb'
+        type: string
+      kernel_slug:
+        description: 'Kaggle slug; published as <token owner>/<slug> when kernel_ref is empty'
+        required: false
+        default: 'gga-agent'
+        type: string
+      kernel_ref:
+        description: 'Explicit owner/slug (wins over kernel_slug and KAGGLE_KERNEL_REF)'
+        required: false
+        default: ''
+        type: string
+      kernel_title:
+        description: 'Kaggle notebook title (only used when no metadata file is present)'
+        required: false
+        default: 'GGA agent'
+        type: string
+      message:
+        description: 'Submission description'
+        required: false
+        default: 'gga agent'
+        type: string
+      max_wait_minutes:
+        description: 'Minutes to wait for the Kaggle version to finish'
+        required: false
+        default: '150'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-submit
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 359
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KERNEL_REF: ${{ inputs.kernel_ref || vars.KAGGLE_KERNEL_REF }}
+      KERNEL_SLUG: ${{ inputs.kernel_slug }}
+      KERNEL_TITLE: ${{ inputs.kernel_title }}
+      NOTEBOOK_PATH: ${{ inputs.notebook }}
+      SUBMIT_MESSAGE: ${{ inputs.message }}
+      MAX_WAIT_MINUTES: ${{ inputs.max_wait_minutes }}
+      KAGGLE_PACE_SECONDS: '5'
+      KAGGLE_429_SLEEPS: '60,120,240,300'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check 'kaggle==2.2.5' six python-dateutil requests tqdm psutil
+
+      - name: Validate credential
+        run: |
+          if [ -z "${KAGGLE_API_TOKEN:-}" ]; then
+            echo "::error::Add a KAGGLE_API_TOKEN repository Actions secret"
+            exit 1
+          fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
+
+      - name: Push notebook
+        if: inputs.mode == 'push' || inputs.mode == 'push-and-submit'
+        run: python scripts/kaggle_publish.py push
+
+      - name: Submit the pushed version
+        if: inputs.mode == 'submit' || inputs.mode == 'push-and-submit'
+        run: python scripts/kaggle_publish.py submit
+
+      - name: Record submission status
+        if: always()
+        run: python scripts/kaggle_publish.py status || true
+
+      - name: Commit records
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name  'gga-research-bot'
+          git config user.email 'gga-research-bot@users.noreply.github.com'
+          git add -A submissions 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+          else
+            git commit -m "Publish/submit record (${{ inputs.mode }}, run ${{ github.run_id }})"
+            for i in 1 2 3; do
+              if git push origin HEAD:${{ github.ref_name }}; then break; fi
+              sleep 5
+              git pull --rebase --no-edit origin ${{ github.ref_name }} || true
+            done
+          fi

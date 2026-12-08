@@ -1,0 +1,7 @@
+{
+  "errors": [
+    "source: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel",
+    "output: HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput"
+  ],
+  "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin"
+}

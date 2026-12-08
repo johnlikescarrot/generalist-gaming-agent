@@ -306,7 +306,7 @@ def main() -> None:
     # build notebook from cells (always rebuild so pushed source == repo source)
     try:
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-        from build_notebook import build as build_nb
+        from build_cells_notebook import build as build_nb
 
         build_nb()
     except Exception as e:  # noqa: BLE001
