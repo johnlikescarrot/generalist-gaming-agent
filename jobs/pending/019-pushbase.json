@@ -1,0 +1,1 @@
+{"id":"019-pushbase","mode":"shell","shell_cmd":"python3 scripts/gga_publish.py push submissions/baseline-v1 --title 'GGA base v1' --slug gga-base-v1"}
