@@ -56,14 +56,8 @@ jobs:
         run: |
           set +e
           TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
-          python3 scripts/emit_summary.py "$TASK" >> "reports/stage_${TASK}.log"
-          python3 - <<'EOP' >> "reports/stage_${TASK}.log"
-import pathlib
-log = pathlib.Path("reports/summary.md").read_text() if pathlib.Path("reports/summary.md").exists() else ""
-for t in sorted(pathlib.Path("reports").glob("stage_*.log")):
-    txt = t.read_text(errors="replace")
-    pathlib.Path("reports/summary.md").write_text(log + "\n\n## " + t.name + "\n" + txt[-60000:])
-EOP
+          python3 scripts/emit_summary.py "$TASK"
+          python3 scripts/build_summary.py
           wc -c reports/summary.md
 
       - name: Publish (reports branch)
