@@ -6,5 +6,4 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 entries/**/output/*.mp4
-top10/
 artifacts/top10/
