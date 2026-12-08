@@ -53,6 +53,23 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def repository_path(value: str, label: str) -> Path:
+    """Resolve a workflow path and reject absolute paths or symlink escapes."""
+    candidate = Path(value)
+    if candidate.is_absolute():
+        raise SystemExit(f"{label} must be a repository-relative path")
+    resolved = (ROOT / candidate).resolve()
+    if not resolved.is_relative_to(ROOT):
+        raise SystemExit(f"{label} must stay inside the repository")
+    return resolved
+
+
+def validate_kernel_ref(ref: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", ref):
+        raise SystemExit("KERNEL_REF must use the owner/slug format")
+    return ref
+
+
 def write_credentials() -> None:
     token = os.environ.get("KAGGLE_API_TOKEN", "").strip()
     if not token:
@@ -236,13 +253,15 @@ def cmd_submit() -> int:
             log(f"credential owner: {found}")
     ref = resolve_kernel_ref()
     max_wait = float(os.environ.get("MAX_WAIT_MINUTES", "150"))
+    if not 0 < max_wait <= 300:
+        raise SystemExit("MAX_WAIT_MINUTES must be between 1 and 300")
     message = os.environ.get("SUBMIT_MESSAGE", "gga agent")
     ledger = load_json(LEDGER, {})
     entry = ledger.setdefault(ref, {"pushes": [], "attempts": []})
 
     version = None
     last = load_json(SUB_DIR / "last_push.json", {})
-    if last.get("version"):
+    if last.get("kernel_ref") == ref and last.get("version"):
         version = int(last["version"])
     if version is None:
         version = kernel_version(ref)

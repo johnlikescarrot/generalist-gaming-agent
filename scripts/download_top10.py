@@ -250,6 +250,62 @@ def run(cmd, timeout=600, cwd=None):
             return 124, str(e)
 
 
+MAX_KERNEL_ARCHIVE_FILE_BYTES = 100 * 1024 * 1024
+MAX_KERNEL_ARCHIVE_TOTAL_BYTES = 512 * 1024 * 1024
+
+
+def safe_archive_target(root: Path, name: str) -> Path:
+    """Map a ZIP member name below root and reject POSIX/Windows traversal."""
+    posix_name = PurePosixPath(name)
+    windows_name = PureWindowsPath(name)
+    if (
+        not name
+        or not posix_name.parts
+        or "\\" in name
+        or posix_name.is_absolute()
+        or windows_name.is_absolute()
+        or windows_name.drive
+        or any(part == ".." for part in posix_name.parts)
+    ):
+        raise ValueError(f"Unsafe path in archive: {name!r}")
+    target = (root / Path(*posix_name.parts)).resolve()
+    if not target.is_relative_to(root):
+        raise ValueError(f"Archive member escapes destination: {name!r}")
+    return target
+
+
+def safe_extract_kernel_zip(archive: zipfile.ZipFile, destination: Path) -> None:
+    """Extract a downloaded kernel archive without path traversal or symlinks."""
+    root = destination.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    total_actual = 0
+    for member in archive.infolist():
+        name = member.filename
+        target = safe_archive_target(root, name)
+        mode = member.external_attr >> 16
+        if stat.S_ISLNK(mode):
+            raise ValueError(f"Symlink in Kaggle kernel archive is not allowed: {name!r}")
+        if member.file_size > MAX_KERNEL_ARCHIVE_FILE_BYTES:
+            raise ValueError(f"Kernel archive member exceeds size limit: {name!r}")
+        if member.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+
+        target.parent.mkdir(parents=True, exist_ok=True)
+        file_actual = 0
+        with archive.open(member) as source, target.open("wb") as output:
+            while True:
+                chunk = source.read(1024 * 1024)
+                if not chunk:
+                    break
+                file_actual += len(chunk)
+                total_actual += len(chunk)
+                if file_actual > MAX_KERNEL_ARCHIVE_FILE_BYTES or total_actual > MAX_KERNEL_ARCHIVE_TOTAL_BYTES:
+                    target.unlink(missing_ok=True)
+                    raise ValueError("Kernel archive exceeds decompressed size limit")
+                output.write(chunk)
+
+
 def list_kernels():
     attempts = [
         ("/kernels/list", {"competition": COMPETITION, "sort_by": "scoreDescending", "page": 1, "page_size": 30}),
