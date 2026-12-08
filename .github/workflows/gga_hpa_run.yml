@@ -9,6 +9,7 @@ name: gga-hpa-run
 #    "message": "optional submission description"}
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'requests/**'
