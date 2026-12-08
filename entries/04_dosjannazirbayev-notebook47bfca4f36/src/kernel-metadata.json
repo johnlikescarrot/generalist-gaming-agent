@@ -1,0 +1,53 @@
+{
+ "languageNullable": "python",
+ "kernelTypeNullable": "notebook",
+ "isPrivateNullable": false,
+ "enableGpuNullable": true,
+ "enableTpuNullable": false,
+ "enableInternetNullable": false,
+ "currentVersionNumberNullable": 33,
+ "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+ "machineShapeNullable": "NvidiaRtxPro6000",
+ "id": 149013064,
+ "ref": "dosjannazirbayev/notebook47bfca4f36",
+ "title": "notebook47bfca4f36",
+ "author": "dosjan nazirbayev",
+ "slug": "notebook47bfca4f36",
+ "lastRunTime": "2026-12-05T15:31:31.2775126Z",
+ "language": "python",
+ "hasLanguage": true,
+ "kernelType": "notebook",
+ "hasKernelType": true,
+ "isPrivate": false,
+ "hasIsPrivate": true,
+ "enableGpu": true,
+ "hasEnableGpu": true,
+ "enableTpu": false,
+ "hasEnableTpu": true,
+ "enableInternet": false,
+ "hasEnableInternet": true,
+ "categoryIds": [
+  "gpu"
+ ],
+ "datasetDataSources": [
+  "dfranzen/pennyroyal-v253",
+  "carsonrodrigues/py312-portable"
+ ],
+ "kernelDataSources": [
+  "ozertuu/gga-sglang-cache-builder"
+ ],
+ "competitionDataSources": [
+  "generalist-gaming-agent"
+ ],
+ "modelDataSources": [
+  "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+ ],
+ "totalVotes": 28,
+ "currentVersionNumber": 33,
+ "hasCurrentVersionNumber": true,
+ "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+ "hasDockerImage": true,
+ "machineShape": "NvidiaRtxPro6000",
+ "hasMachineShape": true
+}
