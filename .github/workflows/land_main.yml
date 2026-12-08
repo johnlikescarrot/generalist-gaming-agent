@@ -1,0 +1,45 @@
+name: land-main
+
+# One-shot: copies main_out/* from the active working branch into main so the
+# continuous submission loop (gga_cron.yml) runs from main's push-triggered path,
+# where Actions scheduling is reliable. Idempotent.
+
+on:
+  push:
+    paths:
+      - 'main_out/**'
+
+permissions:
+  contents: write
+
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0091c3d9-generalist-gaming-agent
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: copy into a main worktree
+        run: |
+          set -e
+          git fetch origin main
+          git worktree add /tmp/mainwt origin/main
+          cd /tmp/mainwt
+          mkdir -p scripts .github/workflows state requests reports
+          cp "$GITHUB_WORKSPACE"/main_out/gga_cron.yml .github/workflows/gga_cron.yml
+          cp "$GITHUB_WORKSPACE"/main_out/kaggle_hpa.py scripts/kaggle_hpa.py
+          cp "$GITHUB_WORKSPACE"/main_out/kaggle_env.sh scripts/kaggle_env.sh
+          cp "$GITHUB_WORKSPACE"/main_out/rank_submissions.py scripts/rank_submissions.py
+          cp "$GITHUB_WORKSPACE"/main_out/validate_kernel.py scripts/validate_kernel.py
+          cp -r "$GITHUB_WORKSPACE"/patches patches 2>/dev/null || mkdir -p patches && cp "$GITHUB_WORKSPACE"/patches/*.py patches/ 2>/dev/null || true
+          mkdir -p "entries/01_ozertuu__gga-agent-0-429/source"
+          cp "$GITHUB_WORKSPACE"/entries/01_ozertuu__gga-agent-0-429/source/*.ipynb "entries/01_ozertuu__gga-agent-0-429/source/" 2>/dev/null || true
+          echo v3 > state/best_variant.txt
+          chmod +x scripts/kaggle_env.sh
+          git config user.name "gga-agent-bot"
+          git config user.email "gga-agent-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "feat: continuous submission loop + variant patches (from arena branch)" || echo "nothing to commit"
+          git push origin HEAD:main
