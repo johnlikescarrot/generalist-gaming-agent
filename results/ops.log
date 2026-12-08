@@ -1,5 +1,43 @@
-job={"action": "submit", "ref": "sonnguyen10/gga-v1-429-turnmode", "version": 2, "message": "v1: public 0.429 turn-mode stack (entry #1)", "n": 26, "note": "retry the submit only; kernel v2 is COMPLETE"}
-+ kaggle competitions submit generalist-gaming-agent -v 2 -k sonnguyen10/gga-v1-429-turnmode -f submission.parquet -m v1: public 0.429 turn-mode stack (entry #1)
+job={"action": "status", "n": 27, "note": "verify whether KAGGLE_API_TOKEN is still valid in Actions"}
++ kaggle config view
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+Authentication required to call the Kaggle API.
+
+First, you will need a Kaggle account. You can sign up at
+  https://www.kaggle.com/account/login
+
+Recommended: log in with OAuth via a web-based authorization flow.
+No token to manage; credentials are cached locally for you.
+    kaggle auth login
+
+If you'd rather not use OAuth, generate an API token at
+  https://www.kaggle.com/settings/api  (click "Generate New Token" under "API")
+and supply it to the CLI in one of these ways:
+
+  Option A: Environment variable
+    export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx  # token copied from the settings UI
+
+  Option B: API token file
+    Save the token to ~/.kaggle/access_token
+
++ kaggle kernels list --user  --page-size 100 --sort-by dateRun
 Authentication required to call the Kaggle API.
 
 First, you will need a Kaggle account. You can sign up at
