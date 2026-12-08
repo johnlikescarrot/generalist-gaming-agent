@@ -1,15 +1,41 @@
-rate limited; sleeping 20s
-rate limited; sleeping 40s
-rate limited; sleeping 60s
-rate limited; sleeping 80s
-$ kaggle kernels list --mine --page-size 100 --csv
-429 Client Error: Too Many Requests for url: https://www.kaggle.com/api/v1/kernels/list?competition=&dataset=&parentkernel=&group=PROFILE&kerneltype=all&language=all&outputtype=all&search=&sortby=HOTNESS&user=&page=1&pagesize=100
---- my kernels ---
-429 Client Error: Too Many Requests for url: https://www.kaggle.com/api/v1/kernels/list?competition=&dataset=&parentkernel=&group=PROFILE&kerneltype=all&language=all&outputtype=all&search=&sortby=HOTNESS&user=&page=1&pagesize=100
-rate limited; sleeping 20s
-rate limited; sleeping 40s
 $ kaggle kernels list --mine --page-size 100 --csv
 ref,title,author,lastRunTime,totalVotes
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 16:06:27.987000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
+sonnguyen10/gga-arena-ci-selftest,GGA Arena CI selftest,Sơn Nguyễn,2026-12-08 15:17:36.413000,0
+sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
+--- my kernels ---
+ref,title,author,lastRunTime,totalVotes
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 16:06:27.987000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
+sonnguyen10/gga-arena-ci-selftest,GGA Arena CI selftest,Sơn Nguyễn,2026-12-08 15:17:36.413000,0
+sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
+$ kaggle kernels list --mine --page-size 100 --csv
+ref,title,author,lastRunTime,totalVotes
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 16:06:27.987000,0
