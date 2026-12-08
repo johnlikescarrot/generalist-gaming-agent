@@ -1,1 +1,1 @@
-pull ozertuu/gga-agent-0-429 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor
+whoami

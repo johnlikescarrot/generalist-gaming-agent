@@ -364,6 +364,42 @@ def cmd_subs() -> int:
     return 0
 
 
+def _kernel_ops(*args: str) -> int:
+    import subprocess
+    cmd = [sys.executable, str(ROOT / "scripts" / "kernel_ops.py"), *args]
+    print("RUN:", " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=ROOT).returncode
+
+
+def cmd_push(dirname: str = "submissions/a65-cognita") -> int:
+    return _kernel_ops("push", dirname)
+
+
+def cmd_whoami() -> int:
+    return _kernel_ops("whoami")
+
+
+def cmd_submit(version: str = "") -> int:
+    # resolve our kernel ref from the metadata file
+    meta = ROOT / "submissions" / "a65-cognita" / "kernel-metadata.json"
+    ref = "kaggleuser/gga-a65-cognita"
+    if meta.exists():
+        try:
+            ref = json.loads(meta.read_text()).get("id", ref)
+        except Exception:
+            pass
+    if not version:
+        st, body = get("kernels/list", {"user": ref.split("/")[0], "pageSize": 100})
+        d = js(body, []) or []
+        best = 0
+        for k in d if isinstance(d, list) else []:
+            if isinstance(k, dict) and str(k.get("ref", "")).endswith(ref.split("/")[-1]):
+                best = max(best, int(k.get("currentVersionNumber") or 0))
+        version = str(best or 1)
+        print("resolved version:", version, "for", ref)
+    return _kernel_ops("submit", ref, str(version), "A65 Cognita")
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(__doc__)
@@ -377,6 +413,14 @@ def main(argv: list[str]) -> int:
         return cmd_out(args[0])
     if cmd == "cfg":
         return cmd_cfg(args[0])
+    if cmd == "push":
+        return cmd_push(args[0] if args else "submissions/a65-cognita")
+    if cmd == "whoami":
+        return cmd_whoami()
+    if cmd == "submit":
+        return cmd_submit(args[0] if args else "")
+    if cmd == "kops":
+        return _kernel_ops(*args)
     fn = {"lb": cmd_lb, "token": cmd_token, "subs": cmd_subs}.get(cmd)
     if not fn:
         print("unknown", cmd)
