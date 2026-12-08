@@ -1,0 +1,26 @@
+{
+  "id": "johnlikescarrot/gga-v1-baseline-0429",
+  "title": "GGA v1 baseline 0429",
+  "code_file": "gga-v1-baseline-0429.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "machine_shape": "nvidiaRtxPro6000",
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "keywords": [
+    "agentic",
+    "games"
+  ],
+  "docker_image_pinning_type": "original",
+  "dataset_sources": [
+    "20134793"
+  ],
+  "model_sources": [
+    "1007009",
+    "1007514"
+  ]
+}
