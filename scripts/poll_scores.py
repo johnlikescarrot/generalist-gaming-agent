@@ -23,11 +23,9 @@ def main() -> int:
         (OUT / "POLL.txt").write_text(f"{datetime.now(timezone.utc).isoformat()}\nERROR {exc!r}\n")
         return 1
     rows = [{
-        "ref": s.get("ref") or s.get("kernelRef") or
-               f"{s.get('submittedBy') or s.get('submittedByName') or s.get('kernelOwner') or '?'}/"
-               f"{s.get('kernelSlug') or '?'}",
+        "notebook": s.get("url") or "",
         "id": s.get("ref") if isinstance(s.get("ref"), int) else s.get("id"),
-        "error": (s.get("errorDescription") or "")[:160],
+        "error": (s.get("errorDescription") or "")[:200],
         "version": s.get("kernelVersion"),
         "date": s.get("date"),
         "status": s.get("status"),
@@ -38,7 +36,7 @@ def main() -> int:
 
     def key(r):
         try:
-            return -float(r["public"])
+            return -float(r["public"] or 0)
         except (TypeError, ValueError):
             return 1e9
 
@@ -50,13 +48,19 @@ def main() -> int:
              "|---:|---:|---:|---|---|---:|---|---|"]
     for i, r in enumerate(rows, 1):
         note = r["description"] or r["error"] or ""
-        lines.append(f"| {i} | {r['public'] or '—'} | {r['private'] or '—'} | {r['status']} | `{r['ref']}` | "
-                     f"{r['version']} | {r['date']} | {note} |")
+        lines.append(f"| {i} | {r['public'] or '—'} | {r['private'] or '—'} | {r['status']} | `{r['notebook']}` | "
+                     f"{r['id']} | {r['date']} | {note} |")
     if not rows:
         lines.append("| – | – | – | – | no submissions yet | – | – | – |")
     (OUT / "SCORES.md").write_text("\n".join(lines) + "\n")
     (OUT / "POLL.txt").write_text(f"{datetime.now(timezone.utc).isoformat()} rows={len(rows)}\n")
     print("\n".join(lines[:14]))
+    try:
+        lb = api.leaderboard_view(COMP, page_size=10)
+        (OUT / "leaderboard.json").write_text(json.dumps(lb, indent=2, ensure_ascii=False))
+        print("leaderboard top:", [(e.get("teamName"), e.get("score")) for e in lb[:5]])
+    except Exception as exc:
+        print("leaderboard read failed:", repr(exc)[:200])
     return 0
 
 

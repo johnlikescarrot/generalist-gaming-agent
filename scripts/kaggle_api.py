@@ -81,12 +81,12 @@ def get_kernel(owner: str, slug: str, version: str | None = None) -> dict:
 
 
 def get_kernel_status(owner: str, slug: str, version: int | None = None) -> dict:
-    slug_ref = {"owner": owner, "slug": slug}
-    q = {"ownerSlug": owner, "kernelSlug": slug}
-    body = None
+    """Session status of a notebook. Legacy v1 path on www.kaggle.com (the api.kaggle.com
+    gRPC-style path returns the HTML app shell for this method)."""
+    q = {"userName": owner, "kernelSlug": slug}
     if version:
-        q["versionNumber"] = str(version)
-    return request(f"{KERNELS_BASE}/kernels.KernelsApiService/GetKernelSessionStatus?{urllib.parse.urlencode(q)}", timeout=60)
+        q["versionLabel"] = f"Version {version}"
+    return request(f"{LEGACY_BASE}/kernels/status?{urllib.parse.urlencode(q)}", timeout=60, tries=2)
 
 
 def list_kernel_output(owner: str, slug: str, version: int | None = None, page_size: int = 100) -> dict:
