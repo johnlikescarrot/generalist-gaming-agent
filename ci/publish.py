@@ -1,7 +1,7 @@
-"""Push notebook/gga_submission.ipynb to Kaggle as a kernel version (runs the kernel).
+"""Push notebook/gga_submission.ipynb to Kaggle as a new kernel version (runs the kernel).
 
-Env: KAGGLE_API_TOKEN, OWNER (default sonnguyen10), KERNEL_SLUG, TITLE
-Writes ci_state/publish.json with the version number and status.
+Env: KAGGLE_API_TOKEN, OWNER, KERNEL_SLUG, TITLE, NB
+Writes ci_state/publish.json.
 """
 import json, os, pathlib, sys, time
 sys.path.insert(0, "ci")
@@ -13,20 +13,39 @@ TITLE = os.environ.get("TITLE", "GGA Arena Submission")
 NBPATH = pathlib.Path(os.environ.get("NB", "notebook/gga_submission.ipynb"))
 STATE = pathlib.Path("ci_state"); STATE.mkdir(exist_ok=True)
 
-# Base stack dependencies of the top public entries (dfranzen serving stack + ozertuu SM120 cache).
-DATASETS = json.loads(os.environ.get("DATASETS", '["dfranzen/pennyroyal-v253"]'))
-KERNELS = json.loads(os.environ.get("KERNELS", '["ozertuu/gga-sglang-cache-builder"]'))
-MODELS = json.loads(os.environ.get("MODELS", json.dumps([
+DATASETS = json.loads(os.environ.get("DATASETS") or '["dfranzen/pennyroyal-v253"]')
+KERNELS = json.loads(os.environ.get("KERNELS") or '["ozertuu/gga-sglang-cache-builder"]')
+MODELS = json.loads(os.environ.get("MODELS") or json.dumps([
     "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
-    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1"])))
-COMPETITIONS = json.loads(os.environ.get("COMPETITIONS", '["generalist-gaming-agent"]'))
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1"]))
+COMPETITIONS = json.loads(os.environ.get("COMPETITIONS") or '["generalist-gaming-agent"]')
+
+
+def upsert():
+    """Return (kernel_id, current_title) for our slug, or (None, None) if it does not exist yet."""
+    for page in (1, 2):
+        st, j = jcall(f"https://www.kaggle.com/api/v1/kernels/list?group=profile&pageSize=100&page={page}")
+        if st != 200 or not isinstance(j, list):
+            break
+        for k in j:
+            if k["ref"] == f"{OWNER}/{SLUG}":
+                return k.get("id"), k.get("title")
+        if len(j) < 100:
+            break
+    return None, None
 
 
 def main():
+    kid, cur_title = upsert()
+    print("existing kernel:", kid, repr(cur_title))
+    title = TITLE
+    if kid is None:
+        # a brand-new kernel: the title must be unique among our notebooks
+        pass
     body = {
-        "id": 0,
+        "id": kid or 0,
         "slug": SLUG,
-        "newTitle": TITLE,
+        "newTitle": title,
         "text": NBPATH.read_text(),
         "language": "python",
         "kernelType": "notebook",
@@ -42,21 +61,25 @@ def main():
         "categoryIds": [],
     }
     st, b = call("https://www.kaggle.com/api/v1/kernels/push", method="POST", data=body, timeout=600)
-    print("push ->", st)
+    j = None
     try:
         j = json.loads(b)
     except Exception:
         j = {"raw": b[:1500].decode("utf-8", "replace")}
-    print(json.dumps(j, indent=2)[:2000])
-    out = {"pushed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "owner": OWNER, "slug": SLUG, "title": TITLE, "status": st, "response": j,
-           "nb_bytes": NBPATH.stat().st_size}
-    if j.get("versionNumber"):
-        out["version"] = j["versionNumber"]
-        out["ref"] = j.get("ref")
-    (STATE / "publish.json").write_text(json.dumps(out, indent=2))
-    if st != 200 or j.get("error"):
-        print("PUSH FAILED"); sys.exit(2)
+    print("push ->", st, json.dumps(j)[:600])
+    rec = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": st,
+           "kernel_id": kid, "title": title, "nb_bytes": NBPATH.stat().st_size, "response": j}
+    if isinstance(j, dict) and j.get("versionNumber"):
+        rec["version"] = j["versionNumber"]
+    elif isinstance(j, dict) and j.get("versionNumberNullable"):
+        rec["version"] = j["versionNumberNullable"]
+    (STATE / "publish.json").write_text(json.dumps(rec, indent=2))
+    hist = STATE / "publish_history.jsonl"
+    with hist.open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+    if st != 200:
+        print("PUSH FAILED")
+        sys.exit(2)
 
 
 if __name__ == "__main__":

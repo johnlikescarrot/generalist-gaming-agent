@@ -1,7 +1,4 @@
-"""Submit a kernel version to the competition (code submission) + poll results.
-
-Transport: POST https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
-"""
+"""Submit a kernel version to the GGA competition (code submission) and record the result."""
 import json, os, pathlib, sys, time
 sys.path.insert(0, "ci")
 from kg import call, jcall
@@ -15,41 +12,25 @@ OUT = pathlib.Path("ci_state"); OUT.mkdir(exist_ok=True)
 API = "https://api.kaggle.com/v1"
 
 
-def kernel_status():
-    st, b = call(f"https://www.kaggle.com/api/v1/kernels/status?userName={OWNER}&kernelSlug={SLUG}")
-    try:
-        return st, json.loads(b)
-    except Exception:
-        return st, {"raw": b[:200].decode("utf-8", "replace")}
-
-
 def main():
-    ver = int(VERSION) if VERSION else None
-    st, ks = kernel_status()
-    print("kernel status:", st, ks)
     body = {"fileName": "submission.parquet", "competitionName": COMP,
             "submissionDescription": MESSAGE, "kernelOwner": OWNER, "kernelSlug": SLUG}
-    if ver:
-        body["kernelVersion"] = ver
-    st, b = call(f"{API}/competitions.CompetitionApiService/CreateCodeSubmission", method="POST", data=body)
-    txt = b[:1200].decode("utf-8", "replace")
-    print("CreateCodeSubmission ->", st, txt)
+    if VERSION:
+        body["kernelVersion"] = int(VERSION)
+    st, b = call(f"{API}/competitions.CompetitionApiService/CreateCodeSubmission", method="POST", data=body, timeout=120)
+    txt = b[:1500].decode("utf-8", "replace")
+    print("CreateCodeSubmission ->", st)
+    print(txt)
     rec = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": st,
-           "request": body, "response": txt, "kernel_status": ks}
-    try:
-        j = json.loads(b)
-        if j.get("ref") or j.get("submissionId"):
-            rec["submission"] = j
-    except Exception:
-        pass
-    hist = OUT / "submit_history.json"
-    h = json.loads(hist.read_text()) if hist.exists() else []
-    h.append(rec); hist.write_text(json.dumps(h, indent=2)[:400000])
-    st2, j2 = jcall(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
-    print("submissions:", json.dumps(j2)[:2000])
-    (OUT / "submissions.json").write_text(json.dumps(j2, indent=2)[:400000])
-    if st != 200:
-        sys.exit(3)
+           "request": body, "response": txt}
+    hist = OUT / "submit_history.jsonl"
+    with hist.open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+    if st == 200:
+        st2, b2 = call(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+        (OUT / "submissions.json").write_bytes(b2[:200000])
+        print("submissions:", b2[:600])
+    sys.exit(0 if st == 200 else 4)
 
 
 if __name__ == "__main__":
