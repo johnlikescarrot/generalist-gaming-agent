@@ -1,6 +1,5 @@
 == arena task: publish {}
-rc=2
+rc=0
 
-existing kernel: 0 'GGA Arena Submission'
-push -> 409 {"code": 409, "message": "The requested title \"GGA Arena Submission\" is already in use by a notebook. Please choose another title."}
-PUSH FAILED
+existing kernel: 150535363 'GGA Arena Submission'
+push -> 200 {"errorNullable": "Maximum batch GPU session count of 2 reached.", "ref": "", "url": "", "versionNumber": 0, "hasVersionNumber": false, "error": "Maximum batch GPU session count of 2 reached.", "hasError": true, "invalidTags": [], "invalidDatasetSources": [], "invalidCompetitionSources": [], "invalidKernelSources": [], "invalidModelSources": [], "kernelId": 0}
