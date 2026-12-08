@@ -1,38 +1,37 @@
 ===== debug =====
-Tue Dec  8 16:33:36 UTC 2026
+Tue Dec  8 16:34:35 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-3d9b902 ci: trigger publish
+d48d474 ci: trigger publish
 arena/bb024b4e-generalist-gaming-agent
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
 --- status:
  M ci/__pycache__/kg.cpython-314.pyc
  M ci_debug.txt
- M ci_logs/task_publish.txt
  M ci_state/publish.json
  M ci_state/publish_history.jsonl
  M ci_state/task_history.jsonl
 --- ls ci_logs ci_state:
 ci_logs:
 total 68
-drwxr-xr-x 2 runner runner 4096 Dec  8 16:33 .
-drwxr-xr-x 9 runner runner 4096 Dec  8 16:33 ..
--rw-r--r-- 1 runner runner  381 Dec  8 16:33 download_entries.txt
--rw-r--r-- 1 runner runner 6357 Dec  8 16:33 fetch_entries.txt
--rw-r--r-- 1 runner runner 1384 Dec  8 16:33 probe3.txt
--rw-r--r-- 1 runner runner 5295 Dec  8 16:33 probe4.txt
--rw-r--r-- 1 runner runner 6388 Dec  8 16:33 probe5.txt
--rw-r--r-- 1 runner runner 6865 Dec  8 16:33 probe6.txt
--rw-r--r-- 1 runner runner 2611 Dec  8 16:33 probe7.txt
--rw-r--r-- 1 runner runner 1621 Dec  8 16:33 probe8.txt
--rw-r--r-- 1 runner runner  523 Dec  8 16:33 probe9.txt
--rw-r--r-- 1 runner runner  457 Dec  8 16:33 task_publish.txt
--rw-r--r-- 1 runner runner  342 Dec  8 16:33 task_status.txt
+drwxr-xr-x  2 runner runner 4096 Dec  8 16:34 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 16:34 ..
+-rw-r--r--  1 runner runner  381 Dec  8 16:34 download_entries.txt
+-rw-r--r--  1 runner runner 6357 Dec  8 16:34 fetch_entries.txt
+-rw-r--r--  1 runner runner 1384 Dec  8 16:34 probe3.txt
+-rw-r--r--  1 runner runner 5295 Dec  8 16:34 probe4.txt
+-rw-r--r--  1 runner runner 6388 Dec  8 16:34 probe5.txt
+-rw-r--r--  1 runner runner 6865 Dec  8 16:34 probe6.txt
+-rw-r--r--  1 runner runner 2611 Dec  8 16:34 probe7.txt
+-rw-r--r--  1 runner runner 1621 Dec  8 16:34 probe8.txt
+-rw-r--r--  1 runner runner  523 Dec  8 16:34 probe9.txt
+-rw-r--r--  1 runner runner  457 Dec  8 16:34 task_publish.txt
+-rw-r--r--  1 runner runner  342 Dec  8 16:34 task_status.txt
 
 ci_state:
 total 44
-drwxr-xr-x 2 runner runner 4096 Dec  8 16:33 .
-drwxr-xr-x 9 runner runner 4096 Dec  8 16:33 ..
+drwxr-xr-x  2 runner runner 4096 Dec  8 16:34 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 16:34 ..
 --- task output:
 == arena task: publish {}
 existing kernel: 150535363 'GGA Arena Submission'
@@ -40,14 +39,3 @@ push -> 200 {"errorNullable": "Maximum batch GPU session count of 2 reached.", "
 
 rc=0
 ===== push =====
-M  ci/__pycache__/kg.cpython-314.pyc
-M  ci_debug.txt
-M  ci_logs/task_publish.txt
-M  ci_state/publish.json
-M  ci_state/publish_history.jsonl
-M  ci_state/task_history.jsonl
-[arena/bb024b4e-generalist-gaming-agent 7d8e947] ci: arena task () [skip ci]
- 6 files changed, 41 insertions(+), 44 deletions(-)
-To https://github.com/johnlikescarrot/generalist-gaming-agent
-   3d9b902..7d8e947  HEAD -> arena/bb024b4e-generalist-gaming-agent
-push rc=0
