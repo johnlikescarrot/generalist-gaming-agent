@@ -38,17 +38,22 @@ def write_state(out: dict) -> None:
     (d / "dev_state.json").write_text(json.dumps(out, indent=2, default=str) + "\n")
 
 
+def _state_exists() -> bool:
+    return pathlib.Path("scores/dev_state.json").exists()
+
+
 def main() -> None:
     try:
         _main()
     except SystemExit as e:
-        if e.code not in (0, None):
+        if e.code not in (0, None) and not _state_exists():
             write_state({"at": now_iso(), "action": "failed", "run_state": "failed",
                          "run_detail": str(e.code)[:1500], "log_tail": ""})
         raise
     except Exception as e:  # noqa: BLE001
-        write_state({"at": now_iso(), "action": "failed", "run_state": "failed",
-                     "run_detail": f"{type(e).__name__}: {e}"[:1500], "log_tail": ""})
+        if not _state_exists():
+            write_state({"at": now_iso(), "action": "failed", "run_state": "failed",
+                         "run_detail": f"{type(e).__name__}: {e}"[:1500], "log_tail": ""})
         raise SystemExit(1) from e
 
 

@@ -7,9 +7,24 @@
   "is_private": true,
   "enable_gpu": true,
   "enable_internet": false,
-  "machine_shape": "",
-  "dataset_sources": [],
-  "competition_sources": ["generalist-gaming-agent"],
-  "kernel_sources": [],
-  "model_sources": []
+  "machine_shape": "NvidiaRtxPro6000",
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "enable_tpu": false,
+  "keywords": [
+    "gga",
+    "arena"
+  ],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
 }

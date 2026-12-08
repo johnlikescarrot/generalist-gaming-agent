@@ -1676,8 +1676,16 @@ class QwenAgent:
             return self._send(ops, W, H, el, None), 1.0
 
         since = None if self.plan_t is None else el - self.plan_t
+        rem_s = info.get('remaining_s')
+        try:
+            rem_f = float(rem_s) if rem_s is not None else None
+        except Exception:
+            rem_f = None
+        plan_gap = T('PLAN_EVERY_S')
+        if rem_f is not None and rem_f < 60:
+            plan_gap = min(plan_gap, 6.0)   # ENDGAME_URGENCY_V2: coach replans twice as often
         need_plan = (since is None or since >= (CTL_PLAN_EVERY_S if self.ctl is not None and self.ctl.on
-                                               else T('PLAN_EVERY_S'))
+                                               else plan_gap)
                      or (self.frozen >= 3 and since >= T('PLAN_MIN_GAP_S'))
                      or (delta > BIG_CHANGE and since >= T('PLAN_MIN_GAP_S'))
                      or (self._looping() and since >= T('PLAN_MIN_GAP_S')))
@@ -1858,7 +1866,14 @@ class QwenAgent:
 
     def _time(self, info, el):
         rem = info.get('remaining_s')
-        return f'Game time: {el:.0f} s played' + (f', {float(rem):.0f} s left.' if rem is not None else '.')
+        out = f'Game time: {el:.0f} s played' + (f', {float(rem):.0f} s left.' if rem is not None else '.')
+        try:
+            if rem is not None and float(rem) < 60:
+                out += (' ENDGAME: under a minute of game time remains - raise the PEAK score now: '
+                        'farm points, take risks, push for the highest reading before time runs out.')
+        except Exception:
+            pass
+        return out
 
     def _act_prompt(self, info, el, refused, skey):
         text = [self._brief(info), self._time(info, el)]
