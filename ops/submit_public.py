@@ -1,32 +1,73 @@
 #!/usr/bin/env python3
 """Submit an existing public kernel version to the competition.
 
-This is the only route to a score that does not need a GPU session of our own:
-``POST /competitions/submit`` with ``kernelRef`` + ``kernelVersionNumber``
-re-runs that notebook version against all 32 games.
+Kaggle's current API is protobuf-over-JSON at ``https://api.kaggle.com/v1/<service>/<method>``
+(the ``/api/v1`` REST surface the old CLI used is gone for submissions).
+``CompetitionApiService/CreateCodeSubmission`` takes
+``{competitionName, kernelOwner, kernelSlug, kernelVersion, submissionDescription, fileName}``.
 
 Trigger config (``triggers/submitpublic.json``)::
 
     {"ref": "ozertuu/gga-agent-0-429", "version": 22, "message": "..."}
-
-With no ``version`` the newest version of the kernel is used.
 """
 from __future__ import annotations
 
 import json
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kaggle_common as K  # noqa: E402
-import kernel_push_submit as P  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://api.kaggle.com/v1"
+
+
+def call(service: str, method: str, payload: dict, retries: int = 4) -> tuple[int, str]:
+    url = f"{BASE}/{service}/{method}"
+    data = json.dumps(payload).encode()
+    delay = 8.0
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, data=data, method="POST",
+                                     headers={"Content-Type": "application/json",
+                                              "Accept": "application/json", **K.auth_header()})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")[:1200]
+            print(f"  [{e.code}] {service}/{method} {body}", flush=True)
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(delay)
+                delay = min(delay * 2, 120)
+                continue
+            return e.code, body
+        except Exception as e:  # noqa: BLE001
+            print(f"  [err] {service}/{method} {e}", flush=True)
+            if attempt < retries:
+                time.sleep(delay)
+                delay = min(delay * 2, 120)
+                continue
+            return -1, str(e)
+    return -1, "exhausted"
+
+
+def list_submissions() -> list[dict]:
+    status, body = call("competitions.CompetitionApiService", "ListSubmissions",
+                        {"competitionName": K.COMPETITION})
+    if status != 200:
+        return []
+    try:
+        d = json.loads(body)
+    except Exception:  # noqa: BLE001
+        return []
+    return d.get("submissions") or []
 
 
 def known_version(ref: str) -> int | None:
-    """Version recorded when the entry was downloaded."""
     meta = ROOT / "top10" / "a" / ref.replace("/", "__") / "meta.json"
     if meta.exists():
         try:
@@ -35,7 +76,7 @@ def known_version(ref: str) -> int | None:
                 return int(v)
         except Exception:  # noqa: BLE001
             pass
-    return P.version_of(ref)
+    return None
 
 
 def main() -> int:
@@ -47,25 +88,34 @@ def main() -> int:
         except Exception:  # noqa: BLE001
             cfg = {}
     ref = cfg.get("ref") or "ozertuu/gga-agent-0-429"
+    owner, _, slug = ref.partition("/")
     version = cfg.get("version") or known_version(ref)
-    message = cfg.get("message") or f"{ref} v{version}"
+    message = cfg.get("message") or f"{slug} v{version}"
     print(f"submitting {ref} v{version}: {message}")
     if not version:
         print("no version resolved")
         return 1
-    status, body = P.post_json("/competitions/submit", {
-        "competitionRef": K.COMPETITION,
-        "kernelRef": ref,
-        "kernelVersionNumber": int(version),
+    payload = {
+        "competitionName": K.COMPETITION,
+        "kernelOwner": owner,
+        "kernelSlug": slug,
+        "kernelVersion": int(version),
         "submissionDescription": message[:500],
-    })
+        "fileName": "submission.parquet",
+    }
+    status, body = call("competitions.CompetitionApiService", "CreateCodeSubmission", payload)
     print("status", status)
-    print(body[:1500])
+    print(body[:1200])
+    subs = list_submissions()
+    print(f"\n{len(subs)} submissions on this team:")
+    for s in subs[:12]:
+        print(f"  {s.get('ref')} {s.get('date')} {s.get('status'):10s} "
+              f"public={s.get('publicScore')!r} {s.get('url')}")
     (ROOT / "submissions").mkdir(exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (ROOT / "submissions" / f"{stamp}-public.json").write_text(json.dumps(
-        {"ref": ref, "version": version, "message": message,
-         "status": status, "body": body[:2000]}, indent=1))
+        {"ref": ref, "version": version, "message": message, "payload": payload,
+         "status": status, "body": body[:2000], "submissions": subs[:20]}, indent=1))
     return 0 if status == 200 else 1
 
 
