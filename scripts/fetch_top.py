@@ -115,8 +115,6 @@ def main():
         codes = {}
         codes["pull"] = sh(["kaggle", "kernels", "pull", ref, "-p", str(edir), "-m"],
                            COLL / slug / "pull.log").returncode
-        codes["meta"] = sh(["kaggle", "kernels", "metadata", ref],
-                           COLL / slug / "meta.log").returncode
         codes["files"] = sh(["kaggle", "kernels", "files", ref],
                             COLL / slug / "files.log").returncode
         codes["logs"] = sh(["kaggle", "kernels", "logs", ref],
