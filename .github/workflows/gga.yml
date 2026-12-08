@@ -35,13 +35,14 @@ jobs:
 
       - name: deps
         run: |
-          python3 -m pip install -q --upgrade requests urllib3
+          python3 -m pip install -q --upgrade requests urllib3 "kaggle>=1.7.4.5" six python-slugify
           python3 --version
 
       - name: task
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_OWNER: johnlikescarrot
+          KAGGLE_USERNAME: johnlikescarrot
         run: |
           mkdir -p artifacts reports
           if [ -f .ci/cmds ]; then bash ops/run_ci.sh; exit 0; fi

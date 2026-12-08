@@ -1,1 +1,1 @@
-ops/push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline base-0429" "gga v1 base 0.429 stack" 120
+ops/cli_push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429" "gga v1 baseline 0.429 stack" 120
