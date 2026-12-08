@@ -1,0 +1,1 @@
+{"id":"016-harvest","mode":"shell","shell_cmd":"python3 scripts/harvest.py"}
