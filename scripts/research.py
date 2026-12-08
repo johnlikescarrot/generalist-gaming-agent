@@ -372,7 +372,10 @@ def _kernel_ops(*args: str) -> int:
 
 
 def cmd_push(dirname: str = "submissions/a65-cognita") -> int:
-    return _kernel_ops("push", dirname)
+    import subprocess
+    cmd = [sys.executable, str(ROOT / "scripts" / "kaggle_push.py"), dirname]
+    print("RUN:", " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=ROOT).returncode
 
 
 def cmd_whoami() -> int:
