@@ -62,6 +62,7 @@ def build(src: str, title: str) -> tuple[Path, dict]:
         elif t == "kernelVersion":
             kernels_src.append(KSRC.get(sid, sid))
 
+    title = os.environ.get("NB_TITLE_OVERRIDE") or title
     slug = slugify(title)
     folder = KERNELS / slug
     folder.mkdir(parents=True, exist_ok=True)

@@ -10,7 +10,11 @@ while IFS= read -r line; do
   case "$line" in \#*) echo "SKIP $line" >> "$LOG"; continue;; esac
   echo "=== RUN $line" >> "$LOG"
   set +e
-  eval "python3 -u $line" >> "$LOG" 2>&1
+  case "$line" in
+    python*|ops/*.py*) CMD="python3 -u $line";;
+    *) CMD="$line";;
+  esac
+  eval "$CMD" >> "$LOG" 2>&1
   echo "=== EXIT=$? for: $line" >> "$LOG"
   set -e
 done < .ci/cmds
