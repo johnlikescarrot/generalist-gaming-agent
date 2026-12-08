@@ -89,34 +89,32 @@ def post_multipart(path: str, fields: dict, file_field: str, file_path: Path,
 
 
 def push(nb_dir: Path) -> dict:
+    """POST /kernels/push with a JSON body carrying the notebook base64-encoded."""
+    import base64
     meta = json.loads((nb_dir / "kernel-metadata.json").read_text())
     code = nb_dir / meta["code_file"]
-    fields = {
+    payload = {
         "id": meta["id"],
         "title": meta.get("title") or "GGA agent",
         "codeFile": code.name,
         "language": meta.get("language", "python"),
         "kernelType": meta.get("kernel_type", "notebook"),
-        "isPrivate": str(bool(meta.get("is_private", False))).lower(),
-        "enableGpu": str(bool(meta.get("enable_gpu", True))).lower(),
-        "enableTpu": "false",
-        "enableInternet": "false",
+        "isPrivate": bool(meta.get("is_private", False)),
+        "enableGpu": bool(meta.get("enable_gpu", True)),
+        "enableTpu": False,
+        "enableInternet": False,
         "machineShape": meta.get("machine_shape", "nvidiaRtxPro6000"),
-        "categoryIds": "",
-        "competitionId": str(K.COMP_ID),
-        "dockerImageVersionId": "",
-        "text": "",
+        "competitionId": K.COMP_ID,
+        "categoryIds": [],
+        "dockerImageVersionId": None,
+        "text": base64.b64encode(code.read_bytes()).decode(),
+        "datasetDataSources": meta.get("dataset_sources") or [],
+        "kernelDataSources": meta.get("kernel_sources") or [],
+        "modelDataSources": meta.get("model_sources") or [],
+        "competitionDataSources": meta.get("competition_sources") or [K.COMPETITION],
     }
-    for key, field in (("dataset_sources", "datasetDataSources"),
-                       ("kernel_sources", "kernelDataSources"),
-                       ("model_sources", "modelDataSources"),
-                       ("competition_sources", "competitionDataSources")):
-        vals = meta.get(key) or []
-        if key == "competition_sources" and not vals:
-            vals = [K.COMPETITION]
-        fields[field] = ",".join(vals)
-    status, body = post_multipart("/kernels/push", fields, "file", code)
-    print(f"push status {status}")
+    status, body = post_json("/kernels/push", payload)
+    print(f"push status {status} {body[:600]}")
     try:
         parsed = json.loads(body)
     except Exception:  # noqa: BLE001
@@ -125,14 +123,30 @@ def push(nb_dir: Path) -> dict:
 
 
 def version_of(ref: str) -> int | None:
+    """Own kernels are not readable through /kernels/pull when private-ish, so
+    fall back to the public listing and then the kernel status endpoint."""
     try:
         d = K.api_json(f"/kernels/pull/{ref}", timeout=180)
         m = (d or {}).get("metadata") or {}
         v = m.get("currentVersionNumber")
-        return int(v) if v else None
+        if v:
+            return int(v)
     except Exception as e:  # noqa: BLE001
-        print("  version probe failed:", e)
-        return None
+        print("  pull probe failed:", str(e)[:80])
+    slug = ref.split("/")[-1]
+    for path, params in (("/kernels/list", {"search": slug, "page": 1, "pageSize": 20,
+                                            "sortBy": "dateRun"}),):
+        try:
+            d = K.api_json(path, params, timeout=180)
+            items = d if isinstance(d, list) else (d.get("kernels") or [])
+            for it in items:
+                if (it.get("ref") or "").lower() == ref.lower():
+                    for key in ("currentVersionNumber", "versionNumber", "lastRunTime"):
+                        if it.get(key) and key != "lastRunTime":
+                            return int(it[key])
+        except Exception as e:  # noqa: BLE001
+            print("  list probe failed:", str(e)[:80])
+    return None
 
 
 def submit(ref: str, version: int, message: str) -> dict:
