@@ -1,0 +1,52 @@
+name: gga-11-autopilot
+on:
+  push:
+    paths: ["triggers/autopilot.json"]
+  workflow_dispatch:
+  schedule:
+    - cron: "37 * * * *"
+
+permissions: {contents: write, actions: write}
+
+concurrency: {group: gga-autopilot, cancel-in-progress: false}
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/956d7299-generalist-gaming-agent, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q kaggle six requests
+      - name: Poll + materialise
+        run: |
+          set +e
+          mkdir -p reports intel submissions
+          python ops/poll_submissions.py > reports/gga-11-poll.log 2>&1
+          cat reports/gga-11-poll.log
+          python ops/pull_best.py > reports/gga-11-materialise.log 2>&1
+          cat reports/gga-11-materialise.log
+      - name: Autopilot cycle
+        env:
+          GGA_PUSH_ATTEMPTS: "6"
+          GGA_PUSH_WAIT_S: "240"
+        run: |
+          set +e
+          python ops/autopilot.py > reports/gga-11-autopilot.log 2>&1
+          echo "exit=$?" >> reports/gga-11-autopilot.log
+          tail -c 6000 reports/gga-11-autopilot.log
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "arena-agent-bot"
+          git config user.email "arena-agent-bot@users.noreply.github.com"
+          git add -A reports submissions intel notebook triggers || true
+          if git diff --cached --quiet; then echo nothing; exit 0; fi
+          git commit -m "autopilot: cycle [skip ci]" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
+            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
+            sleep 8
+          done
