@@ -24,7 +24,7 @@ def main():
         wait_min = args[args.index("--wait-min") + 1]
     positional = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or not args[i - 1].startswith("--"))]
     nb_dir, slug, title = positional[0], positional[1], positional[2]
-    user = os.environ.get("KAGGLE_OWNER") or pub.whoami()
+    user = pub.cached_owner() or pub.whoami()
     if not user:
         raise SystemExit("no Kaggle username")
     rec = pub.push(Path(nb_dir), title, slug, user)

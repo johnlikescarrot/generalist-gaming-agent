@@ -186,7 +186,7 @@ def main():
     if cmd == "whoami":
         whoami()
     elif cmd == "push":
-        user = os.environ.get("KAGGLE_OWNER") or whoami()
+        user = cached_owner() or whoami()
         if not user:
             raise SystemExit("could not resolve Kaggle username")
         push(Path(args[0]), opt(args, "--title", "GGA agent"), opt(args, "--slug", "gga-agent"), user)
