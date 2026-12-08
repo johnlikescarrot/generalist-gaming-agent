@@ -454,26 +454,37 @@ def mode_research(args):
 
 
 
-def kernel_version(ref):
-    """Current version number of a kernel (code submissions need it explicitly)."""
-    slug = ref.split("/")[-1]
-    rc, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--format", "csv"], timeout=180)
-    header = None
-    for line in out.splitlines():
-        cells = [x.strip().strip('"') for x in line.split(",")]
-        if header is None and any(c.lower() in ("ref", "versionnumber", "currentversionnumber") for c in cells):
-            header = [c.lower() for c in cells]
-            continue
-        if slug not in line:
-            continue
-        if header:
-            idx = next((i for i, c in enumerate(header) if "version" in c), None)
-            if idx is not None and idx < len(cells) and cells[idx].isdigit():
-                return int(cells[idx])
-        for c in cells:
-            if c.isdigit() and 0 < int(c) < 500:
-                return int(c)
+def kernel_version(ref, retries=3):
+    """Current version number of a kernel, from GET /kernels/pull (v1 REST)."""
+    import time as _t
+
+    for i in range(retries):
+        try:
+            r = kaggle_api_get(f"/kernels/pull/{ref}")
+            if r.status_code == 200:
+                m = r.headers.get("content-disposition", "")
+                mm = re.search(r"version(\d+)", m)
+                if mm:
+                    return int(mm.group(1))
+        except Exception as e:  # noqa: BLE001
+            log(f"version probe failed: {e}")
+        _t.sleep(15 * (i + 1))
     return None
+
+
+def kernel_state(ref, retries=2):
+    """Best-effort latest-run state string for a kernel."""
+    import time as _t
+
+    for i in range(retries):
+        try:
+            r = kaggle_api_get(f"/kernels/status/{ref}")
+            if r.status_code == 200:
+                return r.text[:500]
+        except Exception:  # noqa: BLE001
+            pass
+        _t.sleep(10)
+    return ""
 
 
 def _kernel_status(ref, timeout=120):
@@ -620,19 +631,22 @@ def mode_submissions(args):
 
 
 def mode_mine(args):
-    """List my kernels (with versions) and their latest run status."""
+    """Why can't we push/submit? Check existence, version and listing quota."""
     p = argparse.ArgumentParser()
     p.add_argument("--ref", default=None)
     ns = p.parse_args(shlex.split(args) if isinstance(args, str) else args)
     out = {}
-    rc, txt = run(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--format", "json"], timeout=180)
-    out["list_json_rc"] = rc
-    out["list_json"] = txt[-8000:]
-    rc2, txt2 = run(["kaggle", "kernels", "list", "--mine", "--page-size", "100"], timeout=180)
-    out["list_table"] = txt2[-8000:]
     if ns.ref:
-        out["status"] = _kernel_status(ns.ref)
-        out["version_probe"] = kernel_version(ns.ref)
+        r = kaggle_api_get(f"/kernels/pull/{ns.ref}")
+        out["pull_status"] = r.status_code
+        out["pull_disposition"] = r.headers.get("content-disposition", "")
+        out["version"] = kernel_version(ns.ref)
+        out["state"] = kernel_state(ns.ref)
+        r2 = kaggle_api_get(f"/kernels/list", {"mine": "true", "pageSize": 20})
+        out["list_status"] = r2.status_code
+        out["list_body"] = r2.text[:1500]
+        r3 = kaggle_api_get(f"/competitions/list")
+        out["quota_probe"] = r3.status_code
     write_json(OUT / "mine.json", out)
     return out
 
