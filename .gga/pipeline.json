@@ -1,6 +1,6 @@
 {
   "kernels": [
-    {"dir": "notebooks/gga_apex", "poll_minutes": 2, "poll_seconds": 30, "submit": true,
+    {"dir": "notebooks/gga_apex", "poll_minutes": 6, "poll_seconds": 45, "submit": true,
      "message": "APEX v1 (0.429 reference stack + knob overlay)"}
   ]
 }
