@@ -1,7 +1,10 @@
+# Build scratch space
+build/
+research/
+out/tmp/
 __pycache__/
 *.pyc
-top10/
-out/tmp/
-entries/**/output/*.mp4
 .ipynb_checkpoints/
+entries/**/output/*.mp4
+top10/
 artifacts/top10/
