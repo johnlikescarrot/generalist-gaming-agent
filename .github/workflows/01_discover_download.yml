@@ -119,7 +119,8 @@ jobs:
       - name: probe session quota
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-        run: python scripts/session_probe.py || true
+        continue-on-error: true
+        run: python scripts/session_probe.py 2>&1 | tee research/runs/session_probe.txt || true
 
       - name: push / submit
         env:
@@ -139,6 +140,17 @@ jobs:
             *) python scripts/push_submit.py submissions ;;
           esac
           python scripts/push_submit.py outputs "$CANDIDATE" || true
+      - name: save run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-${{ inputs.candidate || 'c01' }}
+          path: |
+            research/runs
+            research/submission_log.jsonl
+          retention-days: 30
+          if-no-files-found: warn
+
       - name: commit log
         if: always()
         run: |
