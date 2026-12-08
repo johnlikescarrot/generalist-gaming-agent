@@ -70,11 +70,13 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
+          mkdir -p artifacts
           args=(--mode "${{ inputs.mode || 'submit' }}" --wait-min "${{ inputs.wait_min || '45' }}")
           if [ -n "${{ inputs.candidate }}" ]; then args+=(--candidate "${{ inputs.candidate }}"); fi
           if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
           if [ "${{ inputs.no_submit }}" = "true" ]; then args+=(--no-submit); fi
-          python scripts/submit_candidate.py "${args[@]}"
+          set -o pipefail
+          python scripts/submit_candidate.py "${args[@]}" 2>&1 | tee artifacts/submit.log
 
       - name: Commit ledger or doctor result
         if: success()
@@ -93,6 +95,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if [ -f research/submission_error.txt ]; then
             git add research/submission_error.txt
+          elif [ -f artifacts/submit.log ]; then
+            cp artifacts/submit.log research/submission_error.txt
+            git add research/submission_error.txt
           elif [ -f research/submission_ledger.json ]; then
             git add research/submission_ledger.json
           else
@@ -109,6 +114,8 @@ jobs:
         run: |
           existing=$(gh pr list --repo "${{ github.repository }}" --head "${{ github.ref_name }}" --base main --state open --json number --jq 'length')
           if [ "$existing" != "0" ]; then exit 0; fi
+          git fetch origin main
+          if git diff --quiet origin/main...HEAD; then echo "No branch changes to open a PR for"; exit 0; fi
           gh pr create --repo "${{ github.repository }}" --base main --head "${{ github.ref_name }}" \
             --title "PR: Kaggle submission ledger and candidate results" \
             --body "Actions-generated submission state. Scores are filled in as Kaggle finishes evaluation; raw credentials and competition data are never committed."
