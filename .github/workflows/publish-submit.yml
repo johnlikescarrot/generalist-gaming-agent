@@ -89,11 +89,27 @@ jobs:
           echo "::add-mask::$KAGGLE_API_TOKEN"
 
       - name: Push notebook
+        id: push
         if: inputs.mode == 'push' || inputs.mode == 'push-and-submit'
-        run: python scripts/kaggle_publish.py push
+        # Never cancel a push mid-flight: a killed push can leave a half-created
+        # kernel, and it makes the failure unreadable. 20 min covers the paced
+        # retries; a slow successful push still continues in the background.
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/kaggle_publish.py push || true
+
+      - name: Save push diagnostics before anything else
+        if: always() && (inputs.mode == 'push' || inputs.mode == 'push-and-submit')
+        run: |
+          set -uo pipefail
+          git config user.name  'gga-research-bot'
+          git config user.email 'gga-research-bot@users.noreply.github.com'
+          git add -A submissions 2>/dev/null || true
+          git commit -q -m "Push diagnostics (run ${{ github.run_id }})" 2>/dev/null || true
+          git push -q origin HEAD:${{ github.ref_name }} 2>/dev/null || true
 
       - name: Submit the pushed version
-        if: inputs.mode == 'submit' || inputs.mode == 'push-and-submit'
+        if: (inputs.mode == 'submit' || inputs.mode == 'push-and-submit') && steps.push.outcome == 'success'
         run: python scripts/kaggle_publish.py submit
 
       - name: Record submission status

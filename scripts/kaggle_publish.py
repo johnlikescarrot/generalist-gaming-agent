@@ -163,6 +163,10 @@ def discover_username() -> str | None:
 
 
 def cmd_push() -> int:
+    save_json(SUB_DIR / "push_started.json",
+              {"at": now(), "notebook": os.environ.get("NOTEBOOK_PATH"),
+               "ref": os.environ.get("KERNEL_REF"), "slug": os.environ.get("KERNEL_SLUG"),
+               "title": os.environ.get("KERNEL_TITLE")})
     if not os.environ.get("KAGGLE_USERNAME") and not os.environ.get("KERNEL_REF"):
         found = discover_username()
         if found:
@@ -183,7 +187,10 @@ def cmd_push() -> int:
     code, out = 1, ""
     for attempt in range(1, 4):
         code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
-        attempts.append({"attempt": attempt, "exit": code, "tail": out[-2000:]})
+        attempts.append({"attempt": attempt, "exit": code, "tail": out[-4000:]})
+        save_json(SUB_DIR / "push_attempts.json",
+                  {"notebook": str(nb), "at": now(), "attempts": attempts,
+                   "metadata": meta})
         if code == 0:
             break
         # A refused model/dataset source aborts the push; retry without them so the
