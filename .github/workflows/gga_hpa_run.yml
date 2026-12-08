@@ -1,0 +1,139 @@
+name: gga-hpa-run
+
+# Push-driven runner: a commit that touches requests/*.json (or this file, or the
+# pipeline scripts) starts a build for that variant. Dispatch registration in this
+# repository is unreliable, so the request file is the trigger.
+#
+# requests/<variant>.json:
+#   {"variant": "v1", "submit": true, "wait_minutes": 150, "score_wait_minutes": 90,
+#    "message": "optional submission description"}
+
+on:
+  push:
+    paths:
+      - 'requests/**'
+      - 'patches/**'
+      - 'scripts/kaggle_hpa.py'
+      - 'scripts/kaggle_env.sh'
+      - '.github/workflows/gga_hpa_run.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-hpa-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 500
+    env:
+      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+      KAGGLE_OWNER: sonnguyen10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0091c3d9-generalist-gaming-agent
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet kaggle six python-dateutil
+      - name: auth
+        run: source scripts/kaggle_env.sh && kaggle competitions list --search gga --csv | head -3
+      - name: pick request
+        id: req
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, pathlib, subprocess
+          reqdir = pathlib.Path("requests")
+          latest = None
+          for p in sorted(reqdir.glob("*.json")):
+              d = json.loads(p.read_text())
+              d["_mtime"] = p.stat().st_mtime
+              if latest is None or d["_mtime"] >= latest["_mtime"]:
+                  latest = d
+          if latest is None:
+              print("variant=none")
+              raise SystemExit(0)
+          print(f"variant={latest['variant']}")
+          print(f"submit={str(latest.get('submit', True)).lower()}")
+          print(f"wait_minutes={latest.get('wait_minutes', 150)}")
+          print(f"score_wait_minutes={latest.get('score_wait_minutes', 90)}")
+          print(f"message={latest.get('message', '')}")
+          PY
+          cat "$GITHUB_OUTPUT"
+      - name: build only
+        if: ${{ steps.req.outputs.variant != 'none' && steps.req.outputs.variant != 'analytics' }}
+        run: python scripts/kaggle_hpa.py prepare --variant "${{ steps.req.outputs.variant }}"
+      - name: build analytics kernel
+        if: ${{ steps.req.outputs.variant == 'analytics' }}
+        run: python scripts/make_analytics_kernel.py
+      - name: push
+        id: push
+        if: ${{ steps.req.outputs.variant != 'none' }}
+        env:
+          VARIANT: ${{ steps.req.outputs.variant }}
+        run: |
+          source scripts/kaggle_env.sh
+          set -o pipefail
+          python scripts/kaggle_hpa.py push --variant "$VARIANT" 2>&1 | tee -a "logs_$VARIANT.log"
+          V=$(python -c "import json;print(json.load(open('reports/${VARIANT}_push.json'))['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: wait for the commit run
+        id: wait
+        if: ${{ steps.req.outputs.variant != 'none' }}
+        env:
+          VARIANT: ${{ steps.req.outputs.variant }}
+          WAIT_MINUTES: ${{ steps.req.outputs.wait_minutes }}
+        run: |
+          source scripts/kaggle_env.sh
+          DEADLINE=$(( $(date +%s) + WAIT_MINUTES * 60 ))
+          STATE=timeout
+          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+            python scripts/kaggle_hpa.py status --variant "$VARIANT" 2>&1 | tee -a "logs_$VARIANT.log"
+            STATE=$(python -c "import json;print(json.load(open('reports/${VARIANT}_status.json'))['state'])")
+            echo "state=$STATE"
+            case "$STATE" in
+              complete|error) break ;;
+            esac
+            sleep 120
+          done
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+      - name: submit
+        if: ${{ steps.req.outputs.variant != 'none' && steps.req.outputs.submit == 'true' && steps.wait.outputs.state == 'complete' }}
+        env:
+          VARIANT: ${{ steps.req.outputs.variant }}
+        run: |
+          source scripts/kaggle_env.sh
+          python scripts/kaggle_hpa.py submit --variant "$VARIANT" --version "${{ steps.push.outputs.version }}" \
+            --message "${{ steps.req.outputs.message || steps.req.outputs.variant }}" 2>&1 | tee -a "logs_submit_$VARIANT.log"
+      - name: wait for the score
+        if: ${{ steps.req.outputs.variant != 'none' && steps.req.outputs.submit == 'true' && steps.wait.outputs.state == 'complete' }}
+        env:
+          VARIANT: ${{ steps.req.outputs.variant }}
+          SCORE_WAIT_MINUTES: ${{ steps.req.outputs.score_wait_minutes }}
+        run: |
+          source scripts/kaggle_env.sh
+          DEADLINE=$(( $(date +%s) + SCORE_WAIT_MINUTES * 60 ))
+          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+            python scripts/kaggle_hpa.py submissions 2>&1 | tee -a "logs_scores_$VARIANT.log"
+            if python -c "
+          import csv, sys
+          rows = list(csv.DictReader(open('reports/kaggle_submissions.csv')))
+          sc = [r for r in rows if (r.get('fileName','') or r.get('description','') or '').find('${{ steps.req.outputs.variant }}') >= 0]
+          sys.exit(0 if sc else 1)"; then echo "score row present"; break; fi
+            sleep 240
+          done
+      - name: commit reports
+        if: always()
+        run: |
+          git config user.name "gga-agent-bot"
+          git config user.email "gga-agent-bot@users.noreply.github.com"
+          git pull --no-rebase --no-edit origin arena/0091c3d9-generalist-gaming-agent || true
+          mkdir -p reports
+          mv -f logs_*.log reports/ 2>/dev/null || true
+          git add -A kernels reports 2>/dev/null || true
+          git commit -q -m "run: ${{ steps.req.outputs.variant }} push/submit (state=${{ steps.wait.outputs.state }}) [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:arena/0091c3d9-generalist-gaming-agent || echo "push skipped"

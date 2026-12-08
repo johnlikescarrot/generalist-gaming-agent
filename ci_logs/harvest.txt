@@ -1,0 +1,785 @@
++ kaggle competitions files generalist-gaming-agent --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnAcfchtbfhI5rNHoI5-XIXel5RnaXDFuh_TM5yx88RNgK8kqWGAZkxcpxBTomrxyuLoaQu1aCEOaxphesVTBCDWn9IQnK7mt5DptB16BqxxWc3TmPXD1ZqpF50ihQ_i0PfX4CmEaHQUauSbCTIgpK0GoMCWU3Q_unJdIb4EnyfWoO3KJpo92i3z5ql3ipiPXd4HK8zDnJVtQ
+name,size,creationDate
+__init__.py,0,2026-11-16 13:38:20.777000
+assets.sha256,7999,2026-11-16 13:38:21.254000
+assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf,34100,2026-11-16 13:38:20.802000
+assets/Action/asteroid-capitalist/web_build/dist/app.js,1371031,2026-11-16 13:38:20.908000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg,15756,2026-11-16 13:38:20.828000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg,6622,2026-11-16 13:38:20.900000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg,14867,2026-11-16 13:38:20.921000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg,7931,2026-11-16 13:38:20.890000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg,9797,2026-11-16 13:38:20.910000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg,78273,2026-11-16 13:38:20.937000
+assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg,1730976,2026-11-16 13:38:21.030000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png,2760,2026-11-16 13:38:21.012000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png,2923,2026-11-16 13:38:21.010000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png,274,2026-11-16 13:38:21.018000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png,278,2026-11-16 13:38:21.025000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png,275,2026-11-16 13:38:21.020000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png,781,2026-11-16 13:38:21.019000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png,565,2026-11-16 13:38:21.034000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png,918,2026-11-16 13:38:21.037000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png,624,2026-11-16 13:38:21.067000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcnAcfchtbfhI5rNHoI5-XIXel5RnaXDFuh_TM5yx88RNgK8kqWGAZkxcpxBTomrxyuLoaQu1aCEOaxphesVTBCDWn9IQnK7mt5DptB16BqxxWc3TmPXD1ZqpF50ihQ_i0PfX4CmEaHQUauSbCTIgpK0GoMCWU3Q_unJdIb4EnyfWoO3KJpo92i3z5ql3ipiPXd4HK8zDnJVtQ --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcmvJk8Z_gbvii_069rbNq3dBU0z7-MgYlmedK0h_RILCCz4gPrxE5JX46KvzJ4VVcPGN1CK6ZWW2oZ31n-ckOXK5nNoX6bHfJ94XlDQK8DE7wNMyyJuc-zLeavExsDYDU-TDdG1dmzuxqHtzf5ZW_r5SkDO2qXR8n5Eh9HUgmOUITGrEhRUhrTlfyxEZdzqUiw
+name,size,creationDate
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/explosion.json,1802,2026-11-16 13:38:21.034000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/explosion.png,3588,2026-11-16 13:38:21.027000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/meteors.json,3251,2026-11-16 13:38:21.024000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/meteors.png,10137,2026-11-16 13:38:21.028000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/ships.json,1830,2026-11-16 13:38:21.037000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/ships.png,15149,2026-11-16 13:38:21.087000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/speaker-off.png,569,2026-11-16 13:38:21.187000
+assets/Action/asteroid-capitalist/web_build/dist/assets/images/speaker.png,985,2026-11-16 13:38:21.081000
+assets/Action/asteroid-capitalist/web_build/dist/index.html,437,2026-11-16 13:38:21.101000
+assets/Action/asteroid-capitalist/web_build/dist/vendors.js,1358312,2026-11-16 13:38:21.122000
+assets/Adventure/blarglike/web_build/html5game/Blarglike.js,2227194,2026-11-16 13:38:21.165000
+assets/Adventure/blarglike/web_build/html5game/Blarglike_texture_0.png,3692,2026-11-16 13:38:21.091000
+assets/Adventure/blarglike/web_build/html5game/Blarglike_texture_1.png,162614,2026-11-16 13:38:21.106000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF10.png,2761,2026-11-16 13:38:21.116000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF11.png,3475,2026-11-16 13:38:21.099000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF12.png,3526,2026-11-16 13:38:21.110000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF13.png,2470,2026-11-16 13:38:21.105000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF14.png,3662,2026-11-16 13:38:21.114000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF15.png,3491,2026-11-16 13:38:21.104000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF2.png,266,2026-11-16 13:38:21.119000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcmvJk8Z_gbvii_069rbNq3dBU0z7-MgYlmedK0h_RILCCz4gPrxE5JX46KvzJ4VVcPGN1CK6ZWW2oZ31n-ckOXK5nNoX6bHfJ94XlDQK8DE7wNMyyJuc-zLeavExsDYDU-TDdG1dmzuxqHtzf5ZW_r5SkDO2qXR8n5Eh9HUgmOUITGrEhRUhrTlfyxEZdzqUiw --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJck71Eq-DVxNLISpWE2i9JmYM7VXZ_SDY3IMZDsIms2g44TcToTBH5f2jq9okYqDLQSYtI2RkBK26tgGoZQpDPUKvULr1eNGFZBwPSEd57zVkNFl69zfuGLckqOrOwSlOcuK0Lc7Nmqp0DndpF_wUeZnDC1nxRWxlXPLnN2j
+name,size,creationDate
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF3.png,930,2026-11-16 13:38:21.151000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF4.png,301,2026-11-16 13:38:21.141000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF5.png,301,2026-11-16 13:38:21.136000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF6.png,1090,2026-11-16 13:38:21.167000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF7.png,1288,2026-11-16 13:38:21.155000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF8.png,2155,2026-11-16 13:38:21.162000
+assets/Adventure/blarglike/web_build/html5game/particles/IDR_GIF9.png,1630,2026-11-16 13:38:21.162000
+assets/Adventure/blarglike/web_build/html5game/snd_battery.ogg,4631,2026-11-16 13:38:21.182000
+assets/Adventure/blarglike/web_build/html5game/snd_died.ogg,5988,2026-11-16 13:38:21.174000
+assets/Adventure/blarglike/web_build/html5game/snd_exit.ogg,7695,2026-11-16 13:38:21.175000
+assets/Adventure/blarglike/web_build/html5game/snd_music.ogg,646288,2026-11-16 13:38:21.177000
+assets/Adventure/blarglike/web_build/html5game/snd_nutrient.ogg,8438,2026-11-16 13:38:21.173000
+assets/Adventure/blarglike/web_build/html5game/snd_plant.ogg,3971,2026-11-16 13:38:21.184000
+assets/Adventure/blarglike/web_build/html5game/snd_walk.ogg,3422,2026-11-16 13:38:21.188000
+assets/Adventure/blarglike/web_build/html5game/sound/worklets/audio-worklet.js,26334,2026-11-16 13:38:21.183000
+assets/Adventure/blarglike/web_build/index.html,3587,2026-11-16 13:38:21.193000
+assets/Racing/off-line/web_build/src/css/style.css,99,2026-11-16 13:38:21.197000
+assets/Racing/off-line/web_build/src/index.html,532,2026-11-16 13:38:21.239000
+assets/Racing/off-line/web_build/src/js/ga.js,87696,2026-11-16 13:38:21.184000
+assets/Racing/off-line/web_build/src/js/plugins.js,186018,2026-11-16 13:38:21.207000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJck71Eq-DVxNLISpWE2i9JmYM7VXZ_SDY3IMZDsIms2g44TcToTBH5f2jq9okYqDLQSYtI2RkBK26tgGoZQpDPUKvULr1eNGFZBwPSEd57zVkNFl69zfuGLckqOrOwSlOcuK0Lc7Nmqp0DndpF_wUeZnDC1nxRWxlXPLnN2j --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJckf-g-Ba_6LiBwoYG9yPZ-oKp4Y_g844FayMiXHoY8zmyWq4ZVGSigjbb9Qub-AE_yknqx7dCrxdY-uXUIuq4S2AgVeDGPYnJuUNXLxf5zT9g38GNK74A
+name,size,creationDate
+assets/Racing/off-line/web_build/src/js/script.js,9281,2026-11-16 13:38:21.219000
+assets/Strategy/cavebots/web_build/index.html,879,2026-11-16 13:38:21.216000
+assets/Strategy/cavebots/web_build/main.wasm,14311304,2026-11-16 13:38:21.591000
+assets/Strategy/cavebots/web_build/wasm_exec.js,23299,2026-11-16 13:38:21.251000
+dataset_provenance.json,319,2026-11-16 13:38:21.251000
+games.json,5153,2026-11-16 13:38:21.253000
+gga/__init__.py,0,2026-11-16 13:38:21.251000
+gga/agent_worker.py,15243,2026-11-16 13:38:21.256000
+gga/assets.py,2821,2026-11-16 13:38:21.257000
+gga/browser.py,49075,2026-11-16 13:38:21.276000
+gga/client.py,3383,2026-11-16 13:38:21.273000
+gga/game.py,54755,2026-11-16 13:38:21.286000
+gga/gateway.py,7205,2026-11-16 13:38:21.280000
+gga/inputs.py,32469,2026-11-16 13:38:21.319000
+gga/lockstep.py,24355,2026-11-16 13:38:21.311000
+gga/protocol.py,26263,2026-11-16 13:38:21.323000
+gga/readers/__init__.py,361,2026-11-16 13:38:21.319000
+gga/replay.py,3716,2026-11-16 13:38:21.311000
+gga/runner.py,30861,2026-11-16 13:38:21.320000
+gga/scoring.py,14588,2026-11-16 13:38:21.316000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJckf-g-Ba_6LiBwoYG9yPZ-oKp4Y_g844FayMiXHoY8zmyWq4ZVGSigjbb9Qub-AE_yknqx7dCrxdY-uXUIuq4S2AgVeDGPYnJuUNXLxf5zT9g38GNK74A --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnI0LrIDFDL6pLQgxTr6pccz9g3zXkQSy7UnI0Zcs2BFzgqe8hhnbc9fsvcM-LFy-9rAB3e6odt0QRheVqRaE6frv0AkmeybYMH3w1ZkkIn-a_ONO6UXs9FoYYMXlT4gqmOO4KKZQbpH6HsUVvp5EhNcTm7vRBzwamDcorTqN8gvk6HfLCjGc1m_UZA
+name,size,creationDate
+gga/spec.py,4341,2026-11-16 13:38:21.318000
+gga/state.py,8482,2026-11-16 13:38:21.320000
+kaggle_evaluation/README.md,3657,2026-11-16 13:38:21.318000
+kaggle_evaluation/__init__.py,1024,2026-11-16 13:38:21.321000
+kaggle_evaluation/core/__init__.py,82,2026-11-16 13:38:21.330000
+kaggle_evaluation/core/base_gateway.py,49157,2026-11-16 13:38:21.329000
+kaggle_evaluation/core/contracts.py,22734,2026-11-16 13:38:21.324000
+kaggle_evaluation/core/gateway_discovery.py,7295,2026-11-16 13:38:21.321000
+kaggle_evaluation/core/kaggle_evaluation.proto,4090,2026-11-16 13:38:21.341000
+kaggle_evaluation/core/mcp_shim.py,13058,2026-11-16 13:38:21.319000
+kaggle_evaluation/core/proto_compiler.py,2632,2026-11-16 13:38:21.331000
+kaggle_evaluation/core/relay.py,45511,2026-11-16 13:38:21.347000
+kaggle_evaluation/core/serialization.py,47624,2026-11-16 13:38:21.345000
+kaggle_evaluation/core/telemetry.py,18153,2026-11-16 13:38:21.343000
+kaggle_evaluation/core/templates.py,17875,2026-11-16 13:38:21.343000
+kaggle_evaluation/gga/__init__.py,0,2026-11-16 13:38:21.333000
+kaggle_evaluation/gga/gga_inference_server.py,13047,2026-11-16 13:38:21.347000
+kaggle_evaluation/gga_gateway.py,45341,2026-11-16 13:38:21.351000
+kaggle_evaluation/standard_gateways/README.md,3675,2026-11-16 13:38:21.376000
+kaggle_evaluation/standard_gateways/__init__.py,0,2026-11-16 13:38:21.365000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcnI0LrIDFDL6pLQgxTr6pccz9g3zXkQSy7UnI0Zcs2BFzgqe8hhnbc9fsvcM-LFy-9rAB3e6odt0QRheVqRaE6frv0AkmeybYMH3w1ZkkIn-a_ONO6UXs9FoYYMXlT4gqmOO4KKZQbpH6HsUVvp5EhNcTm7vRBzwamDcorTqN8gvk6HfLCjGc1m_UZA --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJck6IOs8Q9clK6qix95FK1PT8kX__emwiBk3WJAINA79o2NZK3kc-qegl_Zxl6Vw6y2tMzTAWqK75VINTU0DLNZF8UF8oYFyWP9PbgNYHAZGgzGuwZ-oz5ieqXfgFuUZMjgciWeEkiuC-N9R9gsecuxshkb5UAofC8hyL_g9ldNZ9l_tgQ6g6LghfPbGAg
+name,size,creationDate
+kaggle_evaluation/standard_gateways/gateway_config_template.json,134,2026-11-16 13:38:21.377000
+kaggle_evaluation/standard_gateways/standard.py,14331,2026-11-16 13:38:21.377000
+kit/browsers/chromium-1223/DEPENDENCIES_VALIDATED,0,2026-11-16 13:38:21.404000
+kit/browsers/chromium-1223/INSTALLATION_COMPLETE,0,2026-11-16 13:38:21.376000
+kit/browsers/chromium-1223/chrome-linux64/ABOUT,248,2026-11-16 13:38:21.381000
+kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json,238,2026-11-16 13:38:21.387000
+kit/browsers/chromium-1223/chrome-linux64/MEIPreload/preloaded_data.pb,8254,2026-11-16 13:38:21.404000
+kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json,122,2026-11-16 13:38:21.376000
+kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/privacy-sandbox-attestations.dat,7624,2026-11-16 13:38:21.381000
+kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/LICENSE,473,2026-11-16 13:38:21.381000
+kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so,21681344,2026-11-16 13:38:21.746000
+kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json,838,2026-11-16 13:38:21.394000
+kit/browsers/chromium-1223/chrome-linux64/chrome,276917464,2026-11-16 13:38:30.235000
+kit/browsers/chromium-1223/chrome-linux64/chrome-wrapper,4510,2026-11-16 13:38:23.669000
+kit/browsers/chromium-1223/chrome-linux64/chrome_100_percent.pak,730163,2026-11-16 13:38:23.678000
+kit/browsers/chromium-1223/chrome-linux64/chrome_200_percent.pak,1228936,2026-11-16 13:38:23.700000
+kit/browsers/chromium-1223/chrome-linux64/chrome_crashpad_handler,1951440,2026-11-16 13:38:23.723000
+kit/browsers/chromium-1223/chrome-linux64/chrome_sandbox,15232,2026-11-16 13:38:23.686000
+kit/browsers/chromium-1223/chrome-linux64/deb.deps,659,2026-11-16 13:38:23.696000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-af.hyb,72640,2026-11-16 13:38:23.688000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJck6IOs8Q9clK6qix95FK1PT8kX__emwiBk3WJAINA79o2NZK3kc-qegl_Zxl6Vw6y2tMzTAWqK75VINTU0DLNZF8UF8oYFyWP9PbgNYHAZGgzGuwZ-oz5ieqXfgFuUZMjgciWeEkiuC-N9R9gsecuxshkb5UAofC8hyL_g9ldNZ9l_tgQ6g6LghfPbGAg --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJclZCaRZDK38RaszV2SK4cLnWQXFuPNDahp5PuOc6DcRRLQyWv1TpQt2fjchds6BJ8eSMab4TYWUbDo91U15W2_rSp6nZHHzFLvk034oWSFI1B1WzPUJiCrgk2GmTorNBtJtGTETlNO6T-TdXZYLYOGKv0zSylqWuAK6cVFo576SgDQsS8INHQDDLU5wOw
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-as.hyb,703,2026-11-16 13:38:23.692000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-be.hyb,6098,2026-11-16 13:38:23.684000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-bg.hyb,3467,2026-11-16 13:38:23.714000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-bn.hyb,703,2026-11-16 13:38:23.717000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cs.hyb,64245,2026-11-16 13:38:23.707000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cu.hyb,52842,2026-11-16 13:38:23.688000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-cy.hyb,35913,2026-11-16 13:38:23.712000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-da.hyb,6967,2026-11-16 13:38:23.697000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-1901.hyb,121393,2026-11-16 13:38:23.708000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-1996.hyb,120412,2026-11-16 13:38:23.721000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-de-ch-1901.hyb,120218,2026-11-16 13:38:23.751000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-el.hyb,4219,2026-11-16 13:38:23.701000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-en-gb.hyb,46607,2026-11-16 13:38:23.711000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-en-us.hyb,59802,2026-11-16 13:38:23.724000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-es.hyb,14995,2026-11-16 13:38:23.701000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-et.hyb,21421,2026-11-16 13:38:23.707000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-eu.hyb,665,2026-11-16 13:38:23.721000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-fr.hyb,8165,2026-11-16 13:38:23.712000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ga.hyb,35824,2026-11-16 13:38:23.708000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-gl.hyb,9289,2026-11-16 13:38:23.703000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJclZCaRZDK38RaszV2SK4cLnWQXFuPNDahp5PuOc6DcRRLQyWv1TpQt2fjchds6BJ8eSMab4TYWUbDo91U15W2_rSp6nZHHzFLvk034oWSFI1B1WzPUJiCrgk2GmTorNBtJtGTETlNO6T-TdXZYLYOGKv0zSylqWuAK6cVFo576SgDQsS8INHQDDLU5wOw --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcmNG5r452TspN_h6SMfg7knj60_WOGsW3NOB32mDTqDxSxJtOX4r40XEyUQEL_HzJTotwOXqNFqmltnTj4Dc5FWCPyGrwvXXX2MNJDc-aX9kWldQliL2LyHBy2JFERKkWRFbGpLx03NxBSugVqzlO4rg1nzoH0_jcoFCcQFQWZ609gQo0G1ZhgrG3x4Rg
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-gu.hyb,655,2026-11-16 13:38:23.709000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hi.hyb,687,2026-11-16 13:38:23.708000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hr.hyb,3031,2026-11-16 13:38:23.710000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hu.hyb,317251,2026-11-16 13:38:23.740000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-hy.hyb,605,2026-11-16 13:38:23.721000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-it.hyb,2512,2026-11-16 13:38:23.712000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ka.hyb,9996,2026-11-16 13:38:23.733000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-kn.hyb,711,2026-11-16 13:38:23.722000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-la.hyb,1839,2026-11-16 13:38:23.726000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-lt.hyb,7774,2026-11-16 13:38:23.723000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-lv.hyb,38602,2026-11-16 13:38:23.729000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ml.hyb,776,2026-11-16 13:38:23.725000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mn-cyrl.hyb,5142,2026-11-16 13:38:23.724000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mr.hyb,687,2026-11-16 13:38:23.711000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-mul-ethi.hyb,3740,2026-11-16 13:38:23.731000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nb.hyb,145263,2026-11-16 13:38:23.734000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nl.hyb,77080,2026-11-16 13:38:23.719000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-nn.hyb,145263,2026-11-16 13:38:23.749000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-or.hyb,647,2026-11-16 13:38:23.724000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-pa.hyb,607,2026-11-16 13:38:23.737000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcmNG5r452TspN_h6SMfg7knj60_WOGsW3NOB32mDTqDxSxJtOX4r40XEyUQEL_HzJTotwOXqNFqmltnTj4Dc5FWCPyGrwvXXX2MNJDc-aX9kWldQliL2LyHBy2JFERKkWRFbGpLx03NxBSugVqzlO4rg1nzoH0_jcoFCcQFQWZ609gQo0G1ZhgrG3x4Rg --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcn-n0mAh8r5FPBb7KGs0_QUREI30FuY8RxEW0OAj36Vu4djBbF2U5tRNlTwwxnicd3s3l9qPRbGSYkcz4vlgT-DwRrtpHHB6dbLmXcu6GxPpzt_dtjJoMex2U78_yQ-xxIeOEPPNum4sRxhsb8lvF4sC3S2ImSBpIDnoCwnjCBm97SO1gH7i8DVZnI
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-pt.hyb,1414,2026-11-16 13:38:23.729000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ru.hyb,19886,2026-11-16 13:38:23.736000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sk.hyb,64103,2026-11-16 13:38:23.735000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sl.hyb,6631,2026-11-16 13:38:23.738000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sq.hyb,2013,2026-11-16 13:38:23.762000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-sv.hyb,72119,2026-11-16 13:38:23.754000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-ta.hyb,554,2026-11-16 13:38:23.735000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-te.hyb,703,2026-11-16 13:38:23.729000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-tk.hyb,2712,2026-11-16 13:38:23.752000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-uk.hyb,19417,2026-11-16 13:38:23.769000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/hyph-und-ethi.hyb,3484,2026-11-16 13:38:23.738000
+kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json,77,2026-11-16 13:38:23.742000
+kit/browsers/chromium-1223/chrome-linux64/icudtl.dat,10876464,2026-11-16 13:38:24.116000
+kit/browsers/chromium-1223/chrome-linux64/libEGL.so,255120,2026-11-16 13:38:24.680000
+kit/browsers/chromium-1223/chrome-linux64/libGLESv2.so,6435792,2026-11-16 13:38:24.069000
+kit/browsers/chromium-1223/chrome-linux64/libvk_swiftshader.so,4373176,2026-11-16 13:38:24.080000
+kit/browsers/chromium-1223/chrome-linux64/libvulkan.so.1,656696,2026-11-16 13:38:23.998000
+kit/browsers/chromium-1223/chrome-linux64/locales/af.pak,634486,2026-11-16 13:38:23.991000
+kit/browsers/chromium-1223/chrome-linux64/locales/af_FEMININE.pak,18,2026-11-16 13:38:24.016000
+kit/browsers/chromium-1223/chrome-linux64/locales/af_MASCULINE.pak,18,2026-11-16 13:38:23.967000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcn-n0mAh8r5FPBb7KGs0_QUREI30FuY8RxEW0OAj36Vu4djBbF2U5tRNlTwwxnicd3s3l9qPRbGSYkcz4vlgT-DwRrtpHHB6dbLmXcu6GxPpzt_dtjJoMex2U78_yQ-xxIeOEPPNum4sRxhsb8lvF4sC3S2ImSBpIDnoCwnjCBm97SO1gH7i8DVZnI --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcmLwaj-xeSE1Pg6aCAexNLjJBWj1p20v7ZGFTDR0zWzJDRvOo0tkmFtneEUOA1C6s7ThyQCYsltG3Y6LAq69n-bbUNIf8kTPoSsR8ncLsnfpyxKi26Mpk65cczqSSIotMULnduTmpbjGy_9rUiq_IgpvN3udxH5SBSM-AbNQQyToJXq6yVtOmybLdA
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/af_NEUTER.pak,18,2026-11-16 13:38:23.958000
+kit/browsers/chromium-1223/chrome-linux64/locales/am.pak,1030750,2026-11-16 13:38:23.987000
+kit/browsers/chromium-1223/chrome-linux64/locales/am_FEMININE.pak,18,2026-11-16 13:38:23.976000
+kit/browsers/chromium-1223/chrome-linux64/locales/am_MASCULINE.pak,18,2026-11-16 13:38:23.975000
+kit/browsers/chromium-1223/chrome-linux64/locales/am_NEUTER.pak,18,2026-11-16 13:38:23.986000
+kit/browsers/chromium-1223/chrome-linux64/locales/ar.pak,1141646,2026-11-16 13:38:24.011000
+kit/browsers/chromium-1223/chrome-linux64/locales/ar_FEMININE.pak,18,2026-11-16 13:38:23.985000
+kit/browsers/chromium-1223/chrome-linux64/locales/ar_MASCULINE.pak,18,2026-11-16 13:38:23.996000
+kit/browsers/chromium-1223/chrome-linux64/locales/ar_NEUTER.pak,18,2026-11-16 13:38:23.987000
+kit/browsers/chromium-1223/chrome-linux64/locales/bg.pak,1176762,2026-11-16 13:38:24.027000
+kit/browsers/chromium-1223/chrome-linux64/locales/bg_FEMININE.pak,18,2026-11-16 13:38:23.994000
+kit/browsers/chromium-1223/chrome-linux64/locales/bg_MASCULINE.pak,18,2026-11-16 13:38:24.003000
+kit/browsers/chromium-1223/chrome-linux64/locales/bg_NEUTER.pak,18,2026-11-16 13:38:24.011000
+kit/browsers/chromium-1223/chrome-linux64/locales/bn.pak,1511144,2026-11-16 13:38:24.031000
+kit/browsers/chromium-1223/chrome-linux64/locales/bn_FEMININE.pak,18,2026-11-16 13:38:24.030000
+kit/browsers/chromium-1223/chrome-linux64/locales/bn_MASCULINE.pak,18,2026-11-16 13:38:24.021000
+kit/browsers/chromium-1223/chrome-linux64/locales/bn_NEUTER.pak,18,2026-11-16 13:38:24.014000
+kit/browsers/chromium-1223/chrome-linux64/locales/ca.pak,724921,2026-11-16 13:38:24.037000
+kit/browsers/chromium-1223/chrome-linux64/locales/ca_FEMININE.pak,18,2026-11-16 13:38:24.017000
+kit/browsers/chromium-1223/chrome-linux64/locales/ca_MASCULINE.pak,18,2026-11-16 13:38:24.038000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcmLwaj-xeSE1Pg6aCAexNLjJBWj1p20v7ZGFTDR0zWzJDRvOo0tkmFtneEUOA1C6s7ThyQCYsltG3Y6LAq69n-bbUNIf8kTPoSsR8ncLsnfpyxKi26Mpk65cczqSSIotMULnduTmpbjGy_9rUiq_IgpvN3udxH5SBSM-AbNQQyToJXq6yVtOmybLdA --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJclbHPVLOldM7QTivhtyE2Punb6Yy7Uf3-XyiUj2AJnOdOH4Z8fVPOk4n8jjhAaYembSE0j8sfXr-J3kS8tvnuwDaRj8B7RiZjWXbjNyICGMrgivXm0dbN8ocdlyLFy7BbGzBHh1G2eJLGIekV2Pz0EqM8R9fx2YVXrlHXpUrdTgyd-mVJuZOABAMa73nXQ
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/ca_NEUTER.pak,18,2026-11-16 13:38:24.016000
+kit/browsers/chromium-1223/chrome-linux64/locales/cs.pak,743550,2026-11-16 13:38:24.047000
+kit/browsers/chromium-1223/chrome-linux64/locales/cs_FEMININE.pak,18,2026-11-16 13:38:24.025000
+kit/browsers/chromium-1223/chrome-linux64/locales/cs_MASCULINE.pak,18,2026-11-16 13:38:24.008000
+kit/browsers/chromium-1223/chrome-linux64/locales/cs_NEUTER.pak,18,2026-11-16 13:38:24.036000
+kit/browsers/chromium-1223/chrome-linux64/locales/da.pak,672772,2026-11-16 13:38:24.040000
+kit/browsers/chromium-1223/chrome-linux64/locales/da_FEMININE.pak,18,2026-11-16 13:38:24.054000
+kit/browsers/chromium-1223/chrome-linux64/locales/da_MASCULINE.pak,18,2026-11-16 13:38:24.044000
+kit/browsers/chromium-1223/chrome-linux64/locales/da_NEUTER.pak,18,2026-11-16 13:38:24.027000
+kit/browsers/chromium-1223/chrome-linux64/locales/de.pak,726730,2026-11-16 13:38:24.060000
+kit/browsers/chromium-1223/chrome-linux64/locales/de_FEMININE.pak,18,2026-11-16 13:38:24.041000
+kit/browsers/chromium-1223/chrome-linux64/locales/de_MASCULINE.pak,18,2026-11-16 13:38:24.063000
+kit/browsers/chromium-1223/chrome-linux64/locales/de_NEUTER.pak,18,2026-11-16 13:38:24.056000
+kit/browsers/chromium-1223/chrome-linux64/locales/el.pak,1292155,2026-11-16 13:38:24.088000
+kit/browsers/chromium-1223/chrome-linux64/locales/el_FEMININE.pak,18,2026-11-16 13:38:24.051000
+kit/browsers/chromium-1223/chrome-linux64/locales/el_MASCULINE.pak,18,2026-11-16 13:38:24.047000
+kit/browsers/chromium-1223/chrome-linux64/locales/el_NEUTER.pak,18,2026-11-16 13:38:24.059000
+kit/browsers/chromium-1223/chrome-linux64/locales/en-GB.pak,580387,2026-11-16 13:38:24.074000
+kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_FEMININE.pak,18,2026-11-16 13:38:24.060000
+kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_MASCULINE.pak,18,2026-11-16 13:38:24.079000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJclbHPVLOldM7QTivhtyE2Punb6Yy7Uf3-XyiUj2AJnOdOH4Z8fVPOk4n8jjhAaYembSE0j8sfXr-J3kS8tvnuwDaRj8B7RiZjWXbjNyICGMrgivXm0dbN8ocdlyLFy7BbGzBHh1G2eJLGIekV2Pz0EqM8R9fx2YVXrlHXpUrdTgyd-mVJuZOABAMa73nXQ --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnKGqbIxKtW7HTrYrcRjBajEVLatumSiu-MR3QEI6aZhxbBtrXes9zZs4JDCwfVyME2X4ovqCZ8LXqHkefszGZRkEHCMSEv4_Wnv17Lh36yTsH9OFjAWvCk0TX4kOXclCyUrF0ljg2AJI5ClEA_4DCLIQyErzbb5kOdhYRmTuThG1CZcdSUSiap2d8
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/en-GB_NEUTER.pak,18,2026-11-16 13:38:24.083000
+kit/browsers/chromium-1223/chrome-linux64/locales/en-US.pak,586941,2026-11-16 13:38:24.069000
+kit/browsers/chromium-1223/chrome-linux64/locales/en-US_FEMININE.pak,18,2026-11-16 13:38:24.076000
+kit/browsers/chromium-1223/chrome-linux64/locales/en-US_MASCULINE.pak,18,2026-11-16 13:38:24.052000
+kit/browsers/chromium-1223/chrome-linux64/locales/en-US_NEUTER.pak,18,2026-11-16 13:38:24.071000
+kit/browsers/chromium-1223/chrome-linux64/locales/es-419.pak,711188,2026-11-16 13:38:24.107000
+kit/browsers/chromium-1223/chrome-linux64/locales/es-419_FEMININE.pak,18,2026-11-16 13:38:24.103000
+kit/browsers/chromium-1223/chrome-linux64/locales/es-419_MASCULINE.pak,18,2026-11-16 13:38:24.063000
+kit/browsers/chromium-1223/chrome-linux64/locales/es-419_NEUTER.pak,18,2026-11-16 13:38:24.084000
+kit/browsers/chromium-1223/chrome-linux64/locales/es.pak,705259,2026-11-16 13:38:24.088000
+kit/browsers/chromium-1223/chrome-linux64/locales/es_FEMININE.pak,18,2026-11-16 13:38:24.102000
+kit/browsers/chromium-1223/chrome-linux64/locales/es_MASCULINE.pak,18,2026-11-16 13:38:24.086000
+kit/browsers/chromium-1223/chrome-linux64/locales/es_NEUTER.pak,18,2026-11-16 13:38:24.071000
+kit/browsers/chromium-1223/chrome-linux64/locales/et.pak,646198,2026-11-16 13:38:24.117000
+kit/browsers/chromium-1223/chrome-linux64/locales/et_FEMININE.pak,18,2026-11-16 13:38:24.101000
+kit/browsers/chromium-1223/chrome-linux64/locales/et_MASCULINE.pak,18,2026-11-16 13:38:24.096000
+kit/browsers/chromium-1223/chrome-linux64/locales/et_NEUTER.pak,18,2026-11-16 13:38:24.133000
+kit/browsers/chromium-1223/chrome-linux64/locales/fa.pak,1061403,2026-11-16 13:38:24.114000
+kit/browsers/chromium-1223/chrome-linux64/locales/fa_FEMININE.pak,18,2026-11-16 13:38:24.094000
+kit/browsers/chromium-1223/chrome-linux64/locales/fa_MASCULINE.pak,18,2026-11-16 13:38:24.117000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcnKGqbIxKtW7HTrYrcRjBajEVLatumSiu-MR3QEI6aZhxbBtrXes9zZs4JDCwfVyME2X4ovqCZ8LXqHkefszGZRkEHCMSEv4_Wnv17Lh36yTsH9OFjAWvCk0TX4kOXclCyUrF0ljg2AJI5ClEA_4DCLIQyErzbb5kOdhYRmTuThG1CZcdSUSiap2d8 --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnUAXA6gFuT3UMd-3HSxQD6jgKzG6dYVC1aOWo7eba3KXMSI1cXcP3vWoh2wDfoH9gjMvQTvXW8H_xoyp1ku3Kn8CEp68KWTu3h5rzduWPkF0HMmh_LK3Htail710iEX2HsUvcCMyysZy0twPCKVOSlzWzyBdyCD9ModLvjDNEQ7h22bwD840iGf84
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/fa_NEUTER.pak,18,2026-11-16 13:38:24.104000
+kit/browsers/chromium-1223/chrome-linux64/locales/fi.pak,655208,2026-11-16 13:38:24.134000
+kit/browsers/chromium-1223/chrome-linux64/locales/fi_FEMININE.pak,18,2026-11-16 13:38:24.125000
+kit/browsers/chromium-1223/chrome-linux64/locales/fi_MASCULINE.pak,18,2026-11-16 13:38:24.108000
+kit/browsers/chromium-1223/chrome-linux64/locales/fi_NEUTER.pak,18,2026-11-16 13:38:24.107000
+kit/browsers/chromium-1223/chrome-linux64/locales/fil.pak,742879,2026-11-16 13:38:24.131000
+kit/browsers/chromium-1223/chrome-linux64/locales/fil_FEMININE.pak,18,2026-11-16 13:38:24.131000
+kit/browsers/chromium-1223/chrome-linux64/locales/fil_MASCULINE.pak,18,2026-11-16 13:38:24.129000
+kit/browsers/chromium-1223/chrome-linux64/locales/fil_NEUTER.pak,18,2026-11-16 13:38:24.103000
+kit/browsers/chromium-1223/chrome-linux64/locales/fr.pak,769807,2026-11-16 13:38:24.128000
+kit/browsers/chromium-1223/chrome-linux64/locales/fr_FEMININE.pak,18,2026-11-16 13:38:24.119000
+kit/browsers/chromium-1223/chrome-linux64/locales/fr_MASCULINE.pak,18,2026-11-16 13:38:24.100000
+kit/browsers/chromium-1223/chrome-linux64/locales/fr_NEUTER.pak,18,2026-11-16 13:38:24.109000
+kit/browsers/chromium-1223/chrome-linux64/locales/gu.pak,1497581,2026-11-16 13:38:24.156000
+kit/browsers/chromium-1223/chrome-linux64/locales/gu_FEMININE.pak,18,2026-11-16 13:38:24.133000
+kit/browsers/chromium-1223/chrome-linux64/locales/gu_MASCULINE.pak,18,2026-11-16 13:38:24.143000
+kit/browsers/chromium-1223/chrome-linux64/locales/gu_NEUTER.pak,18,2026-11-16 13:38:24.140000
+kit/browsers/chromium-1223/chrome-linux64/locales/he.pak,934274,2026-11-16 13:38:24.152000
+kit/browsers/chromium-1223/chrome-linux64/locales/he_FEMININE.pak,18,2026-11-16 13:38:24.138000
+kit/browsers/chromium-1223/chrome-linux64/locales/he_MASCULINE.pak,18,2026-11-16 13:38:24.160000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcnUAXA6gFuT3UMd-3HSxQD6jgKzG6dYVC1aOWo7eba3KXMSI1cXcP3vWoh2wDfoH9gjMvQTvXW8H_xoyp1ku3Kn8CEp68KWTu3h5rzduWPkF0HMmh_LK3Htail710iEX2HsUvcCMyysZy0twPCKVOSlzWzyBdyCD9ModLvjDNEQ7h22bwD840iGf84 --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJclhBUCWaGKtrMTCEyD4_OVDyBO-EjlJseL2VpjowW2XN3iQyxXca1zLhGKW1VTU8LxP5kB4cDQbVy2v4WhgbyKuWP7kbdooJmQHiKmx79fty1iW0JFnH6g8Zi0V5XWpEyjk3AHsqb3xT8mwkLJ4QRpPQjQBOWL2pm0DxmiVfsASFGB6R24IVkP33JE
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/he_NEUTER.pak,18,2026-11-16 13:38:24.142000
+kit/browsers/chromium-1223/chrome-linux64/locales/hi.pak,1598292,2026-11-16 13:38:24.189000
+kit/browsers/chromium-1223/chrome-linux64/locales/hi_FEMININE.pak,18,2026-11-16 13:38:24.150000
+kit/browsers/chromium-1223/chrome-linux64/locales/hi_MASCULINE.pak,18,2026-11-16 13:38:24.146000
+kit/browsers/chromium-1223/chrome-linux64/locales/hi_NEUTER.pak,18,2026-11-16 13:38:24.156000
+kit/browsers/chromium-1223/chrome-linux64/locales/hr.pak,716605,2026-11-16 13:38:24.155000
+kit/browsers/chromium-1223/chrome-linux64/locales/hr_FEMININE.pak,18,2026-11-16 13:38:24.154000
+kit/browsers/chromium-1223/chrome-linux64/locales/hr_MASCULINE.pak,18,2026-11-16 13:38:24.185000
+kit/browsers/chromium-1223/chrome-linux64/locales/hr_NEUTER.pak,18,2026-11-16 13:38:24.150000
+kit/browsers/chromium-1223/chrome-linux64/locales/hu.pak,767514,2026-11-16 13:38:24.167000
+kit/browsers/chromium-1223/chrome-linux64/locales/hu_FEMININE.pak,18,2026-11-16 13:38:24.207000
+kit/browsers/chromium-1223/chrome-linux64/locales/hu_MASCULINE.pak,18,2026-11-16 13:38:24.158000
+kit/browsers/chromium-1223/chrome-linux64/locales/hu_NEUTER.pak,18,2026-11-16 13:38:24.168000
+kit/browsers/chromium-1223/chrome-linux64/locales/id.pak,635413,2026-11-16 13:38:24.175000
+kit/browsers/chromium-1223/chrome-linux64/locales/id_FEMININE.pak,18,2026-11-16 13:38:24.166000
+kit/browsers/chromium-1223/chrome-linux64/locales/id_MASCULINE.pak,18,2026-11-16 13:38:24.163000
+kit/browsers/chromium-1223/chrome-linux64/locales/id_NEUTER.pak,18,2026-11-16 13:38:24.191000
+kit/browsers/chromium-1223/chrome-linux64/locales/it.pak,700844,2026-11-16 13:38:24.207000
+kit/browsers/chromium-1223/chrome-linux64/locales/it_FEMININE.pak,18,2026-11-16 13:38:24.183000
+kit/browsers/chromium-1223/chrome-linux64/locales/it_MASCULINE.pak,18,2026-11-16 13:38:24.174000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJclhBUCWaGKtrMTCEyD4_OVDyBO-EjlJseL2VpjowW2XN3iQyxXca1zLhGKW1VTU8LxP5kB4cDQbVy2v4WhgbyKuWP7kbdooJmQHiKmx79fty1iW0JFnH6g8Zi0V5XWpEyjk3AHsqb3xT8mwkLJ4QRpPQjQBOWL2pm0DxmiVfsASFGB6R24IVkP33JE --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcm8338EZoOCPWUPnGxTdjX6BJe6aJrNnWFa3vvRTbLfYasHGB0QV3035_Q8lnbKETgIjtgWYf6mtF0yTJSYkYyd8Lp9fvYp1NhO5CRHlQwgRmtvYWpGR8LJRzfiCoxhBG33QKEEjdlmdyiTYcc3myw0qauJQrWOpItdFpbBIMYYUj4OWmQSdiXgJMQ
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/it_NEUTER.pak,18,2026-11-16 13:38:24.243000
+kit/browsers/chromium-1223/chrome-linux64/locales/ja.pak,849202,2026-11-16 13:38:24.205000
+kit/browsers/chromium-1223/chrome-linux64/locales/ja_FEMININE.pak,18,2026-11-16 13:38:24.176000
+kit/browsers/chromium-1223/chrome-linux64/locales/ja_MASCULINE.pak,18,2026-11-16 13:38:24.192000
+kit/browsers/chromium-1223/chrome-linux64/locales/ja_NEUTER.pak,18,2026-11-16 13:38:24.186000
+kit/browsers/chromium-1223/chrome-linux64/locales/kn.pak,1711499,2026-11-16 13:38:24.221000
+kit/browsers/chromium-1223/chrome-linux64/locales/kn_FEMININE.pak,18,2026-11-16 13:38:24.192000
+kit/browsers/chromium-1223/chrome-linux64/locales/kn_MASCULINE.pak,18,2026-11-16 13:38:24.191000
+kit/browsers/chromium-1223/chrome-linux64/locales/kn_NEUTER.pak,18,2026-11-16 13:38:24.215000
+kit/browsers/chromium-1223/chrome-linux64/locales/ko.pak,720620,2026-11-16 13:38:24.207000
+kit/browsers/chromium-1223/chrome-linux64/locales/ko_FEMININE.pak,18,2026-11-16 13:38:24.219000
+kit/browsers/chromium-1223/chrome-linux64/locales/ko_MASCULINE.pak,18,2026-11-16 13:38:24.225000
+kit/browsers/chromium-1223/chrome-linux64/locales/ko_NEUTER.pak,18,2026-11-16 13:38:24.213000
+kit/browsers/chromium-1223/chrome-linux64/locales/lt.pak,779940,2026-11-16 13:38:24.231000
+kit/browsers/chromium-1223/chrome-linux64/locales/lt_FEMININE.pak,18,2026-11-16 13:38:24.218000
+kit/browsers/chromium-1223/chrome-linux64/locales/lt_MASCULINE.pak,18,2026-11-16 13:38:24.222000
+kit/browsers/chromium-1223/chrome-linux64/locales/lt_NEUTER.pak,18,2026-11-16 13:38:24.221000
+kit/browsers/chromium-1223/chrome-linux64/locales/lv.pak,776562,2026-11-16 13:38:24.241000
+kit/browsers/chromium-1223/chrome-linux64/locales/lv_FEMININE.pak,18,2026-11-16 13:38:24.222000
+kit/browsers/chromium-1223/chrome-linux64/locales/lv_MASCULINE.pak,18,2026-11-16 13:38:24.259000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcm8338EZoOCPWUPnGxTdjX6BJe6aJrNnWFa3vvRTbLfYasHGB0QV3035_Q8lnbKETgIjtgWYf6mtF0yTJSYkYyd8Lp9fvYp1NhO5CRHlQwgRmtvYWpGR8LJRzfiCoxhBG33QKEEjdlmdyiTYcc3myw0qauJQrWOpItdFpbBIMYYUj4OWmQSdiXgJMQ --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnrhBPO4Wv-Bh7HBZnnisxjd9b1VrhO7kvlSVzffSSw9Jg0DMm5sVIjhjR1wesjiBYuMq9vVmkGYaEuPOaTm5eeUW2fESnzbBB45GgDMEVLTo6rLphM8lN25y8o0PacI9xJsyTyT9cs6VNglMcnaQzofo5JHyhFwKxnGFQwcQ5GhNdW7K5yzBzLq_c
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/lv_NEUTER.pak,18,2026-11-16 13:38:24.225000
+kit/browsers/chromium-1223/chrome-linux64/locales/ml.pak,1761692,2026-11-16 13:38:24.268000
+kit/browsers/chromium-1223/chrome-linux64/locales/ml_FEMININE.pak,18,2026-11-16 13:38:24.229000
+kit/browsers/chromium-1223/chrome-linux64/locales/ml_MASCULINE.pak,18,2026-11-16 13:38:24.244000
+kit/browsers/chromium-1223/chrome-linux64/locales/ml_NEUTER.pak,18,2026-11-16 13:38:24.237000
+kit/browsers/chromium-1223/chrome-linux64/locales/mr.pak,1462441,2026-11-16 13:38:24.306000
+kit/browsers/chromium-1223/chrome-linux64/locales/mr_FEMININE.pak,18,2026-11-16 13:38:24.241000
+kit/browsers/chromium-1223/chrome-linux64/locales/mr_MASCULINE.pak,18,2026-11-16 13:38:24.268000
+kit/browsers/chromium-1223/chrome-linux64/locales/mr_NEUTER.pak,18,2026-11-16 13:38:24.244000
+kit/browsers/chromium-1223/chrome-linux64/locales/ms.pak,666142,2026-11-16 13:38:24.281000
+kit/browsers/chromium-1223/chrome-linux64/locales/ms_FEMININE.pak,18,2026-11-16 13:38:24.254000
+kit/browsers/chromium-1223/chrome-linux64/locales/ms_MASCULINE.pak,18,2026-11-16 13:38:24.275000
+kit/browsers/chromium-1223/chrome-linux64/locales/ms_NEUTER.pak,18,2026-11-16 13:38:24.264000
+kit/browsers/chromium-1223/chrome-linux64/locales/nb.pak,639324,2026-11-16 13:38:24.277000
+kit/browsers/chromium-1223/chrome-linux64/locales/nb_FEMININE.pak,18,2026-11-16 13:38:24.309000
+kit/browsers/chromium-1223/chrome-linux64/locales/nb_MASCULINE.pak,18,2026-11-16 13:38:24.269000
+kit/browsers/chromium-1223/chrome-linux64/locales/nb_NEUTER.pak,18,2026-11-16 13:38:24.288000
+kit/browsers/chromium-1223/chrome-linux64/locales/nl.pak,666534,2026-11-16 13:38:24.338000
+kit/browsers/chromium-1223/chrome-linux64/locales/nl_FEMININE.pak,18,2026-11-16 13:38:24.280000
+kit/browsers/chromium-1223/chrome-linux64/locales/nl_MASCULINE.pak,18,2026-11-16 13:38:24.271000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcnrhBPO4Wv-Bh7HBZnnisxjd9b1VrhO7kvlSVzffSSw9Jg0DMm5sVIjhjR1wesjiBYuMq9vVmkGYaEuPOaTm5eeUW2fESnzbBB45GgDMEVLTo6rLphM8lN25y8o0PacI9xJsyTyT9cs6VNglMcnaQzofo5JHyhFwKxnGFQwcQ5GhNdW7K5yzBzLq_c --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJck-7i9-P3Fhp0sQ6Lt-AkvNnCRoioCIpwiDgLH21Zl9a-ysEGf6M4RBWudRth_ZS_y25Z--mbZlTwYE2J5Bu_2vrqPKjpcXh8GjVJT7HfOcGufcUPqstlINXkpQ-9oNRy7o2r6k6_MaxfCDSwR-olTOLoz1zTyNdWTiWYxO4pqrZvyCaV45oQ0e6oQ
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/nl_NEUTER.pak,18,2026-11-16 13:38:24.281000
+kit/browsers/chromium-1223/chrome-linux64/locales/pl.pak,744873,2026-11-16 13:38:24.308000
+kit/browsers/chromium-1223/chrome-linux64/locales/pl_FEMININE.pak,18,2026-11-16 13:38:24.266000
+kit/browsers/chromium-1223/chrome-linux64/locales/pl_MASCULINE.pak,18,2026-11-16 13:38:24.303000
+kit/browsers/chromium-1223/chrome-linux64/locales/pl_NEUTER.pak,18,2026-11-16 13:38:24.275000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR.pak,697406,2026-11-16 13:38:24.297000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR_FEMININE.pak,18,2026-11-16 13:38:24.296000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR_MASCULINE.pak,18,2026-11-16 13:38:24.278000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-BR_NEUTER.pak,18,2026-11-16 13:38:24.288000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT.pak,702270,2026-11-16 13:38:24.315000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT_FEMININE.pak,18,2026-11-16 13:38:24.302000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT_MASCULINE.pak,18,2026-11-16 13:38:24.285000
+kit/browsers/chromium-1223/chrome-linux64/locales/pt-PT_NEUTER.pak,18,2026-11-16 13:38:24.301000
+kit/browsers/chromium-1223/chrome-linux64/locales/ro.pak,728203,2026-11-16 13:38:24.325000
+kit/browsers/chromium-1223/chrome-linux64/locales/ro_FEMININE.pak,18,2026-11-16 13:38:24.297000
+kit/browsers/chromium-1223/chrome-linux64/locales/ro_MASCULINE.pak,18,2026-11-16 13:38:24.315000
+kit/browsers/chromium-1223/chrome-linux64/locales/ro_NEUTER.pak,18,2026-11-16 13:38:24.304000
+kit/browsers/chromium-1223/chrome-linux64/locales/ru.pak,1206283,2026-11-16 13:38:24.353000
+kit/browsers/chromium-1223/chrome-linux64/locales/ru_FEMININE.pak,18,2026-11-16 13:38:24.303000
+kit/browsers/chromium-1223/chrome-linux64/locales/ru_MASCULINE.pak,18,2026-11-16 13:38:24.310000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJck-7i9-P3Fhp0sQ6Lt-AkvNnCRoioCIpwiDgLH21Zl9a-ysEGf6M4RBWudRth_ZS_y25Z--mbZlTwYE2J5Bu_2vrqPKjpcXh8GjVJT7HfOcGufcUPqstlINXkpQ-9oNRy7o2r6k6_MaxfCDSwR-olTOLoz1zTyNdWTiWYxO4pqrZvyCaV45oQ0e6oQ --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcmCXaP_h5YB7Ai-Z4K4wUAYm_ut8zQFC_jQaajYu1uz82zZws1K8DHxCTvCZOSlTwfPfedrfyIx1Sz9O1Q_HhK_ZTR_9nyg84UzVz6vUdJVZwwQwlrzlKiXnnLAwooPtOcZ4pzLhVcY2_Foz-FhaHpgf6HGgNPnXw7DyoJP5asheD6B0MNQzxCq7Co
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/ru_NEUTER.pak,18,2026-11-16 13:38:24.338000
+kit/browsers/chromium-1223/chrome-linux64/locales/sk.pak,755586,2026-11-16 13:38:24.334000
+kit/browsers/chromium-1223/chrome-linux64/locales/sk_FEMININE.pak,18,2026-11-16 13:38:24.331000
+kit/browsers/chromium-1223/chrome-linux64/locales/sk_MASCULINE.pak,18,2026-11-16 13:38:24.327000
+kit/browsers/chromium-1223/chrome-linux64/locales/sk_NEUTER.pak,18,2026-11-16 13:38:24.336000
+kit/browsers/chromium-1223/chrome-linux64/locales/sl.pak,723990,2026-11-16 13:38:24.342000
+kit/browsers/chromium-1223/chrome-linux64/locales/sl_FEMININE.pak,18,2026-11-16 13:38:24.319000
+kit/browsers/chromium-1223/chrome-linux64/locales/sl_MASCULINE.pak,18,2026-11-16 13:38:24.331000
+kit/browsers/chromium-1223/chrome-linux64/locales/sl_NEUTER.pak,18,2026-11-16 13:38:24.326000
+kit/browsers/chromium-1223/chrome-linux64/locales/sr.pak,1112053,2026-11-16 13:38:24.344000
+kit/browsers/chromium-1223/chrome-linux64/locales/sr_FEMININE.pak,18,2026-11-16 13:38:24.366000
+kit/browsers/chromium-1223/chrome-linux64/locales/sr_MASCULINE.pak,18,2026-11-16 13:38:24.345000
+kit/browsers/chromium-1223/chrome-linux64/locales/sr_NEUTER.pak,18,2026-11-16 13:38:24.324000
+kit/browsers/chromium-1223/chrome-linux64/locales/sv.pak,647877,2026-11-16 13:38:24.381000
+kit/browsers/chromium-1223/chrome-linux64/locales/sv_FEMININE.pak,18,2026-11-16 13:38:24.348000
+kit/browsers/chromium-1223/chrome-linux64/locales/sv_MASCULINE.pak,18,2026-11-16 13:38:24.366000
+kit/browsers/chromium-1223/chrome-linux64/locales/sv_NEUTER.pak,18,2026-11-16 13:38:24.344000
+kit/browsers/chromium-1223/chrome-linux64/locales/sw.pak,684802,2026-11-16 13:38:24.364000
+kit/browsers/chromium-1223/chrome-linux64/locales/sw_FEMININE.pak,18,2026-11-16 13:38:24.364000
+kit/browsers/chromium-1223/chrome-linux64/locales/sw_MASCULINE.pak,18,2026-11-16 13:38:24.342000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcmCXaP_h5YB7Ai-Z4K4wUAYm_ut8zQFC_jQaajYu1uz82zZws1K8DHxCTvCZOSlTwfPfedrfyIx1Sz9O1Q_HhK_ZTR_9nyg84UzVz6vUdJVZwwQwlrzlKiXnnLAwooPtOcZ4pzLhVcY2_Foz-FhaHpgf6HGgNPnXw7DyoJP5asheD6B0MNQzxCq7Co --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnNcspcGx8Ep9UiYOeGskLKpoFcR9a1BTqgkvJw-cqBZ-t_x2kVw7Ja4BgCO5lB0XkXmCk42YG4jjH2xdzpCMdlJhDTirb3MI8vAzVK2bdwJSFBAJl7_Ka7gfao0YYgyQxtnU9VVsKgJuE0y5fObOHDAXxicBMQwSOS8s699l3E8d9z0fRKQx3CPn8
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/sw_NEUTER.pak,18,2026-11-16 13:38:24.344000
+kit/browsers/chromium-1223/chrome-linux64/locales/ta.pak,1759861,2026-11-16 13:38:24.385000
+kit/browsers/chromium-1223/chrome-linux64/locales/ta_FEMININE.pak,18,2026-11-16 13:38:24.366000
+kit/browsers/chromium-1223/chrome-linux64/locales/ta_MASCULINE.pak,18,2026-11-16 13:38:24.355000
+kit/browsers/chromium-1223/chrome-linux64/locales/ta_NEUTER.pak,18,2026-11-16 13:38:24.370000
+kit/browsers/chromium-1223/chrome-linux64/locales/te.pak,1623039,2026-11-16 13:38:24.387000
+kit/browsers/chromium-1223/chrome-linux64/locales/te_FEMININE.pak,18,2026-11-16 13:38:24.377000
+kit/browsers/chromium-1223/chrome-linux64/locales/te_MASCULINE.pak,18,2026-11-16 13:38:24.360000
+kit/browsers/chromium-1223/chrome-linux64/locales/te_NEUTER.pak,18,2026-11-16 13:38:24.373000
+kit/browsers/chromium-1223/chrome-linux64/locales/th.pak,1366357,2026-11-16 13:38:24.413000
+kit/browsers/chromium-1223/chrome-linux64/locales/th_FEMININE.pak,18,2026-11-16 13:38:24.374000
+kit/browsers/chromium-1223/chrome-linux64/locales/th_MASCULINE.pak,18,2026-11-16 13:38:24.370000
+kit/browsers/chromium-1223/chrome-linux64/locales/th_NEUTER.pak,18,2026-11-16 13:38:24.380000
+kit/browsers/chromium-1223/chrome-linux64/locales/tr.pak,697589,2026-11-16 13:38:24.467000
+kit/browsers/chromium-1223/chrome-linux64/locales/tr_FEMININE.pak,18,2026-11-16 13:38:24.405000
+kit/browsers/chromium-1223/chrome-linux64/locales/tr_MASCULINE.pak,18,2026-11-16 13:38:24.388000
+kit/browsers/chromium-1223/chrome-linux64/locales/tr_NEUTER.pak,18,2026-11-16 13:38:24.388000
+kit/browsers/chromium-1223/chrome-linux64/locales/uk.pak,1210296,2026-11-16 13:38:24.418000
+kit/browsers/chromium-1223/chrome-linux64/locales/uk_FEMININE.pak,18,2026-11-16 13:38:24.393000
+kit/browsers/chromium-1223/chrome-linux64/locales/uk_MASCULINE.pak,18,2026-11-16 13:38:24.406000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcnNcspcGx8Ep9UiYOeGskLKpoFcR9a1BTqgkvJw-cqBZ-t_x2kVw7Ja4BgCO5lB0XkXmCk42YG4jjH2xdzpCMdlJhDTirb3MI8vAzVK2bdwJSFBAJl7_Ka7gfao0YYgyQxtnU9VVsKgJuE0y5fObOHDAXxicBMQwSOS8s699l3E8d9z0fRKQx3CPn8 --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJckVu3rx1wNSG59pi5xaN_VVSWAk2ZeYZAIWRd9n0D-_KJa9cCwNM1Uctp8jc4uoKE3d2U60TQp2a_L49zna4qU3jogfwrTpMQW1nm5mdbgZG1cbdQFhE6j68femLlQ4YH0-HKrB3qKsnFOS_p10V7amqT4aR68MVBOE7MkR34pR4ZXA_dzz-EKsSkBbKrOdCg802LuP64VoSkJVk-YHPIAHXa4Ly9Louri8q0N1YKP2yzBVViCqfrQ
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/locales/uk_NEUTER.pak,18,2026-11-16 13:38:24.400000
+kit/browsers/chromium-1223/chrome-linux64/locales/ur.pak,1039670,2026-11-16 13:38:24.438000
+kit/browsers/chromium-1223/chrome-linux64/locales/ur_FEMININE.pak,18,2026-11-16 13:38:24.402000
+kit/browsers/chromium-1223/chrome-linux64/locales/ur_MASCULINE.pak,18,2026-11-16 13:38:24.409000
+kit/browsers/chromium-1223/chrome-linux64/locales/ur_NEUTER.pak,18,2026-11-16 13:38:24.401000
+kit/browsers/chromium-1223/chrome-linux64/locales/vi.pak,830182,2026-11-16 13:38:24.433000
+kit/browsers/chromium-1223/chrome-linux64/locales/vi_FEMININE.pak,18,2026-11-16 13:38:24.458000
+kit/browsers/chromium-1223/chrome-linux64/locales/vi_MASCULINE.pak,18,2026-11-16 13:38:24.420000
+kit/browsers/chromium-1223/chrome-linux64/locales/vi_NEUTER.pak,18,2026-11-16 13:38:24.423000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN.pak,594189,2026-11-16 13:38:24.530000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN_FEMININE.pak,18,2026-11-16 13:38:24.438000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN_MASCULINE.pak,18,2026-11-16 13:38:24.423000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-CN_NEUTER.pak,18,2026-11-16 13:38:24.430000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW.pak,588064,2026-11-16 13:38:24.457000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW_FEMININE.pak,18,2026-11-16 13:38:24.441000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW_MASCULINE.pak,18,2026-11-16 13:38:24.429000
+kit/browsers/chromium-1223/chrome-linux64/locales/zh-TW_NEUTER.pak,18,2026-11-16 13:38:24.429000
+kit/browsers/chromium-1223/chrome-linux64/product_logo_48.png,2772,2026-11-16 13:38:24.432000
+kit/browsers/chromium-1223/chrome-linux64/resources.pak,14970775,2026-11-16 13:38:24.767000
+kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper/content.js,439,2026-11-16 13:38:24.440000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJckVu3rx1wNSG59pi5xaN_VVSWAk2ZeYZAIWRd9n0D-_KJa9cCwNM1Uctp8jc4uoKE3d2U60TQp2a_L49zna4qU3jogfwrTpMQW1nm5mdbgZG1cbdQFhE6j68femLlQ4YH0-HKrB3qKsnFOS_p10V7amqT4aR68MVBOE7MkR34pR4ZXA_dzz-EKsSkBbKrOdCg802LuP64VoSkJVk-YHPIAHXa4Ly9Louri8q0N1YKP2yzBVViCqfrQ --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcl61-aCeF_0qEltB58yvqLSd5Ffhtcc1FChS_p7pEWZ-mbmGfYvPEJyZiyYphZlpC-tVjQmkx5AOTopAg1cvB8mFH9WX8Dw3Db16WYyy3zMOEPNj-ASxiECfFX44jRCTawomEf5ZhqlFu4_DmNv40Bktif1xQcbWVbQFaL6D-Bgs4gpXhbgZzAXI45cVaIOrEbtYDT1b2c0Hr4xFMApcHkDpIfSy5JrT2D1WQ
+name,size,creationDate
+kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper/gdocs_script.js,1425,2026-11-16 13:38:24.442000
+kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper_manifest.json,2375,2026-11-16 13:38:24.435000
+kit/browsers/chromium-1223/chrome-linux64/resources/inspector_overlay/inspector_overlay_resources.grd,496,2026-11-16 13:38:24.428000
+kit/browsers/chromium-1223/chrome-linux64/resources/inspector_overlay/main.js,84067,2026-11-16 13:38:24.462000
+kit/browsers/chromium-1223/chrome-linux64/rpm.deps,2490,2026-11-16 13:38:24.527000
+kit/browsers/chromium-1223/chrome-linux64/v8_context_snapshot.bin,721176,2026-11-16 13:38:24.537000
+kit/browsers/chromium-1223/chrome-linux64/vk_swiftshader_icd.json,107,2026-11-16 13:38:24.588000
+kit/browsers/chromium_headless_shell-1223/DEPENDENCIES_VALIDATED,0,2026-11-16 13:38:24.514000
+kit/browsers/chromium_headless_shell-1223/INSTALLATION_COMPLETE,0,2026-11-16 13:38:24.513000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/ABOUT,248,2026-11-16 13:38:24.532000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/LICENSE.headless_shell,2047427,2026-11-16 13:38:24.578000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/chrome-headless-shell,188087520,2026-11-16 13:38:31.037000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/deb.deps,659,2026-11-16 13:38:26.527000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/headless_command_resources.pak,3033,2026-11-16 13:38:26.527000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/headless_lib_data.pak,754953,2026-11-16 13:38:26.559000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/headless_lib_strings.pak,4246434,2026-11-16 13:38:26.628000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-af.hyb,72640,2026-11-16 13:38:26.554000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-as.hyb,703,2026-11-16 13:38:26.578000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-be.hyb,6098,2026-11-16 13:38:26.563000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-bg.hyb,3467,2026-11-16 13:38:26.545000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcl61-aCeF_0qEltB58yvqLSd5Ffhtcc1FChS_p7pEWZ-mbmGfYvPEJyZiyYphZlpC-tVjQmkx5AOTopAg1cvB8mFH9WX8Dw3Db16WYyy3zMOEPNj-ASxiECfFX44jRCTawomEf5ZhqlFu4_DmNv40Bktif1xQcbWVbQFaL6D-Bgs4gpXhbgZzAXI45cVaIOrEbtYDT1b2c0Hr4xFMApcHkDpIfSy5JrT2D1WQ --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcmQsIocJ971GLPvNogXq-cXvzokembvyTbYjbcgF-BQNL-6FLA5rA98W8LG3OXWlYuxCKu0H8Q49ENNIcfWqtoIBDFURRNPOKds7c27Po-38iccW-xgG2aDKx5O8BoVFfiY7FcsR0fyVzNgrv51c9XcaMPyoZUhEOC3lH4-DmaoYwV8nM2TAERXpr8XOSYngrwqXY5JQWlryS7CCCOt8j76aQiCpQV46N5WxQ
+name,size,creationDate
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-bn.hyb,703,2026-11-16 13:38:26.554000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-cs.hyb,64245,2026-11-16 13:38:26.558000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-cu.hyb,52842,2026-11-16 13:38:26.558000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-cy.hyb,35913,2026-11-16 13:38:26.563000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-da.hyb,6967,2026-11-16 13:38:26.552000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-de-1901.hyb,121393,2026-11-16 13:38:26.560000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-de-1996.hyb,120412,2026-11-16 13:38:26.585000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-de-ch-1901.hyb,120218,2026-11-16 13:38:26.568000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-el.hyb,4219,2026-11-16 13:38:26.568000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-en-gb.hyb,46607,2026-11-16 13:38:26.555000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-en-us.hyb,59802,2026-11-16 13:38:26.569000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-es.hyb,14995,2026-11-16 13:38:26.571000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-et.hyb,21421,2026-11-16 13:38:26.562000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-eu.hyb,665,2026-11-16 13:38:26.577000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-fr.hyb,8165,2026-11-16 13:38:26.579000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ga.hyb,35824,2026-11-16 13:38:26.581000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-gl.hyb,9289,2026-11-16 13:38:26.576000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-gu.hyb,655,2026-11-16 13:38:26.573000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hi.hyb,687,2026-11-16 13:38:26.582000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hr.hyb,3031,2026-11-16 13:38:26.565000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcmQsIocJ971GLPvNogXq-cXvzokembvyTbYjbcgF-BQNL-6FLA5rA98W8LG3OXWlYuxCKu0H8Q49ENNIcfWqtoIBDFURRNPOKds7c27Po-38iccW-xgG2aDKx5O8BoVFfiY7FcsR0fyVzNgrv51c9XcaMPyoZUhEOC3lH4-DmaoYwV8nM2TAERXpr8XOSYngrwqXY5JQWlryS7CCCOt8j76aQiCpQV46N5WxQ --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcm5ThVOXDvXAm_UVPFwZm8W6YgGH4f48zEeqcFY1QocIYaOpCpCBlwRSJrb2iQmJYvMhi1ux07J2mLNt3EKcI5TGK_JtcMW8IUQo63EeKepXSlLdV-lp1iM3g23CzwPeULTcEhqILIpFtUTHY_e014LAmHWiyovfFBZztJf9kf2E6rFGWITIJvNu3w9-FddB1U9_oKbyj8UmZosGtLfvsafBjsDmP8ST_yAfA
+name,size,creationDate
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hu.hyb,317251,2026-11-16 13:38:26.578000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-hy.hyb,605,2026-11-16 13:38:26.580000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-it.hyb,2512,2026-11-16 13:38:26.589000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ka.hyb,9996,2026-11-16 13:38:26.587000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-kn.hyb,711,2026-11-16 13:38:26.588000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-la.hyb,1839,2026-11-16 13:38:26.577000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-lt.hyb,7774,2026-11-16 13:38:26.577000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-lv.hyb,38602,2026-11-16 13:38:26.591000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ml.hyb,776,2026-11-16 13:38:26.815000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-mn-cyrl.hyb,5142,2026-11-16 13:38:26.588000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-mr.hyb,687,2026-11-16 13:38:26.593000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-mul-ethi.hyb,3740,2026-11-16 13:38:26.608000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-nb.hyb,145263,2026-11-16 13:38:26.588000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-nl.hyb,77080,2026-11-16 13:38:26.601000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-nn.hyb,145263,2026-11-16 13:38:26.604000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-or.hyb,647,2026-11-16 13:38:26.591000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-pa.hyb,607,2026-11-16 13:38:26.592000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-pt.hyb,1414,2026-11-16 13:38:26.583000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ru.hyb,19886,2026-11-16 13:38:26.592000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sk.hyb,64103,2026-11-16 13:38:26.593000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcm5ThVOXDvXAm_UVPFwZm8W6YgGH4f48zEeqcFY1QocIYaOpCpCBlwRSJrb2iQmJYvMhi1ux07J2mLNt3EKcI5TGK_JtcMW8IUQo63EeKepXSlLdV-lp1iM3g23CzwPeULTcEhqILIpFtUTHY_e014LAmHWiyovfFBZztJf9kf2E6rFGWITIJvNu3w9-FddB1U9_oKbyj8UmZosGtLfvsafBjsDmP8ST_yAfA --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcl9Ngv-PAuWvAJ-p12jtXqZl9G_eyHIlXlGeG-YMDgxj7pdQViHQqi-OZizXKT7_b6m49CKZY3ayexPRueXN2zQ871pvd5KBcvdnE8y2oXBdh_jUMRxoQ1p6Bf0IX8bGyDNxaR9fQgN7nPxGHHs8h7Nojb70dUKY0d5VObrueIBiqLAm3q4tG1SwwuuDoYeJwu8freslSIRf_vqb2sV2CrJ-ZBJSbtEqLA
+name,size,creationDate
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sl.hyb,6631,2026-11-16 13:38:26.597000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sq.hyb,2013,2026-11-16 13:38:26.600000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-sv.hyb,72119,2026-11-16 13:38:26.600000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-ta.hyb,554,2026-11-16 13:38:26.603000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-te.hyb,703,2026-11-16 13:38:26.648000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-tk.hyb,2712,2026-11-16 13:38:26.599000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-uk.hyb,19417,2026-11-16 13:38:26.614000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/hyphen-data/hyph-und-ethi.hyb,3484,2026-11-16 13:38:26.611000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/icudtl.dat,10876464,2026-11-16 13:38:26.930000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libEGL.so,255120,2026-11-16 13:38:26.748000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libGLESv2.so,6435792,2026-11-16 13:38:26.990000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libvk_swiftshader.so,4373176,2026-11-16 13:38:26.963000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/libvulkan.so.1,656696,2026-11-16 13:38:26.898000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af.pak,634486,2026-11-16 13:38:26.904000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af_FEMININE.pak,18,2026-11-16 13:38:26.887000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af_MASCULINE.pak,18,2026-11-16 13:38:26.926000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/af_NEUTER.pak,18,2026-11-16 13:38:26.876000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am.pak,1030750,2026-11-16 13:38:26.937000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am_FEMININE.pak,18,2026-11-16 13:38:26.901000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am_MASCULINE.pak,18,2026-11-16 13:38:26.919000
+
++ kaggle competitions files generalist-gaming-agent --page-token CfDJ8DXPm6Y-hepMoQLWDOQfJcl9Ngv-PAuWvAJ-p12jtXqZl9G_eyHIlXlGeG-YMDgxj7pdQViHQqi-OZizXKT7_b6m49CKZY3ayexPRueXN2zQ871pvd5KBcvdnE8y2oXBdh_jUMRxoQ1p6Bf0IX8bGyDNxaR9fQgN7nPxGHHs8h7Nojb70dUKY0d5VObrueIBiqLAm3q4tG1SwwuuDoYeJwu8freslSIRf_vqb2sV2CrJ-ZBJSbtEqLA --csv
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcl0o-MsYfhTWEuVMU0nKZBz23Xs_CQLVcxIvQlTIi5dVEVBLQ3fe7F-HbCxvRydRMNzqZROAWLJNXr_CMPLZJdhe1cBtyqJzveKRdhveR8AqagKgGfqeIcKSkkl5kDvt0iLEO64bUyDhKqylwHXKgdyol2JLH9w5umMRAbK6iZkpI7ry5VWhFgRVPDz-VpWliuNRoCng4d6CnFLZ0CAf68nJYTg7HAobtM
+name,size,creationDate
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/am_NEUTER.pak,18,2026-11-16 13:38:26.912000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar.pak,1141646,2026-11-16 13:38:26.927000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar_FEMININE.pak,18,2026-11-16 13:38:26.921000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar_MASCULINE.pak,18,2026-11-16 13:38:26.939000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ar_NEUTER.pak,18,2026-11-16 13:38:26.918000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg.pak,1176762,2026-11-16 13:38:26.946000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg_FEMININE.pak,18,2026-11-16 13:38:26.928000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg_MASCULINE.pak,18,2026-11-16 13:38:26.919000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bg_NEUTER.pak,18,2026-11-16 13:38:26.935000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn.pak,1511144,2026-11-16 13:38:26.958000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn_FEMININE.pak,18,2026-11-16 13:38:27.026000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn_MASCULINE.pak,18,2026-11-16 13:38:26.953000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/bn_NEUTER.pak,18,2026-11-16 13:38:26.947000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca.pak,724921,2026-11-16 13:38:26.965000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca_FEMININE.pak,18,2026-11-16 13:38:26.960000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca_MASCULINE.pak,18,2026-11-16 13:38:26.945000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/ca_NEUTER.pak,18,2026-11-16 13:38:26.960000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/cs.pak,743550,2026-11-16 13:38:26.973000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/cs_FEMININE.pak,18,2026-11-16 13:38:26.971000
+kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/locales/cs_MASCULINE.pak,18,2026-11-16 13:38:26.972000
+
+competition file rows: 500
+  retry __init__.py (1/3) 4s: HTTP Error 404: Not Found
+  retry __init__.py (2/3) 8s: HTTP Error 404: Not Found
+  retry __init__.py (3/3) 16s: HTTP Error 404: Not Found
+  retry assets.sha256 (1/3) 4s: HTTP Error 404: Not Found
+  retry assets.sha256 (2/3) 8s: HTTP Error 404: Not Found
+  retry assets.sha256 (3/3) 16s: HTTP Error 404: Not Found
+  retry dataset_provenance.json (1/3) 4s: HTTP Error 404: Not Found
+  retry dataset_provenance.json (2/3) 8s: HTTP Error 404: Not Found
+  retry dataset_provenance.json (3/3) 16s: HTTP Error 404: Not Found
+  retry games.json (1/3) 4s: HTTP Error 404: Not Found
+  retry games.json (2/3) 8s: HTTP Error 404: Not Found
+  retry games.json (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/__init__.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/__init__.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/__init__.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/agent_worker.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/agent_worker.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/agent_worker.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/assets.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/assets.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/assets.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/browser.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/browser.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/browser.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/client.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/client.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/client.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/game.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/game.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/game.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/gateway.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/gateway.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/gateway.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/inputs.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/inputs.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/inputs.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/lockstep.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/lockstep.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/lockstep.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/protocol.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/protocol.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/protocol.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/readers/__init__.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/readers/__init__.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/readers/__init__.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/replay.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/replay.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/replay.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/runner.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/runner.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/runner.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/scoring.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/scoring.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/scoring.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/spec.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/spec.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/spec.py (3/3) 16s: HTTP Error 404: Not Found
+  retry gga/state.py (1/3) 4s: HTTP Error 404: Not Found
+  retry gga/state.py (2/3) 8s: HTTP Error 404: Not Found
+  retry gga/state.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/README.md (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/README.md (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/README.md (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/__init__.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/__init__.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/__init__.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/__init__.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/__init__.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/__init__.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/base_gateway.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/base_gateway.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/base_gateway.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/contracts.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/contracts.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/contracts.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/gateway_discovery.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/gateway_discovery.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/gateway_discovery.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/mcp_shim.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/mcp_shim.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/mcp_shim.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/proto_compiler.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/proto_compiler.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/proto_compiler.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/relay.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/relay.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/relay.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/serialization.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/serialization.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/serialization.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/telemetry.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/telemetry.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/telemetry.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/templates.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/templates.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/core/templates.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga/__init__.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga/__init__.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga/__init__.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga/gga_inference_server.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga/gga_inference_server.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga/gga_inference_server.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga_gateway.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga_gateway.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/gga_gateway.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/README.md (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/README.md (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/README.md (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/__init__.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/__init__.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/__init__.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/gateway_config_template.json (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/gateway_config_template.json (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/gateway_config_template.json (3/3) 16s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/standard.py (1/3) 4s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/standard.py (2/3) 8s: HTTP Error 404: Not Found
+  retry kaggle_evaluation/standard_gateways/standard.py (3/3) 16s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json (1/3) 4s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json (2/3) 8s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json (3/3) 16s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json (1/3) 4s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json (2/3) 8s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json (3/3) 16s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json (1/3) 4s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json (2/3) 8s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json (3/3) 16s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json (1/3) 4s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json (2/3) 8s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json (3/3) 16s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper_manifest.json (1/3) 4s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper_manifest.json (2/3) 8s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper_manifest.json (3/3) 16s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/vk_swiftshader_icd.json (1/3) 4s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/vk_swiftshader_icd.json (2/3) 8s: HTTP Error 404: Not Found
+  retry kit/browsers/chromium-1223/chrome-linux64/vk_swiftshader_icd.json (3/3) 16s: HTTP Error 404: Not Found
+{
+  "competition": "generalist-gaming-agent",
+  "harness": {
+    "kept": [],
+    "errors": [
+      "__init__.py: HTTP Error 404: Not Found",
+      "assets.sha256: HTTP Error 404: Not Found",
+      "dataset_provenance.json: HTTP Error 404: Not Found",
+      "games.json: HTTP Error 404: Not Found",
+      "gga/__init__.py: HTTP Error 404: Not Found",
+      "gga/agent_worker.py: HTTP Error 404: Not Found",
+      "gga/assets.py: HTTP Error 404: Not Found",
+      "gga/browser.py: HTTP Error 404: Not Found",
+      "gga/client.py: HTTP Error 404: Not Found",
+      "gga/game.py: HTTP Error 404: Not Found",
+      "gga/gateway.py: HTTP Error 404: Not Found",
+      "gga/inputs.py: HTTP Error 404: Not Found",
+      "gga/lockstep.py: HTTP Error 404: Not Found",
+      "gga/protocol.py: HTTP Error 404: Not Found",
+      "gga/readers/__init__.py: HTTP Error 404: Not Found",
+      "gga/replay.py: HTTP Error 404: Not Found",
+      "gga/runner.py: HTTP Error 404: Not Found",
+      "gga/scoring.py: HTTP Error 404: Not Found",
+      "gga/spec.py: HTTP Error 404: Not Found",
+      "gga/state.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/README.md: HTTP Error 404: Not Found",
+      "kaggle_evaluation/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/base_gateway.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/contracts.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/gateway_discovery.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/mcp_shim.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/proto_compiler.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/relay.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/serialization.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/telemetry.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/core/templates.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/gga/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/gga/gga_inference_server.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/gga_gateway.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/README.md: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/__init__.py: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/gateway_config_template.json: HTTP Error 404: Not Found",
+      "kaggle_evaluation/standard_gateways/standard.py: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json: HTTP Error 404: Not Found",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json: HTTP Error 404: Not Found",
+      "

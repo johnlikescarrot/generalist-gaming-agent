@@ -1,0 +1,171 @@
+{
+  "rank": 4,
+  "ref": "dosjannazirbayev/notebook47bfca4f36",
+  "owner": "dosjannazirbayev",
+  "slug": "notebook47bfca4f36",
+  "title": "notebook47bfca4f36",
+  "author": "dosjan nazirbayev",
+  "votes": 28,
+  "title_score": null,
+  "last_run": "2026-12-06T04:13:46.76Z",
+  "url": "https://www.kaggle.com/code/dosjannazirbayev/notebook47bfca4f36",
+  "ok": true,
+  "source_ok": true,
+  "output_ok": true,
+  "output_files": [
+    "__pycache__/agent.cpython-313.pyc",
+    "agent.py",
+    "first-controller-input.jpg",
+    "first-model-input.jpg",
+    "game-trace.json",
+    "o1/__pycache__/o1_actions.cpython-313.pyc",
+    "o1/__pycache__/o1_agent.cpython-313.pyc",
+    "o1/__pycache__/o1_perception.cpython-313.pyc",
+    "o1/o1_actions.py",
+    "o1/o1_agent.py",
+    "o1/o1_perception.py",
+    "o1/o1_pickers.py",
+    "scripted_agent.py",
+    "serve.log",
+    "solvers/__init__.py",
+    "solvers/__pycache__/__init__.cpython-313.pyc",
+    "solvers/__pycache__/dispatch.cpython-313.pyc",
+    "solvers/__pycache__/off_line.cpython-313.pyc",
+    "solvers/asteroid_capitalist.py",
+    "solvers/blarglike.py",
+    "solvers/cavebots.py",
+    "solvers/dispatch.py",
+    "solvers/generic.py",
+    "solvers/off_line.py",
+    "submission.parquet",
+    "notebook47bfca4f36.log"
+  ],
+  "inputs": [
+    {
+      "name": "agent.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "first-controller-input.jpg",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "first-model-input.jpg",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "game-trace.json",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_actions.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_agent.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_perception.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_actions.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_perception.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "o1_pickers.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "scripted_agent.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "serve.log",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "__init__.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "__init__.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "dispatch.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "off_line.cpython-313.pyc",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "asteroid_capitalist.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "blarglike.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "cavebots.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "dispatch.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "generic.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "off_line.py",
+      "size": null,
+      "type": ""
+    },
+    {
+      "name": "submission.parquet",
+      "size": null,
+      "type": ""
+    }
+  ],
+  "bytes": 1692064
+}

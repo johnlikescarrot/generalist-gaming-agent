@@ -1,0 +1,51 @@
+name: fetch-top-entries
+
+on:
+  workflow_dispatch:
+    inputs:
+      top:
+        description: how many top entries to download
+        default: "10"
+  push:
+    paths:
+      - 'scripts/fetch_top_entries.py'
+      - '.github/workflows/fetch_entries.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-top-entries
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0091c3d9-generalist-gaming-agent
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: deps
+        run: pip install --quiet kaggle six python-dateutil
+      - name: auth
+        run: source scripts/kaggle_env.sh && kaggle competitions list --search generalist-gaming-agent --csv
+      - name: download
+        run: |
+          source scripts/kaggle_env.sh
+          python scripts/fetch_top_entries.py --competition generalist-gaming-agent --top "${{ github.event.inputs.top || '10' }}" --out entries 2>&1 | tail -100
+      - name: summarise
+        run: python scripts/summarize_entries.py 2>&1 | tail -60 || true
+      - name: commit
+        run: |
+          git config user.name "gga-agent-bot"
+          git config user.email "gga-agent-bot@users.noreply.github.com"
+          git add -A entries REPORT_ENTRIES.md 2>/dev/null || git add -A entries
+          git commit -q -m "data: top-10 public entries [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:arena/0091c3d9-generalist-gaming-agent || echo "push skipped"

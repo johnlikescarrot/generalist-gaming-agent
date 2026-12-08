@@ -25,6 +25,7 @@ from kaggle_utils import (
     require_token,
     safe_ref,
     source_list,
+    retry_call,
     utc_now,
     write_json,
 )
@@ -49,7 +50,8 @@ def list_ranked(api, count: int, page_size: int):
     collected = []
     seen = set()
     for page in range(1, 11):
-        kernels = api.kernels_list(
+        kernels = retry_call(
+            api.kernels_list,
             competition=COMPETITION,
             sort_by="scoreDescending",
             page=page,
@@ -130,7 +132,7 @@ def archive_entry(
                     "listed_files": files,
                     "listed_bytes": total_bytes,
                 }
-                if total_bytes > max_output_bytes:
+                if max_output_bytes > 0 and total_bytes > max_output_bytes:
                     record["downloads"][f"output_{label}"].update(
                         {"ok": False, "skipped": "output exceeds --max-output-mib safety limit"}
                     )

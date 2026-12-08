@@ -1,0 +1,20 @@
+{
+  "rank": 2,
+  "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "owner": "kindasomethin",
+  "slug": "gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+  "author": "Pratham Jain",
+  "votes": 84,
+  "title_score": 0.415,
+  "last_run": "2026-12-05T05:11:03.11Z",
+  "url": "https://www.kaggle.com/code/kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+  "ok": true,
+  "source_ok": true,
+  "output_ok": true,
+  "output_files": [
+    "gga-0-415-thinking-coach-fast-actor-turn-mode.log"
+  ],
+  "inputs": [],
+  "bytes": 616529
+}

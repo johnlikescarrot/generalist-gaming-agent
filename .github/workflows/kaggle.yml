@@ -1,0 +1,85 @@
+name: GGA ops
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/e00e0092-generalist-gaming-agent']
+    paths: ['.gga/trigger', '.gga/pipeline.json', 'scripts/pipeline.py', 'scripts/build_notebook.py', 'notebooks/**', '.github/workflows/kaggle.yml']
+permissions:
+  contents: write
+concurrency:
+  group: gga-ops
+  cancel-in-progress: false
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/e00e0092-generalist-gaming-agent
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Kaggle CLI
+        run: |
+          python -m pip install -q 'kaggle==1.7.4.5' six urllib3 requests
+          kaggle --version
+      - name: Identify run
+        run: |
+          mkdir -p .gga/logs collection
+          echo "run=$GITHUB_RUN_ID sha=$(git rev-parse --short HEAD) at=$(date -u +%FT%TZ)" | tee .gga/logs/run.txt
+      - name: Build notebook
+        run: python3 scripts/build_notebook.py 2>&1 | tee .gga/logs/build.log
+      - name: Kaggle credentials
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: sonnguyen10
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p ~/.kaggle
+          python3 -c "import json,os;json.dump({'username':os.environ['KAGGLE_USERNAME'],'key':os.environ['KAGGLE_KEY']},open(os.path.expanduser('~/.kaggle/kaggle.json'),'w'))"
+          chmod 600 ~/.kaggle/kaggle.json
+          kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -5 | tee .gga/logs/submissions_before.txt
+      - name: Push / poll / submit
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: sonnguyen10
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python3 scripts/pipeline.py 2>&1 | tee .gga/logs/pipeline.log || echo "PIPELINE_EXIT=$?"
+      - name: Backup logs
+        if: always()
+        run: |
+          mkdir -p /tmp/gga_logs
+          cp -a .gga/logs/. /tmp/gga_logs/ 2>/dev/null || true
+          ls /tmp/gga_logs
+      - name: Commit state
+        if: always()
+        run: |
+          rsync -a --ignore-existing .gga/logs/ /tmp/gga_logs/ 2>/dev/null || { mkdir -p /tmp/gga_logs && cp -a .gga/logs/. /tmp/gga_logs/; }
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A .gga notebooks research SUBMISSIONS.md 2>/dev/null || true
+          git commit -m "ci: ops run ${{ github.run_id }} [skip ci]" || echo "no changes"
+          for i in 1 2 3; do
+            git fetch -q origin arena/e00e0092-generalist-gaming-agent
+            git -c rebase.autoStash=false pull --rebase -q origin arena/e00e0092-generalist-gaming-agent || true
+            cp -a /tmp/gga_logs/. .gga/logs/ 2>/dev/null || true
+            git add -A .gga
+            git commit -m "ci: logs for run ${{ github.run_id }} [skip ci]" || true
+            if git push -q origin HEAD:arena/e00e0092-generalist-gaming-agent; then echo "PUSHED on attempt $i"; break; fi
+            sleep 5
+          done
+          echo "--- committed logs ---"
+          git log --oneline -3
+      - name: Upload bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-ops-${{ github.run_id }}
+          path: |
+            .gga/logs/
+            collection/
+          if-no-files-found: ignore
+          retention-days: 14
