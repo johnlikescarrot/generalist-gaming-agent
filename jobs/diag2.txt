@@ -1,0 +1,31 @@
+RUN
+/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+total 56
+drwxr-xr-x 10 runner runner 4096 Dec  8 15:25 .
+drwxr-xr-x  3 runner runner 4096 Dec  8 15:25 ..
+drwxr-xr-x  7 runner runner 4096 Dec  8 15:25 .git
+drwxr-xr-x  3 runner runner 4096 Dec  8 15:25 .github
+-rw-r--r--  1 runner runner  174 Dec  8 15:25 .gitignore
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:25 .results
+-rw-r--r--  1 runner runner  395 Dec  8 15:25 ANALYSIS.md
+-rw-r--r--  1 runner runner 2684 Dec  8 15:25 README.md
+-rw-r--r--  1 runner runner  329 Dec  8 15:25 SUBMISSIONS.md
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:25 artifacts
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:25 docs
+drwxr-xr-x  4 runner runner 4096 Dec  8 15:25 jobs
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:25 research
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:25 scripts
+artifacts:
+total 12
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:25 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 15:25 ..
+-rw-r--r--  1 runner runner  161 Dec  8 15:25 010-diag2.log
+
+research:
+total 12
+drwxr-xr-x  2 runner runner 4096 Dec  8 15:25 .
+drwxr-xr-x 10 runner runner 4096 Dec  8 15:25 ..
+-rw-r--r--  1 runner runner  746 Dec  8 15:25 notebooks.json
+?? artifacts/
+?? jobs/diag2.txt
+{'MODE': 'shell', 'REQ_FILE': 'jobs/pending/010-diag2.json', 'REQ_ID': '010-diag2', 'SCRIPT': ''}
