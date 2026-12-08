@@ -1,4 +1,4 @@
-name: 01 Download top-10 notebooks + competition data
+name: gga-01-download
 
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,38 +38,40 @@ jobs:
       - run: pip install -q kaggle requests
       - name: List top entries
         run: |
+          set +e
           python ops/download_top10.py --top-n "${{ inputs.top_n }}" \
-            --skip-download --skip-competition-data --out top10 || true
-          cat top10/INDEX.md >> "$GITHUB_STEP_SUMMARY" || true
+            --skip-download --skip-competition-data --out top10 > reports/gga-01-list.log 2>&1
+          echo exit=$?
       - name: Full download
         run: |
+          set +e
           EXTRA=""
           if [ "${{ inputs.skip_output }}" = "true" ]; then EXTRA="$EXTRA --skip-output"; fi
           if [ "${{ inputs.skip_competition_data }}" = "true" ]; then EXTRA="$EXTRA --skip-competition-data"; fi
-          python ops/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA
-      - name: Summary
+          mkdir -p reports
+          python ops/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA \
+            > reports/gga-01-download.log 2>&1
+          echo exit=$?
+          tail -c 20000 reports/gga-01-download.log
+      - name: Commit results + log
         if: always()
         run: |
-          { echo '## Top entries'; cat top10/INDEX.md 2>/dev/null | head -60; } >> "$GITHUB_STEP_SUMMARY" || true
-          du -sh top10 2>/dev/null >> "$GITHUB_STEP_SUMMARY" || true
-      - name: Upload artifact
+          git config user.name "arena-agent-bot"
+          git config user.email "arena-agent-bot@users.noreply.github.com"
+          mkdir -p reports
+          du -sh top10 reports >> reports/gga-01-download.log 2>&1 || true
+          git add -A top10 reports .gitignore
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "data: top-10 notebook snapshot + competition extract [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
+            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
+            sleep 5
+          done
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: top10-bundle
           path: top10
           retention-days: 14
           if-no-files-found: warn
-      - name: Commit results
-        if: always()
-        run: |
-          git config user.name "arena-agent-bot"
-          git config user.email "arena-agent-bot@users.noreply.github.com"
-          git add -A top10
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "data: download top-10 notebook snapshot + competition data extract"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent && \
-            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
-            sleep 5
-          done
