@@ -1,48 +1,71 @@
 ===== debug =====
-Tue Dec  8 18:09:14 UTC 2026
+Tue Dec  8 21:02:09 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-0b09687 ci: trigger status
+3cfe4bf ci: trigger campaign
 arena/bb024b4e-generalist-gaming-agent
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
 --- status:
+ M ci/__pycache__/kg.cpython-314.pyc
  M ci_debug.txt
- M ci_logs/task_status.txt
- M ci_state/status.log
  M ci_state/task_history.jsonl
+?? ci_logs/task_campaign.txt
+?? ci_state/campaign_v3b_error.txt
 --- ls ci_logs ci_state:
 ci_logs:
-total 76
-drwxr-xr-x  2 runner runner 4096 Dec  8 18:09 .
-drwxr-xr-x 10 runner runner 4096 Dec  8 18:09 ..
--rw-r--r--  1 runner runner  381 Dec  8 18:09 download_entries.txt
--rw-r--r--  1 runner runner 6357 Dec  8 18:09 fetch_entries.txt
--rw-r--r--  1 runner runner 1384 Dec  8 18:09 probe3.txt
--rw-r--r--  1 runner runner 5295 Dec  8 18:09 probe4.txt
--rw-r--r--  1 runner runner 6388 Dec  8 18:09 probe5.txt
--rw-r--r--  1 runner runner 6865 Dec  8 18:09 probe6.txt
--rw-r--r--  1 runner runner 2611 Dec  8 18:09 probe7.txt
--rw-r--r--  1 runner runner 1621 Dec  8 18:09 probe8.txt
--rw-r--r--  1 runner runner  523 Dec  8 18:09 probe9.txt
--rw-r--r--  1 runner runner 1548 Dec  8 18:09 task_probe11.txt
--rw-r--r--  1 runner runner  457 Dec  8 18:09 task_publish.txt
--rw-r--r--  1 runner runner  883 Dec  8 18:09 task_status.txt
--rw-r--r--  1 runner runner  288 Dec  8 18:09 task_submit.txt
+total 100
+drwxr-xr-x  2 runner runner  4096 Dec  8 21:02 .
+drwxr-xr-x 10 runner runner  4096 Dec  8 18:32 ..
+-rw-r--r--  1 runner runner   381 Dec  8 18:32 download_entries.txt
+-rw-r--r--  1 runner runner  6357 Dec  8 18:32 fetch_entries.txt
+-rw-r--r--  1 runner runner  1384 Dec  8 18:32 probe3.txt
+-rw-r--r--  1 runner runner  5295 Dec  8 18:32 probe4.txt
+-rw-r--r--  1 runner runner  6388 Dec  8 18:32 probe5.txt
+-rw-r--r--  1 runner runner  6865 Dec  8 18:32 probe6.txt
+-rw-r--r--  1 runner runner  2611 Dec  8 18:32 probe7.txt
+-rw-r--r--  1 runner runner  1621 Dec  8 18:32 probe8.txt
+-rw-r--r--  1 runner runner   523 Dec  8 18:32 probe9.txt
+-rw-r--r--  1 runner runner 24264 Dec  8 21:02 task_campaign.txt
+-rw-r--r--  1 runner runner  1548 Dec  8 18:32 task_probe11.txt
+-rw-r--r--  1 runner runner   457 Dec  8 18:32 task_publish.txt
+-rw-r--r--  1 runner runner   883 Dec  8 18:32 task_status.txt
+-rw-r--r--  1 runner runner   288 Dec  8 18:32 task_submit.txt
 
 ci_state:
-total 68
 --- task output:
-== arena task: status {'what': 'subs'}
-submissions -> 200 b'[{"totalBytesNullable":0,"descriptionNullable":"s10 v2: opener/restart guard + proven 0.429 stack","fileNameNullable":"submission.parquet","submittedByNullable":"sonnguyen10","submittedByRefNullable":"sonnguyen10","teamNameNullable":"S\xc6\xa1n Nguy\xe1\xbb\x85n","urlNullable":"/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166","ref":59556479,"totalBytes":0,"hasTotalBytes":true,"date":"2026-12-08T16:35:18.197Z","description":"s10 v2: opener/restart guard + proven 0.429 stack","hasDescription":true,"errorDescription":"","hasErrorDescription":false,"fileName":"submission.parquet","hasFileName":true,"publicScore":"","hasPublicScore":false,"privateScore":"","hasPrivateScore":false,"status":"pending","submittedBy":"sonnguyen10","hasSubmittedBy":true,"submittedByRef":"sonnguyen10","hasSubmittedByRef":tru'
+== arena task: campaign {'tag': 'v3b', 'message': 'arena-v3 V43+V34 second attempt', 'budget_s': '9000'}
+ 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 5334.9s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 5455.9s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 5577.2s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 5698.4s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 5819.5s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 5940.7s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6061.9s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6183.0s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6304.1s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6425.2s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6546.3s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6667.5s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6788.6s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 6909.9s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7031.1s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7152.4s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7273.6s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7394.8s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7516.0s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7637.0s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7758.2s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 7879.3s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8000.4s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8121.6s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8242.7s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8364.1s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8485.2s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8606.4s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8727.5s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8848.7s] push -> 200 {'errorNullable': 'Maximum batch GPU session count of 2 reached.', 'ref': '', 'url': '', 'versionNumber': 0, 'hasVersionNumber': False, 'error': 'Maximum batch GPU session count of 2 reached.', 'hasError': True, 'invalidTags': [], 'invalidDatasetSources': [], 'invalidCompetitionSources': [], 'invali
+[ 8968.7s] CAMPAIGN ERROR RuntimeError('publish never accepted (GPU session cap?)')
 
 rc=0
 ===== push =====
-M  ci_debug.txt
-M  ci_logs/task_status.txt
-M  ci_state/status.log
-M  ci_state/task_history.jsonl
-[arena/bb024b4e-generalist-gaming-agent 6ee772a] ci: arena task (status) [skip ci]
- 4 files changed, 23 insertions(+), 90 deletions(-)
-To https://github.com/johnlikescarrot/generalist-gaming-agent
-   0b09687..6ee772a  HEAD -> arena/bb024b4e-generalist-gaming-agent
-push rc=0

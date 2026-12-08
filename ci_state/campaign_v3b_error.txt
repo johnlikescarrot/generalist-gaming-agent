@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci/campaign.py", line 129, in main
+    ver = publish()
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci/campaign.py", line 68, in publish
+    raise RuntimeError("publish never accepted (GPU session cap?)")
+RuntimeError: publish never accepted (GPU session cap?)
