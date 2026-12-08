@@ -1,2 +1,2 @@
-{"variant": "v1", "submit": true, "wait_minutes": 200, "score_wait_minutes": 60,
+{"variant": "v1", "submit": true, "wait_minutes": 240, "score_wait_minutes": 120,
  "message": "hpa v1: coach cadence 12s + input-family switching"}
