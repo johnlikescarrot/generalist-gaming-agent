@@ -3,40 +3,14 @@
   "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
   "dir": "submissions/v1_coach_memory_turn_cadence",
   "user": "sonnguyen10",
-  "started_utc": "2026-12-08T15:51:20.019512+00:00",
-  "pushed": true,
+  "started_utc": "2026-12-08T17:14:52.959501+00:00",
+  "pushed": false,
   "completed": true,
   "submitted": false,
-  "version": 0,
-  "events": [
-    {
-      "t": "2026-12-08T15:51:22.121103+00:00",
-      "attempt": 1,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T15:56:24.009374+00:00",
-      "attempt": 2,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T16:01:25.838151+00:00",
-      "attempt": 3,
-      "rc": 0,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "t": "2026-12-08T16:06:28.920635+00:00",
-      "attempt": 4,
-      "rc": 0,
-      "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns\n"
-    }
-  ],
-  "push_tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns\n",
+  "version": 1,
+  "events": [],
   "status_tail": "{\"status\": \"complete\", \"failureMessage\": \"\", \"hasFailureMessage\": false}",
-  "submit_tail": "no version number resolved; code competitions require -v",
+  "submit_tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
   "all_submissions": [
     {
       "totalBytesNullable": 0,
@@ -103,5 +77,5 @@
       "hasUrl": true
     }
   ],
-  "finished_utc": "2026-12-08T17:06:52.424791+00:00"
+  "finished_utc": "2026-12-08T18:25:17.444974+00:00"
 }
