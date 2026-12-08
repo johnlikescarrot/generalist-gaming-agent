@@ -1,0 +1,50 @@
+name: gga-submit-ref
+
+# Submits an existing (already complete) Kaggle kernel version to the competition.
+# Triggered by requests/submit_ref.json:
+#   {"kernel": "ozertuu/gga-agent-0-429", "version": 21, "message": "..."}
+
+on:
+  push:
+    paths:
+      - 'requests/submit_ref.json'
+
+permissions:
+  contents: write
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0091c3d9-generalist-gaming-agent
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet kaggle six python-dateutil
+      - name: submit
+        run: |
+          source scripts/kaggle_env.sh
+          K=$(python -c "import json;print(json.load(open('requests/submit_ref.json'))['kernel'])")
+          V=$(python -c "import json;print(json.load(open('requests/submit_ref.json')).get('version',0))")
+          M=$(python -c "import json;print(json.load(open('requests/submit_ref.json')).get('message','ref'))")
+          set -x
+          if [ "$V" = "0" ]; then
+            kaggle competitions submit -c generalist-gaming-agent -k "$K" -f submission.parquet -m "$M" 2>&1 | tee -a reports/submit_ref.log
+          else
+            kaggle competitions submit -c generalist-gaming-agent -k "$K" -v "$V" -f submission.parquet -m "$M" 2>&1 | tee -a reports/submit_ref.log
+          fi
+          kaggle competitions submissions generalist-gaming-agent --csv 2>&1 | tee -a reports/submit_ref.log
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "gga-agent-bot"
+          git config user.email "gga-agent-bot@users.noreply.github.com"
+          mkdir -p reports
+          git add -A reports 2>/dev/null || true
+          git commit -q -m "run: submit_ref [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:arena/0091c3d9-generalist-gaming-agent || echo "push skipped"
