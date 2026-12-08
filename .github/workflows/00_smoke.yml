@@ -40,3 +40,10 @@ jobs:
           except Exception as e:
               print("ERR", type(e).__name__, e)
           PY
+
+      - name: channel check v2
+        run: |
+          echo "CHANNEL_V2_OK $(date -u)"
+          echo "token_len ${#KAGGLE_API_TOKEN}"
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
