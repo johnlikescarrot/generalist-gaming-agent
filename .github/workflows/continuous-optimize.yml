@@ -1,20 +1,38 @@
-name: Continuous Optimize and Submit
+name: Continuous optimize and submit
 
-# Continuously builds improved variants, opens PRs per variant, and submits.
-# Each run: analyze top10 -> build next variant -> validate -> push kernel -> open PR.
-# PRs are organized by score (label + title prefix [score]).
+# Analyse top-10 -> scaffold next submissions/vN/ variant -> validate ->
+# push kernel + submit to competition -> open a PR for the variant.
+# PRs are organised by score (SUBMISSIONS.md ledger, title prefix [vN]).
+# Respects Kaggle max 5 submissions/day: run at most 5x/day with auto_submit=true.
 
 on:
   workflow_dispatch:
     inputs:
-      iteration:
-        description: 'Iteration number'
+      kaggle_api_token:
+        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
         required: false
-        default: '1'
+        default: ""
+        type: string
+      version:
+        description: "Version to build (submissions/<version>/) e.g. v2"
+        required: true
+        default: "v2"
+        type: string
+      from_version:
+        description: "Version to scaffold from"
+        required: false
+        default: "v1"
+        type: string
       auto_submit:
-        description: 'Auto-submit to Kaggle'
+        description: "Push kernel + submit to competition"
         required: false
-        default: 'true'
+        default: true
+        type: boolean
+      submit_message:
+        description: "Submission message"
+        required: false
+        default: "GGA improved agent: coach+actor+controller synthesis of top-10"
+        type: string
 
 permissions:
   contents: write
@@ -25,56 +43,62 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: pip install -q "kaggle==1.7.4.5" six requests
 
-      - name: Analyze top 10 and build next variant
+      - name: Analyse top-10 and scaffold next variant
         run: |
-          python scripts/analyze_and_build.py --iteration "${{ inputs.iteration }}"
+          python scripts/analyze_and_build.py --version "${{ inputs.version }}" --from-version "${{ inputs.from_version }}"
+          ls -lah "submissions/${{ inputs.version }}/"
 
-      - name: Validate built notebook
+      - name: Push kernel + submit
+        if: inputs.auto_submit == true
         run: |
-          ls -lh notebooks/variants/ notebooks/final/ || true
-          python -c "
-          import json, pathlib, glob
-          for p in sorted(glob.glob('notebooks/variants/*.ipynb') + glob.glob('notebooks/final/*.ipynb')):
-              nb = json.loads(pathlib.Path(p).read_text())
-              print(p, 'cells:', len(nb.get('cells', [])))
-          "
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
+          META=""
+          if ls top10/01_*/*metadata*.json >/dev/null 2>&1; then META="--metadata-from $(ls top10/01_*/*metadata*.json | head -n 1)"; fi
+          eval "python scripts/push_and_submit.py --dir 'submissions/${{ inputs.version }}' --title 'GGA Improved Agent ${{ inputs.version }}' --slug 'gga-improved-${{ inputs.version }}' --message '${{ inputs.submit_message }}' --wait-min 45 --submit $META"
 
-      - name: Submit to Kaggle (if enabled)
-        if: inputs.auto_submit == 'true'
-        run: |
-          pip install -q kaggle six
-          LATEST=$(ls -t notebooks/variants/*.ipynb 2>/dev/null | head -n 1)
-          if [ -z "$LATEST" ]; then LATEST="notebooks/final/gga-high-performance.ipynb"; fi
-          echo "Submitting: $LATEST"
-          python scripts/submit_notebook.py --notebook "$LATEST" --message "GGA iteration ${{ inputs.iteration }} auto-submit" || echo "Submit step finished (see logs)"
-
-      - name: Create PR for this variant
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b "variant/iter-${{ inputs.iteration }}-$(date +%s)" || git checkout -b "variant/iter-${{ inputs.iteration }}"
-          git add notebooks/ docs/ || true
-          git commit -m "Variant iter ${{ inputs.iteration }}: high-performance GGA agent" || echo "nothing to commit"
-          git push -u origin HEAD || echo "push failed"
-          # Create PR via gh
-          gh pr create --title "[iter ${{ inputs.iteration }}] GGA high-performance variant" --body "Auto-generated variant iteration ${{ inputs.iteration }}. See notebooks/variants/ and docs/analysis.md. Target score >0.588." --label "variant" || echo "PR create skipped (may already exist)"
-
-      - name: Upload artifacts
+      - name: Upload variant bundle
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: variant-iter-${{ inputs.iteration }}
+          name: variant-${{ inputs.version }}
           path: |
-            notebooks/
-            docs/
-          retention-days: 90
+            submissions/${{ inputs.version }}/
+            ANALYSIS.md
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Commit variant back to branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f "submissions/${{ inputs.version }}" ANALYSIS.md "submissions/${{ inputs.version }}/push_submit_result.json" 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "[${{ inputs.version }}] scaffold + submit high-performance GGA variant [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Open PR for variant (organised by score)
+        run: |
+          BR="variant/${{ inputs.version }}-$(date +%Y%m%d-%H%M%S)"
+          git checkout -b "$BR"
+          git push -u origin "$BR"
+          SCORE=$(python3 -c "
+          import json, glob
+          try:
+              r = json.load(open(sorted(glob.glob('submissions/${{ inputs.version }}/push_submit_result.json'))[0]))
+              print(r.get('public_score') or r.get('score') or 'pending')
+          except Exception:
+              print('pending')" 2>/dev/null || echo pending)
+          gh pr create --title "[${{ inputs.version }} | score: $SCORE] GGA high-performance variant" \
+            --body "Auto-built variant \`${{ inputs.version }}\` (from \`${{ inputs.from_version }}\`). See \`submissions/${{ inputs.version }}/CHANGES.md\` and \`ANALYSIS.md\`. Target >0.588. Ledger: \`SUBMISSIONS.md\` (score order)." \
+            --base main --head "$BR" || echo "PR create skipped"

@@ -1,16 +1,23 @@
-name: Download Top 10 Kaggle Notebooks
+name: Download top-10 Kaggle notebooks
 
 on:
   workflow_dispatch:
     inputs:
-      competition_id:
-        description: 'Competition ID'
+      kaggle_api_token:
+        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
         required: false
-        default: '165501'
-  push:
-    paths:
-      - '.github/workflows/download-top10.yml'
-      - 'scripts/download_top10.py'
+        default: ""
+        type: string
+      top_n:
+        description: "How many top-scoring entries to download"
+        required: false
+        default: "10"
+        type: string
+      skip_competition_data:
+        description: "Skip downloading competition data extract"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -20,57 +27,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: pip install -q 'kaggle==1.7.4.5' six requests
+      - name: Download top entries
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
+          EXTRA=""
+          if [ "${{ inputs.skip_competition_data }}" = "true" ]; then EXTRA="--skip-competition-data"; fi
+          python scripts/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f top10/INDEX.md ]; then cat top10/INDEX.md >> "$GITHUB_STEP_SUMMARY"; fi
+          ls -lahR top10 | head -n 200 >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          python-version: '3.11'
+          name: top10-bundle
+          path: top10
+          retention-days: 14
+          if-no-files-found: warn
 
-      - name: Verify Kaggle token
+      - name: Commit downloaded bundle back to branch
+        if: always()
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then
-            echo "::error::KAGGLE_API_TOKEN secret is not set. Add it via: gh secret set KAGGLE_API_TOKEN"
-            exit 1
-          fi
-          echo "Token present, prefix: ${KAGGLE_API_TOKEN:0:8}... len=${#KAGGLE_API_TOKEN}"
-
-      - name: Download top 10 kernels
-        run: python scripts/download_top10.py
-
-      - name: Show downloaded files
-        run: |
-          echo "=== Tree ==="
-          find notebooks/top10 -type f | head -n 200
-          echo ""
-          echo "=== Manifest ==="
-          cat notebooks/top10/manifest.json || echo "no manifest"
-          echo ""
-          echo "=== Sizes ==="
-          du -sh notebooks/top10/* 2>/dev/null | head -n 30
-
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: top10-notebooks
-          path: notebooks/top10/
-          retention-days: 90
-
-      - name: Commit downloaded notebooks
-        run: |
+          if [ ! -f top10/INDEX.md ]; then echo "no INDEX.md, nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add notebooks/top10/ || true
-          # Don't commit huge binaries > 50MB each; keep ipynb/py/json/md
-          git reset --hard HEAD 2>/dev/null || true
-          git add notebooks/top10/ || true
-          if git diff --cached --quiet; then
-            echo "Nothing to commit"
-          else
-            git commit -m "Download top 10 Kaggle notebooks (competition 165501)"
-            git push
-          fi
+          git add -f top10
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Download top-10 Kaggle snapshot via GH Actions [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
