@@ -44,11 +44,11 @@ jobs:
       - name: Publish (annotations fallback)
         if: always()
         run: |
-          set +e
           TASK=$(cat pipeline/task.txt 2>/dev/null || echo none)
-          for f in reports/*.md reports/log_*.txt; do
-            [ -f "$f" ] && python3 scripts/announce.py "$f"
+          for f in reports/log_*.txt; do
+            [ -f "$f" ] && python3 scripts/announce.py "$f" || true
           done
+          exit 0
 
       - name: Publish (append-only)
         if: always()
@@ -56,6 +56,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GGA_RUN_ID: ${{ github.run_id }}
         run: |
-          set +e
-          bash scripts/publish.sh 2>&1 | tee /tmp/pub.log
-          tail -c 1500 /tmp/pub.log | python3 scripts/announce_stdin.py "PUSHLOG" || true
+          bash scripts/publish.sh > /tmp/pub.log 2>&1 || true
+          tail -c 1200 /tmp/pub.log | python3 scripts/announce_stdin.py "PUSHLOG" || true
+          exit 0
