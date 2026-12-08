@@ -35,6 +35,9 @@ on:
       version:
         description: "kernel version to submit when skip_push (0 = use the push output)"
         default: "0"
+      submit_dir:
+        description: "built variant directory to submit when skip_push"
+        default: ""
   push:
     branches: ['arena/d59eee47-generalist-gaming-agent']
     paths: ['.ci/build']
@@ -62,6 +65,7 @@ jobs:
 
       - name: Build variant
         id: build
+        if: ${{ !inputs.skip_push }}
         env:
           VARIANT: ${{ inputs.variant }}
           KAGGLE_USER: ${{ inputs.user || 'sonnguyen10' }}
@@ -86,7 +90,8 @@ jobs:
         run: |
           set -euo pipefail
           DIR="submissions/${{ steps.build.outputs.name }}"
-          if [ "${{ inputs.skip_push }}" = "true" ]; then DIR="${{ inputs.variant }}"; fi
+          if [ "${{ inputs.skip_push }}" = "true" ]; then DIR="${{ inputs.submit_dir }}"; fi
+          echo "submit dir: $DIR"; ls -la "$DIR"
           ARGS="--dir $DIR --user ${{ inputs.user || 'sonnguyen10' }} --wait-min ${{ inputs.wait_min || '110' }} --push-wait-min ${{ inputs.push_wait_min || '150' }}"
           if [ "${{ inputs.skip_push }}" = "true" ]; then ARGS="$ARGS --skip-push --version ${{ inputs.version || '0' }}"; fi
           if [ "${{ inputs.submit }}" = "true" ] || [ -z "${{ inputs.submit }}" ]; then ARGS="$ARGS --submit"; fi
