@@ -34,13 +34,20 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Kaggle CLI
-        run: pip install -q 'kaggle==1.7.4.5' six requests
+        run: pip install -q kaggle six requests
       - name: Download top entries
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
           EXTRA=""
           if [ "${{ inputs.skip_competition_data }}" = "true" ]; then EXTRA="--skip-competition-data"; fi
-          python scripts/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA
+          RC=0
+          python scripts/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA > top10-download.raw.log 2>&1 || RC=$?
+          sed "s/${KAGGLE_API_TOKEN}/[REDACTED]/g" top10-download.raw.log > top10-download.log || cp top10-download.raw.log top10-download.log
+          rm -f top10-download.raw.log
+          tail -n 60 top10-download.log
+          echo "download script exit: $RC"
+          exit $RC
       - name: Summary
         if: always()
         run: |
@@ -57,10 +64,10 @@ jobs:
       - name: Commit downloaded bundle back to branch
         if: always()
         run: |
-          if [ ! -f top10/INDEX.md ]; then echo "no INDEX.md, nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f top10
+          [ -f top10-download.log ] && git add -f top10-download.log || true
+          [ -f top10/INDEX.md ] && git add -f top10 || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Download top-10 Kaggle snapshot via GH Actions [skip ci]"
           git push origin HEAD:${{ github.ref_name }}

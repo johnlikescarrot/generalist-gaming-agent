@@ -51,7 +51,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Kaggle CLI
-        run: pip install -q "kaggle==1.7.4.5" six requests
+        run: pip install -q kaggle six requests
 
       - name: Analyse top-10 and scaffold next variant
         run: |

@@ -220,7 +220,20 @@ def main():
             snapshot_scores = {e["ref"]: e.get("score") for e in json.loads(snap.read_text())}
         except Exception:
             pass
-    items = list_kernels()
+    # Auth self-test (prints status only, never the token)
+    try:
+        me = api_json("/users/account")
+        print(f"auth probe OK: {str(me)[:160]}")
+    except Exception as e:
+        print(f"auth probe note (non-fatal): {type(e).__name__}: {str(e)[:300]}")
+    try:
+        items = list_kernels()
+    except Exception as e:
+        err = f"list_kernels failed: {type(e).__name__}: {e}"
+        print(err, file=sys.stderr)
+        (root / "index.json").write_text(json.dumps({"error": err}, indent=2))
+        (root / "INDEX.md").write_text("# Top-10 download FAILED\n\n" + err + "\n")
+        raise SystemExit(1)
     (root / "kernels_list_raw.json").write_text(json.dumps(items, indent=2)[:2_000_000])
     seen, refs = set(), []
     for it in items:
