@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Submit a kernel version via the official kaggle Python client.
+
+The CLI path (`kaggle competitions submit`) returns a bare
+`400 Bad Request ... CreateCodeSubmission` for this competition. The generated
+python client exposes the same call but can be driven with the full field set,
+and its exceptions carry the server's message. That message is the whole point
+of this script.
+
+Usage: python scripts/submit_api.py <owner/slug> <version> [description]
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import traceback
+
+COMPETITION = "generalist-gaming-agent"
+
+
+def main() -> int:
+    ref = sys.argv[1] if len(sys.argv) > 1 else ""
+    version = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    desc = sys.argv[3] if len(sys.argv) > 3 else "GGA variant"
+    if not ref:
+        print("usage: submit_api.py <owner/slug> <version> [desc]", file=sys.stderr)
+        return 2
+
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
+    api = KaggleApi()
+    api.authenticate()
+    print(f"authenticated; submitting {ref} v{version}", flush=True)
+
+    owner, _, slug = ref.partition("/")
+    errors = []
+
+    # 1) the officially generated client method
+    for attempt in range(4):
+        try:
+            r = api.competition_submit_code(
+                file_name="submission.parquet",
+                competition=COMPETITION,
+                kernel_ref=ref,
+                kernel_version=version,
+                submission_description=desc,
+            )
+            print("competition_submit_code OK:", r, flush=True)
+            print(json.dumps(getattr(r, "to_dict", lambda: r)() if hasattr(r, "to_dict") else
+                             getattr(r, "__dict__", {}), default=str, indent=1)[:2000], flush=True)
+            return 0
+        except Exception as exc:  # noqa: BLE001
+            msg = str(exc)
+            errors.append(msg)
+            print(f"competition_submit_code failed ({attempt + 1}): {msg[:2500]}", flush=True)
+            if "429" in msg:
+                time.sleep(60)
+                continue
+            break
+
+    # 2) the raw generated endpoints, to print a parseable body
+    try:
+        from kaggle.api.kaggle_api_extended import ApiClient  # type: ignore
+    except Exception:  # noqa: BLE001
+        ApiClient = None
+    for name, kwargs in (
+        ("competitions_submissions_submit", {"competition_name": COMPETITION,
+                                             "kernel_ref": ref,
+                                             "kernel_version_number": version,
+                                             "file_name": "submission.parquet",
+                                             "submission_description": desc}),
+    ):
+        fn = getattr(api, name, None)
+        if not callable(fn):
+            print(f"{name}: not exposed by this client version", flush=True)
+            continue
+        try:
+            print(f"{name} ->", fn(**kwargs), flush=True)
+            return 0
+        except Exception as exc:  # noqa: BLE001
+            print(f"{name} failed:", str(exc)[:2500], flush=True)
+            traceback.print_exc()
+
+    # 3) inspect what the server says about our own submissions and the comp
+    try:
+        subs = api.competition_submissions(COMPETITION)
+        print("\nexisting submissions:", flush=True)
+        for s in subs[:10]:
+            print(" ", getattr(s, "ref", "?"), getattr(s, "date", "?"),
+                  getattr(s, "status", "?"), getattr(s, "public_score", "?"),
+                  getattr(s, "description", "?")[:60], flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print("competition_submissions failed:", exc, flush=True)
+
+    print("\nALL ERRORS:\n" + "\n---\n".join(errors), flush=True)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
