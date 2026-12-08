@@ -449,6 +449,292 @@
         }
       ],
       "final_status": "quota"
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T20:00:06Z",
+      "message": "APEX v1 (0.429 reference stack + knob overlay)",
+      "events": [
+        {
+          "t": "2026-12-08T20:00:07Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:05:12Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:10:13Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:15:14Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:20:15Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:25:16Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:30:18Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:35:19Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:40:20Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:45:21Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:50:22Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T20:55:23Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T21:00:24Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T21:05:26Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T21:10:27Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T21:15:29Z",
+          "event": "push",
+          "rc": 0,
+          "out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-apex"
+        },
+        {
+          "t": "2026-12-08T21:17:29Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:19:29Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:21:30Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:23:30Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:25:30Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:27:30Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:29:31Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:31:31Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:33:31Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:35:32Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:37:32Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:39:32Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:41:32Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:43:33Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:45:33Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:47:33Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:49:33Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:51:34Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:53:34Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:55:34Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:57:35Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T21:59:35Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:01:35Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:03:35Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:05:36Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:07:36Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:09:36Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:11:36Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:13:37Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:15:37Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:17:37Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:19:38Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:21:38Z",
+          "event": "status",
+          "status": "queued"
+        },
+        {
+          "t": "2026-12-08T22:23:38Z",
+          "event": "status",
+          "status": "running"
+        },
+        {
+          "t": "2026-12-08T22:25:38Z",
+          "event": "status",
+          "status": "complete"
+        }
+      ],
+      "version": 1,
+      "final_status": "complete",
+      "submit": {
+        "rc": 1,
+        "version": 1,
+        "out": "400 Client Error: Bad Request for url: https://www.kaggle.com/api/v1/competitions/submissions/submit-notebook/generalist-gaming-agent"
+      }
     }
   ]
 }
