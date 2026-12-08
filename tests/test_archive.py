@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import archive_top10
+from kaggle_utils import retry_call
 from kaggle_utils import file_inventory, safe_ref, write_json
 
 
@@ -85,6 +86,26 @@ class ArchiveTests(unittest.TestCase):
                 rows[0]["sha256"],
                 "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
             )
+
+    def test_retry_call_honors_retry_after(self):
+        calls = []
+
+        class Response:
+            status_code = 429
+            headers = {"Retry-After": "3"}
+
+        class RateLimited(Exception):
+            response = Response()
+
+        def flaky():
+            calls.append(1)
+            if len(calls) == 1:
+                raise RateLimited("rate limited")
+            return "ok"
+
+        with patch("kaggle_utils.time.sleep") as sleep:
+            self.assertEqual(retry_call(flaky, attempts=2, base_delay=1), "ok")
+        sleep.assert_called_once_with(3.0)
 
 
 if __name__ == "__main__":
