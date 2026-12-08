@@ -61,6 +61,18 @@ def cli(args, timeout=1800, retries=5):
     return p.returncode, last
 
 
+def cached_owner() -> str | None:
+    env = os.environ.get("KAGGLE_OWNER", "").strip()
+    if env:
+        return env
+    f = ROOT / ".gga-owner"
+    if f.exists():
+        v = f.read_text().strip()
+        if v:
+            return v
+    return None
+
+
 def whoami():
     found = {}
     try:
