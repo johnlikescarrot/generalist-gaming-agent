@@ -1,30 +1,52 @@
-+ mkdir -p research/kaggle
++ mkdir -p research/kaggle collection
 + kaggle kernels status sonnguyen10/gga-v1-baseline-0429
 + tee research/kaggle/status_v1.txt
-sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
-+ kaggle kernels list --mine --page-size 100 --csv
-+ tee research/kaggle/mine.csv
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
-
-You have been rate limited. Wait a little while before retrying.
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/kaggle", line 3, in <module>
+    from kaggle.cli import main
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py", line 6, in <module>
+    api.authenticate()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 434, in authenticate
+    raise IOError('Could not find {}. Make sure it\'s located in'
+OSError: Could not find kaggle.json. Make sure it's located in /home/runner/.config/kaggle. Or use the environment method. See setup instructions at https://github.com/Kaggle/kaggle-api/
 + kaggle competitions submissions -c generalist-gaming-agent --csv
 + tee research/kaggle/subs.csv
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions
-
-You have been rate limited. Wait a little while before retrying.
-+ kaggle kernels output sonnguyen10/gga-v1-baseline-0429 -p /tmp/out_v1
-+ tail -5
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
-
-You have been rate limited. Wait a little while before retrying.
-+ ls -la /tmp/out_v1
-+ head
-total 8
-drwxr-xr-x  2 runner runner 4096 Dec  8 15:16 .
-drwxrwxrwt 13 root   root   4096 Dec  8 15:16 ..
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/kaggle", line 3, in <module>
+    from kaggle.cli import main
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py", line 6, in <module>
+    api.authenticate()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 434, in authenticate
+    raise IOError('Could not find {}. Make sure it\'s located in'
+OSError: Could not find kaggle.json. Make sure it's located in /home/runner/.config/kaggle. Or use the environment method. See setup instructions at https://github.com/Kaggle/kaggle-api/
++ kaggle kernels output sonnguyen10/gga-v1-baseline-0429 -p collection/v1_out
++ tail -3
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 434, in authenticate
+    raise IOError('Could not find {}. Make sure it\'s located in'
+OSError: Could not find kaggle.json. Make sure it's located in /home/runner/.config/kaggle. Or use the environment method. See setup instructions at https://github.com/Kaggle/kaggle-api/
 + kaggle kernels logs sonnguyen10/gga-v1-baseline-0429
-+ tail -80
++ tail -60
 + tee research/kaggle/logs_v1_tail.txt
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
-
-You have been rate limited. Wait a little while before retrying.
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/bin/kaggle", line 3, in <module>
+    from kaggle.cli import main
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/__init__.py", line 6, in <module>
+    api.authenticate()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kaggle/api/kaggle_api_extended.py", line 434, in authenticate
+    raise IOError('Could not find {}. Make sure it\'s located in'
+OSError: Could not find kaggle.json. Make sure it's located in /home/runner/.config/kaggle. Or use the environment method. See setup instructions at https://github.com/Kaggle/kaggle-api/
++ python3 scripts/fetch_top.py
++ tail -30
+api fail https://www.kaggle.com/api/v1/kernels/list?competitionId=165501&sortBy=scoreDescending&pageSize=100 HTTP Error 400: Bad Request
+v1_competition: 100 kernels
+top: ['ozertuu/gga-agent-0-429', 'kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode', 'shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin', 'dosjannazirbayev/notebook47bfca4f36', 'flexonafft/qwen-you-have-10-minutes-gga', 'kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor', 'goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388', 'ozertuu/gga-sglang-cache-builder', 'areebbb/gga-0-387-when-should-an-agent-ignore-its-coach', 'dennis6886/gga-agent-qwen-actor-and-background-coach']
+1 ozertuu/gga-agent-0-429 {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+2 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+3 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+4 dosjannazirbayev/notebook47bfca4f36 {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+5 flexonafft/qwen-you-have-10-minutes-gga {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+6 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+7 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+8 ozertuu/gga-sglang-cache-builder {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+9 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}
+10 dennis6886/gga-agent-qwen-actor-and-background-coach {'pull': 1, 'files': 1, 'logs': 1, 'output': 1}

@@ -11,7 +11,6 @@
     "dir": "research/entries/01_ozertuu__gga-agent-0-429",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -29,7 +28,6 @@
     "dir": "research/entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -47,7 +45,6 @@
     "dir": "research/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -65,7 +62,6 @@
     "dir": "research/entries/04_dosjannazirbayev__notebook47bfca4f36",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -83,7 +79,6 @@
     "dir": "research/entries/05_flexonafft__qwen-you-have-10-minutes-gga",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -101,7 +96,6 @@
     "dir": "research/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -119,7 +113,6 @@
     "dir": "research/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -137,7 +130,6 @@
     "dir": "research/entries/08_ozertuu__gga-sglang-cache-builder",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -155,7 +147,6 @@
     "dir": "research/entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
@@ -173,7 +164,6 @@
     "dir": "research/entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach",
     "exit_codes": {
       "pull": 1,
-      "meta": 1,
       "files": 1,
       "logs": 1,
       "output": 1
