@@ -27,7 +27,7 @@ from pathlib import Path
 
 STATE = Path(".gga/state.json")
 CFG = Path(".gga/pipeline.json")
-RETRY_MINUTES = int(os.environ.get("GGA_QUOTA_RETRY_MINUTES", "40"))
+RETRY_MINUTES = int(os.environ.get("GGA_QUOTA_RETRY_MINUTES", "150"))
 
 
 def now() -> str:
@@ -142,8 +142,8 @@ def main() -> int:
                     save_state(state)
                     print("quota still held; giving up this run", flush=True)
                     return 0
-                print("quota held; retrying in 8 min", flush=True)
-                time.sleep(8 * 60)
+                print("quota held; retrying in 5 min", flush=True)
+                time.sleep(5 * 60)
                 continue
             record["final_status"] = "push-failed"
             save_state(state)
