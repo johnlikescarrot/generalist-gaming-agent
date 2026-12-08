@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
-        with: {ref: arena/bb024b4e-generalist-gaming-agent}
+        with: {ref: arena/bb024b4e-generalist-gaming-agent, fetch-depth: 0}
       - run: python3 -m pip install --quiet kaggle nbformat 2>&1 | tail -1
       - name: task
         env:
