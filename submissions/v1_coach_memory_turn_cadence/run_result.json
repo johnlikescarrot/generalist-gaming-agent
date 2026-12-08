@@ -3,14 +3,13 @@
   "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
   "dir": "submissions/v1_coach_memory_turn_cadence",
   "user": "sonnguyen10",
-  "started_utc": "2026-12-08T18:26:37.556059+00:00",
+  "started_utc": "2026-12-08T18:28:14.417759+00:00",
   "pushed": false,
   "completed": true,
   "submitted": false,
   "version": 1,
   "events": [],
   "status_tail": "{\"status\": \"complete\", \"failureMessage\": \"\", \"hasFailureMessage\": false}",
-  "submit_tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
   "all_submissions": [
     {
       "totalBytesNullable": 0,
@@ -77,5 +76,5 @@
       "hasUrl": true
     }
   ],
-  "finished_utc": "2026-12-08T18:26:59.000767+00:00"
+  "finished_utc": "2026-12-08T18:28:34.703004+00:00"
 }
