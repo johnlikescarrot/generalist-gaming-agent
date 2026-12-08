@@ -1,9 +1,9 @@
 {
  "task": "campaign",
  "args": {
-  "tag": "v2",
-  "message": "arena-v2 V43 turn-live bailout",
-  "budget_s": "5400"
+  "tag": "v3",
+  "message": "arena-v3 V43+V34",
+  "budget_s": "9000"
  },
- "utc": "2026-12-08T16:37:58Z"
+ "utc": "2026-12-08T16:58:57Z"
 }
