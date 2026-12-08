@@ -44,10 +44,16 @@ def main() -> int:
         cell["source"] = overlay.patch(cell["source"])
 
     header = (ROOT / "notebooks/gga_apex/header.md").read_text()
+    # drop the reference's own serve cell: it blocks forever, so anything appended after it
+    # would never run. Our serve cell is appended last, after the knob cell.
+    kept = [c for c in cells if "GGAInferenceServer().run()" not in c["source"]]
+    dropped = len(cells) - len(kept)
+    if dropped != 1:
+        raise SystemExit(f"expected exactly one reference serve cell, dropped {dropped}")
     out_cells = [md(header)] + [{"cell_type": c["cell_type"], "metadata": {},
                                  "source": c["source"].splitlines(keepends=True),
                                  **({"outputs": [], "execution_count": None} if c["cell_type"] == "code" else {})}
-                                for c in cells]
+                                for c in kept]
 
     if os.environ.get("GGA_PATCH_FALLBACK", "1") != "0":
         out_cells = overlay.patch_fallback(out_cells)
