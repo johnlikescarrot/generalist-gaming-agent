@@ -1,0 +1,1 @@
+- Baseline reproduction of the strongest public stack (highest public score on the competition code listing at build time), assembled by the pipeline so later versions can be diffed and scored one knob at a time.
