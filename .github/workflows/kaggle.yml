@@ -23,15 +23,7 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           mkdir -p .gga/logs
-          set -o pipefail
-          python3 - <<'PY' > /tmp/cmd.sh
-import json
-t = json.load(open('.gga/task.json'))
-print("#!/bin/bash")
-print("set -x")
-for c in t["commands"]:
-    print(c)
-PY
+          python3 scripts/task_to_script.py .gga/task.json /tmp/cmd.sh
           chmod +x /tmp/cmd.sh
           bash /tmp/cmd.sh 2>&1 | tee .gga/logs/task.log || echo "TASK_EXIT=$?"
       - name: Commit logs
