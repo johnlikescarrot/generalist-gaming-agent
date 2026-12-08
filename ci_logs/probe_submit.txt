@@ -11,13 +11,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="&#x2B;mI6LSB2o2FIDmc&#x2B;bcfltw==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796754492701;
-    window["pageRequestEndTime"] = 1796754492718;
+  <script nonce="Hz&#x2B;WUyEtSYs5gEbVjWZ6HA==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764440613;
+    window["pageRequestEndTime"] = 1796764440629;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="&#x2B;mI6LSB2o2FIDmc&#x2B;bcfltw==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="&#x2B;mI6LSB2o2FIDmc&#x2B;bcfltw==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-01dc42ee72b215f4.html";</script>
+  <script nonce="Hz&#x2B;WUyEtSYs5gEbVjWZ6HA==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="Hz&#x2B;WUyEtSYs5gEbVjWZ6HA==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -26,9 +26,9 @@
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Roboto+Mono:ital,wght@0,400..
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&
 === user ===
-200 [{"id":0,"ref":"","title":"[Private Notebook]","author":"","slug":"","lastRunTime":"2010-04-01T00:00:00Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"hasEnableTpu":false,"enableInternet":false,"hasEnableInternet":false,"categoryIds":[],"datasetDataSources":[],"kernelDataSources":[],"competitionDataSources":[],"modelDataSources":[],"totalVotes":0,"currentVersionNumber":0,"hasCurrentVersionNumber":false,"dockerImage":"","hasDockerImage":false,"machineShape":"","hasMachineShape":false},{"id":0,"ref":"","title":"[Private Notebook]","author":"","slug":"","lastRunTime":"2010-04-01T00:00:00Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"hasEnableTpu":false,"enableInternet":false,"hasEnableInternet":false,"categoryIds":[],"datasetDataSources":[],"kernelDataSources":[],"competitionDataSources":[],"modelDataSources":[],"totalVotes":0,"currentVersionNumber":0,"hasCurrentVersionNumber":false,"dockerImage":"","hasDockerImage":false,"machineShape":"","hasMachineShape":false},{"id":0,"ref":"","title":"[Private Notebook]","author":"","slug":"","lastRunTime":"2010-04-01T00:00:00Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"h
+200 [{"id":0,"ref":"sonnguyen10/gga-a65-cognita-cpu","title":"GGA A65 Cognita CPU","author":"Sơn Nguyễn","slug":"","lastRunTime":"2026-12-08T18:33:21.12Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"hasEnableTpu":false,"enableInternet":false,"hasEnableInternet":false,"categoryIds":[],"datasetDataSources":[],"kernelDataSources":[],"competitionDataSources":[],"modelDataSources":[],"totalVotes":0,"currentVersionNumber":0,"hasCurrentVersionNumber":false,"dockerImage":"","hasDockerImage":false,"machineShape":"","hasMachineShape":false},{"id":0,"ref":"sonnguyen10/gga-generalist-agent","title":"GGA Generalist Agent","author":"Sơn Nguyễn","slug":"","lastRunTime":"2026-12-08T18:07:42.603Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"hasEnableTpu":false,"enableInternet":false,"hasEnableInternet":false,"categoryIds":[],"datasetDataSources":[],"kernelDataSources":[],"competitionDataSources":[],"modelDataSources":[],"totalVotes":0,"currentVersionNumber":0,"hasCurrentVersionNumber":false,"dockerImage":"","hasDockerImage":false,"machineShape":"","hasMachineShape":false},{"id":0,"ref":"sonnguyen10/gga-v1-top10-synthesis","title":"GGA V1 Top10 Synthesis","author":"Sơn Nguyễn","slug":"","lastRunTime":"2026-12-08T21:09:05.463Z","language":"","hasLanguag
 === kernel output files ===
 404 
 
@@ -42,13 +42,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="FDJNgjlqDupev7auofJJ3g==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796754493096;
-    window["pageRequestEndTime"] = 1796754493107;
+  <script nonce="FxdHfCHbRpGDPt4/rSVMlA==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764441171;
+    window["pageRequestEndTime"] = 1796764441181;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="FDJNgjlqDupev7auofJJ3g==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="FDJNgjlqDupev7auofJJ3g==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-01dc42ee72b215f4.html";</script>
+  <script nonce="FxdHfCHbRpGDPt4/rSVMlA==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="FxdHfCHbRpGDPt4/rSVMlA==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" 
 === try CreateCodeSubmission (form) ===
@@ -64,13 +64,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="g8jSKmBt7syij7BpF9QzcQ==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796754493260;
-    window["pageRequestEndTime"] = 1796754493269;
+  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764441293;
+    window["pageRequestEndTime"] = 1796764441299;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="g8jSKmBt7syij7BpF9QzcQ==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="g8jSKmBt7syij7BpF9QzcQ==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-01dc42ee72b215f4.html";</script>
+  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -87,7 +87,7 @@
     rel="stylesheet" media="print" id="async-google-font-1" />
   <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:FILL,wght@0..1,200..700&display=block"
     rel="stylesheet" media="print" id="async-google-font-2" />
-  <script nonce="g8jSKmBt7syij7BpF9QzcQ==" type="text/javascript">
+  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==" type="text/javascript">
     const styleSheetIds = ["async-google-font-1", "async-google-font-2"];
     styleSheetIds.forEach(function (id) {
       document.getElementById(id).addEventListener("load", function() {
@@ -96,30 +96,30 @@
     });
   </script>
 
-    <script nonce="g8jSKmBt7syij7Bp
+    <script nonce="AVL69wCP0LcVjU1S
 === try newest-style endpoint ===
 400 {"code":400,"message":"Invalid field \u0027kernelRef\u0027"}
 === submissions list ===
 200 [{"totalBytesNullable":0,"descriptionNullable":"s10 v2: opener/restart guard + proven 0.429 stack","fileNameNullable":"submission.parquet","submittedByNullable":"sonnguyen10","submittedByRefNullable":"sonnguyen10","teamNameNullable":"Sơn Nguyễn","urlNullable":"/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166","ref":59556479,"totalBytes":0,"hasTotalBytes":true,"date":"2026-12-08T16:35:18.197Z","description":"s10 v2: opener/restart guard + proven 0.429 stack","hasDescription":true,"errorDescription":"","hasErrorDescription":false,"fileName":"submission.parquet","hasFileName":true,"publicScore":"","hasPublicScore":false,"privateScore":"","hasPrivateScore":false,"status":"pending","submittedBy":"sonnguyen10","hasSubmittedBy":true,"submittedByRef":"sonnguyen10","hasSubmittedByRef":true,"teamName":"Sơn Nguyễn","hasTeamName":true,"url":"/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166","hasUrl":true},{"totalBytesNullable":0,"descriptionNullable":"probe: can we submit a public kernel","fileNameNullable":"submission.parquet","submittedByNullable":"sonnguyen10","submittedByRefNullable":"sonnguyen10","teamNameNullable":"Sơn Nguyễn","urlNullable":"/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190","ref":59555397,"totalBytes":0,"hasTotalBytes":true,"date":"2026-12-08T16:11:14.737Z","description":"probe: can we submit a public kernel","hasDescription":true,"errorDescription":"","hasErrorDescription":false,"fileName":"submission.parquet","hasFileName":true,"publicScore":"","hasPublicScore":false,"privateScore":"","hasPrivateScore":false,"status":"pending","submittedBy":"sonnguyen10","hasSubmittedBy":true,"submittedByRef":"sonnguyen10","hasSubmittedByRef":true,"teamName":"Sơn Nguyễn","hasTeamName":true,"url":"/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190","hasUrl":true}]
 === all public kernels for this competition (top scores + versions) ===
-  ozertuu/gga-agent-0-429 votes=185 version=None last=2026-12-08T00:02:38.287Z
+  ozertuu/gga-agent-0-429 votes=188 version=None last=2026-12-08T00:02:38.287Z
   kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode votes=86 version=None last=2026-12-05T05:11:03.11Z
   shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin votes=13 version=None last=2026-12-05T08:51:40.573Z
   dosjannazirbayev/notebook47bfca4f36 votes=28 version=None last=2026-12-06T04:13:46.76Z
   flexonafft/qwen-you-have-10-minutes-gga votes=71 version=None last=2026-12-08T13:14:49.957Z
-  kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor votes=140 version=None last=2026-12-02T16:48:11.747Z
-  goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 votes=3 version=None last=2026-12-08T13:22:03.887Z
-  ozertuu/gga-sglang-cache-builder votes=12 version=None last=2026-12-08T17:26:26.62Z
-  areebbb/gga-0-387-when-should-an-agent-ignore-its-coach votes=69 version=None last=2026-12-08T16:45:21.047Z
-  dennis6886/gga-agent-qwen-actor-and-background-coach votes=67 version=None last=2026-12-08T14:04:43.38Z
-  evgendvorkin/gga-sciara-470-bridge-the-gap-0-29 votes=82 version=None last=2026-12-08T18:24:49.733Z
+  kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor votes=141 version=None last=2026-12-02T16:48:11.747Z
+  goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 votes=5 version=None last=2026-12-08T13:22:03.887Z
+  ozertuu/gga-sglang-cache-builder votes=15 version=None last=2026-12-08T17:26:26.62Z
+  areebbb/gga-0-387-when-should-an-agent-ignore-its-coach votes=71 version=None last=2026-12-08T16:45:21.047Z
+  dennis6886/gga-agent-qwen-actor-and-background-coach votes=68 version=None last=2026-12-08T14:04:43.38Z
+  evgendvorkin/gga-sciara-470-bridge-the-gap-0-29 votes=83 version=None last=2026-12-08T18:29:08.543Z
   salemali7/gga-v7-hud-3min-video-check-the-output votes=8 version=None last=2026-12-05T12:22:32.46Z
   dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob votes=3 version=None last=2026-12-05T04:46:11.99Z
   ctogaurav/gga-v39-fresh-stall votes=0 version=None last=2026-12-05T02:53:06.78Z
   salemali7/gga-0-399-v7-hud-game votes=0 version=None last=2026-12-05T17:12:37.35Z
   asteriospanoras/gga-best-public-agents-explained-in-pictures votes=44 version=None last=2026-12-06T21:09:54.627Z
   alexchilton/gga-0-369-failure-notes-two-frames-measured votes=29 version=None last=2026-12-07T17:44:28.07Z
-  kozykappa/gga-lb-0-360 votes=155 version=None last=2026-11-28T09:07:53.177Z
+  kozykappa/gga-lb-0-360 votes=156 version=None last=2026-11-28T09:07:53.177Z
   huikang/gga-public-solver votes=74 version=None last=2026-12-04T21:26:51.107Z
   lucifer19/black-cat-reflex-gga-baseline-agent votes=7 version=None last=2026-12-04T17:23:01.537Z
   ctogaurav/gga-v34-kindred votes=0 version=None last=2026-12-05T02:52:48.187Z
@@ -143,27 +143,31 @@
   orel1986/gga-0339-fork votes=3 version=None last=2026-11-26T16:20:02.567Z
   masumhuq/gga-v2 votes=0 version=None last=2026-11-30T12:48:27.36Z
 === our kernels ===
+  sonnguyen10/gga-a65-cognita-cpu version=0 last=2026-12-08T18:33:21.12Z title=GGA A65 Cognita CPU
+  sonnguyen10/gga-generalist-agent version=0 last=2026-12-08T18:07:42.603Z title=GGA Generalist Agent
+  sonnguyen10/gga-v1-top10-synthesis version=0 last=2026-12-08T21:09:05.463Z title=GGA V1 Top10 Synthesis
+  sonnguyen10/gga-quick-save-probe-1601 version=0 last=2026-12-08T16:54:04.86Z title=GGA quick save probe 1601
+  sonnguyen10/generalist-agent-solution version=0 last=2026-12-08T16:40:02.51Z title=Generalist Agent Solution
+  sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns version=0 last=2026-12-08T21:08:13.14Z title=GGA Agent v1 | 64k Replay Coach + Faster Turns
+  sonnguyen10/gga-arena-submission version=0 last=2026-12-08T15:52:39.237Z title=GGA Arena Submission
+   version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
+  sonnguyen10/gga-hpa-v3 version=0 last=2026-12-08T21:13:01.39Z title=GGA HPA v3
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
   sonnguyen10/a65-probe-script version=0 last=2026-12-08T17:14:25.687Z title=a65 probe script
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-   version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-  sonnguyen10/gga-quick-save-probe-1601 version=0 last=2026-12-08T16:54:04.86Z title=GGA quick save probe 1601
-  sonnguyen10/gga-v1-top10-synthesis version=0 last=2026-12-08T17:12:19.127Z title=GGA V1 Top10 Synthesis
+  sonnguyen10/gga-v4-fixes-plus version=0 last=2026-12-08T21:07:19.783Z title=GGA v4 fixes plus
   sonnguyen10/gga-v3-opener-guard version=0 last=2026-12-08T17:05:45.923Z title=GGA v3 opener guard
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-  sonnguyen10/gga-generalist-agent version=0 last=2026-12-08T18:07:42.603Z title=GGA Generalist Agent
+   version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
+  sonnguyen10/gga-v3-adaptive version=0 last=2026-12-08T21:04:41.32Z title=Gga V3 Adaptive
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-  sonnguyen10/generalist-agent-solution version=0 last=2026-12-08T16:40:02.51Z title=Generalist Agent Solution
-   version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-   version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-   version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-  sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns version=0 last=2026-12-08T17:04:42.37Z title=GGA Agent v1 | 64k Replay Coach + Faster Turns
+  sonnguyen10/gga-v1-429-turnmode version=0 last=2026-12-08T21:12:17.99Z title=GGA v1 429 TurnMode
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
@@ -171,5 +175,11 @@
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-  sonnguyen10/gga-arena-submission version=0 last=2026-12-08T15:52:39.237Z title=GGA Arena Submission
-  sonnguyen10/gga-v1-baseline-0429 version=0 last=2026-12-08T15:13:37.14Z title=GGA v1 baseline 0429
+  sonnguyen10/gga-v1-baseline-0429 version=0 last=2026-12-08T20:53:15.003Z title=GGA v1 baseline 0429
+=== kernels history ===
+usage: kaggle kernels [-h]
+                      {list,files,get,init,push,pull,output,status,logs,update,delete,topics}
+                      ...
+kaggle kernels: error: argument command: invalid choice: 'history' (choose from 'list', 'files', 'get', 'init', 'push', 'pull', 'output', 'status', 'logs', 'update', 'delete', 'topics')
+=== kernels status ===
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
