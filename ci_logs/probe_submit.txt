@@ -11,13 +11,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="Hz&#x2B;WUyEtSYs5gEbVjWZ6HA==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796764440613;
-    window["pageRequestEndTime"] = 1796764440629;
+  <script nonce="pXYt52MqQXP6QOdkgkb5fQ==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764676250;
+    window["pageRequestEndTime"] = 1796764676260;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="Hz&#x2B;WUyEtSYs5gEbVjWZ6HA==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="Hz&#x2B;WUyEtSYs5gEbVjWZ6HA==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="pXYt52MqQXP6QOdkgkb5fQ==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="pXYt52MqQXP6QOdkgkb5fQ==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -26,7 +26,8 @@
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Roboto+Mono:ital,wght@0,400..700;1,400..700&display=swap"
+
 === user ===
 200 [{"id":0,"ref":"sonnguyen10/gga-a65-cognita-cpu","title":"GGA A65 Cognita CPU","author":"Sơn Nguyễn","slug":"","lastRunTime":"2026-12-08T18:33:21.12Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"hasEnableTpu":false,"enableInternet":false,"hasEnableInternet":false,"categoryIds":[],"datasetDataSources":[],"kernelDataSources":[],"competitionDataSources":[],"modelDataSources":[],"totalVotes":0,"currentVersionNumber":0,"hasCurrentVersionNumber":false,"dockerImage":"","hasDockerImage":false,"machineShape":"","hasMachineShape":false},{"id":0,"ref":"sonnguyen10/gga-generalist-agent","title":"GGA Generalist Agent","author":"Sơn Nguyễn","slug":"","lastRunTime":"2026-12-08T18:07:42.603Z","language":"","hasLanguage":false,"kernelType":"","hasKernelType":false,"isPrivate":false,"hasIsPrivate":false,"enableGpu":false,"hasEnableGpu":false,"enableTpu":false,"hasEnableTpu":false,"enableInternet":false,"hasEnableInternet":false,"categoryIds":[],"datasetDataSources":[],"kernelDataSources":[],"competitionDataSources":[],"modelDataSources":[],"totalVotes":0,"currentVersionNumber":0,"hasCurrentVersionNumber":false,"dockerImage":"","hasDockerImage":false,"machineShape":"","hasMachineShape":false},{"id":0,"ref":"sonnguyen10/gga-v1-top10-synthesis","title":"GGA V1 Top10 Synthesis","author":"Sơn Nguyễn","slug":"","lastRunTime":"2026-12-08T21:09:05.463Z","language":"","hasLanguag
 === kernel output files ===
@@ -42,13 +43,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="FxdHfCHbRpGDPt4/rSVMlA==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796764441171;
-    window["pageRequestEndTime"] = 1796764441181;
+  <script nonce="74iStzAIHS4oddh3HEOiAg==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764676721;
+    window["pageRequestEndTime"] = 1796764676732;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="FxdHfCHbRpGDPt4/rSVMlA==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="FxdHfCHbRpGDPt4/rSVMlA==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="74iStzAIHS4oddh3HEOiAg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="74iStzAIHS4oddh3HEOiAg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" 
 === try CreateCodeSubmission (form) ===
@@ -64,13 +65,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796764441293;
-    window["pageRequestEndTime"] = 1796764441299;
+  <script nonce="1XTFC38OxnqUVFhPH55Atg==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796764676849;
+    window["pageRequestEndTime"] = 1796764676855;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="1XTFC38OxnqUVFhPH55Atg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="1XTFC38OxnqUVFhPH55Atg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -87,7 +88,7 @@
     rel="stylesheet" media="print" id="async-google-font-1" />
   <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:FILL,wght@0..1,200..700&display=block"
     rel="stylesheet" media="print" id="async-google-font-2" />
-  <script nonce="AVL69wCP0LcVjU1ShFP9mQ==" type="text/javascript">
+  <script nonce="1XTFC38OxnqUVFhPH55Atg==" type="text/javascript">
     const styleSheetIds = ["async-google-font-1", "async-google-font-2"];
     styleSheetIds.forEach(function (id) {
       document.getElementById(id).addEventListener("load", function() {
@@ -96,7 +97,7 @@
     });
   </script>
 
-    <script nonce="AVL69wCP0LcVjU1S
+    <script nonce="1XTFC38OxnqUVFhP
 === try newest-style endpoint ===
 400 {"code":400,"message":"Invalid field \u0027kernelRef\u0027"}
 === submissions list ===
@@ -171,7 +172,7 @@
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
-   version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
+  sonnguyen10/gga-apex version=0 last=2026-12-08T21:15:28.52Z title=GGA APEX
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
    version=0 last=2010-04-01T00:00:00Z title=[Private Notebook]
