@@ -7,7 +7,7 @@
   "metadata_from": "collection/01_gga-agent-0-429/kernel-metadata.json",
   "user": "sonnguyen10",
   "submit": true,
-  "wait_min": 300,
-  "timeout_s": 18000,
-  "n": 15
+  "wait_min": 240,
+  "timeout_s": 16200,
+  "n": 16
 }
