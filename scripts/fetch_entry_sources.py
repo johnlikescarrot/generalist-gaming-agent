@@ -16,6 +16,7 @@ import argparse
 import json
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 
@@ -42,7 +43,18 @@ def main() -> int:
             print(f"skip {ref} (already have source)")
             continue
         dest.mkdir(parents=True, exist_ok=True)
-        cp = sh(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m"])
+        cp = None
+        for attempt in range(4):
+            cp = sh(["kaggle", "kernels", "pull", ref, "-p", str(dest), "-m"])
+            if cp.returncode == 0:
+                break
+            if "429" in (cp.stderr or ""):
+                wait = 30 * (attempt + 1)
+                print(f"      rate limited, sleeping {wait}s")
+                time.sleep(wait)
+                continue
+            break
+        time.sleep(3)   # be gentle: the kernels endpoint rate limits fast
         if cp.returncode != 0:
             print(f"FAIL {ref}: {cp.stderr.strip()[:400]}")
             # last resort: metadata only, then fetch the notebook via the API
