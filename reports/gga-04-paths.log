@@ -1,0 +1,10 @@
+FAIL gga/protocol.py: HTTP Error 404: Not Found
+FAIL gga/game.py: HTTP Error 404: Not Found
+FAIL gga/__init__.py: HTTP Error 404: Not Found
+FAIL gga/actions.py: HTTP Error 404: Not Found
+FAIL gga/perception.py: HTTP Error 404: Not Found
+FAIL kaggle_evaluation/gga/gga_inference_server.py: HTTP Error 404: Not Found
+FAIL kaggle_evaluation/gga/__init__.py: HTTP Error 404: Not Found
+FAIL README.md: HTTP Error 404: Not Found
+FAIL kit/README.md: HTTP Error 404: Not Found
+exit=0
