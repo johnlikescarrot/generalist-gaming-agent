@@ -1,0 +1,13 @@
+$ kaggle competitions submissions -c generalist-gaming-agent
+     ref  fileName            date                        description                                        status                    publicScore  privateScore  
+--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  
+59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             
+59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             
+
+{
+ "mode": "list",
+ "ref": "sonnguyen10/generalist-agent-solution",
+ "at": "2026-12-08T17:12:41Z",
+ "submissions_out": "     ref  fileName            date                        description                                        status                    publicScore  privateScore  \n--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  \n59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             \n59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             \n"
+}
+exit=0
