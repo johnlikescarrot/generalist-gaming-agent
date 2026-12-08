@@ -1,0 +1,18 @@
+{
+  "id": "sonnguyen10/gga-v4-opener-guard",
+  "title": "GGA v4 opener guard",
+  "code_file": "gga-v4-opener-guard.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "machine_shape": "nvidiaRtxPro6000",
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "keywords": [
+    "agentic"
+  ],
+  "docker_image_pinning_type": "original"
+}
