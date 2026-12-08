@@ -1,0 +1,43 @@
+submit	Push and submit solution kernel	﻿2026-12-08T15:49:26.4795000Z ##[group]Run if [ -n "$KAGGLE_API_TOKEN" ]; then echo "::add-mask::$KAGGLE_API_TOKEN"; fi
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4795800Z ^[[36;1mif [ -n "$KAGGLE_API_TOKEN" ]; then echo "::add-mask::$KAGGLE_API_TOKEN"; fi^[[0m
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4796317Z ^[[36;1mpython scripts/submit_solution.py^[[0m
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4831567Z shell: /usr/bin/bash -e {0}
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4831889Z env:
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4832397Z   KAGGLE_API_TOKEN: ***
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4832694Z   FORCE_SUBMIT: false
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4833037Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4833539Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4834021Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4834457Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4835257Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4835709Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+submit	Push and submit solution kernel	2026-12-08T15:49:26.4836151Z ##[endgroup]
+submit	Push and submit solution kernel	2026-12-08T15:49:26.5215571Z [progress] start
+submit	Push and submit solution kernel	2026-12-08T15:49:26.5227430Z [progress] polling submissions
+submit	Push and submit solution kernel	2026-12-08T15:49:26.5228388Z + kaggle competitions submissions generalist-gaming-agent --format json --page-size 20
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3540951Z rc=1
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3541540Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3542386Z 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/ListSubmissions
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3543394Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3543773Z You have been rate limited. Wait a little while before retrying.
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3544284Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3545414Z our latest submission: None -> score=None
+submit	Push and submit solution kernel	2026-12-08T15:49:27.3546014Z [progress] discovering username
+submit	Push and submit solution kernel	2026-12-08T15:49:27.5432226Z API probe /kernels/list?mine=true&page=1&page_size=5 failed: HTTP Error 429: Too Many Requests
+submit	Push and submit solution kernel	2026-12-08T15:49:27.6832475Z API probe /datasets/list?mine=true&page=1&page_size=5 failed: HTTP Error 429: Too Many Requests
+submit	Push and submit solution kernel	2026-12-08T15:49:27.6841459Z + kaggle kernels list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T15:49:28.1771622Z rc=1
+submit	Push and submit solution kernel	2026-12-08T15:49:28.1772118Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:28.1772465Z + kaggle datasets list --mine --format json --page-size 5
+submit	Push and submit solution kernel	2026-12-08T15:49:28.1773827Z 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernels
+submit	Push and submit solution kernel	2026-12-08T15:49:28.1774843Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:28.1775157Z You have been rate limited. Wait a little while before retrying.
+submit	Push and submit solution kernel	2026-12-08T15:49:28.1775967Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8327367Z rc=1
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8328036Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8328543Z 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/datasets.DatasetApiService/ListDatasets
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8329041Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8329235Z You have been rate limited. Wait a little while before retrying.
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8329510Z 
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8329637Z FATAL: could not discover Kaggle username
+submit	Push and submit solution kernel	2026-12-08T15:49:28.8463835Z ##[error]Process completed with exit code 1.
