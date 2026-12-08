@@ -44,13 +44,16 @@ def run(args: list[str], log_name: str, retries: int = 1) -> tuple[int, str]:
     (OUT / "logs").mkdir(parents=True, exist_ok=True)
     attempt = 0
     while True:
-        res = subprocess.run(args, text=True, capture_output=True, cwd=str(ROOT))
-        blob = res.stdout + res.stderr
+        try:
+            res = subprocess.run(args, text=True, capture_output=True, cwd=str(ROOT), timeout=600)
+            blob = res.stdout + res.stderr
+            rc = res.returncode
+        except subprocess.TimeoutExpired:
+            blob, rc = "TIMEOUT after 600s", 124
         limited = "429" in blob or "Too Many Requests" in blob or "rate limited" in blob.lower()
-        ok = res.returncode == 0 and not limited
+        ok = rc == 0 and not limited
         (OUT / "logs" / f"{log_name}.log").write_text(
-            "$ " + " ".join(args) + f"\n--- rc={res.returncode} attempt={attempt}\n"
-            + res.stdout + "\n--- stderr\n" + res.stderr
+            "$ " + " ".join(args) + f"\n--- rc={rc} attempt={attempt}\n" + blob
         )
         log(f"[{'ok' if ok else 'fail'}] {log_name}")
         if ok or attempt >= retries:
@@ -95,15 +98,6 @@ def listing_refs() -> list[tuple[str, str]]:
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     steps: list[str] = []
-
-    # identity of the token's account (used as the notebook owner when pushing)
-    rc, blob = run(
-        ["python", "-c",
-         "import os,requests,json;"
-         "h={'Authorization':'Bearer '+os.environ['KAGGLE_API_TOKEN']};"
-         "print(requests.get('https://www.kaggle.com/api/v1/kernels/list?user=' + os.environ.get('GGA_USER','') ,headers=h,timeout=30).status_code)"],
-        "identity", retries=0,
-    )
 
     refs = listing_refs()
     if len(refs) < DEFAULT_TOP_N:

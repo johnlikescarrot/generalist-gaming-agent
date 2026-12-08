@@ -42,20 +42,11 @@ def sh(args: list[str], timeout: int = 900) -> tuple[int, str]:
 
 def username() -> str:
     p = ROOT / ".gga/username.txt"
-    if p.exists():
-        u = p.read_text().strip()
-        if u:
-            return u
-    rc, out = sh(["python", "-c", (
-        "import os\n"
-        "from kagglesdk.kaggle_http_client import KaggleHttpClient as C\n"
-        "from kagglesdk.models.types.api_get_model_request import ApiGetModelRequest\n"
-        "with C() as c:\n"
-        "    c._init_session()\n"
-        "    r = c._prepare_request('api.v1.DiagnosticsService','Hello', ApiGetModelRequest())\n"
-        "    print(c._session.send(r).json().get('userName',''))\n")])
-    m = re.search(r"([A-Za-z0-9_.-]+)\s*$", out.strip().splitlines()[-1] if out.strip() else "")
-    u = m.group(1) if m and not out.strip().endswith("rc=0") else ""
+    if p.exists() and p.read_text().strip():
+        return p.read_text().strip()
+    rc, out = sh(["python", "scripts/whoami.py"])
+    lines = [ln.strip() for ln in out.splitlines() if ln.strip() and not ln.startswith("#")]
+    u = lines[-1] if rc == 0 and lines else ""
     if u:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(u + "\n")
@@ -91,8 +82,11 @@ def main() -> int:
 
     version = args.submit_version
     if not version:
-        rc, out = sh(["kaggle", "kernels", "push", "-p", str(NB_DIR)])
-        m = re.search(r"version\s+(\d+)", out)
+        if not (NB_DIR / "kernel-metadata.json").exists():
+            sh(["python", "scripts/build_notebook.py"])
+        rc, out = sh(["kaggle", "kernels", "push", "-p", str(NB_DIR)],
+                     timeout=1800)
+        m = re.search(r"[Kk]ernel version\s+(\d+)", out)
         version = m.group(1) if m else None
         state.setdefault("pushes", []).append({
             "at": datetime.now(timezone.utc).isoformat(), "ref": ref,

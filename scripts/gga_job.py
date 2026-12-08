@@ -79,22 +79,15 @@ def ensure_cli() -> str:
 
 def save_username() -> str:
     """Persist the token's Kaggle username (needed to name our notebook)."""
-    code = (
-        "from kagglesdk.kaggle_http_client import KaggleHttpClient as C\n"
-        "from kagglesdk.models.types.api_get_model_request import ApiGetModelRequest\n"
-        "with C() as c:\n"
-        "    c._init_session()\n"
-        "    r = c._prepare_request('api.v1.DiagnosticsService','Hello', ApiGetModelRequest())\n"
-        "    print(c._session.send(r).json().get('userName',''))"
-    )
-    res = sh(f"python -c {json.dumps(code)}")
-    user = (res.stdout or "").strip().splitlines()[-1].strip() if (res.stdout or "").strip() else ""
-    if user and " " not in user:
+    res = sh("python scripts/whoami.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN})
+    lines = [ln.strip() for ln in (res.stdout or "").splitlines() if ln.strip()]
+    user = lines[-1] if lines else ""
+    if user and " " not in user and not user.startswith("#"):
         p = ROOT / ".gga/username.txt"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(user + "\n")
         return user
-    return f"unknown ({res.stdout[-200:]} {res.stderr[-200:]})"
+    return f"unknown ({res.stdout[-300:]} {res.stderr[-300:]})"
 
 
 def main() -> int:
