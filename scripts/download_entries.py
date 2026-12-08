@@ -57,6 +57,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--missing", action="store_true", help="only entries whose source/output failed before")
     args = ap.parse_args()
 
     with open(os.path.join(ROOT, "research", "top_entries.json"), encoding="utf-8") as f:
@@ -64,6 +65,18 @@ def main() -> None:
     if args.only:
         wanted = {x.strip() for x in args.only.split(",") if x.strip()}
         entries = [e for e in entries if e["ref"] in wanted]
+    if args.missing:
+        keep = []
+        for e in entries:
+            mf = os.path.join(DATA, e["ref"].replace("/", "__"), "MANIFEST.json")
+            try:
+                m = json.load(open(mf, encoding="utf-8"))
+                if m.get("source_ok") and m.get("output_ok"):
+                    continue
+            except Exception:
+                pass
+            keep.append(e)
+        entries = keep
     if args.limit:
         entries = entries[: args.limit]
 

@@ -68,10 +68,20 @@ def cmd_push(args) -> int:
     meta = meta_of(folder)
     k = api()
     log(f"pushing {meta['id']} ({meta['code_file']})")
-    resp = k.kernels_push(folder=folder)
-    version = getattr(resp, "version_number", None)
-    err = getattr(resp, "error", "") or ""
-    log(f"  pushed version={version} error={err!r}")
+    version = None
+    err = ""
+    for attempt in range(args.retries):
+        resp = k.kernels_push(folder=folder)
+        version = getattr(resp, "version_number", None)
+        err = getattr(resp, "error", "") or ""
+        log(f"  attempt {attempt + 1}: version={version} error={err!r}")
+        if version:
+            break
+        if "session count" in err.lower() or "too many" in err.lower():
+            log(f"  GPU sessions busy; sleeping {args.retry_sleep}s")
+            time.sleep(args.retry_sleep)
+            continue
+        break
     append_log(
         {
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -187,6 +197,8 @@ def main() -> int:
     p.add_argument("candidate")
     p.add_argument("--wait", action="store_true")
     p.add_argument("--timeout", type=int, default=900)
+    p.add_argument("--retries", type=int, default=12)
+    p.add_argument("--retry-sleep", dest="retry_sleep", type=int, default=120)
 
     s = sub.add_parser("submit")
     s.add_argument("candidate")
