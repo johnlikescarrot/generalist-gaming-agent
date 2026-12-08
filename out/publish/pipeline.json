@@ -1,7 +1,13 @@
 [
   {
-    "slug": "gga-v4-fixes-plus",
+    "slug": "gga-base-0429",
     "stage": "push",
+    "ok": false
+  },
+  {
+    "slug": "gga-v3-adaptive",
+    "stage": "wait",
+    "state": "error",
     "ok": false
   }
 ]
