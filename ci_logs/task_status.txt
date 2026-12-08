@@ -1,0 +1,4 @@
+== arena task: status {'what': 'status'}
+rc=0
+
+kernel status -> 200 b'{"status":"running","failureMessage":"","hasFailureMessage":false}'

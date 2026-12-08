@@ -1,68 +1,39 @@
 ===== debug =====
-Tue Dec  8 16:04:49 UTC 2026
+Tue Dec  8 16:05:13 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-a07bb35 ci: trigger status
+b454e6c ci: trigger status
 arena/bb024b4e-generalist-gaming-agent
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (fetch)
 origin	https://github.com/johnlikescarrot/generalist-gaming-agent (push)
 --- status:
+ M ci_debug.txt
  M ci_state/status.log
- M ci_state/submissions.json
-?? ci_debug.txt
 ?? ci_logs/task_status.txt
 ?? ci_state/task_history.jsonl
 --- ls ci_logs ci_state:
 ci_logs:
 total 64
-drwxr-xr-x 2 runner runner 4096 Dec  8 16:04 .
-drwxr-xr-x 9 runner runner 4096 Dec  8 16:04 ..
--rw-r--r-- 1 runner runner  381 Dec  8 16:04 download_entries.txt
--rw-r--r-- 1 runner runner 6357 Dec  8 16:04 fetch_entries.txt
--rw-r--r-- 1 runner runner 1384 Dec  8 16:04 probe3.txt
--rw-r--r-- 1 runner runner 5295 Dec  8 16:04 probe4.txt
--rw-r--r-- 1 runner runner 6388 Dec  8 16:04 probe5.txt
--rw-r--r-- 1 runner runner 6865 Dec  8 16:04 probe6.txt
--rw-r--r-- 1 runner runner 2611 Dec  8 16:04 probe7.txt
--rw-r--r-- 1 runner runner 1621 Dec  8 16:04 probe8.txt
--rw-r--r-- 1 runner runner  523 Dec  8 16:04 probe9.txt
--rw-r--r-- 1 runner runner  341 Dec  8 16:04 task_status.txt
+drwxr-xr-x 2 runner runner 4096 Dec  8 16:05 .
+drwxr-xr-x 9 runner runner 4096 Dec  8 16:05 ..
+-rw-r--r-- 1 runner runner  381 Dec  8 16:05 download_entries.txt
+-rw-r--r-- 1 runner runner 6357 Dec  8 16:05 fetch_entries.txt
+-rw-r--r-- 1 runner runner 1384 Dec  8 16:05 probe3.txt
+-rw-r--r-- 1 runner runner 5295 Dec  8 16:05 probe4.txt
+-rw-r--r-- 1 runner runner 6388 Dec  8 16:05 probe5.txt
+-rw-r--r-- 1 runner runner 6865 Dec  8 16:05 probe6.txt
+-rw-r--r-- 1 runner runner 2611 Dec  8 16:05 probe7.txt
+-rw-r--r-- 1 runner runner 1621 Dec  8 16:05 probe8.txt
+-rw-r--r-- 1 runner runner  523 Dec  8 16:05 probe9.txt
+-rw-r--r-- 1 runner runner  138 Dec  8 16:05 task_status.txt
 
 ci_state:
 total 40
-drwxr-xr-x 2 runner runner 4096 Dec  8 16:04 .
-drwxr-xr-x 9 runner runner 4096 Dec  8 16:04 ..
--rw-r--r-- 1 runner runner  338 Dec  8 16:04 publish.json
+drwxr-xr-x 2 runner runner 4096 Dec  8 16:05 .
+drwxr-xr-x 9 runner runner 4096 Dec  8 16:05 ..
+-rw-r--r-- 1 runner runner  338 Dec  8 16:05 publish.json
 --- task output:
-== arena task: status {'what': 'all'}
+== arena task: status {'what': 'status'}
 kernel status -> 200 b'{"status":"running","failureMessage":"","hasFailureMessage":false}'
-kernel output -> 429 bytes=40
-log parse: JSONDecodeError Expecting value: line 1 column 1 (char 0) b'{"code":429,"message":"TooManyRequests"}'
-submissions -> 429 b'{"code":429,"message":"TooManyRequests"}'
 
 rc=0
 ===== push =====
-fatal: pathspec 'harness' did not match any files
- M ci_state/status.log
- M ci_state/submissions.json
-?? ci_debug.txt
-?? ci_logs/task_status.txt
-?? ci_state/task_history.jsonl
-On branch arena/bb024b4e-generalist-gaming-agent
-Your branch is up to date with 'origin/arena/bb024b4e-generalist-gaming-agent'.
-
-Changes not staged for commit:
-  (use "git add <file>..." to update what will be committed)
-  (use "git restore <file>..." to discard changes in working directory)
-	modified:   ci_state/status.log
-	modified:   ci_state/submissions.json
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	ci_debug.txt
-	ci_logs/task_status.txt
-	ci_state/task_history.jsonl
-
-no changes added to commit (use "git add" and/or "git commit -a")
-commit: nothing
-Everything up-to-date
-push rc=0
