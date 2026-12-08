@@ -37,6 +37,14 @@ jobs:
           python ops/autopilot.py > reports/gga-11-autopilot.log 2>&1
           echo "exit=$?" >> reports/gga-11-autopilot.log
           tail -c 6000 reports/gga-11-autopilot.log
+      - name: Chain the next cycle
+        if: always()
+        env:
+          GGA_CHAINED: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: |
+          set +e
+          python ops/selfdispatch.py >> reports/gga-11-autopilot.log 2>&1
+          tail -2 reports/gga-11-autopilot.log
       - name: Commit
         if: always()
         run: |
