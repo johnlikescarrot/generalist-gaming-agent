@@ -10,17 +10,25 @@
   "submit": true,
   "wait_min": 240,
   "timeout_s": 16200,
-  "n": 18,
-  "note": "retry after a slot freed (arena-submission finished)"
+  "n": 21
  },
- "at": "2026-12-08T19:33:58Z",
+ "at": "2026-12-08T21:08:11Z",
  "user": "sonnguyen10",
- "kernels_raw": "ref                                                     title                                           author      lastRunTime                 totalVotes  \n------------------------------------------------------  ----------------------------------------------  ----------  --------------------------  ----------  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-a65-cognita-cpu                         GGA A65 Cognita CPU                             S\u01a1n Nguy\u1ec5n  2026-12-08 18:33:21.120000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-generalist-agent                        GGA Generalist Agent                            S\u01a1n Nguy\u1ec5n  2026-12-08 18:07:42.603000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/a65-probe-script                            a65 probe script                                S\u01a1n Nguy\u1ec5n  2026-12-08 17:14:25.687000           0  \nsonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          S\u01a1n Nguy\u1ec5n  2026-12-08 17:12:19.127000           0  \nsonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             S\u01a1n Nguy\u1ec5n  2026-12-08 17:05:45.923000           0  \nsonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  S\u01a1n Nguy\u1ec5n  2026-12-08 17:04:42.370000           0  \nsonnguyen10/gga-quick-save-probe-1601                   GGA quick save probe 1601                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:54:04.860000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/generalist-agent-solution                   Generalist Agent Solution                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:40:02.510000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-submission                        GGA Arena Submission                            S\u01a1n Nguy\u1ec5n  2026-12-08 15:52:39.237000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            S\u01a1n Nguy\u1ec5n  2026-12-08 15:13:37.140000           0  \n",
+ "kernels_raw": "ref                                                     title                                           author      lastRunTime                 totalVotes  \n------------------------------------------------------  ----------------------------------------------  ----------  --------------------------  ----------  \nsonnguyen10/gga-hpa-v3                                  GGA HPA v3                                      S\u01a1n Nguy\u1ec5n  2026-12-08 21:13:01.390000           0  \nsonnguyen10/gga-v1-429-turnmode                         GGA v1 429 TurnMode                             S\u01a1n Nguy\u1ec5n  2026-12-08 21:12:17.990000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          S\u01a1n Nguy\u1ec5n  2026-12-08 21:09:05.463000           0  \nsonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  S\u01a1n Nguy\u1ec5n  2026-12-08 21:08:13.140000           0  \nsonnguyen10/gga-v4-fixes-plus                           GGA v4 fixes plus                               S\u01a1n Nguy\u1ec5n  2026-12-08 21:07:19.783000           0  \nsonnguyen10/gga-v3-adaptive                             Gga V3 Adaptive                                 S\u01a1n Nguy\u1ec5n  2026-12-08 21:04:41.320000           0  \nsonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            S\u01a1n Nguy\u1ec5n  2026-12-08 20:53:15.003000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-a65-cognita-cpu                         GGA A65 Cognita CPU                             S\u01a1n Nguy\u1ec5n  2026-12-08 18:33:21.120000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-generalist-agent                        GGA Generalist Agent                            S\u01a1n Nguy\u1ec5n  2026-12-08 18:07:42.603000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/a65-probe-script                            a65 probe script                                S\u01a1n Nguy\u1ec5n  2026-12-08 17:14:25.687000           0  \nsonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             S\u01a1n Nguy\u1ec5n  2026-12-08 17:05:45.923000           0  \nsonnguyen10/gga-quick-save-probe-1601                   GGA quick save probe 1601                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:54:04.860000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/generalist-agent-solution                   Generalist Agent Solution                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:40:02.510000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-submission                        GGA Arena Submission                            S\u01a1n Nguy\u1ec5n  2026-12-08 15:52:39.237000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n",
  "kernels": [
   {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
+   "ref": "sonnguyen10/gga-hpa-v3",
+   "title": "GGA HPA v3",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 21:13:01.390000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-v1-429-turnmode",
+   "title": "GGA v1 429 TurnMode",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 21:12:17.990000",
+   "totalVotes": "0"
   },
   {
    "ref": "[Private Notebook]",
@@ -28,19 +36,39 @@
    "author": "0"
   },
   {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
+   "ref": "sonnguyen10/gga-v1-top10-synthesis",
+   "title": "GGA V1 Top10 Synthesis",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 21:09:05.463000",
+   "totalVotes": "0"
   },
   {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
+   "ref": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
+   "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 21:08:13.140000",
+   "totalVotes": "0"
   },
   {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
+   "ref": "sonnguyen10/gga-v4-fixes-plus",
+   "title": "GGA v4 fixes plus",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 21:07:19.783000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-v3-adaptive",
+   "title": "Gga V3 Adaptive",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 21:04:41.320000",
+   "totalVotes": "0"
+  },
+  {
+   "ref": "sonnguyen10/gga-v1-baseline-0429",
+   "title": "GGA v1 baseline 0429",
+   "author": "S\u01a1n Nguy\u1ec5n",
+   "lastRunTime": "2026-12-08 20:53:15.003000",
+   "totalVotes": "0"
   },
   {
    "ref": "[Private Notebook]",
@@ -104,24 +132,10 @@
    "totalVotes": "0"
   },
   {
-   "ref": "sonnguyen10/gga-v1-top10-synthesis",
-   "title": "GGA V1 Top10 Synthesis",
-   "author": "S\u01a1n Nguy\u1ec5n",
-   "lastRunTime": "2026-12-08 17:12:19.127000",
-   "totalVotes": "0"
-  },
-  {
    "ref": "sonnguyen10/gga-v3-opener-guard",
    "title": "GGA v3 opener guard",
    "author": "S\u01a1n Nguy\u1ec5n",
    "lastRunTime": "2026-12-08 17:05:45.923000",
-   "totalVotes": "0"
-  },
-  {
-   "ref": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
-   "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
-   "author": "S\u01a1n Nguy\u1ec5n",
-   "lastRunTime": "2026-12-08 17:04:42.370000",
    "totalVotes": "0"
   },
   {
@@ -194,13 +208,6 @@
    "ref": "[Private Notebook]",
    "title": "2010-04-01 00:00:00",
    "author": "0"
-  },
-  {
-   "ref": "sonnguyen10/gga-v1-baseline-0429",
-   "title": "GGA v1 baseline 0429",
-   "author": "S\u01a1n Nguy\u1ec5n",
-   "lastRunTime": "2026-12-08 15:13:37.140000",
-   "totalVotes": "0"
   }
  ],
  "submissions_raw": "     ref  fileName            date                        description                                        status                    publicScore  privateScore  \n--------  ------------------  --------------------------  -------------------------------------------------  ------------------------  -----------  ------------  \n59556479  submission.parquet  2026-12-08 16:35:18.197000  s10 v2: opener/restart guard + proven 0.429 stack  SubmissionStatus.PENDING                             \n59555397  submission.parquet  2026-12-08 16:11:14.737000  probe: can we submit a public kernel               SubmissionStatus.PENDING                             \n",
@@ -273,12 +280,12 @@
  "competition": {
   "userHasEntered": true,
   "userRank": 0,
-  "teamCount": 2075,
+  "teamCount": 2082,
   "deadline": "2027-03-01T23:59:00Z",
   "maxTeamSize": 5
  },
  "push_rc": 1,
- "push_tail": "ner guard                             S\u01a1n Nguy\u1ec5n  2026-12-08 17:05:45.923000           0  \nsonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  S\u01a1n Nguy\u1ec5n  2026-12-08 17:04:42.370000           0  \nsonnguyen10/gga-quick-save-probe-1601                   GGA quick save probe 1601                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:54:04.860000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/generalist-agent-solution                   Generalist Agent Solution                       S\u01a1n Nguy\u1ec5n  2026-12-08 16:40:02.510000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-submission                        GGA Arena Submission                            S\u01a1n Nguy\u1ec5n  2026-12-08 15:52:39.237000           0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \n                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  \nsonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            S\u01a1n Nguy\u1ec5n  2026-12-08 15:13:37.140000           0  \n\n+ kaggle kernels status sonnguyen10/gga-a65-cognita-cpu\nsonnguyen10/gga-a65-cognita-cpu has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/gga-generalist-agent\nsonnguyen10/gga-generalist-agent has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/a65-probe-script\nsonnguyen10/a65-probe-script has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/gga-v1-top10-synthesis\nsonnguyen10/gga-v1-top10-synthesis has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/gga-v3-opener-guard\nsonnguyen10/gga-v3-opener-guard has status \"KernelWorkerStatus.QUEUED\"\n\n+ kaggle kernels status sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns\nsonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/gga-quick-save-probe-1601\nsonnguyen10/gga-quick-save-probe-1601 has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/generalist-agent-solution\nsonnguyen10/generalist-agent-solution has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/gga-arena-submission\nsonnguyen10/gga-arena-submission has status \"KernelWorkerStatus.COMPLETE\"\n\n+ kaggle kernels status sonnguyen10/gga-v1-baseline-0429\nsonnguyen10/gga-v1-baseline-0429 has status \"KernelWorkerStatus.QUEUED\"\n\nGPU session limit hit (attempt 11); waiting 240s\n+ kaggle kernels push -p push/gga-v1-429-turnmode\nKernel push error: Maximum batch GPU session count of 2 reached.\n\npush failed (3)\n",
+ "push_tail": "+ kaggle config view\nConfiguration values from /home/runner/.config/kaggle\n- username: sonnguyen10\n- auth_method: ACCESS_TOKEN\n- path: None\n- proxy: None\n- competition: None\n\nkernel-metadata.json:\n{\n  \"id\": \"sonnguyen10/gga-v1-429-turnmode\",\n  \"title\": \"GGA v1 429 TurnMode\",\n  \"code_file\": \"notebook.ipynb\",\n  \"language\": \"python\",\n  \"kernel_type\": \"notebook\",\n  \"is_private\": true,\n  \"enable_gpu\": true,\n  \"enable_tpu\": false,\n  \"enable_internet\": false,\n  \"dataset_sources\": [\n    \"dfranzen/pennyroyal-v253\"\n  ],\n  \"kernel_sources\": [\n    \"ozertuu/gga-sglang-cache-builder\"\n  ],\n  \"competition_sources\": [\n    \"generalist-gaming-agent\"\n  ],\n  \"model_sources\": [\n    \"dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1\",\n    \"dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1\"\n  ],\n  \"docker_image\": \"gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e\"\n}\n+ kaggle kernels push -p push/gga-v1-429-turnmode\nKernel push error: Maximum batch GPU session count of 2 reached.\n\nGPU session limit hit (attempt 1); waiting 240s\n+ kaggle kernels push -p push/gga-v1-429-turnmode\nKernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n\n+ kaggle kernels status sonnguyen10/gga-v1-429-turnmode\nsonnguyen10/gga-v1-429-turnmode has status \"KernelWorkerStatus.QUEUED\"\n\n+ kaggle kernels status sonnguyen10/gga-v1-429-turnmode\nsonnguyen10/gga-v1-429-turnmode has status \"KernelWorkerStatus.ERROR\"\n\nkernel complete=False\n{\n  \"slug\": \"gga-v1-429-turnmode\",\n  \"id\": \"sonnguyen10/gga-v1-429-turnmode\",\n  \"notebook\": \"submissions/v1/notebook.ipynb\",\n  \"started\": \"2026-12-08T21:08:13Z\",\n  \"push_attempts\": [\n    {\n      \"n\": 1,\n      \"rc\": 0,\n      \"rejected\": true,\n      \"tail\": \"Kernel push error: Maximum batch GPU session count of 2 reached.\\n\",\n      \"t\": \"21:08:15\"\n    },\n    {\n      \"n\": 2,\n      \"rc\": 0,\n      \"rejected\": false,\n      \"tail\": \"Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\\n\",\n      \"t\": \"21:12:17\"\n    }\n  ],\n  \"push_rc\": 0,\n  \"push_tail\": \"Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\\n\",\n  \"complete\": false\n}\n",
  "push_result": {
   "slug": "gga-v1-429-turnmode",
   "id": "sonnguyen10/gga-v1-429-turnmode",
@@ -308,95 +315,36 @@
    "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e"
   },
   "notebook": "submissions/v1/notebook.ipynb",
-  "started": "2026-12-08T19:34:01Z",
+  "started": "2026-12-08T21:08:13Z",
   "push_attempts": [
    {
     "n": 1,
     "rc": 0,
     "rejected": true,
     "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "19:34:02"
+    "t": "21:08:15"
    },
    {
     "n": 2,
     "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "19:38:04"
-   },
-   {
-    "n": 3,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "19:42:12"
-   },
-   {
-    "n": 4,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "19:46:21"
-   },
-   {
-    "n": 5,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "19:50:29"
-   },
-   {
-    "n": 6,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "19:54:36"
-   },
-   {
-    "n": 7,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "19:58:44"
-   },
-   {
-    "n": 8,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "20:02:53"
-   },
-   {
-    "n": 9,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "20:07:01"
-   },
-   {
-    "n": 10,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "20:11:09"
-   },
-   {
-    "n": 11,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "20:15:16"
-   },
-   {
-    "n": 12,
-    "rc": 0,
-    "rejected": true,
-    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-    "t": "20:19:24"
+    "rejected": false,
+    "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n",
+    "t": "21:12:17"
    }
   ],
-  "push_rc": 3,
-  "push_tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+  "push_rc": 0,
+  "push_tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n",
+  "status_history": [
+   {
+    "t": "21:12:17",
+    "out": "sonnguyen10/gga-v1-429-turnmode has status \"KernelWorkerStatus.QUEUED\""
+   },
+   {
+    "t": "21:13:18",
+    "out": "sonnguyen10/gga-v1-429-turnmode has status \"KernelWorkerStatus.ERROR\""
+   }
+  ],
+  "complete": false
  },
  "rc": 1
 }

@@ -7,84 +7,14 @@
    "rc": 0,
    "rejected": true,
    "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "19:34:02"
+   "t": "21:08:15"
   },
   {
    "n": 2,
    "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "19:38:04"
-  },
-  {
-   "n": 3,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "19:42:12"
-  },
-  {
-   "n": 4,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "19:46:21"
-  },
-  {
-   "n": 5,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "19:50:29"
-  },
-  {
-   "n": 6,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "19:54:36"
-  },
-  {
-   "n": 7,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "19:58:44"
-  },
-  {
-   "n": 8,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "20:02:53"
-  },
-  {
-   "n": 9,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "20:07:01"
-  },
-  {
-   "n": 10,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "20:11:09"
-  },
-  {
-   "n": 11,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "20:15:16"
-  },
-  {
-   "n": 12,
-   "rc": 0,
-   "rejected": true,
-   "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
-   "t": "20:19:24"
+   "rejected": false,
+   "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v1-429-turnmode\n",
+   "t": "21:12:17"
   }
  ]
 }
