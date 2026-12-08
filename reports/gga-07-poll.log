@@ -1,4 +1,11 @@
 2 submissions of sonnguyen10
   2026-12-08T16:11:14.737Z pending      public=''       /code/ozertuu/gga-agent-0-429?scriptVersionId=378721190
   2026-12-08T16:35:18.197Z pending      public=''       /code/ozertuu/gga-agent-0-429?scriptVersionId=374126166
+status 200
+# Public leaderboard snapshot
+
+source: GetLeaderboard, 0 entries
+
+| rank | score | team |
+|---:|---:|---|
 exit=0
