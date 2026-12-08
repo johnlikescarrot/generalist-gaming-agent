@@ -1,3 +1,1817 @@
 {
-  "error": "list_kernels failed: RuntimeError: Could not list kernels via API: HTTP Error 429: Too Many Requests"
+  "kernels": [
+    {
+      "rank": 1,
+      "ref": "ozertuu/gga-agent-0-429",
+      "title": "GGA Agent 0.429+",
+      "author": "Ertu\u011frul \u00d6zer",
+      "public_score": 0.429,
+      "total_votes": 177,
+      "last_run_time": "2026-12-08T00:02:38.287Z",
+      "list_item": {
+        "id": 0,
+        "ref": "ozertuu/gga-agent-0-429",
+        "title": "GGA Agent 0.429+",
+        "author": "Ertu\u011frul \u00d6zer",
+        "slug": "",
+        "lastRunTime": "2026-12-08T00:02:38.287Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 177,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/01_ozertuu_gga-agent-0-429",
+      "pull_errors": [],
+      "notebooks": [
+        "top10/01_ozertuu_gga-agent-0-429/gga-agent-0-429.ipynb"
+      ],
+      "metadata": {
+        "id": "ozertuu/gga-agent-0-429",
+        "id_no": 147459446,
+        "title": "GGA Agent 0.429+",
+        "code_file": "gga-agent-0-429.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": true,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [
+          "gpu"
+        ],
+        "dataset_sources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernel_sources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competition_sources": [
+          "generalist-gaming-agent"
+        ],
+        "model_sources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+        "machine_shape": "NvidiaRtxPro6000"
+      },
+      "summary": {
+        "cells": 34,
+        "code_cells": 21,
+        "code_lines": 5587,
+        "code_chars": 279900,
+        "constants": {
+          "FULL_COMMIT": "True   # True: start the model server in the commit run too (a full smoke test)",
+          "FLASH_MODEL_DIR": "_find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',",
+          "SERVED_MODEL_NAME": "'flashnext'",
+          "SERVED_MODEL_PORT": "8001",
+          "SGLANG": "f\"{VENV}/bin/sglang\"",
+          "COACH_THINK": "2000   # tokens of coach reasoning per call (0: thinking off)",
+          "COACH_STATS": "{'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}",
+          "CTL_SIDE": "256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid",
+          "CTL_CELL": "4            # blobs: pixels within one 4 px cell of each other belong to one blob",
+          "CTL_TOL": "30            # default colour tolerance (largest |difference| over R, G, B)",
+          "CTL_MAX_S": "75.0        # a controller runs at most this long (game time) without the coach renewing it",
+          "CTL_MAX_ERR": "3         # consecutive failing calls before the controller is dropped",
+          "CTL_SLOW_S": "0.12       # a call taking longer than this is a failure",
+          "CTL_MAX_LINES": "20000   # lines of controller code one call may execute",
+          "CTL_RESEND_S": "1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)",
+          "CTL_SRC_MAX": "3000      # longest controller source accepted (characters, without comment lines)",
+          "CTL_STILL": "8           # calls (0.2 s each) without a changed pixel in the game area before handing back",
+          "CTL_STILL_PX": "4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change",
+          "CTL_TRACE": "50          # recent calls summarised for the coach (what each query found, what was sent)",
+          "CTL_STATIC_S": "5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static",
+          "CTL_TRACK_R": "120       # largest move (0-999 grid) of one object between two observations that is still tracked",
+          "CTL_ME_N": "10           # unambiguous observations of an object before it can be called the player",
+          "CTL_ME_EV": "3           # ... over which the movement keys changed at least this many times",
+          "CTL_ME_R": "0.75         # correlation of its motion (relative to the scene) with the movement keys",
+          "CTL_SHIFT_MIN": "0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)",
+          "CTL_PLAN_EVERY_S": "6.0   # coach period while a controller plays",
+          "CTL_COACH": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal",
+          "MAX_PROGRAM_MS": "5000",
+          "GRID_OVERLAY": "True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)",
+          "COACH_STALE_S": "75.0   # coach replies older than this (game time since the request started) are dropped",
+          "BACKGROUND_COACH": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+          "COMMIT_MAX_S": "1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this",
+          "CROP": "True              # send the model only the game area when the page around it is a flat colour",
+          "CROP_TOL": "20            # colour distance (max over RGB, 0-255) still counted as the page colour",
+          "CROP_MIN_CUT": "0.15      # crop only when that removes at least this share of the frame",
+          "CROP_MIN_SIDE": "0.2      # ... and the game area is at least this share of each frame side",
+          "CROP_MARGIN": "0.03       # margin kept around the game area, share of each frame side",
+          "TURN_SETTLE_S": "0.8       # turns mode: after the coach's move has played, wait this long, then for a still",
+          "TURN_SETTLE_MAX_S": "3.0   # screen (3 grid points) or this much longer, before asking the coach again",
+          "GRID": "(96, 60)                # the frame is reduced to this many cells",
+          "START_CLICK_GRID": "[(x, y) for x in (50, 30, 70) for y in range(20, 93, 6)]",
+          "STARTER_GRID": "15, 13",
+          "DREX_IMAGE_SIDE": "448          # for the short list. Measured on the RTX Pro 6000 (kernel gga-drex-latency v2, bf16,",
+          "STARTER_IMAGE_SIDE": "768       # the host starter's frame size, for the 255-option arm",
+          "MODEL_AGENT": "QwenAgent   # any agent with step(obs, tools), last_action, thought_s"
+        },
+        "model_refs": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
+          "input/models",
+          "nihilisticneuralnet/gga-qwenfn-agent"
+        ],
+        "has_agent_py": true,
+        "has_server_run": true,
+        "tools_mentioned": [
+          "click",
+          "drag",
+          "hold_keys",
+          "move",
+          "press_key",
+          "scroll",
+          "sequence",
+          "skip",
+          "wait"
+        ]
+      },
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/gga-agent-0-429.log",
+            "mb": 0.001
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "rank": 2,
+      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "author": "Pratham Jain",
+      "public_score": 0.415,
+      "total_votes": 84,
+      "last_run_time": "2026-12-05T05:11:03.11Z",
+      "list_item": {
+        "id": 0,
+        "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+        "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+        "author": "Pratham Jain",
+        "slug": "",
+        "lastRunTime": "2026-12-05T05:11:03.11Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 84,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "pull_errors": [],
+      "notebooks": [
+        "top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode/gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb"
+      ],
+      "metadata": {
+        "id": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+        "id_no": 148647810,
+        "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+        "code_file": "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": true,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernel_sources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competition_sources": [
+          "generalist-gaming-agent"
+        ],
+        "model_sources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "machine_shape": "NvidiaRtxPro6000"
+      },
+      "summary": {
+        "cells": 34,
+        "code_cells": 21,
+        "code_lines": 5405,
+        "code_chars": 271154,
+        "constants": {
+          "FULL_COMMIT": "False   # True: start the model server in the commit run too (a full smoke test)",
+          "FLASH_MODEL_DIR": "_find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',",
+          "SERVED_MODEL_NAME": "'flashnext'",
+          "SERVED_MODEL_PORT": "8001",
+          "SGLANG": "f\"{VENV}/bin/sglang\"",
+          "COACH_THINK": "2000   # tokens of coach reasoning per call (0: thinking off)",
+          "COACH_STATS": "{'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}",
+          "CTL_SIDE": "256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid",
+          "CTL_CELL": "4            # blobs: pixels within one 4 px cell of each other belong to one blob",
+          "CTL_TOL": "30            # default colour tolerance (largest |difference| over R, G, B)",
+          "CTL_MAX_S": "75.0        # a controller runs at most this long (game time) without the coach renewing it",
+          "CTL_MAX_ERR": "3         # consecutive failing calls before the controller is dropped",
+          "CTL_SLOW_S": "0.12       # a call taking longer than this is a failure",
+          "CTL_MAX_LINES": "20000   # lines of controller code one call may execute",
+          "CTL_RESEND_S": "1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)",
+          "CTL_SRC_MAX": "3000      # longest controller source accepted (characters, without comment lines)",
+          "CTL_STILL": "8           # calls (0.2 s each) without a changed pixel in the game area before handing back",
+          "CTL_STILL_PX": "4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change",
+          "CTL_TRACE": "50          # recent calls summarised for the coach (what each query found, what was sent)",
+          "CTL_STATIC_S": "5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static",
+          "CTL_TRACK_R": "120       # largest move (0-999 grid) of one object between two observations that is still tracked",
+          "CTL_ME_N": "10           # unambiguous observations of an object before it can be called the player",
+          "CTL_ME_EV": "3           # ... over which the movement keys changed at least this many times",
+          "CTL_ME_R": "0.75         # correlation of its motion (relative to the scene) with the movement keys",
+          "CTL_SHIFT_MIN": "0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)",
+          "CTL_PLAN_EVERY_S": "6.0   # coach period while a controller plays",
+          "CTL_COACH": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal",
+          "MAX_PROGRAM_MS": "5000",
+          "GRID_OVERLAY": "True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)",
+          "COACH_STALE_S": "75.0   # coach replies older than this (game time since the request started) are dropped",
+          "BACKGROUND_COACH": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+          "COMMIT_MAX_S": "1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this",
+          "CROP": "True              # send the model only the game area when the page around it is a flat colour",
+          "CROP_TOL": "20            # colour distance (max over RGB, 0-255) still counted as the page colour",
+          "CROP_MIN_CUT": "0.15      # crop only when that removes at least this share of the frame",
+          "CROP_MIN_SIDE": "0.2      # ... and the game area is at least this share of each frame side",
+          "CROP_MARGIN": "0.03       # margin kept around the game area, share of each frame side",
+          "TURN_SETTLE_S": "1.2       # turns mode: after the coach's move has played, wait this long, then for a still",
+          "TURN_SETTLE_MAX_S": "4.0   # screen (3 grid points) or this much longer, before asking the coach again",
+          "GRID": "(96, 60)                # the frame is reduced to this many cells",
+          "START_CLICK_GRID": "[(x, y) for x in (50, 30, 70) for y in range(20, 93, 6)]",
+          "STARTER_GRID": "15, 13",
+          "DREX_IMAGE_SIDE": "448          # for the short list. Measured on the RTX Pro 6000 (kernel gga-drex-latency v2, bf16,",
+          "STARTER_IMAGE_SIDE": "768       # the host starter's frame size, for the 255-option arm",
+          "MODEL_AGENT": "QwenAgent   # any agent with step(obs, tools), last_action, thought_s"
+        },
+        "model_refs": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
+          "input/models",
+          "nihilisticneuralnet/gga-qwenfn-agent"
+        ],
+        "has_agent_py": true,
+        "has_server_run": true,
+        "tools_mentioned": [
+          "click",
+          "drag",
+          "hold_keys",
+          "move",
+          "press_key",
+          "scroll",
+          "sequence",
+          "skip",
+          "wait"
+        ]
+      },
+      "output": {
+        "listed": null,
+        "downloaded": [],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "rank": 3,
+      "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "title": "GGA rebuild 0.399 credited (kindasomethin)",
+      "author": "shoryakumar mishra",
+      "public_score": 0.41,
+      "total_votes": 13,
+      "last_run_time": "2026-12-05T08:51:40.573Z",
+      "list_item": {
+        "id": 0,
+        "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+        "title": "GGA rebuild 0.399 credited (kindasomethin)",
+        "author": "shoryakumar mishra",
+        "slug": "",
+        "lastRunTime": "2026-12-05T08:51:40.573Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 13,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin",
+      "pull_errors": [],
+      "notebooks": [
+        "top10/03_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin/gga-rebuild-0-399-credited-kindasomethin.ipynb"
+      ],
+      "metadata": {
+        "id": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+        "id_no": 149747993,
+        "title": "GGA rebuild 0.399 credited (kindasomethin)",
+        "code_file": "gga-rebuild-0-399-credited-kindasomethin.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": true,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [],
+        "dataset_sources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernel_sources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competition_sources": [
+          "generalist-gaming-agent"
+        ],
+        "model_sources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "machine_shape": "NvidiaRtxPro6000"
+      },
+      "summary": {
+        "cells": 34,
+        "code_cells": 21,
+        "code_lines": 5405,
+        "code_chars": 271154,
+        "constants": {
+          "FULL_COMMIT": "False   # True: start the model server in the commit run too (a full smoke test)",
+          "FLASH_MODEL_DIR": "_find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',",
+          "SERVED_MODEL_NAME": "'flashnext'",
+          "SERVED_MODEL_PORT": "8001",
+          "SGLANG": "f\"{VENV}/bin/sglang\"",
+          "COACH_THINK": "2000   # tokens of coach reasoning per call (0: thinking off)",
+          "COACH_STATS": "{'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}",
+          "CTL_SIDE": "256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid",
+          "CTL_CELL": "4            # blobs: pixels within one 4 px cell of each other belong to one blob",
+          "CTL_TOL": "30            # default colour tolerance (largest |difference| over R, G, B)",
+          "CTL_MAX_S": "75.0        # a controller runs at most this long (game time) without the coach renewing it",
+          "CTL_MAX_ERR": "3         # consecutive failing calls before the controller is dropped",
+          "CTL_SLOW_S": "0.12       # a call taking longer than this is a failure",
+          "CTL_MAX_LINES": "20000   # lines of controller code one call may execute",
+          "CTL_RESEND_S": "1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)",
+          "CTL_SRC_MAX": "3000      # longest controller source accepted (characters, without comment lines)",
+          "CTL_STILL": "8           # calls (0.2 s each) without a changed pixel in the game area before handing back",
+          "CTL_STILL_PX": "4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change",
+          "CTL_TRACE": "50          # recent calls summarised for the coach (what each query found, what was sent)",
+          "CTL_STATIC_S": "5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static",
+          "CTL_TRACK_R": "120       # largest move (0-999 grid) of one object between two observations that is still tracked",
+          "CTL_ME_N": "10           # unambiguous observations of an object before it can be called the player",
+          "CTL_ME_EV": "3           # ... over which the movement keys changed at least this many times",
+          "CTL_ME_R": "0.75         # correlation of its motion (relative to the scene) with the movement keys",
+          "CTL_SHIFT_MIN": "0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)",
+          "CTL_PLAN_EVERY_S": "6.0   # coach period while a controller plays",
+          "CTL_COACH": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal",
+          "MAX_PROGRAM_MS": "5000",
+          "GRID_OVERLAY": "True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)",
+          "COACH_STALE_S": "75.0   # coach replies older than this (game time since the request started) are dropped",
+          "BACKGROUND_COACH": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+          "COMMIT_MAX_S": "1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this",
+          "CROP": "True              # send the model only the game area when the page around it is a flat colour",
+          "CROP_TOL": "20            # colour distance (max over RGB, 0-255) still counted as the page colour",
+          "CROP_MIN_CUT": "0.15      # crop only when that removes at least this share of the frame",
+          "CROP_MIN_SIDE": "0.2      # ... and the game area is at least this share of each frame side",
+          "CROP_MARGIN": "0.03       # margin kept around the game area, share of each frame side",
+          "TURN_SETTLE_S": "1.2       # turns mode: after the coach's move has played, wait this long, then for a still",
+          "TURN_SETTLE_MAX_S": "4.0   # screen (3 grid points) or this much longer, before asking the coach again",
+          "GRID": "(96, 60)                # the frame is reduced to this many cells",
+          "START_CLICK_GRID": "[(x, y) for x in (50, 30, 70) for y in range(20, 93, 6)]",
+          "STARTER_GRID": "15, 13",
+          "DREX_IMAGE_SIDE": "448          # for the short list. Measured on the RTX Pro 6000 (kernel gga-drex-latency v2, bf16,",
+          "STARTER_IMAGE_SIDE": "768       # the host starter's frame size, for the 255-option arm",
+          "MODEL_AGENT": "QwenAgent   # any agent with step(obs, tools), last_action, thought_s"
+        },
+        "model_refs": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
+          "input/models",
+          "nihilisticneuralnet/gga-qwenfn-agent"
+        ],
+        "has_agent_py": true,
+        "has_server_run": true,
+        "tools_mentioned": [
+          "click",
+          "drag",
+          "hold_keys",
+          "move",
+          "press_key",
+          "scroll",
+          "sequence",
+          "skip",
+          "wait"
+        ]
+      },
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/__pycache__/agent.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/gga-rebuild-0-399-credited-kindasomethin.log",
+            "mb": 0.005
+          },
+          {
+            "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+            "mb": 0.02
+          },
+          {
+            "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+            "mb": 0.019
+          },
+          {
+            "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_actions.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_agent.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_perception.py",
+            "mb": 0.008
+          },
+          {
+            "file": "output/o1/o1_pickers.py",
+            "mb": 0.007
+          },
+          {
+            "file": "output/scripted_agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__init__.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+            "mb": 0.005
+          },
+          {
+            "file": "output/solvers/asteroid_capitalist.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/solvers/blarglike.py",
+            "mb": 0.016
+          },
+          {
+            "file": "output/solvers/cavebots.py",
+            "mb": 0.019
+          },
+          {
+            "file": "output/solvers/dispatch.py",
+            "mb": 0.003
+          },
+          {
+            "file": "output/solvers/generic.py",
+            "mb": 0.001
+          },
+          {
+            "file": "output/solvers/off_line.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/submission.parquet",
+            "mb": 0.001
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found",
+        "files_list_tail": "Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzg0MDk1MzYvb3V0cHV0L3N1Ym1pc3Npb24ucGFycXVldCJ9\nname                           size  creationDate                           \n-----------------------------  ----  -------------------------------------  \nagent.cpython-313.pyc           940  8:51 am, Saturday 5 December 2026 UTC  \nagent.py                        875  8:51 am, Saturday 5 December 2026 UTC  \no1_actions.cpython-313.pyc      962  8:51 am, Saturday 5 December 2026 UTC  \no1_agent.cpython-313.pyc        956  8:51 am, Saturday 5 December 2026 UTC  \no1_perception.cpython-313.pyc   970  8:51 am, Saturday 5 December 2026 UTC  \no1_actions.py                   897  8:51 am, Saturday 5 December 2026 UTC  \no1_agent.py                     891  8:51 am, Saturday 5 December 2026 UTC  \no1_perception.py                906  8:51 am, Saturday 5 December 2026 UTC  \no1_pickers.py                   897  8:51 am, Saturday 5 December 2026 UTC  \nscripted_agent.py               903  8:51 am, Saturday 5 December 2026 UTC  \n__init__.py                     900  8:51 am, Saturday 5 December 2026 UTC  \n__init__.cpython-313.pyc        965  8:51 am, Saturday 5 December 2026 UTC  \ndispatch.cpython-313.pyc        965  8:51 am, Saturday 5 December 2026 UTC  \nasteroid_capitalist.py          935  8:51 am, Saturday 5 December 2026 UTC  \nblarglike.py                    904  8:51 am, Saturday 5 December 2026 UTC  \ncavebots.py                     902  8:51 am, Saturday 5 December 2026 UTC  \ndispatch.py                     901  8:51 am, Saturday 5 December 2026 UTC  \ngeneric.py                      898  8:51 am, Saturday 5 December 2026 UTC  \noff_line.py                     902  8:51 am, Saturday 5 December 2026 UTC  \nsubmission.parquet              911  8:51 am, Saturday 5 December 2026 UTC  \n"
+      }
+    },
+    {
+      "rank": 4,
+      "ref": "dosjannazirbayev/notebook47bfca4f36",
+      "title": "notebook47bfca4f36",
+      "author": "dosjan nazirbayev",
+      "public_score": 0.401,
+      "total_votes": 28,
+      "last_run_time": "2026-12-06T04:13:46.76Z",
+      "list_item": {
+        "id": 0,
+        "ref": "dosjannazirbayev/notebook47bfca4f36",
+        "title": "notebook47bfca4f36",
+        "author": "dosjan nazirbayev",
+        "slug": "",
+        "lastRunTime": "2026-12-06T04:13:46.76Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 28,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/04_dosjannazirbayev_notebook47bfca4f36",
+      "pull_errors": [
+        "CLI pull rc=1: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel\n\nYou have been rate limited. Wait a little while before retrying.\n",
+        "API pull JSON: b'{\"metadata\":{\"languageNullable\":\"python\",\"kernelTypeNullable\":\"notebook\",\"isPrivateNullable\":false,\"enableGpuNullable\":true,\"enableTpuNullable\":false,\"enableInternetNullable\":false,\"currentVersionNumberNullable\":33,\"dockerImageNullable\":\"gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf\",\"machineShapeNullable\":\"NvidiaRtxPro6000\",\"id\":149013064,\"ref\":\"dosjannazirbayev/notebook47bfca4f36\",\"title\":\"notebook47bfca4f36\",\"author\":\"dosjan nazirbay'"
+      ],
+      "notebooks": [],
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/__pycache__/agent.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/first-controller-input.jpg",
+            "mb": 0.033
+          },
+          {
+            "file": "output/first-model-input.jpg",
+            "mb": 0.134
+          },
+          {
+            "file": "output/game-trace.json",
+            "mb": 0.068
+          },
+          {
+            "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+            "mb": 0.02
+          },
+          {
+            "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+            "mb": 0.019
+          },
+          {
+            "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_actions.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_agent.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_perception.py",
+            "mb": 0.008
+          },
+          {
+            "file": "output/o1/o1_pickers.py",
+            "mb": 0.007
+          },
+          {
+            "file": "output/scripted_agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/serve.log",
+            "mb": 0.103
+          },
+          {
+            "file": "output/solvers/__init__.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+            "mb": 0.005
+          },
+          {
+            "file": "output/solvers/__pycache__/off_line.cpython-313.pyc",
+            "mb": 0.027
+          },
+          {
+            "file": "output/solvers/asteroid_capitalist.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/solvers/blarglike.py",
+            "mb": 0.016
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found",
+        "files_list_tail": "Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzg3Njg5NzUvb3V0cHV0L3NvbHZlcnMvYmxhcmdsaWtlLnB5In0=\nname                           size  creationDate                         \n-----------------------------  ----  -----------------------------------  \nagent.cpython-313.pyc           897  4:13 am, Sunday 6 December 2026 UTC  \nagent.py                        832  4:13 am, Sunday 6 December 2026 UTC  \nfirst-controller-input.jpg      889  4:13 am, Sunday 6 December 2026 UTC  \nfirst-model-input.jpg           874  4:13 am, Sunday 6 December 2026 UTC  \ngame-trace.json                 857  4:13 am, Sunday 6 December 2026 UTC  \no1_actions.cpython-313.pyc      919  4:13 am, Sunday 6 December 2026 UTC  \no1_agent.cpython-313.pyc        913  4:13 am, Sunday 6 December 2026 UTC  \no1_perception.cpython-313.pyc   927  4:13 am, Sunday 6 December 2026 UTC  \no1_actions.py                   854  4:13 am, Sunday 6 December 2026 UTC  \no1_agent.py                     848  4:13 am, Sunday 6 December 2026 UTC  \no1_perception.py                863  4:13 am, Sunday 6 December 2026 UTC  \no1_pickers.py                   854  4:13 am, Sunday 6 December 2026 UTC  \nscripted_agent.py               860  4:13 am, Sunday 6 December 2026 UTC  \nserve.log                       838  4:13 am, Sunday 6 December 2026 UTC  \n__init__.py                     857  4:13 am, Sunday 6 December 2026 UTC  \n__init__.cpython-313.pyc        922  4:13 am, Sunday 6 December 2026 UTC  \ndispatch.cpython-313.pyc        922  4:13 am, Sunday 6 December 2026 UTC  \noff_line.cpython-313.pyc        923  4:13 am, Sunday 6 December 2026 UTC  \nasteroid_capitalist.py          892  4:13 am, Sunday 6 December 2026 UTC  \nblarglike.py                    861  4:13 am, Sunday 6 December 2026 UTC  \n"
+      }
+    },
+    {
+      "rank": 5,
+      "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+      "title": "Qwen, You Have 10 Minutes | GGA",
+      "author": "Igor Zharov",
+      "public_score": 0.392,
+      "total_votes": 70,
+      "last_run_time": "2026-12-08T13:14:49.957Z",
+      "list_item": {
+        "id": 0,
+        "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+        "title": "Qwen, You Have 10 Minutes | GGA",
+        "author": "Igor Zharov",
+        "slug": "",
+        "lastRunTime": "2026-12-08T13:14:49.957Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 70,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/05_flexonafft_qwen-you-have-10-minutes-gga",
+      "pull_errors": [
+        "CLI pull rc=1: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel\n\nYou have been rate limited. Wait a little while before retrying.\n",
+        "API pull JSON: b'{\"metadata\":{\"languageNullable\":\"python\",\"kernelTypeNullable\":\"notebook\",\"isPrivateNullable\":false,\"enableGpuNullable\":true,\"enableTpuNullable\":false,\"enableInternetNullable\":false,\"currentVersionNumberNullable\":45,\"dockerImageNullable\":\"gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435\",\"machineShapeNullable\":\"NvidiaRtxPro6000\",\"id\":147410731,\"ref\":\"flexonafft/qwen-you-have-10-minutes-gga\",\"title\":\"Qwen, You Have 10 Minutes | GGA\",\"author\"'"
+      ],
+      "notebooks": [],
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/__pycache__/agent.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+            "mb": 0.02
+          },
+          {
+            "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+            "mb": 0.019
+          },
+          {
+            "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_actions.py",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_agent.py",
+            "mb": 0.012
+          },
+          {
+            "file": "output/o1/o1_perception.py",
+            "mb": 0.007
+          },
+          {
+            "file": "output/o1/o1_pickers.py",
+            "mb": 0.006
+          },
+          {
+            "file": "output/scripted_agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/serve.log",
+            "mb": 0.038
+          },
+          {
+            "file": "output/solvers/__init__.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+            "mb": 0.005
+          },
+          {
+            "file": "output/solvers/asteroid_capitalist.py",
+            "mb": 0.016
+          },
+          {
+            "file": "output/solvers/blarglike.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/solvers/cavebots.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/solvers/dispatch.py",
+            "mb": 0.002
+          },
+          {
+            "file": "output/solvers/generic.py",
+            "mb": 0.001
+          },
+          {
+            "file": "output/solvers/off_line.py",
+            "mb": 0.016
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found",
+        "files_list_tail": "Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4NTk1MzIvb3V0cHV0L3NvbHZlcnMvb2ZmX2xpbmUucHkifQ==\nname                           size  creationDate                          \n-----------------------------  ----  ------------------------------------  \nagent.cpython-313.pyc           897  1:14 pm, Tuesday 8 December 2026 UTC  \nagent.py                        832  1:14 pm, Tuesday 8 December 2026 UTC  \no1_actions.cpython-313.pyc      919  1:14 pm, Tuesday 8 December 2026 UTC  \no1_agent.cpython-313.pyc        913  1:14 pm, Tuesday 8 December 2026 UTC  \no1_perception.cpython-313.pyc   927  1:14 pm, Tuesday 8 December 2026 UTC  \no1_actions.py                   854  1:14 pm, Tuesday 8 December 2026 UTC  \no1_agent.py                     848  1:14 pm, Tuesday 8 December 2026 UTC  \no1_perception.py                863  1:14 pm, Tuesday 8 December 2026 UTC  \no1_pickers.py                   854  1:14 pm, Tuesday 8 December 2026 UTC  \nscripted_agent.py               860  1:14 pm, Tuesday 8 December 2026 UTC  \nserve.log                       838  1:14 pm, Tuesday 8 December 2026 UTC  \n__init__.py                     857  1:14 pm, Tuesday 8 December 2026 UTC  \n__init__.cpython-313.pyc        922  1:14 pm, Tuesday 8 December 2026 UTC  \ndispatch.cpython-313.pyc        922  1:14 pm, Tuesday 8 December 2026 UTC  \nasteroid_capitalist.py          891  1:14 pm, Tuesday 8 December 2026 UTC  \nblarglike.py                    861  1:14 pm, Tuesday 8 December 2026 UTC  \ncavebots.py                     859  1:14 pm, Tuesday 8 December 2026 UTC  \ndispatch.py                     858  1:14 pm, Tuesday 8 December 2026 UTC  \ngeneric.py                      855  1:14 pm, Tuesday 8 December 2026 UTC  \noff_line.py                     858  1:14 pm, Tuesday 8 December 2026 UTC  \n"
+      }
+    },
+    {
+      "rank": 6,
+      "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+      "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+      "author": "Pratham Jain",
+      "public_score": 0.388,
+      "total_votes": 140,
+      "last_run_time": "2026-12-02T16:48:11.747Z",
+      "list_item": {
+        "id": 0,
+        "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+        "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+        "author": "Pratham Jain",
+        "slug": "",
+        "lastRunTime": "2026-12-02T16:48:11.747Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 140,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/06_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor",
+      "pull_errors": [
+        "CLI pull rc=1: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel\n\nYou have been rate limited. Wait a little while before retrying.\n",
+        "API pull JSON: b'{\"metadata\":{\"languageNullable\":\"python\",\"kernelTypeNullable\":\"notebook\",\"isPrivateNullable\":false,\"enableGpuNullable\":true,\"enableTpuNullable\":false,\"enableInternetNullable\":false,\"currentVersionNumberNullable\":2,\"dockerImageNullable\":\"gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435\",\"machineShapeNullable\":\"NvidiaRtxPro6000\",\"id\":148647797,\"ref\":\"kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor\",\"title\":\"GGA 0.388 | Stateful Th'"
+      ],
+      "notebooks": [],
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/__pycache__/agent.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+            "mb": 0.02
+          },
+          {
+            "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+            "mb": 0.019
+          },
+          {
+            "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_actions.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_agent.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_perception.py",
+            "mb": 0.008
+          },
+          {
+            "file": "output/o1/o1_pickers.py",
+            "mb": 0.007
+          },
+          {
+            "file": "output/scripted_agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__init__.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+            "mb": 0.005
+          },
+          {
+            "file": "output/solvers/asteroid_capitalist.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/solvers/blarglike.py",
+            "mb": 0.016
+          },
+          {
+            "file": "output/solvers/cavebots.py",
+            "mb": 0.019
+          },
+          {
+            "file": "output/solvers/dispatch.py",
+            "mb": 0.003
+          },
+          {
+            "file": "output/solvers/generic.py",
+            "mb": 0.001
+          },
+          {
+            "file": "output/solvers/off_line.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/submission.parquet",
+            "mb": 0.001
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found",
+        "files_list_tail": "Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzcyNjYwMzYvb3V0cHV0L3N1Ym1pc3Npb24ucGFycXVldCJ9\nname                           size  creationDate                            \n-----------------------------  ----  --------------------------------------  \nagent.cpython-313.pyc           940  4:48 pm, Wednesday 2 December 2026 UTC  \nagent.py                        875  4:48 pm, Wednesday 2 December 2026 UTC  \no1_actions.cpython-313.pyc      962  4:48 pm, Wednesday 2 December 2026 UTC  \no1_agent.cpython-313.pyc        956  4:48 pm, Wednesday 2 December 2026 UTC  \no1_perception.cpython-313.pyc   970  4:48 pm, Wednesday 2 December 2026 UTC  \no1_actions.py                   897  4:48 pm, Wednesday 2 December 2026 UTC  \no1_agent.py                     891  4:48 pm, Wednesday 2 December 2026 UTC  \no1_perception.py                906  4:48 pm, Wednesday 2 December 2026 UTC  \no1_pickers.py                   897  4:48 pm, Wednesday 2 December 2026 UTC  \nscripted_agent.py               903  4:48 pm, Wednesday 2 December 2026 UTC  \n__init__.py                     900  4:48 pm, Wednesday 2 December 2026 UTC  \n__init__.cpython-313.pyc        965  4:48 pm, Wednesday 2 December 2026 UTC  \ndispatch.cpython-313.pyc        965  4:48 pm, Wednesday 2 December 2026 UTC  \nasteroid_capitalist.py          935  4:48 pm, Wednesday 2 December 2026 UTC  \nblarglike.py                    904  4:48 pm, Wednesday 2 December 2026 UTC  \ncavebots.py                     902  4:48 pm, Wednesday 2 December 2026 UTC  \ndispatch.py                     901  4:48 pm, Wednesday 2 December 2026 UTC  \ngeneric.py                      898  4:48 pm, Wednesday 2 December 2026 UTC  \noff_line.py                     902  4:48 pm, Wednesday 2 December 2026 UTC  \nsubmission.parquet              911  4:48 pm, Wednesday 2 December 2026 UTC  \n"
+      }
+    },
+    {
+      "rank": 7,
+      "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+      "author": "goodpjw2008",
+      "public_score": 0.388,
+      "total_votes": 1,
+      "last_run_time": "2026-12-08T13:22:03.887Z",
+      "list_item": {
+        "id": 0,
+        "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+        "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+        "author": "goodpjw2008",
+        "slug": "",
+        "lastRunTime": "2026-12-08T13:22:03.887Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 1,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388",
+      "pull_errors": [],
+      "notebooks": [
+        "top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388/gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb"
+      ],
+      "metadata": {
+        "id": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+        "id_no": 150131335,
+        "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+        "code_file": "gga-coach-agent-fixes-noise-a-b-lb-0-388.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": true,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [
+          "gpu"
+        ],
+        "dataset_sources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernel_sources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competition_sources": [
+          "generalist-gaming-agent"
+        ],
+        "model_sources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "machine_shape": "NvidiaRtxPro6000"
+      },
+      "summary": {
+        "cells": 36,
+        "code_cells": 21,
+        "code_lines": 5717,
+        "code_chars": 288121,
+        "constants": {
+          "FULL_COMMIT": "False   # True: start the model server in the commit run too (a full smoke test)",
+          "FLASH_MODEL_DIR": "_find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',",
+          "SERVED_MODEL_NAME": "'flashnext'",
+          "SERVED_MODEL_PORT": "8001",
+          "SGLANG": "f\"{VENV}/bin/sglang\"",
+          "COACH_THINK": "2000   # tokens of coach reasoning per call (0: thinking off)",
+          "COACH_STATS": "{'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}",
+          "CTL_SIDE": "256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid",
+          "CTL_CELL": "4            # blobs: pixels within one 4 px cell of each other belong to one blob",
+          "CTL_TOL": "30            # default colour tolerance (largest |difference| over R, G, B)",
+          "CTL_MAX_S": "75.0        # a controller runs at most this long (game time) without the coach renewing it",
+          "CTL_MAX_ERR": "3         # consecutive failing calls before the controller is dropped",
+          "CTL_SLOW_S": "0.12       # a call taking longer than this is a failure",
+          "CTL_MAX_LINES": "20000   # lines of controller code one call may execute",
+          "CTL_RESEND_S": "1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)",
+          "CTL_SRC_MAX": "3000      # longest controller source accepted (characters, without comment lines)",
+          "CTL_STILL": "8           # calls (0.2 s each) without a changed pixel in the game area before handing back",
+          "CTL_STILL_PX": "4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change",
+          "CTL_TRACE": "50          # recent calls summarised for the coach (what each query found, what was sent)",
+          "CTL_STATIC_S": "5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static",
+          "CTL_TRACK_R": "120       # largest move (0-999 grid) of one object between two observations that is still tracked",
+          "CTL_ME_N": "10           # unambiguous observations of an object before it can be called the player",
+          "CTL_ME_EV": "3           # ... over which the movement keys changed at least this many times",
+          "CTL_ME_R": "0.75         # correlation of its motion (relative to the scene) with the movement keys",
+          "CTL_SHIFT_MIN": "0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)",
+          "OURS_CTL_RESUME": "True",
+          "OURS_CTL_QUIET": "True",
+          "CTL_PLAN_EVERY_S": "6.0   # coach period while a controller plays",
+          "CTL_COACH": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal",
+          "MAX_PROGRAM_MS": "5000",
+          "GRID_OVERLAY": "True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)",
+          "COACH_STALE_S": "75.0   # coach replies older than this (game time since the request started) are dropped",
+          "BACKGROUND_COACH": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+          "COMMIT_MAX_S": "1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this",
+          "CROP": "True              # send the model only the game area when the page around it is a flat colour",
+          "CROP_TOL": "20            # colour distance (max over RGB, 0-255) still counted as the page colour",
+          "CROP_MIN_CUT": "0.15      # crop only when that removes at least this share of the frame",
+          "CROP_MIN_SIDE": "0.2      # ... and the game area is at least this share of each frame side",
+          "CROP_MARGIN": "0.03       # margin kept around the game area, share of each frame side",
+          "TURN_SETTLE_S": "0.8       # turns mode: after the coach's move has played, wait this long, then for a still",
+          "TURN_SETTLE_MAX_S": "3.0   # screen (3 grid points) or this much longer, before asking the coach again",
+          "GRID": "(96, 60)                # the frame is reduced to this many cells",
+          "START_CLICK_GRID": "[(x, y) for x in (50, 30, 70) for y in range(20, 93, 6)]",
+          "STARTER_GRID": "15, 13",
+          "DREX_IMAGE_SIDE": "448          # for the short list. Measured on the RTX Pro 6000 (kernel gga-drex-latency v2, bf16,",
+          "STARTER_IMAGE_SIDE": "768       # the host starter's frame size, for the 255-option arm",
+          "MODEL_AGENT": "QwenAgent   # any agent with step(obs, tools), last_action, thought_s"
+        },
+        "model_refs": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
+          "input/models",
+          "nihilisticneuralnet/gga-qwenfn-agent"
+        ],
+        "has_agent_py": true,
+        "has_server_run": true,
+        "tools_mentioned": [
+          "click",
+          "drag",
+          "hold_keys",
+          "move",
+          "press_key",
+          "scroll",
+          "sequence",
+          "skip",
+          "wait"
+        ]
+      },
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/__pycache__/agent.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log",
+            "mb": 0.005
+          },
+          {
+            "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+            "mb": 0.02
+          },
+          {
+            "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+            "mb": 0.019
+          },
+          {
+            "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_actions.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_agent.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_perception.py",
+            "mb": 0.008
+          },
+          {
+            "file": "output/o1/o1_pickers.py",
+            "mb": 0.007
+          },
+          {
+            "file": "output/scripted_agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__init__.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+            "mb": 0.005
+          },
+          {
+            "file": "output/solvers/asteroid_capitalist.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/solvers/blarglike.py",
+            "mb": 0.016
+          },
+          {
+            "file": "output/solvers/cavebots.py",
+            "mb": 0.019
+          },
+          {
+            "file": "output/solvers/dispatch.py",
+            "mb": 0.003
+          },
+          {
+            "file": "output/solvers/generic.py",
+            "mb": 0.001
+          },
+          {
+            "file": "output/solvers/off_line.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/submission.parquet",
+            "mb": 0.001
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found",
+        "files_list_tail": "Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4NjI1NzIvb3V0cHV0L3N1Ym1pc3Npb24ucGFycXVldCJ9\nname                           size  creationDate                          \n-----------------------------  ----  ------------------------------------  \nagent.cpython-313.pyc           919  1:22 pm, Tuesday 8 December 2026 UTC  \nagent.py                        854  1:22 pm, Tuesday 8 December 2026 UTC  \no1_actions.cpython-313.pyc      941  1:22 pm, Tuesday 8 December 2026 UTC  \no1_agent.cpython-313.pyc        935  1:22 pm, Tuesday 8 December 2026 UTC  \no1_perception.cpython-313.pyc   949  1:22 pm, Tuesday 8 December 2026 UTC  \no1_actions.py                   876  1:22 pm, Tuesday 8 December 2026 UTC  \no1_agent.py                     870  1:22 pm, Tuesday 8 December 2026 UTC  \no1_perception.py                885  1:22 pm, Tuesday 8 December 2026 UTC  \no1_pickers.py                   876  1:22 pm, Tuesday 8 December 2026 UTC  \nscripted_agent.py               882  1:22 pm, Tuesday 8 December 2026 UTC  \n__init__.py                     879  1:22 pm, Tuesday 8 December 2026 UTC  \n__init__.cpython-313.pyc        944  1:22 pm, Tuesday 8 December 2026 UTC  \ndispatch.cpython-313.pyc        944  1:22 pm, Tuesday 8 December 2026 UTC  \nasteroid_capitalist.py          914  1:22 pm, Tuesday 8 December 2026 UTC  \nblarglike.py                    883  1:22 pm, Tuesday 8 December 2026 UTC  \ncavebots.py                     881  1:22 pm, Tuesday 8 December 2026 UTC  \ndispatch.py                     880  1:22 pm, Tuesday 8 December 2026 UTC  \ngeneric.py                      877  1:22 pm, Tuesday 8 December 2026 UTC  \noff_line.py                     881  1:22 pm, Tuesday 8 December 2026 UTC  \nsubmission.parquet              890  1:22 pm, Tuesday 8 December 2026 UTC  \n"
+      }
+    },
+    {
+      "rank": 8,
+      "ref": "ozertuu/gga-sglang-cache-builder",
+      "title": "GGA SGLang Cache Builder",
+      "author": "Ertu\u011frul \u00d6zer",
+      "public_score": 0.387,
+      "total_votes": 10,
+      "last_run_time": "2026-12-08T12:46:57.797Z",
+      "list_item": {
+        "id": 0,
+        "ref": "ozertuu/gga-sglang-cache-builder",
+        "title": "GGA SGLang Cache Builder",
+        "author": "Ertu\u011frul \u00d6zer",
+        "slug": "",
+        "lastRunTime": "2026-12-08T12:46:57.797Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 10,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/08_ozertuu_gga-sglang-cache-builder",
+      "pull_errors": [
+        "CLI pull rc=1: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel\n\nYou have been rate limited. Wait a little while before retrying.\n",
+        "API pull JSON: b'{\"metadata\":{\"languageNullable\":\"python\",\"kernelTypeNullable\":\"notebook\",\"isPrivateNullable\":false,\"enableGpuNullable\":true,\"enableTpuNullable\":false,\"enableInternetNullable\":false,\"currentVersionNumberNullable\":7,\"dockerImageNullable\":\"gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435\",\"machineShapeNullable\":\"NvidiaRtxPro6000\",\"id\":147460304,\"ref\":\"ozertuu/gga-sglang-cache-builder\",\"title\":\"GGA SGLang Cache Builder\",\"author\":\"Ertu\\xc4\\x9frul \\xc3\\x96z'"
+      ],
+      "notebooks": [],
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/__pycache__/agent.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/gga-sglang-cache-builder.log",
+            "mb": 0.01
+          },
+          {
+            "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+            "mb": 0.02
+          },
+          {
+            "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+            "mb": 0.019
+          },
+          {
+            "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_actions.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_agent.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_perception.py",
+            "mb": 0.008
+          },
+          {
+            "file": "output/o1/o1_pickers.py",
+            "mb": 0.007
+          },
+          {
+            "file": "output/scripted_agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/serve.log",
+            "mb": 0.031
+          },
+          {
+            "file": "output/solvers/__init__.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+            "mb": 0.005
+          },
+          {
+            "file": "output/solvers/asteroid_capitalist.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/solvers/blarglike.py",
+            "mb": 0.016
+          },
+          {
+            "file": "output/solvers/cavebots.py",
+            "mb": 0.019
+          },
+          {
+            "file": "output/solvers/dispatch.py",
+            "mb": 0.003
+          },
+          {
+            "file": "output/solvers/generic.py",
+            "mb": 0.001
+          },
+          {
+            "file": "output/solvers/off_line.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/submission.parquet",
+            "mb": 0.001
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found",
+        "files_list_tail": "Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4NDA4MjEvb3V0cHV0L3NvbHZlcnMvb2ZmX2xpbmUucHkifQ==\nname                           size  creationDate                           \n-----------------------------  ----  -------------------------------------  \nagent.cpython-313.pyc           897  12:46 pm, Tuesday 8 December 2026 UTC  \nagent.py                        832  12:46 pm, Tuesday 8 December 2026 UTC  \no1_actions.cpython-313.pyc      919  12:46 pm, Tuesday 8 December 2026 UTC  \no1_agent.cpython-313.pyc        913  12:46 pm, Tuesday 8 December 2026 UTC  \no1_perception.cpython-313.pyc   927  12:46 pm, Tuesday 8 December 2026 UTC  \no1_actions.py                   854  12:46 pm, Tuesday 8 December 2026 UTC  \no1_agent.py                     848  12:46 pm, Tuesday 8 December 2026 UTC  \no1_perception.py                863  12:46 pm, Tuesday 8 December 2026 UTC  \no1_pickers.py                   854  12:46 pm, Tuesday 8 December 2026 UTC  \nscripted_agent.py               860  12:46 pm, Tuesday 8 December 2026 UTC  \nserve.log                       838  12:46 pm, Tuesday 8 December 2026 UTC  \n__init__.py                     857  12:46 pm, Tuesday 8 December 2026 UTC  \n__init__.cpython-313.pyc        922  12:46 pm, Tuesday 8 December 2026 UTC  \ndispatch.cpython-313.pyc        922  12:46 pm, Tuesday 8 December 2026 UTC  \nasteroid_capitalist.py          892  12:46 pm, Tuesday 8 December 2026 UTC  \nblarglike.py                    861  12:46 pm, Tuesday 8 December 2026 UTC  \ncavebots.py                     859  12:46 pm, Tuesday 8 December 2026 UTC  \ndispatch.py                     858  12:46 pm, Tuesday 8 December 2026 UTC  \ngeneric.py                      855  12:46 pm, Tuesday 8 December 2026 UTC  \noff_line.py                     859  12:46 pm, Tuesday 8 December 2026 UTC  \n"
+      }
+    },
+    {
+      "rank": 9,
+      "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+      "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+      "author": "Areeb Ali",
+      "public_score": 0.387,
+      "total_votes": 69,
+      "last_run_time": "2026-12-08T14:33:45.077Z",
+      "list_item": {
+        "id": 0,
+        "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+        "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+        "author": "Areeb Ali",
+        "slug": "",
+        "lastRunTime": "2026-12-08T14:33:45.077Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 69,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach",
+      "pull_errors": [],
+      "notebooks": [
+        "top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach/gga-0-387-when-should-an-agent-ignore-its-coach.ipynb"
+      ],
+      "metadata": {
+        "id": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+        "id_no": 149165345,
+        "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+        "code_file": "gga-0-387-when-should-an-agent-ignore-its-coach.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": true,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [
+          "gpu"
+        ],
+        "dataset_sources": [
+          "alexchilton/gga-open-jam-games-test-set",
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernel_sources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competition_sources": [
+          "generalist-gaming-agent"
+        ],
+        "model_sources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+        "machine_shape": "NvidiaRtxPro6000"
+      },
+      "summary": {
+        "cells": 36,
+        "code_cells": 22,
+        "code_lines": 5683,
+        "code_chars": 284373,
+        "constants": {
+          "FULL_COMMIT": "True   # True: start the model server in the commit run too (a full smoke test)",
+          "FLASH_MODEL_DIR": "_find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',",
+          "SERVED_MODEL_NAME": "'flashnext'",
+          "SERVED_MODEL_PORT": "8001",
+          "SGLANG": "f\"{VENV}/bin/sglang\"",
+          "COACH_THINK": "2000   # tokens of coach reasoning per call (0: thinking off)",
+          "COACH_STATS": "{'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}",
+          "CTL_SIDE": "256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid",
+          "CTL_CELL": "4            # blobs: pixels within one 4 px cell of each other belong to one blob",
+          "CTL_TOL": "30            # default colour tolerance (largest |difference| over R, G, B)",
+          "CTL_MAX_S": "75.0        # a controller runs at most this long (game time) without the coach renewing it",
+          "CTL_MAX_ERR": "3         # consecutive failing calls before the controller is dropped",
+          "CTL_SLOW_S": "0.12       # a call taking longer than this is a failure",
+          "CTL_MAX_LINES": "20000   # lines of controller code one call may execute",
+          "CTL_RESEND_S": "1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)",
+          "CTL_SRC_MAX": "3000      # longest controller source accepted (characters, without comment lines)",
+          "CTL_STILL": "8           # calls (0.2 s each) without a changed pixel in the game area before handing back",
+          "CTL_STILL_PX": "4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change",
+          "CTL_TRACE": "50          # recent calls summarised for the coach (what each query found, what was sent)",
+          "CTL_STATIC_S": "5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static",
+          "CTL_TRACK_R": "120       # largest move (0-999 grid) of one object between two observations that is still tracked",
+          "CTL_ME_N": "10           # unambiguous observations of an object before it can be called the player",
+          "CTL_ME_EV": "3           # ... over which the movement keys changed at least this many times",
+          "CTL_ME_R": "0.75         # correlation of its motion (relative to the scene) with the movement keys",
+          "CTL_SHIFT_MIN": "0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)",
+          "CTL_PLAN_EVERY_S": "6.0   # coach period while a controller plays",
+          "CTL_COACH": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal",
+          "MAX_PROGRAM_MS": "5000",
+          "GRID_OVERLAY": "True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)",
+          "COACH_STALE_S": "75.0   # coach replies older than this (game time since the request started) are dropped",
+          "BACKGROUND_COACH": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+          "COMMIT_MAX_S": "1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this",
+          "CROP": "True              # send the model only the game area when the page around it is a flat colour",
+          "CROP_TOL": "20            # colour distance (max over RGB, 0-255) still counted as the page colour",
+          "CROP_MIN_CUT": "0.15      # crop only when that removes at least this share of the frame",
+          "CROP_MIN_SIDE": "0.2      # ... and the game area is at least this share of each frame side",
+          "CROP_MARGIN": "0.03       # margin kept around the game area, share of each frame side",
+          "TURN_SETTLE_S": "0.8       # turns mode: after the coach's move has played, wait this long, then for a still",
+          "TURN_SETTLE_MAX_S": "3.0   # screen (3 grid points) or this much longer, before asking the coach again",
+          "GRID": "(96, 60)                # the frame is reduced to this many cells",
+          "START_CLICK_GRID": "[(x, y) for x in (50, 30, 70) for y in range(20, 93, 6)]",
+          "STARTER_GRID": "15, 13",
+          "DREX_IMAGE_SIDE": "448          # for the short list. Measured on the RTX Pro 6000 (kernel gga-drex-latency v2, bf16,",
+          "STARTER_IMAGE_SIDE": "768       # the host starter's frame size, for the 255-option arm",
+          "MODEL_AGENT": "QwenAgent   # any agent with step(obs, tools), last_action, thought_s"
+        },
+        "model_refs": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
+          "input/models",
+          "nihilisticneuralnet/gga-qwenfn-agent"
+        ],
+        "has_agent_py": true,
+        "has_server_run": true,
+        "tools_mentioned": [
+          "click",
+          "drag",
+          "hold_keys",
+          "move",
+          "press_key",
+          "scroll",
+          "sequence",
+          "skip",
+          "wait"
+        ]
+      },
+      "output": {
+        "listed": null,
+        "downloaded": [],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found"
+      }
+    },
+    {
+      "rank": 10,
+      "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "title": "GGA Agent | Qwen actor and background coach",
+      "author": "\u5976\u9f99",
+      "public_score": 0.386,
+      "total_votes": 66,
+      "last_run_time": "2026-12-08T14:04:43.38Z",
+      "list_item": {
+        "id": 0,
+        "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+        "title": "GGA Agent | Qwen actor and background coach",
+        "author": "\u5976\u9f99",
+        "slug": "",
+        "lastRunTime": "2026-12-08T14:04:43.38Z",
+        "language": "",
+        "hasLanguage": false,
+        "kernelType": "",
+        "hasKernelType": false,
+        "isPrivate": false,
+        "hasIsPrivate": false,
+        "enableGpu": false,
+        "hasEnableGpu": false,
+        "enableTpu": false,
+        "hasEnableTpu": false,
+        "enableInternet": false,
+        "hasEnableInternet": false,
+        "categoryIds": [],
+        "datasetDataSources": [],
+        "kernelDataSources": [],
+        "competitionDataSources": [],
+        "modelDataSources": [],
+        "totalVotes": 66,
+        "currentVersionNumber": 0,
+        "hasCurrentVersionNumber": false,
+        "dockerImage": "",
+        "hasDockerImage": false,
+        "machineShape": "",
+        "hasMachineShape": false
+      },
+      "dir": "top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach",
+      "pull_errors": [],
+      "notebooks": [
+        "top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach/gga-agent-qwen-actor-and-background-coach.ipynb"
+      ],
+      "metadata": {
+        "id": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+        "id_no": 147800681,
+        "title": "GGA Agent | Qwen actor and background coach",
+        "code_file": "gga-agent-qwen-actor-and-background-coach.ipynb",
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": false,
+        "enable_gpu": true,
+        "enable_tpu": false,
+        "enable_internet": false,
+        "keywords": [
+          "gpu"
+        ],
+        "dataset_sources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernel_sources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competition_sources": [
+          "generalist-gaming-agent"
+        ],
+        "model_sources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "machine_shape": "NvidiaRtxPro6000"
+      },
+      "summary": {
+        "cells": 24,
+        "code_cells": 22,
+        "code_lines": 5604,
+        "code_chars": 280928,
+        "constants": {
+          "FULL_COMMIT": "True   # True: start the model server in the commit run too (a full smoke test)",
+          "FLASH_MODEL_DIR": "_find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',",
+          "SERVED_MODEL_NAME": "'flashnext'",
+          "SERVED_MODEL_PORT": "8001",
+          "SGLANG": "f\"{VENV}/bin/sglang\"",
+          "COACH_THINK": "2000   # tokens of coach reasoning per call (0: thinking off)",
+          "COACH_STATS": "{'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}",
+          "CTL_SIDE": "256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid",
+          "CTL_CELL": "4            # blobs: pixels within one 4 px cell of each other belong to one blob",
+          "CTL_TOL": "30            # default colour tolerance (largest |difference| over R, G, B)",
+          "CTL_MAX_S": "75.0        # a controller runs at most this long (game time) without the coach renewing it",
+          "CTL_MAX_ERR": "3         # consecutive failing calls before the controller is dropped",
+          "CTL_SLOW_S": "0.12       # a call taking longer than this is a failure",
+          "CTL_MAX_LINES": "20000   # lines of controller code one call may execute",
+          "CTL_RESEND_S": "1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)",
+          "CTL_SRC_MAX": "3000      # longest controller source accepted (characters, without comment lines)",
+          "CTL_STILL": "8           # calls (0.2 s each) without a changed pixel in the game area before handing back",
+          "CTL_STILL_PX": "4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change",
+          "CTL_TRACE": "50          # recent calls summarised for the coach (what each query found, what was sent)",
+          "CTL_STATIC_S": "5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static",
+          "CTL_TRACK_R": "120       # largest move (0-999 grid) of one object between two observations that is still tracked",
+          "CTL_ME_N": "10           # unambiguous observations of an object before it can be called the player",
+          "CTL_ME_EV": "3           # ... over which the movement keys changed at least this many times",
+          "CTL_ME_R": "0.75         # correlation of its motion (relative to the scene) with the movement keys",
+          "CTL_SHIFT_MIN": "0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)",
+          "CTL_PLAN_EVERY_S": "6.0   # coach period while a controller plays",
+          "CTL_COACH": "\"\\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal",
+          "MAX_PROGRAM_MS": "5000",
+          "GRID_OVERLAY": "True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)",
+          "COACH_STALE_S": "75.0   # coach replies older than this (game time since the request started) are dropped",
+          "BACKGROUND_COACH": "BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))",
+          "COMMIT_MAX_S": "1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this",
+          "CROP": "True              # send the model only the game area when the page around it is a flat colour",
+          "CROP_TOL": "20            # colour distance (max over RGB, 0-255) still counted as the page colour",
+          "CROP_MIN_CUT": "0.15      # crop only when that removes at least this share of the frame",
+          "CROP_MIN_SIDE": "0.2      # ... and the game area is at least this share of each frame side",
+          "CROP_MARGIN": "0.03       # margin kept around the game area, share of each frame side",
+          "TURN_SETTLE_S": "0.8       # turns mode: after the coach's move has played, wait this long, then for a still",
+          "TURN_SETTLE_MAX_S": "3.0   # screen (3 grid points) or this much longer, before asking the coach again",
+          "GRID": "(96, 60)                # the frame is reduced to this many cells",
+          "START_CLICK_GRID": "[(x, y) for x in (50, 30, 70) for y in range(20, 93, 6)]",
+          "STARTER_GRID": "15, 13",
+          "DREX_IMAGE_SIDE": "448          # for the short list. Measured on the RTX Pro 6000 (kernel gga-drex-latency v2, bf16,",
+          "STARTER_IMAGE_SIDE": "768       # the host starter's frame size, for the 255-option arm",
+          "MODEL_AGENT": "QwenAgent   # any agent with step(obs, tools), last_action, thought_s"
+        },
+        "model_refs": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround",
+          "input/models",
+          "nihilisticneuralnet/gga-qwenfn-agent"
+        ],
+        "has_agent_py": true,
+        "has_server_run": true,
+        "tools_mentioned": [
+          "click",
+          "drag",
+          "hold_keys",
+          "move",
+          "press_key",
+          "scroll",
+          "sequence",
+          "skip",
+          "wait"
+        ]
+      },
+      "output": {
+        "listed": null,
+        "downloaded": [
+          {
+            "file": "output/000-campaign-proof.json",
+            "mb": 0.0
+          },
+          {
+            "file": "output/__pycache__/agent.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/gga-agent-qwen-actor-and-background-coach.log",
+            "mb": 0.011
+          },
+          {
+            "file": "output/o1/__pycache__/o1_actions.cpython-313.pyc",
+            "mb": 0.02
+          },
+          {
+            "file": "output/o1/__pycache__/o1_agent.cpython-313.pyc",
+            "mb": 0.019
+          },
+          {
+            "file": "output/o1/__pycache__/o1_perception.cpython-313.pyc",
+            "mb": 0.013
+          },
+          {
+            "file": "output/o1/o1_actions.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_agent.py",
+            "mb": 0.015
+          },
+          {
+            "file": "output/o1/o1_perception.py",
+            "mb": 0.008
+          },
+          {
+            "file": "output/o1/o1_pickers.py",
+            "mb": 0.007
+          },
+          {
+            "file": "output/scripted_agent.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/serve.log",
+            "mb": 0.038
+          },
+          {
+            "file": "output/solvers/__init__.py",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/__init__.cpython-313.pyc",
+            "mb": 0.0
+          },
+          {
+            "file": "output/solvers/__pycache__/dispatch.cpython-313.pyc",
+            "mb": 0.005
+          },
+          {
+            "file": "output/solvers/asteroid_capitalist.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/solvers/blarglike.py",
+            "mb": 0.016
+          },
+          {
+            "file": "output/solvers/cavebots.py",
+            "mb": 0.019
+          },
+          {
+            "file": "output/solvers/dispatch.py",
+            "mb": 0.003
+          },
+          {
+            "file": "output/solvers/generic.py",
+            "mb": 0.001
+          },
+          {
+            "file": "output/solvers/off_line.py",
+            "mb": 0.018
+          },
+          {
+            "file": "output/submission.parquet",
+            "mb": 0.001
+          }
+        ],
+        "skipped_big": [],
+        "listed_error": "HTTP Error 404: Not Found",
+        "files_list_tail": "Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzNzk4ODA0NzYvb3V0cHV0L3NvbHZlcnMvZ2VuZXJpYy5weSJ9\nname                           size  creationDate                          \n-----------------------------  ----  ------------------------------------  \n000-campaign-proof.json         902  2:04 pm, Tuesday 8 December 2026 UTC  \nagent.cpython-313.pyc           919  2:04 pm, Tuesday 8 December 2026 UTC  \nagent.py                        854  2:04 pm, Tuesday 8 December 2026 UTC  \no1_actions.cpython-313.pyc      941  2:04 pm, Tuesday 8 December 2026 UTC  \no1_agent.cpython-313.pyc        935  2:04 pm, Tuesday 8 December 2026 UTC  \no1_perception.cpython-313.pyc   949  2:04 pm, Tuesday 8 December 2026 UTC  \no1_actions.py                   876  2:04 pm, Tuesday 8 December 2026 UTC  \no1_agent.py                     870  2:04 pm, Tuesday 8 December 2026 UTC  \no1_perception.py                885  2:04 pm, Tuesday 8 December 2026 UTC  \no1_pickers.py                   876  2:04 pm, Tuesday 8 December 2026 UTC  \nscripted_agent.py               882  2:04 pm, Tuesday 8 December 2026 UTC  \nserve.log                       860  2:04 pm, Tuesday 8 December 2026 UTC  \n__init__.py                     879  2:04 pm, Tuesday 8 December 2026 UTC  \n__init__.cpython-313.pyc        944  2:04 pm, Tuesday 8 December 2026 UTC  \ndispatch.cpython-313.pyc        944  2:04 pm, Tuesday 8 December 2026 UTC  \nasteroid_capitalist.py          914  2:04 pm, Tuesday 8 December 2026 UTC  \nblarglike.py                    883  2:04 pm, Tuesday 8 December 2026 UTC  \ncavebots.py                     881  2:04 pm, Tuesday 8 December 2026 UTC  \ndispatch.py                     880  2:04 pm, Tuesday 8 December 2026 UTC  \ngeneric.py                      877  2:04 pm, Tuesday 8 December 2026 UTC  \n"
+      }
+    }
+  ],
+  "competition_data": {
+    "inventory_csv": "top10/_competition_inventory.csv",
+    "extracted": [
+      "__init__.py",
+      "assets/Action/asteroid-capitalist/web_build/dist/app.js",
+      "assets/Action/asteroid-capitalist/web_build/dist/assets/images/explosion.json",
+      "assets/Action/asteroid-capitalist/web_build/dist/assets/images/meteors.json",
+      "assets/Action/asteroid-capitalist/web_build/dist/assets/images/ships.json",
+      "assets/Action/asteroid-capitalist/web_build/dist/index.html",
+      "assets/Action/asteroid-capitalist/web_build/dist/vendors.js",
+      "assets/Adventure/blarglike/web_build/html5game/Blarglike.js",
+      "assets/Adventure/blarglike/web_build/html5game/sound/worklets/audio-worklet.js",
+      "assets/Adventure/blarglike/web_build/index.html",
+      "assets/Racing/off-line/web_build/src/css/style.css",
+      "assets/Racing/off-line/web_build/src/index.html",
+      "assets/Racing/off-line/web_build/src/js/ga.js",
+      "assets/Racing/off-line/web_build/src/js/plugins.js",
+      "assets/Racing/off-line/web_build/src/js/script.js",
+      "assets/Strategy/cavebots/web_build/index.html",
+      "assets/Strategy/cavebots/web_build/wasm_exec.js",
+      "dataset_provenance.json",
+      "games.json",
+      "gga/__init__.py",
+      "gga/agent_worker.py",
+      "gga/assets.py",
+      "gga/browser.py",
+      "gga/client.py",
+      "gga/game.py",
+      "gga/gateway.py",
+      "gga/inputs.py",
+      "gga/lockstep.py",
+      "gga/protocol.py",
+      "gga/readers/__init__.py",
+      "gga/replay.py",
+      "gga/runner.py",
+      "gga/scoring.py",
+      "gga/spec.py",
+      "gga/state.py",
+      "kaggle_evaluation/README.md",
+      "kaggle_evaluation/__init__.py",
+      "kaggle_evaluation/core/__init__.py",
+      "kaggle_evaluation/core/base_gateway.py",
+      "kaggle_evaluation/core/contracts.py",
+      "kaggle_evaluation/core/gateway_discovery.py",
+      "kaggle_evaluation/core/mcp_shim.py",
+      "kaggle_evaluation/core/proto_compiler.py",
+      "kaggle_evaluation/core/relay.py",
+      "kaggle_evaluation/core/serialization.py",
+      "kaggle_evaluation/core/telemetry.py",
+      "kaggle_evaluation/core/templates.py",
+      "kaggle_evaluation/gga/__init__.py",
+      "kaggle_evaluation/gga/gga_inference_server.py",
+      "kaggle_evaluation/gga_gateway.py",
+      "kaggle_evaluation/standard_gateways/README.md",
+      "kaggle_evaluation/standard_gateways/__init__.py",
+      "kaggle_evaluation/standard_gateways/gateway_config_template.json",
+      "kaggle_evaluation/standard_gateways/standard.py",
+      "kit/browsers/chromium-1223/chrome-linux64/MEIPreload/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/PrivacySandboxAttestationsPreloaded/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/WidevineCdm/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/hyphen-data/manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper/content.js",
+      "kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper/gdocs_script.js",
+      "kit/browsers/chromium-1223/chrome-linux64/resources/accessibility/reading_mode_gdocs_helper_manifest.json",
+      "kit/browsers/chromium-1223/chrome-linux64/resources/inspector_overlay/main.js",
+      "kit/browsers/chromium-1223/chrome-linux64/vk_swiftshader_icd.json",
+      "kit/browsers/chromium_headless_shell-1223/chrome-headless-shell-linux64/vk_swiftshader_icd.json",
+      "submission/agent.py"
+    ],
+    "error": null
+  }
 }

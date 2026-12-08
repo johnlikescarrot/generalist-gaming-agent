@@ -1,3 +1,305 @@
-# Top-10 download FAILED
+# Top-10 Public Code Entries — Generalist Gaming Agent (165501)
 
-list_kernels failed: RuntimeError: Could not list kernels via API: HTTP Error 429: Too Many Requests
+Downloaded via GitHub Actions (`scripts/download_top10.py`). Sorted by public score (descending).
+
+## #1 ozertuu/gga-agent-0-429 — score 0.429
+- Title: GGA Agent 0.429+ | Author: Ertuğrul Özer | Votes: 177 | Last run: 2026-12-08T00:02:38.287Z
+- Notebook: 34 cells (21 code), 5587 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/gga-agent-0-429.log'] skipped_big: []
+
+## #2 kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode — score 0.415
+- Title: GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode | Author: Pratham Jain | Votes: 84 | Last run: 2026-12-05T05:11:03.11Z
+- Notebook: 34 cells (21 code), 5405 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = False   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 1.2       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 4.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: [] skipped_big: []
+
+## #3 shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin — score 0.41
+- Title: GGA rebuild 0.399 credited (kindasomethin) | Author: shoryakumar mishra | Votes: 13 | Last run: 2026-12-05T08:51:40.573Z
+- Notebook: 34 cells (21 code), 5405 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = False   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 1.2       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 4.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-rebuild-0-399-credited-kindasomethin.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #4 dosjannazirbayev/notebook47bfca4f36 — score 0.401
+- Title: notebook47bfca4f36 | Author: dosjan nazirbayev | Votes: 28 | Last run: 2026-12-06T04:13:46.76Z
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/first-controller-input.jpg', 'output/first-model-input.jpg', 'output/game-trace.json', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/__pycache__/off_line.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py'] skipped_big: []
+
+## #5 flexonafft/qwen-you-have-10-minutes-gga — score 0.392
+- Title: Qwen, You Have 10 Minutes | GGA | Author: Igor Zharov | Votes: 70 | Last run: 2026-12-08T13:14:49.957Z
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py'] skipped_big: []
+
+## #6 kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor — score 0.388
+- Title: GGA 0.388 | Stateful Thinking Coach + Fast Actor | Author: Pratham Jain | Votes: 140 | Last run: 2026-12-02T16:48:11.747Z
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #7 goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 — score 0.388
+- Title: GGA | Coach Agent Fixes + Noise A/B | LB 0.388 | Author: goodpjw2008 | Votes: 1 | Last run: 2026-12-08T13:22:03.887Z
+- Notebook: 36 cells (21 code), 5717 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = False   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `OURS_CTL_RESUME = True`
+  - `OURS_CTL_QUIET = True`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #8 ozertuu/gga-sglang-cache-builder — score 0.387
+- Title: GGA SGLang Cache Builder | Author: Ertuğrul Özer | Votes: 10 | Last run: 2026-12-08T12:46:57.797Z
+- Output files kept: ['output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-sglang-cache-builder.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## #9 areebbb/gga-0-387-when-should-an-agent-ignore-its-coach — score 0.387
+- Title: GGA 0.387 | When Should an Agent Ignore Its Coach? | Author: Areeb Ali | Votes: 69 | Last run: 2026-12-08T14:33:45.077Z
+- Notebook: 36 cells (22 code), 5683 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['alexchilton/gga-open-jam-games-test-set', 'dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: [] skipped_big: []
+
+## #10 dennis6886/gga-agent-qwen-actor-and-background-coach — score 0.386
+- Title: GGA Agent | Qwen actor and background coach | Author: 奶龙 | Votes: 66 | Last run: 2026-12-08T14:04:43.38Z
+- Notebook: 24 cells (22 code), 5604 code lines, server_run=True, agent_py=True
+- Key constants:
+  - `FULL_COMMIT = True   # True: start the model server in the commit run too (a full smoke test)`
+  - `FLASH_MODEL_DIR = _find_dir('/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1',`
+  - `SERVED_MODEL_NAME = 'flashnext'`
+  - `SERVED_MODEL_PORT = 8001`
+  - `SGLANG = f"{VENV}/bin/sglang"`
+  - `COACH_THINK = 2000   # tokens of coach reasoning per call (0: thinking off)`
+  - `COACH_STATS = {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0}`
+  - `CTL_SIDE = 256          # long side (px) of the controller's view of the game area; coordinates are on the 0-999 grid`
+  - `CTL_CELL = 4            # blobs: pixels within one 4 px cell of each other belong to one blob`
+  - `CTL_TOL = 30            # default colour tolerance (largest |difference| over R, G, B)`
+  - `CTL_MAX_S = 75.0        # a controller runs at most this long (game time) without the coach renewing it`
+  - `CTL_MAX_ERR = 3         # consecutive failing calls before the controller is dropped`
+  - `CTL_SLOW_S = 0.12       # a call taking longer than this is a failure`
+  - `CTL_MAX_LINES = 20000   # lines of controller code one call may execute`
+  - `CTL_RESEND_S = 1.0      # an unchanged command is re-sent after this long (open-ended holds last 1.6 s)`
+  - `CTL_SRC_MAX = 3000      # longest controller source accepted (characters, without comment lines)`
+  - `CTL_STILL = 8           # calls (0.2 s each) without a changed pixel in the game area before handing back`
+  - `CTL_STILL_PX = 4        # fewer changed pixels (|diff| > CTL_TOL) than this between two calls = no change`
+  - `CTL_TRACE = 50          # recent calls summarised for the coach (what each query found, what was sent)`
+  - `CTL_STATIC_S = 5.0      # pixels unchanged this long are static (HUD text, labels, walls): blob.static`
+  - `CTL_TRACK_R = 120       # largest move (0-999 grid) of one object between two observations that is still tracked`
+  - `CTL_ME_N = 10           # unambiguous observations of an object before it can be called the player`
+  - `CTL_ME_EV = 3           # ... over which the movement keys changed at least this many times`
+  - `CTL_ME_R = 0.75         # correlation of its motion (relative to the scene) with the movement keys`
+  - `CTL_SHIFT_MIN = 0.12    # phase-correlation peak below which the scene's shift is unknown (no evidence then)`
+  - `CTL_PLAN_EVERY_S = 6.0   # coach period while a controller plays`
+  - `CTL_COACH = "\nFast real-time games (shooters, dodging, racing / steering, paddle and ball, runners, flyers): your replies come every few seconds and the player's every hal`
+  - `MAX_PROGRAM_MS = 5000`
+  - `GRID_OVERLAY = True      # faint 0-999 axis grid drawn on the screenshot (axis-grid grounding scaffold)`
+  - `COACH_STALE_S = 75.0   # coach replies older than this (game time since the request started) are dropped`
+  - `BACKGROUND_COACH = BackgroundCoach(FlashNextBackend(FLASH_URL, SERVED_MODEL_NAME))`
+  - `COMMIT_MAX_S = 1.5       # the timed part of a program (taps, clicks, waits, timed holds) runs to its end, up to this`
+  - `CROP = True              # send the model only the game area when the page around it is a flat colour`
+  - `CROP_TOL = 20            # colour distance (max over RGB, 0-255) still counted as the page colour`
+  - `CROP_MIN_CUT = 0.15      # crop only when that removes at least this share of the frame`
+  - `CROP_MIN_SIDE = 0.2      # ... and the game area is at least this share of each frame side`
+  - `CROP_MARGIN = 0.03       # margin kept around the game area, share of each frame side`
+  - `TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still`
+  - `TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again`
+  - `GRID = (96, 60)                # the frame is reduced to this many cells`
+- Metadata sources: datasets=['dfranzen/pennyroyal-v253'] models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder'] competition=['generalist-gaming-agent']
+- Output files kept: ['output/000-campaign-proof.json', 'output/__pycache__/agent.cpython-313.pyc', 'output/agent.py', 'output/gga-agent-qwen-actor-and-background-coach.log', 'output/o1/__pycache__/o1_actions.cpython-313.pyc', 'output/o1/__pycache__/o1_agent.cpython-313.pyc', 'output/o1/__pycache__/o1_perception.cpython-313.pyc', 'output/o1/o1_actions.py', 'output/o1/o1_agent.py', 'output/o1/o1_perception.py', 'output/o1/o1_pickers.py', 'output/scripted_agent.py', 'output/serve.log', 'output/solvers/__init__.py', 'output/solvers/__pycache__/__init__.cpython-313.pyc', 'output/solvers/__pycache__/dispatch.cpython-313.pyc', 'output/solvers/asteroid_capitalist.py', 'output/solvers/blarglike.py', 'output/solvers/cavebots.py', 'output/solvers/dispatch.py', 'output/solvers/generic.py', 'output/solvers/off_line.py', 'output/submission.parquet'] skipped_big: []
+
+## Competition data extract
+- inventory: top10/_competition_inventory.csv  error: None
+- text files extracted: 65
