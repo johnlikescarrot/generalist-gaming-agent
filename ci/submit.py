@@ -1,4 +1,7 @@
-"""Submit a kernel version to the competition (code submission)."""
+"""Submit a kernel version to the competition (code submission) + poll results.
+
+Transport: POST https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
+"""
 import json, os, pathlib, sys, time
 sys.path.insert(0, "ci")
 from kg import call, jcall
@@ -9,44 +12,44 @@ VERSION = (os.environ.get("VERSION") or "").strip()
 MESSAGE = os.environ.get("MESSAGE", "arena continuous submission")
 COMP = "generalist-gaming-agent"
 OUT = pathlib.Path("ci_state"); OUT.mkdir(exist_ok=True)
+API = "https://api.kaggle.com/v1"
 
 
-def latest_version():
-    st, j = jcall(f"https://www.kaggle.com/api/v1/kernels/list?group=profile&pageSize=100")
-    for k in j or []:
-        if k["ref"] == f"{OWNER}/{SLUG}":
-            print("found kernel:", k["ref"], k.get("lastRunTime"))
-    st, j2 = jcall(f"https://www.kaggle.com/api/v1/kernels/output?userName={OWNER}&kernelSlug={SLUG}")
-    return None
+def kernel_status():
+    st, b = call(f"https://www.kaggle.com/api/v1/kernels/status?userName={OWNER}&kernelSlug={SLUG}")
+    try:
+        return st, json.loads(b)
+    except Exception:
+        return st, {"raw": b[:200].decode("utf-8", "replace")}
 
 
 def main():
     ver = int(VERSION) if VERSION else None
+    st, ks = kernel_status()
+    print("kernel status:", st, ks)
     body = {"fileName": "submission.parquet", "competitionName": COMP,
             "submissionDescription": MESSAGE, "kernelOwner": OWNER, "kernelSlug": SLUG}
     if ver:
         body["kernelVersion"] = ver
-    st, b = call("https://www.kaggle.com/api/i/competitions.CompetitionApiService/CreateCodeSubmission",
-                 method="POST", data=body)
-    print("CreateCodeSubmission ->", st, b[:800])
+    st, b = call(f"{API}/competitions.CompetitionApiService/CreateCodeSubmission", method="POST", data=body)
+    txt = b[:1200].decode("utf-8", "replace")
+    print("CreateCodeSubmission ->", st, txt)
     rec = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": st,
-           "request": body, "response": b[:2000].decode("utf-8", "replace")}
-    # fallback transports
-    if st != 200:
-        for url, payload in [
-            ("https://www.kaggle.com/api/v1/competitions/submit", {**body, "file": "submission.parquet"}),
-            ("https://www.kaggle.com/api/i/competitions.CompetitionService/CreateCodeSubmission", body),
-        ]:
-            st2, b2 = call(url, method="POST", data=payload)
-            print("fallback", url, "->", st2, b2[:400])
-            rec.setdefault("fallbacks", []).append({"url": url, "status": st2,
-                                                    "body": b2[:800].decode("utf-8", "replace")})
+           "request": body, "response": txt, "kernel_status": ks}
+    try:
+        j = json.loads(b)
+        if j.get("ref") or j.get("submissionId"):
+            rec["submission"] = j
+    except Exception:
+        pass
     hist = OUT / "submit_history.json"
     h = json.loads(hist.read_text()) if hist.exists() else []
     h.append(rec); hist.write_text(json.dumps(h, indent=2)[:400000])
     st2, j2 = jcall(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
-    print("submissions now:", json.dumps(j2)[:1500])
+    print("submissions:", json.dumps(j2)[:2000])
     (OUT / "submissions.json").write_text(json.dumps(j2, indent=2)[:400000])
+    if st != 200:
+        sys.exit(3)
 
 
 if __name__ == "__main__":
