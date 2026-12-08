@@ -1,0 +1,18 @@
+{
+  "ref": "ozertuu/gga-agent-0-429",
+  "title": "GGA Agent 0.429+",
+  "author": "Ertu\u011frul \u00d6zer",
+  "slug": "",
+  "votes": 177,
+  "version": 0,
+  "last_run": "2026-12-08 00:02:38.287000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": ""
+}

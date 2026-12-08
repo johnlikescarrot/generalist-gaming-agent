@@ -1,0 +1,18 @@
+{
+  "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+  "title": "Qwen, You Have 10 Minutes | GGA",
+  "author": "Igor Zharov",
+  "slug": "",
+  "votes": 70,
+  "version": 0,
+  "last_run": "2026-12-08 13:14:49.957000",
+  "gpu": false,
+  "tpu": false,
+  "internet": false,
+  "machine": "",
+  "datasets": [],
+  "competitions": [],
+  "models": [],
+  "kernels": [],
+  "docker": ""
+}

@@ -1,0 +1,725 @@
+/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+token present: True
+[15:26:53] mode=collect args='--top-n 10'
+[15:26:54] api returned 100 kernels
+[15:26:54] wrote out/collected_index.json
+[15:26:54] wrote entries/01_ozertuu__gga-agent-0-429/meta.json
+[15:26:54] + kaggle kernels pull ozertuu/gga-agent-0-429 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/01_ozertuu__gga-agent-0-429 -m -w
+Source code and metadata downloaded to .
+
+[15:26:55] + kaggle kernels output ozertuu/gga-agent-0-429 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/01_ozertuu__gga-agent-0-429/output
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/01_ozertuu__gga-agent-0-429/output/gga-agent-0-429.log 
+
+[15:26:56] + kaggle kernels logs ozertuu/gga-agent-0-429
+[{"stream_name":"stderr","time":4.763064774,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4.7631450189999995,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5.386231469,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5.386276678,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.387969817,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10.403047558,"data":"[NbConvertApp] Writing 1769832 bytes to __results__.html\n"}
+]
+
+[15:26:56] wrote entries/01_ozertuu__gga-agent-0-429/output_index.json
+[15:26:56] wrote entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/meta.json
+[15:26:56] + kaggle kernels pull kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode -m -w
+Source code and metadata downloaded to .
+
+[15:26:58] + kaggle kernels output kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/output
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/output/gga-0-415-thinking-coach-fast-actor-turn-mode.log 
+
+[15:26:59] + kaggle kernels logs kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
+[{"stream_name":"stderr","time":5.280881138,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5.280948071,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5.944821331,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5.944996167,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8.544013059,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8.625870983,"data":"[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('id' was unexpected)\n"}
+,{"stream_name":"stderr","time":8.625906295,"data":"\n"}
+,{"stream_name":"stderr","time":8.625911002,"data":"Failed validating 'additionalProperties' in markdown_cell:\n"}
+,{"stream_name":"stderr","time":8.625915044,"data":"\n"}
+,{"stream_name":"stderr","time":8.625918637,"data":"On instance['cells'][1]:\n"}
+,{"stream_name":"stderr","time":8.625922043,"data":"{'cell_type': 'markdown',\n"}
+,{"stream_name":"stderr","time":8.625925414,"data":" 'id': 'b1ef67ce',\n"}
+,{"stream_name":"stderr","time":8.625929058,"data":" 'metadata': {'papermill': {'duration': 0.002864,\n"}
+,{"stream_name":"stderr","time":8.625932731,"data":"                            'end_time': '2026-11-27T10:47:11.276955+00:00',\n"}
+,{"stream_name":"stderr","time":8.625936588,"data":"                            'exception': False,\n"}
+,{"stream_name":"stderr","time":8.625940029,"data":"                            'start_time': '2026-11-27T10:47:11.274091+00:00',\n"}
+,{"stream_name":"stderr","time":8.625943739,"data":"                            'status': 'completed'},\n"}
+,{"stream_name":"stderr","time":8.625947185,"data":"              'tags': []},\n"}
+,{"stream_name":"stderr","time":8.625950972,"data":" 'source': '\u003e **v10 Update (0.360 Stack + Fast SM120 Cache):** Incorporates '\n"}
+,{"stream_name":"stderr","time":8.625955422,"data":"           '...'}\n"}
+,{"stream_name":"stderr","time":11.737064603,"data":"[NbConvertApp] Writing 1715375 bytes to __results__.html\n"}
+]
+
+[15:27:00] wrote entries/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode/output_index.json
+[15:27:00] wrote entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/meta.json
+[15:27:00] + kaggle kernels pull shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin -m -w
+Source code and metadata downloaded to .
+
+[15:27:01] + kaggle kernels output shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 891kB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 155kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.58MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 2.31MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 2.93MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 1.81MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 2.04MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 29.6MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 23.8MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.71MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 517kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.31MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 18.4MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 2.32MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 1.25MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.52MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 13.0MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 3.75MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 2.51MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.25MB/s]
+
+ork/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output/gga-rebuild-0-399-credited-kindasomethin.log 
+
+[15:27:05] + kaggle kernels logs shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin
+ (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":9.345119435,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":9.356319316,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":9.365811866,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":9.376675527,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":9.417620459,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":9.428390449,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":9.43970222,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":9.45084807,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":9.462622551,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":9.471458551,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":9.483057562,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":9.492164922,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":23.632372766,"data":"serving at 18s, model=starting\n"}
+,{"stream_name":"stdout","time":23.632389476,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":23.632391216,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":23.632392256,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":27.369743275,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27.369760915,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27.455423259,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27.455433199,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27.839798857,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27.882149219,"data":"[NbConvertApp] Writing 355616 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":29.067432216,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":29.768978219,"data":"[NbConvertApp] Writing 1720105 bytes to __results__.html\n"}
+]
+
+[15:27:06] wrote entries/03_shoryakumarmishra__gga-rebuild-0-399-credited-kindasomethin/output_index.json
+[15:27:06] wrote entries/04_dosjannazirbayev__notebook47bfca4f36/meta.json
+[15:27:06] + kaggle kernels pull dosjannazirbayev/notebook47bfca4f36 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36 -m -w
+Source code and metadata downloaded to .
+
+[15:27:07] + kaggle kernels output dosjannazirbayev/notebook47bfca4f36 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output
+00:00<00:00, 925kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.83MB/s]
+
+  0%|          | 0.00/18.4k [00:00<?, ?B/s]
+100%|██████████| 18.4k/18.4k [00:00<00:00, 1.47MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 3.84MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 1.89MB/s]
+
+  0%|          | 0.00/14.7k [00:00<?, ?B/s]
+100%|██████████| 14.7k/14.7k [00:00<00:00, 2.72MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 38.1MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 29.3MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.55MB/s]
+
+  0%|          | 0.00/101k [00:00<?, ?B/s]
+100%|██████████| 101k/101k [00:00<00:00, 967kB/s]
+100%|██████████| 101k/101k [00:00<00:00, 965kB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 542kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.48MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 22.3MB/s]
+
+  0%|          | 0.00/26.8k [00:00<?, ?B/s]
+100%|██████████| 26.8k/26.8k [00:00<00:00, 1.12MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.85MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 2.12MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 2.32MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 14.1MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 3.54MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.75MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.25MB/s]
+
+o /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading off_line.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/__pycache__/off_line.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/04_dosjannazirbayev__notebook47bfca4f36/output/notebook47bfca4f36.log 
+
+[15:27:12] + kaggle kernels logs dosjannazirbayev/notebook47bfca4f36
+ rerun.\n"}
+,{"stream_name":"stdout","time":709.31537549,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":709.31538057,"data":"V34_UNIT_CHECKS_OK\n"}
+,{"stream_name":"stdout","time":709.46882996,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":729.344782867,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":729.344814517,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":801.11414484,"data":"{'game': 'asteroid_capitalist', 'raw_score': None, 'normalized_score': None, 'decisions': {'act': 62, 'ctl': 137}, 'matched_actor_actions': 62, 'coach_replies': 2, 'reflections': 0, 'responses_with_function': 2, 'executed_controller_actions': 134}\n"}
+,{"stream_name":"stdout","time":801.11446848,"data":"coach thinking so far: {'calls': 2, 'fallbacks': 2, 'think_chars': 19255, 'seconds': 66.26263809204102, 'prompt_tokens': 16142, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":801.310721827,"data":"coach thinking so far: {'calls': 2, 'fallbacks': 2, 'think_chars': 19255, 'seconds': 66.26263809204102, 'prompt_tokens': 16142, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":820.160018803,"data":"Dispatch sample solver check (off_line): 14 steps, score=None\n"}
+,{"stream_name":"stderr","time":824.410530617,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":824.410561767,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":824.553552093,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":824.553563093,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":825.064789261,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":825.110171903,"data":"[NbConvertApp] Writing 427980 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":826.325948437,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":827.325075223,"data":"[NbConvertApp] Writing 2012429 bytes to __results__.html\n"}
+]
+
+[15:27:13] wrote entries/04_dosjannazirbayev__notebook47bfca4f36/output_index.json
+[15:27:13] wrote entries/05_flexonafft__qwen-you-have-10-minutes-gga/meta.json
+[15:27:13] + kaggle kernels pull flexonafft/qwen-you-have-10-minutes-gga -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga -m -w
+Source code and metadata downloaded to .
+
+[15:27:14] + kaggle kernels output flexonafft/qwen-you-have-10-minutes-gga -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output
+0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 863kB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 172kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 2.55MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.71MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 2.57MB/s]
+
+  0%|          | 0.00/13.2k [00:00<?, ?B/s]
+100%|██████████| 13.2k/13.2k [00:00<00:00, 50.2MB/s]
+
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]
+100%|██████████| 12.0k/12.0k [00:00<00:00, 3.46MB/s]
+
+  0%|          | 0.00/6.83k [00:00<?, ?B/s]
+100%|██████████| 6.83k/6.83k [00:00<00:00, 24.4MB/s]
+
+  0%|          | 0.00/6.12k [00:00<?, ?B/s]
+100%|██████████| 6.12k/6.12k [00:00<00:00, 27.1MB/s]
+
+  0%|          | 0.00/226 [00:00<?, ?B/s]
+100%|██████████| 226/226 [00:00<00:00, 1.19MB/s]
+
+  0%|          | 0.00/37.0k [00:00<?, ?B/s]
+100%|██████████| 37.0k/37.0k [00:00<00:00, 945kB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 524kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.43MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 16.8MB/s]
+
+  0%|          | 0.00/15.8k [00:00<?, ?B/s]
+100%|██████████| 15.8k/15.8k [00:00<00:00, 2.20MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 2.02MB/s]
+
+  0%|          | 0.00/17.3k [00:00<?, ?B/s]
+100%|██████████| 17.3k/17.3k [00:00<00:00, 2.36MB/s]
+
+  0%|          | 0.00/2.31k [00:00<?, ?B/s]
+100%|██████████| 2.31k/2.31k [00:00<00:00, 10.4MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 3.49MB/s]
+
+  0%|          | 0.00/15.3k [00:00<?, ?B/s]
+100%|██████████| 15.3k/15.3k [00:00<00:00, 1.86MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.12MB/s]
+
+xonafft__qwen-you-have-10-minutes-gga/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/05_flexonafft__qwen-you-have-10-minutes-gga/output/qwen-you-have-10-minutes-gga.log 
+
+[15:27:18] + kaggle kernels logs flexonafft/qwen-you-have-10-minutes-gga
+stdout","time":64.558107849,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":64.568007589,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":64.606188731,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":64.614102281,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":64.624485632,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":64.634965372,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":64.645923833,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":64.654201823,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":64.665041364,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":64.673243724,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":638.960128106,"data":"Precaching: loaded 62 files (185.40 GB) in 574.45 seconds.\n"}
+,{"stream_name":"stdout","time":638.960159576,"data":"\n"}
+,{"stream_name":"stdout","time":814.167540818,"data":"Flash-Next ready at notebook 801s\n"}
+,{"stream_name":"stdout","time":815.027106622,"data":"serving at 804s, model=ready\n"}
+,{"stream_name":"stdout","time":815.280780697,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":815.280793887,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":815.374670396,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":820.758365248,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":820.758391498,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":821.21697005,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":821.21698586,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":822.131672734,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":822.177414563,"data":"[NbConvertApp] Writing 321459 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":823.391631831,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":824.807747715,"data":"[NbConvertApp] Writing 1686373 bytes to __results__.html\n"}
+]
+
+[15:27:19] wrote entries/05_flexonafft__qwen-you-have-10-minutes-gga/output_index.json
+[15:27:19] wrote entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/meta.json
+[15:27:19] + kaggle kernels pull kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor -m -w
+Source code and metadata downloaded to .
+
+[15:27:20] + kaggle kernels output kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 1.02MB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 176kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.55MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 2.30MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 41.7MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 2.02MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 3.07MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 35.5MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 33.8MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.59MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 552kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.39MB/s]
+
+  0%|          | 0.00/4.43k [00:00<?, ?B/s]
+100%|██████████| 4.43k/4.43k [00:00<00:00, 2.74MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 2.28MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 1.87MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.74MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 13.4MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.05MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.75MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.43MB/s]
+
+generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output/gga-0-388-stateful-thinking-coach-fast-actor.log 
+
+[15:27:24] + kaggle kernels logs kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor
+ competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":8.942034517,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":8.952869597,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":8.962419018,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":8.973315568,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":9.01330176,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":9.023504061,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":9.034998171,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":9.045915512,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":9.057632392,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":9.066313943,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":9.077841093,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":9.086546604,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":20.501774778,"data":"serving at 15s, model=starting\n"}
+,{"stream_name":"stdout","time":20.501790078,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":20.501791748,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":20.501792708,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":24.217033435,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":24.217050835,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":24.299950399,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":24.299959369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":24.644260805000002,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":24.686701407,"data":"[NbConvertApp] Writing 351855 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25.832855702,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.508878144,"data":"[NbConvertApp] Writing 1704193 bytes to __results__.html\n"}
+]
+
+[15:27:24] wrote entries/06_kindasomethin__gga-0-388-stateful-thinking-coach-fast-actor/output_index.json
+[15:27:24] wrote entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/meta.json
+[15:27:24] + kaggle kernels pull goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388 -m -w
+Source code and metadata downloaded to .
+
+[15:27:26] + kaggle kernels output goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 863kB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 174kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 2.52MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.72MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 41.0MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 2.25MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 16.1MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 32.1MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 29.7MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.38MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 515kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.35MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 20.7MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 2.44MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 2.16MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 2.35MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 15.4MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.18MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.45MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.87MB/s]
+
+nt-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log 
+
+[15:27:29] + kaggle kernels logs goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:30] wrote entries/07_goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output_index.json
+[15:27:30] wrote entries/08_ozertuu__gga-sglang-cache-builder/meta.json
+[15:27:30] + kaggle kernels pull ozertuu/gga-sglang-cache-builder -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/08_ozertuu__gga-sglang-cache-builder -m -w
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:31] + kaggle kernels pull ozertuu/gga-sglang-cache-builder -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/08_ozertuu__gga-sglang-cache-builder
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:31] + kaggle kernels output ozertuu/gga-sglang-cache-builder -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/08_ozertuu__gga-sglang-cache-builder/output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:32] + kaggle kernels logs ozertuu/gga-sglang-cache-builder
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:33] wrote entries/08_ozertuu__gga-sglang-cache-builder/output_index.json
+[15:27:33] wrote entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/meta.json
+[15:27:33] + kaggle kernels pull areebbb/gga-0-387-when-should-an-agent-ignore-its-coach -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach -m -w
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:33] + kaggle kernels pull areebbb/gga-0-387-when-should-an-agent-ignore-its-coach -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:34] + kaggle kernels output areebbb/gga-0-387-when-should-an-agent-ignore-its-coach -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:35] + kaggle kernels logs areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:35] wrote entries/09_areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/output_index.json
+[15:27:35] wrote entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach/meta.json
+[15:27:35] + kaggle kernels pull dennis6886/gga-agent-qwen-actor-and-background-coach -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach -m -w
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:36] + kaggle kernels pull dennis6886/gga-agent-qwen-actor-and-background-coach -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:37] + kaggle kernels output dennis6886/gga-agent-qwen-actor-and-background-coach -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach/output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:37] + kaggle kernels logs dennis6886/gga-agent-qwen-actor-and-background-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[15:27:38] wrote entries/10_dennis6886__gga-agent-qwen-actor-and-background-coach/output_index.json
+--- tree ---
+total 644
+drwxr-xr-x 14 runner runner   4096 Dec  8 15:26 .
+drwxr-xr-x  3 runner runner   4096 Dec  8 15:26 ..
+drwxr-xr-x  7 runner runner   4096 Dec  8 15:26 .git
+drwxr-xr-x  3 runner runner   4096 Dec  8 15:26 .github
+-rw-r--r--  1 runner runner    174 Dec  8 15:26 .gitignore
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 .results
+-rw-r--r--  1 runner runner    395 Dec  8 15:26 ANALYSIS.md
+-rw-r--r--  1 runner runner   2684 Dec  8 15:26 README.md
+-rw-r--r--  1 runner runner    329 Dec  8 15:26 SUBMISSIONS.md
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 artifacts
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 docs
+drwxr-xr-x 12 runner runner   4096 Dec  8 15:27 entries
+-rw-r--r--  1 runner runner 581194 Dec  8 15:27 gga-agent-0-429.ipynb
+drwxr-xr-x  4 runner runner   4096 Dec  8 15:26 jobs
+-rw-r--r--  1 runner runner    902 Dec  8 15:27 kernel-metadata.json
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 notebooks
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 out
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 reports
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 research
+drwxr-xr-x  2 runner runner   4096 Dec  8 15:26 scripts
+48K	out
+1.9M	entries
+8.0K	research
+4.0K	reports
+du: cannot access 'top10': No such file or directory
+du: cannot access 'submissions': No such file or directory
