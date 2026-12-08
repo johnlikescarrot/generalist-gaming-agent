@@ -1,47 +1,6 @@
-SKIP # run 20261208T161947587252899
-=== RUN ops/cli_push.py pipeline entries/01_ozertuu__gga-agent-0-429/notebook.py "GGA v1 baseline 0429" "gga v1 baseline: proven 0.429 public stack" 120
-built /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/kernels/gga-v1-baseline-0429 (34 cells)
-{
- "id": "sonnguyen10/gga-v1-baseline-0429",
- "title": "GGA v1 baseline 0429",
- "code_file": "gga-v1-baseline-0429.ipynb",
- "language": "python",
- "kernel_type": "notebook",
- "is_private": "true",
- "enable_gpu": "true",
- "enable_internet": "false",
- "machine_shape": "nvidiaRtxPro6000",
- "competition_sources": [
-  "generalist-gaming-agent"
- ],
- "keywords": [
-  "agentic"
- ],
- "docker_image_pinning_type": "original",
- "dataset_sources": [
-  "dfranzen/pennyroyal-v253"
- ],
- "model_sources": [
-  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
-  "dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
- ]
-}
-username: sonnguyen10 auth: ACCESS_TOKEN
-PUSH_RESPONSE[1]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[2]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[3]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[4]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[5]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[6]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[7]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[8]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
-PUSH_RESPONSE[9]: {"error": "Maximum batch GPU session count of 2 reached."}
-waiting for a free GPU session slot (up to 100 min)...
+=== RUN ops/cli_push.py submit-ref ozertuu/gga-agent-0-429 1 "s10 v2: opener/restart guard + proven 0.429 stack"
+SUBMIT: {"ref": 59556479}
+MY_SUBMISSIONS:
+  2026-12-08 16:35:18.197000 59556479 public=  status= SubmissionStatus.PENDING /code/ozertuu/gga-agent-0-429?scriptVersionId=374126166
+  2026-12-08 16:11:14.737000 59555397 public=  status= SubmissionStatus.PENDING /code/ozertuu/gga-agent-0-429?scriptVersionId=378721190
+=== EXIT=0 for: ops/cli_push.py submit-ref ozertuu/gga-agent-0-429 1 "s10 v2: opener/restart guard + proven 0.429 stack"
