@@ -1,0 +1,6 @@
+{
+  "kernels": [
+    {"dir": "notebooks/gga_apex", "poll_minutes": 88, "submit": true,
+     "message": "APEX v1 (reference 0.429 stack + env knobs)"}
+  ]
+}
