@@ -1,0 +1,7 @@
+# large/consumer artifacts
+top10/*/_raw_data/
+top10/entries/*/*/output/**/*.mp4
+submission/
+*.zip
+!ops/*.zip
+__pycache__/

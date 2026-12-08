@@ -1,29 +1,41 @@
-name: probe-kaggle
+name: probe
 on:
   workflow_dispatch:
+    inputs:
+      verbose: {default: "1", type: string}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: auth probe
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q kaggle requests
+      - name: Probe API shapes
         run: |
-          set -x
-          TOKEN=$(cat ops/kaggle_token.b64 | base64 -d)
-          echo "curl competitions list:"
-          curl -sS -m 60 -H "Authorization: Bearer $TOKEN" "https://www.kaggle.com/api/v1/competitions/list?page=1" | head -c 600
-          echo
-          echo "curl kernel list:"
-          curl -sS -m 60 -H "Authorization: Bearer $TOKEN" "https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sortBy=scoreDescending&pageSize=20" | head -c 3000
-          echo
-          echo "competition detail:"
-          curl -sS -m 60 -H "Authorization: Bearer $TOKEN" "https://www.kaggle.com/api/v1/competitions/view/generalist-gaming-agent" | head -c 800
-          echo
-          pip install -q kaggle
-          kaggle --version
-          kaggle competitions list -s generalist 2>&1 | head -20
-          echo "--- kernels list ---"
-          kaggle kernels list -c generalist-gaming-agent -p 1 --page-size 20 2>&1 | head -40
-          echo "--- my submissions ---"
-          kaggle competitions submissions -c generalist-gaming-agent 2>&1 | head -20
+          set +e
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, 'ops')
+          import kaggle_common as K
+          print('auth:', K.have_auth())
+          try:
+            d = K.api_json('/kernels/list', {'competition': K.COMPETITION, 'sort_by': 'scoreDescending', 'page': 1, 'page_size': 5})
+            print('kernels/list type', type(d).__name__)
+            items = d if isinstance(d, list) else d
+            print(json.dumps(items, indent=1)[:3000])
+          except Exception as e:
+            print('list err', e)
+          for p in ['/competitions/list', '/competitions/view/' + K.COMPETITION]:
+            try:
+              print(p, '->', json.dumps(K.api_json(p, {'page': 1}) if 'list' in p else K.api_json(p))[:800])
+            except Exception as e:
+              print(p, 'err', e)
+          PY
+      - name: Probe CLI auth
+        run: |
+          set +e
+          kaggle competitions submissions -c generalist-gaming-agent 2>&1 | head -30
+          echo "=== rank ==="
+          kaggle competitions list -s generalist-gaming-agent 2>&1 | head -10
