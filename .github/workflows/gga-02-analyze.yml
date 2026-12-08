@@ -1,0 +1,59 @@
+name: gga-02-analyze
+
+on:
+  workflow_dispatch:
+    inputs:
+      use_llm: {description: "Ask an external LLM (needs OPENAI_API_KEY, optional)", default: false, type: boolean}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-analyze
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arena/956d7299-generalist-gaming-agent, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - name: Parse harness protocol
+        run: |
+          set +e
+          mkdir -p reports
+          python ops/parse_harness.py > reports/gga-02-harness.log 2>&1
+          echo "exit=$?" >> reports/gga-02-harness.log
+          cat reports/gga-02-harness.log
+      - name: Analyse entries
+        run: |
+          set +e
+          python ops/analyze_entries.py > reports/gga-02-analysis.log 2>&1
+          echo "exit=$?" >> reports/gga-02-analysis.log
+          head -c 12000 reports/gga-02-analysis.log
+      - name: LLM review
+        if: ${{ inputs.use_llm }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set +e
+          python ops/llm_review.py > reports/gga-02-llm.log 2>&1
+          echo "exit=$?" >> reports/gga-02-llm.log
+          head -c 8000 reports/gga-02-llm.log
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "arena-agent-bot"
+          git config user.email "arena-agent-bot@users.noreply.github.com"
+          git add -A reports docs
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "report: harness protocol + entry analysis [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
+            git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
+            sleep 4
+          done
