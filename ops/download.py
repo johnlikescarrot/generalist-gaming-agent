@@ -60,8 +60,7 @@ def list_kernels(n: int) -> list[dict]:
     for page in range(1, 6):
         r = K.call("GET", "/kernels/list", params={
             "competition": K.COMP, "sortBy": "scoreDescending",
-            "pageSize": 50, "page": page,
-            "excludeNonAccessedDatasources": "true"})
+            "pageSize": 50, "page": page})
         if r.status_code != 200:
             print("list fail", r.status_code, r.text[:300], flush=True)
             break
