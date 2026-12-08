@@ -238,14 +238,24 @@ def cmd_push() -> int:
     save_json(work / "kernel-metadata.json", meta)
     attempts = []
     code, out = 1, ""
-    for attempt in range(1, 4):
+    # Kaggle caps concurrent batch GPU sessions (2 on this account); when both
+    # are busy the push fails but the CLI still exits 0. Give slots time to free.
+    slot_waits = [int(x) for x in os.environ.get("GPU_SLOT_WAITS", "300,420,480").split(",") if x.strip()]
+    for attempt in range(1, len(slot_waits) + 2):
         code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=1800)
-        attempts.append({"attempt": attempt, "exit": code, "tail": out[-4000:]})
+        ok = code == 0 and "Kernel push error" not in out
+        attempts.append({"attempt": attempt, "exit": code, "ok": ok, "tail": out[-4000:]})
         save_json(SUB_DIR / "push_attempts.json",
-                  {"notebook": str(nb), "at": now(), "attempts": attempts,
-                   "metadata": meta})
-        if code == 0:
+                  {"notebook": str(nb), "at": now(), "attempts": attempts, "metadata": meta})
+        if ok:
+            code = 0
             break
+        code = code or 1
+        if "Maximum batch GPU session count" in out and attempt <= len(slot_waits):
+            wait = slot_waits[attempt - 1]
+            log(f"no free GPU session slot; waiting {wait}s before retry")
+            time.sleep(wait)
+            continue
         # A refused model/dataset source aborts the push; retry without them so the
         # notebook still runs (it will report the missing weights itself).
         if re.search(r"model|dataset|source", out, flags=re.IGNORECASE) and meta.get("model_sources"):
