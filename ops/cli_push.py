@@ -112,7 +112,7 @@ def _resp_dict(resp):
     return {"r": str(resp)}
 
 
-def push(src: str, title: str, max_wait_min: float = 55.0) -> int:
+def push(src: str, title: str, max_wait_min: float = 100.0) -> int:
     """Push (Save & Run All). Retries while the account's GPU session budget is exhausted."""
     folder, meta = build(src, title)
     a = api()
@@ -209,6 +209,14 @@ def main() -> None:
         (ROOT / "artifacts" / "run_status.txt").write_text(final)
         if final == "complete":
             submit(kernel, str(ver), msg)
+            try:
+                a = api()
+                subs = a.competition_submissions(COMP)
+                for s_ in subs[:10]:
+                    print("SUB:", getattr(s_, "date", ""), getattr(s_, "fileName", ""),
+                          getattr(s_, "publicScore", ""), getattr(s_, "status", ""))
+            except Exception as e:
+                print("subs error:", type(e).__name__, str(e)[:200])
         else:
             print("PIPELINE: skipping submit")
     else:
