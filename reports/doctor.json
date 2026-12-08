@@ -1,0 +1,361 @@
+{
+ "competitions_list": "[{\"titleNullable\": \"Generalist Gaming Agent\", \"urlNullable\": \"https://www.kaggle.com/competitions/generalist-gaming-agent\", \"descriptionNullable\": \"Build an agent that can play unfamiliar games\", \"organizationNameNullable\": \"GARC (Generalist Agent Research Collective)\", \"categoryNullable\": \"Research\", \"rewardNullable\": \"50,000 Usd\", \"maxTeamSizeNullable\": 5, \"evaluationMetricNullable\": \"Gaming generalist evaluation \", \"licenseNameNullable\": \"MIT\", \"id\": 165501, \"ref\": \"https://www.kaggle.com/competitions/generalist-gaming-agent\", \"title\": \"Generalist Gaming Agent\", \"hasTitle\": true, \"url\": \"https://www.kaggle.com/competitions/generalist-gaming-agent\", \"hasUrl\": true, \"description\": \"Build an agent that can play unfamiliar games\", \"hasDescription\": true, \"organizationName\": \"GARC (Generalis",
+ "view_status": 404,
+ "view": "{\"_text\": \"\\r\\n\\r\\n<!DOCTYPE html>\\r\\n<html lang=\\\"en\\\">\\r\\n\\r\\n<head>\\r\\n  <title>Kaggle: Your Home for Data Science</title>\\r\\n  <meta charset=\\\"utf-8\\\" />\\r\\n    <meta name=\\\"robots\\\" content=\\\"index, follow\\\" />\\r\\n  <meta name=\\\"description\\\" content=\\\"Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons.\\\" />\\r\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0\\\">\\r\\n  <meta name=\\\"",
+ "files": "{\"_text\": \"\\r\\n\\r\\n<!DOCTYPE html>\\r\\n<html lang=\\\"en\\\">\\r\\n\\r\\n<head>\\r\\n  <title>Kaggle: Your Home for Data Science</title>\\r\\n  <meta charset=\\\"utf-8\\\" />\\r\\n    <meta name=\\\"robots\\\" content=\\\"index, follow\\\" />\\r\\n  <meta name=\\\"description\\\" content=\\\"Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons.\\\" />\\r\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0\\\">\\r\\n  <meta name=\\\"theme-color\\\" content=\\\"#008ABC\\\" />\\r\\n  <script nonce=\\\"6fqRgpksbT9y6ICK9jCJWg==\\\" type=\\\"text/javascript\\\">\\r\\n    window[\\\"pageRequestStartTime\\\"] = 1796742371175;\\r\\n    window[\\\"pageRequestEndTime\\\"] = 1796742371188;\\r\\n    window[\\\"initialPageLoadStartTime\\\"] = new Date().getTime();\\r\\n  </script>\\r\\n  <script nonce=\\\"6fqRgpksbT9y6ICK9jCJWg==\\\" id=\\\"gsi-client\\\" src=\\\"https://accounts.google.com/gsi/client\\\" async defer></script>\\r\\n  <script nonce=\\\"6fqRgpksbT9y6ICK9jCJWg==\\\">window.KAGGLE_JUPYTERLAB_PATH = \\\"/static/assets/jupyterlab-v4/jupyterlab-index-9dc1c6abd78ad9b3.html\\\";</scrip",
+ "leaderboard": "{\"submissions\": [{\"teamNameNullable\": \"Daniel Franzen\", \"scoreNullable\": \"0.588\", \"teamId\": 17457080, \"teamName\": \"Daniel Franzen\", \"hasTeamName\": true, \"submissionDate\": \"2026-12-05T22:39:58.0366667Z\", \"score\": \"0.588\", \"hasScore\": true}, {\"teamNameNullable\": \"Majkel\", \"scoreNullable\": \"0.505\", \"teamId\": 17451568, \"teamName\": \"Majkel\", \"hasTeamName\": true, \"submissionDate\": \"2026-12-06T08:44:10.7766667Z\", \"score\": \"0.505\", \"hasScore\": true}, {\"teamNameNullable\": \"Elias T.-H. Shieh\", \"scoreNullable\": \"0.494\", \"teamId\": 17459481, \"teamName\": \"Elias T.-H. Shieh\", \"hasTeamName\": true, \"submissionDate\": \"2026-12-03T03:03:38.93Z\", \"score\": \"0.494\", \"hasScore\": true}, {\"teamNameNullable\": \"Android\", \"scoreNullable\": \"0.490\", \"teamId\": 17471660, \"teamName\": \"Android\", \"hasTeamName\": true, \"submis",
+ "submissions": "{\"_text\": \"\\r\\n\\r\\n<!DOCTYPE html>\\r\\n<html lang=\\\"en\\\">\\r\\n\\r\\n<head>\\r\\n  <title>Kaggle: Your Home for Data Science</title>\\r\\n  <meta charset=\\\"utf-8\\\" />\\r\\n    <meta name=\\\"robots\\\" content=\\\"index, follow\\\" />\\r\\n  <meta name=\\\"description\\\" content=\\\"Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons.\\\" />\\r\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0\\\">\\r\\n  <meta name=\\\"theme-color\\\" content=\\\"#008ABC\\\" />\\r\\n  <script nonce=\\\"&#x2B;Ryu/YJa0OvAzDdCY1nmww==\\\" type=\\\"text/javascript\\\">\\r\\n    window[\\\"pageRequestStartTime\\\"] = 1796742371437;\\r\\n    window[\\\"pageRequest",
+ "kernels_count": 50,
+ "kernels": [
+  {
+   "ref": "ozertuu/gga-agent-0-429",
+   "title": "GGA Agent 0.429+",
+   "score": 177,
+   "lastRunTime": "2026-12-08T00:02:38.287Z",
+   "language": ""
+  },
+  {
+   "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+   "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+   "score": 84,
+   "lastRunTime": "2026-12-05T05:11:03.11Z",
+   "language": ""
+  },
+  {
+   "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+   "title": "GGA rebuild 0.399 credited (kindasomethin)",
+   "score": 12,
+   "lastRunTime": "2026-12-05T08:51:40.573Z",
+   "language": ""
+  },
+  {
+   "ref": "dosjannazirbayev/notebook47bfca4f36",
+   "title": "notebook47bfca4f36",
+   "score": 28,
+   "lastRunTime": "2026-12-06T04:13:46.76Z",
+   "language": ""
+  },
+  {
+   "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+   "title": "Qwen, You Have 10 Minutes | GGA",
+   "score": 70,
+   "lastRunTime": "2026-12-08T13:14:49.957Z",
+   "language": ""
+  },
+  {
+   "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+   "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+   "score": 140,
+   "lastRunTime": "2026-12-02T16:48:11.747Z",
+   "language": ""
+  },
+  {
+   "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+   "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+   "score": 1,
+   "lastRunTime": "2026-12-08T13:22:03.887Z",
+   "language": ""
+  },
+  {
+   "ref": "ozertuu/gga-sglang-cache-builder",
+   "title": "GGA SGLang Cache Builder",
+   "score": 10,
+   "lastRunTime": "2026-12-08T12:46:57.797Z",
+   "language": ""
+  },
+  {
+   "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+   "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+   "score": 69,
+   "lastRunTime": "2026-12-08T14:33:45.077Z",
+   "language": ""
+  },
+  {
+   "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+   "title": "GGA Agent | Qwen actor and background coach",
+   "score": 66,
+   "lastRunTime": "2026-12-08T14:04:43.38Z",
+   "language": ""
+  },
+  {
+   "ref": "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local",
+   "title": "GGA | Glitched 15: 3\u219215 | Terraform: 0\u21920.831 Local",
+   "score": 81,
+   "lastRunTime": "2026-12-08T08:11:20.967Z",
+   "language": ""
+  },
+  {
+   "ref": "salemali7/gga-v7-hud-3min-video-check-the-output",
+   "title": "GGA v7 HUD 3min video check the output",
+   "score": 7,
+   "lastRunTime": "2026-12-05T12:22:32.46Z",
+   "language": ""
+  },
+  {
+   "ref": "dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob",
+   "title": "GGA 0.371 / 0.344 | Coach + Actor, one-line knob",
+   "score": 3,
+   "lastRunTime": "2026-12-05T04:46:11.99Z",
+   "language": ""
+  },
+  {
+   "ref": "ctogaurav/gga-v39-fresh-stall",
+   "title": "GGA v39 fresh stall",
+   "score": 0,
+   "lastRunTime": "2026-12-05T02:53:06.78Z",
+   "language": ""
+  },
+  {
+   "ref": "asteriospanoras/gga-best-public-agents-explained-in-pictures",
+   "title": "GGA | Best public agents, Explained in Pictures",
+   "score": 44,
+   "lastRunTime": "2026-12-06T21:09:54.627Z",
+   "language": ""
+  },
+  {
+   "ref": "alexchilton/gga-0-369-failure-notes-two-frames-measured",
+   "title": "GGA 0.369 | Failure Notes + Two Frames: Measured",
+   "score": 29,
+   "lastRunTime": "2026-12-07T17:44:28.07Z",
+   "language": ""
+  },
+  {
+   "ref": "kozykappa/gga-lb-0-360",
+   "title": "GGA LB[0.360]",
+   "score": 155,
+   "lastRunTime": "2026-11-28T09:07:53.177Z",
+   "language": ""
+  },
+  {
+   "ref": "huikang/gga-public-solver",
+   "title": "GGA Public Solver",
+   "score": 73,
+   "lastRunTime": "2026-12-04T21:26:51.107Z",
+   "language": ""
+  },
+  {
+   "ref": "lucifer19/black-cat-reflex-gga-baseline-agent",
+   "title": "\ud83d\udc08\u200d\u2b1b Black Cat Reflex | GGA Baseline Agent",
+   "score": 7,
+   "lastRunTime": "2026-12-04T17:23:01.537Z",
+   "language": ""
+  },
+  {
+   "ref": "ctogaurav/gga-v34-kindred",
+   "title": "GGA v34 kindred",
+   "score": 0,
+   "lastRunTime": "2026-12-05T02:52:48.187Z",
+   "language": ""
+  },
+  {
+   "ref": "lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers",
+   "title": "0.354 | Qwen3.8-Flash-Next Writes Game Controllers",
+   "score": 46,
+   "lastRunTime": "2026-12-04T05:04:38.46Z",
+   "language": ""
+  },
+  {
+   "ref": "alexchilton/gga-qwen-coach-ca2",
+   "title": "GGA Qwen Coach CA2",
+   "score": 24,
+   "lastRunTime": "2026-11-27T13:01:20.917Z",
+   "language": ""
+  },
+  {
+   "ref": "hohohozzz/gga-qwen3-8-flash-next-baseline",
+   "title": "GGA Qwen3-8 Flash-Next Baseline",
+   "score": 2,
+   "lastRunTime": "2026-12-05T13:06:01.313Z",
+   "language": ""
+  },
+  {
+   "ref": "nihilisticneuralnet/gga-qwen3-8-flash-next-agent",
+   "title": "GGA: Qwen3.8 Flash Next agent",
+   "score": 65,
+   "lastRunTime": "2026-12-02T23:22:38.28Z",
+   "language": ""
+  },
+  {
+   "ref": "masumhuq/gga-v1-fork-0360",
+   "title": "GGA v1 fork 0360",
+   "score": 7,
+   "lastRunTime": "2026-12-01T22:35:57.753Z",
+   "language": ""
+  },
+  {
+   "ref": "mobeenfatimah/gga-lb-0-36",
+   "title": "GGA-LB [0.36]",
+   "score": 0,
+   "lastRunTime": "2026-12-02T06:58:36.37Z",
+   "language": ""
+  },
+  {
+   "ref": "ctogaurav/gga-v11-commit",
+   "title": "GGA v11 commit",
+   "score": 1,
+   "lastRunTime": "2026-12-05T03:23:02.43Z",
+   "language": ""
+  },
+  {
+   "ref": "rishabhbafnaiiitd/gga-adaptive-vla-fast-reflex-solver",
+   "title": "\ud83c\udfae GGA: Adaptive VLA & Fast-Reflex Solver",
+   "score": 12,
+   "lastRunTime": "2026-11-30T02:58:39.37Z",
+   "language": ""
+  },
+  {
+   "ref": "ctogaurav/gga-v6-qwen-coach-start",
+   "title": "GGA v6 Qwen Coach Start",
+   "score": 2,
+   "lastRunTime": "2026-11-28T09:18:54.877Z",
+   "language": ""
+  },
+  {
+   "ref": "emreobanmm/gga-qwen-v360q",
+   "title": "gga-qwen-v360q",
+   "score": 2,
+   "lastRunTime": "2026-11-30T14:51:38.137Z",
+   "language": ""
+  },
+  {
+   "ref": "salemali7/gga-v2",
+   "title": "GGA v2",
+   "score": 8,
+   "lastRunTime": "2026-11-27T18:21:00.283Z",
+   "language": ""
+  },
+  {
+   "ref": "avazaku/relay-arcade-qwen-and-visual-specialists",
+   "title": "Relay Arcade | Qwen and Visual Specialists",
+   "score": 11,
+   "lastRunTime": "2026-12-02T17:03:00.287Z",
+   "language": ""
+  },
+  {
+   "ref": "samanyu1808/gga-agent",
+   "title": "gga agent",
+   "score": 4,
+   "lastRunTime": "2026-11-27T15:08:35.73Z",
+   "language": ""
+  },
+  {
+   "ref": "arizalfirdaus123/gga-score-anatomy-and-qwen-stack-explained",
+   "title": "GGA Score Anatomy and Qwen Stack Explained",
+   "score": 6,
+   "lastRunTime": "2026-12-01T11:41:46.703Z",
+   "language": ""
+  },
+  {
+   "ref": "ctogaurav/gga-v13-motion",
+   "title": "GGA v13 motion",
+   "score": 0,
+   "lastRunTime": "2026-12-05T03:23:21.497Z",
+   "language": ""
+  },
+  {
+   "ref": "swx7ppj/gga-agent-339",
+   "title": "GGA agent 339",
+   "score": 0,
+   "lastRunTime": "2026-11-26T18:13:21.967Z",
+   "language": ""
+  },
+  {
+   "ref": "b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab",
+   "title": "GGA Guide [0.325 LB] | 56-NB Synthesis & Live Lab",
+   "score": 3,
+   "lastRunTime": "2026-11-27T02:08:13.767Z",
+   "language": ""
+  },
+  {
+   "ref": "orel1986/gga-0339-fork",
+   "title": "gga 0339 fork",
+   "score": 3,
+   "lastRunTime": "2026-11-26T16:20:02.567Z",
+   "language": ""
+  },
+  {
+   "ref": "masumhuq/gga-v2",
+   "title": "GGA v2",
+   "score": 0,
+   "lastRunTime": "2026-11-30T12:48:27.36Z",
+   "language": ""
+  },
+  {
+   "ref": "orel1986/gga-0326-fork",
+   "title": "gga 0326 fork",
+   "score": 2,
+   "lastRunTime": "2026-11-26T08:15:57.39Z",
+   "language": ""
+  },
+  {
+   "ref": "swx7ppj/gga-agent-327",
+   "title": "GGA agent 327",
+   "score": 0,
+   "lastRunTime": "2026-11-27T19:14:27.057Z",
+   "language": ""
+  },
+  {
+   "ref": "orel1986/gga-autopilot-fork",
+   "title": "gga autopilot fork",
+   "score": 0,
+   "lastRunTime": "2026-11-26T16:59:58.803Z",
+   "language": ""
+  },
+  {
+   "ref": "raj0321/gga-badge-fork-kozykappa-0-327-lb",
+   "title": "GGA badge fork Kozykappa 0.327 LB",
+   "score": 0,
+   "lastRunTime": "2026-11-27T22:08:46.443Z",
+   "language": ""
+  },
+  {
+   "ref": "liuzewen123/gga-coach-actor-0388",
+   "title": "gga coach actor 0388",
+   "score": 1,
+   "lastRunTime": "2026-12-04T13:53:10.797Z",
+   "language": ""
+  },
+  {
+   "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v3-fast-replies",
+   "title": "Hybrid Gemma 4 31B Public Solvers V3 Fast Replies",
+   "score": 0,
+   "lastRunTime": "2026-11-27T00:05:15.84Z",
+   "language": ""
+  },
+  {
+   "ref": "ctogaurav/gga-v14-score",
+   "title": "GGA v14 score",
+   "score": 0,
+   "lastRunTime": "2026-12-05T03:53:03.303Z",
+   "language": ""
+  },
+  {
+   "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v2",
+   "title": "Hybrid Gemma 4 31B Public Solvers V2",
+   "score": 0,
+   "lastRunTime": "2026-11-26T13:35:14.4Z",
+   "language": ""
+  },
+  {
+   "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt",
+   "title": "Hybrid Gemma 4 31B Public Solvers V4 Play Prompt",
+   "score": 1,
+   "lastRunTime": "2026-11-27T14:52:16.963Z",
+   "language": ""
+  },
+  {
+   "ref": "swx7ppj/gga-gemma4-solver",
+   "title": "GGA gemma4 solver",
+   "score": 0,
+   "lastRunTime": "2026-11-26T18:02:12.833Z",
+   "language": ""
+  },
+  {
+   "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v5-feedback",
+   "title": "Hybrid Gemma 4 31B Public Solvers V5 Feedback",
+   "score": 0,
+   "lastRunTime": "2026-11-27T23:58:04.197Z",
+   "language": ""
+  }
+ ]
+}
