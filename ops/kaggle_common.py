@@ -251,6 +251,10 @@ def notebook_to_text(path: Path) -> str:
         nb = json.loads(path.read_text(encoding="utf-8", errors="replace"))
     except Exception:
         return path.read_text(encoding="utf-8", errors="replace")
+    return nb_json_to_text(nb)
+
+
+def nb_json_to_text(nb: dict) -> str:
     parts = []
     for i, cell in enumerate(nb.get("cells", [])):
         src = cell.get("source")

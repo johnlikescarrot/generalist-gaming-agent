@@ -40,7 +40,7 @@ jobs:
           EXTRA=""
           if [ "$SKIP_OUTPUT" = "true" ]; then EXTRA="$EXTRA --skip-output"; fi
           if [ "$SKIP_COMP" = "true" ]; then EXTRA="$EXTRA --skip-competition"; fi
-          python ops/download_top10.py --top-n "$TOP_N" --out top10 \
+          python ops/download_top10.py --top-n "$TOP_N" --out top10 --refresh \
             --only "$ONLY" $EXTRA > reports/gga-01-download.log 2>&1
           echo "exit=$?" >> reports/gga-01-download.log
           tail -c 15000 reports/gga-01-download.log
@@ -50,7 +50,7 @@ jobs:
           git config user.name "arena-agent-bot"
           git config user.email "arena-agent-bot@users.noreply.github.com"
           du -sh top10 >> reports/gga-01-download.log 2>&1 || true
-          git add -A top10 reports || true
+          git add -A top10 reports triggers || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "data: top-10 notebook snapshot + competition extract [skip ci]" || true
           echo "--- files staged/committed ---"; git show --stat --oneline HEAD | head -30
