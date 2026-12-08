@@ -42,6 +42,7 @@ jobs:
       - name: Resolve Kaggle token
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
           INPUT_TOKEN: ${{ inputs.kaggle_token }}
         run: |
           set +x
@@ -54,6 +55,12 @@ jobs:
             echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
           else
             echo "::warning::No Kaggle token available; collect will fail"
+          fi
+          if [ -n "${SECRET_USER:-}" ]; then
+            echo "KAGGLE_USERNAME=$SECRET_USER" >> "$GITHUB_ENV"
+            echo "username secret present (len ${#SECRET_USER})"
+          else
+            echo "username secret not set"
           fi
       - name: Submit or collect
         env:
