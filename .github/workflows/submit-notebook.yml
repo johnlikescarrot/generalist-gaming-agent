@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 240
     env:
       KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       FORCE_SUBMIT: ${{ inputs.force || 'false' }}
     steps:
       - uses: actions/checkout@v4
