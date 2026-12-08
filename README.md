@@ -1,48 +1,52 @@
-# generalist-gaming-agent
+# Generalist Gaming Agent — research, candidates and submission pipeline
 
-Work toward a >0.588 public score on Kaggle competition
-[Generalist Gaming Agent (165501)](https://www.kaggle.com/competitions/generalist-gaming-agent).
+Everything that touches Kaggle runs inside GitHub Actions (the dev sandbox has no route to
+kaggle.com). Requests are queued either as a JSON file in `jobs/pending/` (works on any branch) or with
+**Actions → GGA run → Run workflow**. Outputs are committed back onto the run's branch under
+`out/`, `entries/`, `entries_top/`, `competition/`, `artifacts/` and `submissions/`.
 
-Current public leaderboard #1 is 0.588 (private notebook); best *public* notebook
-is 0.429 (`ozertuu/gga-agent-0-429`). All top public entries share one lineage:
-Qwen3.8-Flash-Next (W4A16 AutoRound + MTP drafter, dfranzen `pennyroyal-v253`
-cache dataset) served via SGLang, with a stateful background "thinking coach",
-a fast 1-image actor, program-commit windows, game-area crop, turn-mode
-guards, and a Python closed-loop controller (`ctl`) that acts every 0.2 s
-between model replies. See `docs/initial-research.md` and
-`research/notebooks.json` for the recorded top-10 snapshot (2026-12-08).
+## What is here
 
-## Pipeline (GitHub Actions — the Arena sandbox cannot reach kaggle.com)
+| Path | Contents |
+|---|---|
+| `entries_top/` | all ten top-scoring competition code entries: notebook source, kernel metadata, kernel outputs, logs |
+| `entries_top/*/source_cells.json` | the notebook's code cells, flattened for diffing |
+| `competition/` | competition data text: `gga/protocol.py`, `gga/scoring.py`, `games.json`, the submission template |
+| `analysis/` | our own diffs/feature matrix of the ten entries (nothing downloaded is executed) |
+| `ANALYSIS.md`, `docs/top10-analysis.md` | the analysis: the ten entries are one lineage with six independent ideas |
+| `SUBMISSIONS.md` | score-ordered ledger of candidates and their Kaggle status |
+| `submissions/` | candidate notebooks: `baseline-v1` (0.429 reproduction), `v3`, `v4` |
+| `scripts/harvest.py` | download top entries + competition data (never executes them) |
+| `scripts/build_v3.py`, `scripts/build_v4.py` | regenerate the candidate notebooks from the upstream ones |
+| `scripts/gga_publish.py` | `whoami` / `push` / `wait` / `submit` / `status` against Kaggle |
+| `scripts/pipeline.py` | push → poll → submit each candidate, retrying while the GPU-session cap is full |
+| `scripts/gga_publish.sh`, `scripts/long_run.sh` | commit job outputs back to the branch, heartbeat for long jobs |
 
-1. **Download top-10** — `.github/workflows/download-top10.yml`
-   (`scripts/download_top10.py`): lists kernels sorted by score descending,
-   pulls each notebook + metadata (input sources), best-effort outputs/logs,
-   and a text-only extract of the competition harness (`gga/protocol.py` etc.).
-   Results are uploaded as the `top10-bundle` artifact; `top10/INDEX.md`
-   summarises scores, sources and key constants per entry.
-   (An earlier collector, `.github/workflows/collect.yml` +
-   `scripts/collect.py`, pulls the snapshot list in `research/notebooks.json`.)
-2. **Analyse** — compare constants/prompts/controllers across the top 10
-   (see `ANALYSIS.md`), synthesise the best verified knobs into a new notebook
-   under `submissions/vN/`.
-3. **Push + submit** — `.github/workflows/push-submit.yml`
-   (`scripts/push_and_submit.py`): pushes the kernel (GPU, no internet,
-   competition + model/dataset sources from the top-1 metadata), waits for the
-   run to complete, then submits that version to the competition.
-   Kaggle reruns take ~6 h to score (32 games x 10 min); max 5 submissions/day.
+## Candidates
 
-Auth: set repo secret `KAGGLE_API_TOKEN`, or pass it as the
-`kaggle_api_token` workflow-dispatch input (used until the secret is set;
-rotate the token afterwards if passed as an input). Never commit tokens.
+* **v3** — the 0.429 backbone plus three guarded layers: adaptive turn mode, a merge-grid controller,
+  and an exploration guard. Any failure falls back to the 0.429 policy.
+* **v4** — the 0.388 "fixes" entry (REFLECT lessons, guarded stall recovery, controller auto-resume,
+  start-step cap, field rescue) plus the same three layers. Strict superset of verified fixes.
 
-## Score log
+Both use the same inputs as the public notebooks (competition data, `dfranzen/pennyroyal-v253`, the
+Qwen3.8-Flash-Next weights and the `ozertuu/gga-sglang-cache-builder` kernel), RTX Pro 6000, internet off.
 
-| Notebook | Public score | Notes |
-|---|---|---|
-| (public top-1 baseline) ozertuu/gga-agent-0-429 | 0.429 | reference |
-| submissions/v1 | pending (~6 h after submit) | synthesis of top-10 |
+## Submitting
 
-See `ANALYSIS.md` for the full top-10 breakdown and `SUBMISSIONS.md` for the
-submission ledger (organised by score). Downloaded notebooks/outputs are
-expiring Actions artifacts, not committed to Git. Do not run downloaded code
-without reviewing it; respect each source's license and competition rules.
+```
+# in GitHub Actions (Actions → GGA run) or as a jobs/pending/*.json file:
+python scripts/pipeline.py            # all candidates, priority order
+ONLY_SLUG=gga-v4-fixes-plus python scripts/pipeline.py
+```
+
+Kaggle caps concurrent GPU sessions per account (shared with any other session using the same token),
+so pushes retry with backoff; scores land ~6 h after a submission and are read back with
+`python scripts/gga_publish.py status`.
+
+## Honesty notes
+
+No score above 0.588 has been produced by this repository. Public readings of identical code vary by
+~0.01 and the public board includes the four sample games while the private board has none of them, so a
+single public score is weak evidence. `SUBMISSIONS.md` rows are written only from Kaggle's own records.
+Upstream authors keep their attribution and licences; see `submissions/*/NOTICE.md`.
