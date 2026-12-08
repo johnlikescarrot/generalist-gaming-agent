@@ -11,13 +11,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="AEgU0OdAmLoK6PsOZuWgyQ==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796765296838;
-    window["pageRequestEndTime"] = 1796765296855;
+  <script nonce="yYNeKzgawJuATfy0NU3GTw==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796765428335;
+    window["pageRequestEndTime"] = 1796765428344;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="AEgU0OdAmLoK6PsOZuWgyQ==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="AEgU0OdAmLoK6PsOZuWgyQ==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="yYNeKzgawJuATfy0NU3GTw==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="yYNeKzgawJuATfy0NU3GTw==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -43,15 +43,15 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="WecB16SGbSZJSX6T95VLmg==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796765297240;
-    window["pageRequestEndTime"] = 1796765297247;
+  <script nonce="YGMegu&#x2B;67OISvwF59bg7Sg==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796765428777;
+    window["pageRequestEndTime"] = 1796765428788;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="WecB16SGbSZJSX6T95VLmg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="WecB16SGbSZJSX6T95VLmg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="YGMegu&#x2B;67OISvwF59bg7Sg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="YGMegu&#x2B;67OISvwF59bg7Sg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
-  <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" 
+  <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dy
 === try CreateCodeSubmission (form) ===
 404 
 
@@ -65,13 +65,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="DWjMfbPe2XfPjQfh3vBO7w==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796765297362;
-    window["pageRequestEndTime"] = 1796765297372;
+  <script nonce="eEp18W879HsIoks3mYCU6w==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796765428942;
+    window["pageRequestEndTime"] = 1796765428949;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="DWjMfbPe2XfPjQfh3vBO7w==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="DWjMfbPe2XfPjQfh3vBO7w==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
+  <script nonce="eEp18W879HsIoks3mYCU6w==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="eEp18W879HsIoks3mYCU6w==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-7ba4ad282cb9907e.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -88,7 +88,7 @@
     rel="stylesheet" media="print" id="async-google-font-1" />
   <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:FILL,wght@0..1,200..700&display=block"
     rel="stylesheet" media="print" id="async-google-font-2" />
-  <script nonce="DWjMfbPe2XfPjQfh3vBO7w==" type="text/javascript">
+  <script nonce="eEp18W879HsIoks3mYCU6w==" type="text/javascript">
     const styleSheetIds = ["async-google-font-1", "async-google-font-2"];
     styleSheetIds.forEach(function (id) {
       document.getElementById(id).addEventListener("load", function() {
@@ -97,7 +97,7 @@
     });
   </script>
 
-    <script nonce="DWjMfbPe2XfPjQfh
+    <script nonce="eEp18W879HsIoks3
 === try newest-style endpoint ===
 400 {"code":400,"message":"Invalid field \u0027kernelRef\u0027"}
 === submissions list ===
@@ -184,6 +184,31 @@ usage: kaggle kernels [-h]
 kaggle kernels: error: argument command: invalid choice: 'history' (choose from 'list', 'files', 'get', 'init', 'push', 'pull', 'output', 'status', 'logs', 'update', 'delete', 'topics')
 === kernels status ===
 sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
+=== our kernel files ===
+Next Page Token = eyJHY3NQYWdlVG9rZW4iOiIzODAwMzYzNzkvb3V0cHV0L3N1Ym1pc3Npb24ucGFycXVldCJ9
+name,size,creationDate
+agent.cpython-313.pyc,919,"9:08 pm, Tuesday 8 December 2026 UTC"
+agent.py,854,"9:08 pm, Tuesday 8 December 2026 UTC"
+o1_actions.cpython-313.pyc,941,"9:08 pm, Tuesday 8 December 2026 UTC"
+o1_agent.cpython-313.pyc,935,"9:08 pm, Tuesday 8 December 2026 UTC"
+o1_perception.cpython-313.pyc,949,"9:08 pm, Tuesday 8 December 2026 UTC"
+o1_actions.py,876,"9:08 pm, Tuesday 8 December 2026 UTC"
+o1_agent.py,870,"9:08 pm, Tuesday 8 December 2026 UTC"
+o1_perception.py,885,"9:08 pm, Tuesday 8 December 2026 UTC"
+o1_pickers.py,876,"9:08 pm, Tuesday 8 December 2026 UTC"
+scripted_agent.py,882,"9:08 pm, Tuesday 8 December 2026 UTC"
+__init__.py,879,"9:08 pm, Tuesday 8 December 2026 UTC"
+__init__.cpython-313.pyc,944,"9:08 pm, Tuesday 8 December 2026 UTC"
+dispatch.cpython-313.pyc,944,"9:08 pm, Tuesday 8 December 2026 UTC"
+asteroid_capitalist.py,914,"9:08 pm, Tuesday 8 December 2026 UTC"
+blarglike.py,883,"9:08 pm, Tuesday 8 December 2026 UTC"
+cavebots.py,881,"9:08 pm, Tuesday 8 December 2026 UTC"
+dispatch.py,880,"9:08 pm, Tuesday 8 December 2026 UTC"
+generic.py,877,"9:08 pm, Tuesday 8 December 2026 UTC"
+off_line.py,881,"9:08 pm, Tuesday 8 December 2026 UTC"
+submission.parquet,890,"9:08 pm, Tuesday 8 December 2026 UTC"
+=== control: submit a known-good public kernel ===
+400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
 === python client submit ===
 installed httpx logger
 authenticated; submitting sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns v2
