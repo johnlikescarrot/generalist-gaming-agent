@@ -1,3 +1,2 @@
-# run 20261208T164015333168435
-ops/cli_push.py versions ozertuu gga-agent-0-429
-ops/cli_push.py versions sonnguyen10 gga-v1-baseline-0429
+# run 20261208T164301301860109
+ops/cli_push.py quick notebooks/v2.ipynb "GGA v3 opener guard" "s10 v3: opener/restart guard + 0.429 stack (quick-save submit)"

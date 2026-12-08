@@ -112,8 +112,17 @@ def _resp_dict(resp):
     return {"r": str(resp)}
 
 
+NO_RUN = os.environ.get("PUSH_NO_RUN", "").strip().lower() in {"1", "true", "yes"}
+
+
+
 def push(src: str, title: str, max_wait_min: float = 100.0) -> int:
-    """Push (Save & Run All). Retries while the account's GPU session budget is exhausted."""
+    """Push a version.
+
+    PUSH_NO_RUN=1 -> Quick Save: the version is created without starting a GPU session, so it is
+    not limited by the account's two concurrent batch-GPU-session cap. Kaggle then reruns the
+    notebook itself when the version is submitted to the competition.
+    """
     folder, meta = build(src, title)
     a = api()
     try:
@@ -125,7 +134,7 @@ def push(src: str, title: str, max_wait_min: float = 100.0) -> int:
     while True:
         attempt += 1
         try:
-            resp = a.kernels_push(str(folder))
+            resp = a.kernels_push(str(folder), no_run=NO_RUN)
             d = _resp_dict(resp)
         except Exception as e:
             d = {"exception": f"{type(e).__name__}: {e}"}
@@ -134,6 +143,11 @@ def push(src: str, title: str, max_wait_min: float = 100.0) -> int:
         print(f"PUSH_RESPONSE[{attempt}]:", json.dumps(d, default=str)[:1200], flush=True)
         if ver:
             break
+        if NO_RUN and attempt == 1 and err:
+            print("quick save rejected -> retrying as Save & Run All", flush=True)
+            os.environ["PUSH_NO_RUN"] = "0"
+            globals()["NO_RUN"] = False  # noqa: F821
+            continue
         if ("session count" in err or "concurrent" in err or "limit" in err.lower()) and time.time() < deadline:
             print(f"waiting for a free GPU session slot (up to {max_wait_min:.0f} min)...", flush=True)
             time.sleep(90)
@@ -241,6 +255,23 @@ def main() -> None:
         cmd_submit_ref(a[0], a[1], a[2] if len(a) > 2 else "gga auto")
     elif c == "sessions":
         cmd_sessions()
+    elif c == "quick":
+        # build -> quick-save version -> submit that version (no GPU session required)
+        msg = a[2] if len(a) > 2 else "gga auto"
+        os.environ["PUSH_NO_RUN"] = "1"
+        ver = push(a[0], a[1])
+        if not ver:
+            print("QUICK: no version, abort"); return
+        kernel = (ROOT / "artifacts" / "kernel.txt").read_text().strip()
+        print("QUICK: submitting", kernel, "version", ver)
+        submit(kernel, str(ver), msg)
+        try:
+            for x in api().competition_submissions(COMP)[:10]:
+                print("SUB:", getattr(x, "date", ""), "ref=", getattr(x, "ref", ""),
+                      "public=", getattr(x, "publicScore", ""), "status=", getattr(x, "status", ""),
+                      getattr(x, "url", ""))
+        except Exception as e:
+            print("subs error:", type(e).__name__, str(e)[:200])
     elif c == "pipeline":
         msg = a[2] if len(a) > 2 else "gga auto"
         max_min = float(a[3]) if len(a) > 3 else 120.0
@@ -248,6 +279,10 @@ def main() -> None:
         if not ver:
             print("PIPELINE: no version, abort"); return
         kernel = (ROOT / "artifacts" / "kernel.txt").read_text().strip()
+        if NO_RUN:
+            print("PIPELINE: quick-save version", ver, "-> submitting directly")
+            submit(kernel, str(ver), msg)
+            return
         final = wait(kernel, max_min)
         print("PIPELINE: run final =", final)
         (ROOT / "artifacts" / "run_status.txt").write_text(final)
