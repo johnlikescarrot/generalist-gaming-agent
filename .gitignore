@@ -1,8 +1,28 @@
-# Build scratch space; downloaded research bundles stay out of Git.
-build/
-research/
-out/tmp/
+# Local credentials and virtual environments
+.arena/
+.venv/
 __pycache__/
-*.pyc
-.ipynb_checkpoints/
+*.py[cod]
+
+# Downloaded competition material and generated notebooks must not be committed.
+artifacts/
+analysis/generated/
+top10/
+collection/
+entries/
+build/
+*.log
+download.log
+probe.json
+ERROR.txt
+
+# Existing repository conventions
+out/
+tmp/
 entries/**/output/*.mp4
+.ipynb_checkpoints/
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/
