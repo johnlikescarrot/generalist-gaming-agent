@@ -1,20 +1,10 @@
 {
-  "at": "2026-12-08T16:31:40Z",
+  "at": "2026-12-08T16:36:57Z",
   "attempts": [
     {
       "attempt": 1,
-      "exit": 1,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n"
-    },
-    {
-      "attempt": 2,
-      "exit": 1,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n"
-    },
-    {
-      "attempt": 3,
-      "exit": 1,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel\nYour kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n"
+      "exit": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     }
   ],
   "metadata": {
@@ -29,7 +19,7 @@
     "enable_gpu": true,
     "enable_internet": false,
     "enable_tpu": false,
-    "id": "sonnguyen10/gga-agent-baseline",
+    "id": "sonnguyen10/gga-agent",
     "is_private": true,
     "kernel_sources": [
       "ozertuu/gga-sglang-cache-builder"
@@ -44,7 +34,7 @@
       "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
       "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
     ],
-    "title": "GGA agent (baseline v1: 0.429 reproduction, credited)"
+    "title": "Gga Agent"
   },
   "notebook": "submissions/baseline-v1/gga-agent-0-429.ipynb"
 }
