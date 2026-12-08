@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Push a notebook to Kaggle and submit it to the competition.
+"""Push a notebook to Kaggle and submit it to the competition (Actions-only).
 
-Designed to run inside GitHub Actions with only KAGGLE_API_TOKEN in the env.
-
-Usage:
   python scripts/gga_publish.py whoami
   python scripts/gga_publish.py push   <notebook_dir> [--title T] [--slug S]
-  python scripts/gga_publish.py wait   <ref> <version> [--max-min 150]
+  python scripts/gga_publish.py wait   <ref> <version> [--max-min N]
   python scripts/gga_publish.py submit <ref> <version> [--message M]
   python scripts/gga_publish.py status
 """
@@ -19,7 +16,6 @@ import shutil
 import subprocess
 import sys
 import time
-import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -45,12 +41,14 @@ def api(path, params=None, timeout=60):
         return r.read().decode("utf-8", "replace")
 
 
-def cli(args, timeout=1800, retries=5):
+def cli(args, timeout=1800, retries=5, quiet=False):
     last = ""
     for attempt in range(1, retries + 1):
         p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
         last = (p.stdout or "") + (p.stderr or "")
         if p.returncode == 0:
+            if not quiet:
+                log(last[-2500:])
             return 0, last
         if "429" in last or "rate limited" in last.lower():
             wait = 30 * attempt
@@ -61,7 +59,7 @@ def cli(args, timeout=1800, retries=5):
     return p.returncode, last
 
 
-def cached_owner() -> str | None:
+def cached_owner():
     env = os.environ.get("KAGGLE_OWNER", "").strip()
     if env:
         return env
@@ -76,54 +74,53 @@ def cached_owner() -> str | None:
 def whoami():
     found = {}
     try:
-        raw = api("/kernels/list", {"mine": "true", "page": 1, "page_size": 5})
-        found["kernels_mine_raw"] = raw[:800]
-        data = json.loads(raw)
+        data = json.loads(api("/kernels/list", {"mine": "true", "page": 1, "page_size": 5}))
         items = data if isinstance(data, list) else data.get("kernels") or []
-        if items:
-            found["ref_sample"] = items[0].get("ref")
-            found["username"] = (items[0].get("ref") or "").split("/")[0]
+        for it in items:
+            ref = it.get("ref") or ""
+            if "/" in ref and "[" not in ref:
+                found["username"] = ref.split("/")[0]
+                break
     except Exception as exc:
-        found["kernels_mine_error"] = f"{type(exc).__name__}: {exc}"
+        found["kernels_error"] = f"{type(exc).__name__}: {exc}"
     if not found.get("username"):
-        try:
-            raw = api("/competitions/list", {"page": 1, "page_size": 1})
-            found["competitions_raw_head"] = raw[:200]
-        except Exception as exc:
-            found["competitions_error"] = str(exc)
-    if not found.get("username"):
-        c, out = cli(["kaggle", "kernels", "list", "--mine", "--page-size", "2", "--csv"], timeout=180)
-        found["cli_mine_rc"] = c
-        found["cli_mine"] = out[-800:]
+        c, out = cli(["kaggle", "kernels", "list", "--mine", "--page-size", "5", "--csv"], timeout=240, quiet=True)
+        found["cli_rc"] = c
         m = re.search(r"^([A-Za-z0-9_.-]+)/[A-Za-z0-9_.-]+,", out, re.M)
         if m:
             found["username"] = m.group(1)
-    if not found.get("username"):
-        c, out = cli(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=180)
-        found["cli_submissions_rc"] = c
-        found["cli_submissions"] = out[-800:]
+        found["cli_tail"] = out[-600:]
     log(json.dumps(found, indent=2))
     (ROOT / "out").mkdir(exist_ok=True)
+    if found.get("username"):
+        (ROOT / ".gga-owner").write_text(found["username"] + "\n", encoding="utf-8")
     (ROOT / "out" / "whoami.json").write_text(json.dumps(found, indent=2), encoding="utf-8")
     return found.get("username")
 
 
+def slug_of(title):
+    s = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    return s[:60] or "gga-agent"
+
+
 def push(nb_dir: Path, title: str, slug: str, username: str | None):
-    nb_dir = ROOT / nb_dir if not nb_dir.is_absolute() else nb_dir
+    nb_dir = nb_dir if nb_dir.is_absolute() else ROOT / nb_dir
     ipynbs = sorted(nb_dir.glob("*.ipynb"))
     if not ipynbs:
         raise SystemExit(f"no .ipynb in {nb_dir}")
     nb = ipynbs[0]
-    meta_src = nb_dir / "kernel-metadata.json"
-    meta = json.loads(meta_src.read_text()) if meta_src.exists() else {}
+    src_meta = nb_dir / "kernel-metadata.json"
+    meta = json.loads(src_meta.read_text()) if src_meta.exists() else {}
+    if not slug:
+        slug = meta.get("id", "").split("/")[-1] or slug_of(title)
+    title = title or slug.replace("-", " ").title()
     ref = f"{username}/{slug}"
     meta.update({"id": ref, "title": title, "code_file": nb.name, "language": "python",
                  "kernel_type": "notebook", "is_private": True, "enable_gpu": True,
                  "enable_tpu": False, "enable_internet": False,
                  "competition_sources": [COMP]})
-    meta.setdefault("dataset_sources", [])
-    meta.setdefault("model_sources", [])
-    meta.setdefault("kernel_sources", [])
+    for k in ("dataset_sources", "model_sources", "kernel_sources"):
+        meta.setdefault(k, [])
     work = ROOT / "build" / f"push_{slug}"
     if work.exists():
         shutil.rmtree(work)
@@ -131,35 +128,43 @@ def push(nb_dir: Path, title: str, slug: str, username: str | None):
     shutil.copy2(nb, work / nb.name)
     (work / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     log("metadata:\n" + json.dumps(meta, indent=2))
-    c, out = cli(["kaggle", "kernels", "push", "-p", str(work)], timeout=3600)
-    log(out[-4000:])
+    c, out = cli(["kaggle", "kernels", "push", "-p", str(work)], timeout=5400)
+    if c != 0 and ("409" in out or "Conflict" in out):
+        log("409 conflict: retrying with title == slug")
+        meta["title"] = slug.replace("-", " ").title()
+        (work / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        c, out = cli(["kaggle", "kernels", "push", "-p", str(work)], timeout=5400)
     m = re.search(r"Kernel version (\d+) successfully pushed", out)
     version = int(m.group(1)) if m else None
-    result = {"ref": ref, "slug": slug, "title": title, "push_rc": c, "version": version,
-              "metadata": meta, "output_tail": out[-4000:], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    result = {"ref": ref, "slug": slug, "title": meta["title"], "push_rc": c, "version": version,
+              "metadata": meta, "output_tail": out[-4000:],
+              "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (ROOT / "out" / "publish").mkdir(parents=True, exist_ok=True)
     (ROOT / "out" / "publish" / f"push_{slug}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     return result
 
 
 def wait(ref, version, max_min):
-    deadline = time.time() + max_min * 60
+    deadline = time.time() + float(max_min) * 60
     state = "unknown"
     while time.time() < deadline:
-        c, out = cli(["kaggle", "kernels", "status", f"{ref}/{version}"], timeout=180)
+        c, out = cli(["kaggle", "kernels", "status", f"{ref}/{version}"], timeout=240, quiet=True)
         low = out.lower()
         state = next((s for s in ("complete", "error", "cancelled", "running", "queued") if s in low), "unknown")
-        log(f"status={state} :: {out.strip()[:200]}")
+        log(f"[{time.strftime('%H:%M:%S')}] status={state} :: {out.strip().splitlines()[-1][:160] if out.strip() else ''}")
         if state in ("complete", "error", "cancelled"):
             break
-        time.sleep(45)
+        time.sleep(60)
+    (ROOT / "out" / "publish").mkdir(parents=True, exist_ok=True)
+    (ROOT / "out" / "publish" / "wait.json").write_text(
+        json.dumps({"ref": ref, "version": version, "state": state,
+                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=2), encoding="utf-8")
     return state
 
 
 def submit(ref, version, message):
-    c, out = cli(["kaggle", "competitions", "submit", "-c", COMP, "-k", ref, "-v", str(version), "-m", message],
-                 timeout=900)
-    log(out[-3000:])
+    c, out = cli(["kaggle", "competitions", "submit", "-c", COMP, "-k", ref, "-v", str(version),
+                  "-m", message], timeout=1200)
     rec = {"ref": ref, "version": version, "rc": c, "out": out[-3000:],
            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (ROOT / "out" / "publish").mkdir(parents=True, exist_ok=True)
@@ -168,26 +173,29 @@ def submit(ref, version, message):
 
 
 def status():
-    c, out = cli(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=300)
-    log(out[-3000:])
-    scores = [float(x) for x in re.findall(r"(?<![\d.])(0\.\d{3,6})(?![\d])", out)]
-    rec = {"rc": c, "csv": out[-6000:], "scores": scores, "best": max(scores) if scores else None,
-           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    (ROOT / "out" / "publish").mkdir(parents=True, exist_ok=True)
-    (ROOT / "out" / "publish" / "status.json").write_text(json.dumps(rec, indent=2), encoding="utf-8")
+    c, out = cli(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=600, quiet=True)
+    log(out[-2000:])
+    rec = {"rc": c, "csv": out[-8000:], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     try:
-        raw = api("/competitions/leaderboard/view", {"competition": COMP})
-        (ROOT / "out" / "publish" / "leaderboard.json").write_text(raw[:200000], encoding="utf-8")
-    except Exception as exc:
-        log(f"leaderboard api failed: {exc}")
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        a = KaggleApi(); a.authenticate()
+        try:
+            rec["limits"] = str(a.competition_get_submission_limits(COMP))
+        except Exception as e:
+            rec["limits_err"] = str(e)
+        try:
+            rec["leaderboard_top"] = a.competition_leaderboard_view(COMP)[:5]
+        except Exception as e:
+            rec["lb_err"] = str(e)
+    except Exception as e:
+        rec["api_err"] = str(e)
+    (ROOT / "out" / "publish").mkdir(parents=True, exist_ok=True)
+    (ROOT / "out" / "publish" / "status.json").write_text(json.dumps(rec, indent=2, default=str), encoding="utf-8")
     return rec
 
 
 def opt(args, name, default=None):
-    if name in args:
-        i = args.index(name)
-        return args[i + 1]
-    return default
+    return args[args.index(name) + 1] if name in args else default
 
 
 def main():
@@ -201,9 +209,10 @@ def main():
         user = cached_owner() or whoami()
         if not user:
             raise SystemExit("could not resolve Kaggle username")
-        push(Path(args[0]), opt(args, "--title", "GGA agent"), opt(args, "--slug", "gga-agent"), user)
+        r = push(Path(args[0]), opt(args, "--title"), opt(args, "--slug"), user)
+        sys.exit(0 if r.get("version") else 5)
     elif cmd == "wait":
-        state = wait(args[0], args[1], float(opt(args, "--max-min", "150")))
+        state = wait(args[0], args[1], opt(args, "--max-min", "150"))
         log(f"final state: {state}")
         if state != "complete":
             sys.exit(9)
