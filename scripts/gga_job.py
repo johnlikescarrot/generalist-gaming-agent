@@ -131,7 +131,8 @@ def main() -> int:
         elif op in ("submit", "build"):
             lines.append("## cli\n" + ensure_cli())
             lines.append("## username\n" + save_username())
-            res = sh("python scripts/build_notebook.py", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
+            entry = job.get("entry")
+            res = sh(f"python scripts/build_notebook.py{' --entry ' + entry if entry else ''}", env={**os.environ, "KAGGLE_API_TOKEN": TOKEN}, cwd=str(ROOT))
             lines.append("## build\n" + res.stdout + res.stderr)
             if op == "submit" and res.returncode == 0:
                 extra = " ".join(job.get("submit_args") or [])

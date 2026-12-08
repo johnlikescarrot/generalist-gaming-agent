@@ -124,7 +124,12 @@ def main() -> int:
     NOTEBOOK_DIR.mkdir(parents=True, exist_ok=True)
     OUT_NB.write_text(json.dumps(nb, indent=1, ensure_ascii=False))
 
-    user = os.environ.get("GGA_USER") or (ROOT / ".gga/username.txt").read_text().strip()
+    user = os.environ.get("GGA_USER", "").strip()
+    if not user:
+        uf = ROOT / ".gga/username.txt"
+        user = uf.read_text().strip() if uf.exists() else ""
+    if not user:
+        raise SystemExit("no Kaggle username: run scripts/whoami.py first or set GGA_USER")
     out_meta = {
         "id": f"{user}/{SLUG}",
         "title": TITLE,

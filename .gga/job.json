@@ -1,1 +1,1 @@
-{"op": "collect", "id": "collect-010", "batch": [7, 11]}
+{"op": "submit", "id": "submit-001", "entry": "ozertuu__gga-agent-0-429", "submit_args": ["--push-only"]}
