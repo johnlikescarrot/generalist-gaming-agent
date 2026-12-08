@@ -1,7 +1,8 @@
 {
   "name": "v1_coach_memory_turn_cadence",
-  "slug": "gga-agent-v1-coach-memory-turn",
-  "title": "GGA Agent v1 | 64k Coach Journal + Faster Turn Cadence",
+  "slug": "gga-agent-v1-64k-replay-coach-faster-turns",
+  "slug_from_title": "gga-agent-v1-64k-replay-coach-faster-turns",
+  "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
   "base_ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
   "base_dir": "research/top10/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
   "base_meta": {
@@ -44,6 +45,6 @@
   ],
   "hypothesis": "The coach's cross-turn memory and the turn-mode settle cadence are the two highest-leverage levers on the ~0.4 plateau: a bigger trimmed journal keeps multi-minute plans alive, and a tighter settle window converts dead waiting into decisions.",
   "expected": ">= 0.415, targeting 0.44+",
-  "kernel_id": "sonnguyen10/gga-agent-v1-coach-memory-turn",
-  "notebook_bytes": 315756
+  "kernel_id": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
+  "notebook_bytes": 315748
 }

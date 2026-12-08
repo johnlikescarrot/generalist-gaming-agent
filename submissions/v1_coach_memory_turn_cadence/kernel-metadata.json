@@ -1,7 +1,7 @@
 {
-  "id": "sonnguyen10/gga-agent-v1-coach-memory-turn",
-  "title": "GGA Agent v1 | 64k Coach Journal + Faster Turn Cadence",
-  "code_file": "gga-agent-v1-coach-memory-turn.ipynb",
+  "id": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
+  "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
+  "code_file": "gga-agent-v1-64k-replay-coach-faster-turns.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,

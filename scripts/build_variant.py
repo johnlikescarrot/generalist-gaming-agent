@@ -30,6 +30,13 @@ def find_notebook(base_dir: str) -> Path:
     return nbs[0]
 
 
+def slugify(title: str) -> str:
+    """Kaggle derives the kernel ref slug from the title; they must agree or the
+    push fails with 'Your kernel title does not resolve to the specified id'."""
+    s = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    return s[:80]
+
+
 def cell_source(cell) -> str:
     s = cell.get("source", "")
     return s if isinstance(s, str) else "".join(s)
@@ -146,6 +153,11 @@ def main() -> int:
     provenance(nb, spec)
 
     slug = spec["slug"]
+    derived = slugify(spec["title"])
+    if slug != derived:
+        print(f"NOTE: slug {slug!r} does not match the title slug {derived!r}; "
+              f"using {derived!r} (Kaggle requires the id to resolve to the title)")
+        slug = derived
     nb_out = out_dir / f"{slug}.ipynb"
     nb_out.write_text(json.dumps(nb, ensure_ascii=False))
 
@@ -182,6 +194,7 @@ def main() -> int:
     sidecar = {
         "name": name,
         "slug": slug,
+        "slug_from_title": slugify(spec["title"]),
         "title": spec["title"],
         "base_ref": spec["base_ref"],
         "base_dir": spec["base_dir"],

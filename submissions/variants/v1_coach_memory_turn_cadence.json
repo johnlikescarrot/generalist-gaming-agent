@@ -1,7 +1,7 @@
 {
   "name": "v1_coach_memory_turn_cadence",
-  "slug": "gga-agent-v1-coach-memory-turn",
-  "title": "GGA Agent v1 | 64k Coach Journal + Faster Turn Cadence",
+  "slug": "gga-agent-v1-64k-replay-coach-faster-turns",
+  "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
   "base_ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
   "base_dir": "research/top10/02_kindasomethin__gga-0-415-thinking-coach-fast-actor-turn-mode",
   "username": "sonnguyen10",
