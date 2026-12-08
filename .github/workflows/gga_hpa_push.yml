@@ -1,0 +1,90 @@
+name: gga-hpa-push
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: variant
+        default: v0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+      KAGGLE_OWNER: sonnguyen10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/0091c3d9-generalist-gaming-agent
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet kaggle six python-dateutil
+      - name: auth
+        run: source scripts/kaggle_env.sh && kaggle competitions list --search gga --csv | head -3
+      - name: push
+        id: push
+        run: |
+          source scripts/kaggle_env.sh
+          set -o pipefail
+          python scripts/kaggle_hpa.py push --variant "$VARIANT" 2>&1 | tee -a "logs_$VARIANT.log"
+          V=$(python -c "import json;print(json.load(open('reports/${VARIANT}_push.json'))['version'])")
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+        env:
+          VARIANT: ${{ github.event.inputs.variant }}
+      - name: wait for the commit run
+        id: wait
+        env:
+          VARIANT: ${{ github.event.inputs.variant }}
+          WAIT_MINUTES: ${{ github.event.inputs.wait_minutes || '150' }}
+        run: |
+          source scripts/kaggle_env.sh
+          DEADLINE=$(( $(date +%s) + WAIT_MINUTES * 60 ))
+          STATE=timeout
+          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+            python scripts/kaggle_hpa.py status --variant "$VARIANT" 2>&1 | tee -a "logs_$VARIANT.log"
+            STATE=$(python -c "import json;print(json.load(open('reports/${VARIANT}_status.json'))['state'])")
+            echo "state=$STATE"
+            case "$STATE" in
+              complete|error) break ;;
+            esac
+            sleep 180
+          done
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+      - name: submit
+        if: ${{ (github.event.inputs.submit || 'true') == 'true' && steps.wait.outputs.state == 'complete' }}
+        env:
+          VARIANT: ${{ github.event.inputs.variant }}
+        run: |
+          source scripts/kaggle_env.sh
+          python scripts/kaggle_hpa.py submit --variant "$VARIANT" --version "${{ steps.push.outputs.version }}" \
+            --message "$VARIANT v${{ steps.push.outputs.version }} on $(date -u +%H:%M)" 2>&1 | tee -a "logs_submit_$VARIANT.log"
+      - name: wait for the score
+        if: ${{ (github.event.inputs.submit || 'true') == 'true' && steps.wait.outputs.state == 'complete' }}
+        env:
+          VARIANT: ${{ github.event.inputs.variant }}
+          SCORE_WAIT_MINUTES: ${{ github.event.inputs.score_wait_minutes || '15' }}
+        run: |
+          source scripts/kaggle_env.sh
+          DEADLINE=$(( $(date +%s) + SCORE_WAIT_MINUTES * 60 ))
+          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
+            python scripts/kaggle_hpa.py submissions 2>&1 | tee -a "logs_scores_$VARIANT.log"
+            sleep 300
+          done
+      - name: commit reports
+        if: always()
+        run: |
+          git config user.name "gga-agent-bot"
+          git config user.email "gga-agent-bot@users.noreply.github.com"
+          mkdir -p reports
+          mv -f logs_*.log reports/ 2>/dev/null || true
+          git add -A kernels reports patches 2>/dev/null || true
+          git commit -q -m "run: ${{ github.event.inputs.variant }} push/submit [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:arena/0091c3d9-generalist-gaming-agent || echo "push skipped"
