@@ -1,0 +1,6 @@
+KAGGLE_API_TOKEN: present len=37
+KAGGLE_USERNAME: absent
+KAGGLE_KEY: absent
+users/view/me failed: HTTP Error 404: Not Found
+kernels/list -> [{"id": 0, "ref": "ozertuu/gga-agent-0-429", "title": "GGA Agent 0.429+", "author": "Ertu\u011frul \u00d6zer", "slug": "", "lastRunTime": "2026-12-08T00:02:38.287Z", "language": "", "hasLanguage": false, "kernelType": "", "hasKernelType": false, "isPrivate": false, "hasIsPrivate": false, "enableGpu": false, "hasEnableGpu": false, "enableTpu": false, "hasEnableTpu": false, "enableInternet": false, "hasEnableInternet": false, "categoryIds": [], "datasetDataSources": [], "kernelDataSources": [], "competitionDataSources": [], "modelDataSources": [], "totalVotes": 177, "currentVersionNumber": 0, "hasCurrentVersionNumber": false, "dockerImage": "", "hasDockerImage": false, "machineShape": "", "hasMachineShape": false}, {"id": 0, "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
+--- token length: 37
