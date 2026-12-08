@@ -1,0 +1,25 @@
+{
+  "pushed_utc": "2026-12-08T15:18:42Z",
+  "owner": "sonnguyen10",
+  "slug": "gga-arena-submission",
+  "title": "GGA Arena Submission",
+  "status": 200,
+  "response": {
+    "versionNumberNullable": 1,
+    "ref": "/code/sonnguyen10/gga-arena-submission",
+    "url": "https://www.kaggle.com/code/sonnguyen10/gga-arena-submission",
+    "versionNumber": 1,
+    "hasVersionNumber": true,
+    "error": "",
+    "hasError": false,
+    "invalidTags": [],
+    "invalidDatasetSources": [],
+    "invalidCompetitionSources": [],
+    "invalidKernelSources": [],
+    "invalidModelSources": [],
+    "kernelId": 150535363
+  },
+  "nb_bytes": 304374,
+  "version": 1,
+  "ref": "/code/sonnguyen10/gga-arena-submission"
+}

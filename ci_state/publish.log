@@ -1,0 +1,16 @@
+push -> 200
+{
+  "versionNumberNullable": 1,
+  "ref": "/code/sonnguyen10/gga-arena-submission",
+  "url": "https://www.kaggle.com/code/sonnguyen10/gga-arena-submission",
+  "versionNumber": 1,
+  "hasVersionNumber": true,
+  "error": "",
+  "hasError": false,
+  "invalidTags": [],
+  "invalidDatasetSources": [],
+  "invalidCompetitionSources": [],
+  "invalidKernelSources": [],
+  "invalidModelSources": [],
+  "kernelId": 150535363
+}
