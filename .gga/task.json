@@ -1,10 +1,9 @@
 {
   "commands": [
-    "echo '=== submissions before ==='",
-    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -8",
-    "echo '=== submit verified public baseline kernel (v21) as a score probe ==='",
-    "sleep 3; kaggle competitions submit -c generalist-gaming-agent -k ozertuu/gga-agent-0-429 -v 21 -f submission.parquet -m 'baseline probe: public ozertuu v21 (0.429 kernel), verifying submission channel' 2>&1 | tail -5",
-    "sleep 5; echo '=== submissions after ==='",
-    "kaggle competitions submissions -c generalist-gaming-agent --csv 2>&1 | head -8"
+    "mkdir -p research/kaggle",
+    "kaggle kernels status sonnguyen10/gga-apex 2>&1 | tee research/kaggle/apex_status.txt",
+    "sleep 3; kaggle kernels logs sonnguyen10/gga-apex 2>&1 | tail -80 | tee research/kaggle/apex_logs.txt",
+    "sleep 3; kaggle kernels output sonnguyen10/gga-apex -p collection/apex_out 2>&1 | tail -5",
+    "ls -la collection/apex_out 2>/dev/null | head -10"
   ]
 }
