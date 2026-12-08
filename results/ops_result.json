@@ -1,62 +1,27 @@
 {
  "job": {
-  "action": "status",
-  "n": 3
+  "action": "cancel",
+  "refs": [
+   "sonnguyen10/gga-arena-submission",
+   "sonnguyen10/gga-arena-ci-selftest",
+   "sonnguyen10/gga-v1-baseline-0429"
+  ],
+  "n": 4
  },
- "at": "2026-12-08T15:30:40Z",
- "user": "sonnguyen10",
- "kernels_raw": "ref                                title                  author      lastRunTime                 totalVotes  \n---------------------------------  ---------------------  ----------  --------------------------  ----------  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \n                                   [Private Notebook]                 2010-04-01 00:00:00                  0  \nsonnguyen10/gga-arena-submission   GGA Arena Submission   S\u01a1n Nguy\u1ec5n  2026-12-08 15:18:41.677000           0  \nsonnguyen10/gga-arena-ci-selftest  GGA Arena CI selftest  S\u01a1n Nguy\u1ec5n  2026-12-08 15:17:36.413000           0  \nsonnguyen10/gga-v1-baseline-0429   GGA v1 baseline 0429   S\u01a1n Nguy\u1ec5n  2026-12-08 15:13:37.140000           0  \n",
- "kernels": [
-  {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
+ "at": "2026-12-08T15:32:38Z",
+ "cancel": {
+  "sonnguyen10/gga-arena-submission": {
+   "rc": 0,
+   "status": "sonnguyen10/gga-arena-submission has status \"KernelWorkerStatus.QUEUED\"\n"
   },
-  {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
+  "sonnguyen10/gga-arena-ci-selftest": {
+   "rc": 0,
+   "status": "sonnguyen10/gga-arena-ci-selftest has status \"KernelWorkerStatus.ERROR\"\n"
   },
-  {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
-  },
-  {
-   "ref": "[Private Notebook]",
-   "title": "2010-04-01 00:00:00",
-   "author": "0"
-  },
-  {
-   "ref": "sonnguyen10/gga-arena-submission",
-   "title": "GGA Arena Submission",
-   "author": "S\u01a1n Nguy\u1ec5n",
-   "lastRunTime": "2026-12-08 15:18:41.677000",
-   "totalVotes": "0"
-  },
-  {
-   "ref": "sonnguyen10/gga-arena-ci-selftest",
-   "title": "GGA Arena CI selftest",
-   "author": "S\u01a1n Nguy\u1ec5n",
-   "lastRunTime": "2026-12-08 15:17:36.413000",
-   "totalVotes": "0"
-  },
-  {
-   "ref": "sonnguyen10/gga-v1-baseline-0429",
-   "title": "GGA v1 baseline 0429",
-   "author": "S\u01a1n Nguy\u1ec5n",
-   "lastRunTime": "2026-12-08 15:13:37.140000",
-   "totalVotes": "0"
+  "sonnguyen10/gga-v1-baseline-0429": {
+   "rc": 0,
+   "status": "sonnguyen10/gga-v1-baseline-0429 has status \"KernelWorkerStatus.QUEUED\"\n"
   }
- ],
- "submissions_raw": "No submissions found\n",
- "submissions_api": [],
- "competition": {
-  "userHasEntered": true,
-  "userRank": 0,
-  "teamCount": 2063,
-  "deadline": "2027-03-01T23:59:00Z",
-  "maxTeamSize": 5
  },
  "rc": 0
 }
