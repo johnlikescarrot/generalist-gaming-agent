@@ -7,7 +7,9 @@ mkdir -p jobs/results
 printf '{"id":"%s","mode":"%s","args":"%s","script":"%s","run_id":"%s","status":"%s"}\n' \
   "${REQ_ID:-}" "${MODE:-}" "${ARGS:-}" "${SCRIPT:-}" "${GITHUB_RUN_ID:-}" "${JOB_FAILED:-ok}" \
   > "jobs/results/${REQ_ID:-unknown}.json"
-git add -f out entries research reports top10 submissions artifacts 2>/dev/null || true
+for p in out entries research reports top10 submissions artifacts notebooks; do
+  [ -e "$p" ] && git add -fA "$p" 2>/dev/null
+done
 git add -A jobs 2>/dev/null || true
 if [ -n "${REQ_FILE:-}" ] && [ -f "${REQ_FILE:-}" ]; then git rm -q -f "$REQ_FILE" || true; fi
 if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
