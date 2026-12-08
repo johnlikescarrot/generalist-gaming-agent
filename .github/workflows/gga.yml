@@ -45,12 +45,15 @@ jobs:
           TASK="${{ github.event.inputs.task }}"
           if [ -z "$TASK" ]; then TASK=$(cat .ci/task 2>/dev/null | awk '{print $1}'); fi
           if [ -z "$TASK" ]; then TASK="doctor"; fi
-          echo "TASK=$TASK" | tee artifacts/run.log
-          python3 ops/kg.py "$TASK" >> artifacts/run.log 2>&1
-          echo "EXIT=$?" | tee -a artifacts/run.log
+          echo "TASK=$TASK" > artifacts/run.log
+          set +e
+          python3 -u ops/kg.py "$TASK" >> artifacts/run.log 2>&1
+          echo "EXIT=$?" >> artifacts/run.log
+          tail -c 20000 artifacts/run.log
           exit 0
 
       - name: commit artifacts
+        if: always()
         run: |
           git config user.name "gga-bot"
           git config user.email "gga-bot@users.noreply.github.com"
