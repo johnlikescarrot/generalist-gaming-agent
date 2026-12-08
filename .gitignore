@@ -1,26 +1,31 @@
-# Local credentials and virtual environments
+# Local credentials, environments, and caches
 .arena/
 .venv/
+.cache/
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
 
-# Downloaded competition material and generated notebooks must not be committed.
+# Downloaded competition material and generated research stays out of Git.
 artifacts/
 analysis/generated/
 top10/
 collection/
 entries/
+research/top10/
+research/analysis/
 build/
+out/
+tmp/
 *.log
 download.log
 probe.json
 ERROR.txt
-
-# Existing repository conventions
-out/
-tmp/
 entries/**/output/*.mp4
-.ipynb_checkpoints/
+
+# Generated evaluation output
+runs/
+*.parquet
 
 # OS/editor noise
 .DS_Store

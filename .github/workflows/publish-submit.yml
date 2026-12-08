@@ -32,10 +32,6 @@ on:
         description: 'Minutes to wait for the Kaggle version to finish'
         required: false
         default: '150'
-      kaggle_token:
-        description: 'Kaggle API token (only if no repo secret is configured)'
-        required: false
-        default: ''
 
 permissions:
   contents: write
@@ -48,6 +44,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      KERNEL_TITLE: ${{ inputs.kernel_title }}
+      NOTEBOOK_PATH: ${{ inputs.notebook }}
+      SUBMIT_MESSAGE: ${{ inputs.message }}
+      MAX_WAIT_MINUTES: ${{ inputs.max_wait_minutes }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,19 +59,17 @@ jobs:
           python-version: '3.12'
 
       - name: Install Kaggle CLI
-        run: python -m pip install --upgrade 'kaggle==2.2.5'
+        run: python -m pip install --upgrade 'kaggle==2.2.5' six python-dateutil requests tqdm psutil
 
       - name: Resolve credential and kernel ref
         id: cfg
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          INPUT_TOKEN: ${{ inputs.kaggle_token }}
           REF_INPUT: ${{ inputs.kernel_ref }}
           REF_VAR: ${{ vars.KAGGLE_KERNEL_REF }}
         run: |
           set -euo pipefail
           TOKEN="${SECRET_TOKEN:-}"
-          if [ -z "$TOKEN" ]; then TOKEN="${INPUT_TOKEN:-}"; fi
           if [ -z "$TOKEN" ]; then
             echo "No Kaggle credential configured." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
@@ -80,10 +79,6 @@ jobs:
           REF="${REF_INPUT:-${REF_VAR:-}}"
           if [ -z "$REF" ]; then echo "No kernel ref configured." ; exit 1; fi
           echo "KERNEL_REF=$REF" >> "$GITHUB_ENV"
-          echo "KERNEL_TITLE=${{ inputs.kernel_title }}" >> "$GITHUB_ENV"
-          echo "NOTEBOOK_PATH=${{ inputs.notebook }}" >> "$GITHUB_ENV"
-          echo "SUBMIT_MESSAGE=${{ inputs.message }}" >> "$GITHUB_ENV"
-          echo "MAX_WAIT_MINUTES=${{ inputs.max_wait_minutes }}" >> "$GITHUB_ENV"
 
       - name: Push notebook
         if: inputs.mode == 'push' || inputs.mode == 'push-and-submit'
@@ -91,8 +86,7 @@ jobs:
 
       - name: Submit newest version
         if: |
-          (inputs.mode == 'submit' || inputs.mode == 'push-and-submit') &&
-          (success() || failure())
+          inputs.mode == 'submit' || inputs.mode == 'push-and-submit'
         run: python scripts/kaggle_publish.py submit
 
       - name: Refresh submission status
