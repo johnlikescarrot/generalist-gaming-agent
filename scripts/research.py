@@ -422,6 +422,11 @@ def main(argv: list[str]) -> int:
         return cmd_whoami()
     if cmd == "submit":
         return cmd_submit(args[0] if args else "")
+    if cmd == "gpupush":
+        import subprocess
+        d = args[0] if args else "submissions/a65-cognita"
+        return subprocess.run([sys.executable, str(ROOT / "scripts" / "gpu_slots.py"), d],
+                              cwd=ROOT).returncode
     if cmd == "running":
         import subprocess
         return subprocess.run([sys.executable, str(ROOT / "scripts" / "running_kernels.py")],
