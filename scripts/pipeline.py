@@ -18,8 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gga_publish as pub  # noqa: E402
 
 CANDIDATES = [
-    # (directory, slug, title) — order = submission priority
-    ("submissions/baseline-v1", "gga-base-0429", "GGA base 0429 stack"),
+    # (directory, slug, title) — order = submission priority (best expected score first)
+    ("submissions/v4", "gga-v4-fixes-plus", "GGA v4 fixes plus"),
     ("submissions/v3", "gga-v3-adaptive", "GGA v3 adaptive turn mode"),
 ]
 
