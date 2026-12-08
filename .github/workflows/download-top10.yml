@@ -34,14 +34,14 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install Kaggle CLI
-        run: pip install -q 'kaggle==1.7.4.5' six requests
+        run: pip install -q 'kaggle==2.2.5' six requests
       - name: Download top entries
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
           set -o pipefail
           EXTRA=""
           if [ "${{ inputs.skip_competition_data }}" = "true" ]; then EXTRA="--skip-competition-data"; fi
-          { kaggle --version; python3 -c "import six, kaggle; print('kaggle import ok')"; curl -s -m 30 -H "Authorization: Bearer $KAGGLE_API_TOKEN" "https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sort_by=scoreDescending&page=1&page_size=2" -o probe.json || true; head -c 600 probe.json 2>/dev/null; echo; } 2>&1 | tee -a download.log
+          { kaggle --version; curl -s -m 30 -H "Authorization: Bearer $KAGGLE_API_TOKEN" "https://www.kaggle.com/api/v1/kernels/list?competition=generalist-gaming-agent&sort_by=scoreDescending&page=1&page_size=2" -o probe.json || true; head -c 600 probe.json 2>/dev/null; echo; } 2>&1 | tee -a download.log || true
           python3 scripts/download_top10.py --top-n "${{ inputs.top_n }}" --out top10 $EXTRA 2>&1 | tee -a download.log
       - name: Summary
         if: always()
