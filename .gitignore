@@ -5,7 +5,9 @@ __pycache__/
 *.pyc
 
 # Kaggle downloads are preserved as GitHub Actions artifacts, not committed.
+top10/
 research/top10/
+collection/
 
 # Keep generated local evaluation output out of Git.
 runs/
