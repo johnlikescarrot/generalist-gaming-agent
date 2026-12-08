@@ -26,13 +26,31 @@ jobs:
           python ops/probe_mine.py > reports/gga-09-kernels.log 2>&1
           echo "exit=$?" >> reports/gga-09-kernels.log
           cat reports/gga-09-kernels.log
-      - name: CLI push + submit
-        env:
-          MODE: ${{ inputs.mode || 'list' }}
-          KERNEL: ${{ inputs.kernel || 'sonnguyen10/generalist-agent-solution' }}
+      - name: Read trigger config
+        id: cfg
         run: |
           set +e
-          python ops/cli_push_submit.py "$MODE" "$KERNEL" > reports/gga-09-cli.log 2>&1
+          python - <<'PY2' >> "$GITHUB_ENV"
+          import json, os
+          cfg = {}
+          try:
+              cfg = json.load(open("triggers/clisubmit.json"))
+          except Exception:
+              pass
+          print("MODE=" + str(cfg.get("mode") or os.environ.get("IN_MODE") or "list"))
+          print("KERNEL=" + str(cfg.get("kernel") or os.environ.get("IN_KERNEL") or "sonnguyen10/generalist-agent-solution"))
+          print("TITLE=" + str(cfg.get("title") or ""))
+          print("VERSION=" + str(cfg.get("version") or ""))
+          print("MESSAGE=" + str(cfg.get("message") or "gga agent hpa"))
+          PY2
+          echo "mode=$MODE kernel=$KERNEL title=$TITLE version=$VERSION"
+      - name: CLI push + submit
+        env:
+          IN_MODE: ${{ inputs.mode || 'list' }}
+          IN_KERNEL: ${{ inputs.kernel || 'sonnguyen10/generalist-agent-solution' }}
+        run: |
+          set +e
+          python ops/cli_push_submit.py "$MODE" "$KERNEL" "$TITLE" > reports/gga-09-cli.log 2>&1
           echo "exit=$?" >> reports/gga-09-cli.log
           tail -c 10000 reports/gga-09-cli.log
       - name: Commit

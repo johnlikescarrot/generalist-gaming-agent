@@ -43,9 +43,14 @@ def main() -> int:
         res["push_out"] = out[-3000:]
         res["push_ok"] = ("Kernel version" in out) or ("successfully" in out.lower())
     if mode in ("submit", "push-submit"):
-        rc, out = run(["kaggle", "competitions", "submit", "-c", K.COMPETITION,
-                       "-k", ref, "-v", str(res.get("version", -1)), "-m",
-                       "gga agent hpa"])
+        ver = os.environ.get("VERSION") or ""
+        cmd = ["kaggle", "competitions", "submit", "-c", K.COMPETITION, "-k", ref,
+               "-m", os.environ.get("MESSAGE") or "gga agent hpa"]
+        if ver:
+            cmd += ["-v", ver]
+        else:
+            cmd += ["-f"]          # CLI downloads/creates a fresh version
+        rc, out = run(cmd)
         res["submit_rc"] = rc
         res["submit_out"] = out[-3000:]
     rc, out = run(["kaggle", "competitions", "submissions", "-c", K.COMPETITION])
