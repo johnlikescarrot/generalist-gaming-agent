@@ -1,0 +1,174 @@
+[16:10:43] mode=push args='--dir notebooks/gga-v1 --wait 60 --submit --message gga-v1'
+[16:10:43] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:10:45] push attempt 1/30 did not start a session; retrying
+[16:14:45] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:14:46] push attempt 2/30 did not start a session; retrying
+[16:18:46] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:18:48] push attempt 3/30 did not start a session; retrying
+[16:22:48] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:22:49] push attempt 4/30 did not start a session; retrying
+[16:26:49] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:26:51] push attempt 5/30 did not start a session; retrying
+[16:30:51] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:30:52] push attempt 6/30 did not start a session; retrying
+[16:34:52] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:34:54] push attempt 7/30 did not start a session; retrying
+[16:38:54] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:38:55] push attempt 8/30 did not start a session; retrying
+[16:42:55] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:42:56] push attempt 9/30 did not start a session; retrying
+[16:46:56] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:46:58] push attempt 10/30 did not start a session; retrying
+[16:50:58] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:50:59] push attempt 11/30 did not start a session; retrying
+[16:54:59] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:55:01] push attempt 12/30 did not start a session; retrying
+[16:59:01] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[16:59:02] push attempt 13/30 did not start a session; retrying
+[17:03:02] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:03:03] push attempt 14/30 did not start a session; retrying
+[17:07:03] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:07:05] push attempt 15/30 did not start a session; retrying
+[17:11:05] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:11:06] push attempt 16/30 did not start a session; retrying
+[17:15:06] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:15:08] push attempt 17/30 did not start a session; retrying
+[17:19:08] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:19:09] push attempt 18/30 did not start a session; retrying
+[17:23:09] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:23:10] push attempt 19/30 did not start a session; retrying
+[17:27:10] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:27:12] push attempt 20/30 did not start a session; retrying
+[17:31:12] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:31:13] push attempt 21/30 did not start a session; retrying
+[17:35:13] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:35:15] push attempt 22/30 did not start a session; retrying
+[17:39:15] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:39:16] push attempt 23/30 did not start a session; retrying
+[17:43:16] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:43:18] push attempt 24/30 did not start a session; retrying
+[17:47:18] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:47:19] push attempt 25/30 did not start a session; retrying
+[17:51:19] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:51:20] push attempt 26/30 did not start a session; retrying
+[17:55:20] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:55:22] push attempt 27/30 did not start a session; retrying
+[17:59:22] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[17:59:23] push attempt 28/30 did not start a session; retrying
+[18:03:23] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[18:03:25] push attempt 29/30 did not start a session; retrying
+[18:07:25] + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebooks/gga-v1
+Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
+[18:07:26] push attempt 30/30 did not start a session; retrying
+[18:11:26] + kaggle kernels status sonnguyen10/gga-v1
+404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+
+[18:11:27] status: ot Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[18:11:27] + kaggle kernels logs sonnguyen10/gga-v1
+404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+
+[18:11:27] version probe failed: name 'kaggle_api_get' is not defined
+[18:11:42] version probe failed: name 'kaggle_api_get' is not defined
+[18:12:12] version probe failed: name 'kaggle_api_get' is not defined
+[18:12:57] wrote out/push_result.json
