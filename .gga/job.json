@@ -1,1 +1,1 @@
-{"op":"send","id":"send-001"}
+{"op": "collect", "id": "collect-005", "batch": [2, 7]}

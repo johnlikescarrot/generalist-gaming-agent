@@ -29,7 +29,7 @@ ROOT = Path(os.environ.get("GGA_ROOT", ".")).resolve()
 OUT = ROOT / "research"
 TEXT_EXT = {".py", ".ipynb", ".md", ".txt", ".log", ".json", ".csv", ".yaml", ".yml", ".cfg", ".toml", ".sh", ".html"}
 MAX_TEXT_BYTES = 4_000_000
-RATE_LIMIT_SLEEPS = [30, 60, 120, 240, 300, 300]
+RATE_LIMIT_SLEEPS = [20, 45, 90, 180, 300]
 BATCH_START = int(os.environ.get("GGA_BATCH_START", "0"))
 BATCH_END = int(os.environ.get("GGA_BATCH_END", "100"))
 DEFAULT_TOP_N = int(os.environ.get("GGA_TOP_N", "16"))
@@ -129,7 +129,7 @@ def main() -> int:
         entry = status.get(ref, {})
         entry.update({"rank": rank, "score": score, "ref": ref})
 
-        has_source = any(dest.glob("*.ipynb")) or any(dest.glob("*.py")) or (dest / "PRUNED.txt").exists()
+        has_source = any(dest.glob("*.ipynb")) or any(dest.glob("*.py"))
         if not has_source:
             rc, blob = run(["kaggle", "kernels", "pull", "-m", "-p", str(dest), ref],
                            f"pull_{owner}_{slug}", retries=3)
