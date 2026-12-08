@@ -1,0 +1,13 @@
+{
+  "rc": 0,
+  "csv": "ref,fileName,date,description,status,publicScore,privateScore\n59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.PENDING,,\n59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.PENDING,,\n",
+  "at": "2026-12-08T20:44:30Z",
+  "limits": "{\"numToday\": 2, \"numTotal\": 2, \"numAllowedNow\": 3, \"limitedByTotal\": false}",
+  "leaderboard_top": [
+    "{\"teamId\": 17457080, \"teamName\": \"Daniel Franzen\", \"submissionDate\": \"2026-12-05T22:39:58.036Z\", \"score\": \"0.588\"}",
+    "{\"teamId\": 17451568, \"teamName\": \"Majkel\", \"submissionDate\": \"2026-12-06T08:44:10.776Z\", \"score\": \"0.505\"}",
+    "{\"teamId\": 17459481, \"teamName\": \"Elias T.-H. Shieh\", \"submissionDate\": \"2026-12-03T03:03:38.930Z\", \"score\": \"0.494\"}",
+    "{\"teamId\": 17471660, \"teamName\": \"Android\", \"submissionDate\": \"2026-12-06T12:20:58.330Z\", \"score\": \"0.490\"}",
+    "{\"teamId\": 17431467, \"teamName\": \"Keith Tyser\", \"submissionDate\": \"2026-12-07T16:46:26.993Z\", \"score\": \"0.477\"}"
+  ]
+}
