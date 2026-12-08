@@ -1,0 +1,7 @@
+name: echo5
+on: workflow_dispatch
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
