@@ -1,7 +1,7 @@
 {
   "id": "johnlikescarrot/gga-generalist-v1",
-  "title": "GGA Generalist v1 (scripted sample solvers + fast VLM actor/coach)",
-  "code_file": "gga_generalist_v1.py",
+  "title": "GGA generalist v1",
+  "code_file": "gga-generalist-v1.py",
   "language": "python",
   "kernel_type": "script",
   "is_private": true,
@@ -10,6 +10,8 @@
   "enable_internet": false,
   "dataset_sources": [],
   "kernel_sources": [],
-  "competition_sources": ["generalist-gaming-agent"],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
   "model_sources": []
 }
