@@ -72,6 +72,10 @@ jobs:
             python scripts/download_entries.py
           fi
 
+      - name: Analyse entries
+        if: always()
+        run: python scripts/analyze_entries.py || true
+
       - name: Upload artifacts (full download)
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,7 +94,7 @@ jobs:
           git config user.name "gga-bot"
           git config user.email "gga-bot@users.noreply.github.com"
           # keep the repo light: commit manifests + ranking + bundle text only
-          git add -f research/top_entries.json research/all_entries.json research/ranking.md \
+          git add -f research/top_entries.json research/all_entries.json research/ranking.md research/ANALYSIS.md research/knobs.json research/deltas.json \
                      research/my_submissions.json 2>/dev/null || true
           find research/entries -name 'MANIFEST.json' -print0 2>/dev/null | xargs -0 -r git add -f
           find research/entries -name 'BUNDLE.md' -size -2M -print0 2>/dev/null | xargs -0 -r git add -f
