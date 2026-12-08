@@ -6,7 +6,7 @@ data (harness/protocol + inventory). Writes top10/INDEX.md + index.json.
 
 Auth: env KAGGLE_API_TOKEN (KGAT_...) as Bearer, or KAGGLE_USERNAME/KAGGLE_KEY.
 """
-import argparse, csv, io, json, os, re, subprocess, sys, time, urllib.request, urllib.error, zipfile
+import argparse, csv, io, json, os, random, re, subprocess, sys, time, urllib.request, urllib.error, zipfile
 from pathlib import Path
 
 COMPETITION = "generalist-gaming-agent"
@@ -19,7 +19,7 @@ MAX_FILE_MB = 25
 TEXT_EXTS = {".py", ".md", ".txt", ".json", ".yaml", ".yml", ".toml", ".html", ".htm", ".js", ".css", ".csv", ".parquet"}
 
 
-def api_get(path, params=None, timeout=60):
+def api_get(path, params=None, timeout=60, retries=8):
     url = API + path
     if params:
         from urllib.parse import urlencode
@@ -30,8 +30,26 @@ def api_get(path, params=None, timeout=60):
     elif USER and KEY:
         import base64
         req.add_header("Authorization", "Basic " + base64.b64encode(f"{USER}:{KEY}".encode()).decode())
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    last = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 429 and attempt < retries - 1:
+                wait = min(300, 20 * (2 ** attempt)) + random.uniform(0, 10)
+                try:
+                    ra = e.headers.get("Retry-After") if e.headers else None
+                    if ra:
+                        wait = max(wait, float(ra))
+                except Exception:
+                    pass
+                print(f"429 on {path} (attempt {attempt + 1}/{retries}); sleeping {wait:.0f}s", flush=True)
+                time.sleep(wait)
+                continue
+            raise
+    raise last
 
 
 def api_json(path, params=None):
@@ -220,12 +238,8 @@ def main():
             snapshot_scores = {e["ref"]: e.get("score") for e in json.loads(snap.read_text())}
         except Exception:
             pass
-    # Auth self-test (prints status only, never the token)
-    try:
-        me = api_json("/users/account")
-        print(f"auth probe OK: {str(me)[:160]}")
-    except Exception as e:
-        print(f"auth probe note (non-fatal): {type(e).__name__}: {str(e)[:300]}")
+    # NOTE: no separate auth probe — every API call counts against the rate
+    # limit (HTTP 429), so kernels/list below doubles as the auth test.
     try:
         items = list_kernels()
     except Exception as e:
@@ -268,6 +282,8 @@ def main():
         entry["output"] = pull_output(ref, dest)
         index.append(entry)
         (root / "index.json").write_text(json.dumps(index, indent=2, default=str)[:4_000_000])
+        if rank < len(refs):
+            time.sleep(5)  # pace API usage to avoid 429s
 
     comp = {} if args.skip_competition_data else extract_competition_text(root)
 
