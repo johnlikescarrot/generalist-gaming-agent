@@ -1,16 +1,17 @@
-2026-12-08T19:08:22Z cycle start: 2 submissions, 0 pending, 0 scored
-2026-12-08T19:08:22Z   59556479 None      public=None s10 v2: opener/restart guard + proven 0.429 stack
-2026-12-08T19:08:22Z   59555397 None      public=None probe: can we submit a public kernel
-2026-12-08T19:08:24Z push attempt 1: Kernel push error: Maximum batch GPU session count of 2 reached.
-2026-12-08T19:08:24Z   gpu cap reached; sleeping 240s
-2026-12-08T19:12:26Z push attempt 2: Kernel push error: Maximum batch GPU session count of 2 reached.
-2026-12-08T19:12:26Z   gpu cap reached; sleeping 240s
-2026-12-08T19:16:27Z push attempt 3: Kernel push error: Maximum batch GPU session count of 2 reached.
-2026-12-08T19:16:27Z   gpu cap reached; sleeping 240s
-2026-12-08T19:20:29Z push attempt 4: Kernel push error: Maximum batch GPU session count of 2 reached.
-2026-12-08T19:20:29Z   gpu cap reached; sleeping 240s
-2026-12-08T19:24:30Z push attempt 5: Kernel push error: Maximum batch GPU session count of 2 reached.
-2026-12-08T19:24:30Z   gpu cap reached; sleeping 240s
-2026-12-08T19:28:32Z push attempt 6: Kernel push error: Maximum batch GPU session count of 2 reached.
-2026-12-08T19:28:32Z push failed: gpu_cap
+2026-12-08T19:32:07Z cycle start: 2 submissions, 0 pending, 0 scored
+2026-12-08T19:32:07Z   59556479 None      public=None s10 v2: opener/restart guard + proven 0.429 stack
+2026-12-08T19:32:07Z   59555397 None      public=None probe: can we submit a public kernel
+2026-12-08T19:32:09Z push attempt 1: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T19:32:09Z   gpu cap reached; sleeping 240s
+2026-12-08T19:36:11Z push attempt 2: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T19:36:11Z   gpu cap reached; sleeping 240s
+2026-12-08T19:40:13Z push attempt 3: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T19:40:13Z   gpu cap reached; sleeping 240s
+2026-12-08T19:44:14Z push attempt 4: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T19:44:14Z   gpu cap reached; sleeping 240s
+2026-12-08T19:48:16Z push attempt 5: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T19:48:16Z   gpu cap reached; sleeping 240s
+2026-12-08T19:52:18Z push attempt 6: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-12-08T19:52:18Z push failed: gpu_cap
 exit=0
+no token to dispatch with
