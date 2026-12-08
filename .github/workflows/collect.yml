@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install kaggle==2.2.5
+      - run: python -m pip install --disable-pip-version-check 'kaggle==1.7.4.5' six requests
       - name: Collect sources, outputs, and logs
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}

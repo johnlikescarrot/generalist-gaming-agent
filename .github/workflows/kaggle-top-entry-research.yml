@@ -1,0 +1,42 @@
+name: Kaggle top-entry research
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-top-entry-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  download-and-inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check 'kaggle==1.7.4.5' six requests
+
+      - name: Download and statically inspect top 10 entries
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python scripts/research_kaggle_entries.py
+
+      - name: Upload research bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-top-entries-${{ github.run_id }}
+          path: research/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 6

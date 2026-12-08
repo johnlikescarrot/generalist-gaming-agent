@@ -1,58 +1,31 @@
 # Generalist Gaming Agent
 
-Work toward a >0.588 public score on Kaggle competition
-[Generalist Gaming Agent (165501)](https://www.kaggle.com/competitions/generalist-gaming-agent).
+Research and agents for Kaggle's [Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent). The target in this project is a public score above 0.588; no such score is currently established here.
 
-Current public leaderboard #1 is 0.588 (private notebook); best *public* notebook
-is 0.429 (`ozertuu/gga-agent-0-429`). Top public entries share one lineage:
-Qwen3.8-Flash-Next (W4A16 AutoRound + MTP drafter, dfranzen `pennyroyal-v253`
-cache dataset) served via SGLang, with a stateful background "thinking coach",
-a fast 1-image actor, program-commit windows, game-area crop, turn-mode
-guards, and a Python closed-loop controller (`ctl`) that acts every 0.2 s
-between model replies. See `docs/initial-research.md` and
-`research/notebooks.json` for the recorded top-10 snapshot (2026-12-08).
+## Research and collection
 
-## Pipeline (GitHub Actions — the Arena sandbox cannot reach kaggle.com)
+`docs/initial-research.md` and `research/notebooks.json` record a public-page snapshot of the top notebook entries. `.github/workflows/download-top10.yml` and `scripts/download_top10.py` retrieve score-sorted notebook sources, their metadata, declared dataset/competition inputs, published outputs and available logs. The competition input archive and a text-only inspection extract are retained. Dataset and competition downloads are best-effort; model payloads are recorded as metadata references rather than mirrored. Large or permission-restricted files may not fit in GitHub Actions artifacts. Downloads and third-party notebook code are treated as untrusted; they are not executed during collection.
 
-1. **Download top-10** — `.github/workflows/download-top10.yml`
-   (`scripts/download_top10.py`): lists kernels sorted by score descending,
-   pulls each notebook + metadata, best-effort outputs/logs and declared
-   dataset/competition sources, plus the competition archive. Model references
-   are recorded in metadata but large model payloads are not mirrored. Kaggle
-   permissions and Actions artifact limits can prevent individual files from
-   being retained. Results are uploaded as the `top10-bundle` artifact;
-   `top10/INDEX.md` summarizes scores, sources and key constants per entry. The older
-   `.github/workflows/collect.yml` + `scripts/collect.py` collects the recorded
-   snapshot in `research/notebooks.json`.
-2. **Analyze** — compare constants/prompts/controllers across the top 10
-   (see `ANALYSIS.md`), then synthesize verified ideas into a notebook under
-   `submissions/vN/`. No notebook is considered validated just because its
-   source or metadata was downloaded.
-3. **Push + submit** — `.github/workflows/push-submit.yml`
-   (`scripts/push_and_submit.py`) can push and, when explicitly enabled, submit
-   a notebook version. Kaggle reruns may take hours to score; respect the
-   competition's submission limit (five per day) and retain a score ledger.
+`ANALYSIS.md` and the collection report describe preliminary architecture themes, not verified score improvements. The initial public-page snapshot identifies a Qwen/SGLang actor-plus-coach approach among the leading public entries. Public score is noisy and a notebook's latest version may differ from the version that earned its best displayed score.
 
-### Authentication and handling
+## Current agent
 
-Set a repository Actions secret named `KAGGLE_API_TOKEN` (Settings → Secrets
-and variables → Actions). Do not put API tokens in workflow-dispatch inputs,
-source files, logs, or commits. The token previously pasted into chat should be
-revoked and replaced before running Actions. The workflow deliberately has no
-scheduled or repeated submission mode: runs require explicit dispatch and
-submission must be intentionally enabled, so competition limits are not
-bypassed.
+- `notebook/agent.py` contains a model-free exploration policy using image-difference feedback, per-game action statistics, macro actions, a commitment window, and an unstick ladder.
+- `notebook/gga_agent.ipynb` is generated from that Python source by `scripts/build_notebook.py`.
+- `tests/test_agent.py` provides offline policy checks.
 
-## Score log
+This is an experimental alternative, not a proven improvement over the leading submissions. It has not been established to score above 0.588. Kaggle-only evaluation is needed before making score claims.
 
-| Notebook | Public score | Notes |
-|---|---:|---|
-| (public top-1 baseline) ozertuu/gga-agent-0-429 | 0.429 | reference |
-| Candidate notebook | — | Not yet built, evaluated, or submitted |
+## GitHub Actions
 
-See `ANALYSIS.md` for the top-10 comparison and `SUBMISSIONS.md` for the
-submission ledger (organized by score). Downloaded notebooks and data belong
-in expiring Actions artifacts, not Git. Review downloaded code, respect source
-licenses and competition rules, and treat public scores as noisy estimates.
-A score above 0.588 cannot be promised without running and evaluating the
-resulting notebook on Kaggle.
+- **Download and audit**: manually trigger `.github/workflows/download-top10.yml`; inspect its Actions artifact and logs.
+- **Collect entries**: `.github/workflows/collect-entries.yml` supports a separate collection flow.
+- **Publish and submit**: `.github/workflows/publish-submit.yml` is manual; choose the mode deliberately and respect Kaggle's submission limit (five per day).
+
+There is no scheduled/repeated competition-submission loop. A submission should be made only after reviewing the candidate, its inputs, and the run result. Kaggle scoring can take hours and no score threshold can be guaranteed.
+
+## Credentials
+
+Configure a **newly rotated** Kaggle token only as the repository Actions secret `KAGGLE_API_TOKEN` (Settings → Secrets and variables → Actions). Do not paste tokens into workflow-dispatch inputs, source files, logs, or commits. The token previously exposed in chat and in a repository workflow must be revoked immediately; removing it from the current file does not erase old Git history. Any Kaggle workflow without the repository secret should stop rather than fall back to a raw token.
+
+Downloaded notebooks/data should remain in expiring Actions artifacts rather than Git. Review source licenses and competition rules before reusing code or assets.
