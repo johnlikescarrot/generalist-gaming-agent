@@ -1,4 +1,4 @@
-name: collect
+name: GGA collect top entries
 on:
   workflow_dispatch:
 permissions:
