@@ -48,8 +48,10 @@ on:
 permissions:
   contents: write
 
+# One Kaggle writer at a time: the token is shared, and concurrent pushes only
+# make Kaggle's rate limiter reject everything.
 concurrency:
-  group: publish-submit
+  group: kaggle-api-global
   cancel-in-progress: false
 
 jobs:
