@@ -28,7 +28,7 @@ sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
 + sleep 4
 + for r in sonnguyen10/generalist-agent-solution sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-v1-baseline-0429 sonnguyen10/gga-arena-submission
 + echo -n 'sonnguyen10/gga-arena-submission : '
-sonnguyen10/gga-arena-submission : + tail -1
-+ kaggle kernels status sonnguyen10/gga-arena-submission
+sonnguyen10/gga-arena-submission : + kaggle kernels status sonnguyen10/gga-arena-submission
++ tail -1
 sonnguyen10/gga-arena-submission has status "KernelWorkerStatus.COMPLETE"
 + sleep 4

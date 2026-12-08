@@ -254,6 +254,201 @@
         }
       ],
       "final_status": "quota"
+    },
+    {
+      "ref": "sonnguyen10/gga-apex",
+      "dir": "notebooks/gga_apex",
+      "pushed_at": "2026-12-08T17:28:44Z",
+      "message": "APEX v1 (0.429 reference stack + knob overlay)",
+      "events": [
+        {
+          "t": "2026-12-08T17:28:45Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T17:33:46Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T17:38:47Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T17:43:49Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T17:48:50Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T17:53:51Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T17:58:52Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:03:53Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:08:54Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:13:56Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:18:57Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:23:58Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:28:59Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:34:00Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:39:01Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:44:03Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:49:04Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:54:05Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T18:59:06Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:04:07Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:09:09Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:14:10Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:19:11Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:24:13Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:29:14Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:34:15Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:39:16Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:44:17Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:49:19Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:54:20Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        },
+        {
+          "t": "2026-12-08T19:59:21Z",
+          "event": "push",
+          "rc": 1,
+          "out": "Kernel push error: Maximum batch GPU session count of 2 reached."
+        }
+      ],
+      "final_status": "quota"
     }
   ]
 }

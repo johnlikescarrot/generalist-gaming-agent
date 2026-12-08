@@ -2,6 +2,12 @@ $ kaggle kernels list --mine --page-size 100 --csv
 ref,title,author,lastRunTime,totalVotes
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
+sonnguyen10/gga-v1-top10-synthesis,GGA V1 Top10 Synthesis,Sơn Nguyễn,2026-12-08 17:12:19.127000,0
+sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 17:05:45.923000,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
@@ -13,7 +19,7 @@ sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,20
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 16:06:27.987000,0
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 17:04:42.370000,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
@@ -24,22 +30,97 @@ sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay
 sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
 sonnguyen10/gga-arena-ci-selftest,GGA Arena CI selftest,Sơn Nguyễn,2026-12-08 15:17:36.413000,0
 sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 15:13:37.140000,0
-{'sonnguyen10/generalist-agent-solution': '2026-12-08 16:40:02.510000', 'sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns': '2026-12-08 16:06:27.987000', 'sonnguyen10/gga-arena-submission': '2026-12-08 15:52:39.237000', 'sonnguyen10/gga-arena-ci-selftest': '2026-12-08 15:17:36.413000', 'sonnguyen10/gga-v1-baseline-0429': '2026-12-08 15:13:37.140000'}
+{'sonnguyen10/a65-probe-script': '2026-12-08 17:14:25.687000', 'sonnguyen10/gga-quick-save-probe-1601': '2026-12-08 16:54:04.860000', 'sonnguyen10/gga-v1-top10-synthesis': '2026-12-08 17:12:19.127000', 'sonnguyen10/gga-v3-opener-guard': '2026-12-08 17:05:45.923000', 'sonnguyen10/generalist-agent-solution': '2026-12-08 16:40:02.510000', 'sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns': '2026-12-08 17:04:42.370000', 'sonnguyen10/gga-arena-submission': '2026-12-08 15:52:39.237000', 'sonnguyen10/gga-arena-ci-selftest': '2026-12-08 15:17:36.413000', 'sonnguyen10/gga-v1-baseline-0429': '2026-12-08 15:13:37.140000'}
 $ kaggle kernels push -p notebooks/gga_apex
 Kernel push error: Maximum batch GPU session count of 2 reached.
-quota held; retrying in 8 min
+quota held; retrying in 5 min
 $ kaggle kernels push -p notebooks/gga_apex
 Kernel push error: Maximum batch GPU session count of 2 reached.
-quota held; retrying in 8 min
+quota held; retrying in 5 min
 $ kaggle kernels push -p notebooks/gga_apex
 Kernel push error: Maximum batch GPU session count of 2 reached.
-quota held; retrying in 8 min
+quota held; retrying in 5 min
 $ kaggle kernels push -p notebooks/gga_apex
 Kernel push error: Maximum batch GPU session count of 2 reached.
-quota held; retrying in 8 min
+quota held; retrying in 5 min
 $ kaggle kernels push -p notebooks/gga_apex
 Kernel push error: Maximum batch GPU session count of 2 reached.
-quota held; retrying in 8 min
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
+$ kaggle kernels push -p notebooks/gga_apex
+Kernel push error: Maximum batch GPU session count of 2 reached.
+quota held; retrying in 5 min
 $ kaggle kernels push -p notebooks/gga_apex
 Kernel push error: Maximum batch GPU session count of 2 reached.
 quota still held; giving up this run
