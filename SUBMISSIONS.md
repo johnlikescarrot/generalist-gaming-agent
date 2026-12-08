@@ -50,3 +50,19 @@ Leader: **0.588**. Target: **> 0.588**.
 | 50 | `submissions/v1/` | `` |
 | 50 | `submissions/v1_coach_memory_turn_cadence/` | `sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns` |
 | 50 | `submissions/v2/` | `` |
+
+## Update from v1-synthesis branch (2026-12-08 ~18:05 UTC)
+
+- Kaggle token account is **sonnguyen10** (not johnlikescarrot, the GitHub
+  owner name all sessions initially assumed; found via `kernels list --mine`
+  probe run 48113346066).
+- Kernel `sonnguyen10/gga-v1-top10-synthesis` v1 exists (saved --no-run) but
+  submission is rejected (400) until a version completes a run with outputs.
+- The 2 pending submissions above occupy both batch GPU sessions
+  ("Maximum batch GPU session count of 2"), blocking new kernel runs.
+- Long retry job (push-submit-v1) retries the v1 push every 300 s within a
+  285-min window, then runs + submits automatically when a GPU slot frees
+  (expected ~22:11-22:35 UTC). v1 = ozertuu 0.429 base + top-10 ports
+  (see ANALYSIS.md). Earlier attempts: run 48124435719 cancelled (window too
+  short), 48124660227 crashed instantly (--wait-min 300 > script ceiling 180;
+  fixed to 330).

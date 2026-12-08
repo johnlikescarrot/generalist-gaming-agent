@@ -136,8 +136,8 @@ def main():
 
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", args.slug):
         raise SystemExit("Kernel slug must contain only letters, digits, dots, underscores, or hyphens.")
-    if args.wait_min < 1 or args.wait_min > 180:
-        raise SystemExit("--wait-min must be between 1 and 180.")
+    if args.wait_min < 1 or args.wait_min > 330:
+        raise SystemExit("--wait-min must be between 1 and 330.")
 
     kdir = repository_path(args.dir, "--dir")
     submissions_root = (ROOT / "submissions").resolve()
@@ -263,7 +263,7 @@ def main():
     if no_run_clean:
         ok, status_out, final_state = True, "skipped wait: version saved with --no-run", "complete"
     else:
-        deadline = time.time() + min(args.wait_min, 75) * 60
+        deadline = min(time.time() + min(args.wait_min, 75) * 60, t_start + 335 * 60)
         ok, status_out, final_state = False, "", "unknown"
         while time.time() < deadline:
             rc, out = status_text()
@@ -306,4 +306,27 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception:
+        import traceback
+        tb = traceback.format_exc()
+        print(tb, file=sys.stderr)
+        try:
+            argv = sys.argv
+            d = argv[argv.index("--dir") + 1] if "--dir" in argv else "submissions/v1"
+            out = ROOT / d / "push_submit_result.json"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            prev = {}
+            if out.exists():
+                try:
+                    prev = json.loads(out.read_text())
+                except Exception:
+                    prev = {}
+            prev["error"] = tb[-4000:]
+            out.write_text(json.dumps(prev, indent=2))
+        except Exception:
+            pass
+        raise
