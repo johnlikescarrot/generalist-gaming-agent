@@ -32,6 +32,23 @@ def main() -> int:
     # both raise a bare "400 Client Error" for CreateCodeSubmission, which hides
     # the actual reason (rule acceptance, kernel state, sample-output requirement).
     try:
+        import httpx
+
+        _hx = httpx.Client.send
+
+        def _hx_log(self, request, **kw):  # noqa: ANN001
+            r = _hx(self, request, **kw)
+            if r.status_code >= 400:
+                print(f"\n[httpx {r.status_code}] {request.method} {request.url}\n"
+                      f"BODY: {r.text[:3000]}\n", flush=True)
+            return r
+
+        httpx.Client.send = _hx_log
+        print("installed httpx logger", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print("no httpx logger:", exc, flush=True)
+
+    try:
         import requests
 
         _orig = requests.Session.request
