@@ -1,0 +1,7 @@
+{
+  "variant": "v0",
+  "submit": true,
+  "wait_minutes": 150,
+  "score_wait_minutes": 20,
+  "message": "v0 baseline (proven 0.429 stack)"
+}
