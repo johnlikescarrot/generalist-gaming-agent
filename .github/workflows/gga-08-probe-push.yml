@@ -15,14 +15,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q requests
-      - name: Probe slugs
+      - name: Probe
         run: |
           set +e
           mkdir -p reports intel
           python ops/pull_best.py > reports/gga-08-probe.log 2>&1
-          python ops/probe_slug.py >> reports/gga-08-probe.log 2>&1
+          python ops/probe_slug2.py >> reports/gga-08-probe.log 2>&1
           echo "exit=$?" >> reports/gga-08-probe.log
-          grep -E "slug=|ACCEPTED|materialised" reports/gga-08-probe.log
+          cat reports/gga-08-probe.log
       - name: Commit
         if: always()
         run: |
@@ -30,7 +30,7 @@ jobs:
           git config user.email "arena-agent-bot@users.noreply.github.com"
           git add -A reports notebook intel triggers || true
           if git diff --cached --quiet; then echo nothing; exit 0; fi
-          git commit -m "probe: kernel slug acceptance [skip ci]" || true
+          git commit -m "probe: new-kernel slug + own-kernel listing [skip ci]" || true
           for i in 1 2 3 4 5; do
             git pull --rebase --autostash origin arena/956d7299-generalist-gaming-agent || true
             git push origin HEAD:arena/956d7299-generalist-gaming-agent && break
