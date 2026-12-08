@@ -1,7 +1,3 @@
 $ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
---- rc=1
-
---- stderr
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
-
-You have been rate limited. Wait a little while before retrying.
+--- rc=0 attempt=0
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach

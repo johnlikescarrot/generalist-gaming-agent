@@ -1,0 +1,86 @@
+[{"stream_name":"stderr","time":3.691252897,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":3.691283876,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":4.196833416,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.196844246,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.196845526,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.196846426,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":4.488065425,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.488084714,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.488086444,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.488087524,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":5.171344362,"data":"[Unpack] Wrote 22 files to /kaggle/working/gga_exp for iter_039_v7_gga399_hud_3min (v7_gga399_hud_3min)\n"}
+,{"stream_name":"stderr","time":16.339872793,"data":"cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead\n"}
+,{"stream_name":"stdout","time":16.539988899,"data":"[Setup] GPU \u0026 packages: {'nvidia_smi': 'NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04', 'pkg_torch': '2.11.0+cu130', 'pkg_transformers': '5.20.2', 'pkg_sglang': None, 'pkg_flash_attn': None, 'pkg_compressed_tensors': None}\n"}
+,{"stream_name":"stderr","time":16.540823289,"data":"cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead\n"}
+,{"stream_name":"stderr","time":16.540827049,"data":"\n"}
+,{"stream_name":"stderr","time":16.540827979,"data":"cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead\n"}
+,{"stream_name":"stdout","time":33.582358528,"data":"[Setup] Ready in 28.4s (ffmpeg=/tmp/browsers/ffmpeg-1011/ffmpeg-linux)\n"}
+,{"stream_name":"stdout","time":33.624612639,"data":"[Server] commit run (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":33.624827849,"data":"[Server] Active backend=commit_fast_399 | model=sglang_on_rerun_only\n"}
+,{"stream_name":"stdout","time":33.782495314,"data":"[Eval] Running: /usr/bin/python3 -m dev_tools.eval_local --agent /kaggle/working/gga_exp/submission/agent.py --minutes 3.0 --frames --out /tmp/gga_raw_run --suite sample --salt gga-dev-v1\n"}
+,{"stream_name":"stdout","time":34.010167802,"data":"[1/4] (SAMPLE) asteroid_capitalist ...\n"}
+,{"stream_name":"stdout","time":34.211942497,"data":"[1/4] (SAMPLE) asteroid_capitalist ...\n"}
+,{"stream_name":"stdout","time":232.506913361,"data":"  ok  steps=899  score=0.519  raw=2990\n"}
+,{"stream_name":"stdout","time":232.506932451,"data":"[2/4] (SAMPLE) blarglike ...\n"}
+,{"stream_name":"stdout","time":232.709655128,"data":"  ok  steps=899  score=0.519  raw=2990\n"}
+,{"stream_name":"stdout","time":232.709674168,"data":"[2/4] (SAMPLE) blarglike ...\n"}
+,{"stream_name":"stdout","time":429.675997465,"data":"  ok  steps=899  score=1.000  raw=950\n"}
+,{"stream_name":"stdout","time":429.676050455,"data":"[3/4] (SAMPLE) cavebots ...\n"}
+,{"stream_name":"stdout","time":429.878775986,"data":"  ok  steps=899  score=1.000  raw=950\n"}
+,{"stream_name":"stdout","time":429.878783096,"data":"[3/4] (SAMPLE) cavebots ...\n"}
+,{"stream_name":"stdout","time":627.096647872,"data":"  ok  steps=899  score=0.298  raw=179\n"}
+,{"stream_name":"stdout","time":627.096672382,"data":"[4/4] (SAMPLE) off_line ...\n"}
+,{"stream_name":"stdout","time":627.299231549,"data":"  ok  steps=899  score=0.298  raw=179\n"}
+,{"stream_name":"stdout","time":627.299238809,"data":"[4/4] (SAMPLE) off_line ...\n"}
+,{"stream_name":"stdout","time":823.008537997,"data":"  ok  steps=899  score=0.848  raw=662\n"}
+,{"stream_name":"stdout","time":823.211423914,"data":"  ok  steps=899  score=0.848  raw=662\n"}
+,{"stream_name":"stdout","time":830.26782432,"data":"\n"}
+,{"stream_name":"stdout","time":830.2678424,"data":"=== GGA Diagnostics: /tmp/gga_raw_run ===\n"}
+,{"stream_name":"stdout","time":830.26784432,"data":"game                   status   score     raw steps  p50ms  p95ms lag1% ref stck% menu% tools\n"}
+,{"stream_name":"stdout","time":830.26784567,"data":"---------------------------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":830.26784665,"data":"asteroid_capitalist    ok       0.519  2990.0   899     54     60   100   0     4     0 sequence:895, skip:3, click:1\n"}
+,{"stream_name":"stdout","time":830.26784764,"data":"blarglike              ok       1.000   950.0   899     46     65   100   0    94     0 skip:539, sequence:356, press_key:4\n"}
+,{"stream_name":"stdout","time":830.2678487,"data":"cavebots               ok       0.298   179.0   899     42     43   100   0   100     0 skip:861, sequence:38\n"}
+,{"stream_name":"stdout","time":830.26784975,"data":"off_line               ok       0.848   662.0   899     14     14   100   0    89     1 sequence:893, press_key:3, skip:3\n"}
+,{"stream_name":"stdout","time":830.26785074,"data":"---------------------------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":830.2678517,"data":"Summary: 4/4 ok | mean_score=0.6663 | p50_reply=39.1ms | lag1=100.0% | refused=0 | fallbacks=0 | reloads=0\n"}
+,{"stream_name":"stdout","time":830.26785269,"data":"\n"}
+,{"stream_name":"stdout","time":830.26785368,"data":"Artifacts saved to: /tmp/gga_raw_run\n"}
+,{"stream_name":"stdout","time":830.596882426,"data":"\n"}
+,{"stream_name":"stdout","time":830.596903116,"data":"=== GGA Diagnostics: /tmp/gga_raw_run ===\n"}
+,{"stream_name":"stdout","time":830.596905756,"data":"game                   status   score     raw steps  p50ms  p95ms lag1% ref stck% menu% tools\n"}
+,{"stream_name":"stdout","time":830.596907606,"data":"---------------------------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":830.596909176,"data":"asteroid_capitalist    ok       0.519  2990.0   899     54     60   100   0     4     0 sequence:895, skip:3, click:1\n"}
+,{"stream_name":"stdout","time":830.596910746,"data":"blarglike              ok       1.000   950.0   899     46     65   100   0    94     0 skip:539, sequence:356, press_key:4\n"}
+,{"stream_name":"stdout","time":830.596912306,"data":"cavebots               ok       0.298   179.0   899     42     43   100   0   100     0 skip:861, sequence:38\n"}
+,{"stream_name":"stdout","time":830.596913766,"data":"off_line               ok       0.848   662.0   899     14     14   100   0    89     1 sequence:893, press_key:3, skip:3\n"}
+,{"stream_name":"stdout","time":830.596922356,"data":"---------------------------------------------------------------------------------------------\n"}
+,{"stream_name":"stdout","time":830.596923856,"data":"Summary: 4/4 ok | mean_score=0.6663 | p50_reply=39.1ms | lag1=100.0% | refused=0 | fallbacks=0 | reloads=0\n"}
+,{"stream_name":"stdout","time":830.596925066,"data":"\n"}
+,{"stream_name":"stdout","time":830.596926126,"data":"Artifacts saved to: /tmp/gga_raw_run\n"}
+,{"stream_name":"stdout","time":830.596927266,"data":"[Eval] Finished with exit code 0 in 796.6s\n"}
+,{"stream_name":"stdout","time":861.135904611,"data":"# Kaggle RTX PRO 6000 Experiment Report — `iter_039_v7_gga399_hud_3min` (v7_gga399_hud_3min)\n"}
+,{"stream_name":"stdout","time":861.135927751,"data":"- **Backend:** `commit_fast_399` | **Model:** `sglang_on_rerun_only` | **Wall time:** `796.6s`\n"}
+,{"stream_name":"stdout","time":861.135929691,"data":"- **GPU:** `NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04`\n"}
+,{"stream_name":"stdout","time":861.135930921,"data":"- **Mean Score:** `0.6663` | **p50 Latency:** `39.1 ms` | **lag1%:** `100.0%`\n"}
+,{"stream_name":"stdout","time":861.135932021,"data":"\n"}
+,{"stream_name":"stdout","time":861.135933121,"data":"| Game | Status | Score | Raw Best | Steps | p50 ms | p95 ms | lag1% | Refused | Stuck% | Menu% | Video | Storyboard |\n"}
+,{"stream_name":"stdout","time":861.135934251,"data":"|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|\n"}
+,{"stream_name":"stdout","time":861.135935431,"data":"| `asteroid_capitalist` | ok | 0.5190972222222222 | 2990 | 899 | 54.5 | 59.6 | 100.0 | 0 | 4.2 | 0.4 | `exp_artifacts/videos/asteroid_capitalist.mp4` | `exp_artifacts/storyboards/asteroid_capitalist_storyboard.jpg` |\n"}
+,{"stream_name":"stdout","time":861.135937611,"data":"| `blarglike` | ok | 1.0 | 950 | 899 | 46.5 | 65.4 | 100.0 | 0 | 94.4 | 0.2 | `exp_artifacts/videos/blarglike.mp4` | `exp_artifacts/storyboards/blarglike_storyboard.jpg` |\n"}
+,{"stream_name":"stdout","time":861.135938681,"data":"| `cavebots` | ok | 0.29833333333333334 | 179 | 899 | 41.6 | 43.2 | 100.0 | 0 | 99.8 | 0.4 | `exp_artifacts/videos/cavebots.mp4` | `exp_artifacts/storyboards/cavebots_storyboard.jpg` |\n"}
+,{"stream_name":"stdout","time":861.135939731,"data":"| `off_line` | ok | 0.8476312419974392 | 662 | 899 | 13.7 | 14.5 | 100.0 | 0 | 88.6 | 0.7 | `exp_artifacts/videos/off_line.mp4` | `exp_artifacts/storyboards/off_line_storyboard.jpg` |\n"}
+,{"stream_name":"stdout","time":861.135940821,"data":"\n"}
+,{"stream_name":"stdout","time":862.400768046,"data":"[Submit] Wrote /kaggle/working/agent.py -\u003e starting GGAInferenceServer().run()...\n"}
+,{"stream_name":"stdout","time":862.530627565,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":862.530635735,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":862.530637545,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":866.597132456,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":866.597149636,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":866.671738425,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":866.671744525,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":867.015612301,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":867.050383841,"data":"[NbConvertApp] Writing 203476 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":868.224564707,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":868.532173593,"data":"[NbConvertApp] Writing 651574 bytes to __results__.html\n"}
+]

@@ -1,7 +1,385 @@
 $ kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output salemali7/gga-v7-hud-3min-video-check-the-output
---- rc=1
+--- rc=0 attempt=0
+Downloading agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/__pycache__
 
---- stderr
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/__pycache__/agent.cpython-313.pyc
+Downloading agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output
 
-You have been rate limited. Wait a little while before retrying.
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/agent.py
+Downloading agent.log to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/agent.log
+Downloading asteroid_capitalist_steps.jsonl.gz to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/asteroid_capitalist_steps.jsonl.gz
+Downloading asteroid_capitalist_steps_sample.jsonl to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/asteroid_capitalist_steps_sample.jsonl
+Downloading blarglike_steps.jsonl.gz to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/blarglike_steps.jsonl.gz
+Downloading blarglike_steps_sample.jsonl to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/blarglike_steps_sample.jsonl
+Downloading cavebots_steps.jsonl.gz to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/cavebots_steps.jsonl.gz
+Downloading cavebots_steps_sample.jsonl to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/cavebots_steps_sample.jsonl
+Downloading off_line_steps.jsonl.gz to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/off_line_steps.jsonl.gz
+Downloading off_line_steps_sample.jsonl to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/logs/off_line_steps_sample.jsonl
+Downloading asteroid_capitalist_storyboard.jpg to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards/asteroid_capitalist_storyboard.jpg
+Downloading blarglike_storyboard.jpg to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards/blarglike_storyboard.jpg
+Downloading cavebots_storyboard.jpg to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards/cavebots_storyboard.jpg
+Downloading off_line_storyboard.jpg to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/storyboards/off_line_storyboard.jpg
+Downloading asteroid_capitalist.mp4 to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos/asteroid_capitalist.mp4
+Downloading blarglike.mp4 to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos/blarglike.mp4
+Downloading cavebots.mp4 to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos/cavebots.mp4
+Downloading off_line.mp4 to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/exp_artifacts/videos/off_line.mp4
+Downloading experiment_report.json to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/experiment_report.json
+Downloading experiment_report.md to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/experiment_report.md
+Downloading __init__.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__init__.py
+Downloading __init__.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__/__init__.cpython-313.pyc
+Downloading diagnostics.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__/diagnostics.cpython-313.pyc
+Downloading eval_local.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__/eval_local.cpython-313.pyc
+Downloading local_gateway.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__/local_gateway.cpython-313.pyc
+Downloading local_readers.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__/local_readers.cpython-313.pyc
+Downloading video_hud.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/__pycache__/video_hud.cpython-313.pyc
+Downloading diagnostics.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/diagnostics.py
+Downloading eval_local.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/eval_local.py
+Downloading local_gateway.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/local_gateway.py
+Downloading local_readers.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/local_readers.py
+Downloading video_hud.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/dev_tools/video_hud.py
+Downloading __init__.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__init__.py
+Downloading __init__.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__/__init__.cpython-313.pyc
+Downloading agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__/agent.cpython-313.pyc
+Downloading gga388_backend.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__/gga388_backend.cpython-313.pyc
+Downloading gga388_qwen.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__/gga388_qwen.cpython-313.pyc
+Downloading o1_actions.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__/o1_actions.cpython-313.pyc
+Downloading o1_agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/__pycache__/o1_perception.cpython-313.pyc
+Downloading agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/agent.py
+Downloading gga388_backend.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/gga388_backend.py
+Downloading gga388_qwen.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/gga388_qwen.py
+Downloading o1_actions.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/o1_actions.py
+Downloading o1_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/o1_agent.py
+Downloading o1_perception.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/o1_perception.py
+Downloading o1_pickers.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/o1_pickers.py
+Downloading scripted_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/scripted_agent.py
+Downloading __init__.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading asteroid_capitalist.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__/asteroid_capitalist.cpython-313.pyc
+Downloading blarglike.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__/blarglike.cpython-313.pyc
+Downloading cavebots.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__/cavebots.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading off_line.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/__pycache__/off_line.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga_exp/submission/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output/gga-v7-hud-3min-video-check-the-output.log 
+
+  0%|          | 0.00/344 [00:00<?, ?B/s]
+100%|██████████| 344/344 [00:00<00:00, 2.54MB/s]
+
+  0%|          | 0.00/142 [00:00<?, ?B/s]
+100%|██████████| 142/142 [00:00<00:00, 1.33MB/s]
+
+  0%|          | 0.00/174 [00:00<?, ?B/s]
+100%|██████████| 174/174 [00:00<00:00, 1.85MB/s]
+
+  0%|          | 0.00/149k [00:00<?, ?B/s]
+100%|██████████| 149k/149k [00:00<00:00, 2.92MB/s]
+
+  0%|          | 0.00/59.8k [00:00<?, ?B/s]
+100%|██████████| 59.8k/59.8k [00:00<00:00, 1.99MB/s]
+
+  0%|          | 0.00/110k [00:00<?, ?B/s]
+100%|██████████| 110k/110k [00:00<00:00, 2.50MB/s]
+
+  0%|          | 0.00/52.5k [00:00<?, ?B/s]
+100%|██████████| 52.5k/52.5k [00:00<00:00, 1.86MB/s]
+
+  0%|          | 0.00/104k [00:00<?, ?B/s]
+100%|██████████| 104k/104k [00:00<00:00, 2.41MB/s]
+
+  0%|          | 0.00/46.9k [00:00<?, ?B/s]
+100%|██████████| 46.9k/46.9k [00:00<00:00, 1.87MB/s]
+
+  0%|          | 0.00/127k [00:00<?, ?B/s]
+100%|██████████| 127k/127k [00:00<00:00, 2.73MB/s]
+
+  0%|          | 0.00/58.5k [00:00<?, ?B/s]
+100%|██████████| 58.5k/58.5k [00:00<00:00, 1.97MB/s]
+
+  0%|          | 0.00/92.1k [00:00<?, ?B/s]
+100%|██████████| 92.1k/92.1k [00:00<00:00, 2.35MB/s]
+
+  0%|          | 0.00/232k [00:00<?, ?B/s]
+100%|██████████| 232k/232k [00:00<00:00, 3.72MB/s]
+
+  0%|          | 0.00/135k [00:00<?, ?B/s]
+100%|██████████| 135k/135k [00:00<00:00, 2.91MB/s]
+
+  0%|          | 0.00/75.6k [00:00<?, ?B/s]
+100%|██████████| 75.6k/75.6k [00:00<00:00, 2.23MB/s]
+
+  0%|          | 0.00/5.02M [00:00<?, ?B/s]
+ 20%|█▉        | 1.00M/5.02M [00:00<00:00, 9.86MB/s]
+100%|██████████| 5.02M/5.02M [00:00<00:00, 35.4MB/s]
+
+  0%|          | 0.00/5.47M [00:00<?, ?B/s]
+ 18%|█▊        | 1.00M/5.47M [00:00<00:00, 9.88MB/s]
+100%|██████████| 5.47M/5.47M [00:00<00:00, 38.2MB/s]
+
+  0%|          | 0.00/1.94M [00:00<?, ?B/s]
+ 52%|█████▏    | 1.00M/1.94M [00:00<00:00, 9.75MB/s]
+100%|██████████| 1.94M/1.94M [00:00<00:00, 16.1MB/s]
+
+  0%|          | 0.00/3.02M [00:00<?, ?B/s]
+ 33%|███▎      | 1.00M/3.02M [00:00<00:00, 10.2MB/s]
+100%|██████████| 3.02M/3.02M [00:00<00:00, 24.4MB/s]
+
+  0%|          | 0.00/5.78k [00:00<?, ?B/s]
+100%|██████████| 5.78k/5.78k [00:00<00:00, 41.1MB/s]
+
+  0%|          | 0.00/1.26k [00:00<?, ?B/s]
+100%|██████████| 1.26k/1.26k [00:00<00:00, 9.03MB/s]
+
+  0%|          | 0.00/209 [00:00<?, ?B/s]
+100%|██████████| 209/209 [00:00<00:00, 1.98MB/s]
+
+  0%|          | 0.00/360 [00:00<?, ?B/s]
+100%|██████████| 360/360 [00:00<00:00, 3.39MB/s]
+
+  0%|          | 0.00/21.6k [00:00<?, ?B/s]
+100%|██████████| 21.6k/21.6k [00:00<00:00, 1.65MB/s]
+
+  0%|          | 0.00/8.40k [00:00<?, ?B/s]
+100%|██████████| 8.40k/8.40k [00:00<00:00, 51.3MB/s]
+
+  0%|          | 0.00/4.31k [00:00<?, ?B/s]
+100%|██████████| 4.31k/4.31k [00:00<00:00, 30.6MB/s]
+
+  0%|          | 0.00/8.11k [00:00<?, ?B/s]
+100%|██████████| 8.11k/8.11k [00:00<00:00, 47.4MB/s]
+
+  0%|          | 0.00/51.9k [00:00<?, ?B/s]
+100%|██████████| 51.9k/51.9k [00:00<00:00, 1.98MB/s]
+
+  0%|          | 0.00/11.1k [00:00<?, ?B/s]
+100%|██████████| 11.1k/11.1k [00:00<00:00, 26.9MB/s]
+
+  0%|          | 0.00/5.51k [00:00<?, ?B/s]
+100%|██████████| 5.51k/5.51k [00:00<00:00, 43.4MB/s]
+
+  0%|          | 0.00/2.86k [00:00<?, ?B/s]
+100%|██████████| 2.86k/2.86k [00:00<00:00, 21.6MB/s]
+
+  0%|          | 0.00/9.24k [00:00<?, ?B/s]
+100%|██████████| 9.24k/9.24k [00:00<00:00, 51.2MB/s]
+
+  0%|          | 0.00/36.0k [00:00<?, ?B/s]
+100%|██████████| 36.0k/36.0k [00:00<00:00, 1.60MB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 2.09MB/s]
+
+  0%|          | 0.00/648 [00:00<?, ?B/s]
+100%|██████████| 648/648 [00:00<00:00, 6.34MB/s]
+
+  0%|          | 0.00/14.8k [00:00<?, ?B/s]
+100%|██████████| 14.8k/14.8k [00:00<00:00, 11.0MB/s]
+
+  0%|          | 0.00/21.7k [00:00<?, ?B/s]
+100%|██████████| 21.7k/21.7k [00:00<00:00, 1.57MB/s]
+
+  0%|          | 0.00/151k [00:00<?, ?B/s]
+100%|██████████| 151k/151k [00:00<00:00, 3.06MB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.41MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.37MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 6.60MB/s]
+
+  0%|          | 0.00/9.29k [00:00<?, ?B/s]
+100%|██████████| 9.29k/9.29k [00:00<00:00, 33.2MB/s]
+
+  0%|          | 0.00/13.6k [00:00<?, ?B/s]
+100%|██████████| 13.6k/13.6k [00:00<00:00, 8.46MB/s]
+
+  0%|          | 0.00/102k [00:00<?, ?B/s]
+100%|██████████| 102k/102k [00:00<00:00, 1.64MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 8.49MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 6.33MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 50.8MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 43.8MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 1.91MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 957kB/s]
+
+  0%|          | 0.00/243 [00:00<?, ?B/s]
+100%|██████████| 243/243 [00:00<00:00, 2.70MB/s]
+
+  0%|          | 0.00/29.5k [00:00<?, ?B/s]
+100%|██████████| 29.5k/29.5k [00:00<00:00, 1.71MB/s]
+
+  0%|          | 0.00/25.9k [00:00<?, ?B/s]
+100%|██████████| 25.9k/25.9k [00:00<00:00, 1.67MB/s]
+
+  0%|          | 0.00/30.2k [00:00<?, ?B/s]
+100%|██████████| 30.2k/30.2k [00:00<00:00, 1.73MB/s]
+
+  0%|          | 0.00/4.45k [00:00<?, ?B/s]
+100%|██████████| 4.45k/4.45k [00:00<00:00, 14.7MB/s]
+
+  0%|          | 0.00/26.8k [00:00<?, ?B/s]
+100%|██████████| 26.8k/26.8k [00:00<00:00, 1.61MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.30MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 11.5MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.32MB/s]
+
+  0%|          | 0.00/2.57k [00:00<?, ?B/s]
+100%|██████████| 2.57k/2.57k [00:00<00:00, 19.3MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 5.46MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.30MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 4.17MB/s]

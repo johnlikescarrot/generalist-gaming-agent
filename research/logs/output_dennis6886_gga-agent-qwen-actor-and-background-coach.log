@@ -1,7 +1,135 @@
 $ kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output dennis6886/gga-agent-qwen-actor-and-background-coach
---- rc=1
+--- rc=0 attempt=0
+Downloading 000-campaign-proof.json to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output
 
---- stderr
-429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/000-campaign-proof.json
+Downloading agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/__pycache__
 
-You have been rate limited. Wait a little while before retrying.
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/__pycache__/agent.cpython-313.pyc
+Downloading agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/agent.py
+Downloading o1_actions.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__/o1_actions.cpython-313.pyc
+Downloading o1_agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/o1_actions.py
+Downloading o1_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/o1_agent.py
+Downloading o1_perception.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/o1_perception.py
+Downloading o1_pickers.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/o1/o1_pickers.py
+Downloading scripted_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/scripted_agent.py
+Downloading serve.log to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/serve.log
+Downloading __init__.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output/gga-agent-qwen-actor-and-background-coach.log 
+
+  0%|          | 0.00/163 [00:00<?, ?B/s]
+100%|██████████| 163/163 [00:00<00:00, 1.28MB/s]
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 1.38MB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 227kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.39MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.33MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 29.4MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 10.9MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 7.90MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 56.4MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 40.5MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 2.03MB/s]
+
+  0%|          | 0.00/37.0k [00:00<?, ?B/s]
+100%|██████████| 37.0k/37.0k [00:00<00:00, 1.74MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 890kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 2.53MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 30.9MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.30MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 7.01MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.37MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 15.9MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 6.48MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.27MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 6.17MB/s]

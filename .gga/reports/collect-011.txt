@@ -1,0 +1,59 @@
+# job collect-011
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+heartbeat HB-collect-011.txt
+## cli
+Kaggle CLI 2.2.5
+## username
+unknown ( # sdk probe failed: NameError("name 'ApiGetModelRequest' is not defined")
+# rest probe 200
+)
+## stdout
+[ok] pull_ozertuu_gga-sglang-cache-builder
+[ok] output_ozertuu_gga-sglang-cache-builder
+[ok] pull_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach
+[ok] output_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach
+[ok] pull_dennis6886_gga-agent-qwen-actor-and-background-coach
+[ok] output_dennis6886_gga-agent-qwen-actor-and-background-coach
+[fail] pull_evgendvorkin_gga-glitched-15-3-15-terraform-0-0-831-local
+    rate limited, sleeping 20s
+[fail] pull_evgendvorkin_gga-glitched-15-3-15-terraform-0-0-831-local
+    rate limited, sleeping 45s
+[fail] pull_evgendvorkin_gga-glitched-15-3-15-terraform-0-0-831-local
+    rate limited, sleeping 90s
+[fail] pull_evgendvorkin_gga-glitched-15-3-15-terraform-0-0-831-local
+[ok] output_evgendvorkin_gga-glitched-15-3-15-terraform-0-0-831-local
+[ok] pull_salemali7_gga-v7-hud-3min-video-check-the-output
+[ok] output_salemali7_gga-v7-hud-3min-video-check-the-output
+[ok] pull_dariushafshar_gga-0-371-0-344-coach-actor-one-line-knob
+[ok] output_dariushafshar_gga-0-371-0-344-coach-actor-one-line-knob
+[ok] pull_ctogaurav_gga-v39-fresh-stall
+[ok] output_ctogaurav_gga-v39-fresh-stall
+[ok] pull_asteriospanoras_gga-best-public-agents-explained-in-pictures
+[ok] output_asteriospanoras_gga-best-public-agents-explained-in-pictures
+[ok] pull_alexchilton_gga-0-369-failure-notes-two-frames-measured
+[ok] output_alexchilton_gga-0-369-failure-notes-two-frames-measured
+listing refs=100
+batch=7:16 todo=9
+8. ozertuu/gga-sglang-cache-builder score= pull=True out=True
+9. areebbb/gga-0-387-when-should-an-agent-ignore-its-coach score= pull=True out=True
+10. dennis6886/gga-agent-qwen-actor-and-background-coach score= pull=True out=True
+11. evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local score= pull=False out=True
+12. salemali7/gga-v7-hud-3min-video-check-the-output score= pull=True out=True
+13. dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob score= pull=True out=True
+14. ctogaurav/gga-v39-fresh-stall score= pull=True out=True
+15. asteriospanoras/gga-best-public-agents-explained-in-pictures score= pull=True out=True
+16. alexchilton/gga-0-369-failure-notes-two-frames-measured score= pull=True out=True
+
+## stderr
+
+## rc=0
+## poll
+# Submission ledger (best public score first)
+
+Updated 2026-12-08 18:19 UTC · `generalist-gaming-agent`
+
+| # | public | private | status | notebook | version | submitted | note |
+|---:|---:|---:|---|---|---:|---|---|
+| 1 | — | — | pending | `59556479` | None | 2026-12-08T16:35:18.197Z | s10 v2: opener/restart guard + proven 0.429 stack |
+| 2 | — | — | pending | `59555397` | None | 2026-12-08T16:11:14.737Z | probe: can we submit a public kernel |
