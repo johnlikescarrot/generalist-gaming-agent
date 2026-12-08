@@ -131,3 +131,4 @@ Kernel push error: Maximum batch GPU session count of 2 reached.
 == heartbeat 20:46:11 ==
 == heartbeat 20:50:12 ==
 == heartbeat 20:54:14 ==
+EXIT=0
