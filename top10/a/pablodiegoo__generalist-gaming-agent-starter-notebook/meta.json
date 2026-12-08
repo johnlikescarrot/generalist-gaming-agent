@@ -1,0 +1,23 @@
+{
+ "ref": "pablodiegoo/generalist-gaming-agent-starter-notebook",
+ "title": "Generalist Gaming Agent Starter Notebook",
+ "author": "Pablo Diego Pereira",
+ "list_score": 0.0,
+ "votes": 86,
+ "last_run": "2026-12-02T07:29:33.447Z",
+ "language": null,
+ "kernel_type": null,
+ "enable_gpu": null,
+ "enable_internet": null,
+ "machine": null,
+ "docker": null,
+ "version": null,
+ "competition_sources": [],
+ "dataset_sources": [],
+ "model_sources": [],
+ "kernel_sources": [],
+ "errors": [
+  "pull: HTTP Error 429: Too Many Requests"
+ ],
+ "raw_meta": {}
+}

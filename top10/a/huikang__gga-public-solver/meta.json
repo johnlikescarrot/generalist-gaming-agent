@@ -1,0 +1,84 @@
+{
+ "ref": "huikang/gga-public-solver",
+ "title": "GGA Public Solver",
+ "author": "Tong Hui Kang",
+ "list_score": 0.0,
+ "votes": 73,
+ "last_run": "2026-12-05T16:17:30.2649638Z",
+ "language": "python",
+ "kernel_type": "notebook",
+ "enable_gpu": true,
+ "enable_internet": false,
+ "machine": "NvidiaRtxPro6000",
+ "docker": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+ "version": 15,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [
+  "huikang/cuda-13-0-nvcc",
+  "huikang/gga-scripted-solvers",
+  "huikang/sglang-qwen4-cu130"
+ ],
+ "model_sources": [
+  "huikang/qwen4-35b-a3b-fp8/Transformers/default/2"
+ ],
+ "kernel_sources": [],
+ "errors": [],
+ "code_files": [
+  "notebook.ipynb.gz",
+  "notebook.txt"
+ ],
+ "code_chars": 186805,
+ "raw_meta": {
+  "languageNullable": "python",
+  "kernelTypeNullable": "notebook",
+  "isPrivateNullable": false,
+  "enableGpuNullable": true,
+  "enableTpuNullable": false,
+  "enableInternetNullable": false,
+  "currentVersionNumberNullable": 15,
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "machineShapeNullable": "NvidiaRtxPro6000",
+  "id": 146963857,
+  "ref": "huikang/gga-public-solver",
+  "title": "GGA Public Solver",
+  "author": "Tong Hui Kang",
+  "slug": "gga-public-solver",
+  "lastRunTime": "2026-12-05T16:17:30.2649638Z",
+  "language": "python",
+  "hasLanguage": true,
+  "kernelType": "notebook",
+  "hasKernelType": true,
+  "isPrivate": false,
+  "hasIsPrivate": true,
+  "enableGpu": true,
+  "hasEnableGpu": true,
+  "enableTpu": false,
+  "hasEnableTpu": true,
+  "enableInternet": false,
+  "hasEnableInternet": true,
+  "categoryIds": [
+   "gpu"
+  ],
+  "datasetDataSources": [
+   "huikang/cuda-13-0-nvcc",
+   "huikang/gga-scripted-solvers",
+   "huikang/sglang-qwen4-cu130"
+  ],
+  "kernelDataSources": [],
+  "competitionDataSources": [
+   "generalist-gaming-agent"
+  ],
+  "modelDataSources": [
+   "huikang/qwen4-35b-a3b-fp8/Transformers/default/2"
+  ],
+  "totalVotes": 73,
+  "currentVersionNumber": 15,
+  "hasCurrentVersionNumber": true,
+  "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "hasDockerImage": true,
+  "machineShape": "NvidiaRtxPro6000",
+  "hasMachineShape": true
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "ref": "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+ "title": "GGA Starter: Gemma 4 31B on Transformers",
+ "author": "MartynaPlomecka",
+ "list_score": 0.0,
+ "votes": 463,
+ "last_run": "2026-12-05T16:16:08.8416363Z",
+ "language": "python",
+ "kernel_type": "notebook",
+ "enable_gpu": true,
+ "enable_internet": false,
+ "machine": "NvidiaRtxPro6000",
+ "docker": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+ "version": 4,
+ "competition_sources": [
+  "generalist-gaming-agent"
+ ],
+ "dataset_sources": [],
+ "model_sources": [
+  "google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2"
+ ],
+ "kernel_sources": [],
+ "errors": [],
+ "code_files": [
+  "notebook.ipynb.gz",
+  "notebook.txt"
+ ],
+ "code_chars": 12589,
+ "raw_meta": {
+  "languageNullable": "python",
+  "kernelTypeNullable": "notebook",
+  "isPrivateNullable": false,
+  "enableGpuNullable": true,
+  "enableTpuNullable": false,
+  "enableInternetNullable": false,
+  "currentVersionNumberNullable": 4,
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "machineShapeNullable": "NvidiaRtxPro6000",
+  "id": 145662549,
+  "ref": "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+  "title": "GGA Starter: Gemma 4 31B on Transformers",
+  "author": "MartynaPlomecka",
+  "slug": "gga-starter-gemma-4-31b-on-transformers",
+  "lastRunTime": "2026-12-05T16:16:08.8416363Z",
+  "language": "python",
+  "hasLanguage": true,
+  "kernelType": "notebook",
+  "hasKernelType": true,
+  "isPrivate": false,
+  "hasIsPrivate": true,
+  "enableGpu": true,
+  "hasEnableGpu": true,
+  "enableTpu": false,
+  "hasEnableTpu": true,
+  "enableInternet": false,
+  "hasEnableInternet": true,
+  "categoryIds": [
+   "gpu"
+  ],
+  "datasetDataSources": [],
+  "kernelDataSources": [],
+  "competitionDataSources": [
+   "generalist-gaming-agent"
+  ],
+  "modelDataSources": [
+   "google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2"
+  ],
+  "totalVotes": 463,
+  "currentVersionNumber": 4,
+  "hasCurrentVersionNumber": true,
+  "dockerImage": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "hasDockerImage": true,
+  "machineShape": "NvidiaRtxPro6000",
+  "hasMachineShape": true
+ }
+}

@@ -1,48 +1,522 @@
 {
   "entries": [
     {
+      "ref": "pablodiegoo/generalist-gaming-agent-starter-notebook",
+      "title": "Generalist Gaming Agent Starter Notebook",
+      "author": "Pablo Diego Pereira",
+      "list_score": 0.0,
+      "votes": 86,
+      "last_run": "2026-12-02T07:29:33.447Z",
+      "language": null,
+      "kernel_type": null,
+      "enable_gpu": null,
+      "enable_internet": null,
+      "machine": null,
+      "docker": null,
+      "version": null,
+      "competition_sources": [],
+      "dataset_sources": [],
+      "model_sources": [],
+      "kernel_sources": [],
+      "errors": [
+        "pull: HTTP Error 429: Too Many Requests"
+      ],
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/pablodiegoo/generalist-gaming-agent-starter-notebook: HTTP Error 404: Not Found",
+          "/kernels/output/pablodiegoo/generalist-gaming-agent-starter-notebook/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
+    },
+    {
+      "ref": "martynaplomecka/gga-starter-gemma-4-31b-on-transformers",
+      "title": "GGA Starter: Gemma 4 31B on Transformers",
+      "author": "MartynaPlomecka",
+      "list_score": 0.0,
+      "votes": 463,
+      "last_run": "2026-12-05T16:16:08.8416363Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "version": 4,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [],
+      "model_sources": [
+        "google/gemma-4/Other/gemma-4-31b-it-qat-w4a16-ct/2"
+      ],
+      "kernel_sources": [],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 12589,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/martynaplomecka/gga-starter-gemma-4-31b-on-transformers: HTTP Error 404: Not Found",
+          "/kernels/output/martynaplomecka/gga-starter-gemma-4-31b-on-transformers/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
+    },
+    {
+      "ref": "martynaplomecka/gga-starter-drex-max-decision-model",
+      "title": "GGA Starter: Drex Max Decision Model",
+      "author": "MartynaPlomecka",
+      "list_score": 0.0,
+      "votes": 385,
+      "last_run": "2026-12-05T16:16:09.748055Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "version": 3,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [],
+      "model_sources": [
+        "nace-ai/drex-max/Transformers/v1/1"
+      ],
+      "kernel_sources": [],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 11734,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/martynaplomecka/gga-starter-drex-max-decision-model: HTTP Error 404: Not Found",
+          "/kernels/output/martynaplomecka/gga-starter-drex-max-decision-model/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
+    },
+    {
       "ref": "ozertuu/gga-agent-0-429",
-      "score": 0.0,
-      "error": "File is not a zip file"
+      "title": "GGA Agent 0.429+",
+      "author": "Ertu\u011frul \u00d6zer",
+      "list_score": 0.0,
+      "votes": 179,
+      "last_run": "2026-12-05T16:17:25.9684889Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+      "version": 22,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 291876,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/ozertuu/gga-agent-0-429: HTTP Error 404: Not Found",
+          "/kernels/output/ozertuu/gga-agent-0-429/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
     },
     {
-      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
-      "score": 0.0
-    },
-    {
-      "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
-      "score": 0.0
-    },
-    {
-      "ref": "dosjannazirbayev/notebook47bfca4f36",
-      "score": 0.0
-    },
-    {
-      "ref": "flexonafft/qwen-you-have-10-minutes-gga",
-      "score": 0.0
+      "ref": "kozykappa/gga-lb-0-360",
+      "title": "GGA LB[0.360]",
+      "author": "Kydyrbek Kozykorpesh",
+      "list_score": 0.0,
+      "votes": 155,
+      "last_run": "2026-12-05T16:17:27.138491Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "version": 8,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "kernel_sources": [],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 218449,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/kozykappa/gga-lb-0-360: HTTP Error 404: Not Found",
+          "/kernels/output/kozykappa/gga-lb-0-360/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
     },
     {
       "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
-      "score": 0.0
+      "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+      "author": "Pratham Jain",
+      "list_score": 0.0,
+      "votes": 140,
+      "last_run": "2026-12-05T16:17:28.1890714Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "version": 2,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 278831,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor: HTTP Error 404: Not Found",
+          "/kernels/output/kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
     },
     {
-      "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
-      "score": 0.0
+      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "author": "Pratham Jain",
+      "list_score": 0.0,
+      "votes": 85,
+      "last_run": "2026-12-05T16:17:29.2398088Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "version": 2,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [
+        "dfranzen/pennyroyal-v253"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 282214,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode: HTTP Error 404: Not Found",
+          "/kernels/output/kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
     },
     {
-      "ref": "ozertuu/gga-sglang-cache-builder",
-      "score": 0.0
+      "ref": "huikang/gga-public-solver",
+      "title": "GGA Public Solver",
+      "author": "Tong Hui Kang",
+      "list_score": 0.0,
+      "votes": 73,
+      "last_run": "2026-12-05T16:17:30.2649638Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+      "version": 15,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [
+        "huikang/cuda-13-0-nvcc",
+        "huikang/gga-scripted-solvers",
+        "huikang/sglang-qwen4-cu130"
+      ],
+      "model_sources": [
+        "huikang/qwen4-35b-a3b-fp8/Transformers/default/2"
+      ],
+      "kernel_sources": [],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 186805,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/huikang/gga-public-solver: HTTP Error 404: Not Found",
+          "/kernels/output/huikang/gga-public-solver/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
+    },
+    {
+      "ref": "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local",
+      "title": "GGA | Glitched 15: 3\u219215 | Terraform: 0\u21920.831 Local",
+      "author": "\u0414\u0432\u043e\u0440\u043a\u0438\u043d \u0415\u0432\u0433\u0435\u043d\u0438\u0439 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u0438\u0447",
+      "list_score": 0.0,
+      "votes": 81,
+      "last_run": "2026-12-05T16:17:31.3440149Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "version": 47,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [
+        "alexchilton/gga-open-jam-games-test-set",
+        "dfranzen/pennyroyal-v253"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 809902,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local: HTTP Error 404: Not Found",
+          "/kernels/output/evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
     },
     {
       "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
-      "score": 0.0
-    },
-    {
-      "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
-      "score": 0.0
+      "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+      "author": "Areeb Ali",
+      "list_score": 0.0,
+      "votes": 69,
+      "last_run": "2026-12-05T16:17:47.7366593Z",
+      "language": "python",
+      "kernel_type": "notebook",
+      "enable_gpu": true,
+      "enable_internet": false,
+      "machine": "NvidiaRtxPro6000",
+      "docker": "",
+      "version": 39,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "dataset_sources": [
+        "alexchilton/gga-open-jam-games-test-set",
+        "dfranzen/pennyroyal-v253"
+      ],
+      "model_sources": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "kernel_sources": [
+        "ozertuu/gga-sglang-cache-builder"
+      ],
+      "errors": [],
+      "code_files": [
+        "notebook.ipynb.gz",
+        "notebook.txt"
+      ],
+      "code_chars": 321524,
+      "output": {
+        "files": [],
+        "skipped": [],
+        "error": "HTTP Error 404: Not Found"
+      },
+      "logs": {
+        "errors": [
+          "/kernels/logs/areebbb/gga-0-387-when-should-an-agent-ignore-its-coach: HTTP Error 404: Not Found",
+          "/kernels/output/areebbb/gga-0-387-when-should-an-agent-ignore-its-coach/execution.log: HTTP Error 404: Not Found"
+        ]
+      }
     }
   ],
   "extra": {
-    "listed": 30
+    "listed": 30,
+    "competition": {
+      "n_files": 20,
+      "downloaded": [
+        {
+          "name": "__init__.py",
+          "mb": 0.0
+        },
+        {
+          "name": "assets.sha256",
+          "mb": 0.01
+        }
+      ],
+      "errors": [
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/app.js",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/UI/playerLife2_green.png",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "name": "assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/crosshair177_scaled.png",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ],
+      "total_mb": 0.0
+    }
   }
 }
