@@ -1,0 +1,5 @@
+$ kaggle competitions submissions -c generalist-gaming-agent --csv
+--- rc=0
+No submissions found
+
+--- stderr

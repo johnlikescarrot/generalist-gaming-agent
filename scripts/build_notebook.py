@@ -1,120 +1,169 @@
 #!/usr/bin/env python3
-"""Assemble the submission notebook from ``notebook/agent.py``.
+"""Build our competition notebook from the best pulled top entry.
 
-The generated notebook is the deliverable that gets published to Kaggle:
+The public notebooks are reused with their credits intact (Kaggle's code-sharing
+rules); this script only re-assembles the notebook so it can be pushed from this
+repository, adds an honest "what changed in this version" header, and applies an
+optional patch layer (notebook/patches.json).
 
-1. markdown header (provenance, design, expected behaviour)
-2. ``%%writefile /kaggle/working/agent.py`` with the agent source
-3. import/self-test cell (fails loudly instead of silently scoring 0)
-4. inference-server cell, guarded for local vs. rerun execution
+Usage:  python scripts/build_notebook.py [--entry ozertuu__gga-agent-0-429]
 """
 from __future__ import annotations
 
+import argparse
 import json
+import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENT = ROOT / "notebook" / "agent.py"
-NOTEBOOK = ROOT / "notebook" / "gga_agent.ipynb"
+ENTRIES = ROOT / "research" / "entries"
+NOTEBOOK_DIR = ROOT / "notebook"
+OUT_NB = NOTEBOOK_DIR / "gga_generalist_agent.ipynb"
+OUT_META = NOTEBOOK_DIR / "kernel-metadata.json"
+SLUG = "gga-generalist-agent"
+TITLE = "GGA Generalist Agent"
 
-HEADER = """# Generalist Gaming Agent: exploration-first bandit policy
+OUR_HEADER = """# {title}
 
-No model server, no network, no GPU dependency. `Agent.__init__` is instant, so
-no decision is ever late for a scheduling reason; the 90 s decision budget is
-never in play.
+Our submission build, driven from a GitHub Actions pipeline that pulls the public top entries,
+reviews them statically and re-pushes the strongest stack with our own improvements.
 
-**How it plays 32 unseen games**
+**Base:** [{entry}](https://www.kaggle.com/code/{entry}) (public score {score}) — pulled from the
+competition code listing on {date}. The base notebook's own credits and cells are kept unchanged
+further down; the sample-game solvers, the SGLang Qwen3.8-Flash-Next server and the stateful
+thinking coach are its authors' work, credited in the cells that follow.
 
-* **Self-supervised reward from pixels.** Every decision is credited with how
-  much the screen changed (`obs.frames` / `obs.history`), so the agent learns
-  *this* game's productive inputs within seconds, from raw frames only.
-* **UCB bandit over generic macros** (`hold_keys`, timed `sequence`, `click`,
-  `drag`, `scroll`, `wait`), pruned by the controls brief
-  (`obs.info["controls"]`) so an arrow-key game never wastes decisions on drags.
-* **Unstick ladder.** Static screens (menus, intros, "level complete") are
-  detected by a coarse 8x8 frame-delta tracker and resolved by escalating clicks,
-  Enter/Space, arrows and scrolls.
-* **Curriculum within a game.** 55% of the clock is exploration, then the
-  agent exploits the macro with the highest observed novelty-per-action.
-* **Never raises.** All observations are read defensively and every action is
-  validated against the advertised tool schemas; anything unexpected becomes
-  `skip`, which keeps the previous inputs running.
+**Changes in this version**
+
+{changes}
+
+Pipeline state and analysis live in the companion repository
+`johnlikescarrot/generalist-gaming-agent` (`research/`, `docs/`).
 """
 
-SERVE = '''# Serve the agent. In the competition rerun the harness drives `Agent.step`
-# for all 32 games; locally this writes a placeholder submission.parquet.
-import os
 
-from kaggle_evaluation.gga.gga_inference_server import GGAInferenceServer
-
-server = GGAInferenceServer()
-if os.environ.get("KAGGLE_IS_COMPETITION_RERUN"):
-    server.run()
-else:
-    server.run_local_gateway()
-'''
-
-SELFTEST = '''# Fail fast if the agent cannot be imported or cannot answer a synthetic step.
-import importlib.util
-import sys
-
-spec = importlib.util.spec_from_file_location("gga_agent", "/kaggle/working/agent.py")
-module = importlib.util.module_from_spec(spec)
-sys.modules["gga_agent"] = module
-spec.loader.exec_module(module)
-
-agent = module.Agent()
+def load_entry(entry: str) -> tuple[Path, dict]:
+    src = ENTRIES / entry
+    nbs = sorted(src.glob("*.ipynb"))
+    if not nbs:
+        raise SystemExit(f"no notebook in {src}")
+    meta = json.loads((src / "kernel-metadata.json").read_text())
+    score = (src / "SCORE.txt").read_text().strip() if (src / "SCORE.txt").exists() else ""
+    score = score or "n/a (listing did not report a score)"
+    return nbs[0], {**meta, "display_score": score}
 
 
-class _Obs:
-    info = {"width": 640, "height": 480, "description": "Collect coins.",
-            "controls": "Arrow keys to move, Space to jump, click to select"}
-    elapsed_s = 0.0
-    remaining_s = 600.0
-    image = None
-    last_action = None
+def best_entry() -> str:
+    """Highest public score among fully pulled entries."""
+    best, best_score = None, float("-inf")
+    for d in sorted(ENTRIES.iterdir()):
+        nbs = list(d.glob("*.ipynb"))
+        if not nbs:
+            continue
+        try:
+            score = float((d / "SCORE.txt").read_text().strip() or 0)
+        except ValueError:
+            score = 0.0
+        if score > best_score:
+            best, best_score = d.name, score
+    if best is None:
+        raise SystemExit("no entries pulled yet")
+    return best
 
 
-action = agent.step(_Obs(), [{"name": name} for name in
-                            ("click", "move", "drag", "scroll", "press_key", "hold_keys",
-                             "key_down", "key_up", "wait", "sequence", "skip")])
-print("smoke action:", action)
-assert action is not None
-'''
+def apply_patches(nb: dict, patches: list[dict]) -> tuple[dict, list[str]]:
+    """Patches are applied by matching a unique substring of a cell's source."""
+    applied = []
+    for patch in patches:
+        needle = patch["match"]
+        hits = [c for c in nb["cells"] if needle in "".join(c["source"])]
+        if len(hits) != 1:
+            applied.append(f"SKIPPED ({len(hits)} matches): {patch.get('note', needle[:60])}")
+            continue
+        cell = hits[0]
+        src = "".join(cell["source"])
+        src = src.replace(patch["old"], patch["new"], 1) if patch.get("old") else src + patch["append"]
+        cell["source"] = src
+        applied.append(f"applied: {patch.get('note', needle[:60])}")
+    return nb, applied
 
 
-def code_cell(src: str, cell_id: str) -> dict:
-    return {"cell_type": "code", "execution_count": None, "id": cell_id,
-            "metadata": {}, "outputs": [], "source": src.splitlines(keepends=True)}
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--entry", default=None)
+    ap.add_argument("--changes", default=None, help="markdown bullet list for the header")
+    ap.add_argument("--patch", default=None, help="preset name under notebook/patches/")
+    args = ap.parse_args()
 
+    entry = args.entry or best_entry()
+    nb_path, meta = load_entry(entry)
+    nb = json.loads(nb_path.read_text())
 
-def md_cell(src: str, cell_id: str) -> dict:
-    return {"cell_type": "markdown", "id": cell_id,
-            "metadata": {}, "source": src.splitlines(keepends=True)}
+    patches_file = NOTEBOOK_DIR / "patches.json"
+    if args.patch:
+        cand = NOTEBOOK_DIR / "patches" / (args.patch if args.patch.endswith(".json") else args.patch + ".json")
+        if not cand.exists():
+            raise SystemExit(f"no such patch preset: {cand}")
+        patches_file = cand
+    applied = []
+    if patches_file.exists():
+        nb, applied = apply_patches(nb, json.loads(patches_file.read_text()))
 
+    changes = args.changes
+    if changes is None:
+        cf = NOTEBOOK_DIR / "changes.md"
+        changes = cf.read_text() if cf.exists() else "- Baseline reproduction of the best public stack; no behavioural change yet."
+    if applied:
+        changes += "\n\nPatch log:\n" + "\n".join(f"- `{a}`" for a in applied)
 
-def main() -> None:
-    agent_src = AGENT.read_text(encoding="utf-8")
-    if "\n%%" in agent_src:
-        raise SystemExit("agent.py must not contain a cell magic line")
-    cells = [
-        md_cell(HEADER, "candidate-overview"),
-        code_cell("%%writefile /kaggle/working/agent.py\n" + agent_src, "agent-source"),
-        code_cell(SELFTEST, "agent-smoke-test"),
-        code_cell(SERVE, "inference-server"),
-    ]
-    nb = {
-        "cells": cells,
-        "metadata": {
-            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-            "language_info": {"name": "python", "version": "3.11"},
-        },
-        "nbformat": 4,
-        "nbformat_minor": 5,
+    header = {
+        "cell_type": "markdown",
+        "metadata": {},
+        "source": OUR_HEADER.format(
+            title=TITLE, entry=entry, score=meta.get("display_score", "?"),
+            date=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            changes=changes.strip(),
+        ).splitlines(keepends=True),
     }
-    NOTEBOOK.write_text(json.dumps(nb, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote {NOTEBOOK} ({len(cells)} cells, {len(agent_src)} chars of agent source)")
+    nb["cells"] = [header] + nb["cells"]
+
+    NOTEBOOK_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_NB.write_text(json.dumps(nb, indent=1, ensure_ascii=False))
+    (NOTEBOOK_DIR / "BUILD.txt").write_text(
+        f"entry={entry}\npatch={args.patch or 'none'}\ncells={len(nb['cells'])}\n"
+        f"built={datetime.now(timezone.utc).isoformat()}\napplied={applied}\n")
+
+    user = os.environ.get("GGA_USER", "").strip()
+    if not user:
+        uf = ROOT / ".gga/username.txt"
+        user = uf.read_text().strip() if uf.exists() else ""
+    if not user:
+        raise SystemExit("no Kaggle username: run scripts/whoami.py first or set GGA_USER")
+    out_meta = {
+        "id": f"{user}/{SLUG}",
+        "title": TITLE,
+        "code_file": OUT_NB.name,
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": False,
+        "enable_gpu": True,
+        "enable_tpu": False,
+        "enable_internet": False,
+        "keywords": meta.get("keywords", ["gpu"]),
+        "dataset_sources": meta.get("dataset_sources", []),
+        "kernel_sources": meta.get("kernel_sources", []),
+        "competition_sources": ["generalist-gaming-agent"],
+        "model_sources": meta.get("model_sources", []),
+        "docker_image": meta.get("docker_image"),
+        "machine_shape": meta.get("machine_shape", "NvidiaRtxPro6000"),
+    }
+    OUT_META.write_text(json.dumps({k: v for k, v in out_meta.items() if v is not None}, indent=2) + "\n")
+    print(f"built {OUT_NB.relative_to(ROOT)} from {entry} ({len(nb['cells'])} cells) -> {out_meta['id']}")
+    for a in applied:
+        print(" ", a)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,0 +1,23 @@
+label,score,idea
+"GGA Agent 0.351+ (ozertuu; old title, page shows 0.429): turns-mode agent + fixes from other notebooks",0.429,"Pratham Jain's turns-mode agent plus fixes from other public notebooks: controller dry run, aiming ahead, scroll and clear commands, restart handling, faster start"
+"GGA 0.415 (was 0.399): + turns mode (Pratham Jain; same code, the page score changed)",0.415,The 0.388 notebook plus a turns mode: the coach can declare a game turn-based and play its own mouse moves one at a time while the actor waits
+"GGA 0.388: stateful thinking coach, controllers (Pratham Jain; two runs of it: 0.374 and 0.388)",0.388,"The 0.360 stack with a coach that thinks (2000 tokens), keeps one conversation per game, sees a changes image and the frame before a game over, and can write a small controller for fast games"
+"Our run of ozertuu's 0.429 notebook (this notebook, v27; FULL_COMMIT=False only change)",0.361,"Our own submission 59446316, cells unchanged except one setting"
+"Our run of Pratham Jain's 0.388 notebook (this notebook, v23; 0.388 as the author states)",0.361,"Our own submission 59292526, cells unchanged; a first submission of it ended with a Kaggle system error"
+"GGA LB[0.360] v4: crop, program commit, input fix, thinking coach (kozykappa)",0.36,"The 0.339 family plus the game-area crop, programs that finish their 1.5 s timed part, the input-attribution fix and a coach that reasons; the number is the author's run"
+"Merge + coach ACT line when stuck (alexchilton, 0.350 as stated by the author)",0.35,"The 0.326 merge, plus the coach's ACT line played when the actor is stuck (2 unchanged frames, a loop, or a flat score)"
+"Our run of Pratham Jain's turns-mode notebook (this notebook, v25; its page then said 0.399)",0.341,"Our own submission 59385612, cells unchanged"
+Tuned copy of the 0.326 merge (ozertuu),0.339,"alexchilton's merge with a cumulative LEARNED memory, earlier unstick, 15 s coach window, a shorter start-step menu wait"
+Qwen agent by parthenos (Code tab),0.338,"The QwenFN agent with scripted solvers for the four practice games, as shown on the Code tab"
+"Start step + Qwen + coach + solvers (alexchilton, 0.326 / 0.328)",0.328,"A merge: huikang's four practice-game solvers, parthenos' Qwen agent, lightningv08's background coach, plus a start step"
+GGA Public Solver (huikang),0.328,Scripted pixel solvers for the four practice games; the Qwen agent for every other game
+"Our run of ozertuu's 0.339 notebook (this notebook, v13)",0.326,"Our own submission 58941828, cells unchanged"
+"GGA Agent 0.360+ (ozertuu, v2 stack) our run of it",0.323,"The same stack without the thinking coach, plus a prebuilt SGLang cache; its author's page said 0.360, our submission 59027939 read 0.323"
+Relay Arcade (avazaku),0.322,"Specialists for the four practice games, a timing gate, a Qwen actor and coach for the rest"
+"Our runs of the 0.326 merge and of ozertuu's logic (v11, v12)",0.322,"Our own submissions 58912453 and 58938523, both 0.322"
+"Qwen 125B + 4 practice-game controllers (lightningv08, V13)",0.291,"A 125B Qwen model for unknown games, plus a hand-written controller for each of the four practice games"
+Start step + no wait (alexchilton),0.138,"The host Gemma starter, plus a start step in code and no 1.25 s padding"
+Async planner (kozykappa),0.129,"Gemma plans 1-3 s of play in a small command language, in a background thread"
+Planner-actor + coach (sidhaarthshree),0.113,"Fast actor plus a slower reflective coach, motion hints, 0-999 coordinate grid"
+Host Gemma starter (our submission),0.093,Unchanged; our own submission 58797459
+Host Drex Max starter (reported by alexchilton),0.056,Unchanged; the same author measured 0.056 and 0.058 on two runs

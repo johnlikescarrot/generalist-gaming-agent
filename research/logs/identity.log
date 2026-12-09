@@ -1,0 +1,5 @@
+$ python -c import os,requests,json;h={'Authorization':'Bearer '+os.environ['KAGGLE_API_TOKEN']};print(requests.get('https://www.kaggle.com/api/v1/kernels/list?user=' + os.environ.get('GGA_USER','') ,headers=h,timeout=30).status_code)
+--- rc=0 attempt=0
+429
+
+--- stderr

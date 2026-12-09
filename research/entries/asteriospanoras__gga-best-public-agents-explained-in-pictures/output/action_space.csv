@@ -1,0 +1,12 @@
+tool,group,log10_actions,actions_or_note
+click,pointer,6.681241237375588,"4,800,000"
+move,pointer,6.204119982655925,"1,600,000"
+drag,pointer,16.885361220031513,"76,800,000,000,000,000"
+scroll,pointer,13.760567236188118,"57,619,201,600,000"
+press_key,keyboard,6.1673173347481764,"1,470,000"
+hold_keys,keyboard,16.674200129893393,"47,228,062,564,690,000"
+key_down,keyboard,2.167317334748176,147
+key_up,keyboard,2.167317334748176,147
+wait,timing,4.301029995663981,"20,000"
+skip,timing,0.0,1
+sequence,program,4756.290759650436,about 10^4756 (up to 200 steps)

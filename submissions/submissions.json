@@ -1,0 +1,24 @@
+[
+  {
+    "notebook": "/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166",
+    "id": 59556479,
+    "error": "",
+    "version": null,
+    "date": "2026-12-08T16:35:18.197Z",
+    "status": "pending",
+    "public": "",
+    "private": "",
+    "description": "s10 v2: opener/restart guard + proven 0.429 stack"
+  },
+  {
+    "notebook": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190",
+    "id": 59555397,
+    "error": "",
+    "version": null,
+    "date": "2026-12-08T16:11:14.737Z",
+    "status": "pending",
+    "public": "",
+    "private": "",
+    "description": "probe: can we submit a public kernel"
+  }
+]

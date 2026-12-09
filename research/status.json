@@ -1,0 +1,115 @@
+{
+  "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin": {
+    "rank": 3,
+    "score": "",
+    "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "dosjannazirbayev/notebook47bfca4f36": {
+    "rank": 4,
+    "score": "",
+    "ref": "dosjannazirbayev/notebook47bfca4f36",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 10
+  },
+  "flexonafft/qwen-you-have-10-minutes-gga": {
+    "rank": 5,
+    "score": "",
+    "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor": {
+    "rank": 6,
+    "score": "",
+    "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388": {
+    "rank": 7,
+    "score": "",
+    "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "ozertuu/gga-sglang-cache-builder": {
+    "rank": 8,
+    "score": "",
+    "ref": "ozertuu/gga-sglang-cache-builder",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 8
+  },
+  "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach": {
+    "rank": 9,
+    "score": "",
+    "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "dennis6886/gga-agent-qwen-actor-and-background-coach": {
+    "rank": 10,
+    "score": "",
+    "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local": {
+    "rank": 11,
+    "score": "",
+    "ref": "evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local",
+    "pull_ok": false,
+    "pull_err": "404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel\n\nThe resource was not found. Check the spelling of the reference you passed.\nReferences are usually '<owner>/<slug>', which you can find in the resource's URL.\nTo search for one, try 'kaggle search <query>'.\n",
+    "output_ok": true,
+    "pruned": 0
+  },
+  "salemali7/gga-v7-hud-3min-video-check-the-output": {
+    "rank": 12,
+    "score": "",
+    "ref": "salemali7/gga-v7-hud-3min-video-check-the-output",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 37
+  },
+  "dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob": {
+    "rank": 13,
+    "score": "",
+    "ref": "dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "ctogaurav/gga-v39-fresh-stall": {
+    "rank": 14,
+    "score": "",
+    "ref": "ctogaurav/gga-v39-fresh-stall",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "asteriospanoras/gga-best-public-agents-explained-in-pictures": {
+    "rank": 15,
+    "score": "",
+    "ref": "asteriospanoras/gga-best-public-agents-explained-in-pictures",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  },
+  "alexchilton/gga-0-369-failure-notes-two-frames-measured": {
+    "rank": 16,
+    "score": "",
+    "ref": "alexchilton/gga-0-369-failure-notes-two-frames-measured",
+    "pull_ok": true,
+    "output_ok": true,
+    "pruned": 7
+  }
+}

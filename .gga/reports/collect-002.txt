@@ -1,0 +1,124 @@
+# job collect-002
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+## cli
+Kaggle CLI 2.2.5
+## stdout
+a-coach-agent-fixes-noise-a-b-lb-0-388
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/ozertuu__gga-sglang-cache-builder ozertuu/gga-sglang-cache-builder
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/ozertuu__gga-sglang-cache-builder/output ozertuu/gga-sglang-cache-builder
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/areebbb__gga-0-387-when-should-an-agent-ignore-its-coach/output areebbb/gga-0-387-when-should-an-agent-ignore-its-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach dennis6886/gga-agent-qwen-actor-and-background-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach/output dennis6886/gga-agent-qwen-actor-and-background-coach
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/evgendvorkin__gga-glitched-15-3-15-terraform-0-0-831-local evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/evgendvorkin__gga-glitched-15-3-15-terraform-0-0-831-local/output evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output salemali7/gga-v7-hud-3min-video-check-the-output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/salemali7__gga-v7-hud-3min-video-check-the-output/output salemali7/gga-v7-hud-3min-video-check-the-output
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dariushafshar__gga-0-371-0-344-coach-actor-one-line-knob dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dariushafshar__gga-0-371-0-344-coach-actor-one-line-knob/output dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/ctogaurav__gga-v39-fresh-stall ctogaurav/gga-v39-fresh-stall
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/ctogaurav__gga-v39-fresh-stall/output ctogaurav/gga-v39-fresh-stall
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures asteriospanoras/gga-best-public-agents-explained-in-pictures
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output asteriospanoras/gga-best-public-agents-explained-in-pictures
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/alexchilton__gga-0-369-failure-notes-two-frames-measured alexchilton/gga-0-369-failure-notes-two-frames-measured
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You have been rate limited. Wait a little while before retrying.
+
+[fail] kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/alexchilton__gga-0-369-failure-notes-two-frames-measured/output alexchilton/gga-0-369-failure-notes-two-frames-measured
+429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+
+You have been rate limited. Wait a little while before retrying.
+
+[ok] kaggle competitions download -c generalist-gaming-agent -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/data
+
+## stderr
+cp: cannot create directory '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/data/code/gga': No such file or directory
+cp: cannot create directory '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/data/code/kaggle_evaluation': No such file or directory
+cp: cannot create directory '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/data/code/kit': No such file or directory
+cp: cannot create directory '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/data/code/assets': No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/kaggle_collect.py", line 146, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/kaggle_collect.py", line 137, in main
+    z.unlink()
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py", line 1147, in unlink
+    os.unlink(self)
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/data/generalist-gaming-agent.zip'
+
+## rc=1

@@ -1,0 +1,9 @@
+$ kaggle competitions leaderboard -c generalist-gaming-agent --download -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research
+--- rc=0
+Downloading generalist-gaming-agent.zip to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research
+
+
+--- stderr
+
+  0%|          | 0.00/63.1k [00:00<?, ?B/s]
+100%|██████████| 63.1k/63.1k [00:00<00:00, 168MB/s]

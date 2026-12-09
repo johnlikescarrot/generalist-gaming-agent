@@ -1,0 +1,7 @@
+$ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/evgendvorkin__gga-glitched-15-3-15-terraform-0-0-831-local evgendvorkin/gga-glitched-15-3-15-terraform-0-0-831-local
+--- rc=1 attempt=3
+404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.

@@ -1,0 +1,3 @@
+$ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/ctogaurav__gga-v39-fresh-stall ctogaurav/gga-v39-fresh-stall
+--- rc=0 attempt=0
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/ctogaurav__gga-v39-fresh-stall

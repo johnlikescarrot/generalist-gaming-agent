@@ -1,0 +1,42 @@
+# job collect-005
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+heartbeat HB-collect-005.txt
+## cli
+Kaggle CLI 2.2.5
+## username
+unknown ( st())\n    print(c._session.send(r).json().get('userName',''))
+                                                                   ^
+SyntaxError: unexpected character after line continuation character
+)
+## stdout
+[fail] identity
+[fail] pull_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin
+    rate limited, sleeping 20s
+[ok] pull_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin
+[ok] output_shoryakumarmishra_gga-rebuild-0-399-credited-kindasomethin
+[ok] pull_dosjannazirbayev_notebook47bfca4f36
+[ok] output_dosjannazirbayev_notebook47bfca4f36
+[ok] pull_flexonafft_qwen-you-have-10-minutes-gga
+[fail] output_flexonafft_qwen-you-have-10-minutes-gga
+    rate limited, sleeping 20s
+[fail] output_flexonafft_qwen-you-have-10-minutes-gga
+    rate limited, sleeping 45s
+[ok] output_flexonafft_qwen-you-have-10-minutes-gga
+[fail] pull_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor
+    rate limited, sleeping 20s
+[ok] pull_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor
+[ok] output_kindasomethin_gga-0-388-stateful-thinking-coach-fast-actor
+[ok] pull_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388
+[ok] output_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388
+listing refs=100
+batch=2:7 todo=5
+3. shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin score= pull=True out=True
+4. dosjannazirbayev/notebook47bfca4f36 score= pull=True out=True
+5. flexonafft/qwen-you-have-10-minutes-gga score= pull=True out=True
+6. kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor score= pull=True out=True
+7. goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 score= pull=True out=True
+
+## stderr
+
+## rc=0

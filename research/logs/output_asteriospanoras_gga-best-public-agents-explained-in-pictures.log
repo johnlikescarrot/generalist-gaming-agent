@@ -1,0 +1,141 @@
+$ kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output asteriospanoras/gga-best-public-agents-explained-in-pictures
+--- rc=0 attempt=0
+Downloading agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/__pycache__/agent.cpython-313.pyc
+Downloading action_space.csv to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/action_space.csv
+Downloading agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/agent.py
+Downloading latency_budget.csv to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/latency_budget.csv
+Downloading o1_actions.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/__pycache__/o1_actions.cpython-313.pyc
+Downloading o1_agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/o1_actions.py
+Downloading o1_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/o1_agent.py
+Downloading o1_perception.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/o1_perception.py
+Downloading o1_pickers.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/o1/o1_pickers.py
+Downloading public_agents_board.csv to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/public_agents_board.csv
+Downloading scripted_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/scripted_agent.py
+Downloading __init__.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/asteriospanoras__gga-best-public-agents-explained-in-pictures/output/gga-best-public-agents-explained-in-pictures.log 
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 1.20MB/s]
+
+  0%|          | 0.00/555 [00:00<?, ?B/s]
+100%|██████████| 555/555 [00:00<00:00, 4.68MB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 254kB/s]
+
+  0%|          | 0.00/1.74k [00:00<?, ?B/s]
+100%|██████████| 1.74k/1.74k [00:00<00:00, 4.32MB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 1.45MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 1.35MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 18.0MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 6.06MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 7.56MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 50.2MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 51.0MB/s]
+
+  0%|          | 0.00/3.63k [00:00<?, ?B/s]
+100%|██████████| 3.63k/3.63k [00:00<00:00, 23.7MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 2.52MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 698kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 2.53MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 30.9MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 1.31MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 7.72MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 1.41MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 18.9MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 5.77MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 1.22MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 5.87MB/s]

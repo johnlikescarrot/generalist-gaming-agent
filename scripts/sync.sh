@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Sync local working branch with the bot-updated remote branch, then push.
+# Rebase the local branch onto the remote (GitHub Actions commits reports back)
+# and push. Safe to re-run; never switches branches.
 set -u
+branch="$(git rev-parse --abbrev-ref HEAD)"
+msg="${1:-sync}"
 git add -A
-git commit -q -m "$1" || echo "no local changes"
-git fetch -q origin
-for i in 1 2 3; do
-  if git push -q origin HEAD 2>/tmp/p.err; then echo "PUSH OK"; exit 0; fi
-  git fetch -q origin
-  git rebase -q "origin/$(git rev-parse --abbrev-ref HEAD)" 2>/tmp/r.err || { echo "rebase fail"; tail -3 /tmp/r.err; git rebase --abort; }
-  sleep 2
+git -c user.email=arena@users.noreply.github.com -c user.name=arena commit -q -m "$msg" || true
+for i in 1 2 3 4 5; do
+  git pull -q --rebase --autostash origin "$branch" || { sleep 4; continue; }
+  if git push -q origin HEAD:"$branch"; then echo "pushed $(git rev-parse --short HEAD)"; exit 0; fi
+  sleep 4
 done
-echo "PUSH FAILED"; tail -5 /tmp/p.err; exit 1
+echo "push failed"; exit 1

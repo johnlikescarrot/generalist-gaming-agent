@@ -1,0 +1,1 @@
+{"op": "full", "id": "full-001", "args": ["--entry", "ozertuu__gga-agent-0-429", "--wait-pending", "14400", "--push-wait", "600", "--push-tries", "12", "--message", "baseline v1: 0.429 stack, quick-save + rerun"]}

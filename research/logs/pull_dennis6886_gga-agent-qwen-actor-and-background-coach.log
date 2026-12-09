@@ -1,0 +1,3 @@
+$ kaggle kernels pull -m -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach dennis6886/gga-agent-qwen-actor-and-background-coach
+--- rc=0 attempt=0
+Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/dennis6886__gga-agent-qwen-actor-and-background-coach

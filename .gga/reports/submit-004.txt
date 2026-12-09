@@ -1,0 +1,62 @@
+# job submit-004
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+heartbeat HB-submit-004.txt
+## cli
+Kaggle CLI 2.2.5
+## username
+unknown ( # sdk probe failed: NameError("name 'ApiGetModelRequest' is not defined")
+# rest probe 200
+)
+## build
+built notebook/gga_generalist_agent.ipynb from ozertuu__gga-agent-0-429 (35 cells) -> sonnguyen10/gga-generalist-agent
+
+## submit
+[16:42:57] owner=sonnguyen10
+[16:42:57] $ python scripts/build_notebook.py --entry ozertuu__gga-agent-0-429 -> rc=0
+[16:42:57] built notebook/gga_generalist_agent.ipynb from ozertuu__gga-agent-0-429 (35 cells) -> sonnguyen10/gga-generalist-agent
+[16:42:58] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[16:42:58] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:42:58] GPU session quota busy; attempt 1/14, waiting 330s
+[16:48:30] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[16:48:30] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:48:30] GPU session quota busy; attempt 2/14, waiting 330s
+[16:54:02] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[16:54:02] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:54:02] GPU session quota busy; attempt 3/14, waiting 330s
+[16:59:33] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[16:59:33] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:59:33] GPU session quota busy; attempt 4/14, waiting 330s
+[17:05:05] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:05:05] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:05:05] GPU session quota busy; attempt 5/14, waiting 330s
+[17:10:37] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:10:37] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:10:37] GPU session quota busy; attempt 6/14, waiting 330s
+[17:16:09] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:16:09] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:16:09] GPU session quota busy; attempt 7/14, waiting 330s
+[17:21:40] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:21:40] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:21:40] GPU session quota busy; attempt 8/14, waiting 330s
+[17:27:12] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:27:12] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:27:12] GPU session quota busy; attempt 9/14, waiting 330s
+[17:32:44] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:32:44] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:32:44] GPU session quota busy; attempt 10/14, waiting 330s
+[17:38:15] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:38:15] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:38:15] GPU session quota busy; attempt 11/14, waiting 330s
+[17:43:47] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:43:47] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:43:47] GPU session quota busy; attempt 12/14, waiting 330s
+[17:49:19] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:49:19] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:49:19] GPU session quota busy; attempt 13/14, waiting 330s
+[17:54:50] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook -> rc=0
+[17:54:50] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:54:50] GPU session quota busy; attempt 14/14, waiting 330s
+[18:00:20] push failed or version unknown
+
+## submit rc=4

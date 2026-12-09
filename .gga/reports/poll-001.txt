@@ -1,0 +1,17 @@
+# job poll-001
+cwd=/home/runner/work/generalist-gaming-agent/generalist-gaming-agent
+branch=arena/b472d602-generalist-gaming-agent
+heartbeat HB-poll-001.txt
+## cli
+Kaggle CLI 2.2.5
+# Submission ledger (best public score first)
+
+Updated 2026-12-08 18:26 UTC · `generalist-gaming-agent`
+
+| # | public | private | status | notebook | version | submitted | note |
+|---:|---:|---:|---|---|---:|---|---|
+| 1 | — | — | pending | `/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166` | 59556479 | 2026-12-08T16:35:18.197Z | s10 v2: opener/restart guard + proven 0.429 stack |
+| 2 | — | — | pending | `/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190` | 59555397 | 2026-12-08T16:11:14.737Z | probe: can we submit a public kernel |
+leaderboard top: [('Daniel Franzen', '0.588'), ('Majkel', '0.505'), ('Elias T.-H. Shieh', '0.494'), ('Android', '0.490'), ('Keith Tyser', '0.477')]
+
+## rc=0

@@ -1,0 +1,125 @@
+$ kaggle kernels output -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388
+--- rc=0 attempt=0
+Downloading agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/__pycache__/agent.cpython-313.pyc
+Downloading agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/agent.py
+Downloading o1_actions.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_actions.cpython-313.pyc
+Downloading o1_agent.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_agent.cpython-313.pyc
+Downloading o1_perception.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/__pycache__/o1_perception.cpython-313.pyc
+Downloading o1_actions.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_actions.py
+Downloading o1_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_agent.py
+Downloading o1_perception.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_perception.py
+Downloading o1_pickers.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/o1/o1_pickers.py
+Downloading scripted_agent.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/scripted_agent.py
+Downloading __init__.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__init__.py
+Downloading __init__.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__/__init__.cpython-313.pyc
+Downloading dispatch.cpython-313.pyc to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/__pycache__/dispatch.cpython-313.pyc
+Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/asteroid_capitalist.py
+Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/blarglike.py
+Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/cavebots.py
+Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/dispatch.py
+Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/generic.py
+Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/solvers/off_line.py
+Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output
+
+Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/submission.parquet
+Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/research/entries/goodpjw2008__gga-coach-agent-fixes-noise-a-b-lb-0-388/output/gga-coach-agent-fixes-noise-a-b-lb-0-388.log 
+
+--- stderr
+
+  0%|          | 0.00/162 [00:00<?, ?B/s]
+100%|██████████| 162/162 [00:00<00:00, 1.16MB/s]
+
+  0%|          | 0.00/27.0 [00:00<?, ?B/s]
+100%|██████████| 27.0/27.0 [00:00<00:00, 209kB/s]
+
+  0%|          | 0.00/19.3k [00:00<?, ?B/s]
+100%|██████████| 19.3k/19.3k [00:00<00:00, 4.96MB/s]
+
+  0%|          | 0.00/18.2k [00:00<?, ?B/s]
+100%|██████████| 18.2k/18.2k [00:00<00:00, 4.43MB/s]
+
+  0%|          | 0.00/13.0k [00:00<?, ?B/s]
+100%|██████████| 13.0k/13.0k [00:00<00:00, 56.6MB/s]
+
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]
+100%|██████████| 14.9k/14.9k [00:00<00:00, 41.9MB/s]
+
+  0%|          | 0.00/14.5k [00:00<?, ?B/s]
+100%|██████████| 14.5k/14.5k [00:00<00:00, 66.2MB/s]
+
+  0%|          | 0.00/7.92k [00:00<?, ?B/s]
+100%|██████████| 7.92k/7.92k [00:00<00:00, 45.8MB/s]
+
+  0%|          | 0.00/7.06k [00:00<?, ?B/s]
+100%|██████████| 7.06k/7.06k [00:00<00:00, 41.6MB/s]
+
+  0%|          | 0.00/245 [00:00<?, ?B/s]
+100%|██████████| 245/245 [00:00<00:00, 2.14MB/s]
+
+  0%|          | 0.00/84.0 [00:00<?, ?B/s]
+100%|██████████| 84.0/84.0 [00:00<00:00, 771kB/s]
+
+  0%|          | 0.00/224 [00:00<?, ?B/s]
+100%|██████████| 224/224 [00:00<00:00, 1.93MB/s]
+
+  0%|          | 0.00/4.59k [00:00<?, ?B/s]
+100%|██████████| 4.59k/4.59k [00:00<00:00, 29.0MB/s]
+
+  0%|          | 0.00/17.7k [00:00<?, ?B/s]
+100%|██████████| 17.7k/17.7k [00:00<00:00, 4.36MB/s]
+
+  0%|          | 0.00/15.7k [00:00<?, ?B/s]
+100%|██████████| 15.7k/15.7k [00:00<00:00, 3.62MB/s]
+
+  0%|          | 0.00/18.8k [00:00<?, ?B/s]
+100%|██████████| 18.8k/18.8k [00:00<00:00, 4.52MB/s]
+
+  0%|          | 0.00/2.66k [00:00<?, ?B/s]
+100%|██████████| 2.66k/2.66k [00:00<00:00, 15.0MB/s]
+
+  0%|          | 0.00/633 [00:00<?, ?B/s]
+100%|██████████| 633/633 [00:00<00:00, 4.84MB/s]
+
+  0%|          | 0.00/17.9k [00:00<?, ?B/s]
+100%|██████████| 17.9k/17.9k [00:00<00:00, 4.26MB/s]
+
+  0%|          | 0.00/853 [00:00<?, ?B/s]
+100%|██████████| 853/853 [00:00<00:00, 6.56MB/s]
