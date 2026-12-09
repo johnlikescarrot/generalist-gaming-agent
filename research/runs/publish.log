@@ -1,0 +1,55 @@
++ case "$ACTION" in
++ python scripts/push_submit.py ship c02_turn_tuned
+pushing johnlikescarrot/gga-6d9c-c02-turn-tuned (c02_turn_tuned.ipynb)
+  attempt 1/24: version=0 error='Maximum batch GPU session count of 2 reached.'
+  retrying in 90s
+  attempt 2/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 180s
+  attempt 3/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 270s
+  attempt 4/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 360s
+  attempt 5/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 450s
+  attempt 6/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 540s
+  attempt 7/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 8/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 9/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 10/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 11/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 12/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 13/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 14/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 15/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 16/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 17/24: version=None error='exception: 409 Client Error: Conflict for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 18/24: version=None error='exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 19/24: version=None error='exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 20/24: version=None error='exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 21/24: version=None error='exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 22/24: version=None error='exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 23/24: version=None error='exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+  attempt 24/24: version=None error='exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'
+  retrying in 600s
+logged: {'ts': '2026-12-08T23:45:51Z', 'candidate': 'c02_turn_tuned', 'ref': 'johnlikescarrot/gga-6d9c-c02-turn-tuned', 'action': 'push', 'version': None, 'error': 'exception: 401 Client Error: Unauthorized for url: https://api.kaggle.com/v1/kernels.KernelsApiService/SaveKernel'}
+  run status: {'status': 'timeout', 'error': "Cannot access kernel 'johnlikescarrot/gga-6d9c-c02-turn-tuned' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_le"}
+logged: {'candidate': 'c02_turn_tuned', 'ref': 'johnlikescarrot/gga-6d9c-c02-turn-tuned', 'action': 'status', 'status': 'timeout', 'error': "Cannot access kernel 'johnlikescarrot/gga-6d9c-c02-turn-tuned' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_le"}
+no version recorded; cannot submit
