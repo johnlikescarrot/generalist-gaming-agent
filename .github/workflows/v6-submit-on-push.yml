@@ -32,6 +32,7 @@ jobs:
       SLUG: gga-agent-v6-complete
       MESSAGE: "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)"
       MODE: submit
+      VERSION: "2"
       WAIT_MIN: "60"
     steps:
       - uses: actions/checkout@v4

@@ -160,7 +160,7 @@ def latest_version(ref: str) -> int | None:
         meta_path = tmp / "kernel-metadata.json"
         if meta_path.is_file():
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
-            for key in ("version", "currentVersionNumber", "current_version_number"):
+            for key in ("version", "currentVersionNumber", "current_version_number", "currentVersion", "versionNumber"):
                 v = meta.get(key)
                 if isinstance(v, int) and v > 0:
                     return v
@@ -401,7 +401,8 @@ def main() -> int:
         if state != "complete":
             step("submit", ok=False, why=f"kernel is {state}")
             return 4
-        version = latest_version(ref)
+        env_ver = (os.environ.get("VERSION") or "").strip()
+        version = int(env_ver) if env_ver.isdigit() else latest_version(ref)
         step("version", using=version)
 
     ok = submit(ref, version)
