@@ -225,6 +225,25 @@ def wait_run(ref: str, minutes: float) -> str:
     return state
 
 
+TRANSIENT = ("cuda unavailable", "no cuda gpus", "libcuda.so", "cuda driver", "failed to load cuda",
+             "nvidia-smi", "no supported device", "cuda initialization", "no kernel image is available",
+             "invalid device function", "out of memory")
+
+
+def transient_signature(text: str) -> str:
+    """The infrastructure signature behind an ERROR run, or ''.
+
+    The 0.429 stack intermittently lands on a worker without a visible GPU and dies
+    with `AssertionError: CUDA unavailable` ~2 min in; the identical cell passes on the
+    next worker, so the fix is to re-roll the assignment with a fresh version.
+    """
+    low = (text or "").lower()
+    for sig in TRANSIENT:
+        if sig in low:
+            return sig
+    return ""
+
+
 def dump_log(ref: str) -> None:
     OPS.mkdir(parents=True, exist_ok=True)
     code, out = run(["kaggle", "kernels", "logs", ref], timeout=600)
@@ -233,6 +252,7 @@ def dump_log(ref: str) -> None:
     marks = ("flash-next ready", "serving at", "agent error", "traceback", "error", "cuda unavailable")
     keep = [l for l in (out or "").splitlines() if any(m in l.lower() for m in marks)]
     step("run_log", rc=code, chars=len(out or ""), marks=keep[-12:])
+    return out or ""
 
 
 def quota() -> dict:
@@ -264,8 +284,21 @@ def submit(ref: str, version: int | None) -> bool:
     args = ["kaggle", "competitions", "submit", "-c", COMP, "-k", ref, "-f", "submission.parquet", "-m", msg]
     if version:
         args += ["-v", str(version)]
-    code, out = run(args, timeout=600)
-    ok = code == 0 and "error" not in out.lower()[:800]
+    ok, out = False, ""
+    for attempt in range(1, 7):
+        code, out = run(args, timeout=600)
+        ok = code == 0 and "error" not in out.lower()[:800]
+        if ok:
+            break
+        low = out.lower()
+        # Kaggle rejects a code submission while an earlier one is still scoring, and
+        # 400s the whole request; wait for the slot instead of burning the run.
+        if "pending" in low or "400" in low or "429" in low or "too many" in low:
+            log(f"submit not accepted (attempt {attempt}); waiting 10 min for the pending slot")
+            step("submit_retry", attempt=attempt, tail=out[-300:])
+            time.sleep(600)
+            continue
+        break
     step("submit", ok=ok, rc=code, version=version, tail=out[-800:])
     if ok:
         STATE["result"]["submitted"] = {"ref": ref, "version": version, "message": msg, "at": now()}
@@ -332,17 +365,27 @@ def main() -> int:
 
     version = None
     if mode == "full":
-        version = push(ref)
-        if version is None:
-            step("push", ok=False, why="not accepted (GPU sessions busy?)")
-            dump_log(ref)
-            return 3
-        step("pushed", version=version)
-        state = wait_run(ref, float(os.environ.get("WAIT_MIN", "120")))
-        dump_log(ref)
-        if state != "complete":
-            step("wait", final=state, note="not submitting a version that did not run")
-            return 4
+        attempts = int(os.environ.get("MAX_KERNEL_ATTEMPTS", "4"))
+        for kernel_attempt in range(1, attempts + 1):
+            version = push(ref)
+            if version is None:
+                step("push", ok=False, why="not accepted (GPU sessions busy?)")
+                dump_log(ref)
+                return 3
+            step("pushed", version=version, kernel_attempt=kernel_attempt)
+            state = wait_run(ref, float(os.environ.get("WAIT_MIN", "120")))
+            log_text = dump_log(ref)
+            if state == "complete":
+                break
+            sig = transient_signature(log_text)
+            STATE.setdefault("kernel_attempts", []).append(
+                {"attempt": kernel_attempt, "version": version, "state": state, "signature": sig})
+            save()
+            if state != "error" or kernel_attempt == attempts:
+                step("wait", final=state, note="not submitting a version that did not run")
+                return 4
+            log(f"run ERRORed with a {sig or 'unknown'} signature; re-rolling the worker with a new version")
+            time.sleep(60)
         latest = latest_version(ref)
         STATE["result"]["latest_version"] = latest
         version = latest or version

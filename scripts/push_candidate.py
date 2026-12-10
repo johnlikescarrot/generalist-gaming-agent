@@ -74,7 +74,7 @@ def main() -> int:
         (OUT / f"push_{ref.split('/')[-1]}.json").write_text(json.dumps(report, indent=2))
 
     if not args.skip_verify:
-        base = ROOT / "top10" / "08_ozertuu_gga-sglang-cache-builder" / "gga-sglang-cache-builder.ipynb"
+        base = ROOT / "submissions" / "baseline-v1" / "gga-agent-0-429.ipynb"
         rc, out = sh([sys.executable, "scripts/verify_synth.py", str(nb), "--base-agent", str(base)], 300)
         report["verify"] = out[-3000:]
         if rc != 0:
