@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T15:29:20Z",
+  "at": "2026-12-10T15:07:37Z",
   "blocked_gpu_slots": false,
   "exit": 0,
-  "notebook": "submissions/v6-union/gga-agent-v6-union.ipynb",
-  "ref": "sonnguyen10/gga-agent-v6-union",
-  "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-union\n",
-  "version": 2
+  "notebook": "submissions/c1-v34-multigenre/c1-v34-multigenre.ipynb",
+  "ref": "sonnguyen10/gga-c1-v34-multigenre",
+  "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c1-v34-multigenre\n",
+  "version": 1
 }

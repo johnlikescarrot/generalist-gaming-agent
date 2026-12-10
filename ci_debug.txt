@@ -1,11 +1,13 @@
 ===== debug =====
-Thu Dec 10 14:16:09 UTC 2026
+Thu Dec 10 15:30:19 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-9aa65dd ops: results run=48563060829 [skip ci]
+1353800 ops(read): ledger refresh
 arena/5d2b8ad1-generalist-gaming-agent
 --- changed:
  M ci_debug.txt
- M ci_logs/ops_ship.txt
  M ci_state/task_history.jsonl
-?? ci_state/last_ship.json
-?? ci_state/token_candidates.json
+ M registry.md
+?? ci_logs/ops_ledger.txt
+?? ci_state/scores_state.json
+?? scores/PR_TITLE.txt
+?? scores/ledger.csv
