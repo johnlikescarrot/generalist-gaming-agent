@@ -5,10 +5,6 @@ name: Submit high-performance notebook
 on:
   workflow_dispatch:
     inputs:
-      kaggle_token:
-        description: "Kaggle API token (only if the repo secret is not configured)"
-        required: false
-        default: ""
       mode:
         description: "submit = push+submit when possible; collect = only record scores"
         type: choice
@@ -43,7 +39,7 @@ jobs:
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
-          INPUT_TOKEN: ${{ inputs.kaggle_token }}
+          INPUT_TOKEN: ""
         run: |
           set +x
           TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"

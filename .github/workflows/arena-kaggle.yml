@@ -24,11 +24,6 @@ on:
         description: "submit mode: submit even while another is pending"
         required: false
         default: "false"
-      kaggle_token:
-        description: "optional KAGGLE_API_TOKEN override"
-        required: false
-        default: ""
-
 permissions:
   contents: write
   pull-requests: write
@@ -57,7 +52,7 @@ jobs:
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
-          INPUT_TOKEN: ${{ inputs.kaggle_token }}
+          INPUT_TOKEN: ""
         run: |
           set +x
           TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"

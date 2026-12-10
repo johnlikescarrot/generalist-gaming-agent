@@ -8,11 +8,6 @@ name: Continuous optimize and submit
 on:
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
-        required: false
-        default: ""
-        type: string
       version:
         description: "Version to build (submissions/<version>/) e.g. v2"
         required: true
@@ -43,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
