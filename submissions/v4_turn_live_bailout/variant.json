@@ -1,0 +1,47 @@
+{
+  "name": "v4_turn_live_bailout",
+  "slug": "gga-v4-turn-live-bailout",
+  "slug_from_title": "gga-v4-turn-live-bailout",
+  "title": "GGA V4 Turn Live Bailout",
+  "base_ref": "ozertuu/gga-agent-0-429",
+  "base_dir": "submissions/baseline-v1",
+  "base_meta": {
+    "id": "sonnguyen10/gga-agent",
+    "title": "Gga Agent",
+    "code_file": "gga-agent-0-429.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "keywords": [
+      "gpu"
+    ],
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+    "machine_shape": "NvidiaRtxPro6000"
+  },
+  "patches": [
+    "define_live_motion_frame_threshold",
+    "reset_live_motion_counter_each_game",
+    "bail_out_of_turn_wait_on_persistent_live_motion"
+  ],
+  "inject": [],
+  "hypothesis": "Some games classified as turn-based continue changing without input. After the existing TURN_QUIET_S window, four consecutive live-motion observations should release the turn hold and let the low-latency actor respond instead of continuing to skip.",
+  "expected": "Unscored experiment on the best public 0.429 source. No score above 0.588 is claimed; the handoff is not isolated by the source entries and requires an official Kaggle run.",
+  "kernel_id": "sonnguyen10/gga-v4-turn-live-bailout",
+  "notebook_bytes": 324842
+}

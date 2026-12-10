@@ -50,9 +50,15 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def state_path() -> Path:
+    """A status probe runs alongside the long job, so it writes its own record."""
+    name = "v5_state.json" if (os.environ.get("MODE") or "full") != "status" else "v5_status.json"
+    return OPS / name
+
+
 def save() -> None:
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "v5_state.json").write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
+    state_path().write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
 
 
 def step(name: str, **fields) -> None:
@@ -112,6 +118,25 @@ def discover_username() -> str | None:
             first = line.split(",")[0].strip()
             if "/" in first:
                 return first.split("/")[0]
+    # Never build "None/<slug>" kernel refs: Kaggle rejects an empty owner with an
+    # opaque error.  Fall back to the account name recorded in committed state.
+    for rel in (".gga/username.txt", "research/account.txt", "ops/identity.json"):
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix == ".json":
+            try:
+                value = str(json.loads(text).get("username") or "")
+            except Exception:  # noqa: BLE001
+                value = ""
+        else:
+            m = re.search(r"(?:username|user)\s*[:=]\s*([A-Za-z0-9_.-]+)", text)
+            value = m.group(1) if m else text.strip().splitlines()[0].strip() if text.strip() else ""
+        value = value.strip()
+        if re.fullmatch(r"[A-Za-z0-9_.-]+", value or ""):
+            log(f"username resolved from committed state ({rel}): {value}")
+            return value
     return None
 
 
@@ -200,6 +225,25 @@ def wait_run(ref: str, minutes: float) -> str:
     return state
 
 
+TRANSIENT = ("cuda unavailable", "no cuda gpus", "libcuda.so", "cuda driver", "failed to load cuda",
+             "nvidia-smi", "no supported device", "cuda initialization", "no kernel image is available",
+             "invalid device function", "out of memory")
+
+
+def transient_signature(text: str) -> str:
+    """The infrastructure signature behind an ERROR run, or ''.
+
+    The 0.429 stack intermittently lands on a worker without a visible GPU and dies
+    with `AssertionError: CUDA unavailable` ~2 min in; the identical cell passes on the
+    next worker, so the fix is to re-roll the assignment with a fresh version.
+    """
+    low = (text or "").lower()
+    for sig in TRANSIENT:
+        if sig in low:
+            return sig
+    return ""
+
+
 def dump_log(ref: str) -> None:
     OPS.mkdir(parents=True, exist_ok=True)
     code, out = run(["kaggle", "kernels", "logs", ref], timeout=600)
@@ -208,16 +252,22 @@ def dump_log(ref: str) -> None:
     marks = ("flash-next ready", "serving at", "agent error", "traceback", "error", "cuda unavailable")
     keep = [l for l in (out or "").splitlines() if any(m in l.lower() for m in marks)]
     step("run_log", rc=code, chars=len(out or ""), marks=keep[-12:])
+    return out or ""
 
 
 def quota() -> dict:
     code, out = run(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=180)
     rows = []
+    header = (out.splitlines() or [""])[0].split(",")
     for line in out.splitlines()[1:]:
         parts = line.split(",")
-        if len(parts) >= 5:
-            rows.append({"ref": parts[0], "date": parts[2], "desc": ",".join(parts[3:-2]),
-                         "status": parts[-2], "public": parts[-1]})
+        if len(parts) != len(header):
+            continue                      # a description with a comma would shift the columns
+        row = dict(zip(header, parts))
+        rows.append({"ref": row.get("ref", ""), "date": row.get("date", ""),
+                     "desc": row.get("description", ""), "status": row.get("status", ""),
+                     "public": row.get("publicScore", "")})
+    OPS.mkdir(parents=True, exist_ok=True)
     (OPS / "v5_submissions.csv").write_text(out or "", encoding="utf-8")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     used = sum(1 for r in rows if r["date"].startswith(today))
@@ -234,16 +284,59 @@ def submit(ref: str, version: int | None) -> bool:
     args = ["kaggle", "competitions", "submit", "-c", COMP, "-k", ref, "-f", "submission.parquet", "-m", msg]
     if version:
         args += ["-v", str(version)]
-    code, out = run(args, timeout=600)
-    ok = code == 0 and "error" not in out.lower()[:800]
+    ok, out = False, ""
+    for attempt in range(1, 7):
+        code, out = run(args, timeout=600)
+        ok = code == 0 and "error" not in out.lower()[:800]
+        if ok:
+            break
+        low = out.lower()
+        # Kaggle rejects a code submission while an earlier one is still scoring, and
+        # 400s the whole request; wait for the slot instead of burning the run.
+        if "pending" in low or "400" in low or "429" in low or "too many" in low:
+            log(f"submit not accepted (attempt {attempt}); waiting 10 min for the pending slot")
+            step("submit_retry", attempt=attempt, tail=out[-300:])
+            time.sleep(600)
+            continue
+        break
     step("submit", ok=ok, rc=code, version=version, tail=out[-800:])
     if ok:
         STATE["result"]["submitted"] = {"ref": ref, "version": version, "message": msg, "at": now()}
         save()
         q2 = quota()
         STATE["result"]["submissions"] = q2["rows"][:3]
+        best = max((float(r["public"]) for r in q2["rows"] if r["public"].strip()), default=None)
+        STATE["result"]["best_public"] = best
+        write_scores(q2["rows"], best)
         save()
     return ok
+
+
+LEDGER = ROOT / "submissions" / "v5-guards" / "SCORES.md"
+BEGIN = "<!-- v5:scores:begin -->"
+END = "<!-- v5:scores:end -->"
+
+
+def write_scores(rows: list[dict], best: float | None) -> None:
+    """Record the account's submissions in a reviewable table (idempotent)."""
+    lines = [BEGIN, "", "## v5 submission ledger (written by the Kaggle command channel)", ""]
+    lines.append("| submission | created | status | public | description |")
+    lines.append("|---:|---|---|---:|---|")
+    for r in rows:
+        lines.append(f"| {r['ref']} | {r['date'][:19]} | {r['status'].replace('SubmissionStatus.', '')} "
+                     f"| {r['public'] or '—'} | {r['desc'][:90]} |")
+    lines += ["", f"Best public score of this account: **{best if best is not None else 'none yet'}**.",
+              "Target: above the leader's 0.588.", "", END]
+    text = "\n".join(lines)
+    if LEDGER.is_file():
+        old = LEDGER.read_text(encoding="utf-8")
+        if BEGIN in old and END in old:
+            head = old.split(BEGIN)[0]
+            tail = old.split(END, 1)[1]
+            text = head + text + tail
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_text(text + "\n", encoding="utf-8")
+    log(f"wrote {LEDGER}")
 
 
 def main() -> int:
@@ -255,29 +348,44 @@ def main() -> int:
     credentials()
     user = discover_username()
     slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    if not user:
+        step("whoami", ok=False, why="no Kaggle username (set KAGGLE_USERNAME or commit .gga/username.txt)")
+        return 2
     ref = f"{user}/{slug}"
     STATE["kernel_ref"] = ref
     step("whoami", user=user, ref=ref)
 
     if mode == "status":
         q = quota()
-        step("status", state=status_state(ref), quota={"today": q["today"], "pending": q["pending"]},
-             recent=q["rows"][:5])
+        best = max((float(r["public"]) for r in q["rows"] if r["public"].strip()), default=None)
+        step("status", kernel_state=status_state(ref),
+             quota={"today": q["today"], "pending": q["pending"]}, recent=q["rows"][:5], best=best)
+        write_scores(q["rows"], best)
         return 0
 
     version = None
     if mode == "full":
-        version = push(ref)
-        if version is None:
-            step("push", ok=False, why="not accepted (GPU sessions busy?)")
-            dump_log(ref)
-            return 3
-        step("pushed", version=version)
-        state = wait_run(ref, float(os.environ.get("WAIT_MIN", "120")))
-        dump_log(ref)
-        if state != "complete":
-            step("wait", final=state, note="not submitting a version that did not run")
-            return 4
+        attempts = int(os.environ.get("MAX_KERNEL_ATTEMPTS", "4"))
+        for kernel_attempt in range(1, attempts + 1):
+            version = push(ref)
+            if version is None:
+                step("push", ok=False, why="not accepted (GPU sessions busy?)")
+                dump_log(ref)
+                return 3
+            step("pushed", version=version, kernel_attempt=kernel_attempt)
+            state = wait_run(ref, float(os.environ.get("WAIT_MIN", "120")))
+            log_text = dump_log(ref)
+            if state == "complete":
+                break
+            sig = transient_signature(log_text)
+            STATE.setdefault("kernel_attempts", []).append(
+                {"attempt": kernel_attempt, "version": version, "state": state, "signature": sig})
+            save()
+            if state != "error" or kernel_attempt == attempts:
+                step("wait", final=state, note="not submitting a version that did not run")
+                return 4
+            log(f"run ERRORed with a {sig or 'unknown'} signature; re-rolling the worker with a new version")
+            time.sleep(60)
         latest = latest_version(ref)
         STATE["result"]["latest_version"] = latest
         version = latest or version
@@ -301,10 +409,11 @@ if __name__ == "__main__":
     save()
     tail = []
     try:
-        tail = (OPS / "v5_state.json").read_text(encoding="utf-8").splitlines()[-40:]
+        tail = state_path().read_text(encoding="utf-8").splitlines()[-40:]
     except Exception:  # noqa: BLE001
         pass
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "last_run.log").write_text("\n".join(tail) + "\n", encoding="utf-8")
+    log_name = "last_run.log" if (os.environ.get("MODE") or "full") != "status" else "last_status.log"
+    (OPS / log_name).write_text("\n".join(tail) + "\n", encoding="utf-8")
     log(f"exit {rc}")
     sys.exit(rc)

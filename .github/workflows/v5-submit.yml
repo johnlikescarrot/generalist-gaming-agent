@@ -7,6 +7,10 @@ name: GGA v5 submit
 # place Kaggle is ever called. Credentials come from the repository secret only.
 
 on:
+  # a scheduled run only reports (mode defaults to status below): it picks up the public
+  # score of the v5 submission when Kaggle publishes it, without spending quota.
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       notebook:
@@ -36,7 +40,9 @@ permissions:
   actions: read
 
 concurrency:
-  group: kaggle-api-global
+  # the long push/wait/submit job must never be cancelled by a status probe, and two
+  # writers must never race on the Kaggle quota: status runs get their own group.
+  group: kaggle-v5-${{ inputs.mode }}
   cancel-in-progress: false
 
 jobs:
@@ -48,11 +54,11 @@ jobs:
       KAGGLE_PACE_SECONDS: "5"
       PYTHONUNBUFFERED: "1"
       GGA_BRANCH: ${{ github.ref_name }}
-      NOTEBOOK: ${{ inputs.notebook }}
-      SLUG: ${{ inputs.slug }}
-      MESSAGE: ${{ inputs.message }}
-      MODE: ${{ inputs.mode }}
-      WAIT_MIN: ${{ inputs.wait_min }}
+      NOTEBOOK: ${{ inputs.notebook || 'submissions/v5-guards/gga-agent-v5-guards.ipynb' }}
+      SLUG: ${{ inputs.slug || 'gga-agent-v5-guards' }}
+      MESSAGE: ${{ inputs.message || 'v5 guards' }}
+      MODE: ${{ inputs.mode || 'status' }}
+      WAIT_MIN: ${{ inputs.wait_min || '120' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,10 +83,11 @@ jobs:
           echo "token length: ${#KAGGLE_API_TOKEN}"
 
       - name: Validate the notebook before spending a GPU slot
+        if: env.MODE != 'status'
         run: |
           python - <<'PY'
-          import ast, json, pathlib, sys
-          p = pathlib.Path("${{ inputs.notebook }}")
+          import ast, json, os, pathlib, sys
+          p = pathlib.Path(os.environ["NOTEBOOK"])
           if not p.is_file():
               sys.exit(f"notebook not found: {p}")
           nb = json.loads(p.read_text(encoding="utf-8"))
