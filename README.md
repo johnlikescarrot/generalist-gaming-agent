@@ -4,7 +4,7 @@ Research, tooling and the live submission pipeline for the [Kaggle Generalist Ga
 
 The repository includes an experimental exploration-first policy in `notebook/agent.py`, earlier candidates under `submissions/`, and the current reproducible submission candidate at `notebook/gga_submission.ipynb`. It is built from the public 0.429 notebook with the V43 turn-live bailout and V34 bounded-replay guard (`python ci/build_candidate.py`; `--check` verifies exact reproducibility). The combined candidate has not been scored, and no score above 0.588 is claimed. Local tests can validate packaging and syntax but cannot reproduce the official hidden-game score.
 
-The Actions candidate queue prioritizes `v4` (`submissions/v4-synthesis/`) first, followed by `v4_turn_live_bailout` as a one-variable V43 ablation on the same public baseline. The ablation is unscored; its purpose is to measure the turn-live handoff separately from the synthesis candidate, not to imply a score gain.
+The Actions candidate queue prioritizes `v5` (`submissions/v5-synthesis/`), then `v4` (`submissions/v4-synthesis/`), followed by `v4_turn_live_bailout` as a one-variable V43 ablation on the public baseline. The ablation is unscored; it measures the turn-live handoff separately from the combined synthesis candidates rather than implying a score gain.
 
 ## Score-driven GitHub Actions (this branch)
 

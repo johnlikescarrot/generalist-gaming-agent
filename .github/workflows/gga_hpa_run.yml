@@ -1,8 +1,8 @@
 name: gga-hpa-run
 
-# Push-driven runner: a commit that touches requests/*.json (or this file, or the
-# pipeline scripts) starts a build for that variant. Dispatch registration in this
-# repository is unreliable, so the request file is the trigger.
+# Request-driven runner: changes to a request file, patch, or HPA script start the
+# corresponding variant. Workflow-file and auth-helper edits are deliberately not
+# push triggers, so modifying the safety plumbing cannot launch a Kaggle submission.
 #
 # requests/<variant>.json:
 #   {"variant": "v1", "submit": true, "wait_minutes": 150, "score_wait_minutes": 90,

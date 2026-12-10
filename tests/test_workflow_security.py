@@ -62,6 +62,15 @@ class WorkflowSecurityTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertFalse((Path(home) / ".kaggle" / "access_token").exists())
 
+    def test_auth_and_workflow_edits_do_not_auto_run_legacy_kaggle_jobs(self):
+        for name in ("analyze_entries.yml", "fetch_entries.yml"):
+            text = (WORKFLOWS / name).read_text(encoding="utf-8")
+            with self.subTest(workflow=name):
+                self.assertNotIn(f"      - '.github/workflows/{name}'", text)
+        hpa = (WORKFLOWS / "gga_hpa_run.yml").read_text(encoding="utf-8")
+        self.assertNotIn("      - 'scripts/kaggle_env.sh'", hpa)
+        self.assertNotIn("      - '.github/workflows/gga_hpa_run.yml'", hpa)
+
     def test_submission_is_manual_and_opt_in(self):
         push_submit = (WORKFLOWS / "push-submit.yml").read_text(encoding="utf-8")
         publish_submit = (WORKFLOWS / "publish-submit.yml").read_text(encoding="utf-8")

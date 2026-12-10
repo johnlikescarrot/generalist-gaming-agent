@@ -1,0 +1,19 @@
+{
+  "candidate": "v5-synthesis",
+  "base": "submissions/v4-synthesis/gga-agent-v4-synthesis.ipynb",
+  "baseline_public_score": 0.429,
+  "baseline_ref": "ozertuu/gga-agent-0-429",
+  "target": "> 0.588 (leader private 0.588)",
+  "sources": [
+    "top10/01_ozertuu_gga-agent-0-429 (0.429 baseline)",
+    "top10/02_kindasomethin_gga-0-415-thinking-coach-fast-actor-turn-mode (turn settle)",
+    "top10/05_flexonafft_qwen-you-have-10-minutes-gga (turn settle/live frames)",
+    "top10/07_goodpjw2008_gga-coach-agent-fixes-noise-a-b-lb-0-388 (reflection, stall recovery, ctl resume/quiet)",
+    "top10/09_areebbb_gga-0-387-when-should-an-agent-ignore-its-coach (coach gating guards, as used by #7 B7)",
+    "top10/10_dennis6886_gga-agent-qwen-actor-and-background-coach (turn-live handoff)",
+    "submissions/v3-unstick (frozen-screen throttle, carried via v4)",
+    "submissions/v4-synthesis (stagnation/endgame/cycle, carried forward)"
+  ],
+  "built_by": "scripts/build_v5.py (anchored patch build, ast-validated)",
+  "built_at_utc": "2026-12-10T00:00:00Z"
+}

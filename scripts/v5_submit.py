@@ -50,9 +50,15 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def state_path() -> Path:
+    """A status probe runs alongside the long job, so it writes its own record."""
+    name = "v5_state.json" if (os.environ.get("MODE") or "full") != "status" else "v5_status.json"
+    return OPS / name
+
+
 def save() -> None:
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "v5_state.json").write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
+    state_path().write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
 
 
 def step(name: str, **fields) -> None:
@@ -112,6 +118,25 @@ def discover_username() -> str | None:
             first = line.split(",")[0].strip()
             if "/" in first:
                 return first.split("/")[0]
+    # Never build "None/<slug>" kernel refs: Kaggle rejects an empty owner with an
+    # opaque error.  Fall back to the account name recorded in committed state.
+    for rel in (".gga/username.txt", "research/account.txt", "ops/identity.json"):
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix == ".json":
+            try:
+                value = str(json.loads(text).get("username") or "")
+            except Exception:  # noqa: BLE001
+                value = ""
+        else:
+            m = re.search(r"(?:username|user)\s*[:=]\s*([A-Za-z0-9_.-]+)", text)
+            value = m.group(1) if m else text.strip().splitlines()[0].strip() if text.strip() else ""
+        value = value.strip()
+        if re.fullmatch(r"[A-Za-z0-9_.-]+", value or ""):
+            log(f"username resolved from committed state ({rel}): {value}")
+            return value
     return None
 
 
@@ -255,14 +280,18 @@ def main() -> int:
     credentials()
     user = discover_username()
     slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    if not user:
+        step("whoami", ok=False, why="no Kaggle username (set KAGGLE_USERNAME or commit .gga/username.txt)")
+        return 2
     ref = f"{user}/{slug}"
     STATE["kernel_ref"] = ref
     step("whoami", user=user, ref=ref)
 
     if mode == "status":
         q = quota()
-        step("status", state=status_state(ref), quota={"today": q["today"], "pending": q["pending"]},
-             recent=q["rows"][:5])
+        step("status", kernel_state=status_state(ref),
+             quota={"today": q["today"], "pending": q["pending"]}, recent=q["rows"][:5],
+             best=max((float(r["public"]) for r in q["rows"] if r["public"].strip()), default=None))
         return 0
 
     version = None
@@ -301,10 +330,11 @@ if __name__ == "__main__":
     save()
     tail = []
     try:
-        tail = (OPS / "v5_state.json").read_text(encoding="utf-8").splitlines()[-40:]
+        tail = state_path().read_text(encoding="utf-8").splitlines()[-40:]
     except Exception:  # noqa: BLE001
         pass
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "last_run.log").write_text("\n".join(tail) + "\n", encoding="utf-8")
+    log_name = "last_run.log" if (os.environ.get("MODE") or "full") != "status" else "last_status.log"
+    (OPS / log_name).write_text("\n".join(tail) + "\n", encoding="utf-8")
     log(f"exit {rc}")
     sys.exit(rc)
