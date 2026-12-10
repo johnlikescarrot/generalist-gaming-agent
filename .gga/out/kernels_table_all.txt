@@ -1,0 +1,131 @@
+n= 100
+ozertuu/gga-agent-0-429 | votes 231 | GGA Agent 0.429+ | 2026-12-08
+kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode | votes 95 | GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode | 2026-12-05
+shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin | votes 15 | GGA rebuild 0.399 credited (kindasomethin) | 2026-12-05
+lopure/gga-agent-research | votes 8 | GGA Agent Research | 2026-12-09
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns | votes 7 | GGA Agent v1 | 64k Replay Coach + Faster Turns | 2026-12-08
+dosjannazirbayev/notebook47bfca4f36 | votes 31 | notebook47bfca4f36 | 2026-12-06
+ozertuu/gga-sglang-cache-builder | votes 30 | GGA SGLang Cache Builder | 2026-12-10
+dennis6886/gga-agent-qwen-actor-and-background-coach | votes 70 | GGA Agent | Qwen actor and background coach | 2026-12-10
+flexonafft/qwen-you-have-10-minutes-gga | votes 74 | Qwen, You Have 10 Minutes | GGA | 2026-12-09
+zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes | votes 0 | GGA bfix3 0.429 (v22 path + 5 coach fixes) | 2026-12-09
+ayhampar/gga-agent-coder-fast | votes 0 | gga-agent-coder-fast | 2026-12-07
+kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor | votes 143 | GGA 0.388 | Stateful Thinking Coach + Fast Actor | 2026-12-02
+goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 | votes 22 | GGA | Coach Agent Fixes + Noise A/B | LB 0.388 | 2026-12-10
+zhitaozou/gga-bfix5f | votes 0 | gga bfix5f | 2026-12-09
+areebbb/gga-0-387-when-should-an-agent-ignore-its-coach | votes 71 | GGA 0.387 | When Should an Agent Ignore Its Coach? | 2026-12-10
+zhitaozou/gga-bfix3f-fp8ple-5-coach-fixes | votes 0 | gga bfix3f fp8ple 5 coach fixes | 2026-12-09
+evgendvorkin/gga-cat-out-40-300-stay-off-the-line-11932 | votes 85 | GGA | Cat Out: 40→300 | Stay Off the Line: 11932 | 2026-12-10
+salemali7/gga-v7-hud-3min-video-check-the-output | votes 9 | GGA v7 HUD 3min video check the output | 2026-12-05
+dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob | votes 5 | GGA 0.371 / 0.344 | Coach + Actor, one-line knob | 2026-12-09
+ctogaurav/gga-v39-fresh-stall | votes 0 | GGA v39 fresh stall | 2026-12-05
+salemali7/gga-0-399-v7-hud-game | votes 3 | GGA 0.399 v7 HUD GAME | 2026-12-05
+asteriospanoras/gga-best-public-agents-explained-in-pictures | votes 49 | GGA | Best public agents, Explained in Pictures | 2026-12-06
+alexchilton/gga-0-369-failure-notes-two-frames-measured | votes 29 | GGA 0.369 | Failure Notes + Two Frames: Measured | 2026-12-10
+kozykappa/gga-lb-0-360 | votes 158 | GGA LB[0.360] | 2026-11-28
+huikang/gga-public-solver | votes 76 | GGA Public Solver | 2026-12-04
+lucifer19/black-cat-reflex-gga-baseline-agent | votes 7 | 🐈‍⬛ Black Cat Reflex | GGA Baseline Agent | 2026-12-04
+ctogaurav/gga-v34-kindred | votes 0 | GGA v34 kindred | 2026-12-10
+lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers | votes 47 | 0.354 | Qwen3.8-Flash-Next Writes Game Controllers | 2026-12-04
+alexchilton/gga-qwen-coach-ca2 | votes 24 | GGA Qwen Coach CA2 | 2026-11-27
+hohohozzz/gga-qwen3-8-flash-next-baseline | votes 2 | GGA Qwen3-8 Flash-Next Baseline | 2026-12-05
+ctogaurav/gga-v11-commit | votes 1 | GGA v11 commit | 2026-12-10
+nihilisticneuralnet/gga-qwen3-8-flash-next-agent | votes 65 | GGA: Qwen3.8 Flash Next agent | 2026-12-02
+ctogaurav/gga-v12-rescue | votes 0 | GGA v12 rescue | 2026-12-10
+masumhuq/gga-v1-fork-0360 | votes 7 | GGA v1 fork 0360 | 2026-12-01
+mobeenfatimah/gga-lb-0-36 | votes 0 | GGA-LB [0.36] | 2026-12-02
+foooty/gga-v14-supersynth-sub | votes 0 | gga-v14-supersynth-sub | 2026-12-09
+zhitaozou/gga-bfix10f | votes 0 | gga bfix10f | 2026-12-10
+rishabhbafnaiiitd/gga-adaptive-vla-fast-reflex-solver | votes 12 | 🎮 GGA: Adaptive VLA & Fast-Reflex Solver | 2026-11-30
+ctogaurav/gga-v6-qwen-coach-start | votes 2 | GGA v6 Qwen Coach Start | 2026-11-28
+emreobanmm/gga-qwen-v360q | votes 2 | gga-qwen-v360q | 2026-11-30
+salemali7/gga-v2 | votes 8 | GGA v2 | 2026-11-27
+avazaku/relay-arcade-qwen-and-visual-specialists | votes 11 | Relay Arcade | Qwen and Visual Specialists | 2026-12-02
+samanyu1808/gga-agent | votes 4 | gga agent | 2026-11-27
+arizalfirdaus123/gga-score-anatomy-and-qwen-stack-explained | votes 6 | GGA Score Anatomy and Qwen Stack Explained | 2026-12-01
+ctogaurav/gga-v13-motion | votes 0 | GGA v13 motion | 2026-12-05
+swx7ppj/gga-agent-339 | votes 0 | GGA agent 339 | 2026-11-26
+b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab | votes 3 | GGA Guide [0.325 LB] | 56-NB Synthesis & Live Lab | 2026-11-27
+orel1986/gga-0339-fork | votes 3 | gga 0339 fork | 2026-11-26
+masumhuq/gga-v2 | votes 0 | GGA v2 | 2026-11-30
+orel1986/gga-0326-fork | votes 2 | gga 0326 fork | 2026-11-26
+swx7ppj/gga-agent-327 | votes 0 | GGA agent 327 | 2026-11-27
+orel1986/gga-autopilot-fork | votes 0 | gga autopilot fork | 2026-11-26
+raj0321/gga-badge-fork-kozykappa-0-327-lb | votes 0 | GGA badge fork Kozykappa 0.327 LB | 2026-11-27
+liuzewen123/gga-coach-actor-0388 | votes 1 | gga coach actor 0388 | 2026-12-04
+kriptmwan/hybrid-gemma-4-31b-public-solvers-v3-fast-replies | votes 0 | Hybrid Gemma 4 31B Public Solvers V3 Fast Replies | 2026-11-27
+ctogaurav/gga-v14-score | votes 0 | GGA v14 score | 2026-12-05
+kriptmwan/hybrid-gemma-4-31b-public-solvers-v2 | votes 1 | Hybrid Gemma 4 31B Public Solvers V2 | 2026-11-26
+kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt | votes 1 | Hybrid Gemma 4 31B Public Solvers V4 Play Prompt | 2026-11-27
+swx7ppj/gga-gemma4-solver | votes 0 | GGA gemma4 solver | 2026-11-26
+kriptmwan/hybrid-gemma-4-31b-public-solvers-v5-feedback | votes 0 | Hybrid Gemma 4 31B Public Solvers V5 Feedback | 2026-11-27
+sheroleg/gga-gemma-4-background-planner-cpu-reflex | votes 7 | GGA: Gemma 4 Background Planner + CPU Reflex | 2026-11-25
+salemali7/gga-fast-vllm-agent | votes 8 | GGA Fast vLLM Agent | 2026-12-02
+ctogaurav/gga-v8-controller-reflex14 | votes 1 | GGA v8 controller reflex14 | 2026-11-28
+arsen123/gemma-4-game-agent-start-step-sustained-fire | votes 4 | Gemma 4 Game Agent | Start Step + Sustained Fire | 2026-11-25
+hohohozzz/gga-modular-v1-coach-actor-scoreproxy | votes 2 | GGA Modular V1 Coach Actor ScoreProxy | 2026-12-09
+mayakaripel/gga-agent-qwen-actor-and-background-coach | votes 0 | GGA Agent | Qwen actor and background coach | 2026-12-10
+sheroleg/gga-cpu-specialists-adaptive-explorer-no-gpu | votes 7 | GGA: CPU Specialists + Adaptive Explorer (no GPU) | 2026-11-25
+ctogaurav/gga-cpu-v38-wasd | votes 0 | Gga Cpu V38 Wasd | 2026-12-03
+ctogaurav/gga-cpu-v29-mash | votes 2 | Gga Cpu V29 Mash | 2026-12-01
+ctogaurav/gga-cpu-v10-hold-release | votes 1 | GGA CPU v10 hold release | 2026-11-27
+ctogaurav/gga-cpu-v26-menu | votes 0 | Gga Cpu V26 Menu | 2026-11-29
+zhitaozou/gga-rtx-0-429 | votes 0 | GGA rtx 0.429 | 2026-12-08
+zhitaozou/gga-bintel-0-429 | votes 0 | GGA bintel 0.429 | 2026-12-08
+zhitaozou/gga-vintel-0-429 | votes 0 | GGA vintel 0.429 | 2026-12-08
+ctogaurav/gga-cpu-reflex-no-model | votes 0 | GGA CPU reflex (no model) | 2026-11-25
+ctogaurav/gga-cpu-v15-td2 | votes 1 | GGA CPU v15 td2 | 2026-11-28
+ctogaurav/gga-cpu-v18-putt16 | votes 0 | GGA CPU v18 putt16 | 2026-11-28
+ctogaurav/gga-cpu-v20 | votes 0 | Gga Cpu V20 | 2026-11-29
+ctogaurav/gga-cpu-v9-tiles-no-model | votes 1 | GGA CPU v9 tiles (no model) | 2026-11-27
+ctogaurav/gga-cpu-v12-2048 | votes 1 | gga-cpu-v12-2048 | 2026-11-28
+ctogaurav/gga-cpu-v25-fallback | votes 0 | Gga Cpu V25 Fallback | 2026-11-30
+dariushafshar/gga-cpu-only-0-196-public-lb-sample-games-alone | votes 11 | GGA CPU-only: 0.196 public LB, sample games alone | 2026-12-10
+ctogaurav/gga-cpu-v23 | votes 0 | Gga Cpu V23 | 2026-11-29
+ctogaurav/gga-cpu-v27-road | votes 0 | Gga Cpu V27 Road | 2026-11-30
+ctogaurav/gga-cpu-v19 | votes 2 | Gga Cpu V19 | 2026-11-29
+ctogaurav/gga-cpu-v21 | votes 0 | Gga Cpu V21 | 2026-11-29
+ctogaurav/gga-cpu-v22 | votes 0 | Gga Cpu V22 | 2026-11-29
+ctogaurav/gga-cpu-v27k-klondike | votes 0 | Gga Cpu V27K Klondike | 2026-11-30
+ctogaurav/gga-cpu-v28-guard | votes 0 | Gga Cpu V28 Guard | 2026-12-01
+ctogaurav/gga-cpu-v11-one-button | votes 0 | GGA CPU v11 one-button | 2026-11-27
+ctogaurav/gga-cpu-v32-pointer | votes 0 | Gga Cpu V32 Pointer | 2026-12-01
+ctogaurav/gga-cpu-v33-fire | votes 0 | Gga Cpu V33 Fire | 2026-12-01
+pablodiegoo/generalist-gaming-agent-starter-notebook | votes 89 | Generalist Gaming Agent Starter Notebook | 2026-12-02
+dngphmtriu/gga-duong-s-journey | votes 0 | GGA: Duong's Journey | 2026-12-09
+opejinhammed/gga-reflex-coach-submission | votes 0 | GGA Reflex Coach Submission | 2026-12-05
+xrcjosh777/gga-starter-gemma-4-31b-on-transformers | votes 0 | GGA Starter: Gemma 4 31B on Transformers | 2026-12-08
+rahulchauhan016/gemma-4-31b-real-time-gamer | votes 1 | Gemma-4-31B: Real-Time Gamer  | 2026-11-29
+malyshevdanil/gga-brief-aware-planner-actor-smart-unstick | votes 16 | GGA: Brief-Aware Planner/Actor + Smart Unstick | 2026-11-24
+tukikmuse/gga-agent-v1 | votes 1 | gga-agent-v1 | 2026-11-24
+mizeroluckygall/gga-keep-playing-while-it-plans-actor-planner | votes 0 | GGA | Keep Playing While It Plans: Actor + Planner | 2026-11-24
+
+=== titles mentioning numbers (score claims / per-game raws) ===
+ozertuu/gga-agent-0-429 :: GGA Agent 0.429+
+kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode :: GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode
+shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin :: GGA rebuild 0.399 credited (kindasomethin)
+flexonafft/qwen-you-have-10-minutes-gga :: Qwen, You Have 10 Minutes | GGA
+zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes :: GGA bfix3 0.429 (v22 path + 5 coach fixes)
+kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor :: GGA 0.388 | Stateful Thinking Coach + Fast Actor
+goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 :: GGA | Coach Agent Fixes + Noise A/B | LB 0.388
+areebbb/gga-0-387-when-should-an-agent-ignore-its-coach :: GGA 0.387 | When Should an Agent Ignore Its Coach?
+evgendvorkin/gga-cat-out-40-300-stay-off-the-line-11932 :: GGA | Cat Out: 40→300 | Stay Off the Line: 11932
+dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob :: GGA 0.371 / 0.344 | Coach + Actor, one-line knob
+salemali7/gga-0-399-v7-hud-game :: GGA 0.399 v7 HUD GAME
+alexchilton/gga-0-369-failure-notes-two-frames-measured :: GGA 0.369 | Failure Notes + Two Frames: Measured
+kozykappa/gga-lb-0-360 :: GGA LB[0.360]
+lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers :: 0.354 | Qwen3.8-Flash-Next Writes Game Controllers
+masumhuq/gga-v1-fork-0360 :: GGA v1 fork 0360
+mobeenfatimah/gga-lb-0-36 :: GGA-LB [0.36]
+swx7ppj/gga-agent-339 :: GGA agent 339
+b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab :: GGA Guide [0.325 LB] | 56-NB Synthesis & Live Lab
+orel1986/gga-0339-fork :: gga 0339 fork
+orel1986/gga-0326-fork :: gga 0326 fork
+swx7ppj/gga-agent-327 :: GGA agent 327
+raj0321/gga-badge-fork-kozykappa-0-327-lb :: GGA badge fork Kozykappa 0.327 LB
+liuzewen123/gga-coach-actor-0388 :: gga coach actor 0388
+zhitaozou/gga-rtx-0-429 :: GGA rtx 0.429
+zhitaozou/gga-bintel-0-429 :: GGA bintel 0.429
+zhitaozou/gga-vintel-0-429 :: GGA vintel 0.429
+ctogaurav/gga-cpu-v12-2048 :: gga-cpu-v12-2048
+dariushafshar/gga-cpu-only-0-196-public-lb-sample-games-alone :: GGA CPU-only: 0.196 public LB, sample games alone
