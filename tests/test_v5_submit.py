@@ -122,3 +122,30 @@ class LogModeTests(unittest.TestCase):
         self.assertIn('step("log", signature=sig', src)
         # log mode must return before any submit path
         self.assertLess(src.index('if mode == "log":'), src.index('    ok = submit(ref, version)'))
+
+
+class ReadyVersionTests(unittest.TestCase):
+    def test_only_the_version_that_ran_is_remembered(self):
+        import json
+        import os
+        import tempfile
+        saved = {k: os.environ.get(k) for k in ("SLUG",)}
+        old_ops = v5_submit.OPS
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                v5_submit.OPS = pathlib.Path(tmp)
+                os.environ["SLUG"] = "gga-agent-v5-guards"
+                self.assertIsNone(v5_submit.recall_ready("sonnguyen10/gga-agent-v5-guards"))
+                v5_submit.remember_ready("sonnguyen10/gga-agent-v5-guards", 7)
+                self.assertEqual(v5_submit.recall_ready("sonnguyen10/gga-agent-v5-guards"), 7)
+                # a different kernel must not reuse it
+                self.assertIsNone(v5_submit.recall_ready("sonnguyen10/gga-agent-v5-synthesis"))
+                data = json.loads(v5_submit.ready_path().read_text())
+                self.assertEqual(data["version"], 7)
+        finally:
+            v5_submit.OPS = old_ops
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
