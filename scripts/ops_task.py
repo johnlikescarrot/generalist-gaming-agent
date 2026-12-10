@@ -371,14 +371,33 @@ def task_output(ref: str, version: int | None) -> int:
 
 
 # ---------------------------------------------------------------------------- full
-def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int,
-              execute: bool = True) -> int:
+def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
+    execute = True  # never --no-run: that version has no output file to submit
     # A submitted version must have produced its output file, which only a real
     # run does: `--no-run` saves a version that Kaggle marks COMPLETE with no
     # output, and CreateCodeSubmission then answers 400 "Did not find provided
-    # Notebook Output File".
-    code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=execute)
-    if code != 0:
+    # Notebook Output File" (observed 2026-12-10: c2-hybrid v2, v6-union v1).
+    #
+    # The account has only two batch GPU sessions.  While both are busy the push
+    # fails with "Maximum batch GPU session count of 2 reached" and yields no
+    # version, so that specific failure is retried inside the same budget instead
+    # of burning the whole run.
+    deadline = time.time() + max(wait_min, 1) * 60
+    attempt = 0
+    while True:
+        attempt += 1
+        code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
+        record: dict = {}
+        try:
+            record = json.loads((OPS / "last_push.json").read_text())
+        except Exception:  # noqa: BLE001
+            pass
+        if code == 0:
+            break
+        if code == 5 and record.get("blocked_gpu_slots") and time.time() < deadline:
+            log(f"no free batch GPU session (attempt {attempt}); retrying in 120 s")
+            time.sleep(120)
+            continue
         return code
     last = json.loads((OPS / "last_push.json").read_text())
     ref, version = last["ref"], last["version"]

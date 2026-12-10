@@ -1,0 +1,19 @@
+{
+  "candidate": "v9-union",
+  "built_by": "scripts/build_v9_union.py",
+  "base_notebook": "submissions/v7-synthesis/gga-v7-synthesis.ipynb",
+  "hunks_from": "scripts/build_v6_complete.py",
+  "notebook_sha256": "9c0015deb5e00e74b6bbf9ea700547e17ca545283c856c5e59cf513fc5fa02ba",
+  "credits": [
+    "ozertuu (0.429 backbone)",
+    "dosjannazirbayev (v34 turn/perception/adaptive think)",
+    "kindasomethin",
+    "shoryakumarmishra",
+    "flexonafft",
+    "goodpjw2008",
+    "areebbb",
+    "dennis6886",
+    "lopure",
+    "zhitaozou"
+  ]
+}
