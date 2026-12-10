@@ -1,0 +1,14 @@
+{
+  "patches": [
+    "v43_v34_state",
+    "turn_constants",
+    "v43_live_bailout",
+    "v34_replay_cap"
+  ],
+  "guard_cell": 14,
+  "changed_code_cells": [
+    13
+  ],
+  "cells": 36,
+  "code_cells": 22
+}
