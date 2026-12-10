@@ -1,10 +1,11 @@
-utc=2026-12-10T14:19:38Z rc=0 task=poll sha=8086ccf
+utc=2026-12-10T15:20:08Z rc=0 task=poll sha=8330e7c
 
-== ops task: poll {} (token len=37) utc=2026-12-10T14:19:38Z
-wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (4637 bytes)
+== ops task: poll {} (token len=37) utc=2026-12-10T15:20:08Z
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (5837 bytes)
+  59657905 2026-12-10T14:46:11.463Z pending pub='' priv='' 'c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate'
   59656882 2026-12-10T14:16:06.89Z pending pub='' priv='' 'GGA v6: v5 stack + coach every 10s and 1400 coach tokens'
   59568506 2026-12-08T22:25:35.66Z complete pub='0.403' priv='' 'GGA variant'
   59556479 2026-12-08T16:35:18.197Z complete pub='0.321' priv='' 's10 v2: opener/restart guard + proven 0.429 stack'
   59555397 2026-12-08T16:11:14.737Z complete pub='0.369' priv='' 'probe: can we submit a public kernel'
-wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions_summary.json (786 bytes)
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions_summary.json (1013 bytes)
 == ops task poll rc=0

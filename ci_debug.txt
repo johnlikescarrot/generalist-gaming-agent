@@ -1,10 +1,11 @@
 ===== debug =====
-Thu Dec 10 15:18:31 UTC 2026
+Thu Dec 10 15:20:08 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-c02a245 ops(read): kernel status snapshot for the shipping variants
+8330e7c ops(read): poll submissions
 arena/5d2b8ad1-generalist-gaming-agent
 --- changed:
  M ci_debug.txt
+ M ci_logs/ops_poll.txt
+ M ci_state/submissions.json
+ M ci_state/submissions_summary.json
  M ci_state/task_history.jsonl
-?? ci_logs/ops_py.txt
-?? ci_state/kernel_status_now.json
