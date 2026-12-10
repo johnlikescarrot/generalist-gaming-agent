@@ -177,6 +177,14 @@ def task_collect(args: dict) -> int:
     n = int(args.get("n", 10))
     dest = ROOT / args.get("dest", f"top10_{time.strftime('%Y%m%d')}")
     dest.mkdir(parents=True, exist_ok=True)
+    st, lb = rest("https://www.kaggle.com/api/v1/competitions/leaderboard/view",
+                  method="POST", data={"competitionId": 165501, "pageSize": 50})
+    save("leaderboard.json", lb)
+    if isinstance(lb, (list, dict)):
+        subs = lb.get("submissions") if isinstance(lb, dict) else lb
+        for row in (subs or [])[:12]:
+            if isinstance(row, dict):
+                log(f"  LB {row.get('rank')} {row.get('teamName')} {row.get('score')}")
     cands = _list_top(n)
     save("collect_list.json", cands)
     manifest = {"utc": now(), "competition": COMP, "requested": n, "entries": []}

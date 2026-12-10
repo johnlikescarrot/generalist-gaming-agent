@@ -1,6 +1,6 @@
 {
-  "task": "status",
-  "args": {},
-  "utc": "2026-12-10T00:10:00Z",
-  "note": "bootstrap retry: install six for kaggle 2.2.5"
+  "task": "collect",
+  "args": {"n": 10, "dest": "top_20261210"},
+  "utc": "2026-12-10T00:20:00Z",
+  "note": "refresh all 10 score-descending code entries: notebook + metadata + run log + outputs; plus leaderboard snapshot"
 }
