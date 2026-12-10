@@ -1,0 +1,8 @@
+::add-mask::<token len 37>
+[15:25:54] credentials written (username=sonnguyen10)
+[15:25:59] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[15:26:01] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:26:01] no free batch GPU session; retry this task later
+[15:26:06] $ kaggle kernels pull sonnguyen10/gga-agent-v6-union -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:26:07] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:26:07] push did not yield a version

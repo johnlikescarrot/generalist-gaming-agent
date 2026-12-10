@@ -35,8 +35,7 @@ pennyroyal, and the other top-10 authors.
 
 ## Builder report
 
-* applied hunks: 26
-* skipped hunks: 1
-  * replace base[1724:1726] (redundant: entry-08 turn-live)
-* agent cell: 112014 -> 138372 chars
+* applied hunks: 27
+* skipped hunks: 0
+* agent cell: 112014 -> 135610 chars
 * all code cells parse (`ast.parse`)
