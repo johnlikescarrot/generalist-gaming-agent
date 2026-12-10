@@ -1,41 +1,29 @@
 #!/usr/bin/env bash
-# push v6 again to learn the version number, wait for that run, submit that exact version
 set -uo pipefail
 mkdir -p .gga/out3_62007895
 O=.gga/out3_62007895
 C=generalist-gaming-agent
 REF=sonnguyen10/gga-v6-startladder
 {
-  echo "=== push ==="
-  for i in $(seq 1 10); do
-    out=$(kaggle kernels push -p submissions/v6-startladder 2>&1); rc=$?
-    echo "attempt $i rc=$rc: $(echo "$out" | tail -2)"
-    if echo "$out" | grep -qi "Maximum batch GPU session"; then sleep 120; continue; fi
-    echo "$out" > "$O/push.txt"
-    [ $rc -eq 0 ] && break
-    sleep 60
-  done
-  cat "$O/push.txt" 2>/dev/null | tail -5
-  VER=$(grep -o "version [0-9]*" "$O/push.txt" 2>/dev/null | tail -1 | grep -o "[0-9]*")
-  echo "VER=${VER:-none}"
-
-  echo "=== wait ==="
-  for i in $(seq 1 40); do
-    s=$(kaggle kernels status "$REF" 2>&1 | tail -1); echo "$(date -u +%T) $s"
-    case "$s" in
-      *COMPLETE*) break ;;
-      *ERROR*|*CANCEL*) echo "run failed"; break ;;
-    esac
-    sleep 60
-  done
-
-  echo "=== submit ==="
-  if [ -n "${VER:-}" ]; then
-    kaggle competitions submit -c "$C" -f submission.parquet -k "$REF" -v "$VER" \
-      -m "v6-startladder: entry04 v34 + blind start ladder" 2>&1 | tail -5
-  fi
+  echo "=== kernel output files ==="
+  kaggle kernels output "$REF" -p /tmp/ko 2>&1 | tail -8
+  ls -la /tmp/ko 2>/dev/null | head -10
+  echo "=== my kernel json (version fields) ==="
+  kaggle kernels list --mine --page-size 30 --format json 2>/dev/null | python3 -c "
+import json,sys
+d=json.load(sys.stdin); ks=d if isinstance(d,list) else d.get('kernels',[])
+for k in ks:
+    if 'v6-startladder' in str(k.get('ref')) or 'v5-genbase' in str(k.get('ref')):
+        print({x:k.get(x) for x in k if 'ersion' in x.lower() or 'core' in x.lower() or x in ('ref','title','lastRunTime')})
+"
+  echo "=== submit attempt v1 (full output) ==="
+  kaggle competitions submit -c "$C" -f submission.parquet -k "$REF" -v 1 \
+    -m "v6-startladder: entry04 v34 + blind start ladder" 2>&1
+  echo "=== submit attempt v2 ==="
+  kaggle competitions submit -c "$C" -f submission.parquet -k "$REF" -v 2 \
+    -m "v6-startladder: entry04 v34 + blind start ladder (v2)" 2>&1
   echo "=== submissions ==="
   kaggle competitions submissions -c "$C" --format csv 2>&1 | head -8
   kaggle competitions submission-limits -c "$C" 2>&1
   echo "=== done $(date -u +%FT%TZ) ==="
-} | tee "$O/push_submit.txt"
+} | tee "$O/diag.txt"
