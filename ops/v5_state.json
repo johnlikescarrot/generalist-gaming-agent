@@ -1,44 +1,19 @@
 {
-  "utc_start": "2026-12-10T18:37:35Z",
+  "utc_start": "2026-12-10T19:47:48Z",
   "steps": [
     {
-      "utc": "2026-12-10T18:37:41Z",
+      "utc": "2026-12-10T19:47:55Z",
       "step": "whoami",
       "user": "sonnguyen10",
       "ref": "sonnguyen10/gga-agent-v6-complete"
     },
     {
-      "utc": "2026-12-10T18:37:48Z",
-      "step": "push",
-      "attempt": 1,
-      "version": 2
-    },
-    {
-      "utc": "2026-12-10T18:37:48Z",
-      "step": "pushed",
-      "version": 2,
-      "kernel_attempt": 1
-    },
-    {
-      "utc": "2026-12-10T18:37:54Z",
-      "step": "wait",
-      "state": "complete",
-      "left_min": 59.9
-    },
-    {
-      "utc": "2026-12-10T18:37:59Z",
-      "step": "run_log",
-      "rc": 0,
-      "chars": 1,
-      "marks": []
-    },
-    {
-      "utc": "2026-12-10T18:38:05Z",
+      "utc": "2026-12-10T19:48:06Z",
       "step": "version",
-      "using": 2
+      "using": null
     },
     {
-      "utc": "2026-12-10T18:38:11Z",
+      "utc": "2026-12-10T19:48:12Z",
       "step": "quota",
       "today": 2,
       "pending": 2,
@@ -67,51 +42,15 @@
       ]
     },
     {
-      "utc": "2026-12-10T18:38:16Z",
-      "step": "submit_retry",
-      "attempt": 1,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
-    },
-    {
-      "utc": "2026-12-10T18:48:22Z",
-      "step": "submit_retry",
-      "attempt": 2,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
-    },
-    {
-      "utc": "2026-12-10T18:58:28Z",
-      "step": "submit_retry",
-      "attempt": 3,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
-    },
-    {
-      "utc": "2026-12-10T19:08:33Z",
-      "step": "submit_retry",
-      "attempt": 4,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
-    },
-    {
-      "utc": "2026-12-10T19:18:39Z",
-      "step": "submit_retry",
-      "attempt": 5,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
-    },
-    {
-      "utc": "2026-12-10T19:28:45Z",
-      "step": "submit_retry",
-      "attempt": 6,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
-    },
-    {
-      "utc": "2026-12-10T19:38:45Z",
+      "utc": "2026-12-10T19:48:17Z",
       "step": "submit",
       "ok": false,
       "rc": 1,
-      "version": 2,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
+      "version": null,
+      "tail": "Code competition submissions require both the kernel name and the version number\n"
     },
     {
-      "utc": "2026-12-10T19:38:50Z",
+      "utc": "2026-12-10T19:48:23Z",
       "step": "run_log",
       "rc": 0,
       "chars": 9913,
@@ -123,19 +62,9 @@
       ]
     }
   ],
-  "push_attempts": [
-    {
-      "attempt": 1,
-      "rc": 0,
-      "ok": true,
-      "version": 2,
-      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-complete\n"
-    }
-  ],
-  "result": {
-    "latest_version": null
-  },
-  "mode": "full",
+  "push_attempts": [],
+  "result": {},
+  "mode": "submit",
   "notebook": "submissions/v6-complete/gga-agent-v6-complete.ipynb",
   "kernel_ref": "sonnguyen10/gga-agent-v6-complete",
   "rc": 5

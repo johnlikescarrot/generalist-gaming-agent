@@ -1,15 +1,25 @@
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
+          "status": "SubmissionStatus.PENDING",
+          "public": ""
+        },
+        {
+          "ref": "59568506",
+          "date": "2026-12-08 22:25:35.660000",
+          "desc": "GGA variant",
+          "status": "SubmissionStatus.COMPLETE",
+          "public": "0.403"
+        }
+      ]
     },
     {
-      "utc": "2026-12-10T19:38:45Z",
+      "utc": "2026-12-10T19:48:17Z",
       "step": "submit",
       "ok": false,
       "rc": 1,
-      "version": 2,
-      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
+      "version": null,
+      "tail": "Code competition submissions require both the kernel name and the version number\n"
     },
     {
-      "utc": "2026-12-10T19:38:50Z",
+      "utc": "2026-12-10T19:48:23Z",
       "step": "run_log",
       "rc": 0,
       "chars": 9913,
@@ -21,19 +31,9 @@
       ]
     }
   ],
-  "push_attempts": [
-    {
-      "attempt": 1,
-      "rc": 0,
-      "ok": true,
-      "version": 2,
-      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-complete\n"
-    }
-  ],
-  "result": {
-    "latest_version": null
-  },
-  "mode": "full",
+  "push_attempts": [],
+  "result": {},
+  "mode": "submit",
   "notebook": "submissions/v6-complete/gga-agent-v6-complete.ipynb",
   "kernel_ref": "sonnguyen10/gga-agent-v6-complete",
   "rc": 5
