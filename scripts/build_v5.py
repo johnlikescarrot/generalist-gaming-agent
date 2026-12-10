@@ -135,6 +135,16 @@ PLAN_NEW = """        if self.scores:
 """
 
 
+# ------------------------------------------------------------------ v7 coach nudge
+CTL_OLD = "a controller cycling the keys plays them fast).\\n\""
+CTL_NEW = ("a controller cycling the keys plays them fast).\\n\\n"
+           "  Prefer CODE over repeating yourself: whenever your PLAN is a motion you would write again and again "
+           "(move toward a target, keep firing while steering, spam one button, cycle two keys, hold a direction "
+           "until something changes), send it as CODE in the same reply instead of one-off ACTs. A controller "
+           "plays every 0.2 s while you are thinking, an ACT only about twice a second. Send ACTs alone only when "
+           "each move must be looked at.\\n\"")
+
+
 def patch(src: str, old: str, new: str, what: str, expect: int = 1) -> str:
     n = src.count(old)
     assert n == expect, f"{what}: anchor count {n} != {expect}"
@@ -168,10 +178,13 @@ def apply_all(nb: dict, variant: str) -> list[str]:
         if PLAN_OLD in s:
             s = patch(s, PLAN_OLD, PLAN_NEW, "coach endgame")
             applied.append("M1b")
+        if variant in ("v7", "v8") and CTL_OLD in s:
+            s = patch(s, CTL_OLD, CTL_NEW, "coach controller-first nudge")
+            applied.append("M5")
         if s != orig:
             cell["source"] = s
     # v6: more thinking per game (coach every 10 s, 1400 coach tokens) --- optional variant
-    if variant == "v6":
+    if variant in ("v6", "v8"):
         for cell in nb["cells"]:
             if cell["cell_type"] != "code":
                 continue
@@ -233,8 +246,12 @@ def main() -> int:
     ap.add_argument("--slug", default="")
     args = ap.parse_args()
     out = ROOT / (args.out or f"notebook/gga_{args.variant}")
-    title = args.title or ("GGA v5 union fixes" if args.variant == "v5" else "GGA v6 union cadence")
-    slug = args.slug or ("gga-v5-union-fixes" if args.variant == "v5" else "gga-v6-union-cadence")
+    titles = {"v5": "GGA v5 union fixes", "v6": "GGA v6 union cadence",
+              "v7": "GGA v7 controller nudge", "v8": "GGA v8 full stack"}
+    slugs = {"v5": "gga-v5-union-fixes", "v6": "gga-v6-union-cadence",
+             "v7": "gga-v7-controller-nudge", "v8": "gga-v8-full-stack"}
+    title = args.title or titles.get(args.variant, f"GGA {args.variant}")
+    slug = args.slug or slugs.get(args.variant, f"gga-{args.variant}")
 
     nb = json.loads(BASE.read_text())
     applied = apply_all(nb, args.variant)

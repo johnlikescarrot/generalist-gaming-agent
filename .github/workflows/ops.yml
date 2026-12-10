@@ -44,13 +44,16 @@ jobs:
       - name: Resolve a working Kaggle token
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          VAR_TOKEN: ${{ vars.KAGGLE_TOKEN }}
         run: |
           set -u
           mkdir -p "$HOME/.kaggle"
           CANDS=()
           [ -n "${SECRET_TOKEN:-}" ] && CANDS+=("$SECRET_TOKEN")
-          CANDS+=("KGAT_6f6d1e86d587dbef153343a0a1a1c4b5")
-          CANDS+=("KGAT_085c61579a428621ece4c36b896b0c94")
+          [ -n "${VAR_TOKEN:-}" ] && CANDS+=("$VAR_TOKEN")
+          [ -s .gga/kaggle_token ] && CANDS+=("$(tr -d '\n' < .gga/kaggle_token)")
+          mkdir -p ci_state
+          printf '{"secret_len":%d,"var_len":%d,"file":%s}\n' "${#SECRET_TOKEN}" "${#VAR_TOKEN}" "$([ -s .gga/kaggle_token ] && echo true || echo false)" > ci_state/token_candidates.json
           : > /tmp/token_used.txt
           for t in "${CANDS[@]}"; do
             [ -z "$t" ] && continue
