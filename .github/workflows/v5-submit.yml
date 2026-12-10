@@ -26,9 +26,9 @@ on:
         type: string
         default: "v5 guards: V43 live bailout + V34 replay cap + stuck ladder + stagnation/endgame prompts"
       mode:
-        description: "full = push, wait, submit | submit = submit the newest completed version | status = report only"
+        description: "full = push, wait, submit | submit = submit the newest completed version | status = report only | log = pull the last run's log (no quota, no GPU)"
         type: choice
-        options: [full, submit, status]
+        options: [full, submit, status, log]
         default: full
       wait_min:
         description: "Minutes to wait for the kernel run to finish"

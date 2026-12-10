@@ -113,3 +113,12 @@ class TransientErrorTests(unittest.TestCase):
         self.assertIn("MAX_KERNEL_ATTEMPTS", src)
         self.assertIn("not submitting a version that did not run", src)
         self.assertIn("waiting 10 min for the pending slot", src)
+
+
+class LogModeTests(unittest.TestCase):
+    def test_log_mode_reports_the_signature_without_submitting(self):
+        src = pathlib.Path(v5_submit.__file__).read_text(encoding="utf-8")
+        self.assertIn('if mode == "log":', src)
+        self.assertIn('step("log", signature=sig', src)
+        # log mode must return before any submit path
+        self.assertLess(src.index('if mode == "log":'), src.index('    ok = submit(ref, version)'))

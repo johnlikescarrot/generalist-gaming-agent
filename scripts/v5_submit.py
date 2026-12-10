@@ -368,6 +368,13 @@ def main() -> int:
     STATE["kernel_ref"] = ref
     step("whoami", user=user, ref=ref)
 
+    if mode == "log":
+        text = dump_log(ref)
+        sig = transient_signature(text)
+        step("log", signature=sig, chars=len(text or ""),
+             head=(text or "")[-1500:])
+        return 0
+
     if mode == "status":
         q = quota()
         best = max((float(r["public"]) for r in q["rows"] if r["public"].strip()), default=None)
