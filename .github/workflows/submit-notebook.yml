@@ -1,5 +1,11 @@
 name: Submit solution notebook
 
+# Schedule disabled 2026-12-10: solution/notebook.ipynb is the already-measured
+# 0.429 reproduction (probe rerun scored 0.369) and submit_solution.py falls
+# through to push+submit when its 10h pending window expired — each scheduled
+# run would burn one of the 5 daily slots on a lower-scoring notebook while
+# higher-scoring candidates (v7-lopure, synth-v1, v6-*) wait for quota.
+# Keep manual workflow_dispatch for deliberate use.
 on:
   workflow_dispatch:
     inputs:
@@ -7,8 +13,6 @@ on:
         description: "Force a submission even if the notebook is unchanged"
         required: false
         default: "false"
-  schedule:
-    - cron: '47 */6 * * *'
 
 permissions:
   contents: write
