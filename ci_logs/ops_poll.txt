@@ -1,6 +1,6 @@
-utc=2026-12-10T15:20:08Z rc=0 task=poll sha=8330e7c
+utc=2026-12-10T15:26:18Z rc=0 task=poll sha=1098302
 
-== ops task: poll {} (token len=37) utc=2026-12-10T15:20:08Z
+== ops task: poll {} (token len=37) utc=2026-12-10T15:26:17Z
 wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (5837 bytes)
   59657905 2026-12-10T14:46:11.463Z pending pub='' priv='' 'c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate'
   59656882 2026-12-10T14:16:06.89Z pending pub='' priv='' 'GGA v6: v5 stack + coach every 10s and 1400 coach tokens'
