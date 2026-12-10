@@ -1,0 +1,26 @@
+{
+  "ref": "zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes",
+  "title": "GGA bfix3 0.429 (v22 path + 5 coach fixes)",
+  "author": "zhi-tao zou",
+  "language": "python",
+  "kernelType": "notebook",
+  "enableGpu": true,
+  "enableInternet": false,
+  "machineShape": "NvidiaRtxPro6000",
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "currentVersionNumberNullable": 2,
+  "datasetDataSources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "kernelDataSources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competitionDataSources": [
+    "generalist-gaming-agent"
+  ],
+  "modelDataSources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "lastRunTime": "2026-12-07T13:59:01.3751026Z"
+}

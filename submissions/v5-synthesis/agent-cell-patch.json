@@ -1,0 +1,323 @@
+{
+  "base_notebook_sha256": "53a03c4d072dde641eedb79ded841bdc11aebee92d89fe678111a9c8242b6f08",
+  "base_agent_cell_index": 14,
+  "base_agent_cell_sha256": "6ad7d1aea647be319e5ca1c2f97f3534b438135daeb8d876312dcb54ef3ccda6",
+  "result_agent_cell_sha256": "4e5f5436fc5dada4e9e3688e9f80d589b4d21cf7c9f05f3ca0d107f47acc97af",
+  "result_notebook_sha256": "8d7874403117ad43d7a5c30774cb82f54080603e80a8df044c9a4ced25aa14e6",
+  "patches": [
+    {
+      "start": 96,
+      "end": 97,
+      "old": [
+        "_FIELD = _re.compile(r'^\\s*\\**\\s*(SCREEN|SCORE|LEARNED|PLAN|MODE|ACT|CODE)\\s*\\**\\s*:', _re.I)\n"
+      ],
+      "new": [
+        "# ---- [ours] v5-synthesis flags (top-10 evidence: #7 goodpjw, #10 dennis, #2/#5 turn-mode) ----\n",
+        "OURS_FIELDS = True\n",
+        "OURS_REFLECT = True\n",
+        "OURS_CTL_RESUME = True\n",
+        "OURS_CTL_QUIET = True\n",
+        "OURS_STALL_FRAME = True\n",
+        "OURS_STALL_ACT = True\n",
+        "OURS_STATS = {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0, 'stall_act': 0, 'stall_frame': 0, 'turn_handoff': 0}\n",
+        "REFLECT_KEEP = 3\n",
+        "REFLECT_MAX = 220\n",
+        "_FIELD = _re.compile(r'^\\s*\\**\\s*(SCREEN|SCORE|LEARNED|REFLECT|PLAN|MODE|ACT|CODE)\\s*\\**\\s*:', _re.I)\n"
+      ]
+    },
+    {
+      "start": 1006,
+      "end": 1006,
+      "old": [],
+      "new": [
+        "SYSTEM_PLAN_REFLECT = SYSTEM_PLAN.replace('\\nPLAN: the best concrete tactic', \"\\nREFLECT: only right after a game over, a lost life, a reset or a failed level: 'cause: <what ended the run>; change: <the one concrete change for the next try>'; otherwise none\\nPLAN: the best concrete tactic\")\n",
+        "assert SYSTEM_PLAN_REFLECT != SYSTEM_PLAN\n"
+      ]
+    },
+    {
+      "start": 1543,
+      "end": 1545,
+      "old": [
+        "TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still\n",
+        "TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again\n"
+      ],
+      "new": [
+        "TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still (v5: #2/#5)\n",
+        "TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again (v5: #2/#5)\n"
+      ]
+    },
+    {
+      "start": 1547,
+      "end": 1547,
+      "old": [],
+      "new": [
+        "TURN_LIVE_FRAMES = 4      # v5 (#10 dennis): hand off to actor after this many live frames in turn-wait\n"
+      ]
+    },
+    {
+      "start": 1573,
+      "end": 1574,
+      "old": [
+        "        print('coach thinking so far:', COACH_STATS)\n"
+      ],
+      "new": [
+        "        print('coach thinking so far:', COACH_STATS, '| v5:', OURS_STATS)\n"
+      ]
+    },
+    {
+      "start": 1614,
+      "end": 1614,
+      "old": [],
+      "new": [
+        "        self.reflections = deque(maxlen=REFLECT_KEEP)   # [v5/#7] failure lessons\n",
+        "        self.reflect_dirty = False\n",
+        "        self.last_stall_frame_at = -1e9     # [v5/#7] stall-only second actor frame\n",
+        "        self.coach_request_frame = None     # [v5/#7] (el, crop box, small screen) when the coach was asked\n",
+        "        self.fresh_coach_move = None        # [v5/#7] ((request frame), ops) not yet used\n",
+        "        self.scene_pre_small = None         # [v5/#7] game area just before a scene-change that stopped ctl\n",
+        "        self.turn_live_frames = 0           # [v5/#10] consecutive live frames in turn-wait\n"
+      ]
+    },
+    {
+      "start": 1648,
+      "end": 1648,
+      "old": [],
+      "new": [
+        "        _pre_small = self.prev_small\n"
+      ]
+    },
+    {
+      "start": 1682,
+      "end": 1682,
+      "old": [],
+      "new": [
+        "        if (OURS_CTL_RESUME and delta > BIG_CHANGE and _pre_small is not None and self.ctl is not None\n",
+        "                and self.ctl.on):\n",
+        "            self.scene_pre_small = _pre_small\n",
+        "            OURS_STATS['ctl_scene_stop'] += 1\n"
+      ]
+    },
+    {
+      "start": 1729,
+      "end": 1729,
+      "old": [],
+      "new": [
+        "            self.coach_request_frame = (el, self.box, small)\n",
+        "\n",
+        "        # [v5/#7] a hit flash / explosion / shake stopped the controller as a 'scene change': resume it once\n",
+        "        # the game area looks as it did before (a real new screen - game over/menu/next level - stays with coach)\n",
+        "        if (OURS_CTL_RESUME and self.ctl is not None and not self.ctl.on and getattr(self.ctl, 'stopped', '') == 'scene change'\n",
+        "                and self.scene_pre_small is not None and 0.4 <= el - getattr(self.ctl, 'stop_t', -1e9) <= 10.0\n",
+        "                and delta <= BIG_CHANGE and not self.turn_hold\n",
+        "                and float(np.abs(small - self.scene_pre_small).mean()) < 0.5 * BIG_CHANGE):\n",
+        "            self.ctl.on, self.ctl.still, self.ctl.renewed = True, 0, max(self.ctl.renewed, el - CTL_MAX_S + 10.0)\n",
+        "            self.ctl_cur = self.ctl_prev = None\n",
+        "            self.scene_pre_small = None\n",
+        "            self.ctl_events.append(f'auto-resume {el:.1f}s (the game area came back)')\n",
+        "            OURS_STATS['ctl_resume'] += 1\n"
+      ]
+    },
+    {
+      "start": 1750,
+      "end": 1752,
+      "old": [
+        "                self.mode = 'turn-wait'\n",
+        "                return Action('skip'), 0.0\n"
+      ],
+      "new": [
+        "                    self.turn_live_frames = getattr(self, 'turn_live_frames', 0) + 1 if delta >= TURN_LIVE_EPS else 0\n",
+        "                    if self.turn_live_frames >= TURN_LIVE_FRAMES:\n",
+        "                        self.turn_hold, self.turn_ops, self.turn_until = False, None, None\n",
+        "                        self.turn_live_frames = 0\n",
+        "                        OURS_STATS['turn_handoff'] = OURS_STATS.get('turn_handoff', 0) + 1\n",
+        "                else:\n",
+        "                    self.turn_live_frames = 0\n",
+        "                if self.turn_hold:\n",
+        "                    self.mode = 'turn-wait'\n",
+        "                    return Action('skip'), 0.0\n"
+      ]
+    },
+    {
+      "start": 1765,
+      "end": 1765,
+      "old": [],
+      "new": [
+        "\n",
+        "        # [v5/#7 B7] guarded stall recovery: use coach's fresh ACT once when screen is stuck (areebbb guards)\n",
+        "        if OURS_STALL_ACT and not refused and (self.frozen >= 3 or self._looping()):\n",
+        "            move = self._take_stall_command(el, small, skey)\n",
+        "            if move:\n",
+        "                self.mode = 'coach-act'\n",
+        "                OURS_STATS['stall_act'] = OURS_STATS.get('stall_act', 0) + 1\n",
+        "                return self._send(move, W, H, el, skey), T('ACT_SECONDS')\n"
+      ]
+    },
+    {
+      "start": 1782,
+      "end": 1784,
+      "old": [
+        "                text = MANAGER.generate(SYSTEM_ACT, [img], self._act_prompt(info, el, refused, skey), '',\n",
+        "                                        T('ACT_MAX_TOKENS'), 'line')\n"
+      ],
+      "new": [
+        "                imgs, prompt = [img], self._act_prompt(info, el, refused, skey)\n",
+        "                if OURS_STALL_FRAME:\n",
+        "                    imgs, prompt = self._stall_inputs(img, el, refused, prompt)\n",
+        "                text = MANAGER.generate(SYSTEM_ACT, imgs, prompt, '', T('ACT_MAX_TOKENS'), 'line')\n"
+      ]
+    },
+    {
+      "start": 1926,
+      "end": 1926,
+      "old": [],
+      "new": [
+        "        if OURS_REFLECT and getattr(self, 'reflections', None):\n",
+        "            text.append('LESSONS from earlier failed tries in this game (apply the change): '\n",
+        "                        + ' | '.join(r for _, r in self.reflections))\n"
+      ]
+    },
+    {
+      "start": 1932,
+      "end": 1932,
+      "old": [],
+      "new": [
+        "\n",
+        "    def _take_stall_command(self, elapsed, screen, screen_key):\n",
+        "        \"\"\"[v5/#7 B7; areebbb's guards] consume the pending coach ACT once if fresh, same crop, same screen, not a no-op.\"\"\"\n",
+        "        suggestion, self.fresh_coach_move = getattr(self, 'fresh_coach_move', None), None\n",
+        "        if suggestion is None:\n",
+        "            return None\n",
+        "        (sent, crop, reference), move = suggestion\n",
+        "        if (not 0 <= elapsed - sent <= 12 or crop != self.box or reference is None or reference.shape != screen.shape\n",
+        "                or float(np.abs(reference - screen).mean()) >= 0.008\n",
+        "                or fmt_program(move) in self.noop.get(screen_key, ())):\n",
+        "            return None\n",
+        "        return move\n",
+        "\n",
+        "    def _stall_inputs(self, current, el, refused, prompt):\n",
+        "        \"\"\"[v5/#7] when stalled, also show an earlier 384px frame so the actor sees what changed.\"\"\"\n",
+        "        if (refused or not (self.frozen >= 3 or self._looping()) or coach_reads_menu(self.notes)\n",
+        "                or el - getattr(self, 'last_stall_frame_at', -1e9) < 5.0):\n",
+        "            return [current], prompt\n",
+        "        earlier = next(((t, j) for t, j in reversed(self.frames) if 1.5 <= el - t <= 5.0), None)\n",
+        "        if earlier is None:\n",
+        "            return [current], prompt\n",
+        "        try:\n",
+        "            t, jpeg = earlier\n",
+        "            previous = Image.open(io.BytesIO(jpeg)).convert('RGB')\n",
+        "            if self.fbox is not None:\n",
+        "                previous = previous.crop(self.fbox)\n",
+        "            previous.thumbnail((384, 384))\n",
+        "            self.last_stall_frame_at = el\n",
+        "            OURS_STATS['stall_frame'] = OURS_STATS.get('stall_frame', 0) + 1\n",
+        "            hint = (f'First image: {el - t:.1f} seconds ago. Second image: NOW. Use the second image for '\n",
+        "                    'coordinates. Compare your last inputs with what visibly changed.')\n",
+        "            return [previous, current], hint + '\\n' + prompt\n",
+        "        except Exception as e:\n",
+        "            print('stall frame error:', repr(e)[:120])\n",
+        "            return [current], prompt\n"
+      ]
+    },
+    {
+      "start": 1946,
+      "end": 1946,
+      "old": [],
+      "new": [
+        "        if OURS_REFLECT and getattr(self, 'reflections', None) and (getattr(self, 'reflect_dirty', False) or not self.convo.turns\n",
+        "                                                  or self.convo.tokens >= CONVO_TRIM_AT):\n",
+        "            text.append('LESSONS from your earlier failed tries in this game (keep applying the change):\\n'\n",
+        "                        + '\\n'.join(f'- {r}' for _, r in self.reflections))\n",
+        "            self.reflect_dirty = False\n"
+      ]
+    },
+    {
+      "start": 1965,
+      "end": 1966,
+      "old": [
+        "                                'check it for what happened - what ended the run, or what was completed.')\n"
+      ],
+      "new": [
+        "                                'check it for what happened - what ended the run, or what was completed.'\n",
+        "                                + (' If the run ended, fill REFLECT.' if OURS_REFLECT else ''))\n"
+      ]
+    },
+    {
+      "start": 1980,
+      "end": 1981,
+      "old": [
+        "        return (SYSTEM_PLAN, [im for _, im in imgs], '\\n'.join(text), 'SCREEN:', T('PLAN_MAX_TOKENS'), 'plan',\n"
+      ],
+      "new": [
+        "        return (SYSTEM_PLAN_REFLECT if OURS_REFLECT else SYSTEM_PLAN, [im for _, im in imgs], '\\n'.join(text), 'SCREEN:', T('PLAN_MAX_TOKENS'), 'plan',\n"
+      ]
+    },
+    {
+      "start": 1996,
+      "end": 1996,
+      "old": [],
+      "new": [
+        "            self.turn_live_frames = 0\n"
+      ]
+    },
+    {
+      "start": 1998,
+      "end": 1998,
+      "old": [],
+      "new": [
+        "            self.turn_live_frames = 0\n"
+      ]
+    },
+    {
+      "start": 2056,
+      "end": 2056,
+      "old": [],
+      "new": [
+        "        if OURS_FIELDS or OURS_REFLECT:\n",
+        "            in_fence = False\n",
+        "            for line in out.splitlines():\n",
+        "                if line.lstrip().startswith('```'):\n",
+        "                    in_fence = not in_fence\n",
+        "                    continue\n",
+        "                m = None if in_fence else re.match(\n",
+        "                    r'\\s*[*_]*\\s*(SCREEN|SCORE|LEARNED|REFLECT|PLAN|MODE|ACT)\\s*[*_]*\\s*:\\s*[*_]*\\s*(.*)', line, re.I)\n",
+        "                if m:\n",
+        "                    k = m.group(1).upper()\n",
+        "                    if k == 'REFLECT' or (OURS_FIELDS and k not in fields):\n",
+        "                        fields[k] = m.group(2).strip().rstrip('*_').strip()\n",
+        "                        if k != 'REFLECT':\n",
+        "                            OURS_STATS['fields_rescued'] += 1\n",
+        "        rf = fields.pop('REFLECT', '').strip().strip('\"\\'')\n",
+        "        if OURS_REFLECT and rf and not re.match(r'(?i)^(none|n/?a|-|no\\b|nothing)', rf):\n",
+        "            rf = rf[:REFLECT_MAX]\n",
+        "            if all(rf != r for _, r in getattr(self, 'reflections', [])):\n",
+        "                if not hasattr(self, 'reflections'):\n",
+        "                    self.reflections = deque(maxlen=REFLECT_KEEP)\n",
+        "                self.reflections.append((el, rf))\n",
+        "                self.reflect_dirty = True\n",
+        "                OURS_STATS['reflect'] += 1\n"
+      ]
+    },
+    {
+      "start": 2064,
+      "end": 2064,
+      "old": [],
+      "new": [
+        "        if OURS_STALL_ACT:\n",
+        "            move = parse_program('ACT: ' + fields['ACT']) if fields.get('ACT') else []\n",
+        "            self.fresh_coach_move = (self.coach_request_frame, move) if getattr(self, 'coach_request_frame', None) is not None and move else None\n"
+      ]
+    },
+    {
+      "start": 2107,
+      "end": 2109,
+      "old": [
+        "            elif not text and el - max(c.t0, c.last_t) > 5.0:\n",
+        "                why = 'no command for five seconds'\n"
+      ],
+      "new": [
+        "            elif not text and el - max(c.t0, c.last_t) > (15.0 if OURS_CTL_QUIET else 5.0):\n",
+        "                why = 'no command for ' + ('fifteen' if OURS_CTL_QUIET else 'five') + ' seconds'\n"
+      ]
+    }
+  ]
+}

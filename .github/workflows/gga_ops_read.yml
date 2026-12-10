@@ -1,6 +1,8 @@
 name: GGA ops (read only)
-# Read-only Kaggle queries (state / versions / status / score / probe). Separate
-# from `ops.yml` so a 2-hour publish run never blocks a 30-second status check.
+# Read-only Kaggle queries (state / versions / status / score / probe) for this
+# channel. Separate from `ops.yml` so a 2-hour publish run never blocks a
+# 30-second status check. Driven by a push to `ops/trigger_read`, which needs no
+# GitHub API call (the API is shared and rate-limited by sibling sessions).
 on:
   push:
     paths:
@@ -8,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: gga-ops-read-${{ github.ref_name }}
+  group: gga-ops-read-fc-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   read:

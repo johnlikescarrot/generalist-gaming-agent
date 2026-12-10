@@ -1,5 +1,6 @@
 entry=ozertuu__gga-agent-0-429
-patch=none
+patches=v43,v34
 cells=35
-built=2026-12-08T18:07:39.579527+00:00
-applied=[]
+source=entries/top_01__ozertuu__gga-agent-0-429/notebook.ipynb
+built=reproducible with python ci/build_candidate.py
+score=not yet established

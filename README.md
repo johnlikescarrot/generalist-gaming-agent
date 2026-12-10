@@ -2,18 +2,21 @@
 
 Research, tooling and the live submission pipeline for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08; the leaderboard's private **#1 sits at 0.588**, which is the target to beat (**> 0.588**). No score above 0.588 is claimed yet.
 
-The repository includes an experimental exploration-first policy in `notebook/agent.py` and generated submission notebook `notebook/gga_agent.ipynb`, candidate notebooks under `submissions/` (v1 top-10 synthesis, v2 0.429 baseline + guards), and a cells-based notebook pipeline under `notebook_cells/` (built by `scripts/build_cells_notebook.py` into `notebook/notebook.ipynb`, pushed by `submit.yml`). Run CI before use; local tests cannot reproduce the official hidden-game score.
+The repository includes an experimental exploration-first policy in `notebook/agent.py` and several candidates under `submissions/`. The highest-priority candidate in `research/candidates.json` is `submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb`, built on the public 0.429 notebook plus v4 recovery/stagnation and top-entry evidence (reflection, guarded stall recovery, controller recovery, and turn/live handoff). `submissions/v5-guards/` is a smaller comparison candidate. Separately, the v6-union-cadence notebook merged in PR #159 was accepted by Kaggle as submission `59656882` (kernel v1, 2026-12-10 14:16 UTC); its score is pending. This confirms submission, not a score above 0.588. The latest recorded completed account scores remain 0.403, 0.369, and 0.321 (`ops/summary.json`, 2026-12-10 13:53 UTC). Local tests validate packaging and syntax, not the official hidden-game score.
+
+The Actions candidate queue prioritizes `v5` (`submissions/v5-synthesis/`), then `v4` (`submissions/v4-synthesis/`), followed by `v4_turn_live_bailout` as a one-variable V43 ablation on the public baseline. The ablation is unscored; it measures the turn-live handoff separately from the combined synthesis candidates rather than implying a score gain.
 
 ## Score-driven GitHub Actions (this branch)
 
 | workflow | trigger | what it does |
 |---|---|---|
-| `submit.yml` | every 2h + manual | Collects scores for **all** pending submissions (any session's), then — when quota allows and nothing is pending — builds `notebook/` from cells, pushes the kernel, waits for the run, submits it, and opens a PR **titled with the resulting score** (`scores/`, `registry.md`) |
+| `submit.yml` | manual | Safe dispatcher to `submit-candidate.yml`; the delegated runner validates candidates, enforces the daily quota/idempotency guard, submits only with the repository `KAGGLE_API_TOKEN` secret, and records a PR-ready ledger. No recurring submit schedule. |
+| `v5-submit.yml` | manual | Pushes a selected notebook, waits for its exact Kaggle run to finish, then submits that version; run records are committed to the dispatching branch. |
 | `refresh-top10.yml` | weekly + manual | Re-pulls the top-10 code entries (source/outputs/logs) **plus the two official starter notebooks** and harness source; PR under `downloads/` |
 | `dev-run.yml` | manual | Push + run the kernel for debugging **without** consuming a submission; archives logs under `devlogs/` via PR |
 | `probe.yml` | manual | workflow_dispatch input-visibility diagnostic (fake value only) |
 
-PRs are merged automatically per operator instruction and organized by the score of the notebook they delivered (see `registry.md`; `SUBMISSIONS.md` keeps the cross-session ledger).
+The submission workflow records each exact notebook hash, kernel version, submission reference, and returned score in a ledger; it opens a PR for reviewable state changes. A PR merge is a separate GitHub operation and does not itself change Kaggle submission status or scores.
 
 ## GitHub Actions (collection & research, from main)
 
@@ -29,27 +32,30 @@ The scheduled dispatcher is concurrency-limited and delegates to explicit submit
 
 ## Authentication, artifact visibility, and safety
 
-A Kaggle API token was exposed in a public workflow revision. **Revoke exposed tokens and generate a fresh one.** The token provided in the latest request should also be treated as compromised. Store a fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, dispatch inputs, commits, or logs. The exposed token may remain in public Git history; deleting a workflow line does not make that token safe to reuse.
+A Kaggle API token was exposed in public workflow revisions. **Treat it as compromised: revoke it in Kaggle and create a fresh token.** Store the fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Workflows use that secret only; never pass Kaggle credentials through dispatch inputs, source files, commits, or logs. The exposed token may remain in public Git history, so removing it from current files does not make it safe to reuse.
 
-Workflows read `secrets.KAGGLE_API_TOKEN` first and accept a masked `kaggle_token` dispatch input only as a fallback; values are registered with `::add-mask::` so they never appear in logs. The Kaggle API rate-limits (HTTP 429) under concurrent load — all scripts retry with backoff and keep call counts low.
+Historical submission logs include an HTTP 403 `competitions.participate` denial, but the latest account snapshot also contains three completed, scored submissions. Treat the old 403 as historical rather than proof of the current account state; inspect each Actions result before calling a new attempt successful. The v5 submission driver waits for a completed kernel run and submits that exact version—saving a notebook without running it has previously produced a 400 response.
+
+Kaggle API requests are rate-limited (HTTP 429) under concurrent load — scripts retry with backoff and keep call counts low. A valid, rotated secret is required to run authenticated Actions jobs.
 
 This repository is public. Its GitHub Actions artifacts may be accessible to repository readers. Before running a collection workflow, confirm Kaggle's competition and each data/model source's license and access terms permit storing the downloaded inputs and outputs in an artifact here. The workflows keep bulk model weights out of Git, but artifacts are still hosted by GitHub.
 
 The current Kaggle CLI provides score-descending ordering but does not expose numeric scores in its kernel-list response. The collector records server order and best-effort score/version metadata scraped from each public code page; failed lookups remain unknown rather than being inferred. The browser URL's `excludeNonAccessedDatasources=true` filter has no equivalent CLI option; inaccessible dependencies are reported in the collection manifest. Standard Kaggle API/CLI endpoints also cannot guarantee a complete copy of every historical run log or access-restricted source.
 
-See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), and [the submission ledger](SUBMISSIONS.md).
+See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), the [2026-12-10 corpus/submission assessment](docs/assessment-2026-12-10.md), and [the submission ledger](SUBMISSIONS.md).
 
-## Current status (2026-12-08, this session)
+## Status snapshot (Kaggle account record: 2026-12-10 13:53 UTC)
+
+These are recorded snapshots, not a live leaderboard/API poll. The latest downloaded source/output/log manifest is `downloads/manifest.json` (generated 2026-12-10 14:00 UTC): it includes ten score-ordered code entries plus two official starters, with source pulls successful and best-effort outputs/logs recorded. Large model weights and every dataset payload are not mirrored into Git; see the collection caveat above and `docs/assessment-2026-12-10.md`.
 
 | Item | State |
 |---|---|
-| Public leader #1 | **0.588** (Daniel Franzen). Best *public notebook*: 0.429 (`ozertuu/gga-agent-0-429`). |
-| Baseline reproduced | `submissions/baseline-v1/` - the 0.429 notebook **verbatim** + its pinned environment (`dfranzen/intel-qwen3.8-flash-next-w4a16-autoround`, `dfranzen/albucino-qwen3-8-flash-next-drafter`, `dfranzen/pennyroyal-v253`, `ozertuu/gga-sglang-cache-builder`, RTX Pro 6000, internet off). |
-| First improvement | `submissions/v3-unstick/` - three additive hunks: throttle actor/coach work on a screen that has stopped moving (probe every 8 s of game time, never a full stop). One code cell differs; every cell parses. |
-| Independent fallback | `notebook/agent.py` - model-free frame-delta + UCB policy, tested offline in CI. |
-| Loop | `.github/workflows/autopilot.yml` (every 30 min) picks the best unscored candidate, waits for a free GPU session, pushes, waits for that version, submits **that exact version**, records `submissions/`. |
-| Ledger | `SUBMISSIONS.md`, regenerated each cycle by `scripts/render_ledger.py`, **ordered by public score**. |
-| Scores so far | none returned yet; 2 submissions are pending scoring (`59555397` probe, `59556479` an s10 variant). |
+| Public leader #1 | **0.588** (Daniel Franzen). Best public source in the collected code snapshot: 0.429 (`ozertuu/gga-agent-0-429`). |
+| Account's scored submissions | Three completed; best **0.403**, others 0.369 and 0.321 (`ops/summary.json`, `ops/state.json`). |
+| Latest accepted submission | `59656882` — `sonnguyen10/gga-v6-union-cadence` v1; Kaggle returned HTTP 200 at 14:16 UTC, score pending (source merged via PR #159). |
+| Highest-priority queued candidate | `submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb`; static validation passes, official score not yet verified. |
+| Submission path | `v5-submit.yml` pushes the selected notebook, waits for that run to complete, then submits that exact version. `submit-candidate.yml` also provides quota-aware submit/poll/doctor modes. |
+| Result discipline | A kernel push or a queued/pending competition submission is not a score. Kaggle reruns can take about six hours; no score above 0.588 is claimed. |
 
 ### Hard limits this account hit (recorded, not hidden)
 

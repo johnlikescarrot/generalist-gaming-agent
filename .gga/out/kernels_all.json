@@ -1,0 +1,702 @@
+[
+  {
+    "ref": "ozertuu/gga-agent-0-429",
+    "title": "GGA Agent 0.429+",
+    "author": "Ertu\u011frul \u00d6zer",
+    "lastRunTime": "2026-12-08T00:02:38.287000",
+    "totalVotes": 231
+  },
+  {
+    "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+    "author": "Pratham Jain",
+    "lastRunTime": "2026-12-05T05:11:03.110000",
+    "totalVotes": 95
+  },
+  {
+    "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+    "title": "GGA rebuild 0.399 credited (kindasomethin)",
+    "author": "shoryakumar mishra",
+    "lastRunTime": "2026-12-05T08:51:40.573000",
+    "totalVotes": 15
+  },
+  {
+    "ref": "lopure/gga-agent-research",
+    "title": "GGA Agent Research",
+    "author": "Who am I?",
+    "lastRunTime": "2026-12-09T11:00:48.690000",
+    "totalVotes": 8
+  },
+  {
+    "ref": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
+    "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
+    "author": "S\u01a1n Nguy\u1ec5n",
+    "lastRunTime": "2026-12-08T21:36:58.217000",
+    "totalVotes": 7
+  },
+  {
+    "ref": "dosjannazirbayev/notebook47bfca4f36",
+    "title": "notebook47bfca4f36",
+    "author": "dosjan nazirbayev",
+    "lastRunTime": "2026-12-06T04:13:46.760000",
+    "totalVotes": 31
+  },
+  {
+    "ref": "ozertuu/gga-sglang-cache-builder",
+    "title": "GGA SGLang Cache Builder",
+    "author": "Ertu\u011frul \u00d6zer",
+    "lastRunTime": "2026-12-10T07:41:56.597000",
+    "totalVotes": 30
+  },
+  {
+    "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+    "title": "GGA Agent | Qwen actor and background coach",
+    "author": "\u5976\u9f99",
+    "lastRunTime": "2026-12-10T09:00:44.737000",
+    "totalVotes": 70
+  },
+  {
+    "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+    "title": "Qwen, You Have 10 Minutes | GGA",
+    "author": "Igor Zharov",
+    "lastRunTime": "2026-12-09T09:33:34.127000",
+    "totalVotes": 74
+  },
+  {
+    "ref": "zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes",
+    "title": "GGA bfix3 0.429 (v22 path + 5 coach fixes)",
+    "author": "zhi-tao zou",
+    "lastRunTime": "2026-12-09T10:42:25.387000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ayhampar/gga-agent-coder-fast",
+    "title": "gga-agent-coder-fast",
+    "author": "AYAHM BARISH",
+    "lastRunTime": "2026-12-07T17:59:49.937000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor",
+    "title": "GGA 0.388 | Stateful Thinking Coach + Fast Actor",
+    "author": "Pratham Jain",
+    "lastRunTime": "2026-12-02T16:48:11.747000",
+    "totalVotes": 143
+  },
+  {
+    "ref": "goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388",
+    "title": "GGA | Coach Agent Fixes + Noise A/B | LB 0.388",
+    "author": "goodpjw2008",
+    "lastRunTime": "2026-12-10T13:11:50.657000",
+    "totalVotes": 22
+  },
+  {
+    "ref": "zhitaozou/gga-bfix5f",
+    "title": "gga bfix5f",
+    "author": "zhi-tao zou",
+    "lastRunTime": "2026-12-09T12:52:18.037000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "areebbb/gga-0-387-when-should-an-agent-ignore-its-coach",
+    "title": "GGA 0.387 | When Should an Agent Ignore Its Coach?",
+    "author": "Areeb Ali",
+    "lastRunTime": "2026-12-10T11:15:44.917000",
+    "totalVotes": 71
+  },
+  {
+    "ref": "zhitaozou/gga-bfix3f-fp8ple-5-coach-fixes",
+    "title": "gga bfix3f fp8ple 5 coach fixes",
+    "author": "zhi-tao zou",
+    "lastRunTime": "2026-12-09T10:36:16.287000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "evgendvorkin/gga-cat-out-40-300-stay-off-the-line-11932",
+    "title": "GGA | Cat Out: 40\u2192300 | Stay Off the Line: 11932",
+    "author": "\u0414\u0432\u043e\u0440\u043a\u0438\u043d \u0415\u0432\u0433\u0435\u043d\u0438\u0439 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u0438\u0447",
+    "lastRunTime": "2026-12-10T08:33:43.330000",
+    "totalVotes": 85
+  },
+  {
+    "ref": "salemali7/gga-v7-hud-3min-video-check-the-output",
+    "title": "GGA v7 HUD 3min video check the output",
+    "author": "Salem Ali",
+    "lastRunTime": "2026-12-05T12:22:32.460000",
+    "totalVotes": 9
+  },
+  {
+    "ref": "dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob",
+    "title": "GGA 0.371 / 0.344 | Coach + Actor, one-line knob",
+    "author": "Dariush Afshar",
+    "lastRunTime": "2026-12-09T20:42:30.417000",
+    "totalVotes": 5
+  },
+  {
+    "ref": "ctogaurav/gga-v39-fresh-stall",
+    "title": "GGA v39 fresh stall",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-05T02:53:06.780000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "salemali7/gga-0-399-v7-hud-game",
+    "title": "GGA 0.399 v7 HUD GAME",
+    "author": "Salem Ali",
+    "lastRunTime": "2026-12-05T17:12:37.350000",
+    "totalVotes": 3
+  },
+  {
+    "ref": "asteriospanoras/gga-best-public-agents-explained-in-pictures",
+    "title": "GGA | Best public agents, Explained in Pictures",
+    "author": "Asterios Panoras",
+    "lastRunTime": "2026-12-06T21:09:54.627000",
+    "totalVotes": 49
+  },
+  {
+    "ref": "alexchilton/gga-0-369-failure-notes-two-frames-measured",
+    "title": "GGA 0.369 | Failure Notes + Two Frames: Measured",
+    "author": "alex chilton",
+    "lastRunTime": "2026-12-10T00:57:39.020000",
+    "totalVotes": 29
+  },
+  {
+    "ref": "kozykappa/gga-lb-0-360",
+    "title": "GGA LB[0.360]",
+    "author": "Kydyrbek Kozykorpesh",
+    "lastRunTime": "2026-11-28T09:07:53.177000",
+    "totalVotes": 158
+  },
+  {
+    "ref": "huikang/gga-public-solver",
+    "title": "GGA Public Solver",
+    "author": "Tong Hui Kang",
+    "lastRunTime": "2026-12-04T21:26:51.107000",
+    "totalVotes": 76
+  },
+  {
+    "ref": "lucifer19/black-cat-reflex-gga-baseline-agent",
+    "title": "\ud83d\udc08\u200d\u2b1b Black Cat Reflex | GGA Baseline Agent",
+    "author": "Krizs\u00f3 Gergely",
+    "lastRunTime": "2026-12-04T17:23:01.537000",
+    "totalVotes": 7
+  },
+  {
+    "ref": "ctogaurav/gga-v34-kindred",
+    "title": "GGA v34 kindred",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-10T14:08:24.180000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers",
+    "title": "0.354 | Qwen3.8-Flash-Next Writes Game Controllers",
+    "author": "Vladislav Lavrentev",
+    "lastRunTime": "2026-12-04T05:04:38.460000",
+    "totalVotes": 47
+  },
+  {
+    "ref": "alexchilton/gga-qwen-coach-ca2",
+    "title": "GGA Qwen Coach CA2",
+    "author": "alex chilton",
+    "lastRunTime": "2026-11-27T13:01:20.917000",
+    "totalVotes": 24
+  },
+  {
+    "ref": "hohohozzz/gga-qwen3-8-flash-next-baseline",
+    "title": "GGA Qwen3-8 Flash-Next Baseline",
+    "author": "hohohoZzZ",
+    "lastRunTime": "2026-12-05T13:06:01.313000",
+    "totalVotes": 2
+  },
+  {
+    "ref": "ctogaurav/gga-v11-commit",
+    "title": "GGA v11 commit",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-10T04:58:31.797000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "nihilisticneuralnet/gga-qwen3-8-flash-next-agent",
+    "title": "GGA: Qwen3.8 Flash Next agent",
+    "author": "parthenos",
+    "lastRunTime": "2026-12-02T23:22:38.280000",
+    "totalVotes": 65
+  },
+  {
+    "ref": "ctogaurav/gga-v12-rescue",
+    "title": "GGA v12 rescue",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-10T04:27:29.983000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "masumhuq/gga-v1-fork-0360",
+    "title": "GGA v1 fork 0360",
+    "author": "Masum Huq",
+    "lastRunTime": "2026-12-01T22:35:57.753000",
+    "totalVotes": 7
+  },
+  {
+    "ref": "mobeenfatimah/gga-lb-0-36",
+    "title": "GGA-LB [0.36]",
+    "author": "Mobeen Fatima",
+    "lastRunTime": "2026-12-02T06:58:36.370000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "foooty/gga-v14-supersynth-sub",
+    "title": "gga-v14-supersynth-sub",
+    "author": "foooty",
+    "lastRunTime": "2026-12-09T19:58:36.590000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "zhitaozou/gga-bfix10f",
+    "title": "gga bfix10f",
+    "author": "zhi-tao zou",
+    "lastRunTime": "2026-12-10T03:03:29.070000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "rishabhbafnaiiitd/gga-adaptive-vla-fast-reflex-solver",
+    "title": "\ud83c\udfae GGA: Adaptive VLA & Fast-Reflex Solver",
+    "author": "Rishabh Bafna",
+    "lastRunTime": "2026-11-30T02:58:39.370000",
+    "totalVotes": 12
+  },
+  {
+    "ref": "ctogaurav/gga-v6-qwen-coach-start",
+    "title": "GGA v6 Qwen Coach Start",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-28T09:18:54.877000",
+    "totalVotes": 2
+  },
+  {
+    "ref": "emreobanmm/gga-qwen-v360q",
+    "title": "gga-qwen-v360q",
+    "author": "Emre \u00c7oban",
+    "lastRunTime": "2026-11-30T14:51:38.137000",
+    "totalVotes": 2
+  },
+  {
+    "ref": "salemali7/gga-v2",
+    "title": "GGA v2",
+    "author": "Salem Ali",
+    "lastRunTime": "2026-11-27T18:21:00.283000",
+    "totalVotes": 8
+  },
+  {
+    "ref": "avazaku/relay-arcade-qwen-and-visual-specialists",
+    "title": "Relay Arcade | Qwen and Visual Specialists",
+    "author": "Sargis Khachatryan",
+    "lastRunTime": "2026-12-02T17:03:00.287000",
+    "totalVotes": 11
+  },
+  {
+    "ref": "samanyu1808/gga-agent",
+    "title": "gga agent",
+    "author": "samanyu1808",
+    "lastRunTime": "2026-11-27T15:08:35.730000",
+    "totalVotes": 4
+  },
+  {
+    "ref": "arizalfirdaus123/gga-score-anatomy-and-qwen-stack-explained",
+    "title": "GGA Score Anatomy and Qwen Stack Explained",
+    "author": "Arizal Muluk",
+    "lastRunTime": "2026-12-01T11:41:46.703000",
+    "totalVotes": 6
+  },
+  {
+    "ref": "ctogaurav/gga-v13-motion",
+    "title": "GGA v13 motion",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-05T03:23:21.497000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "swx7ppj/gga-agent-339",
+    "title": "GGA agent 339",
+    "author": "SW/X7PPJ",
+    "lastRunTime": "2026-11-26T18:13:21.967000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "b05204047elias/gga-guide-0-325-lb-56-nb-synthesis-live-lab",
+    "title": "GGA Guide [0.325 LB] | 56-NB Synthesis & Live Lab",
+    "author": "Elias T.-H. Shieh",
+    "lastRunTime": "2026-11-27T02:08:13.767000",
+    "totalVotes": 3
+  },
+  {
+    "ref": "orel1986/gga-0339-fork",
+    "title": "gga 0339 fork",
+    "author": "ML_Orlov_Dmitry",
+    "lastRunTime": "2026-11-26T16:20:02.567000",
+    "totalVotes": 3
+  },
+  {
+    "ref": "masumhuq/gga-v2",
+    "title": "GGA v2",
+    "author": "Masum Huq",
+    "lastRunTime": "2026-11-30T12:48:27.360000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "orel1986/gga-0326-fork",
+    "title": "gga 0326 fork",
+    "author": "ML_Orlov_Dmitry",
+    "lastRunTime": "2026-11-26T08:15:57.390000",
+    "totalVotes": 2
+  },
+  {
+    "ref": "swx7ppj/gga-agent-327",
+    "title": "GGA agent 327",
+    "author": "SW/X7PPJ",
+    "lastRunTime": "2026-11-27T19:14:27.057000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "orel1986/gga-autopilot-fork",
+    "title": "gga autopilot fork",
+    "author": "ML_Orlov_Dmitry",
+    "lastRunTime": "2026-11-26T16:59:58.803000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "raj0321/gga-badge-fork-kozykappa-0-327-lb",
+    "title": "GGA badge fork Kozykappa 0.327 LB",
+    "author": "Raj Ravi",
+    "lastRunTime": "2026-11-27T22:08:46.443000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "liuzewen123/gga-coach-actor-0388",
+    "title": "gga coach actor 0388",
+    "author": "liuzewen123",
+    "lastRunTime": "2026-12-04T13:53:10.797000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v3-fast-replies",
+    "title": "Hybrid Gemma 4 31B Public Solvers V3 Fast Replies",
+    "author": "kriptmwan",
+    "lastRunTime": "2026-11-27T00:05:15.840000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-v14-score",
+    "title": "GGA v14 score",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-05T03:53:03.303000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v2",
+    "title": "Hybrid Gemma 4 31B Public Solvers V2",
+    "author": "kriptmwan",
+    "lastRunTime": "2026-11-26T13:35:14.400000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v4-play-prompt",
+    "title": "Hybrid Gemma 4 31B Public Solvers V4 Play Prompt",
+    "author": "kriptmwan",
+    "lastRunTime": "2026-11-27T14:52:16.963000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "swx7ppj/gga-gemma4-solver",
+    "title": "GGA gemma4 solver",
+    "author": "SW/X7PPJ",
+    "lastRunTime": "2026-11-26T18:02:12.833000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "kriptmwan/hybrid-gemma-4-31b-public-solvers-v5-feedback",
+    "title": "Hybrid Gemma 4 31B Public Solvers V5 Feedback",
+    "author": "kriptmwan",
+    "lastRunTime": "2026-11-27T23:58:04.197000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "sheroleg/gga-gemma-4-background-planner-cpu-reflex",
+    "title": "GGA: Gemma 4 Background Planner + CPU Reflex",
+    "author": "Oleg Sher",
+    "lastRunTime": "2026-11-25T13:51:05.107000",
+    "totalVotes": 7
+  },
+  {
+    "ref": "salemali7/gga-fast-vllm-agent",
+    "title": "GGA Fast vLLM Agent",
+    "author": "Salem Ali",
+    "lastRunTime": "2026-12-02T15:29:07.150000",
+    "totalVotes": 8
+  },
+  {
+    "ref": "ctogaurav/gga-v8-controller-reflex14",
+    "title": "GGA v8 controller reflex14",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-28T09:47:37.530000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "arsen123/gemma-4-game-agent-start-step-sustained-fire",
+    "title": "Gemma 4 Game Agent | Start Step + Sustained Fire",
+    "author": "Arsen Zakaryan",
+    "lastRunTime": "2026-11-25T10:53:26.230000",
+    "totalVotes": 4
+  },
+  {
+    "ref": "hohohozzz/gga-modular-v1-coach-actor-scoreproxy",
+    "title": "GGA Modular V1 Coach Actor ScoreProxy",
+    "author": "hohohoZzZ",
+    "lastRunTime": "2026-12-09T14:54:44.497000",
+    "totalVotes": 2
+  },
+  {
+    "ref": "mayakaripel/gga-agent-qwen-actor-and-background-coach",
+    "title": "GGA Agent | Qwen actor and background coach",
+    "author": "mayakaripel",
+    "lastRunTime": "2026-12-10T05:12:34.303000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "sheroleg/gga-cpu-specialists-adaptive-explorer-no-gpu",
+    "title": "GGA: CPU Specialists + Adaptive Explorer (no GPU)",
+    "author": "Oleg Sher",
+    "lastRunTime": "2026-11-25T13:49:48.353000",
+    "totalVotes": 7
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v38-wasd",
+    "title": "Gga Cpu V38 Wasd",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-03T16:15:32.207000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v29-mash",
+    "title": "Gga Cpu V29 Mash",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-01T14:20:43.270000",
+    "totalVotes": 2
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v10-hold-release",
+    "title": "GGA CPU v10 hold release",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-27T12:15:39.853000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v26-menu",
+    "title": "Gga Cpu V26 Menu",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-29T15:34:19.323000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "zhitaozou/gga-rtx-0-429",
+    "title": "GGA rtx 0.429",
+    "author": "zhi-tao zou",
+    "lastRunTime": "2026-12-08T07:40:28.377000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "zhitaozou/gga-bintel-0-429",
+    "title": "GGA bintel 0.429",
+    "author": "zhi-tao zou",
+    "lastRunTime": "2026-12-08T16:31:52.580000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "zhitaozou/gga-vintel-0-429",
+    "title": "GGA vintel 0.429",
+    "author": "zhi-tao zou",
+    "lastRunTime": "2026-12-08T21:18:09.397000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-reflex-no-model",
+    "title": "GGA CPU reflex (no model)",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-25T22:38:22.410000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v15-td2",
+    "title": "GGA CPU v15 td2",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-28T11:19:54.187000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v18-putt16",
+    "title": "GGA CPU v18 putt16",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-28T22:07:55.073000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v20",
+    "title": "Gga Cpu V20",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-29T03:09:03.800000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v9-tiles-no-model",
+    "title": "GGA CPU v9 tiles (no model)",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-27T11:32:08.387000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v12-2048",
+    "title": "gga-cpu-v12-2048",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-28T10:13:02.813000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v25-fallback",
+    "title": "Gga Cpu V25 Fallback",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-30T05:06:42.087000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "dariushafshar/gga-cpu-only-0-196-public-lb-sample-games-alone",
+    "title": "GGA CPU-only: 0.196 public LB, sample games alone",
+    "author": "Dariush Afshar",
+    "lastRunTime": "2026-12-10T03:22:38.773000",
+    "totalVotes": 11
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v23",
+    "title": "Gga Cpu V23",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-29T08:48:36.210000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v27-road",
+    "title": "Gga Cpu V27 Road",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-30T05:09:44.020000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v19",
+    "title": "Gga Cpu V19",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-29T00:49:48.050000",
+    "totalVotes": 2
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v21",
+    "title": "Gga Cpu V21",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-29T05:52:12.263000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v22",
+    "title": "Gga Cpu V22",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-29T06:55:49.537000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v27k-klondike",
+    "title": "Gga Cpu V27K Klondike",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-30T05:22:52.417000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v28-guard",
+    "title": "Gga Cpu V28 Guard",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-01T14:20:26.757000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v11-one-button",
+    "title": "GGA CPU v11 one-button",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-11-27T15:58:43.377000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v32-pointer",
+    "title": "Gga Cpu V32 Pointer",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-01T17:54:04.007000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "ctogaurav/gga-cpu-v33-fire",
+    "title": "Gga Cpu V33 Fire",
+    "author": "Gaurav Vyas",
+    "lastRunTime": "2026-12-01T18:07:52.230000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "pablodiegoo/generalist-gaming-agent-starter-notebook",
+    "title": "Generalist Gaming Agent Starter Notebook",
+    "author": "Pablo Diego Pereira",
+    "lastRunTime": "2026-12-02T07:29:33.447000",
+    "totalVotes": 89
+  },
+  {
+    "ref": "dngphmtriu/gga-duong-s-journey",
+    "title": "GGA: Duong's Journey",
+    "author": "D\u01b0\u01a1ng Ph\u1ea1m Tri\u1ec1u",
+    "lastRunTime": "2026-12-09T05:39:17.050000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "opejinhammed/gga-reflex-coach-submission",
+    "title": "GGA Reflex Coach Submission",
+    "author": "Opejin Hammed",
+    "lastRunTime": "2026-12-05T04:23:23.763000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "xrcjosh777/gga-starter-gemma-4-31b-on-transformers",
+    "title": "GGA Starter: Gemma 4 31B on Transformers",
+    "author": "Mike J",
+    "lastRunTime": "2026-12-08T02:41:55.417000",
+    "totalVotes": 0
+  },
+  {
+    "ref": "rahulchauhan016/gemma-4-31b-real-time-gamer",
+    "title": "Gemma-4-31B: Real-Time Gamer ",
+    "author": "RAHUL CHAUHAN",
+    "lastRunTime": "2026-11-29T12:46:44.733000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "malyshevdanil/gga-brief-aware-planner-actor-smart-unstick",
+    "title": "GGA: Brief-Aware Planner/Actor + Smart Unstick",
+    "author": "Malyshev Danil",
+    "lastRunTime": "2026-11-24T06:08:04.687000",
+    "totalVotes": 16
+  },
+  {
+    "ref": "tukikmuse/gga-agent-v1",
+    "title": "gga-agent-v1",
+    "author": "tukikmuse",
+    "lastRunTime": "2026-11-24T17:16:41.677000",
+    "totalVotes": 1
+  },
+  {
+    "ref": "mizeroluckygall/gga-keep-playing-while-it-plans-actor-planner",
+    "title": "GGA | Keep Playing While It Plans: Actor + Planner",
+    "author": "Mizero Lucky Gall",
+    "lastRunTime": "2026-11-24T07:30:57.053000",
+    "totalVotes": 0
+  }
+]

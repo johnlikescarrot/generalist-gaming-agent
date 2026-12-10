@@ -4,10 +4,6 @@ name: Dev kernel run
 on:
   workflow_dispatch:
     inputs:
-      kaggle_token:
-        description: "Kaggle API token (only if the repo secret is not configured)"
-        required: false
-        default: ""
       wait_run_min:
         description: "Max minutes to wait for the kernel run"
         required: false
@@ -33,10 +29,9 @@ jobs:
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
-          INPUT_TOKEN: ${{ inputs.kaggle_token }}
         run: |
           set +x
-          TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"
+          TOK="${SECRET_TOKEN:-}"
           if [ -n "$TOK" ]; then
             echo "::add-mask::$TOK"
             mkdir -p "$HOME/.kaggle"
