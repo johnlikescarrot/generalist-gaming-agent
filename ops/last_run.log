@@ -1,15 +1,8 @@
 ::add-mask::<token len 37>
-[15:18:43] credentials written (username=sonnguyen10)
-[15:18:48] $ kaggle kernels push --no-run -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
-[15:18:50] Kernel version 1 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-union
-[15:18:50] pushed sonnguyen10/gga-agent-v6-union/1; waiting for the run
-[15:18:55] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/1
-[15:18:56] sonnguyen10/gga-agent-v6-union/1 has status "KernelWorkerStatus.RUNNING"
-[15:18:56] sonnguyen10/gga-agent-v6-union/1 -> running
-[15:19:46] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/1
-[15:19:46] sonnguyen10/gga-agent-v6-union/1 has status "KernelWorkerStatus.COMPLETE"
-[15:19:46] sonnguyen10/gga-agent-v6-union/1 -> complete
-[15:19:51] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/1
-[15:19:52] sonnguyen10/gga-agent-v6-union/1 has status "KernelWorkerStatus.COMPLETE"
-[15:19:57] $ kaggle competitions submit -c generalist-gaming-agent -f submission.parquet -k sonnguyen10/gga-agent-v6-union -v 1 -m v6-union: v5 synthesis stack + V34 replay cap + stuck ladder, verified settle (target >0.588)
-[15:19:58] 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
+[15:25:54] credentials written (username=sonnguyen10)
+[15:25:59] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[15:26:01] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:26:01] no free batch GPU session; retry this task later
+[15:26:06] $ kaggle kernels pull sonnguyen10/gga-agent-v6-union -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:26:07] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:26:07] push did not yield a version
