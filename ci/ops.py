@@ -444,7 +444,22 @@ def task_ship_many(args: dict) -> int:
     deadline = time.time() + int(args.get("budget_s", 16000))
     wait_s = int(args.get("timeout_s", 2400))
     results = []
+    # idempotency: never submit the same kernel version twice, and never re-push a version that already scored
+    submitted = set()
+    hist_p = STATE / "ship_history.jsonl"
+    if hist_p.exists():
+        for line in hist_p.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:  # noqa: BLE001
+                continue
+            if r.get("submit") == 200:
+                submitted.add((r.get("slug"), r.get("version")))
+    log(f"already submitted: {sorted(submitted)}")
     for it in items:
+        if (it.get("slug"), int(it["version"]) if it.get("version") else None) in submitted:
+            log(f"skip {it.get('slug')} v{it.get('version')}: already submitted")
+            continue
         if it.get("submit_only"):
             slug = it["slug"]
             version = int(it["version"]) if it.get("version") else None
