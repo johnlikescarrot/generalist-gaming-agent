@@ -1,4 +1,4 @@
-run=48561033287 sha=39031e7 at=2026-12-10T13:52:06Z
+run=48563021156 sha=939b0db at=2026-12-10T14:02:31Z
 === 0. token present ===
 KAGGLE_API_TOKEN len: 37
 === 1. whoami ===
@@ -43,6 +43,9 @@ sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 1
 sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
 sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
 sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
+sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 13:58:06.717000,0
+sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:02:19.820000,0
+sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 13:54:21.210000,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
@@ -73,7 +76,7 @@ usage: kaggle [-h] [-v] [-W]
               ...
 kaggle: error: unrecognized arguments: -c generalist-gaming-agent
 === 6. competition files ===
-Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcle2HQpFbr5CW-osmZZ0ZLlZ_EF_K6CYeCZredqwXbyyPtdfL_-k1BF2N5dWlYedMuK5nybafB0XhnGWwUuhmnrpTBrWgZwQxkTdXAyGjy5JOC_SOGKiwDh6NHOlaje_10_e3EKVuo4TXt61jbIocXWIvxISk2lHN7nxO6C56SwyJKp2J_waT7OzQSUlZqa0gsPqVSb7SbsQQ
+Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcksfZsrl0kbkirEsDUEoJGjbBxsKhLzyKUNoV2RSfXKZqye-SoH2E82l8pv0oGz5wsxCA0CwqaT6ntX8jFapW44pEwhfEl7k3e2m3yXOJFUqTjqv2LZB6kkT1p8cqbqC7qzewe7WDYy7XDVyruuGmJcZVnhgUpzbKSW1E-PLQhLsFumguqpD4zt30jWo1tIEpL3uWNZrtFAXg
 name,size,creationDate
 __init__.py,0,2026-11-16 13:38:20.777000
 assets.sha256,7999,2026-11-16 13:38:21.254000
