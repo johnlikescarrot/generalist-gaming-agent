@@ -219,11 +219,16 @@ def dump_log(ref: str) -> None:
 def quota() -> dict:
     code, out = run(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=180)
     rows = []
+    header = (out.splitlines() or [""])[0].split(",")
     for line in out.splitlines()[1:]:
         parts = line.split(",")
-        if len(parts) >= 5:
-            rows.append({"ref": parts[0], "date": parts[2], "desc": ",".join(parts[3:-2]),
-                         "status": parts[-2], "public": parts[-1]})
+        if len(parts) != len(header):
+            continue                      # a description with a comma would shift the columns
+        row = dict(zip(header, parts))
+        rows.append({"ref": row.get("ref", ""), "date": row.get("date", ""),
+                     "desc": row.get("description", ""), "status": row.get("status", ""),
+                     "public": row.get("publicScore", "")})
+    OPS.mkdir(parents=True, exist_ok=True)
     (OPS / "v5_submissions.csv").write_text(out or "", encoding="utf-8")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     used = sum(1 for r in rows if r["date"].startswith(today))
