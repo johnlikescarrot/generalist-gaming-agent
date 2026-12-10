@@ -1,80 +1,8 @@
 ::add-mask::<token len 37>
-[15:18:02] credentials written (username=sonnguyen10)
-[15:18:07] $ kaggle competitions submissions -c generalist-gaming-agent --csv
-[15:18:08] ref,fileName,date,description,status,publicScore,privateScore
-59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.PENDING,,
-59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
-59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
-59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
-59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
-[15:18:13] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
-[15:18:13] Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnkBE2UbE57DCen3En5kqLKtHaxPJJBZDWOkuWMHC_nbt6og4HHFqoZf7hKNkQIgHQ
-teamId,teamName,submissionDate,score
-17457080,Daniel Franzen,2026-12-10 04:30:41.933000,0.588
-17451568,Majkel,2026-12-06 08:44:10.776000,0.505
-17459481,Elias T.-H. Shieh,2026-12-03 03:03:38.930000,0.494
-17471660,Android,2026-12-06 12:20:58.330000,0.490
-17523007,Naoism,2026-12-10 05:32:48.040000,0.484
-17431655,Zero,2026-12-10 08:14:39.896000,0.478
-17431467,Keith Tyser,2026-12-07 16:46:26.993000,0.477
-17481541,root,2026-12-10 06:19:04.226000,0.473
-17430219,Emre Cirak,2026-12-10 08:52:47.353000,0.446
-17523811,amashigure,2026-12-10 06:24:18.873000,0.445
-17430967,Dries,2026-12-08 11:34:13.100000,0.444
-17443123,Lebxgue.,2026-12-06 14:12:01.310000,0.441
-17460671,Kagozi Alex,2026-12-10 04:06:06.316000,0.439
-17508113,Jiawei Liu159,2026-12-10 02:41:17.730000,0.436
-17474820,Mazka Buana Hidayat,2026-12-07 06:17:44.433000,0.434
-17528581,idreamer,2026-12-09 20:39:22.780000,0.434
-17460682,Mengfei Li,2026-12-09 06:17:49.440000,0.433
-17497368,maniginam,2026-12-09 16:50:08.130000,0.433
-17518057,denuwan vishwajith,2026-12-10 08:29:18.613000,0.433
-17496151,yus-e,2026-12-09 11:36:50.453000,0.433
-[15:18:18] $ kaggle kernels list --mine --page-size 50 --csv
-[15:18:19] plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
-sonnguyen10/gga-a65-cognita-cpu,GGA A65 Cognita CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
-sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
-sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-sonnguyen10/gga-agent-v7-lopure,Gga Agent V7 Lopure,Sơn Nguyễn,2026-12-10 15:10:21.300000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-c1-v34-multigenre,GGA C1 V34 Multigenre,Sơn Nguyễn,2026-12-10 15:07:36.707000,0
-sonnguyen10/gga-v7-synthesis,GGA v7 synthesis,Sơn Nguyễn,2026-12-10 14:57:08.350000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-agent-v6-apex,GGA Agent v6 Apex,Sơn Nguyễn,2026-12-10 14:46:30.473000,0
-sonnguyen10/gga-v6-startladder,gga v6 startladder,Sơn Nguyễn,2026-12-10 14:59:36.760000,0
-sonnguyen10/gga-v6-union-cadence,GGA v6 union cadence,Sơn Nguyễn,2026-12-10 14:15:22.333000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v5-union-fixes,GGA v5 union fixes,Sơn Nguyễn,2026-12-10 14:56:16.097000,0
-sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 14:13:05.987000,0
-sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:33:33.450000,0
-sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 20:53:15.003000,0
-[15:18:19] {"at": "2026-12-10T15:18:19Z", "pending": 2, "used_today": 2, "best": 0.403, "n_submissions": 5, "scores": [0.403, 0.321, 0.369]}
+[15:25:54] credentials written (username=sonnguyen10)
+[15:25:59] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[15:26:01] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:26:01] no free batch GPU session; retry this task later
+[15:26:06] $ kaggle kernels pull sonnguyen10/gga-agent-v6-union -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:26:07] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:26:07] push did not yield a version
