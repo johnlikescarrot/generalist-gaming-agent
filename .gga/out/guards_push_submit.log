@@ -1,0 +1,679 @@
+kernel-metadata.json:
+ {
+  "id": "sonnguyen10/gga-agent-v5-guards",
+  "title": "GGA Agent v5 Guards",
+  "code_file": "gga-agent-v5-guards.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaRtxPro6000",
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ]
+}
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+force-run: skipping reuse of existing kernel
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 1 failed (rc=0, state=error, elapsed=2s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 2 failed (rc=0, state=error, elapsed=304s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 3 failed (rc=0, state=error, elapsed=606s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 4 failed (rc=0, state=error, elapsed=908s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 5 failed (rc=0, state=error, elapsed=1210s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 6 failed (rc=0, state=error, elapsed=1512s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 7 failed (rc=0, state=error, elapsed=1813s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 8 failed (rc=0, state=error, elapsed=2115s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 9 failed (rc=0, state=error, elapsed=2417s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 10 failed (rc=0, state=error, elapsed=2719s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 11 failed (rc=0, state=error, elapsed=3021s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_35hsk7xx
+
+Output file downloaded to /tmp/kout_35hsk7xx/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_actions.py
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_agent.py
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_perception.py
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_35hsk7xx/scripted_agent.py
+Output file downloaded to /tmp/kout_35hsk7xx/serve.log
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/__init__.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/blarglike.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/cavebots.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/dispatch.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/generic.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_35hsk7xx/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 1; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 1 failed (rc=0, state=error, elapsed=3894s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 2 failed (rc=0, state=error, elapsed=4196s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 3 failed (rc=0, state=error, elapsed=4498s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 4 failed (rc=0, state=error, elapsed=4800s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 5 failed (rc=0, state=error, elapsed=5102s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 6 failed (rc=0, state=error, elapsed=5404s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 7 failed (rc=0, state=error, elapsed=5707s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 8 failed (rc=0, state=error, elapsed=6009s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 9 failed (rc=0, state=error, elapsed=6311s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 10 failed (rc=0, state=error, elapsed=6613s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 11 failed (rc=0, state=error, elapsed=6914s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 12 failed (rc=0, state=error, elapsed=7216s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 13 failed (rc=0, state=error, elapsed=7518s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 14 failed (rc=0, state=error, elapsed=7820s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 15 failed (rc=0, state=error, elapsed=8122s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 16 failed (rc=0, state=error, elapsed=8424s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 17 failed (rc=0, state=error, elapsed=8726s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 18 failed (rc=0, state=error, elapsed=9028s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 19 failed (rc=0, state=error, elapsed=9329s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 20 failed (rc=0, state=error, elapsed=9631s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 21 failed (rc=0, state=error, elapsed=9933s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_o7o0ss4b
+
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_actions.py
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_agent.py
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_perception.py
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_o7o0ss4b/scripted_agent.py
+Output file downloaded to /tmp/kout_o7o0ss4b/serve.log
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/__init__.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/blarglike.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/cavebots.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/dispatch.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/generic.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_o7o0ss4b/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 2; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_1iv5pw9h
+
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_actions.py
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_agent.py
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_perception.py
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_1iv5pw9h/scripted_agent.py
+Output file downloaded to /tmp/kout_1iv5pw9h/serve.log
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/__init__.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/blarglike.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/cavebots.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/dispatch.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/generic.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_1iv5pw9h/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 3; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 5 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_6ipg4lap
+
+Output file downloaded to /tmp/kout_6ipg4lap/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_actions.py
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_agent.py
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_perception.py
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_6ipg4lap/scripted_agent.py
+Output file downloaded to /tmp/kout_6ipg4lap/serve.log
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/__init__.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/blarglike.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/cavebots.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/dispatch.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/generic.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_6ipg4lap/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 4; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 6 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_xiphfi7h
+
+Output file downloaded to /tmp/kout_xiphfi7h/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_actions.py
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_agent.py
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_perception.py
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_xiphfi7h/scripted_agent.py
+Output file downloaded to /tmp/kout_xiphfi7h/serve.log
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/__init__.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/blarglike.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/cavebots.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/dispatch.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/generic.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_xiphfi7h/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 5; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+PUSH NOT ACCEPTED within window (likely GPU sessions busy). Re-dispatch later.

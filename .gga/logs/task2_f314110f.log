@@ -6,4 +6,1213 @@ submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPL
 submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
 submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
 rows dated 2026-12-10: 2
-c2 already submitted today — skipping
+=== push_and_submit (force-run; auto-retry on transient CUDA errors) ===
+kernel-metadata.json:
+ {
+  "id": "sonnguyen10/gga-agent-v5-guards",
+  "title": "GGA Agent v5 Guards",
+  "code_file": "gga-agent-v5-guards.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaRtxPro6000",
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ]
+}
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+force-run: skipping reuse of existing kernel
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 1 failed (rc=0, state=error, elapsed=2s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 2 failed (rc=0, state=error, elapsed=304s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 3 failed (rc=0, state=error, elapsed=606s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 4 failed (rc=0, state=error, elapsed=908s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 5 failed (rc=0, state=error, elapsed=1210s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 6 failed (rc=0, state=error, elapsed=1512s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 7 failed (rc=0, state=error, elapsed=1813s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 8 failed (rc=0, state=error, elapsed=2115s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 9 failed (rc=0, state=error, elapsed=2417s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 10 failed (rc=0, state=error, elapsed=2719s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 11 failed (rc=0, state=error, elapsed=3021s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_35hsk7xx
+
+Output file downloaded to /tmp/kout_35hsk7xx/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_actions.py
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_agent.py
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_perception.py
+Output file downloaded to /tmp/kout_35hsk7xx/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_35hsk7xx/scripted_agent.py
+Output file downloaded to /tmp/kout_35hsk7xx/serve.log
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/__init__.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/blarglike.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/cavebots.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/dispatch.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/generic.py
+Output file downloaded to /tmp/kout_35hsk7xx/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_35hsk7xx/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 1; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 1 failed (rc=0, state=error, elapsed=3894s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 2 failed (rc=0, state=error, elapsed=4196s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 3 failed (rc=0, state=error, elapsed=4498s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 4 failed (rc=0, state=error, elapsed=4800s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 5 failed (rc=0, state=error, elapsed=5102s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 6 failed (rc=0, state=error, elapsed=5404s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 7 failed (rc=0, state=error, elapsed=5707s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 8 failed (rc=0, state=error, elapsed=6009s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 9 failed (rc=0, state=error, elapsed=6311s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 10 failed (rc=0, state=error, elapsed=6613s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 11 failed (rc=0, state=error, elapsed=6914s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 12 failed (rc=0, state=error, elapsed=7216s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 13 failed (rc=0, state=error, elapsed=7518s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 14 failed (rc=0, state=error, elapsed=7820s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 15 failed (rc=0, state=error, elapsed=8122s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 16 failed (rc=0, state=error, elapsed=8424s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 17 failed (rc=0, state=error, elapsed=8726s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 18 failed (rc=0, state=error, elapsed=9028s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 19 failed (rc=0, state=error, elapsed=9329s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 20 failed (rc=0, state=error, elapsed=9631s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+push attempt 21 failed (rc=0, state=error, elapsed=9933s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_o7o0ss4b
+
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_actions.py
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_agent.py
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_perception.py
+Output file downloaded to /tmp/kout_o7o0ss4b/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_o7o0ss4b/scripted_agent.py
+Output file downloaded to /tmp/kout_o7o0ss4b/serve.log
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/__init__.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/blarglike.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/cavebots.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/dispatch.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/generic.py
+Output file downloaded to /tmp/kout_o7o0ss4b/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_o7o0ss4b/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 2; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_1iv5pw9h
+
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_actions.py
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_agent.py
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_perception.py
+Output file downloaded to /tmp/kout_1iv5pw9h/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_1iv5pw9h/scripted_agent.py
+Output file downloaded to /tmp/kout_1iv5pw9h/serve.log
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/__init__.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/blarglike.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/cavebots.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/dispatch.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/generic.py
+Output file downloaded to /tmp/kout_1iv5pw9h/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_1iv5pw9h/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 3; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 5 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_6ipg4lap
+
+Output file downloaded to /tmp/kout_6ipg4lap/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_actions.py
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_agent.py
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_perception.py
+Output file downloaded to /tmp/kout_6ipg4lap/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_6ipg4lap/scripted_agent.py
+Output file downloaded to /tmp/kout_6ipg4lap/serve.log
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/__init__.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/blarglike.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/cavebots.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/dispatch.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/generic.py
+Output file downloaded to /tmp/kout_6ipg4lap/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_6ipg4lap/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 4; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v5-guards
+
+Kernel version 6 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards
+
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-agent-v5-guards -p /tmp/kout_xiphfi7h
+
+Output file downloaded to /tmp/kout_xiphfi7h/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_actions.py
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_agent.py
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_perception.py
+Output file downloaded to /tmp/kout_xiphfi7h/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_xiphfi7h/scripted_agent.py
+Output file downloaded to /tmp/kout_xiphfi7h/serve.log
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/__init__.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/blarglike.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/cavebots.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/dispatch.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/generic.py
+Output file downloaded to /tmp/kout_xiphfi7h/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_xiphfi7h/gga-agent-v5-guards.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 5; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-agent-v5-guards
+
+sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+
+PUSH NOT ACCEPTED within window (likely GPU sessions busy). Re-dispatch later.
+push_and_submit exit=0
+{
+  "ref": "sonnguyen10/gga-agent-v5-guards",
+  "metadata": {
+    "id": "sonnguyen10/gga-agent-v5-guards",
+    "title": "GGA Agent v5 Guards",
+    "code_file": "gga-agent-v5-guards.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": false,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaRtxPro6000",
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "kernel_sources": [
+      "ozertuu/gga-sglang-cache-builder"
+    ],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ]
+  },
+  "push_attempts": [
+    {
+      "kernel_attempt": 1,
+      "attempt": 1,
+      "rc": 0,
+      "elapsed_s": 2,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 2,
+      "rc": 0,
+      "elapsed_s": 304,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 3,
+      "rc": 0,
+      "elapsed_s": 606,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 4,
+      "rc": 0,
+      "elapsed_s": 908,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 5,
+      "rc": 0,
+      "elapsed_s": 1209,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 6,
+      "rc": 0,
+      "elapsed_s": 1511,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 7,
+      "rc": 0,
+      "elapsed_s": 1813,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 8,
+      "rc": 0,
+      "elapsed_s": 2115,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 9,
+      "rc": 0,
+      "elapsed_s": 2417,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 10,
+      "rc": 0,
+      "elapsed_s": 2719,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 11,
+      "rc": 0,
+      "elapsed_s": 3020,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 12,
+      "rc": 0,
+      "elapsed_s": 3323,
+      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 1,
+      "rc": 0,
+      "elapsed_s": 3894,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 2,
+      "rc": 0,
+      "elapsed_s": 4195,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 3,
+      "rc": 0,
+      "elapsed_s": 4498,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 4,
+      "rc": 0,
+      "elapsed_s": 4799,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 5,
+      "rc": 0,
+      "elapsed_s": 5101,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 6,
+      "rc": 0,
+      "elapsed_s": 5403,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 7,
+      "rc": 0,
+      "elapsed_s": 5707,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 8,
+      "rc": 0,
+      "elapsed_s": 6008,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 9,
+      "rc": 0,
+      "elapsed_s": 6310,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 10,
+      "rc": 0,
+      "elapsed_s": 6612,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 11,
+      "rc": 0,
+      "elapsed_s": 6914,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 12,
+      "rc": 0,
+      "elapsed_s": 7216,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 13,
+      "rc": 0,
+      "elapsed_s": 7518,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 14,
+      "rc": 0,
+      "elapsed_s": 7820,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 15,
+      "rc": 0,
+      "elapsed_s": 8122,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 16,
+      "rc": 0,
+      "elapsed_s": 8423,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 17,
+      "rc": 0,
+      "elapsed_s": 8725,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 18,
+      "rc": 0,
+      "elapsed_s": 9027,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 19,
+      "rc": 0,
+      "elapsed_s": 9329,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 20,
+      "rc": 0,
+      "elapsed_s": 9631,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 21,
+      "rc": 0,
+      "elapsed_s": 9933,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 22,
+      "rc": 0,
+      "elapsed_s": 10236,
+      "tail": "Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    },
+    {
+      "kernel_attempt": 3,
+      "attempt": 1,
+      "rc": 0,
+      "elapsed_s": 10747,
+      "tail": "Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    },
+    {
+      "kernel_attempt": 4,
+      "attempt": 1,
+      "rc": 0,
+      "elapsed_s": 11257,
+      "tail": "Kernel version 5 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    },
+    {
+      "kernel_attempt": 5,
+      "attempt": 1,
+      "rc": 0,
+      "elapsed_s": 11768,
+      "tail": "Kernel version 6 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    }
+  ],
+  "pre_push_status_1": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "push_output_tail": "Kernel version 6 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n",
+  "post_push_1_1_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_2_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_3_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_4_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_5_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_6_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_7_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_8_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_9_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_10_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_1_11_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "no_run_clean": false,
+  "kernel_complete": false,
+  "final_state": "error",
+  "status_tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n",
+  "kernel_attempts": [
+    {
+      "kernel_attempt": 1,
+      "ok": false,
+      "final_state": "error",
+      "elapsed_s": 3826
+    },
+    {
+      "kernel_attempt": 2,
+      "ok": false,
+      "final_state": "error",
+      "elapsed_s": 10679
+    },
+    {
+      "kernel_attempt": 3,
+      "ok": false,
+      "final_state": "error",
+      "elapsed_s": 11190
+    },
+    {
+      "kernel_attempt": 4,
+      "ok": false,
+      "final_state": "error",
+      "elapsed_s": 11700
+    },
+    {
+      "kernel_attempt": 5,
+      "ok": false,
+      "final_state": "error",
+      "elapsed_s": 12272
+    }
+  ],
+  "error_log_tail_1": "\", line 299, in _initialize_model\n    return model_class(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n    super().__init__(config, quant_config, prefix, language_model_cls)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n    self.model = language_model_cls(\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n    super().__init__(config, quant_config, prefix, is_nextn)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n    self.layers, self._start_layer, self._end_layer = make_layers(\n                                                      ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n    + get_offloader().wrap_modules(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n    return list(all_modules_generator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in <genexpr>\n    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n    return layer_class(\n           ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n    self.ple = Qwen4ExpPLELayer(\n               ^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n    self.ple_embedding = Qwen4ExpNGramEmbedding(\n                         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n    raise RuntimeError(\nRuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n\n[2026-12-10 15:55:27] Received sigquit from a child process. It usually means the child failed.\n[2026-12-10 15:55:27] kill_process_tree called: parent_pid=497, include_parent=True, pid=497\n",
+  "last_error_signature": "cuda unavailable",
+  "pre_push_status_2": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_1_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_2_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_3_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_4_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_5_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_6_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_7_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_8_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_9_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_10_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_11_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_12_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_13_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_14_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_15_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_16_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_17_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_18_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_19_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_20_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "post_push_2_21_status": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "error_log_tail_2": "\", line 299, in _initialize_model\n    return model_class(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n    super().__init__(config, quant_config, prefix, language_model_cls)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n    self.model = language_model_cls(\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n    super().__init__(config, quant_config, prefix, is_nextn)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n    self.layers, self._start_layer, self._end_layer = make_layers(\n                                                      ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n    + get_offloader().wrap_modules(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n    return list(all_modules_generator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in <genexpr>\n    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n    return layer_class(\n           ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n    self.ple = Qwen4ExpPLELayer(\n               ^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n    self.ple_embedding = Qwen4ExpNGramEmbedding(\n                         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n    raise RuntimeError(\nRuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n\n[2026-12-10 17:50:20] Received sigquit from a child process. It usually means the child failed.\n[2026-12-10 17:50:20] kill_process_tree called: parent_pid=491, include_parent=True, pid=491\n",
+  "pre_push_status_3": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "error_log_tail_3": "\", line 299, in _initialize_model\n    return model_class(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n    super().__init__(config, quant_config, prefix, language_model_cls)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n    self.model = language_model_cls(\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n    super().__init__(config, quant_config, prefix, is_nextn)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n    self.layers, self._start_layer, self._end_layer = make_layers(\n                                                      ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n    + get_offloader().wrap_modules(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n    return list(all_modules_generator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in <genexpr>\n    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n    return layer_class(\n           ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n    self.ple = Qwen4ExpPLELayer(\n               ^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n    self.ple_embedding = Qwen4ExpNGramEmbedding(\n                         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n    raise RuntimeError(\nRuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n\n[2026-12-10 17:58:28] Received sigquit from a child process. It usually means the child failed.\n[2026-12-10 17:58:28] kill_process_tree called: parent_pid=494, include_parent=True, pid=494\n",
+  "pre_push_status_4": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "error_log_tail_4": "\", line 299, in _initialize_model\n    return model_class(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n    super().__init__(config, quant_config, prefix, language_model_cls)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n    self.model = language_model_cls(\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n    super().__init__(config, quant_config, prefix, is_nextn)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n    self.layers, self._start_layer, self._end_layer = make_layers(\n                                                      ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n    + get_offloader().wrap_modules(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n    return list(all_modules_generator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in <genexpr>\n    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n    return layer_class(\n           ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n    self.ple = Qwen4ExpPLELayer(\n               ^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n    self.ple_embedding = Qwen4ExpNGramEmbedding(\n                         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n    raise RuntimeError(\nRuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n\n[2026-12-10 18:07:34] Received sigquit from a child process. It usually means the child failed.\n[2026-12-10 18:07:34] kill_process_tree called: parent_pid=497, include_parent=True, pid=497\n",
+  "pre_push_status_5": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  },
+  "error_log_tail_5": "\", line 299, in _initialize_model\n    return model_class(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n    super().__init__(config, quant_config, prefix, language_model_cls)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n    self.model = language_model_cls(\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n    super().__init__(config, quant_config, prefix, is_nextn)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n    self.layers, self._start_layer, self._end_layer = make_layers(\n                                                      ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n    + get_offloader().wrap_modules(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n    return list(all_modules_generator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in <genexpr>\n    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n    return layer_class(\n           ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n    self.ple = Qwen4ExpPLELayer(\n               ^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n    self.ple_embedding = Qwen4ExpNGramEmbedding(\n                         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n    raise RuntimeError(\nRuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n\n[2026-12-10 18:16:18] Received sigquit from a child process. It usually means the child failed.\n[2026-12-10 18:16:18] kill_process_tree called: parent_pid=494, include_parent=True, pid=494\n",
+  "pre_push_status_6": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-agent-v5-guards has status \"KernelWorkerStatus.ERROR\"\n"
+  }
+}=== after ===
+fileName,date,description,status,publicScore,privateScore
+submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.PENDING,,
+submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
+submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+2026-12-10T18:18:34Z
+=== done ===
