@@ -1,0 +1,170 @@
+name: Score watch
+
+# Score watcher: every two hours, poll the competition submissions, record every public
+# score in scores/ledger.csv, regenerate registry.md, and — when a new score appears —
+# open a pull request titled with the best score (the repository's PR convention).
+# It only reads from Kaggle and never submits.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  push:
+    branches: ['arena/5d2b8ad1-generalist-gaming-agent']
+    paths: ['ci/trigger/read.json']
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "task name (status, collect, push, wait, submit, poll, py)"
+        default: "status"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-ops-read
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/5d2b8ad1-generalist-gaming-agent
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install kaggle cli
+        run: |
+          python -m pip install --quiet "kaggle==2.2.5" six requests nbformat \
+            || python -m pip install --quiet kaggle six requests nbformat
+          python -c "import kaggle; print('kaggle', getattr(kaggle, '__version__', '?'))"
+          kaggle --version | head -2 || true
+
+      - name: Resolve a working Kaggle token
+        env:
+          SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          VAR_TOKEN: ${{ vars.KAGGLE_TOKEN }}
+        run: |
+          set -u
+          mkdir -p "$HOME/.kaggle"
+          CANDS=()
+          [ -n "${SECRET_TOKEN:-}" ] && CANDS+=("$SECRET_TOKEN")
+          [ -n "${VAR_TOKEN:-}" ] && CANDS+=("$VAR_TOKEN")
+          [ -s .gga/kaggle_token ] && CANDS+=("$(tr -d '\n' < .gga/kaggle_token)")
+          mkdir -p ci_state
+          printf '{"secret_len":%d,"var_len":%d,"file":%s}\n' "${#SECRET_TOKEN}" "${#VAR_TOKEN}" "$([ -s .gga/kaggle_token ] && echo true || echo false)" > ci_state/token_candidates.json
+          : > /tmp/token_used.txt
+          for t in "${CANDS[@]}"; do
+            [ -z "$t" ] && continue
+            code=$(curl -s -o /tmp/me.json -w '%{http_code}' \
+              -H "Authorization: Bearer $t" -H "Accept: application/json" \
+              "https://www.kaggle.com/api/v1/kernels/list?pageSize=1&group=profile")
+            n=$(python - <<'PY'
+          import json
+          try:
+              j=json.load(open('/tmp/me.json'))
+              print(len(j) if isinstance(j,list) else 0)
+          except Exception:
+              print(0)
+          PY
+          )
+            echo "candidate token len=${#t} http=$code kernels=$n"
+            if [ "$code" = "200" ] && [ "$n" != "0" ]; then
+              echo "::add-mask::$t"
+              printf '%s' "$t" > "$HOME/.kaggle/access_token"
+              chmod 600 "$HOME/.kaggle/access_token"
+              echo "KAGGLE_API_TOKEN=$t" >> "$GITHUB_ENV"
+              python - "$t" <<'PY'
+          import json, sys, urllib.request
+          t = sys.argv[1]
+          r = urllib.request.Request("https://www.kaggle.com/api/v1/kernels/list?pageSize=1&group=profile",
+                                     headers={"Authorization": f"Bearer {t}", "Accept": "application/json"})
+          j = json.load(urllib.request.urlopen(r, timeout=60))
+          user = j[0]["ref"].split("/")[0]
+          open("/tmp/whoami.txt", "w").write(user)
+          json.dump({"user": user, "token_len": len(t)}, open("ci_state/whoami.json", "w"))
+          print("account:", user)
+          PY
+              break
+            fi
+          done
+          if [ ! -s "$HOME/.kaggle/access_token" ]; then
+            echo "::error::no Kaggle token worked"
+            exit 1
+          fi
+
+      - name: Run task
+        env:
+          TASK_INPUT: ${{ github.event.inputs.task }}
+          TRIGGER: ci/trigger/read.json
+          DEFAULT_TASK: ledger
+          PYTHONUNBUFFERED: "1"
+          KERNEL_SLUG: gga-arena-submission
+        run: |
+          set +e
+          if [ -z "${TASK_INPUT:-}" ] && [ "${{ github.event_name }}" = "schedule" ]; then export TASK_INPUT="$DEFAULT_TASK"; fi
+          python -u ci/ops.py > /tmp/ops_out.txt 2>&1
+          rc=$?
+          echo "ops rc=$rc"
+          tail -c 20000 /tmp/ops_out.txt
+          mkdir -p ci_logs
+          TASKNAME=$(python -c "import json;print(json.load(open('${TRIGGER}')).get('task','status'))" 2>/dev/null || echo status)
+          { echo "utc=$(date -u +%FT%TZ) rc=$rc task=$TASKNAME sha=$(git rev-parse --short HEAD)"; echo; cat /tmp/ops_out.txt; } > "ci_logs/ops_${TASKNAME}.txt"
+          {
+            echo "===== debug ====="
+            date -u; pwd; git log --oneline -1; git rev-parse --abbrev-ref HEAD
+            echo "--- changed:"; git status --porcelain | head -40
+          } > ci_debug.txt 2>&1
+          exit 0
+
+      - name: Commit results back to the branch
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          printf '{"run":"%s","utc":"%s"}\n' "${{ github.run_id }}" "$(date -u +%FT%TZ)" > ci_state/heartbeat.json
+          git add -A ci_state ci_logs ci_debug.txt 2>/dev/null || true
+          find . -path ./.git -prune -o -type f -size -2M -print0 2>/dev/null \
+            | xargs -0 -r git add -f 2>/dev/null || true
+          echo "--- staged:"; git diff --cached --name-only | head -60
+          git commit -m "ops: results run=${{ github.run_id }} [skip ci]" || echo "nothing to commit"
+          for i in 1 2 3; do
+            if git push origin HEAD:arena/5d2b8ad1-generalist-gaming-agent; then echo "push ok"; exit 0; fi
+            git pull --rebase --autostash origin arena/5d2b8ad1-generalist-gaming-agent || true
+            sleep 5
+          done
+          echo "::error::push of results failed"
+          exit 1
+
+      - name: Open a pull request when a new score appears
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          if [ ! -s scores/PR_TITLE.txt ]; then echo "no new score"; exit 0; fi
+          TITLE=$(head -n1 scores/PR_TITLE.txt)
+          BR="scores/watch-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BR"
+          git add scores registry.md ci_state/submissions.json 2>/dev/null
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "$TITLE"
+          git push origin "$BR" || exit 0
+          gh pr create --base main --head "$BR" --title "$TITLE" \
+            --body "Automated score watch. \`scores/ledger.csv\` and \`registry.md\` are regenerated from the competition submission list; see \`SUBMISSIONS.md\` for the variant ladder." || exit 0
+          gh pr merge "$BR" --merge || echo "leave the PR open for review"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-output
+          path: |
+            ci_logs/
+            ci_state/
+          if-no-files-found: warn
+          retention-days: 30

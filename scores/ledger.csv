@@ -1,0 +1,6 @@
+ref,public,private,status,utc,description,kernel
+59568506,0.403,,complete,2026-12-08T22:25:35.66Z,"GGA variant",sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns
+59555397,0.369,,complete,2026-12-08T16:11:14.737Z,"probe: can we submit a public kernel",ozertuu/gga-agent-0-429
+59556479,0.321,,complete,2026-12-08T16:35:18.197Z,"s10 v2: opener/restart guard + proven 0.429 stack",ozertuu/gga-agent-0-429
+59657905,,,pending,2026-12-10T14:46:11.463Z,"c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",sonnguyen10/gga-c2-hybrid-antihijack
+59656882,,,pending,2026-12-10T14:16:06.89Z,"GGA v6: v5 stack + coach every 10s and 1400 coach tokens",sonnguyen10/gga-v6-union-cadence
