@@ -56,6 +56,28 @@ def slug_tag() -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "-", slug)
 
 
+def ready_path() -> Path:
+    """The exact kernel version whose run completed (the only one that may be submitted)."""
+    return OPS / f"{slug_tag()}_ready.json"
+
+
+def remember_ready(ref: str, version: int | None) -> None:
+    OPS.mkdir(parents=True, exist_ok=True)
+    ready_path().write_text(json.dumps({"ref": ref, "version": version, "at": now()}, indent=2) + "\n",
+                            encoding="utf-8")
+
+
+def recall_ready(ref: str) -> int | None:
+    try:
+        data = json.loads(ready_path().read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+    if data.get("ref") != ref:
+        return None
+    version = data.get("version")
+    return int(version) if isinstance(version, int) and version > 0 else None
+
+
 def state_path() -> Path:
     """A status probe runs alongside the long job, so it writes its own record."""
     name = f"{slug_tag()}_state.json" if (os.environ.get("MODE") or "full") != "status" \
@@ -292,7 +314,7 @@ def submit(ref: str, version: int | None) -> bool:
     if version:
         args += ["-v", str(version)]
     ok, out = False, ""
-    for attempt in range(1, 7):
+    for attempt in range(1, int(os.environ.get("SUBMIT_ATTEMPTS", "12")) + 1):
         code, out = run(args, timeout=600)
         ok = code == 0 and "error" not in out.lower()[:800]
         if ok:
@@ -303,7 +325,7 @@ def submit(ref: str, version: int | None) -> bool:
         if "pending" in low or "400" in low or "429" in low or "too many" in low:
             log(f"submit not accepted (attempt {attempt}); waiting 10 min for the pending slot")
             step("submit_retry", attempt=attempt, tail=out[-300:])
-            time.sleep(600)
+            time.sleep(float(os.environ.get("SUBMIT_WAIT_S", "600")))
             continue
         break
     step("submit", ok=ok, rc=code, version=version, tail=out[-800:])
@@ -406,17 +428,19 @@ def main() -> int:
                 return 4
             log(f"run ERRORed with a {sig or 'unknown'} signature; re-rolling the worker with a new version")
             time.sleep(60)
+        remember_ready(ref, version)
         latest = latest_version(ref)
-        STATE["result"]["latest_version"] = latest
-        version = latest or version
-        step("version", using=version)
+        STATE["result"] = {"latest_version": latest, "ready_version": version}
+        version = version or latest
+        step("version", using=version, ready=recall_ready(ref))
     else:
         state = status_state(ref)
         if state != "complete":
             step("submit", ok=False, why=f"kernel is {state}")
             return 4
-        version = latest_version(ref)
-        step("version", using=version)
+        ready = recall_ready(ref)
+        version = ready or latest_version(ref)
+        step("version", using=version, from_ready_record=bool(ready))
 
     ok = submit(ref, version)
     dump_log(ref)
