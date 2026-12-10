@@ -117,7 +117,9 @@ def insert_anchored(s: str, base_before: list[str], base_after: list[str],
 def _synth_read_advice_split(s: str) -> tuple[list[str], list[str]]:
     """Locate the unique split point inside synth's _read_advice:
     end of the field-parsing loop -> start of `notes = [...]`."""
-    marker = "                fields[key] = val\n"
+    marker_new = "                fields[m.group(1)] = m.group(2).strip()\n"
+    marker_old = "                fields[key] = val\n"
+    marker = marker_new if marker_new in s else marker_old
     tail = "        notes = [f'{k}: {fields[k][:JOURNAL_NOTE_MAX]}"
     i = s.find(marker)
     j = s.find(tail)
