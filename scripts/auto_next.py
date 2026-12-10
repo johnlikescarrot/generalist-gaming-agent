@@ -214,6 +214,41 @@ def write_scores(rows: list[dict[str, str]]) -> None:
     (OPS / "scores.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def fingerprint(state: dict) -> str:
+    """A stable summary of what a reviewer would care about."""
+    rows = state.get("submissions") or []
+    parts = [
+        f"pending={state.get('pending')}",
+        f"used={state.get('used_today')}",
+        f"best={state.get('best_public'):.3f}",
+    ]
+    for row in sorted(rows, key=lambda r: str(r.get("ref"))):
+        parts.append(
+            f"{row.get('ref')}:{(row.get('status') or '').replace('SubmissionStatus.', '')}:"
+            f"{(row.get('publicScore') or '').strip() or 'na'}"
+        )
+    return "|".join(parts)
+
+
+def write_state_only(state: dict, title: str, body: str) -> None:
+    """Record state; only ask for a PR when the queue/score picture changed.
+
+    A scheduled run every 30 minutes must not open a PR every 30 minutes while
+    two submissions sit pending, so the last published fingerprint is kept in
+    ``ops/.auto_next_fingerprint``.
+    """
+    OPS.mkdir(parents=True, exist_ok=True)
+    (OPS / "auto_next.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    current = fingerprint(state)
+    marker = OPS / ".auto_next_fingerprint"
+    previous = marker.read_text(encoding="utf-8").strip() if marker.is_file() else ""
+    if current == previous:
+        log("state unchanged since the last published record; no PR")
+        return
+    marker.write_text(current + "\n", encoding="utf-8")
+    write_pr(title, body)
+
+
 def write_pr(title: str, body: str) -> None:
     OPS.mkdir(parents=True, exist_ok=True)
     (OPS / "pr_title.txt").write_text(title.strip() + "\n", encoding="utf-8")
@@ -236,7 +271,8 @@ def main() -> int:
     write_scores(rows)
 
     if pending >= MAX_PENDING:
-        write_pr(
+        write_state_only(
+            state,
             f"[score: {best:.3f}] queue full: {pending} submissions pending, nothing new sent",
             "Two submissions are still pending (Kaggle allows 2 concurrent), so this run only "
             "recorded state. The queue frees itself when Kaggle finishes scoring.\n",
@@ -244,7 +280,8 @@ def main() -> int:
     if pending >= MAX_PENDING or used >= MAX_PER_DAY:
         (OPS / "auto_next.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         if used >= MAX_PER_DAY and pending < MAX_PENDING:
-            write_pr(
+            write_state_only(
+                state,
                 f"[score: {best:.3f}] daily quota reached ({used}/{MAX_PER_DAY})",
                 "The rolling 24h submission quota is used up. No new submission was made.\n",
             )
@@ -264,7 +301,11 @@ def main() -> int:
     if chosen is None:
         log("every candidate has already been submitted; nothing to do")
         (OPS / "auto_next.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-        write_pr(f"[score: {best:.3f}] no unsubmitted candidate left", "All candidates in `research/candidates.json` are in the submission history.\n")
+        write_state_only(
+            state,
+            f"[score: {best:.3f}] no unsubmitted candidate left",
+            "All candidates in `research/candidates.json` are in the submission history.\n",
+        )
         return 0
 
     ref = ref_of(chosen["_slug"])

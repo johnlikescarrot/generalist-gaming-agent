@@ -38,3 +38,67 @@ class AutoNextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StatePublicationTests(unittest.TestCase):
+    def _state(self, pending: int, scores: list[str]) -> dict:
+        rows = [
+            {"ref": str(i), "status": "SubmissionStatus.PENDING" if i < pending else "SubmissionStatus.COMPLETE",
+             "publicScore": "", "date": "2026-01-01 00:00:00.0", "description": "d"}
+            for i in range(pending)
+        ] + [
+            {"ref": f"s{i}", "status": "SubmissionStatus.COMPLETE", "publicScore": s,
+             "date": "2026-01-01 00:00:00.0", "description": "d"}
+            for i, s in enumerate(scores)
+        ]
+        return {"at": "2026-01-01T00:00:00Z", "pending": pending, "used_today": 1,
+                "best_public": 0.403, "submissions": rows}
+
+    def test_fingerprint_tracks_pending_and_scores(self):
+        a = auto_next.fingerprint(self._state(2, ["0.403"]))
+        b = auto_next.fingerprint(self._state(1, ["0.403"]))
+        c = auto_next.fingerprint(self._state(2, ["0.403", "0.450"]))
+        self.assertNotEqual(a, b)
+        self.assertNotEqual(a, c)
+        self.assertEqual(a, auto_next.fingerprint(self._state(2, ["0.403"])))
+
+    def test_write_state_only_is_idempotent(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = auto_next.OPS
+            auto_next.OPS = Path(tmp)
+            try:
+                state = self._state(2, ["0.403"])
+                auto_next.write_state_only(state, "t1", "b")
+                first = (Path(tmp) / "pr_title.txt").read_text().strip()
+                (Path(tmp) / "pr_title.txt").unlink()
+                auto_next.write_state_only(state, "t2", "b")
+                self.assertFalse((Path(tmp) / "pr_title.txt").exists())
+                auto_next.write_state_only(self._state(1, ["0.403"]), "t3", "b")
+                self.assertTrue((Path(tmp) / "pr_title.txt").exists())
+                self.assertEqual(first, "t1")
+            finally:
+                auto_next.OPS = saved
+
+    def test_scores_file_is_score_ordered(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = auto_next.OPS
+            auto_next.OPS = Path(tmp)
+            try:
+                rows = [
+                    {"ref": "1", "status": "SubmissionStatus.COMPLETE", "publicScore": "0.321",
+                     "date": "2026-01-01", "description": "low"},
+                    {"ref": "2", "status": "SubmissionStatus.COMPLETE", "publicScore": "0.403",
+                     "date": "2026-01-02", "description": "high"},
+                    {"ref": "3", "status": "SubmissionStatus.PENDING", "publicScore": "",
+                     "date": "2026-01-03", "description": "waiting"},
+                ]
+                auto_next.write_scores(rows)
+                text = (Path(tmp) / "scores.md").read_text()
+                self.assertLess(text.index("0.403"), text.index("0.321"))
+                self.assertLess(text.index("0.321"), text.index("pending"))
+            finally:
+                auto_next.OPS = saved
