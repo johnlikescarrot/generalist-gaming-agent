@@ -58,6 +58,11 @@ def main() -> int:
     args = ap.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
+    # the verification imports numpy/PIL; make the runner self-sufficient
+    deps = subprocess.run([sys.executable, "-c", "import numpy, PIL"], capture_output=True)
+    if deps.returncode != 0:
+        print("installing numpy + pillow for the verification step", flush=True)
+        sh([sys.executable, "-m", "pip", "install", "-q", "numpy", "pillow"], 600)
     kdir = (ROOT / args.dir).resolve()
     meta = json.loads((kdir / "kernel-metadata.json").read_text())
     ref = meta["id"]

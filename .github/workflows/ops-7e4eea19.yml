@@ -39,7 +39,7 @@ jobs:
 
       - name: Install Kaggle CLI
         run: |
-          python -m pip install -q 'kaggle==1.7.4.5' six urllib3 requests nbformat
+          python -m pip install -q 'kaggle==1.7.4.5' six urllib3 requests nbformat numpy pillow
           kaggle --version
 
       - name: Kaggle credentials
