@@ -1,44 +1,44 @@
 {
-  "utc_start": "2026-12-10T16:34:56Z",
+  "utc_start": "2026-12-10T18:37:35Z",
   "steps": [
     {
-      "utc": "2026-12-10T16:35:02Z",
+      "utc": "2026-12-10T18:37:41Z",
       "step": "whoami",
       "user": "sonnguyen10",
       "ref": "sonnguyen10/gga-agent-v6-complete"
     },
     {
-      "utc": "2026-12-10T17:16:04Z",
+      "utc": "2026-12-10T18:37:48Z",
       "step": "push",
-      "attempt": 9,
-      "version": 1
+      "attempt": 1,
+      "version": 2
     },
     {
-      "utc": "2026-12-10T17:16:04Z",
+      "utc": "2026-12-10T18:37:48Z",
       "step": "pushed",
-      "version": 1,
+      "version": 2,
       "kernel_attempt": 1
     },
     {
-      "utc": "2026-12-10T17:16:09Z",
+      "utc": "2026-12-10T18:37:54Z",
       "step": "wait",
       "state": "complete",
-      "left_min": 119.9
+      "left_min": 59.9
     },
     {
-      "utc": "2026-12-10T17:16:15Z",
+      "utc": "2026-12-10T18:37:59Z",
       "step": "run_log",
       "rc": 0,
       "chars": 1,
       "marks": []
     },
     {
-      "utc": "2026-12-10T17:16:21Z",
+      "utc": "2026-12-10T18:38:05Z",
       "step": "version",
-      "using": 1
+      "using": 2
     },
     {
-      "utc": "2026-12-10T17:16:26Z",
+      "utc": "2026-12-10T18:38:11Z",
       "step": "quota",
       "today": 2,
       "pending": 2,
@@ -67,59 +67,59 @@
       ]
     },
     {
-      "utc": "2026-12-10T17:16:32Z",
+      "utc": "2026-12-10T18:38:16Z",
       "step": "submit_retry",
       "attempt": 1,
       "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T17:26:38Z",
+      "utc": "2026-12-10T18:48:22Z",
       "step": "submit_retry",
       "attempt": 2,
       "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T17:36:44Z",
+      "utc": "2026-12-10T18:58:28Z",
       "step": "submit_retry",
       "attempt": 3,
       "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T17:46:50Z",
+      "utc": "2026-12-10T19:08:33Z",
       "step": "submit_retry",
       "attempt": 4,
       "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T17:56:56Z",
+      "utc": "2026-12-10T19:18:39Z",
       "step": "submit_retry",
       "attempt": 5,
       "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T18:07:01Z",
+      "utc": "2026-12-10T19:28:45Z",
       "step": "submit_retry",
       "attempt": 6,
       "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T18:17:01Z",
+      "utc": "2026-12-10T19:38:45Z",
       "step": "submit",
       "ok": false,
       "rc": 1,
-      "version": 1,
+      "version": 2,
       "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T18:17:07Z",
+      "utc": "2026-12-10T19:38:50Z",
       "step": "run_log",
       "rc": 0,
-      "chars": 9912,
+      "chars": 9913,
       "marks": [
-        ",{\"stream_name\":\"stdout\",\"time\":103.029333852,\"data\":\"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}",
-        ",{\"stream_name\":\"stdout\",\"time\":403.002652891,\"data\":\"Flash-Next ready at notebook 396s\\n\"}",
-        ",{\"stream_name\":\"stdout\",\"time\":403.002676461,\"data\":\"serving at 397s, model=ready\\n\"}",
-        ",{\"stream_name\":\"stdout\",\"time\":403.002678721,\"data\":\"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0} | v5: {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0, 'stall_act': 0, 'stall_frame': 0, 'turn_handoff': 0}\\n\"}"
+        ",{\"stream_name\":\"stdout\",\"time\":103.968438674,\"data\":\"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864369157,\"data\":\"Flash-Next ready at notebook 731s\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864389967,\"data\":\"serving at 732s, model=ready\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864392377,\"data\":\"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0} | v5: {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0, 'stall_act': 0, 'stall_frame': 0, 'turn_handoff': 0}\\n\"}"
       ]
     }
   ],
@@ -127,65 +127,9 @@
     {
       "attempt": 1,
       "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 2,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 3,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 4,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 5,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 6,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 7,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 8,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 9,
-      "rc": 0,
       "ok": true,
-      "version": 1,
-      "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-complete\n"
+      "version": 2,
+      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-complete\n"
     }
   ],
   "result": {

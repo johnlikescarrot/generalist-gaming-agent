@@ -1,33 +1,33 @@
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "attempt": 6,
-      "rc": 0,
+      "utc": "2026-12-10T19:38:45Z",
+      "step": "submit",
       "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "rc": 1,
+      "version": 2,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "attempt": 7,
+      "utc": "2026-12-10T19:38:50Z",
+      "step": "run_log",
       "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
+      "chars": 9913,
+      "marks": [
+        ",{\"stream_name\":\"stdout\",\"time\":103.968438674,\"data\":\"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864369157,\"data\":\"Flash-Next ready at notebook 731s\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864389967,\"data\":\"serving at 732s, model=ready\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864392377,\"data\":\"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0} | v5: {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0, 'stall_act': 0, 'stall_frame': 0, 'turn_handoff': 0}\\n\"}"
+      ]
+    }
+  ],
+  "push_attempts": [
     {
-      "attempt": 8,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
-    },
-    {
-      "attempt": 9,
+      "attempt": 1,
       "rc": 0,
       "ok": true,
-      "version": 1,
-      "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-complete\n"
+      "version": 2,
+      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-complete\n"
     }
   ],
   "result": {
