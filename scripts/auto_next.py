@@ -9,14 +9,18 @@ notebook is actually submitted" is:
   1. read the live submission list;
   2. if nothing is pending and the daily quota allows, take the highest-priority
      candidate in ``research/candidates.json`` that has never been submitted;
-  3. ``kaggle kernels push --no-run`` (saves a version without spending a GPU
-     session -- the competition's own rerun is what executes the notebook);
+  3. run the notebook on Kaggle (``kernels push`` with execution) and wait for
+     that version -- a ``--no-run`` save is rejected with HTTP 400 by
+     CreateCodeSubmission because it wrote no competition outputs;
   4. ``kaggle competitions submit -k <ref> -v <version>``;
   5. append the record to ``ops/history.jsonl`` and write ``ops/auto_next.json``
      plus ``ops/pr_title.txt`` / ``ops/pr_body.md`` for the workflow's PR.
 
-This never blocks on a run and never retries into a busy GPU pool, so it can be
-scheduled often.  All credentials come from the environment (repository secret).
+While both batch GPU sessions are busy the push returns "Maximum batch GPU
+session count of 2 reached"; that specific failure is retried inside the wait
+budget.  Everything else (2 pending submissions, 5 per rolling day) short-circuits
+before any GPU work, so scheduling this often is cheap.  All credentials come
+from the environment (repository secret).
 """
 from __future__ import annotations
 
@@ -135,8 +139,8 @@ def ref_of(slug: str) -> str:
     return slug if "/" in slug else f"{owner()}/{slug}"
 
 
-def push(ref: str, notebook: Path) -> int | None:
-    """Save a kernel version without running it. Returns the version number."""
+def prepare_kernel_dir(notebook: Path, slug: str) -> Path:
+    """A push folder: the notebook plus metadata pinned to the candidate's sources."""
     work = OPS / "push" / re.sub(r"[^A-Za-z0-9]+", "_", notebook.stem)[:40]
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
@@ -148,7 +152,7 @@ def push(ref: str, notebook: Path) -> int | None:
     metadata.pop("id_no", None)
     metadata.update(
         {
-            "id": ref,
+            "id": f"{owner()}/{slug}",
             "code_file": notebook.name,
             "language": "python",
             "kernel_type": "notebook",
@@ -159,33 +163,69 @@ def push(ref: str, notebook: Path) -> int | None:
             "competition_sources": [COMP],
         }
     )
-    slug = ref.split("/", 1)[1]
     metadata["title"] = " ".join(part.capitalize() for part in slug.split("-"))
     (work / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-
-    code, out = run(["kaggle", "kernels", "push", "--no-run", "-p", str(work)], timeout=1800)
-    match = re.search(r"Kernel version (\d+) successfully (?:pushed|saved)", out)
-    if match:
-        return int(match.group(1))
-    if "Maximum batch GPU session count" in out:
-        log("GPU batch sessions are busy; --no-run should not hit this, retrying as a fresh version")
-    return None
+    return work
 
 
-def submit(ref: str, version: int, message: str) -> dict:
+def submit_candidate(candidate: dict, notebook: Path, slug: str, wait_min: int) -> dict:
+    """Run the notebook on Kaggle, wait for that version, then submit it.
+
+    A ``kernels push --no-run`` save must not be submitted: Kaggle marks it
+    COMPLETE in ~50 s without the competition outputs and CreateCodeSubmission
+    answers 400 (observed 2026-12-10 on c2-hybrid v2 and v6-union v1).  The
+    competition rerun needs a version that really ran, so this uses the proven
+    full path: push with execution, wait for the version, then submit.
+
+    Only two batch GPU sessions exist per account; while both are busy the push
+    returns the "Maximum batch GPU session count of 2 reached" error with no
+    version.  That specific failure is retried inside the wait budget.
+    """
+    work = prepare_kernel_dir(notebook, slug)
+    deadline = time.time() + max(wait_min, 1) * 60
+    attempt = 0
+    while True:
+        attempt += 1
+        code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=5400)
+        match = re.search(r"Kernel version (\d+) successfully (?:pushed|saved)", out)
+        if match:
+            version = int(match.group(1))
+            break
+        if "Maximum batch GPU session count" in out and time.time() < deadline:
+            log(f"GPU slots busy (attempt {attempt}); retrying in 180 s")
+            time.sleep(180)
+            continue
+        return {"ok": False, "attempts": attempt, "reason": "push rejected", "tail": out[-1500:]}
+
+    log(f"pushed {slug} version {version}; waiting for the run")
+    state = "unknown"
+    while time.time() < deadline:
+        code, out = run(["kaggle", "kernels", "status", f"{owner()}/{slug}/{version}"], timeout=300)
+        low = out.lower()
+        if "complete" in low and "incomplete" not in low:
+            state = "complete"
+            break
+        if any(word in low for word in ("error", "failed", "cancelled", "canceled")):
+            state = "error"
+            break
+        if any(word in low for word in ("running", "queued", "pending", "started")):
+            state = "running"
+        time.sleep(60)
+    if state != "complete":
+        return {"ok": False, "attempts": attempt, "version": version,
+                "reason": f"run did not complete (last state {state})"}
+
+    message = candidate.get("message") or f"GGA {candidate.get('candidate')}: top-10 synthesis"
     code, out = run(
-        ["kaggle", "competitions", "submit", "-c", COMP, "-f", OUTPUT_FILE, "-k", ref, "-v", str(version), "-m", message],
+        ["kaggle", "competitions", "submit", "-c", COMP, "-f", OUTPUT_FILE,
+         "-k", f"{owner()}/{slug}", "-v", str(version), "-m", message],
         timeout=900,
     )
-    return {"exit": code, "tail": out[-1500:], "submitted": code == 0}
+    return {"ok": code == 0, "attempts": attempt, "version": version, "exit": code, "tail": out[-1500:]}
 
 
 def write_scores(rows: list[dict[str, str]]) -> None:
-    """ops/scores.md -- every submission ordered by public score, best first.
-
-    The ledger is what PR merges are ordered by, so it must be regenerated from
-    the live Kaggle list rather than hand-edited.
-    """
+    """ops/scores.md -- every submission ordered by public score, best first."""
     def key(row: dict[str, str]) -> tuple[int, float]:
         value = (row.get("publicScore") or "").strip()
         try:
@@ -231,12 +271,7 @@ def fingerprint(state: dict) -> str:
 
 
 def write_state_only(state: dict, title: str, body: str) -> None:
-    """Record state; only ask for a PR when the queue/score picture changed.
-
-    A scheduled run every 30 minutes must not open a PR every 30 minutes while
-    two submissions sit pending, so the last published fingerprint is kept in
-    ``ops/.auto_next_fingerprint``.
-    """
+    """Record state; only ask for a PR when the queue/score picture changed."""
     OPS.mkdir(parents=True, exist_ok=True)
     (OPS / "auto_next.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     current = fingerprint(state)
@@ -259,6 +294,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="report state, submit nothing")
     parser.add_argument("--force-candidate", default="", help="candidate name from research/candidates.json")
+    parser.add_argument("--wait-min", type=int, default=180, help="budget for GPU slots + the kernel run")
     args = parser.parse_args()
 
     rows = submissions()
@@ -317,50 +353,61 @@ def main() -> int:
     }
     if args.dry_run:
         record["dry_run"] = True
-        log(f"would push {record['notebook']} -> {ref}")
+        record["would_run"] = "kernels push (execute) -> wait -> competitions submit"
+        log(f"would run+submit {record['notebook']} -> {ref}")
         (OPS / "auto_next.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         return 0
 
-    version = push(ref, chosen["_notebook"])
-    record["version"] = version
-    if version is None:
-        record["ok"] = False
-        record["reason"] = "push did not yield a version"
-        (OPS / "auto_next.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-        write_pr(
-            f"[score: {best:.3f}] push blocked for {chosen.get('candidate')} ({ref})",
-            "Kaggle did not accept a new kernel version (see `ops/auto_next.json` and the run log).\n",
-        )
-        return 5
-
-    message = chosen.get("message") or f"GGA {chosen.get('candidate')}: top-10 synthesis"
-    result = submit(ref, version, message)
-    record.update({"submitted_at": now(), "ok": result["submitted"], **result})
+    result = submit_candidate(chosen, chosen["_notebook"], chosen["_slug"], args.wait_min)
+    record.update(result)
+    record["finished_at"] = now()
     (OPS / "auto_next.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     OPS.mkdir(parents=True, exist_ok=True)
     with (OPS / "history.jsonl").open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps({"kind": "submit", "at": record["submitted_at"], "ref": ref,
-                                 "version": version, "exit": result["exit"],
-                                 "candidate": chosen.get("candidate")}) + "\n")
+        handle.write(json.dumps({"kind": "run+submit" if result["ok"] else "attempt",
+                                 "at": record["finished_at"], "ref": ref,
+                                 "version": result.get("version"), "exit": result.get("exit"),
+                                 "candidate": chosen.get("candidate"),
+                                 "reason": result.get("reason", "")}) + "\n")
+
+    if result["ok"]:
+        body = "\n".join(
+            [
+                f"* candidate: **{chosen.get('candidate')}**",
+                f"* notebook: `{record['notebook']}`",
+                f"* kernel: `{ref}` version **{result['version']}** (ran on the GPU, then submitted)",
+                f"* submission exit: `{result.get('exit')}`",
+                f"* GPU push attempts: {result['attempts']}",
+                f"* previous best public score: **{best:.3f}**, pending before this run: {pending}",
+                "",
+                "```",
+                (result.get("tail") or "").strip()[-1200:],
+                "```",
+                "",
+                "Merging this PR records the submission. The score arrives within ~6 h.",
+            ]
+        )
+        write_pr(f"[score: pending] submit {chosen.get('candidate')} ({ref} v{result['version']})", body)
+        log(f"submitted {ref} v{result['version']}")
+        return 0
 
     body = "\n".join(
         [
             f"* candidate: **{chosen.get('candidate')}**",
             f"* notebook: `{record['notebook']}`",
-            f"* kernel: `{ref}` version **{version}** (saved with `--no-run`; the competition rerun executes it)",
-            f"* submission exit: `{result['exit']}`",
-            f"* previous best public score: **{best:.3f}**, pending before this run: {pending}",
+            f"* kernel: `{ref}` version {result.get('version')}",
+            f"* GPU push attempts: {result['attempts']}",
+            f"* **not submitted**: {result.get('reason')}",
             "",
             "```",
-            result["tail"].strip()[-1200:],
+            (result.get("tail") or "").strip()[-1500:],
             "```",
             "",
-            "Merging this PR records the submission in the ledger. Score arrives with the next poll.",
+            "The queue is unchanged; the next scheduled run tries again.",
         ]
     )
-    write_pr(f"[score: pending] submit {chosen.get('candidate')} ({ref} v{version})", body)
-    log(f"submitted {ref} v{version} exit={result['exit']}")
-    return 0 if result["submitted"] else 9
+    write_pr(f"[score: {best:.3f}] {chosen.get('candidate')} not submitted: {result.get('reason')}", body)
+    return 5
 
 
 if __name__ == "__main__":

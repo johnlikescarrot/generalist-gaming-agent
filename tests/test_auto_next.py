@@ -102,3 +102,26 @@ class StatePublicationTests(unittest.TestCase):
                 self.assertLess(text.index("0.321"), text.index("pending"))
             finally:
                 auto_next.OPS = saved
+
+
+class SubmitPathTests(unittest.TestCase):
+    """A --no-run save cannot be submitted; the flow must really run the kernel."""
+
+    SOURCE = (ROOT / "scripts" / "auto_next.py").read_text(encoding="utf-8")
+
+    def test_push_executes_the_notebook(self):
+        body = self.SOURCE[self.SOURCE.index("def submit_candidate("):]
+        push_lines = [line for line in body.splitlines() if '"kernels", "push"' in line]
+        self.assertTrue(push_lines, "submit_candidate must push the kernel")
+        for line in push_lines:
+            self.assertNotIn("--no-run", line)
+
+    def test_waits_for_the_version_before_submitting(self):
+        body = self.SOURCE[self.SOURCE.index("def submit_candidate("):]
+        self.assertIn('"kernels", "status"', body)
+        self.assertLess(body.index('"kernels", "status"'), body.index('"competitions", "submit"'))
+
+    def test_retries_when_the_gpu_pool_is_busy(self):
+        body = self.SOURCE[self.SOURCE.index("def submit_candidate("):]
+        self.assertIn("Maximum batch GPU session count", body)
+        self.assertIn("time.sleep(180)", body)
