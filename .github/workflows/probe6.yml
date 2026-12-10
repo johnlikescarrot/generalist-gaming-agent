@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: arena/bb024b4e-generalist-gaming-agent, fetch-depth: 0}
       - env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           mkdir -p ci_logs
           python3 ci/probe6.py 2>&1 | tee ci_logs/probe6.txt

@@ -53,6 +53,31 @@ class SubmitCandidateTests(unittest.TestCase):
             self.assertEqual(metadata["model_sources"], ["owner/model/transformers/default/1"])
             self.assertTrue((target / "kernel-metadata.json").exists())
 
+    def test_candidate_uses_metadata_code_file_when_directory_has_other_notebooks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            selected = source / "selected.ipynb"
+            write_json(selected, {"cells": []})
+            write_json(source / "older.ipynb", {"cells": []})
+            write_json(source / "kernel-metadata.json", {"code_file": "selected.ipynb"})
+            with patch.object(submit_candidate, "ROOT", root):
+                self.assertEqual(
+                    submit_candidate.candidate_notebook({"candidate": "v1", "dir": "submissions/v1"}),
+                    selected,
+                )
+
+    def test_candidate_rejects_code_file_path_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            write_json(source / "kernel-metadata.json", {"code_file": "../outside.ipynb"})
+            with patch.object(submit_candidate, "ROOT", root):
+                with self.assertRaisesRegex(ValueError, "inside"):
+                    submit_candidate.candidate_notebook({"candidate": "v1", "dir": "submissions/v1"})
+
     def test_select_candidate_skips_submitted_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

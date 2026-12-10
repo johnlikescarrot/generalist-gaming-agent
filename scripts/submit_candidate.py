@@ -57,8 +57,17 @@ def candidate_notebook(candidate: dict[str, Any]) -> Path:
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"Candidate directory escapes repository: {candidate['dir']}")
     notebooks = sorted(directory.glob("*.ipynb"))
+    metadata = read_json(directory / "kernel-metadata.json", {})
+    filename = candidate.get("notebook") or metadata.get("code_file")
+    if filename:
+        notebook = (directory / filename).resolve()
+        if not notebook.is_relative_to(directory) or notebook.suffix.lower() != ".ipynb":
+            raise ValueError(f"Candidate notebook must be an .ipynb directly inside {directory}: {filename!r}")
+        if not notebook.is_file():
+            raise FileNotFoundError(f"Candidate notebook does not exist: {notebook}")
+        return notebook
     if len(notebooks) != 1:
-        raise RuntimeError(f"Expected exactly one notebook in {directory}, found {len(notebooks)}")
+        raise RuntimeError(f"Expected one notebook or an explicit metadata code_file in {directory}, found {len(notebooks)}")
     return notebooks[0]
 
 

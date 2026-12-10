@@ -3,10 +3,6 @@ name: Submit solution notebook
 on:
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (KGAT_...). Leave empty if the repository secret is set."
-        required: false
-        default: ""
       force:
         description: "Force a submission even if the notebook is unchanged"
         required: false
@@ -27,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       FORCE_SUBMIT: ${{ inputs.force || 'false' }}
     steps:
@@ -43,7 +39,7 @@ jobs:
       - name: Push and submit solution kernel
         id: submit
         env:
-          KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           if [ -n "$KAGGLE_API_TOKEN" ]; then echo "::add-mask::$KAGGLE_API_TOKEN"; fi
           python scripts/submit_solution.py

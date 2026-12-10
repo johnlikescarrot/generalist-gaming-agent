@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import validate_candidates as validation
 
@@ -29,6 +30,40 @@ class ValidateCandidatesTests(unittest.TestCase):
         self.assertEqual(result["code_cells"], 2)
         self.assertEqual(result["writefile_cells"], 1)
         self.assertEqual(len(result["sha256"]), 64)
+
+    def test_candidate_uses_metadata_code_file_when_directory_has_other_notebooks(self):
+        notebook = {
+            "cells": [
+                {"cell_type": "code", "source": ["%%writefile /tmp/agent.py\n", "# agent.py\n"]},
+                {
+                    "cell_type": "code",
+                    "source": [
+                        "from kaggle_evaluation.gga.gga_inference_server import GGAInferenceServer\n",
+                        "GGAInferenceServer().run()\n",
+                    ],
+                },
+            ]
+        }
+        metadata = {
+            "code_file": "selected.ipynb",
+            "kernel_type": "notebook",
+            "enable_gpu": True,
+            "enable_internet": False,
+            "competition_sources": ["generalist-gaming-agent"],
+            "dataset_sources": ["dataset"],
+            "model_sources": ["model"],
+            "kernel_sources": ["kernel"],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory = root / "submissions" / "v1"
+            directory.mkdir(parents=True)
+            (directory / "selected.ipynb").write_text(json.dumps(notebook), encoding="utf-8")
+            (directory / "extra.ipynb").write_text(json.dumps({"cells": []}), encoding="utf-8")
+            (directory / "kernel-metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+            with patch.object(validation, "ROOT", root):
+                result = validation.validate_candidate({"candidate": "v1", "dir": "submissions/v1"})
+        self.assertEqual(result["notebook"], "submissions/v1/selected.ipynb")
 
     def test_compile_notebook_rejects_syntax_errors(self):
         notebook = {"cells": [{"cell_type": "code", "source": ["def broken(:\n"]}]}
