@@ -1,34 +1,72 @@
-+ echo '=== quotas/statuses ==='
-=== quotas/statuses ===
-+ for r in sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-arena-submission sonnguyen10/gga-arena-ci-selftest sonnguyen10/gga-v1-baseline-0429
-+ echo -n 'sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns : '
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns : + kaggle kernels status sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns
-+ tail -1
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.QUEUED"
-+ sleep 3
-+ for r in sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-arena-submission sonnguyen10/gga-arena-ci-selftest sonnguyen10/gga-v1-baseline-0429
-+ echo -n 'sonnguyen10/gga-arena-submission : '
-sonnguyen10/gga-arena-submission : + kaggle kernels status sonnguyen10/gga-arena-submission
-+ tail -1
-sonnguyen10/gga-arena-submission has status "KernelWorkerStatus.COMPLETE"
-+ sleep 3
-+ for r in sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-arena-submission sonnguyen10/gga-arena-ci-selftest sonnguyen10/gga-v1-baseline-0429
-+ echo -n 'sonnguyen10/gga-arena-ci-selftest : '
-sonnguyen10/gga-arena-ci-selftest : + kaggle kernels status sonnguyen10/gga-arena-ci-selftest
-+ tail -1
-sonnguyen10/gga-arena-ci-selftest has status "KernelWorkerStatus.ERROR"
-+ sleep 3
-+ for r in sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns sonnguyen10/gga-arena-submission sonnguyen10/gga-arena-ci-selftest sonnguyen10/gga-v1-baseline-0429
-+ echo -n 'sonnguyen10/gga-v1-baseline-0429 : '
-sonnguyen10/gga-v1-baseline-0429 : + kaggle kernels status sonnguyen10/gga-v1-baseline-0429
-+ tail -1
-sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.QUEUED"
-+ sleep 3
-+ sleep 3
-+ echo '=== my submissions ==='
-=== my submissions ===
-+ kaggle competitions submissions -c generalist-gaming-agent --csv
-+ head -6
-fileName,date,description,status,publicScore,privateScore
-submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.PENDING,,
-submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.PENDING,,
+=== helps ===
+usage: kaggle competitions submit [-h] [-f FILE_NAME] [-k KERNEL] -m MESSAGE
+                                  [-v VERSION] [-q] [--sandbox]
+                                  [--wait [WAIT]]
+                                  [--poll-interval POLL_INTERVAL]
+                                  [competition]
+
+options:
+  -h, --help            show this help message and exit
+  competition           Competition URL suffix (use "kaggle competitions list" to show options)
+                        If empty, the default competition will be used (use "kaggle config set competition")"
+  -f FILE_NAME, --file FILE_NAME
+                        File for upload (full path), or the name of the output file produced by a kernel (for code competitions)
+  -k KERNEL, --kernel KERNEL
+                        Name of kernel (notebook) to submit to a code competition
+  -m MESSAGE, --message MESSAGE
+                        Message describing this submission
+  -v VERSION, --version VERSION
+                        Version of kernel to submit to a code competition, e.g. "3"
+  -q, --quiet           Suppress printing information about the upload/download progress
+  --sandbox             Mark submission as a sandbox submission (competition hosts/admins only)
+  --wait [WAIT]         Wait for the submission to finish scoring. Optionally specify a timeout in seconds (0 or omit value = wait up to 12 hours, the maximum notebook runtime)
+  --poll-interval POLL_INTERVAL
+                        Maximum seconds between status polls while waiting (default: 60, minimum: 5). Polling starts at 5s and increases automatically
+usage: kaggle kernels list [-h] [-m] [--page-token PAGE_TOKEN]
+                           [--page-size PAGE_SIZE] [-p PAGE] [-s SEARCH]
+                           [-v | --format OUTPUT_FORMAT] [--parent PARENT]
+                           [--competition COMPETITION] [--dataset DATASET]
+                           [--user USER] [--language LANGUAGE]
+                           [--kernel-type KERNEL_TYPE]
+                           [--output-type OUTPUT_TYPE] [--sort-by SORT_BY]
+
+options:
+  -h, --help            show this help message and exit
+  -m, --mine            Display only my items
+  --page-token PAGE_TOKEN
+                        Page token for results paging.
+  --page-size PAGE_SIZE
+                        Number of items to show on a page. Default size is 20, max is 200
+  -p PAGE, --page PAGE  Page number for results paging. Page size is 20 by default
+  -s SEARCH, --search SEARCH
+                        Term(s) to search for
+  -v, --csv             Print results in CSV format (if not set print in table format)
+  --format OUTPUT_FORMAT
+                        Print results in selected format (csv, table, json). For details on advanced options, see
+                        https://github.com/Kaggle/kaggle-cli/blob/main/docs/output_format.md
+  --parent PARENT       Find children of the specified parent kernel
+  --competition COMPETITION
+                        Find kernels for a given competition slug
+  --dataset DATASET     Find kernels for a given dataset slug. Format is {username/dataset-slug}
+  --user USER           Find kernels created by a given username
+  --language LANGUAGE   Specify the language the kernel is written in. Default is 'all'. Valid options are 'all', 'python', 'r', 'sqlite', and 'julia'
+  --kernel-type KERNEL_TYPE
+                        Specify the type of kernel. Default is 'all'. Valid options are 'all', 'script', and 'notebook'
+  --output-type OUTPUT_TYPE
+                        Search for specific kernel output types. Default is 'all'.  Valid options are 'all', 'visualizations', and 'data'
+  --sort-by SORT_BY     Sort list results. Default is 'hotness'. Valid options are 'hotness', 'commentCount', 'dateCreated', 'dateRun', 'relevance', 'scoreAscending', 'scoreDescending', 'viewCount', and 'voteCount'. 'relevance' is only applicable if a search term is specified.
+=== api: kernels list ===
+{"code":401,"message":"Unauthenticated"}
+n= 0
+=== submit ===
+V04=
+V02=
+=== after ===
+ref,fileName,date,description,status,publicScore,privateScore
+59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+Submissions today: 0
+Lifetime submissions: 3
+Remaining today: 5
+=== done 2026-12-10T14:05:41Z ===
