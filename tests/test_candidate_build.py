@@ -26,6 +26,17 @@ class CandidateBuildTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("reproducible and in sync", result.stdout)
 
+    def test_v5_synthesis_candidate_is_reproducible(self):
+        result = subprocess.run(
+            [sys.executable, "scripts/build_v5_synthesis.py", "--check"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("reproducible and in sync", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

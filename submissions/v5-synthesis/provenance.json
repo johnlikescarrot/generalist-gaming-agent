@@ -14,6 +14,13 @@
     "submissions/v3-unstick (frozen-screen throttle, carried via v4)",
     "submissions/v4-synthesis (stagnation/endgame/cycle, carried forward)"
   ],
-  "built_by": "scripts/build_v5.py (anchored patch build, ast-validated)",
-  "built_at_utc": "2026-12-10T00:00:00Z"
+  "build_script": "scripts/build_v5_synthesis.py",
+  "agent_cell_patch_manifest": "submissions/v5-synthesis/agent-cell-patch.json",
+  "patch_count": 22,
+  "base_notebook_sha256": "53a03c4d072dde641eedb79ded841bdc11aebee92d89fe678111a9c8242b6f08",
+  "base_agent_cell_sha256": "6ad7d1aea647be319e5ca1c2f97f3534b438135daeb8d876312dcb54ef3ccda6",
+  "result_agent_cell_sha256": "d47c5ad73878800d6e90383bf5a71e925a01f1d8dca04d8fd0520925a61b06c4",
+  "notebook_sha256": "bda9f3d0c06d4e16d37cde58d8cb48d5d3b470141ff7ac2c0df577e36aa794c2",
+  "built_at_utc": "2026-12-10T00:00:00Z",
+  "score_status": "unscored"
 }

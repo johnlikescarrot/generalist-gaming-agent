@@ -10,17 +10,17 @@ The ten entries are not ten independent strategies. They share the same Qwen3.8-
 
 ## Candidate notebook
 
-`notebook/gga_submission.ipynb` is generated from the top public 0.429 source with V43 and V34. It passes the repository's static notebook verifier and can be rebuilt byte-for-byte with:
+`notebook/gga_submission.ipynb` is generated from the top public 0.429 source with V43 and V34. The repository also tracks static-validated `v4` and `v5` synthesis candidates. These remain unscored experiments; they do not establish an improvement. The current candidate registry prioritizes `v5-synthesis`. The baseline-derived notebook can be rebuilt byte-for-byte with:
 
 ```bash
 python ci/build_candidate.py
 python ci/build_candidate.py --check
 ```
 
-The static check covers code-cell syntax, the GGA server entry point, required model/dependency references, and both added guards. It does **not** run the proprietary GPU/model stack or establish a competition score. The candidate has no score yet; no result above 0.588 is established.
+The static check covers code-cell syntax, the GGA server entry point, required model/dependency references, and both added guards. It does **not** run the proprietary GPU/model stack or establish a competition score. The latest tracked Kaggle ops snapshot (`ops/summary.json`, 2026-12-10 13:53:36 UTC) records three completed scores—0.403, 0.369, and 0.321—so the best recorded result is 0.403. No result above 0.588 is established.
 
 ## Submission blocker
 
-The repository's recorded Kaggle submission attempt returned HTTP 403 with `competitions.participate` denied (`submissions/state.json`). This is an account/competition permission gate, not a notebook build error. The Kaggle account used by the workflow must join the competition and accept its rules before Kaggle will accept a code submission. An API token cannot grant that permission. No successful competition submission is recorded here.
+`submissions/state.json` preserves an older HTTP 403 `competitions.participate` denial. Later ops snapshots record three completed submissions, so that historical denial is not evidence of the current permission state. A subsequent `ops/last_submit.json` at 14:01 UTC records a V2 submission attempt while its kernel status was still `RUNNING`; Kaggle returned HTTP 400 and no submission reference was created. The full API response body is not present, so the exact rejection reason is unknown. Wait for a completed kernel version and respect any in-flight submission workflow before retrying.
 
-There are two other distinct prerequisites for an Actions run: a newly rotated Kaggle token stored as the repository Actions secret `KAGGLE_API_TOKEN`, and a runner/workflow configuration that uses the current branch's candidate. The formerly hard-coded credential has been removed from current workflow files, but it remains in public Git history and must be considered revoked. The submission limit and asynchronous scoring delay also mean a public score cannot be promised synchronously.
+A fresh Kaggle token must be stored as the repository Actions secret `KAGGLE_API_TOKEN`; secret rotation/availability was not verified in this assessment. The formerly hard-coded credential was removed from current workflow files but remains in public Git history and must be considered revoked. The submission limit and asynchronous scoring delay also mean a public score cannot be promised synchronously.

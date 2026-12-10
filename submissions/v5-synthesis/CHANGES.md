@@ -2,6 +2,8 @@
 
 Base: `submissions/v4-synthesis/` (which itself is `ozertuu/gga-agent-0-429` public 0.429 + v3-unstick throttle + score-stagnation + endgame + cycle warning). Verbatim 0.429 copy remains in `../baseline-v1/`.
 
+Rebuild the exact checked-in notebook with `python scripts/build_v5_synthesis.py`; verify without writing with `python scripts/build_v5_synthesis.py --check`. The builder applies 22 hash-pinned line patches from v4 to the QwenAgent code cell and verifies both the cell and final notebook SHA-256 values.
+
 ## What v5 adds on top of v4 (additive, guarded by flags)
 
 | # | Change | Source (top-10 evidence) | Rationale |
@@ -32,6 +34,6 @@ Base: `submissions/v4-synthesis/` (which itself is `ozertuu/gga-agent-0-429` pub
 
 ## Validation
 
-- `python3` build script applied anchored patches and asserted all anchors.
+- `python scripts/build_v5_synthesis.py --check` reproduced the checked-in notebook byte-for-byte from v4 plus the pinned cell patch manifest.
 - `ast.parse` passed for every code cell in the notebook.
 - Key feature strings present (reflection, stall guards, ctl resume/quiet, turn handoff, v4 guards).
