@@ -320,36 +320,43 @@ def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min
     # them and CreateCodeSubmission answers 400 (observed 2026-12-10, c2 and
     # v6-union version 1), so the notebook must run on the GPU here.
     #
-    # The account has only two batch GPU sessions; while both are busy the push
-    # fails with a slot error and no version.  Retry that specific failure
-    # every 120 s within the wait budget instead of giving up.
-    slot_deadline = time.time() + max(wait_min, 1) * 60
-    while True:
-        code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
-        rec: dict = {}
-        try:
-            rec = json.loads((OPS / "last_push.json").read_text())
-        except Exception:
-            pass
-        if not (code == 5 and rec.get("blocked_gpu_slots")):
-            break
-        if time.time() >= slot_deadline:
-            log("no free batch GPU session within the budget; giving up")
+    # Two bounded retries guard the two observed failure modes:
+    #   * the account has only two batch GPU sessions, so a push can fail with
+    #     a slot error and no version - retry every 120 s within the budget;
+    #   * a run can ERROR ~2 min in on a transient worker (CUDA unavailable,
+    #     seen 2026-12-10 on v6-union v2 and repeatedly on 2026-12-08) - re-push
+    #     a fresh version instead of giving up (up to 3 attempts).
+    attempts = 3
+    last_code = 5
+    for attempt in range(1, attempts + 1):
+        slot_deadline = time.time() + max(wait_min, 1) * 60
+        while True:
+            code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
+            rec: dict = {}
+            try:
+                rec = json.loads((OPS / "last_push.json").read_text())
+            except Exception:
+                pass
+            if not (code == 5 and rec.get("blocked_gpu_slots")):
+                break
+            if time.time() >= slot_deadline:
+                log("no free batch GPU session within the budget; giving up")
+                return code
+            log("no free batch GPU session; retrying in 120 s")
+            time.sleep(120)
+        if code != 0:
             return code
-        log("no free batch GPU session; retrying in 120 s")
-        time.sleep(120)
-    if code != 0:
-        return code
-    if code != 0:
-        return code
-    last = json.loads((OPS / "last_push.json").read_text())
-    ref, version = last["ref"], last["version"]
-    log(f"pushed {ref}/{version}; waiting for the run")
-    code = wait_version(ref, version, wait_min)
-    if code != 0:
-        log("run did not complete; not submitting")
-        return code
-    return task_submit(slug, version, message)
+        last = json.loads((OPS / "last_push.json").read_text())
+        ref, version = last["ref"], last["version"]
+        log(f"pushed {ref}/{version} (attempt {attempt}/{attempts}); waiting for the run")
+        code = wait_version(ref, version, wait_min)
+        if code == 0:
+            return task_submit(slug, version, message)
+        last_code = code
+        log(f"run did not complete (exit {code})" + ("; re-pushing" if attempt < attempts else "; not submitting"))
+        if attempt < attempts:
+            time.sleep(120)
+    return last_code
 
 
 # --------------------------------------------------------------------------- score
