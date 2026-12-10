@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .gga/tmp/
+ops/push/
+ops/output/
+work/
