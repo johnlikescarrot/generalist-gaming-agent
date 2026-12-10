@@ -50,9 +50,16 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def slug_tag() -> str:
+    """Every record is namespaced by kernel slug: several candidates share this workflow."""
+    slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    return re.sub(r"[^A-Za-z0-9_.-]+", "-", slug)
+
+
 def state_path() -> Path:
     """A status probe runs alongside the long job, so it writes its own record."""
-    name = "v5_state.json" if (os.environ.get("MODE") or "full") != "status" else "v5_status.json"
+    name = f"{slug_tag()}_state.json" if (os.environ.get("MODE") or "full") != "status" \
+        else f"{slug_tag()}_status.json"
     return OPS / name
 
 
@@ -225,14 +232,34 @@ def wait_run(ref: str, minutes: float) -> str:
     return state
 
 
+TRANSIENT = ("cuda unavailable", "no cuda gpus", "libcuda.so", "cuda driver", "failed to load cuda",
+             "nvidia-smi", "no supported device", "cuda initialization", "no kernel image is available",
+             "invalid device function", "out of memory")
+
+
+def transient_signature(text: str) -> str:
+    """The infrastructure signature behind an ERROR run, or ''.
+
+    The 0.429 stack intermittently lands on a worker without a visible GPU and dies
+    with `AssertionError: CUDA unavailable` ~2 min in; the identical cell passes on the
+    next worker, so the fix is to re-roll the assignment with a fresh version.
+    """
+    low = (text or "").lower()
+    for sig in TRANSIENT:
+        if sig in low:
+            return sig
+    return ""
+
+
 def dump_log(ref: str) -> None:
     OPS.mkdir(parents=True, exist_ok=True)
     code, out = run(["kaggle", "kernels", "logs", ref], timeout=600)
-    (OPS / "v5_run_log.txt").write_text(out or "", encoding="utf-8")
+    (OPS / f"{slug_tag()}_run_log.txt").write_text(out or "", encoding="utf-8")
     low = (out or "").lower()
     marks = ("flash-next ready", "serving at", "agent error", "traceback", "error", "cuda unavailable")
     keep = [l for l in (out or "").splitlines() if any(m in l.lower() for m in marks)]
     step("run_log", rc=code, chars=len(out or ""), marks=keep[-12:])
+    return out or ""
 
 
 def quota() -> dict:
@@ -248,7 +275,7 @@ def quota() -> dict:
                      "desc": row.get("description", ""), "status": row.get("status", ""),
                      "public": row.get("publicScore", "")})
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "v5_submissions.csv").write_text(out or "", encoding="utf-8")
+    (OPS / f"{slug_tag()}_submissions.csv").write_text(out or "", encoding="utf-8")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     used = sum(1 for r in rows if r["date"].startswith(today))
     return {"rows": rows, "today": used, "pending": sum(1 for r in rows if "PENDING" in r["status"])}
@@ -264,8 +291,21 @@ def submit(ref: str, version: int | None) -> bool:
     args = ["kaggle", "competitions", "submit", "-c", COMP, "-k", ref, "-f", "submission.parquet", "-m", msg]
     if version:
         args += ["-v", str(version)]
-    code, out = run(args, timeout=600)
-    ok = code == 0 and "error" not in out.lower()[:800]
+    ok, out = False, ""
+    for attempt in range(1, 7):
+        code, out = run(args, timeout=600)
+        ok = code == 0 and "error" not in out.lower()[:800]
+        if ok:
+            break
+        low = out.lower()
+        # Kaggle rejects a code submission while an earlier one is still scoring, and
+        # 400s the whole request; wait for the slot instead of burning the run.
+        if "pending" in low or "400" in low or "429" in low or "too many" in low:
+            log(f"submit not accepted (attempt {attempt}); waiting 10 min for the pending slot")
+            step("submit_retry", attempt=attempt, tail=out[-300:])
+            time.sleep(600)
+            continue
+        break
     step("submit", ok=ok, rc=code, version=version, tail=out[-800:])
     if ok:
         STATE["result"]["submitted"] = {"ref": ref, "version": version, "message": msg, "at": now()}
@@ -279,7 +319,12 @@ def submit(ref: str, version: int | None) -> bool:
     return ok
 
 
-LEDGER = ROOT / "submissions" / "v5-guards" / "SCORES.md"
+def ledger_path() -> Path:
+    folder = ROOT / "submissions" / (os.environ.get("LEDGER_DIR") or "v5-guards")
+    return folder / "SCORES.md"
+
+
+LEDGER = ledger_path()
 BEGIN = "<!-- v5:scores:begin -->"
 END = "<!-- v5:scores:end -->"
 
@@ -294,16 +339,17 @@ def write_scores(rows: list[dict], best: float | None) -> None:
                      f"| {r['public'] or '—'} | {r['desc'][:90]} |")
     lines += ["", f"Best public score of this account: **{best if best is not None else 'none yet'}**.",
               "Target: above the leader's 0.588.", "", END]
+    ledger = ledger_path()
     text = "\n".join(lines)
-    if LEDGER.is_file():
-        old = LEDGER.read_text(encoding="utf-8")
+    if ledger.is_file():
+        old = ledger.read_text(encoding="utf-8")
         if BEGIN in old and END in old:
             head = old.split(BEGIN)[0]
             tail = old.split(END, 1)[1]
             text = head + text + tail
-    LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    LEDGER.write_text(text + "\n", encoding="utf-8")
-    log(f"wrote {LEDGER}")
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text(text + "\n", encoding="utf-8")
+    log(f"wrote {ledger}")
 
 
 def main() -> int:
@@ -332,17 +378,27 @@ def main() -> int:
 
     version = None
     if mode == "full":
-        version = push(ref)
-        if version is None:
-            step("push", ok=False, why="not accepted (GPU sessions busy?)")
-            dump_log(ref)
-            return 3
-        step("pushed", version=version)
-        state = wait_run(ref, float(os.environ.get("WAIT_MIN", "120")))
-        dump_log(ref)
-        if state != "complete":
-            step("wait", final=state, note="not submitting a version that did not run")
-            return 4
+        attempts = int(os.environ.get("MAX_KERNEL_ATTEMPTS", "4"))
+        for kernel_attempt in range(1, attempts + 1):
+            version = push(ref)
+            if version is None:
+                step("push", ok=False, why="not accepted (GPU sessions busy?)")
+                dump_log(ref)
+                return 3
+            step("pushed", version=version, kernel_attempt=kernel_attempt)
+            state = wait_run(ref, float(os.environ.get("WAIT_MIN", "120")))
+            log_text = dump_log(ref)
+            if state == "complete":
+                break
+            sig = transient_signature(log_text)
+            STATE.setdefault("kernel_attempts", []).append(
+                {"attempt": kernel_attempt, "version": version, "state": state, "signature": sig})
+            save()
+            if state != "error" or kernel_attempt == attempts:
+                step("wait", final=state, note="not submitting a version that did not run")
+                return 4
+            log(f"run ERRORed with a {sig or 'unknown'} signature; re-rolling the worker with a new version")
+            time.sleep(60)
         latest = latest_version(ref)
         STATE["result"]["latest_version"] = latest
         version = latest or version
@@ -370,7 +426,8 @@ if __name__ == "__main__":
     except Exception:  # noqa: BLE001
         pass
     OPS.mkdir(parents=True, exist_ok=True)
-    log_name = "last_run.log" if (os.environ.get("MODE") or "full") != "status" else "last_status.log"
+    log_name = f"last_{slug_tag()}.log" if (os.environ.get("MODE") or "full") != "status" \
+        else f"last_{slug_tag()}_status.log"
     (OPS / log_name).write_text("\n".join(tail) + "\n", encoding="utf-8")
     log(f"exit {rc}")
     sys.exit(rc)

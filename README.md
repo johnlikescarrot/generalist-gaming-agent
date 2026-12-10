@@ -2,9 +2,42 @@
 
 Research, tooling and the live submission pipeline for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08; the leaderboard's private **#1 sits at 0.588**, which is the target to beat (**> 0.588**). No score above 0.588 is claimed yet.
 
-The repository includes an experimental exploration-first policy in `notebook/agent.py` and several candidates under `submissions/`. The highest-priority unscored candidate is `submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb`, registered first in `research/candidates.json`; it builds on the public 0.429 notebook plus the v4 recovery/stagnation changes and further top-entry evidence (reflection, guarded stall recovery, controller recovery, and turn/live handoff). `submissions/v5-guards/` is a smaller comparison candidate. Both pass static notebook validation, but neither has a verified competition score yet. The latest recorded Kaggle account ledger (`ops/summary.json`, 2026-12-10 13:53 UTC) shows three older scored submissions with a best of 0.403; no result above 0.588 has been verified. Local tests validate packaging and syntax, not the official hidden-game score.
+The repository includes an experimental exploration-first policy in `notebook/agent.py` and several candidates under `submissions/`. The highest-priority candidate in `research/candidates.json` is `submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb`, built on the public 0.429 notebook plus v4 recovery/stagnation and top-entry evidence (reflection, guarded stall recovery, controller recovery, and turn/live handoff). `submissions/v5-guards/` is a smaller comparison candidate. Separately, the v6-union-cadence notebook merged in PR #159 was accepted by Kaggle as submission `59656882` (kernel v1, 2026-12-10 14:16 UTC); its score is pending. This confirms submission, not a score above 0.588. The latest recorded completed account scores remain 0.403, 0.369, and 0.321 (`ops/summary.json`, 2026-12-10 13:53 UTC). Local tests validate packaging and syntax, not the official hidden-game score.
 
 The Actions candidate queue prioritizes `v5` (`submissions/v5-synthesis/`), then `v4` (`submissions/v4-synthesis/`), followed by `v4_turn_live_bailout` as a one-variable V43 ablation on the public baseline. The ablation is unscored; it measures the turn-live handoff separately from the combined synthesis candidates rather than implying a score gain.
+
+## This branch's channel (2026-12-10)
+
+The sandbox that drives this repository cannot reach `kaggle.com`, so every
+Kaggle call runs inside GitHub Actions and the result is committed back:
+
+| workflow | trigger | what it does |
+|---|---|---|
+| `ops.yml` | `workflow_dispatch`, or a push to `ops/trigger` | one task per run: `state`, `versions`, `ship`, `push`, `submit`, `status`, `output`, `full`, `pipeline`, `score`, `probe` |
+| `gga_ops_read.yml` | push to `ops/trigger_read` | read-only queries, so a 2-hour publish never blocks a status check |
+| `pipeline.yml` | every 30 min | drives `ops/candidates.json`: push the next candidate (waiting for a batch GPU session), wait for its run, submit that exact version as soon as Kaggle allows, and refresh `ops/SCORES.md` |
+
+Queue an action without the GitHub API (it is shared and rate-limited by sibling
+sessions):
+
+```bash
+./scripts/request.sh full submissions/c2-hybrid-antihijack/c.2.ipynb gga-c2-hybrid-antihijack "message" 150
+./scripts/request_read.sh state
+```
+
+Facts that shaped this:
+
+* A submitted kernel version must have **run**: a `--no-run` version is marked
+  COMPLETE in seconds with no output file, and `CreateCodeSubmission` answers
+  `400 … Did not find provided Notebook Output File`.
+* The account allows **2 pending submissions** (`Your team already has 2 pending
+  submissions`) and **5 submissions/day**; a push is refused while both batch GPU
+  sessions are busy — *still with exit code 0*.
+* Scores arrive ~6 h after a submission, so the pipeline, not this session, is
+  what lands them.
+
+See `docs/CANDIDATE_NOTES.md` for the corpus analysis and `ops/SCORES.md` for the
+live ledger.
 
 ## Score-driven GitHub Actions (this branch)
 
@@ -46,13 +79,14 @@ See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [
 
 ## Status snapshot (Kaggle account record: 2026-12-10 13:53 UTC)
 
-These are recorded snapshots, not a live leaderboard/API poll. The latest downloaded source/output/log manifest is `downloads/manifest.json` (generated 2026-12-10 13:55 UTC): it includes ten score-ordered code entries plus two official starters, with source pulls successful and best-effort outputs/logs recorded. Large model weights and every dataset payload are not mirrored into Git; see the collection caveat above and `docs/assessment-2026-12-10.md`.
+These are recorded snapshots, not a live leaderboard/API poll. The latest downloaded source/output/log manifest is `downloads/manifest.json` (generated 2026-12-10 14:00 UTC): it includes ten score-ordered code entries plus two official starters, with source pulls successful and best-effort outputs/logs recorded. Large model weights and every dataset payload are not mirrored into Git; see the collection caveat above and `docs/assessment-2026-12-10.md`.
 
 | Item | State |
 |---|---|
 | Public leader #1 | **0.588** (Daniel Franzen). Best public source in the collected code snapshot: 0.429 (`ozertuu/gga-agent-0-429`). |
-| Account's scored submissions | Three recorded; best **0.403**, others 0.369 and 0.321 (`ops/summary.json`, `ops/state.json`). |
-| Highest-priority candidate | `submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb`; static validation passes, official score not yet verified. |
+| Account's scored submissions | Three completed; best **0.403**, others 0.369 and 0.321 (`ops/summary.json`, `ops/state.json`). |
+| Latest accepted submission | `59656882` — `sonnguyen10/gga-v6-union-cadence` v1; Kaggle returned HTTP 200 at 14:16 UTC, score pending (source merged via PR #159). |
+| Highest-priority queued candidate | `submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb`; static validation passes, official score not yet verified. |
 | Submission path | `v5-submit.yml` pushes the selected notebook, waits for that run to complete, then submits that exact version. `submit-candidate.yml` also provides quota-aware submit/poll/doctor modes. |
 | Result discipline | A kernel push or a queued/pending competition submission is not a score. Kaggle reruns can take about six hours; no score above 0.588 is claimed. |
 

@@ -56,19 +56,28 @@ class QuotaParsingTests(unittest.TestCase):
 
 
 class StateFileTests(unittest.TestCase):
-    def test_status_probe_does_not_overwrite_the_long_job_record(self):
+    def test_records_are_namespaced_by_slug_and_mode(self):
+        """Several candidates share the workflow, so no record may collide."""
         import os
-        old = os.environ.get("MODE")
+        saved = {k: os.environ.get(k) for k in ("MODE", "SLUG")}
         try:
+            os.environ["SLUG"] = "gga-agent-v5-guards"
             os.environ["MODE"] = "status"
-            self.assertEqual(v5_submit.state_path().name, "v5_status.json")
+            status = v5_submit.state_path().name
             os.environ["MODE"] = "full"
-            self.assertEqual(v5_submit.state_path().name, "v5_state.json")
+            full = v5_submit.state_path().name
+            os.environ["SLUG"] = "gga-agent-v5-synthesis"
+            other = v5_submit.state_path().name
+            self.assertEqual(status, "gga-agent-v5-guards_status.json")
+            self.assertEqual(full, "gga-agent-v5-guards_state.json")
+            self.assertEqual(other, "gga-agent-v5-synthesis_state.json")
+            self.assertNotEqual(status, full)
         finally:
-            if old is None:
-                os.environ.pop("MODE", None)
-            else:
-                os.environ["MODE"] = old
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 class ScriptShapeTests(unittest.TestCase):
@@ -82,3 +91,25 @@ class ScriptShapeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TransientErrorTests(unittest.TestCase):
+    LOG = (
+        "rerun=True\nserver interpreter: /usr/bin/python3.12\n"
+        "Precaching: loaded 211 files (6.70 GB) in 3.28 seconds.\n"
+        "AssertionError: CUDA unavailable\n"
+    )
+
+    def test_cuda_signature_is_recognised(self):
+        self.assertEqual(v5_submit.transient_signature(self.LOG), "cuda unavailable")
+        self.assertEqual(v5_submit.transient_signature("RuntimeError: CUDA driver invalid"), "cuda driver")
+
+    def test_a_real_code_error_is_not_transient(self):
+        self.assertEqual(v5_submit.transient_signature("NameError: name 'QwenAgent' is not defined"), "")
+
+    def test_full_mode_rerolls_the_worker_before_giving_up(self):
+        src = pathlib.Path(v5_submit.__file__).read_text(encoding="utf-8")
+        self.assertIn("re-rolling the worker with a new version", src)
+        self.assertIn("MAX_KERNEL_ATTEMPTS", src)
+        self.assertIn("not submitting a version that did not run", src)
+        self.assertIn("waiting 10 min for the pending slot", src)

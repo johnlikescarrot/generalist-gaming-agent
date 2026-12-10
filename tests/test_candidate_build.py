@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,6 +26,40 @@ class CandidateBuildTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("reproducible and in sync", result.stdout)
+
+    def test_v5_synthesis_candidate_is_reproducible(self):
+        result = subprocess.run(
+            [sys.executable, "scripts/build_v5_synthesis.py", "--check"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("reproducible and in sync", result.stdout)
+
+    def test_synth_candidate_rebuilds_from_the_0429_baseline(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "synth-v1"
+            result = subprocess.run(
+                [sys.executable, "scripts/build_synth.py", "--out", str(output)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            notebook = output / "synth-v1.ipynb"
+            metadata = output / "kernel-metadata.json"
+            self.assertEqual(
+                notebook.read_bytes(),
+                (ROOT / "submissions" / "synth-v1" / "synth-v1.ipynb").read_bytes(),
+            )
+            self.assertEqual(
+                metadata.read_bytes(),
+                (ROOT / "submissions" / "synth-v1" / "kernel-metadata.json").read_bytes(),
+            )
+            self.assertIn("ozertuu/gga-agent-0-429", notebook.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

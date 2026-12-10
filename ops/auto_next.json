@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-10T15:36:54.153217+00:00",
+  "pending": 2,
+  "used_today": 2,
+  "best_public": 0.403,
+  "submissions": [
+    {
+      "ref": "59657905",
+      "fileName": "submission.parquet",
+      "date": "2026-12-10 14:46:11.463000",
+      "description": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "59656882",
+      "fileName": "submission.parquet",
+      "date": "2026-12-10 14:16:06.890000",
+      "description": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "59568506",
+      "fileName": "submission.parquet",
+      "date": "2026-12-08 22:25:35.660000",
+      "description": "GGA variant",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.403",
+      "privateScore": ""
+    },
+    {
+      "ref": "59556479",
+      "fileName": "submission.parquet",
+      "date": "2026-12-08 16:35:18.197000",
+      "description": "s10 v2: opener/restart guard + proven 0.429 stack",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.321",
+      "privateScore": ""
+    },
+    {
+      "ref": "59555397",
+      "fileName": "submission.parquet",
+      "date": "2026-12-08 16:11:14.737000",
+      "description": "probe: can we submit a public kernel",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.369",
+      "privateScore": ""
+    }
+  ]
+}

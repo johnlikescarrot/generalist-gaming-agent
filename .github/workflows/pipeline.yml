@@ -1,0 +1,103 @@
+name: Candidate pipeline
+# Keeps the queued candidates moving without a driver at the keyboard:
+# skip while two submissions are pending (Kaggle's own cap) or the 5/day quota
+# is spent; otherwise push the next candidate (waiting for a batch GPU session),
+# wait for its run, and submit that exact version. State lives in
+# ops/candidates.json, so each cycle resumes where the previous one stopped.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      wait_min:
+        description: "Cycle budget in minutes"
+        default: "50"
+permissions:
+  contents: write
+concurrency:
+  group: gga-pipeline-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: sonnguyen10
+      KAGGLE_PACE_SECONDS: "8"
+      GPU_SLOT_RETRIES: "3"
+      GPU_SLOT_SLEEP: "420"
+      PENDING_MAX: "2"
+      SUBMISSIONS_PER_DAY: "5"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --disable-pip-version-check -q "kaggle==2.2.5" six requests
+      - name: Guard
+        run: |
+          if [ -z "${KAGGLE_API_TOKEN:-}" ]; then echo "::error::no token"; exit 1; fi
+          echo "::add-mask::$KAGGLE_API_TOKEN"
+      - name: One pipeline cycle
+        continue-on-error: true
+        run: |
+          set +e
+          python -u scripts/ops_task.py pipeline --wait-min "${{ inputs.wait_min || 50 }}" 2>&1 | tee /tmp/pipe.log
+          echo "exit=$?" >> "$GITHUB_STEP_SUMMARY"
+          tail -c 3000 /tmp/pipe.log >> "$GITHUB_STEP_SUMMARY" || true
+          exit 0
+      - name: Refresh the score ledger
+        continue-on-error: true
+        run: |
+          set +e
+          python3 -u scripts/ops_task.py state 2>&1 | tee -a /tmp/pipe.log
+          python3 - <<'PY'
+          import json, pathlib, time
+          state = json.loads(pathlib.Path('ops/state.json').read_text())
+          rows = [l for l in state['submissions'].splitlines()
+                  if l.strip() and not l.lower().startswith('ref')]
+          scored, pending = [], []
+          for row in rows:
+              parts = [p.strip() for p in row.split(',')]
+              score = next((float(p) for p in parts
+                            if p.startswith('0.') and p.replace('.', '', 1).isdigit()), None)
+              (scored if score is not None else pending).append((score or 0.0, parts))
+          scored.sort(key=lambda t: -t[0])
+          best = scored[0][0] if scored else None
+          out = ['# Score poll', '',
+                 f'Updated {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())} by `pipeline.yml`.', '',
+                 f'Best public score on this account: **{best}**', '',
+                 '| public | ref | description | status |', '|---:|---|---|---|']
+          for score, parts in scored:
+              out.append(f'| {score} | `{parts[0]}` | {parts[3] if len(parts) > 3 else ""} | '
+                         f'{parts[4].replace("SubmissionStatus.", "") if len(parts) > 4 else ""} |')
+          if pending:
+              out += ['', '## Awaiting a score', '', '| ref | description | status |', '|---|---|---|']
+              for _s, parts in pending:
+                  out.append(f'| `{parts[0]}` | {parts[3] if len(parts) > 3 else ""} | '
+                             f'{parts[4].replace("SubmissionStatus.", "") if len(parts) > 4 else ""} |')
+          pathlib.Path('ops/SCORES.md').write_text('\n'.join(out) + '\n')
+          print('best:', best, 'pending:', len(pending))
+          PY
+          exit 0
+
+      - name: Commit the state
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p ops
+          sed -i "s/${KAGGLE_API_TOKEN}/[REDACTED]/g" /tmp/pipe.log || true
+          cp /tmp/pipe.log "ops/pipe_${GITHUB_RUN_ID}.log" || true
+          git config user.name "gga-pipeline"
+          git config user.email "gga-pipeline@users.noreply.github.com"
+          git add -A ops 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -m "pipeline: cycle ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3; do
+            if git push origin HEAD:${{ github.ref_name }}; then break; fi
+            sleep 5; git pull --rebase --no-edit origin ${{ github.ref_name }} || true
+          done

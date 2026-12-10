@@ -1,0 +1,86 @@
+name: v6 submit (push trigger)
+# Push-triggered twin of v5-submit.yml for submissions/v6-complete. The trigger file
+# .v6-submit is bumped on the arena branch to fire it — no workflow_dispatch REST call
+# is needed, which matters when the shared GitHub API quota is exhausted.
+# scripts/v5_submit.py: validate -> kaggle kernels push (GPU-slot retries) -> wait for the
+# run -> submit that exact kernel version to the competition, and commit ops/ back.
+on:
+  push:
+    branches: ['arena/1ec41a71-generalist-gaming-agent']
+    paths: ['.v6-submit']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: kaggle-v6-full
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_PACE_SECONDS: "5"
+      PYTHONUNBUFFERED: "1"
+      GGA_BRANCH: ${{ github.ref_name }}
+      NOTEBOOK: submissions/v6-complete/gga-agent-v6-complete.ipynb
+      SLUG: gga-agent-v6-complete
+      MESSAGE: "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)"
+      MODE: full
+      WAIT_MIN: "120"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check -q "kaggle==2.2.5" six requests
+
+      - name: Fail fast when the secret is missing
+        run: |
+          if [ -z "${KAGGLE_API_TOKEN}" ]; then
+            echo "::error::KAGGLE_API_TOKEN secret is not configured for this repository."
+            exit 1
+          fi
+          echo "::add-mask::${KAGGLE_API_TOKEN}"
+          echo "token length: ${#KAGGLE_API_TOKEN}"
+
+      - name: Push, wait, submit
+        run: python scripts/v5_submit.py
+
+      - name: Commit results back to the branch
+        if: always()
+        run: |
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          git add -f ops submissions/SUBMISSIONS.md SUBMISSIONS.md 2>/dev/null || git add -f ops
+          if git diff --cached --quiet; then
+            echo "no result changes to commit"
+          else
+            git commit -m "v6: kaggle push/submit result (${{ github.run_id }}) [skip ci]"
+            for i in 1 2 3 4 5; do
+              git fetch origin "${GGA_BRANCH}"
+              git rebase "origin/${GGA_BRANCH}" || git rebase --abort
+              git push origin "HEAD:${GGA_BRANCH}" && break
+              sleep 10
+            done
+          fi
+
+      - name: Upload the ops record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-v6-ops-${{ github.run_id }}
+          path: ops/
+          if-no-files-found: warn
+          retention-days: 30
