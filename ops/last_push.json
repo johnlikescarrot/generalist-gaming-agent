@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T14:02:19Z",
-  "blocked_gpu_slots": false,
+  "at": "2026-12-10T14:04:49Z",
+  "blocked_gpu_slots": true,
   "exit": 0,
   "notebook": "submissions/c2-hybrid-antihijack/c2-hybrid-antihijack.ipynb",
   "ref": "sonnguyen10/gga-c2-hybrid-antihijack",
-  "tail": "Kernel version 3 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-c2-hybrid-antihijack\n",
-  "version": 3
+  "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "version": null
 }
