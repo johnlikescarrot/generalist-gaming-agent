@@ -634,7 +634,7 @@ def task_autosubmit(args: dict) -> int:
         if status != "complete":
             log(f"  {slug} has no completed version yet; skipping this cycle")
             continue
-        if (slug, None) in done or slug in described:
+        if any(d[0] == slug for d in done) or slug in described:
             log(f"  {slug} already submitted")
             continue
         # find the version: the kernel metadata carries the current version number
