@@ -22,5 +22,7 @@
   "result_agent_cell_sha256": "d47c5ad73878800d6e90383bf5a71e925a01f1d8dca04d8fd0520925a61b06c4",
   "notebook_sha256": "bda9f3d0c06d4e16d37cde58d8cb48d5d3b470141ff7ac2c0df577e36aa794c2",
   "built_at_utc": "2026-12-10T00:00:00Z",
-  "score_status": "unscored"
+  "score_status": "unscored",
+  "built_by": "anchored patch build (ast-validated); 2026-12-10 settle restoration: TURN_SETTLE_S 1.2 -> 0.8 and TURN_SETTLE_MAX_S 4.0 -> 3.0 (verified #1 values, docs/deltas.md)",
+  "settle_restored_utc": "2026-12-10T14:30:00Z"
 }
