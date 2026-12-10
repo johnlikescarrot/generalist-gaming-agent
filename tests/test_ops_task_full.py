@@ -23,6 +23,8 @@ class OpsTaskFullTests(unittest.TestCase):
         body = _task_full_body()
         self.assertIn("execute=True", body)
         self.assertNotIn("execute=False", body)
+        # main() calls task_full(..., execute=True); the kwarg must exist.
+        self.assertIn("execute: bool = True", body)
 
     def test_full_waits_for_the_run_before_submitting(self):
         body = _task_full_body()

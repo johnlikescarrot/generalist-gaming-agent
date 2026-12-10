@@ -371,7 +371,8 @@ def task_output(ref: str, version: int | None) -> int:
 
 
 # ---------------------------------------------------------------------------- full
-def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
+def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int,
+              execute: bool = True) -> int:
     execute = True  # never --no-run: that version has no output file to submit
     # A submitted version must have produced its output file, which only a real
     # run does: `--no-run` saves a version that Kaggle marks COMPLETE with no
