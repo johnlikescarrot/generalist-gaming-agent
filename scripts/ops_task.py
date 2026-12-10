@@ -185,7 +185,23 @@ def task_push(notebook: str, slug: str, wait: bool, timeout_min: int, execute: b
     args = ["kaggle", "kernels", "push", "-p", str(work)]
     if not execute:
         args.insert(3, "--no-run")   # the competition rerun is what executes it
-    code, out = run(args, timeout=3600)
+    # The account holds two concurrent batch GPU sessions and several other
+    # automation runs share it, so a push is refused (with exit 0) while both
+    # are busy. Wait for a slot instead of failing the task.
+    tries = int(os.environ.get("GPU_SLOT_RETRIES", "7"))
+    pause = int(os.environ.get("GPU_SLOT_SLEEP", "420"))
+    attempts: list[dict] = []
+    for attempt in range(1, tries + 1):
+        code, out = run(args, timeout=3600)
+        blocked = "Maximum batch GPU session count" in out
+        attempts.append({"attempt": attempt, "exit": code, "blocked": blocked, "tail": out[-600:]})
+        if not blocked:
+            break
+        if attempt == tries:
+            break
+        log(f"both batch GPU sessions are busy; sleeping {pause}s (attempt {attempt}/{tries})")
+        time.sleep(pause)
+    save("push_attempts.json", {"at": now(), "notebook": str(nb), "attempts": attempts})
     blocked = "Maximum batch GPU session count" in out
     version = None
     match = re.search(r"Kernel version (\d+) successfully (?:pushed|saved)", out)
@@ -254,6 +270,25 @@ def task_status(ref: str, version: int | None) -> int:
     return 0
 
 
+def task_versions(slug: str, explicit: int | None = None) -> int:
+    """Run state of the recent versions of one kernel (no GPU needed)."""
+    ref = ref_from(slug)
+    latest = explicit or latest_version(ref)
+    candidates = range(max(1, latest - 4), latest + 1) if latest else range(1, 9)
+    out: dict[str, str] = {}
+    for version in candidates:
+        code, raw = run(["kaggle", "kernels", "status", f"{ref}/{version}"], timeout=300)
+        state = "unknown"
+        for name in ("complete", "error", "canceled", "cancelled", "running", "queued"):
+            if name in (raw or "").lower():
+                state = name
+                break
+        out[str(version)] = f"{state} ({raw.strip().splitlines()[-1][:120] if raw.strip() else ''})"
+    save("last_versions.json", {"at": now(), "ref": ref, "versions": out})
+    log(json.dumps(out, indent=1))
+    return 0
+
+
 def latest_version(ref: str) -> int | None:
     probe = ROOT / "ops" / "push" / "_probe"
     shutil.rmtree(probe, ignore_errors=True)
@@ -262,6 +297,7 @@ def latest_version(ref: str) -> int | None:
     meta_path = probe / "kernel-metadata.json"
     if code == 0 and meta_path.exists():
         meta = json.loads(meta_path.read_text())
+        log(f"pulled metadata keys: {sorted(meta)}")
         for key in ("version", "currentVersionNumber"):
             if isinstance(meta.get(key), int) and meta[key] > 0:
                 return int(meta[key])
@@ -272,6 +308,24 @@ def latest_version(ref: str) -> int | None:
 
 
 # -------------------------------------------------------------------------- submit
+def submit_sdk(ref: str, version: int, message: str) -> tuple[int, str]:
+    """Submit through the SDK: the raised exception carries Kaggle's reason."""
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+    except Exception as exc:                       # noqa: BLE001
+        return 1, f"sdk unavailable: {exc!r}"
+    try:
+        api = KaggleApi()
+        api.authenticate()
+        response = api.competition_submit_code(file_name=OUTPUT_FILE, message=message,
+                                               competition=COMP, kernel=ref,
+                                               kernel_version=int(version))
+        return 0, str(response)
+    except Exception as exc:                       # noqa: BLE001
+        body = getattr(getattr(exc, "response", None), "text", "") or ""
+        return 1, f"{type(exc).__name__}: {str(exc)[:400]} | body={body[:800]}"
+
+
 def task_submit(slug: str, version: int | None, message: str, force: bool = False) -> int:
     ref = ref_from(slug)
     if version is None:
@@ -285,8 +339,11 @@ def task_submit(slug: str, version: int | None, message: str, force: bool = Fals
         save("last_submit.json", {"at": now(), "ref": ref, "version": version,
                                   "state": state, "submitted": False})
         return 7
-    code, out = run(["kaggle", "competitions", "submit", "-c", COMP, "-f", OUTPUT_FILE,
-                     "-k", ref, "-v", str(version), "-m", message], timeout=900)
+    code, out = submit_sdk(ref, int(version), message)
+    log(out)
+    if code:
+        # the CLI adds nothing on a 400; keep the SDK message only
+        log("SDK submission rejected")
     record = {"at": now(), "ref": ref, "version": version, "message": message,
               "exit": code, "submitted": code == 0, "tail": out[-2500:]}
     save("last_submit.json", record)
@@ -314,34 +371,167 @@ def task_output(ref: str, version: int | None) -> int:
 
 
 # ---------------------------------------------------------------------------- full
-def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
-    code = task_push(notebook, slug, wait=False, timeout_min=timeout_min)
-    if code != 0:
-        return code
-    last = json.loads((OPS / "last_push.json").read_text())
-    ref, version = last["ref"], last["version"]
-    log(f"pushed {ref}/{version}; waiting for the run")
-    code = wait_version(ref, version, wait_min)
-    if code != 0:
-        log("run did not complete; not submitting")
-        return code
-    return task_submit(slug, version, message)
+def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int,
+              execute: bool = True) -> int:
+    execute = True  # never --no-run: that version has no output file to submit
+    # A submitted version must have produced its output file, which only a real
+    # run does: `--no-run` saves a version that Kaggle marks COMPLETE with no
+    # output, and CreateCodeSubmission then answers 400 "Did not find provided
+    # Notebook Output File" (observed 2026-12-10: c2-hybrid v2, v6-union v1).
+    #
+    # Two bounded retries guard the two observed failure modes:
+    #   * the account has only two batch GPU sessions, so a push can fail with
+    #     a slot error and no version - retry every 120 s within the budget;
+    #   * a run can ERROR ~2 min in on a transient worker (CUDA unavailable,
+    #     seen 2026-12-10 on v6-union v2 and repeatedly on 2026-12-08) - re-push
+    #     a fresh version instead of giving up (up to 3 attempts).
+    attempts = 3
+    last_code = 5
+    for attempt in range(1, attempts + 1):
+        slot_deadline = time.time() + max(wait_min, 1) * 60
+        while True:
+            code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
+            rec: dict = {}
+            try:
+                rec = json.loads((OPS / "last_push.json").read_text())
+            except Exception:
+                pass
+            if not (code == 5 and rec.get("blocked_gpu_slots")):
+                break
+            if time.time() >= slot_deadline:
+                log("no free batch GPU session within the budget; giving up")
+                return code
+            log("no free batch GPU session; retrying in 120 s")
+            time.sleep(120)
+        if code != 0:
+            return code
+        last = json.loads((OPS / "last_push.json").read_text())
+        ref, version = last["ref"], last["version"]
+        log(f"pushed {ref}/{version} (attempt {attempt}/{attempts}); waiting for the run")
+        code = wait_version(ref, version, wait_min)
+        if code == 0:
+            return task_submit(slug, version, message)
+        last_code = code
+        log(f"run did not complete (exit {code})" + ("; re-pushing" if attempt < attempts else "; not submitting"))
+        if attempt < attempts:
+            time.sleep(120)
+    return last_code
 
 
 # --------------------------------------------------------------------------- score
 def task_ship(notebook: str, slug: str, message: str) -> int:
-    """Save a version without running it, then submit that version.
+    """Run the notebook, wait for the run, then submit that exact version.
 
     The competition's own rerun executes the notebook against the games, so a
     local GPU run would only burn one of the two batch sessions this account
     has. Both steps are recorded under ``ops/``.
     """
-    code = task_push(notebook, slug, wait=False, timeout_min=60, execute=False)
+    code = task_push(notebook, slug, wait=False, timeout_min=60, execute=True)
     if code != 0:
         log("push failed; not submitting")
         return code
     last = json.loads((OPS / "last_push.json").read_text())
-    return task_submit(slug, int(last["version"]), message, force=True)
+    ref, version = last["ref"], int(last["version"])
+    code = wait_version(ref, version, 120)
+    if code != 0:
+        log("the run did not complete; not submitting")
+        return code
+    return task_submit(slug, version, message, force=True)
+
+
+CANDIDATES = OPS / "candidates.json"
+PENDING_MAX = int(os.environ.get("PENDING_MAX", "2"))
+DAILY_MAX = int(os.environ.get("SUBMISSIONS_PER_DAY", "5"))
+
+
+def quota() -> tuple[int, int]:
+    """(pending, used today). Kaggle refuses a third pending submission."""
+    code, out = run(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=300)
+    if code != 0:
+        return -1, -1
+    lines = [l for l in out.splitlines() if l.strip() and not l.lower().startswith("ref")]
+    pending = sum(1 for l in lines if re.search(r"PENDING|QUEUED|RUNNING", l, re.I))
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    return pending, sum(1 for l in lines if today in l)
+
+
+def load_queue() -> dict:
+    if CANDIDATES.exists():
+        return json.loads(CANDIDATES.read_text())
+    return {"items": []}
+
+
+def task_pipeline(max_minutes: int) -> int:
+    """Drive the queued candidates as far as the account's limits allow.
+
+    One cycle: skip while two submissions are already pending (Kaggle's own cap)
+    or five are used today; otherwise push the next candidate (waiting for a
+    batch GPU session), wait for its run, and submit that exact version. Every
+    step is persisted, so the next scheduled cycle resumes where this one
+    stopped -- the branch keeps making progress after the driving session ends.
+    """
+    deadline = time.time() + max_minutes * 60
+    data = load_queue()
+    items = data.get("items") or []
+    if not items:
+        log("queue is empty")
+        return 0
+    for item in items:
+        if item.get("submitted"):
+            continue
+        if time.time() > deadline:
+            log("cycle budget spent; the next cycle continues")
+            return 0
+        pending, used = quota()
+        log(f"quota: pending={pending} used_today={used}")
+        if pending < 0:
+            log("could not read the submission list; not burning a slot blindly")
+            return 0
+        if pending >= PENDING_MAX:
+            log(f"{pending} submissions already pending (cap {PENDING_MAX}); waiting for a score")
+            return 0
+        if used >= DAILY_MAX:
+            log(f"{used}/{DAILY_MAX} submissions used today; waiting for the quota to reset")
+            return 0
+        ref, slug = item["kernel"], item["kernel"].split("/", 1)[1]
+        version = item.get("version")
+        if not version:
+            code = task_push(item["notebook"], slug, wait=False, timeout_min=60, execute=True)
+            if code != 0:
+                log("push did not produce a version; the next cycle retries")
+                return 0
+            version = int(json.loads((OPS / "last_push.json").read_text())["version"])
+            item["version"], item["pushed_at"] = version, now()
+            save("candidates.json", data)
+        state = version_state(ref, version)
+        log(f"{ref}/{version} -> {state}")
+        item["state"] = state
+        save("candidates.json", data)
+        if state in ("queued", "running", "unknown"):
+            budget = max(5, int((deadline - time.time()) / 60))
+            if wait_version(ref, version, budget) != 0:
+                log("run not finished in this cycle; the next one continues")
+                return 0
+            item["state"] = "complete"
+            save("candidates.json", data)
+        if item["state"] != "complete":
+            log(f"{ref}/{version} is {item['state']}; skipping it")
+            continue
+        rc = task_submit(ref, version, item.get("message", "gga candidate"), force=True)
+        if rc == 0:
+            item["submitted"] = True
+            item["submitted_at"] = now()
+            save("candidates.json", data)
+            log(f"submitted {ref}/{version}")
+            return 0
+        tail = json.loads((OPS / "last_submit.json").read_text()).get("tail", "")
+        if "pending submissions" in tail:
+            log("Kaggle is holding two pending submissions; the next cycle retries")
+            return 0
+        log("submission refused for another reason; leaving the entry for the next cycle")
+        return 0
+    log("every queued candidate is submitted")
+    return 0
 
 
 def task_score(limit_min: int) -> int:
@@ -371,8 +561,8 @@ def task_probe() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("task", choices=["state", "push", "submit", "status", "output", "full",
-                                     "ship", "score", "probe"])
+    ap.add_argument("task", choices=["state", "push", "submit", "status", "versions", "output",
+                                     "full", "ship", "pipeline", "score", "probe"])
     ap.add_argument("--notebook", default="")
     ap.add_argument("--slug", default="")
     ap.add_argument("--version", default="")
@@ -394,6 +584,8 @@ def main() -> int:
         return task_push(a.notebook, a.slug or "gga-agent", a.wait, a.wait_min, a.run)
     if a.task == "submit":
         return task_submit(a.slug or "gga-agent", a.version, a.message, a.force)
+    if a.task == "versions":
+        return task_versions(a.slug or "gga-agent", a.version)
     if a.task == "status":
         return task_status(a.slug or "gga-agent", a.version)
     if a.task == "output":
@@ -401,7 +593,10 @@ def main() -> int:
     if a.task == "ship":
         return task_ship(a.notebook, a.slug or "gga-agent", a.message)
     if a.task == "full":
-        return task_full(a.notebook, a.slug or "gga-agent", a.message, a.wait_min, a.timeout_min)
+        return task_full(a.notebook, a.slug or "gga-agent", a.message, a.wait_min,
+                         a.timeout_min, execute=True)
+    if a.task == "pipeline":
+        return task_pipeline(a.wait_min)
     if a.task == "score":
         return task_score(a.wait_min)
     raise SystemExit("unreachable")

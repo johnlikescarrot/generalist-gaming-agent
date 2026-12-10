@@ -1,9 +1,10 @@
-=== 1. submissions (scores!) ===
+=== 1. submissions (scores + quota) ===
 fileName,date,description,status,publicScore,privateScore
+submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
 submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
 submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
 submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
-=== 2. leaderboard ===
+=== 2. leaderboard top-15 ===
 teamId,teamName,submissionDate,score
 17457080,Daniel Franzen,2026-12-10 04:30:41.933000,0.588
 17451568,Majkel,2026-12-06 08:44:10.776000,0.505
@@ -24,8 +25,16 @@ teamId,teamName,submissionDate,score
 17460682,Mengfei Li,2026-12-09 06:17:49.440000,0.433
 17497368,maniginam,2026-12-09 16:50:08.130000,0.433
 17496151,yus-e,2026-12-09 11:36:50.453000,0.433
-17469135,hwlee,2026-12-10 06:18:45.046000,0.431
-=== 3. my kernels ===
+=== 3. candidate kernel statuses ===
+sonnguyen10/gga-agent-v5-synthesis :: 404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-agent-v5-synthesis
+sonnguyen10/gga-agent-v5-guards :: sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
+sonnguyen10/gga-synth-v1 :: 404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-synth-v1
+sonnguyen10/gga-v6-startladder :: sonnguyen10/gga-v6-startladder has status "KernelWorkerStatus.RUNNING"
+sonnguyen10/gga-c2-hybrid-antihijack :: sonnguyen10/gga-c2-hybrid-antihijack has status "KernelWorkerStatus.COMPLETE"
+sonnguyen10/gga-improved-v1 :: sonnguyen10/gga-improved-v1 has status "KernelWorkerStatus.COMPLETE"
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns :: sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
+sonnguyen10/generalist-agent-solution :: sonnguyen10/generalist-agent-solution has status "KernelWorkerStatus.COMPLETE"
+=== 4. my kernels (recent) ===
 ref,title,author,lastRunTime,totalVotes
 sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 21:36:58.217000,7
 sonnguyen10/gga-v1-top10-synthesis,GGA V1 Top10 Synthesis,Sơn Nguyễn,2026-12-08 17:12:19.127000,1
@@ -36,9 +45,15 @@ sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 1
 sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
 sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
 sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 13:58:06.717000,0
-sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 13:57:10.307000,0
-sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 13:54:21.210000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v6-startladder,gga v6 startladder,Sơn Nguyễn,2026-12-10 14:19:54.347000,0
+sonnguyen10/gga-v6-union-cadence,GGA v6 union cadence,Sơn Nguyễn,2026-12-10 14:15:22.333000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v5-union-fixes,GGA v5 union fixes,Sơn Nguyễn,2026-12-10 14:16:37.030000,0
+sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 14:13:05.987000,0
+sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:02:19.820000,0
+sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
@@ -51,30 +66,5 @@ sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 20:53:15.003000,0
-=== 4. kernel statuses ===
-sonnguyen10/gga-generalist-agent :: sonnguyen10/gga-generalist-agent has status "KernelWorkerStatus.COMPLETE"
-sonnguyen10/generalist-agent-solution :: sonnguyen10/generalist-agent-solution has status "KernelWorkerStatus.COMPLETE"
-sonnguyen10/gga-agent :: 404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-agent
-sonnguyen10/gga-v1-top10-synthesis :: sonnguyen10/gga-v1-top10-synthesis has status "KernelWorkerStatus.ERROR"
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns :: sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
-sonnguyen10/gga-v1-baseline-0429 :: sonnguyen10/gga-v1-baseline-0429 has status "KernelWorkerStatus.ERROR"
-sonnguyen10/gga-arena-submission :: sonnguyen10/gga-arena-submission has status "KernelWorkerStatus.COMPLETE"
-=== 5. limits ===
-usage: kaggle competitions [-h]
-                           {list,files,download,submit,submissions,leaderboard}
-                           ...
-kaggle competitions: error: argument command: invalid choice: 'limits' (choose from 'list', 'files', 'download', 'submit', 'submissions', 'leaderboard')
-2026-12-10T14:00:10Z
+2026-12-10T14:20:47Z
 === done ===

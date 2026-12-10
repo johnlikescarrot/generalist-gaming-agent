@@ -1,0 +1,15 @@
+::add-mask::<token len 37>
+[14:02:11] credentials written (username=sonnguyen10)
+[14:02:16] $ kaggle kernels push --no-run -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:02:19] Kernel version 3 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-c2-hybrid-antihijack
+[14:02:19] pushed sonnguyen10/gga-c2-hybrid-antihijack/3; waiting for the run
+[14:02:24] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/3
+[14:02:24] sonnguyen10/gga-c2-hybrid-antihijack/3 has status "KernelWorkerStatus.RUNNING"
+[14:02:24] sonnguyen10/gga-c2-hybrid-antihijack/3 -> running
+[14:03:14] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/3
+[14:03:14] sonnguyen10/gga-c2-hybrid-antihijack/3 has status "KernelWorkerStatus.COMPLETE"
+[14:03:14] sonnguyen10/gga-c2-hybrid-antihijack/3 -> complete
+[14:03:19] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/3
+[14:03:20] sonnguyen10/gga-c2-hybrid-antihijack/3 has status "KernelWorkerStatus.COMPLETE"
+[14:03:25] $ kaggle competitions submit -c generalist-gaming-agent -f submission.parquet -k sonnguyen10/gga-c2-hybrid-antihijack -v 3 -m c2 hybrid: 0.429 core + anti-hijack start step + static menu gate
+[14:03:25] 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission

@@ -1,0 +1,40 @@
+    {
+      "attempt": 1,
+      "rc": 0,
+      "ok": true,
+      "version": 10,
+      "tail": "Kernel version 10 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    }
+  ],
+  "result": {},
+  "mode": "full",
+  "notebook": "submissions/v5-guards/gga-agent-v5-guards.ipynb",
+  "kernel_ref": "sonnguyen10/gga-agent-v5-guards",
+  "kernel_attempts": [
+    {
+      "attempt": 1,
+      "version": 7,
+      "state": "error",
+      "signature": "cuda unavailable"
+    },
+    {
+      "attempt": 2,
+      "version": 8,
+      "state": "error",
+      "signature": "cuda unavailable"
+    },
+    {
+      "attempt": 3,
+      "version": 9,
+      "state": "error",
+      "signature": "cuda unavailable"
+    },
+    {
+      "attempt": 4,
+      "version": 10,
+      "state": "error",
+      "signature": "cuda unavailable"
+    }
+  ],
+  "rc": 4
+}

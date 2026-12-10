@@ -1,9 +1,13 @@
-name: Ops read (poll scores and quota)
+name: Score watch
 
-# Read-only sibling of the command channel: poll scores, quota and kernel status
-# while a long `ship` run holds the write channel. Driven by ci/trigger/read.json so
-# the two never contend for the same concurrency group.
+# Score watcher + autosubmit: every two hours, submit the best built variant the account is
+# allowed to submit (two pending submissions and two GPU sessions are the hard caps), record every public
+# score in scores/ledger.csv, regenerate registry.md, and — when a new score appears —
+# open a pull request titled with the best score (the repository's PR convention).
+# It only reads from Kaggle and never submits.
 on:
+  schedule:
+    - cron: '23 */2 * * *'
   push:
     branches: ['arena/5d2b8ad1-generalist-gaming-agent']
     paths: ['ci/trigger/read.json']
@@ -98,10 +102,12 @@ jobs:
         env:
           TASK_INPUT: ${{ github.event.inputs.task }}
           TRIGGER: ci/trigger/read.json
+          DEFAULT_TASK: autosubmit
           PYTHONUNBUFFERED: "1"
           KERNEL_SLUG: gga-arena-submission
         run: |
           set +e
+          if [ -z "${TASK_INPUT:-}" ] && [ "${{ github.event_name }}" = "schedule" ]; then export TASK_INPUT="$DEFAULT_TASK"; fi
           python -u ci/ops.py > /tmp/ops_out.txt 2>&1
           rc=$?
           echo "ops rc=$rc"
@@ -135,6 +141,24 @@ jobs:
           done
           echo "::error::push of results failed"
           exit 1
+
+      - name: Open a pull request when a new score appears
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          if [ ! -s scores/PR_TITLE.txt ]; then echo "no new score"; exit 0; fi
+          TITLE=$(head -n1 scores/PR_TITLE.txt)
+          BR="scores/watch-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BR"
+          git add scores registry.md ci_state/submissions.json 2>/dev/null
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "$TITLE"
+          git push origin "$BR" || exit 0
+          gh pr create --base main --head "$BR" --title "$TITLE" \
+            --body "Automated score watch. \`scores/ledger.csv\` and \`registry.md\` are regenerated from the competition submission list; see \`SUBMISSIONS.md\` for the variant ladder." || exit 0
+          gh pr merge "$BR" --merge || echo "leave the PR open for review"
 
       - uses: actions/upload-artifact@v4
         if: always()

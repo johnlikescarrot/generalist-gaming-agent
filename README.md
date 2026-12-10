@@ -6,6 +6,39 @@ The repository includes an experimental exploration-first policy in `notebook/ag
 
 The Actions candidate queue prioritizes `v5` (`submissions/v5-synthesis/`), then `v4` (`submissions/v4-synthesis/`), followed by `v4_turn_live_bailout` as a one-variable V43 ablation on the public baseline. The ablation is unscored; it measures the turn-live handoff separately from the combined synthesis candidates rather than implying a score gain.
 
+## This branch's channel (2026-12-10)
+
+The sandbox that drives this repository cannot reach `kaggle.com`, so every
+Kaggle call runs inside GitHub Actions and the result is committed back:
+
+| workflow | trigger | what it does |
+|---|---|---|
+| `ops.yml` | `workflow_dispatch`, or a push to `ops/trigger` | one task per run: `state`, `versions`, `ship`, `push`, `submit`, `status`, `output`, `full`, `pipeline`, `score`, `probe` |
+| `gga_ops_read.yml` | push to `ops/trigger_read` | read-only queries, so a 2-hour publish never blocks a status check |
+| `pipeline.yml` | every 30 min | drives `ops/candidates.json`: push the next candidate (waiting for a batch GPU session), wait for its run, submit that exact version as soon as Kaggle allows, and refresh `ops/SCORES.md` |
+
+Queue an action without the GitHub API (it is shared and rate-limited by sibling
+sessions):
+
+```bash
+./scripts/request.sh full submissions/c2-hybrid-antihijack/c.2.ipynb gga-c2-hybrid-antihijack "message" 150
+./scripts/request_read.sh state
+```
+
+Facts that shaped this:
+
+* A submitted kernel version must have **run**: a `--no-run` version is marked
+  COMPLETE in seconds with no output file, and `CreateCodeSubmission` answers
+  `400 … Did not find provided Notebook Output File`.
+* The account allows **2 pending submissions** (`Your team already has 2 pending
+  submissions`) and **5 submissions/day**; a push is refused while both batch GPU
+  sessions are busy — *still with exit code 0*.
+* Scores arrive ~6 h after a submission, so the pipeline, not this session, is
+  what lands them.
+
+See `docs/CANDIDATE_NOTES.md` for the corpus analysis and `ops/SCORES.md` for the
+live ledger.
+
 ## Score-driven GitHub Actions (this branch)
 
 | workflow | trigger | what it does |

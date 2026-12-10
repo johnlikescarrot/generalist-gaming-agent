@@ -1,0 +1,100 @@
+name: Auto-submit next candidate (PR-gated)
+
+# Runs the highest-priority unsubmitted candidate on Kaggle, waits for that
+# version, then submits it.  A `kernels push --no-run` save cannot be submitted
+# (Kaggle marks it COMPLETE without competition outputs and CreateCodeSubmission
+# answers 400), so the real GPU run is required.  The job short-circuits before
+# any GPU work while 2 submissions are pending or the 5/24h quota is spent.
+#
+# Every action is recorded in ops/ and opened as a PR whose title carries the
+# score, so merges stay ordered by measured result.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report state only; submit nothing"
+        type: boolean
+        default: false
+      candidate:
+        description: "Force one candidate name from research/candidates.json (empty = highest priority)"
+        type: string
+        default: ""
+      allow_pending:
+        description: "Submit even while 2 submissions are pending (Kaggle's real limit is 5 per 24h)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17,47 * * * *" # twice an hour
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gga-auto-next
+  cancel-in-progress: false
+
+jobs:
+  auto-next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle client
+        run: python -m pip install --disable-pip-version-check -q "kaggle==2.2.5" six requests
+
+      - name: Verify credential
+        run: |
+          if [ -z "${KAGGLE_API_TOKEN}" ]; then
+            echo "::error::Add the repository Actions secret KAGGLE_API_TOKEN, then dispatch again."
+            exit 1
+          fi
+          echo "::add-mask::${KAGGLE_API_TOKEN}"
+          echo "token length: ${#KAGGLE_API_TOKEN}"
+
+      - name: Validate candidates
+        run: python scripts/validate_candidates.py
+
+      - name: Submit next candidate when a slot is free
+        run: |
+          ARGS="--wait-min 240"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.candidate }}" ]; then ARGS="$ARGS --force-candidate '${{ inputs.candidate }}'"; fi
+          if [ "${{ inputs.allow_pending }}" = "true" ]; then ARGS="$ARGS --allow-pending"; fi
+          eval "python -u scripts/auto_next.py $ARGS"
+
+      - name: Commit records on a PR branch and open it
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          if [ ! -f ops/pr_title.txt ]; then
+            echo "no PR title written; nothing to publish"
+            exit 0
+          fi
+          BR="auto-next/$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add -f ops/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no ops changes to publish"
+            exit 0
+          fi
+          git commit -m "$(head -n1 ops/pr_title.txt) [skip ci]"
+          git push origin "$BR"
+          gh pr create --base main --head "$BR" \
+            --title "$(head -n1 ops/pr_title.txt)" \
+            --body-file ops/pr_body.md

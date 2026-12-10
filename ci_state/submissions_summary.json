@@ -1,0 +1,42 @@
+[
+  {
+    "ref": 59657905,
+    "date": "2026-12-10T14:46:11.463Z",
+    "status": "pending",
+    "public": "",
+    "private": "",
+    "description": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate"
+  },
+  {
+    "ref": 59656882,
+    "date": "2026-12-10T14:16:06.89Z",
+    "status": "pending",
+    "public": "",
+    "private": "",
+    "description": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens"
+  },
+  {
+    "ref": 59568506,
+    "date": "2026-12-08T22:25:35.66Z",
+    "status": "complete",
+    "public": "0.403",
+    "private": "",
+    "description": "GGA variant"
+  },
+  {
+    "ref": 59556479,
+    "date": "2026-12-08T16:35:18.197Z",
+    "status": "complete",
+    "public": "0.321",
+    "private": "",
+    "description": "s10 v2: opener/restart guard + proven 0.429 stack"
+  },
+  {
+    "ref": 59555397,
+    "date": "2026-12-08T16:11:14.737Z",
+    "status": "complete",
+    "public": "0.369",
+    "private": "",
+    "description": "probe: can we submit a public kernel"
+  }
+]

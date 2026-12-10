@@ -62,7 +62,9 @@ V5_STAG_CADENCE = True    # coach replans every V5_STAG_CADENCE_S while the scor
 V5_STAG_CADENCE_S = 8.0
 V5_RESTART_PROBES = True  # 'tap r' style restart probes in the UNSTICK cycle
 V5_SCORE_TREND = True     # the fast actor sees the last three coach SCORE readings
-V5_STATS = {'endgame_prompts': 0, 'stag_plans': 0}
+V5_COACH_ACT = True       # relay the coach's own command to the fast actor (age-gated)
+V5_COACH_ACT_MAX_AGE = 6.0
+V5_STATS = {'endgame_prompts': 0, 'stag_plans': 0, 'relays': 0}
 """
 
 # ------------------------------------------------------------------ UNSTICK
@@ -145,6 +147,22 @@ CTL_NEW = ("a controller cycling the keys plays them fast).\\n\\n"
            "each move must be looked at.\\n\"")
 
 
+# ------------------------------------------------------------------ v9 coach ACT relay
+RELAY_OLD = """        text.append('Recent inputs (oldest first):\\n' + self._log_text(4))
+"""
+RELAY_NEW = """        if V5_COACH_ACT and self.journal:
+            _t, _k = self.journal[-1]
+            _act = (_k.get('ACT') or '').strip()
+            _age = el - _t
+            if (_act and 0.0 <= _age <= V5_COACH_ACT_MAX_AGE
+                    and not re.match(r'(?i)^(none|n/?a|-|no|skip|wait)\\b', _act)):
+                V5_STATS['relays'] = V5_STATS.get('relays', 0) + 1
+                text.append(f'Your coach commanded {_age:.0f} s ago: {_act[:120]} - if the screen still matches '
+                            'its SCREEN line, carry that command out or continue it; otherwise adapt it to NOW.')
+        text.append('Recent inputs (oldest first):\\n' + self._log_text(4))
+"""
+
+
 def patch(src: str, old: str, new: str, what: str, expect: int = 1) -> str:
     n = src.count(old)
     assert n == expect, f"{what}: anchor count {n} != {expect}"
@@ -178,13 +196,16 @@ def apply_all(nb: dict, variant: str) -> list[str]:
         if PLAN_OLD in s:
             s = patch(s, PLAN_OLD, PLAN_NEW, "coach endgame")
             applied.append("M1b")
-        if variant in ("v7", "v8") and CTL_OLD in s:
+        if variant in ("v9",) and RELAY_OLD in s:
+            s = patch(s, RELAY_OLD, RELAY_NEW, "coach ACT relay")
+            applied.append("M6")
+        if variant in ("v7", "v8", "v9") and CTL_OLD in s:
             s = patch(s, CTL_OLD, CTL_NEW, "coach controller-first nudge")
             applied.append("M5")
         if s != orig:
             cell["source"] = s
     # v6: more thinking per game (coach every 10 s, 1400 coach tokens) --- optional variant
-    if variant in ("v6", "v8"):
+    if variant in ("v6", "v8", "v9"):
         for cell in nb["cells"]:
             if cell["cell_type"] != "code":
                 continue
@@ -247,9 +268,11 @@ def main() -> int:
     args = ap.parse_args()
     out = ROOT / (args.out or f"notebook/gga_{args.variant}")
     titles = {"v5": "GGA v5 union fixes", "v6": "GGA v6 union cadence",
-              "v7": "GGA v7 controller nudge", "v8": "GGA v8 full stack"}
+              "v7": "GGA v7 controller nudge", "v8": "GGA v8 full stack",
+              "v9": "GGA v9 coach act relay"}
     slugs = {"v5": "gga-v5-union-fixes", "v6": "gga-v6-union-cadence",
-             "v7": "gga-v7-controller-nudge", "v8": "gga-v8-full-stack"}
+             "v7": "gga-v7-controller-nudge", "v8": "gga-v8-full-stack",
+             "v9": "gga-v9-coach-act-relay"}
     title = args.title or titles.get(args.variant, f"GGA {args.variant}")
     slug = args.slug or slugs.get(args.variant, f"gga-{args.variant}")
 

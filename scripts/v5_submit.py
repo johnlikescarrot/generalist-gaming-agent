@@ -50,9 +50,38 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def slug_tag() -> str:
+    """Every record is namespaced by kernel slug: several candidates share this workflow."""
+    slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    return re.sub(r"[^A-Za-z0-9_.-]+", "-", slug)
+
+
+def ready_path() -> Path:
+    """The exact kernel version whose run completed (the only one that may be submitted)."""
+    return OPS / f"{slug_tag()}_ready.json"
+
+
+def remember_ready(ref: str, version: int | None) -> None:
+    OPS.mkdir(parents=True, exist_ok=True)
+    ready_path().write_text(json.dumps({"ref": ref, "version": version, "at": now()}, indent=2) + "\n",
+                            encoding="utf-8")
+
+
+def recall_ready(ref: str) -> int | None:
+    try:
+        data = json.loads(ready_path().read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+    if data.get("ref") != ref:
+        return None
+    version = data.get("version")
+    return int(version) if isinstance(version, int) and version > 0 else None
+
+
 def state_path() -> Path:
     """A status probe runs alongside the long job, so it writes its own record."""
-    name = "v5_state.json" if (os.environ.get("MODE") or "full") != "status" else "v5_status.json"
+    name = f"{slug_tag()}_state.json" if (os.environ.get("MODE") or "full") != "status" \
+        else f"{slug_tag()}_status.json"
     return OPS / name
 
 
@@ -253,7 +282,7 @@ def transient_signature(text: str) -> str:
 def dump_log(ref: str) -> None:
     OPS.mkdir(parents=True, exist_ok=True)
     code, out = run(["kaggle", "kernels", "logs", ref], timeout=600)
-    (OPS / "v5_run_log.txt").write_text(out or "", encoding="utf-8")
+    (OPS / f"{slug_tag()}_run_log.txt").write_text(out or "", encoding="utf-8")
     low = (out or "").lower()
     marks = ("flash-next ready", "serving at", "agent error", "traceback", "error", "cuda unavailable")
     keep = [l for l in (out or "").splitlines() if any(m in l.lower() for m in marks)]
@@ -274,7 +303,7 @@ def quota() -> dict:
                      "desc": row.get("description", ""), "status": row.get("status", ""),
                      "public": row.get("publicScore", "")})
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "v5_submissions.csv").write_text(out or "", encoding="utf-8")
+    (OPS / f"{slug_tag()}_submissions.csv").write_text(out or "", encoding="utf-8")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     used = sum(1 for r in rows if r["date"].startswith(today))
     return {"rows": rows, "today": used, "pending": sum(1 for r in rows if "PENDING" in r["status"])}
@@ -291,7 +320,7 @@ def submit(ref: str, version: int | None) -> bool:
     if version:
         args += ["-v", str(version)]
     ok, out = False, ""
-    for attempt in range(1, 7):
+    for attempt in range(1, int(os.environ.get("SUBMIT_ATTEMPTS", "12")) + 1):
         code, out = run(args, timeout=600)
         ok = code == 0 and "error" not in out.lower()[:800]
         if ok:
@@ -302,7 +331,7 @@ def submit(ref: str, version: int | None) -> bool:
         if "pending" in low or "400" in low or "429" in low or "too many" in low:
             log(f"submit not accepted (attempt {attempt}); waiting 10 min for the pending slot")
             step("submit_retry", attempt=attempt, tail=out[-300:])
-            time.sleep(600)
+            time.sleep(float(os.environ.get("SUBMIT_WAIT_S", "600")))
             continue
         break
     step("submit", ok=ok, rc=code, version=version, tail=out[-800:])
@@ -318,7 +347,12 @@ def submit(ref: str, version: int | None) -> bool:
     return ok
 
 
-LEDGER = ROOT / "submissions" / "v5-guards" / "SCORES.md"
+def ledger_path() -> Path:
+    folder = ROOT / "submissions" / (os.environ.get("LEDGER_DIR") or "v5-guards")
+    return folder / "SCORES.md"
+
+
+LEDGER = ledger_path()
 BEGIN = "<!-- v5:scores:begin -->"
 END = "<!-- v5:scores:end -->"
 
@@ -333,16 +367,17 @@ def write_scores(rows: list[dict], best: float | None) -> None:
                      f"| {r['public'] or '—'} | {r['desc'][:90]} |")
     lines += ["", f"Best public score of this account: **{best if best is not None else 'none yet'}**.",
               "Target: above the leader's 0.588.", "", END]
+    ledger = ledger_path()
     text = "\n".join(lines)
-    if LEDGER.is_file():
-        old = LEDGER.read_text(encoding="utf-8")
+    if ledger.is_file():
+        old = ledger.read_text(encoding="utf-8")
         if BEGIN in old and END in old:
             head = old.split(BEGIN)[0]
             tail = old.split(END, 1)[1]
             text = head + text + tail
-    LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    LEDGER.write_text(text + "\n", encoding="utf-8")
-    log(f"wrote {LEDGER}")
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text(text + "\n", encoding="utf-8")
+    log(f"wrote {ledger}")
 
 
 def main() -> int:
@@ -360,6 +395,13 @@ def main() -> int:
     ref = f"{user}/{slug}"
     STATE["kernel_ref"] = ref
     step("whoami", user=user, ref=ref)
+
+    if mode == "log":
+        text = dump_log(ref)
+        sig = transient_signature(text)
+        step("log", signature=sig, chars=len(text or ""),
+             head=(text or "")[-1500:])
+        return 0
 
     if mode == "status":
         q = quota()
@@ -392,17 +434,18 @@ def main() -> int:
                 return 4
             log(f"run ERRORed with a {sig or 'unknown'} signature; re-rolling the worker with a new version")
             time.sleep(60)
+        remember_ready(ref, version)
         latest = latest_version(ref)
-        STATE["result"]["latest_version"] = latest
-        version = latest or version
-        step("version", using=version)
+        STATE["result"] = {"latest_version": latest, "ready_version": version}
+        version = version or latest
+        step("version", using=version, ready=recall_ready(ref))
     else:
         state = status_state(ref)
         if state != "complete":
             step("submit", ok=False, why=f"kernel is {state}")
             return 4
         env_ver = (os.environ.get("VERSION") or "").strip()
-        version = int(env_ver) if env_ver.isdigit() else latest_version(ref)
+        version = int(env_ver) if env_ver.isdigit() else (recall_ready(ref) or latest_version(ref))
         step("version", using=version)
 
     ok = submit(ref, version)
@@ -420,7 +463,8 @@ if __name__ == "__main__":
     except Exception:  # noqa: BLE001
         pass
     OPS.mkdir(parents=True, exist_ok=True)
-    log_name = "last_run.log" if (os.environ.get("MODE") or "full") != "status" else "last_status.log"
+    log_name = f"last_{slug_tag()}.log" if (os.environ.get("MODE") or "full") != "status" \
+        else f"last_{slug_tag()}_status.log"
     (OPS / log_name).write_text("\n".join(tail) + "\n", encoding="utf-8")
     log(f"exit {rc}")
     sys.exit(rc)

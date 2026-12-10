@@ -311,7 +311,7 @@ PROVENANCE = {
         "v4 synthesis: score-stagnation + endgame + cycle warning (this repo)",
         "v5 synthesis: reflection/stall-guards/ctl-resume/turn-handoff (this repo)",
     ],
-    "builder": "scripts/build_v6.py",
+    "builder": "scripts/build_v6_complete.py",
     "hunks": [
         "V5_DRAG_FIX native drag contract + commit window + scaled segments",
         "V5_TAP_GAP anim-safe tap spacing in turns",
@@ -334,7 +334,7 @@ def main() -> None:
         if not OUT_NB.exists():
             raise SystemExit(f"missing {OUT_NB}")
         if OUT_NB.read_bytes() != data:
-            raise SystemExit("committed v6 notebook is NOT reproducible from scripts/build_v6.py")
+            raise SystemExit("committed v6 notebook is NOT reproducible from scripts/build_v6_complete.py")
         print(f"[ok] {OUT_NB} is reproducible ({len(data)} bytes, sha256={hashlib.sha256(data).hexdigest()[:12]})")
         return
 

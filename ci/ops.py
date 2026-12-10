@@ -444,7 +444,37 @@ def task_ship_many(args: dict) -> int:
     deadline = time.time() + int(args.get("budget_s", 16000))
     wait_s = int(args.get("timeout_s", 2400))
     results = []
+    # idempotency: never submit the same kernel version twice, and never re-push a version that already scored
+    submitted = set()
+    hist_p = STATE / "ship_history.jsonl"
+    if hist_p.exists():
+        for line in hist_p.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:  # noqa: BLE001
+                continue
+            if r.get("submit") == 200:
+                submitted.add((r.get("slug"), r.get("version")))
+    log(f"already submitted: {sorted(submitted)}")
     for it in items:
+        if (it.get("slug"), int(it["version"]) if it.get("version") else None) in submitted:
+            log(f"skip {it.get('slug')} v{it.get('version')}: already submitted")
+            continue
+        if it.get("submit_only"):
+            slug = it["slug"]
+            version = int(it["version"]) if it.get("version") else None
+            st, b = rest("https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+                         method="POST", data={"fileName": "submission.parquet", "competitionName": COMP,
+                                              "submissionDescription": it.get("message") or f"{slug} {now()}",
+                                              "kernelOwner": user, "kernelSlug": slug,
+                                              **({"kernelVersion": version} if version else {})}, timeout=180)
+            log(f"SUBMIT(existing) {slug} v{version} -> {st} "
+                f"{json.dumps(b)[:400] if not isinstance(b, str) else b[:400]}")
+            results.append({"slug": slug, "version": version, "submit": st, "utc": now(),
+                            "submit_only": True})
+            with (STATE / "ship_history.jsonl").open("a") as f:
+                f.write(json.dumps(results[-1]) + "\n")
+            continue
         nbdir = ROOT / it["nbdir"]
         slug = it.get("slug") or json.loads((nbdir / "kernel-metadata.json").read_text())["id"].split("/")[1]
         msg = it.get("message") or f"{slug} {now()}"
@@ -480,7 +510,145 @@ def task_ship_many(args: dict) -> int:
     save("last_ship_many.json", {"utc": now(), "results": results})
     ok = sum(1 for r in results if r.get("submit") == 200)
     log(f"ship_many: {ok}/{len(results)} submitted")
+    try:
+        task_ledger({})   # refresh scores/ledger.csv + registry.md in the same run
+    except Exception as e:  # noqa: BLE001
+        log(f"ledger refresh failed: {e!r}")
     return 0 if ok else 7
+
+
+def task_ledger(args: dict) -> int:
+    """Poll submissions, record every score, and regenerate the ledger + registry tables."""
+    st, j = rest(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+    if not isinstance(j, list):
+        log(f"submissions -> {st} {j}")
+        return 3
+    save("submissions.json", j)
+    rows = []
+    for s in j:
+        rows.append({"ref": s.get("ref"), "utc": s.get("date"), "status": s.get("status"),
+                     "public": s.get("publicScore") or "", "private": s.get("privateScore") or "",
+                     "description": s.get("description") or "", "url": s.get("url") or ""})
+    known = {}
+    ledger = ROOT / "scores/ledger.csv"
+    if ledger.exists():
+        import csv
+        with ledger.open() as f:
+            for r in csv.DictReader(f):
+                known[str(r["ref"])] = r
+    new_scores = []
+    for r in rows:
+        prev = known.get(str(r["ref"]))
+        if r["public"] and (prev is None or prev.get("public") != r["public"]):
+            new_scores.append(r)
+        known[str(r["ref"])] = r
+    ledger.parent.mkdir(exist_ok=True)
+    order = sorted(known.values(), key=lambda r: float(r["public"] or 0), reverse=True)
+    with ledger.open("w") as f:
+        f.write("ref,public,private,status,utc,description,kernel\n")
+        for r in order:
+            kernel = (r.get("url") or "").split("/code/")[-1].split("?")[0]
+            f.write(f'{r["ref"]},{r.get("public", "")},{r.get("private", "")},{r.get("status", "")},'
+                    f'{r.get("utc", "")},"{(r.get("description") or "").replace(chr(34), "")}",{kernel}\n')
+    log(f"ledger: {len(order)} submissions, {len(new_scores)} new score(s)")
+    for r in order[:10]:
+        log(f"  {r['public'] or 'pending':>8}  {r['ref']}  {r.get('description', '')[:70]}")
+    # registry table (PRs are organized by the score of the notebook they delivered)
+    reg = ROOT / "registry.md"
+    lines = ["# Notebook submission registry", "",
+             "PRs are organized by the public score of the notebook they delivered.",
+             "Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).", "",
+             "| public score | submission ref | kernel | submitted (UTC) | status | message |",
+             "|---|---|---|---|---|---|"]
+    for r in order:
+        kernel = (r.get("url") or "").split("/code/")[-1].split("?")[0] or "-"
+        lines.append(f'| {r["public"] or "pending"} | {r["ref"]} | `{kernel}` | {r.get("utc", "")} '
+                     f'| {r.get("status", "")} | {(r.get("description") or "")[:80]} |')
+    lines += ["", f"_last run: {now()} — `ci/ops.py ledger`_", ""]
+    reg.write_text("\n".join(lines))
+    best = order[0]["public"] if order and order[0]["public"] else "pending"
+    if new_scores:
+        title = f"scores: {best} best public ({order[0]['ref']}) - {now()}"
+        (ROOT / "scores/PR_TITLE.txt").write_text(title + "\n")
+        log("new scores -> " + title)
+    save("scores_state.json", {"utc": now(), "best": best, "new_scores": new_scores})
+    return 0
+
+
+def _submissions():
+    st, j = rest(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+    return j if isinstance(j, list) else []
+
+
+def _submitted_versions():
+    out = set()
+    hist = STATE / "ship_history.jsonl"
+    if hist.exists():
+        for line in hist.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:  # noqa: BLE001
+                continue
+            if r.get("submit") == 200:
+                out.add((r.get("slug"), int(r["version"]) if r.get("version") else None))
+    return out
+
+
+def _try_submit(user: str, slug: str, version, message: str):
+    body = {"fileName": "submission.parquet", "competitionName": COMP,
+            "submissionDescription": message, "kernelOwner": user, "kernelSlug": slug}
+    if version:
+        body["kernelVersion"] = int(version)
+    st, b = rest("https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+                 method="POST", data=body, timeout=180)
+    txt = b if isinstance(b, str) else json.dumps(b)
+    log(f"submit {slug} v{version} -> {st} {txt[:400]}")
+    rec = {"utc": now(), "slug": slug, "version": version, "submit": st, "message": message}
+    with (STATE / "ship_history.jsonl").open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+    return st, txt
+
+
+def task_autosubmit(args: dict) -> int:
+    """One scheduled cycle: submit the best built variant the account is allowed to submit right now.
+
+    Kaggle rejects a code submission while the team has two pending submissions, and pushes fail
+    when both batch GPU sessions are busy - so this is written to do nothing, loudly, in those cases
+    and to make progress as soon as either limit clears.
+    """
+    user = whoami()
+    subs = _submissions()
+    pending = [s for s in subs if str(s.get("status", "")).lower().endswith("pending")]
+    log(f"submissions on record: {len(subs)}, pending: {len(pending)}")
+    if len(pending) >= 2:
+        log("two pending submissions; nothing to do this cycle")
+        task_ledger({})
+        return 0
+    order = args.get("order") or ["gga-v9-coach-act-relay", "gga-v7-controller-nudge", "gga-v5-union-fixes"]
+    done = _submitted_versions()
+    described = " | ".join((s.get("description") or "") for s in subs)
+    for slug in order:
+        st, j = rest(f"https://www.kaggle.com/api/v1/kernels/status?userName={user}&kernelSlug={slug}")
+        status = (j or {}).get("status") if isinstance(j, dict) else None
+        log(f"candidate {slug}: status={status} ({st})")
+        if status != "complete":
+            log(f"  {slug} has no completed version yet; skipping this cycle")
+            continue
+        if (slug, None) in done or slug in described:
+            log(f"  {slug} already submitted")
+            continue
+        # find the version: the kernel metadata carries the current version number
+        vst, vj = rest(f"https://www.kaggle.com/api/v1/kernels/pull/{user}/{slug}")
+        version = None
+        if vst == 200 and isinstance(vj, dict):
+            md = vj.get("metadata") or {}
+            version = md.get("currentVersionNumberNullable") or md.get("currentVersionNumber")
+        log(f"  submitting {slug} version {version}")
+        st, txt = _try_submit(user, slug, version, args.get("messages", {}).get(slug, f"{slug} {now()}"))
+        if st == 200:
+            break
+    task_ledger({})
+    return 0
 
 
 def task_py(args: dict) -> int:
@@ -497,7 +665,8 @@ def task_py(args: dict) -> int:
 
 TASKS = {"status": task_status, "collect": task_collect, "push": task_push,
          "wait": task_wait, "submit": task_submit, "poll": task_poll, "ship": task_ship,
-         "ship_many": task_ship_many, "py": task_py}
+         "ship_many": task_ship_many, "ledger": task_ledger,
+         "autosubmit": task_autosubmit, "py": task_py}
 
 
 def main() -> int:

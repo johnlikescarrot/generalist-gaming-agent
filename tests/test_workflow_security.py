@@ -11,11 +11,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
+TOKEN_LITERAL = re.compile(r"KGAT_[A-Za-z0-9_-]{20,}")
+BASE64_CANDIDATE = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/])")
+
+
+def contains_encoded_kaggle_token(text: str) -> bool:
+    """Detect base64-wrapped Kaggle credentials without exposing the value."""
+    for candidate in BASE64_CANDIDATE.findall(text):
+        padded = candidate + "=" * ((-len(candidate)) % 4)
+        try:
+            decoded = base64.b64decode(padded, validate=True)
+        except (ValueError, base64.binascii.Error):
+            continue
+        if b"KGAT_" in decoded:
+            return True
+    return False
 
 
 class WorkflowSecurityTests(unittest.TestCase):
     def test_no_kaggle_token_literal_or_dispatch_input(self):
-        token_value = re.compile(r"KGAT_[A-Za-z0-9_-]{20,}")
         token_inputs = re.compile(r"^\s+kaggle_(?:api_)?token\s*:", re.MULTILINE)
         token_input_refs = re.compile(r"inputs\.kaggle_(?:api_)?token", re.IGNORECASE)
         encoded_token_env = re.compile(r"^\s*KAGGLE_TOK_B64\s*:\s*[A-Za-z0-9+/=]{20,}", re.MULTILINE)
@@ -23,24 +37,38 @@ class WorkflowSecurityTests(unittest.TestCase):
         for path in WORKFLOWS.glob("*.yml"):
             text = path.read_text(encoding="utf-8")
             with self.subTest(workflow=path.name):
-                self.assertIsNone(token_value.search(text), "credential-like literal found in workflow")
+                self.assertIsNone(TOKEN_LITERAL.search(text), "credential-like literal found in workflow")
                 self.assertIsNone(token_inputs.search(text), "Kaggle token must not be a dispatch input")
                 self.assertIsNone(token_input_refs.search(text), "workflow must not resolve Kaggle credentials from inputs")
                 self.assertIsNone(encoded_token_env.search(text), "encoded Kaggle token found in workflow")
                 self.assertIsNone(inline_secret_fallback.search(text), "inline credential fallback found")
 
     def test_no_base64_encoded_kaggle_token_in_workflows(self):
-        encoded_candidate = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/])")
         for path in WORKFLOWS.glob("*.yml"):
-            text = path.read_text(encoding="utf-8")
-            for value in encoded_candidate.findall(text):
-                padded = value + "=" * ((-len(value)) % 4)
-                try:
-                    decoded = base64.b64decode(padded, validate=True)
-                except (ValueError, base64.binascii.Error):
+            with self.subTest(workflow=path.name):
+                self.assertFalse(
+                    contains_encoded_kaggle_token(path.read_text(encoding="utf-8")),
+                    "base64-encoded Kaggle token found in workflow",
+                )
+
+    def test_encoded_token_detector_catches_a_synthetic_token_shape(self):
+        encoded = base64.b64encode(b"KGAT_" + b"x" * 24).decode("ascii")
+        self.assertTrue(contains_encoded_kaggle_token(f"TOKEN_B64: {encoded}"))
+        self.assertFalse(contains_encoded_kaggle_token("ordinary workflow text"))
+
+    def test_workflow_token_bindings_use_only_the_repository_secret(self):
+        for path in WORKFLOWS.glob("*.yml"):
+            for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if not re.match(r"^\s*KAGGLE_API_TOKEN\s*:", line):
                     continue
-                with self.subTest(workflow=path.name):
-                    self.assertNotIn(b"KGAT_", decoded, "base64-encoded Kaggle token found in workflow")
+                value = line.split(":", 1)[1].strip()
+                with self.subTest(workflow=path.name, line=line_number):
+                    self.assertEqual(value, "${{ secrets.KAGGLE_API_TOKEN }}")
+
+    def test_kaggle_environment_helper_has_no_encoded_token_fallback(self):
+        helper = (ROOT / "scripts" / "kaggle_env.sh").read_text(encoding="utf-8")
+        self.assertNotIn("KAGGLE_TOK_B64", helper)
+        self.assertIn("KAGGLE_API_TOKEN is required", helper)
 
     def test_kaggle_env_refuses_missing_or_malformed_secret(self):
         helper = ROOT / "scripts" / "kaggle_env.sh"

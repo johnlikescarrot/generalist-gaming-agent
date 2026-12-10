@@ -1,7 +1,7 @@
 # synth-v1 — change set
 
-**Base:** `ozertuu/gga-sglang-cache-builder` (public **0.429**, best public notebook on the
-Code tab). Pushed as a copy of that notebook with a provenance banner and the additions below.
+**Base:** `ozertuu/gga-agent-0-429` (public **0.429**, highest-scoring public notebook in the
+tracked refresh). Built as a copy of that notebook with a provenance banner and the additions below.
 
 **Donor:** `dosjannazirbayev/notebook47bfca4f36` (v34, public **0.401**).
 
