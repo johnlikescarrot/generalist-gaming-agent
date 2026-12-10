@@ -1,0 +1,28 @@
+{
+  "id": "sonnguyen10/gga-c4-entry1-control",
+  "language": "python",
+  "kernel_type": "notebook",
+  "enable_tpu": false,
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1"
+  ],
+  "title": "GGA C4 Entry1 Control",
+  "code_file": "c4-entry1-control.ipynb",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "machine_shape": "NvidiaRtxPro6000"
+}

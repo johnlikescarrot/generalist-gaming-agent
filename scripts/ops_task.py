@@ -155,7 +155,7 @@ def slugify(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (value or "").lower()).strip("-")
 
 
-def task_push(notebook: str, slug: str, wait: bool, timeout_min: int) -> int:
+def task_push(notebook: str, slug: str, wait: bool, timeout_min: int, run: bool = False) -> int:
     nb = Path(notebook)
     if not nb.exists():
         raise SystemExit(f"notebook not found: {nb}")
@@ -181,7 +181,10 @@ def task_push(notebook: str, slug: str, wait: bool, timeout_min: int) -> int:
         log(f"title realigned to {meta['title']!r}")
     (work / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
-    code, out = run(["kaggle", "kernels", "push", "-p", str(work)], timeout=3600)
+    args = ["kaggle", "kernels", "push", "-p", str(work)]
+    if not run:
+        args.insert(3, "--no-run")   # the competition rerun is what executes it
+    code, out = run(args, timeout=3600)
     blocked = "Maximum batch GPU session count" in out
     version = None
     match = re.search(r"Kernel version (\d+) successfully pushed", out)
@@ -268,7 +271,7 @@ def latest_version(ref: str) -> int | None:
 
 
 # -------------------------------------------------------------------------- submit
-def task_submit(slug: str, version: int | None, message: str) -> int:
+def task_submit(slug: str, version: int | None, message: str, force: bool = False) -> int:
     ref = ref_from(slug)
     if version is None:
         version = latest_version(ref)
@@ -276,7 +279,7 @@ def task_submit(slug: str, version: int | None, message: str) -> int:
         log("cannot resolve a kernel version")
         return 6
     state = version_state(ref, version)
-    if state != "complete":
+    if state in ("error", "cancelled"):
         log(f"refusing to submit {ref}/{version}: state={state}")
         save("last_submit.json", {"at": now(), "ref": ref, "version": version,
                                   "state": state, "submitted": False})
@@ -325,6 +328,21 @@ def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min
 
 
 # --------------------------------------------------------------------------- score
+def task_ship(notebook: str, slug: str, message: str) -> int:
+    """Save a version without running it, then submit that version.
+
+    The competition's own rerun executes the notebook against the games, so a
+    local GPU run would only burn one of the two batch sessions this account
+    has. Both steps are recorded under ``ops/``.
+    """
+    code = task_push(notebook, slug, wait=False, timeout_min=60, run=False)
+    if code != 0:
+        log("push failed; not submitting")
+        return code
+    last = json.loads((OPS / "last_push.json").read_text())
+    return task_submit(slug, int(last["version"]), message, force=True)
+
+
 def task_score(limit_min: int) -> int:
     deadline = time.time() + limit_min * 60
     while True:
@@ -353,12 +371,14 @@ def task_probe() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("task", choices=["state", "push", "submit", "status", "output", "full",
-                                     "score", "probe"])
+                                     "ship", "score", "probe"])
     ap.add_argument("--notebook", default="")
     ap.add_argument("--slug", default="")
     ap.add_argument("--version", default="")
     ap.add_argument("--message", default="gga agent")
     ap.add_argument("--wait", action="store_true")
+    ap.add_argument("--run", action="store_true", help="execute the notebook on push (default: --no-run)")
+    ap.add_argument("--force", action="store_true")
     ap.add_argument("--wait-min", type=int, default=90)
     ap.add_argument("--timeout-min", type=int, default=300)
     a = ap.parse_args()
@@ -370,13 +390,15 @@ def main() -> int:
     if a.task == "probe":
         return task_probe()
     if a.task == "push":
-        return task_push(a.notebook, a.slug or "gga-agent", a.wait, a.wait_min)
+        return task_push(a.notebook, a.slug or "gga-agent", a.wait, a.wait_min, a.run)
     if a.task == "submit":
-        return task_submit(a.slug or "gga-agent", a.version, a.message)
+        return task_submit(a.slug or "gga-agent", a.version, a.message, a.force)
     if a.task == "status":
         return task_status(a.slug or "gga-agent", a.version)
     if a.task == "output":
         return task_output(a.slug or "gga-agent", a.version)
+    if a.task == "ship":
+        return task_ship(a.notebook, a.slug or "gga-agent", a.message)
     if a.task == "full":
         return task_full(a.notebook, a.slug or "gga-agent", a.message, a.wait_min, a.timeout_min)
     if a.task == "score":
