@@ -4,11 +4,6 @@ name: Refresh top-10 entries + starters
 # then opens a pull request with the results.
 on:
   workflow_dispatch:
-    inputs:
-      kaggle_token:
-        description: "Kaggle API token (only if the repo secret is not configured)"
-        required: false
-        default: ""
   schedule:
     - cron: "23 2 * * 1" # weekly, Mondays 02:23 UTC
 permissions:
@@ -32,10 +27,9 @@ jobs:
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
-          INPUT_TOKEN: ${{ inputs.kaggle_token }}
         run: |
           set +x
-          TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"
+          TOK="${SECRET_TOKEN:-}"
           if [ -n "$TOK" ]; then
             echo "::add-mask::$TOK"
             mkdir -p "$HOME/.kaggle"
@@ -43,7 +37,7 @@ jobs:
             chmod 600 "$HOME/.kaggle/access_token"
             echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
           else
-            echo "::warning::No Kaggle token available (secret KAGGLE_API_TOKEN / input kaggle_token)"
+            echo "::warning::No Kaggle token available (repository Actions secret KAGGLE_API_TOKEN)"
           fi
           if [ -n "${SECRET_USER:-}" ]; then
             echo "KAGGLE_USERNAME=$SECRET_USER" >> "$GITHUB_ENV"

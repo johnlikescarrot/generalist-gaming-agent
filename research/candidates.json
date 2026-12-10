@@ -2,8 +2,9 @@
   {
     "candidate": "v1",
     "dir": "submissions/v1",
+    "notebook": "gga-improved-v1.ipynb",
     "slug": "gga-improved-v1",
-    "title": "GGA improved v1 — top-10 synthesis",
+    "title": "GGA Improved V1",
     "priority": 1,
     "message": "GGA v1: top-10 synthesis on the 0.429 backbone with guarded coach/controller/reload/drag fixes; target >0.588"
   },

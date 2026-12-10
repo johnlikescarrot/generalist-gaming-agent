@@ -61,9 +61,18 @@ def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"candidate directory escapes repository: {candidate['dir']}")
-    notebooks = sorted(directory.glob("*.ipynb"))
-    if len(notebooks) != 1:
-        raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
+    selected = candidate.get("notebook")
+    if selected:
+        notebook = (directory / selected).resolve()
+        if not notebook.is_relative_to(directory) or notebook.suffix != ".ipynb":
+            raise ValueError(f"candidate notebook must be a .ipynb inside {directory}: {selected}")
+        if not notebook.is_file():
+            raise FileNotFoundError(f"candidate notebook does not exist: {notebook}")
+        notebooks = [notebook]
+    else:
+        notebooks = sorted(directory.glob("*.ipynb"))
+        if len(notebooks) != 1:
+            raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
     metadata_path = directory / "kernel-metadata.json"
     if not metadata_path.exists():
         raise ValueError(f"missing {metadata_path}")

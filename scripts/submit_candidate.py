@@ -56,6 +56,14 @@ def candidate_notebook(candidate: dict[str, Any]) -> Path:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"Candidate directory escapes repository: {candidate['dir']}")
+    selected = candidate.get("notebook")
+    if selected:
+        notebook = (directory / selected).resolve()
+        if not notebook.is_relative_to(directory) or notebook.suffix != ".ipynb":
+            raise ValueError(f"Candidate notebook must be a .ipynb inside {directory}: {selected}")
+        if not notebook.is_file():
+            raise FileNotFoundError(f"Candidate notebook does not exist: {notebook}")
+        return notebook
     notebooks = sorted(directory.glob("*.ipynb"))
     if len(notebooks) != 1:
         raise RuntimeError(f"Expected exactly one notebook in {directory}, found {len(notebooks)}")
