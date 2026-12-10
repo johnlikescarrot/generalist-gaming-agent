@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Ops command channel: one script, many tasks, driven by ci/trigger/task.json.
+
+Every task is a small, bounded sequence of `kaggle` CLI / REST calls. Results are
+written under ci_state/ and ci_logs/ and committed back to the branch by the
+workflow, so a later turn can read them without re-running anything.
+
+tasks
+  status    whoami, my kernels, competition submissions (scores), kernel status for SLUG
+  collect   refresh the top-N score-descending code entries: notebook, metadata,
+            execution log, output file listing and small output files
+  push      push NBDIR (notebook + kernel-metadata.json) as a new kernel version, run it
+  wait      poll kernels status for SLUG until it leaves queued/running (bounded)
+  submit    submit kernel version VERSION to the competition
+  poll      poll competition submissions and record any score that appeared
+  py        run the python source in task.json["src"] (escape hatch, full API access)
+"""
+from __future__ import annotations
+
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+STATE = ROOT / "ci_state"
+LOGS = ROOT / "ci_logs"
+STATE.mkdir(exist_ok=True)
+LOGS.mkdir(exist_ok=True)
+
+TOK = os.environ.get("KAGGLE_API_TOKEN", "")
+COMP = os.environ.get("COMP", "generalist-gaming-agent")
+SLUG = os.environ.get("KERNEL_SLUG", "gga-arena-submission")
+
+HDR = {
+    "Authorization": f"Bearer {TOK}",
+    "User-Agent": "kaggle-api/1.7",
+    "Accept": "application/json, */*",
+}
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+# --------------------------------------------------------------------- helpers
+def rest(url: str, method: str = "GET", data=None, timeout: int = 90, raw=False):
+    body = None
+    h = dict(HDR)
+    if data is not None:
+        body = data if isinstance(data, bytes) else json.dumps(data).encode()
+        h["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, headers=h, method=method, data=body)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            b = r.read()
+            return r.status, (b if raw else _maybe_json(b))
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()[:2000].decode("utf-8", "replace")
+    except Exception as e:  # noqa: BLE001
+        return None, f"{type(e).__name__}: {e}"
+
+
+def _maybe_json(b: bytes):
+    try:
+        return json.loads(b)
+    except Exception:  # noqa: BLE001
+        return b.decode("utf-8", "replace")
+
+
+def sh(args, timeout: int = 1800, quiet: bool = False):
+    """Run a command, return (rc, output). Output is echoed unless quiet."""
+    t0 = time.time()
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        out = (p.stdout or "") + (("\n[stderr]\n" + p.stderr) if p.stderr else "")
+        rc = p.returncode
+    except subprocess.TimeoutExpired:
+        out, rc = f"TIMEOUT after {timeout}s", 124
+    if not quiet:
+        log(f"$ {' '.join(map(str, args))} -> rc={rc} ({time.time() - t0:.0f}s)")
+        tail = out.strip()
+        if tail:
+            log(tail[-2500:])
+    return rc, out
+
+
+def whoami() -> str:
+    """The Kaggle username behind KAGGLE_API_TOKEN (cached in ci_state/whoami.json)."""
+    p = STATE / "whoami.json"
+    if p.exists():
+        try:
+            j = json.loads(p.read_text())
+            if j.get("token_len") == len(TOK) and j.get("user"):
+                return j["user"]
+        except Exception:  # noqa: BLE001
+            pass
+    user = os.environ.get("OWNER", "")
+    if not user:
+        st, j = rest("https://www.kaggle.com/api/v1/kernels/list?pageSize=5&group=profile")
+        if st == 200 and isinstance(j, list) and j:
+            user = j[0]["ref"].split("/")[0]
+    if not user:
+        rc, out = sh(["kaggle", "kernels", "list", "--mine", "--page-size", "3"], quiet=True)
+        m = re.search(r"(\w+)/([\w-]+)\s", out)
+        if m:
+            user = m.group(1)
+    p.write_text(json.dumps({"user": user, "token_len": len(TOK), "utc": now()}))
+    return user
+
+
+def now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def save(name: str, obj) -> None:
+    p = STATE / name
+    p.write_text(obj if isinstance(obj, str) else json.dumps(obj, indent=2)[:2_000_000])
+    log(f"wrote {p} ({p.stat().st_size} bytes)")
+
+
+# ----------------------------------------------------------------------- tasks
+def task_status(_args: dict) -> int:
+    user = whoami()
+    log(f"kaggle user: {user}")
+    sh(["kaggle", "kernels", "list", "--mine", "--page-size", "20", "--sort-by", "dateRun"])
+    rc, out = sh(["kaggle", "competitions", "submissions", "-c", COMP, "-v"], quiet=True)
+    (STATE / "competitions_submissions.csv").write_text(out)
+    log(out[-4000:])
+    st, j = rest(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+    save("submissions.json", j)
+    if isinstance(j, list):
+        for s in j[:20]:
+            log(f"  sub {s.get('ref')} {s.get('date')} {s.get('status')} "
+                f"pub={s.get('publicScore')!r} priv={s.get('privateScore')!r} {s.get('description')!r}")
+    st, j = rest("https://www.kaggle.com/api/v1/competitions/list?pageSize=20&search=generalist")
+    save("competitions.json", j)
+    if isinstance(j, list):
+        for c in j:
+            if c.get("ref") == COMP or c.get("id") == 165501:
+                log("competition: " + json.dumps({k: c.get(k) for k in
+                                                  ("ref", "id", "deadline", "teamCount", "maxDailySubmissions",
+                                                   "numPrizes", "enabledDate")}))
+    # our kernel status + newest version
+    for slug in [SLUG, "gga-generalist-agent", "gga-arena-submission"]:
+        st, j = rest(f"https://www.kaggle.com/api/v1/kernels/status?userName={user}&kernelSlug={slug}")
+        log(f"kernel {user}/{slug} status -> {st} {json.dumps(j)[:200] if isinstance(j, (dict, list)) else j}")
+    return 0
+
+
+def _list_top(n: int):
+    """Score-descending competition kernels, deduped by ref."""
+    out, seen = [], set()
+    for page in (1, 2):
+        url = (f"https://www.kaggle.com/api/v1/kernels/list?competition={COMP}"
+               f"&sortBy=scoreDescending&pageSize=50&page={page}")
+        st, j = rest(url)
+        log(f"kernels/list page={page} -> {st} n={len(j) if isinstance(j, list) else j}")
+        if st != 200 or not isinstance(j, list):
+            break
+        for k in j:
+            if k["ref"] not in seen:
+                seen.add(k["ref"])
+                out.append(k)
+        if len(j) < 50:
+            break
+        time.sleep(2)
+    return out[:n]
+
+
+def task_collect(args: dict) -> int:
+    n = int(args.get("n", 10))
+    dest = ROOT / args.get("dest", f"top10_{time.strftime('%Y%m%d')}")
+    dest.mkdir(parents=True, exist_ok=True)
+    cands = _list_top(n)
+    save("collect_list.json", cands)
+    manifest = {"utc": now(), "competition": COMP, "requested": n, "entries": []}
+    for i, k in enumerate(cands, 1):
+        ref = k["ref"]
+        owner, slug = ref.split("/")
+        d = dest / f"{i:02d}_{owner}__{slug}"
+        d.mkdir(parents=True, exist_ok=True)
+        rec = {kk: k.get(kk) for kk in ("ref", "title", "author", "totalVotes", "lastRunTime",
+                                        "totalComments", "medal")}
+        rec["rank"] = i
+        log(f"\n=== [{i}/{n}] {ref} votes={k.get('totalVotes')} title={k.get('title')!r}")
+        # notebook source + metadata (--metadata keeps kernel-metadata.json)
+        rc, out = sh(["kaggle", "kernels", "pull", ref, "-p", str(d), "-m"], quiet=True)
+        rec["pull_rc"] = rc
+        files = sorted(p.name for p in d.iterdir()) if d.exists() else []
+        rec["files"] = files
+        log(f"pull rc={rc} files={files}")
+        # metadata of the current version (sources declared)
+        st, meta = rest(f"https://www.kaggle.com/api/v1/kernels/pull/{ref}")
+        if st == 200 and isinstance(meta, dict):
+            md = meta.get("metadata") or {}
+            keep = {kk: md.get(kk) for kk in (
+                "ref", "title", "author", "language", "kernelType", "enableGpu", "enableInternet",
+                "machineShape", "dockerImageNullable", "currentVersionNumberNullable",
+                "datasetDataSources", "kernelDataSources", "competitionDataSources",
+                "modelDataSources", "lastRunTime")}
+            (d / "api_metadata.json").write_text(json.dumps(keep, indent=2))
+            rec["api_metadata"] = keep
+            log(f"  version={keep.get('currentVersionNumberNullable')} "
+                f"models={keep.get('modelDataSources')} kernels={keep.get('kernelDataSources')}")
+        # execution log of the latest run
+        st, outj = rest(f"https://www.kaggle.com/api/v1/kernels/output?userName={owner}&kernelSlug={slug}")
+        if st == 200 and isinstance(outj, dict):
+            (d / "output_meta.json").write_text(json.dumps(
+                {kk: (v if kk != "logNullable" else "...") for kk, v in outj.items()}, indent=2)[:200000])
+            raw = outj.get("logNullable") or outj.get("log") or ""
+            if isinstance(raw, str) and raw.startswith("["):
+                try:
+                    entries = json.loads(raw)
+                    raw = "".join(e.get("data", "") for e in entries if isinstance(e, dict))
+                except Exception:  # noqa: BLE001
+                    pass
+            if raw:
+                (d / "run_log.txt").write_text(raw)
+                rec["run_log_chars"] = len(raw)
+                log(f"  run log {len(raw)} chars")
+        # output files: listing, then a best-effort download of everything
+        od = d / "output"
+        rc, out = sh(["kaggle", "kernels", "output", ref, "-p", str(od)], quiet=True)
+        rec["output_rc"] = rc
+        if od.exists():
+            names = []
+            for p in sorted(od.rglob("*")):
+                if p.is_file():
+                    names.append(f"{p.relative_to(od)}:{p.stat().st_size}")
+            rec["output_files"] = names[:200]
+            log(f"  output rc={rc} files={len(names)} bytes={sum(p.stat().st_size for p in od.rglob('*') if p.is_file())}")
+            if rc != 0:
+                log("  output tail: " + out.strip()[-400:])
+        manifest["entries"].append(rec)
+        time.sleep(1.5)
+    (dest / "MANIFEST.json").write_text(json.dumps(manifest, indent=2)[:1_500_000])
+    log(f"\ncollect done: {len(manifest['entries'])} entries -> {dest}")
+    return 0
+
+
+def kernel_versions(user: str, slug: str):
+    st, j = rest(f"https://www.kaggle.com/api/v1/kernels/list/{user}/{slug}")
+    if st == 200:
+        return j
+    return None
+
+
+def task_push(args: dict) -> int:
+    nbdir = ROOT / args.get("nbdir", "notebook")
+    user = whoami()
+    meta_p = nbdir / "kernel-metadata.json"
+    log(f"pushing {nbdir} as {user} ...")
+    log(meta_p.read_text()[:1200])
+    rc, out = sh(["kaggle", "kernels", "push", "-p", str(nbdir)], timeout=1800)
+    m = re.search(r"[Kk]ernel version\s+(\d+)", out)
+    version = int(m.group(1)) if m else None
+    rec = {"utc": now(), "nbdir": str(nbdir), "rc": rc, "version": version, "out": out[-3000:]}
+    save("last_push.json", rec)
+    if "Maximum batch GPU session count" in out:
+        log("GPU session limit hit (push did not start a run)")
+        return 7
+    return 0 if rc == 0 and version else 3
+
+
+def task_wait(args: dict) -> int:
+    user = args.get("owner") or whoami()
+    slug = args.get("slug", SLUG)
+    timeout = int(args.get("timeout_s", 5400))
+    deadline = time.time() + timeout
+    last = None
+    while time.time() < deadline:
+        st, j = rest(f"https://www.kaggle.com/api/v1/kernels/status?userName={user}&kernelSlug={slug}")
+        s = (j or {}).get("status") if isinstance(j, dict) else str(j)
+        if s != last:
+            log(f"[{now()}] {user}/{slug} -> {s}")
+            last = s
+        if s and s.lower() not in ("queued", "running"):
+            save("last_status.json", {"user": user, "slug": slug, "status": s,
+                                      "failure": (j or {}).get("failureMessage") if isinstance(j, dict) else None,
+                                      "utc": now()})
+            st2, outj = rest(f"https://www.kaggle.com/api/v1/kernels/output?userName={user}&kernelSlug={slug}")
+            if isinstance(outj, dict):
+                raw = outj.get("logNullable") or ""
+                if isinstance(raw, str) and raw.startswith("["):
+                    try:
+                        raw = "".join(e.get("data", "") for e in json.loads(raw) if isinstance(e, dict))
+                    except Exception:  # noqa: BLE001
+                        pass
+                (STATE / "run_log.txt").write_text(raw or "")
+                log("log tail:\n" + "\n".join((raw or "").strip().splitlines()[-30:]))
+            return 0 if s in ("complete",) else 5
+        time.sleep(45)
+    log("wait timed out")
+    return 6
+
+
+def task_submit(args: dict) -> int:
+    user = args.get("owner") or whoami()
+    slug = args.get("slug", SLUG)
+    version = args.get("version") or os.environ.get("VERSION") or ""
+    msg = args.get("message") or f"{slug} v{version} arena {now()}"
+    body = {"fileName": "submission.parquet", "competitionName": COMP,
+            "submissionDescription": msg, "kernelOwner": user, "kernelSlug": slug}
+    if version:
+        body["kernelVersion"] = int(version)
+    st, b = rest("https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+                 method="POST", data=body, timeout=180)
+    log(f"CreateCodeSubmission -> {st}\n{json.dumps(b)[:1200] if not isinstance(b, str) else b[:1200]}")
+    rec = {"utc": now(), "status": st, "request": body, "response": b if isinstance(b, str) else json.dumps(b)[:2000]}
+    hist = STATE / "submit_history.jsonl"
+    with hist.open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+    save("last_submit.json", rec)
+    st2, j = rest(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+    if isinstance(j, list):
+        save("submissions.json", j)
+        for s in j[:8]:
+            log(f"  sub {s.get('ref')} {s.get('status')} pub={s.get('publicScore')!r} {s.get('description')!r}")
+    return 0 if st == 200 else 4
+
+
+def task_poll(_args: dict) -> int:
+    st, j = rest(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+    if not isinstance(j, list):
+        log(f"submissions -> {st} {j}")
+        return 3
+    save("submissions.json", j)
+    rows = []
+    for s in j:
+        rows.append({"ref": s.get("ref"), "date": s.get("date"), "status": s.get("status"),
+                     "public": s.get("publicScore"), "private": s.get("privateScore"),
+                     "description": s.get("description")})
+        log(f"  {s.get('ref')} {s.get('date')} {s.get('status')} pub={s.get('publicScore')!r} "
+            f"priv={s.get('privateScore')!r} {s.get('description')!r}")
+    save("submissions_summary.json", rows)
+    for fn in ("submissions.json", "submissions_summary.json", "submit_history.jsonl", "last_push.json"):
+        pass
+    return 0
+
+
+def task_py(args: dict) -> int:
+    src = args.get("src") or ""
+    if not src:
+        log("no src")
+        return 2
+    g = {"__name__": "__ops__", "rest": rest, "sh": sh, "whoami": whoami, "save": save,
+         "STATE": STATE, "COMP": COMP, "ROOT": ROOT, "log": log, "json": json,
+         "pathlib": pathlib, "time": time, "os": os}
+    exec(compile(src, "<task>", "exec"), g)  # noqa: S102
+    return 0
+
+
+TASKS = {"status": task_status, "collect": task_collect, "push": task_push,
+         "wait": task_wait, "submit": task_submit, "poll": task_poll, "py": task_py}
+
+
+def main() -> int:
+    trig = ROOT / "ci/trigger/task.json"
+    spec = json.loads(trig.read_text()) if trig.exists() else {}
+    task = os.environ.get("TASK_INPUT") or spec.get("task") or "status"
+    args = spec.get("args") or {}
+    log(f"== ops task: {task} {json.dumps(args)[:400]} (token len={len(TOK)}) utc={now()}")
+    fn = TASKS.get(task)
+    if fn is None:
+        log(f"unknown task {task!r}; known: {sorted(TASKS)}")
+        return 2
+    rc = fn(args)
+    log(f"== ops task {task} rc={rc}")
+    hist = STATE / "task_history.jsonl"
+    with hist.open("a") as f:
+        f.write(json.dumps({"utc": now(), "task": task, "args": args, "rc": rc}) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
