@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T14:01:29Z",
+  "at": "2026-12-10T15:19:58Z",
   "exit": 1,
-  "message": "c2 hybrid: 0.429 core + anti-hijack start step + static menu gate",
-  "ref": "sonnguyen10/gga-c2-hybrid-antihijack",
+  "message": "v6-union: v5 synthesis stack + V34 replay cap + stuck ladder, verified settle (target >0.588)",
+  "ref": "sonnguyen10/gga-agent-v6-union",
   "submitted": false,
   "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
-  "version": 2
+  "version": 1
 }
