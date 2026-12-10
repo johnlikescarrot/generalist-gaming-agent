@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T14:01:29Z",
+  "at": "2026-12-10T15:05:44Z",
   "exit": 1,
-  "message": "c2 hybrid: 0.429 core + anti-hijack start step + static menu gate",
-  "ref": "sonnguyen10/gga-c2-hybrid-antihijack",
+  "message": "v7 lopure: rank-4 code-tab entry (0.429 base + turn-abort, keyboard turns, template/projectiles/lane_center)",
+  "ref": "sonnguyen10/gga-agent-v7-lopure",
   "submitted": false,
   "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
-  "version": 2
+  "version": 1
 }
