@@ -38,6 +38,17 @@ class ValidateCandidatesTests(unittest.TestCase):
             selected = validation.candidate_notebook({"notebook_file": "selected.ipynb"}, directory)
         self.assertEqual(selected.name, "selected.ipynb")
 
+    def test_candidate_notebook_uses_kernel_metadata_code_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / "first.ipynb").write_text("{}", encoding="utf-8")
+            (directory / "selected.ipynb").write_text("{}", encoding="utf-8")
+            (directory / "kernel-metadata.json").write_text(
+                json.dumps({"code_file": "selected.ipynb"}), encoding="utf-8"
+            )
+            selected = validation.candidate_notebook({}, directory)
+        self.assertEqual(selected.name, "selected.ipynb")
+
     def test_candidate_notebook_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary) / "candidate"

@@ -78,6 +78,21 @@ class SubmitCandidateTests(unittest.TestCase):
                     selected,
                 )
 
+    def test_candidate_notebook_uses_kernel_metadata_code_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            selected = source / "selected.ipynb"
+            write_json(selected, {"cells": []})
+            write_json(source / "older.ipynb", {"cells": []})
+            write_json(source / "kernel-metadata.json", {"code_file": "selected.ipynb"})
+            with patch.object(submit_candidate, "ROOT", root):
+                self.assertEqual(
+                    submit_candidate.candidate_notebook({"dir": "submissions/v1"}),
+                    selected,
+                )
+
     def test_candidate_notebook_rejects_path_escape(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

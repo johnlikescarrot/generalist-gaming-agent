@@ -59,18 +59,23 @@ def compile_notebook(path: Path) -> dict[str, Any]:
 
 def candidate_notebook(candidate: dict[str, Any], directory: Path) -> Path:
     """Resolve one notebook, allowing an explicit filename in multi-notebook dirs."""
-    selected = candidate.get("notebook_file")
+    metadata: dict[str, Any] = {}
+    try:
+        metadata = json.loads((directory / "kernel-metadata.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        pass
+    selected = candidate.get("notebook_file") or candidate.get("notebook") or metadata.get("code_file")
     if selected:
         relative = Path(str(selected))
         notebook = (directory / relative).resolve()
         if relative.is_absolute() or not notebook.is_relative_to(directory):
             raise ValueError(f"candidate notebook escapes its directory: {selected}")
-        if notebook.suffix != ".ipynb" or not notebook.is_file():
+        if notebook.suffix.lower() != ".ipynb" or not notebook.is_file():
             raise ValueError(f"candidate notebook is missing or not an .ipynb file: {selected}")
         return notebook
     notebooks = sorted(directory.glob("*.ipynb"))
     if len(notebooks) != 1:
-        raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
+        raise ValueError(f"expected one notebook or an explicit code_file in {directory}, found {len(notebooks)}")
     return notebooks[0]
 
 
