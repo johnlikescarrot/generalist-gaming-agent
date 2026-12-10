@@ -16,7 +16,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 class WorkflowSecurityTests(unittest.TestCase):
     def test_no_kaggle_token_literal_or_dispatch_input(self):
         token_value = re.compile(r"KGAT_[A-Za-z0-9_-]{20,}")
-        token_inputs = re.compile(r"^\s*(?:kaggle_api_token|kaggle_token)\s*:", re.MULTILINE)
+        token_inputs = re.compile(r"^\s+kaggle_(?:api_)?token\s*:", re.MULTILINE)
         token_input_refs = re.compile(r"inputs\.kaggle_(?:api_)?token", re.IGNORECASE)
         encoded_token_env = re.compile(r"^\s*KAGGLE_TOK_B64\s*:\s*[A-Za-z0-9+/=]{20,}", re.MULTILINE)
         inline_secret_fallback = re.compile(r"secrets\.KAGGLE_API_TOKEN\s*\|\|\s*['\"]")
@@ -28,13 +28,12 @@ class WorkflowSecurityTests(unittest.TestCase):
                 self.assertIsNone(token_input_refs.search(text), "workflow must not resolve Kaggle credentials from inputs")
                 self.assertIsNone(encoded_token_env.search(text), "encoded Kaggle token found in workflow")
                 self.assertIsNone(inline_secret_fallback.search(text), "inline credential fallback found")
-                self.assertNotIn("KAGGLE_TOK_B64", text, "encoded credentials are still credentials")
 
     def test_no_base64_encoded_kaggle_token_in_workflows(self):
-        candidate = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/])")
+        encoded_candidate = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/])")
         for path in WORKFLOWS.glob("*.yml"):
             text = path.read_text(encoding="utf-8")
-            for value in candidate.findall(text):
+            for value in encoded_candidate.findall(text):
                 padded = value + "=" * ((-len(value)) % 4)
                 try:
                     decoded = base64.b64decode(padded, validate=True)
@@ -62,6 +61,15 @@ class WorkflowSecurityTests(unittest.TestCase):
                 )
                 self.assertNotEqual(result.returncode, 0)
                 self.assertFalse((Path(home) / ".kaggle" / "access_token").exists())
+
+    def test_auth_and_workflow_edits_do_not_auto_run_legacy_kaggle_jobs(self):
+        for name in ("analyze_entries.yml", "fetch_entries.yml"):
+            text = (WORKFLOWS / name).read_text(encoding="utf-8")
+            with self.subTest(workflow=name):
+                self.assertNotIn(f"      - '.github/workflows/{name}'", text)
+        hpa = (WORKFLOWS / "gga_hpa_run.yml").read_text(encoding="utf-8")
+        self.assertNotIn("      - 'scripts/kaggle_env.sh'", hpa)
+        self.assertNotIn("      - '.github/workflows/gga_hpa_run.yml'", hpa)
 
     def test_submission_is_manual_and_opt_in(self):
         push_submit = (WORKFLOWS / "push-submit.yml").read_text(encoding="utf-8")

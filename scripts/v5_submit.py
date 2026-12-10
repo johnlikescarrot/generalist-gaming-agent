@@ -50,9 +50,15 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def state_path() -> Path:
+    """A status probe runs alongside the long job, so it writes its own record."""
+    name = "v5_state.json" if (os.environ.get("MODE") or "full") != "status" else "v5_status.json"
+    return OPS / name
+
+
 def save() -> None:
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "v5_state.json").write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
+    state_path().write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
 
 
 def step(name: str, **fields) -> None:
@@ -112,6 +118,25 @@ def discover_username() -> str | None:
             first = line.split(",")[0].strip()
             if "/" in first:
                 return first.split("/")[0]
+    # Never build "None/<slug>" kernel refs: Kaggle rejects an empty owner with an
+    # opaque error.  Fall back to the account name recorded in committed state.
+    for rel in (".gga/username.txt", "research/account.txt", "ops/identity.json"):
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix == ".json":
+            try:
+                value = str(json.loads(text).get("username") or "")
+            except Exception:  # noqa: BLE001
+                value = ""
+        else:
+            m = re.search(r"(?:username|user)\s*[:=]\s*([A-Za-z0-9_.-]+)", text)
+            value = m.group(1) if m else text.strip().splitlines()[0].strip() if text.strip() else ""
+        value = value.strip()
+        if re.fullmatch(r"[A-Za-z0-9_.-]+", value or ""):
+            log(f"username resolved from committed state ({rel}): {value}")
+            return value
     return None
 
 
@@ -213,11 +238,16 @@ def dump_log(ref: str) -> None:
 def quota() -> dict:
     code, out = run(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=180)
     rows = []
+    header = (out.splitlines() or [""])[0].split(",")
     for line in out.splitlines()[1:]:
         parts = line.split(",")
-        if len(parts) >= 5:
-            rows.append({"ref": parts[0], "date": parts[2], "desc": ",".join(parts[3:-2]),
-                         "status": parts[-2], "public": parts[-1]})
+        if len(parts) != len(header):
+            continue                      # a description with a comma would shift the columns
+        row = dict(zip(header, parts))
+        rows.append({"ref": row.get("ref", ""), "date": row.get("date", ""),
+                     "desc": row.get("description", ""), "status": row.get("status", ""),
+                     "public": row.get("publicScore", "")})
+    OPS.mkdir(parents=True, exist_ok=True)
     (OPS / "v5_submissions.csv").write_text(out or "", encoding="utf-8")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     used = sum(1 for r in rows if r["date"].startswith(today))
@@ -242,8 +272,38 @@ def submit(ref: str, version: int | None) -> bool:
         save()
         q2 = quota()
         STATE["result"]["submissions"] = q2["rows"][:3]
+        best = max((float(r["public"]) for r in q2["rows"] if r["public"].strip()), default=None)
+        STATE["result"]["best_public"] = best
+        write_scores(q2["rows"], best)
         save()
     return ok
+
+
+LEDGER = ROOT / "submissions" / "v5-guards" / "SCORES.md"
+BEGIN = "<!-- v5:scores:begin -->"
+END = "<!-- v5:scores:end -->"
+
+
+def write_scores(rows: list[dict], best: float | None) -> None:
+    """Record the account's submissions in a reviewable table (idempotent)."""
+    lines = [BEGIN, "", "## v5 submission ledger (written by the Kaggle command channel)", ""]
+    lines.append("| submission | created | status | public | description |")
+    lines.append("|---:|---|---|---:|---|")
+    for r in rows:
+        lines.append(f"| {r['ref']} | {r['date'][:19]} | {r['status'].replace('SubmissionStatus.', '')} "
+                     f"| {r['public'] or '—'} | {r['desc'][:90]} |")
+    lines += ["", f"Best public score of this account: **{best if best is not None else 'none yet'}**.",
+              "Target: above the leader's 0.588.", "", END]
+    text = "\n".join(lines)
+    if LEDGER.is_file():
+        old = LEDGER.read_text(encoding="utf-8")
+        if BEGIN in old and END in old:
+            head = old.split(BEGIN)[0]
+            tail = old.split(END, 1)[1]
+            text = head + text + tail
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_text(text + "\n", encoding="utf-8")
+    log(f"wrote {LEDGER}")
 
 
 def main() -> int:
@@ -255,14 +315,19 @@ def main() -> int:
     credentials()
     user = discover_username()
     slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    if not user:
+        step("whoami", ok=False, why="no Kaggle username (set KAGGLE_USERNAME or commit .gga/username.txt)")
+        return 2
     ref = f"{user}/{slug}"
     STATE["kernel_ref"] = ref
     step("whoami", user=user, ref=ref)
 
     if mode == "status":
         q = quota()
-        step("status", state=status_state(ref), quota={"today": q["today"], "pending": q["pending"]},
-             recent=q["rows"][:5])
+        best = max((float(r["public"]) for r in q["rows"] if r["public"].strip()), default=None)
+        step("status", kernel_state=status_state(ref),
+             quota={"today": q["today"], "pending": q["pending"]}, recent=q["rows"][:5], best=best)
+        write_scores(q["rows"], best)
         return 0
 
     version = None
@@ -301,10 +366,11 @@ if __name__ == "__main__":
     save()
     tail = []
     try:
-        tail = (OPS / "v5_state.json").read_text(encoding="utf-8").splitlines()[-40:]
+        tail = state_path().read_text(encoding="utf-8").splitlines()[-40:]
     except Exception:  # noqa: BLE001
         pass
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "last_run.log").write_text("\n".join(tail) + "\n", encoding="utf-8")
+    log_name = "last_run.log" if (os.environ.get("MODE") or "full") != "status" else "last_status.log"
+    (OPS / log_name).write_text("\n".join(tail) + "\n", encoding="utf-8")
     log(f"exit {rc}")
     sys.exit(rc)

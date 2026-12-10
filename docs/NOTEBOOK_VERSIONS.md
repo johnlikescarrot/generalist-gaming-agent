@@ -1,46 +1,29 @@
-# Submission notebook versions (ordered by expected score)
+# Candidate notebook ladder (status snapshot: 2026-12-10)
 
-Every version is a **general** agent — no game ids, no per-title branches — because the ranking is decided on
-16 hidden games. Candidate ordering reflects test priority, not a promised score: changes are kept small enough
-to audit, and only an official Kaggle run can establish whether a candidate helped.
+The best public notebook in the collected Code-tab snapshot is `ozertuu/gga-agent-0-429` at **0.429**. The private leaderboard target of **>0.588** remains unverified for every local candidate. No candidate below is described as scored or improved unless Kaggle returns a score for its exact notebook hash.
 
-## Version ladder
+The `research/candidates.json` queue is ordered by test priority, not by an observed score: the candidates have not been scored yet. Once results arrive, promote and order notebooks by their verified Kaggle public scores, preserving the exact notebook hash, kernel version, and submission reference.
 
-| # | Version | Base | Change | Expected | Public LB |
-|---|---|---|---|---|---|
-| 1 | `v4_turn_live_bailout` (generated from `submissions/variants/v4_turn_live_bailout.json`) | ozertuu `gga-agent-0-429` (best public source in the 2026-12-08 snapshot, 0.429) | Isolated V43-style four-frame autonomous-motion handoff after the existing quiet window; counter resets in `_new_game` | **unscored experiment; no gain claimed** | not submitted |
-| 2 | `v3` (in `notebook/gga_submission.ipynb`) | same | V43-style turn-live bailout + V34 instant-replay guard | unscored; confounded multi-change candidate | pending in the 2026-12-08 local snapshot |
-| 3 | `v2-turnlive` | same | turn-live bailout only; the cited 0.343 → 0.392 is not an isolated, reproducible A/B test on this baseline | unscored in this repository | pending in the 2026-12-08 local snapshot |
-| 4 | `v1-base` | same | none (reference point) | 0.429 source score is not an account-specific run | baseline only |
+## Manual candidate queue
 
-Patch 2 (**V34 guard**): the turns-mode "instant replay" re-sent the coach's click on every observation of a turn
-game. V34's notes call this a menu hijack that wastes the opening seconds of live games, so the replay is now
-capped at 6 per turns session and is skipped entirely while the screen moves on its own or after a live bailout.
+| Queue priority | Candidate | Base / change | Kaggle score status |
+|---:|---|---|---|
+| 0 | `v5` (`submissions/v5-synthesis/`) | Public 0.429 baseline plus the v4 synthesis, reflection/failure notes, guarded stall recovery, controller quiet/resume changes, and the turn-live handoff. See its `CHANGES.md`. | Unscored; no gain claimed. |
+| 1 | `v4` (`submissions/v4-synthesis/`) | Public 0.429 baseline plus v3-unstick frozen-screen throttle, score-stagnation/endgame advice, and bounded cycle/scroll guards. See its `CHANGES.md` and provenance. | Unscored; no gain claimed. |
+| 2 | `v4_turn_live_bailout` (`submissions/v4_turn_live_bailout/`) | One-factor V43-style ablation on the same baseline: four consecutive autonomous-motion frames after `TURN_QUIET_S` release turn hold and return control to the existing fast actor. The per-game counter resets in `_new_game`. | Unscored; not submitted. This isolates the handoff from the other v4/v5 changes. |
+| 3 | `v1` (`submissions/v1/gga-improved-v1.ipynb`) | Earlier top-10 synthesis candidate. `notebook_file` explicitly selects the intended notebook in a directory that also contains a historical notebook. | Unscored in the latest local snapshot. |
+| 4 | `v2` (`submissions/v2/gga-high-performance.ipynb`) | Public-baseline candidate with deterministic environment and action guards. | Unscored in the latest local snapshot. |
 
-The v4 hypothesis is informed by the public top-10 corpus in `top10/`. Entry #10 describes a four-observation
-handoff, and entry #5 contains a related turn-live mechanism; their public scores include other changes and do
-not validate the isolated patch on the 0.429 baseline. The generated v4 notebook is in
-`submissions/v4_turn_live_bailout/`; it has not been run or scored on Kaggle.
+`submissions/v5-guards/` is a separate generated candidate with a V43 live-turn bailout, V34 replay cap, and additive stuck/score/endgame hooks. It is handled by `scripts/build_v5.py` and `.github/workflows/v5-submit.yml`, not by the manual candidate queue above. `notebook/gga_submission.ipynb` is another reproducible V43/V34 candidate. These variants have no verified score either.
 
-## Why this order
-* V4 is the only reviewed one-variable candidate here that is both based on the top public notebook and
-  explicitly guarded against leaking its frame counter across games. It is first to test, **not** an expected
-  score win. The top-10 code-cell comparison shows a shared model/server lineage, not ten independently
-  validated policy gains.
-* The 0.588 target is still unverified; v1/v2/v3 pending labels are historical local snapshots, not live Kaggle
-  status. A score must be fetched from Kaggle and tied to the exact submitted notebook hash before promotion.
+## Evidence and interpretation
 
-## Planned next versions (kept only if they score better)
-1. `v5-guards`: coach-advice freshness guard (drop advice whose frame changed beyond `TURN_LIVE_EPS`,
-   plus the existing `COACH_STALE_S` age check) — protects against acting on stale instructions.
-2. `v6-faststart`: cap the opening-screen "start step" so it can never hijack live gameplay after ~10 s
-   (menu vs live classification by screen-change rate), from the V34 notes.
-3. `v7-cycle`: period-2/3 screen+command cycle detector that forces a different action instead of looping.
-4. `v8-ctl2`: richer reflex helpers (`s.dodge`, `s.steer`, `s.rot_steer`, `s.bfs`) so the 5 Hz layer covers
-   shooters/racers/pacers better while the coach keeps thinking.
+The ten collected public notebooks largely share a Qwen/SGLang/Pennyroyal lineage; they are not ten independent policy benchmarks. The entry notes mention turn-live handoff variants, and one author reports a 0.343-to-0.392 change alongside other changes. That is not an isolated A/B score for the v4 ablation here and must not be used as its expected result.
 
-## Submission mechanics
-* Codes, datasets and models are all **public** Kaggle inputs (pennyroyal-v253 wheelhouse, the two Qwen models,
-  `ozertuu/gga-sglang-cache-builder`), GPU = RTX Pro 6000, internet off, private kernel.
-* `ci/campaign.py` publishes a version, waits for the run, then submits the exact version that ran, retrying
-  through Kaggle's quotas (2 concurrent batch GPU sessions, 2 pending submissions).
+The 0.429 score belongs to the public source entry, not to an account-specific run of the baseline or any local variant. Local syntax, notebook, metadata, and diff checks do not reproduce the GPU/model stack or hidden games. A completed kernel run is not proof of a competition submission, and a pending submission is not a score.
+
+## Submission order and safeguards
+
+- Use the explicit candidate queue and one controlled run at a time; record the exact notebook hash and Kaggle kernel version.
+- Do not launch authenticated Actions until all exposed Kaggle credentials have been revoked, a fresh token has been configured as the repository Actions secret, and the Kaggle account has `competitions.participate` access.
+- Poll Kaggle for the returned public score, then reorder/promote candidates by verified score. Do not claim the >0.588 target until Kaggle reports a value above it.
