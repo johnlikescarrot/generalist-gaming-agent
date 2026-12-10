@@ -3,5 +3,7 @@
   "dir": "submissions/synth-v1",
   "submit": true,
   "wait_min": 300,
-  "message": "synth-v1: 0.429 base + CtlState colour/lead/steer/dodge + strict score parser"
+  "message": "synth-v1: 0.429 base + CtlState colour/lead/steer/dodge + strict score parser",
+  "stamp": "145346",
+  "title": "synth v1"
 }

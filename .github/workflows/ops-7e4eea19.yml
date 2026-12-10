@@ -15,6 +15,7 @@ name: Ops 7e4eea19
     branches: ['arena/7e4eea19-generalist-gaming-agent']
     paths:
       - '.gga/ops/task.sh'
+      - '.gga/ops/job.json'
       - '.github/workflows/ops-7e4eea19.yml'
 
 permissions:
