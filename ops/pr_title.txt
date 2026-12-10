@@ -1,1 +1,1 @@
-[score: 0.403] queue full: 2 submissions pending, nothing new sent
+[score: 0.403] v9-union not submitted: None
