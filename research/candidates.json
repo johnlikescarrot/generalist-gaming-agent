@@ -1,18 +1,44 @@
 [
   {
+    "candidate": "v5",
+    "dir": "submissions/v5-synthesis",
+    "slug": "gga-agent-v5-synthesis",
+    "title": "GGA Agent v5 Synthesis",
+    "priority": 0,
+    "message": "v5 synthesis: 0.429 base + v4 + reflection/stall-guards/ctl-resume/turn-handoff (target >0.588)",
+    "notebook_file": "gga-agent-v5-synthesis.ipynb"
+  },
+  {
+    "candidate": "v4",
+    "dir": "submissions/v4-synthesis",
+    "slug": "gga-agent-v4-synthesis",
+    "title": "GGA Agent v4 Synthesis",
+    "priority": 1,
+    "message": "GGA v4 synthesis: 0.429 backbone + v3-unstick throttle + score-stagnation + endgame urgency (target >0.588)"
+  },
+  {
+    "candidate": "v4_turn_live_bailout",
+    "dir": "submissions/v4_turn_live_bailout",
+    "slug": "gga-v4-turn-live-bailout",
+    "title": "GGA V4 Turn Live Bailout",
+    "priority": 2,
+    "message": "GGA controlled experiment: isolated 4-frame turn-live handoff on the 0.429 public baseline; unscored"
+  },
+  {
     "candidate": "v1",
     "dir": "submissions/v1",
     "slug": "gga-improved-v1",
     "title": "GGA improved v1 — top-10 synthesis",
-    "priority": 1,
-    "message": "GGA v1: top-10 synthesis on the 0.429 backbone with guarded coach/controller/reload/drag fixes; target >0.588"
+    "priority": 3,
+    "message": "GGA v1: top-10 synthesis on the 0.429 backbone with guarded coach/controller/reload/drag fixes; target >0.588",
+    "notebook_file": "gga-improved-v1.ipynb"
   },
   {
     "candidate": "v2",
     "dir": "submissions/v2",
     "slug": "gga-high-performance-v2",
     "title": "GGA high performance v2",
-    "priority": 2,
+    "priority": 4,
     "message": "GGA v2: public 0.429 baseline plus deterministic environment and action guard"
   }
 ]

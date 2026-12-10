@@ -36,7 +36,7 @@ jobs:
           python -m pip install -q kaggle six requests
       - name: Download top entries
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           mkdir -p ci_logs
           python scripts/download_top10.py --out research/top10 2>&1 | tee ci_logs/download.txt

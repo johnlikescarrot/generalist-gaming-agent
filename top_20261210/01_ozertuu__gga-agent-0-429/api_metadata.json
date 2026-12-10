@@ -1,0 +1,26 @@
+{
+  "ref": "ozertuu/gga-agent-0-429",
+  "title": "GGA Agent 0.429+",
+  "author": "Ertu\u011frul \u00d6zer",
+  "language": "python",
+  "kernelType": "notebook",
+  "enableGpu": true,
+  "enableInternet": false,
+  "machineShape": "NvidiaRtxPro6000",
+  "dockerImageNullable": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+  "currentVersionNumberNullable": 22,
+  "datasetDataSources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "kernelDataSources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competitionDataSources": [
+    "generalist-gaming-agent"
+  ],
+  "modelDataSources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "lastRunTime": "2026-12-07T13:54:02.826438Z"
+}

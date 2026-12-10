@@ -1,0 +1,21 @@
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('id' was unexpected)
+
+Failed validating 'additionalProperties' in markdown_cell:
+
+On instance['cells'][1]:
+{'cell_type': 'markdown',
+ 'id': 'b1ef67ce',
+ 'metadata': {'papermill': {'duration': 0.002864,
+                            'end_time': '2026-11-27T10:47:11.276955+00:00',
+                            'exception': False,
+                            'start_time': '2026-11-27T10:47:11.274091+00:00',
+                            'status': 'completed'},
+              'tags': []},
+ 'source': '> **v10 Update (0.360 Stack + Fast SM120 Cache):** Incorporates '
+           '...'}
+[NbConvertApp] Writing 1715375 bytes to __results__.html

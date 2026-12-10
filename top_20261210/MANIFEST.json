@@ -1,0 +1,638 @@
+{
+  "utc": "2026-12-10T13:54:01Z",
+  "competition": "generalist-gaming-agent",
+  "requested": 10,
+  "entries": [
+    {
+      "ref": "ozertuu/gga-agent-0-429",
+      "title": "GGA Agent 0.429+",
+      "author": "Ertu\u011frul \u00d6zer",
+      "totalVotes": 230,
+      "lastRunTime": "2026-12-08T00:02:38.287Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 1,
+      "pull_rc": 0,
+      "files": [
+        "gga-agent-0-429.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "ozertuu/gga-agent-0-429",
+        "title": "GGA Agent 0.429+",
+        "author": "Ertu\u011frul \u00d6zer",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+        "currentVersionNumberNullable": 22,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:54:02.826438Z"
+      },
+      "run_log_chars": 456,
+      "output_rc": 0,
+      "output_files": [
+        "gga-agent-0-429.log:809"
+      ]
+    },
+    {
+      "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+      "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+      "author": "Pratham Jain",
+      "totalVotes": 95,
+      "lastRunTime": "2026-12-05T05:11:03.11Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 2,
+      "pull_rc": 0,
+      "files": [
+        "gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+        "title": "GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode",
+        "author": "Pratham Jain",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "currentVersionNumberNullable": 2,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:54:06.9484326Z"
+      },
+      "run_log_chars": 1123,
+      "output_rc": 0,
+      "output_files": [
+        "gga-0-415-thinking-coach-fast-actor-turn-mode.log:2314"
+      ]
+    },
+    {
+      "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+      "title": "GGA rebuild 0.399 credited (kindasomethin)",
+      "author": "shoryakumar mishra",
+      "totalVotes": 15,
+      "lastRunTime": "2026-12-05T08:51:40.573Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 3,
+      "pull_rc": 0,
+      "files": [
+        "gga-rebuild-0-399-credited-kindasomethin.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin",
+        "title": "GGA rebuild 0.399 credited (kindasomethin)",
+        "author": "shoryakumar mishra",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "currentVersionNumberNullable": 1,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:54:11.5979896Z"
+      },
+      "run_log_chars": 2598,
+      "output_rc": 0,
+      "output_files": [
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "gga-rebuild-0-399-credited-kindasomethin.log:4801",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18648",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:15307",
+        "o1/o1_agent.py:14864",
+        "o1/o1_perception.py:8105",
+        "o1/o1_pickers.py:7231",
+        "scripted_agent.py:245",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:4534",
+        "solvers/asteroid_capitalist.py:18091",
+        "solvers/blarglike.py:16036",
+        "solvers/cavebots.py:19285",
+        "solvers/dispatch.py:2630",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:18312",
+        "submission.parquet:853"
+      ]
+    },
+    {
+      "ref": "lopure/gga-agent-research",
+      "title": "GGA Agent Research",
+      "author": "Who am I?",
+      "totalVotes": 8,
+      "lastRunTime": "2026-12-09T11:00:48.69Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 4,
+      "pull_rc": 0,
+      "files": [
+        "gga-agent-research.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "lopure/gga-agent-research",
+        "title": "GGA Agent Research",
+        "author": "Who am I?",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "currentVersionNumberNullable": 9,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:54:20.3688865Z"
+      },
+      "run_log_chars": 6053,
+      "output_rc": 0,
+      "output_files": [
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "gga-agent-research.log:9827",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18648",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:15307",
+        "o1/o1_agent.py:14864",
+        "o1/o1_perception.py:8105",
+        "o1/o1_pickers.py:7231",
+        "scripted_agent.py:245",
+        "serve.log:37226",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:4699",
+        "solvers/asteroid_capitalist.py:18091",
+        "solvers/blarglike.py:16036",
+        "solvers/cavebots.py:19285",
+        "solvers/dispatch.py:2722",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:18312",
+        "submission.parquet:853"
+      ]
+    },
+    {
+      "ref": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
+      "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
+      "author": "S\u01a1n Nguy\u1ec5n",
+      "totalVotes": 7,
+      "lastRunTime": "2026-12-08T21:36:58.217Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 5,
+      "pull_rc": 0,
+      "files": [
+        "gga-agent-v1-64k-replay-coach-faster-turns.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns",
+        "title": "GGA Agent v1 | 64k Replay Coach + Faster Turns",
+        "author": "S\u01a1n Nguy\u1ec5n",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "currentVersionNumberNullable": 3,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:54:28.7001951Z"
+      },
+      "run_log_chars": 2809,
+      "output_rc": 0,
+      "output_files": [
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "gga-agent-v1-64k-replay-coach-faster-turns.log:5069",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18648",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:15307",
+        "o1/o1_agent.py:14864",
+        "o1/o1_perception.py:8105",
+        "o1/o1_pickers.py:7231",
+        "scripted_agent.py:245",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:4534",
+        "solvers/asteroid_capitalist.py:18091",
+        "solvers/blarglike.py:16036",
+        "solvers/cavebots.py:19285",
+        "solvers/dispatch.py:2630",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:18312",
+        "submission.parquet:853"
+      ]
+    },
+    {
+      "ref": "dosjannazirbayev/notebook47bfca4f36",
+      "title": "notebook47bfca4f36",
+      "author": "dosjan nazirbayev",
+      "totalVotes": 31,
+      "lastRunTime": "2026-12-06T04:13:46.76Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 6,
+      "pull_rc": 0,
+      "files": [
+        "kernel-metadata.json",
+        "notebook47bfca4f36.ipynb"
+      ],
+      "api_metadata": {
+        "ref": "dosjannazirbayev/notebook47bfca4f36",
+        "title": "notebook47bfca4f36",
+        "author": "dosjan nazirbayev",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+        "currentVersionNumberNullable": 33,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253",
+          "carsonrodrigues/py312-portable"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:54:36.316021Z"
+      },
+      "run_log_chars": 7424,
+      "output_rc": 0,
+      "output_files": [
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "first-controller-input.jpg:32729",
+        "first-model-input.jpg:133678",
+        "game-trace.json:67992",
+        "notebook47bfca4f36.log:11744",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18861",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:15307",
+        "o1/o1_agent.py:15061",
+        "o1/o1_perception.py:8105",
+        "o1/o1_pickers.py:7231",
+        "scripted_agent.py:245",
+        "serve.log:102977",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:4534",
+        "solvers/__pycache__/off_line.cpython-313.pyc:27437",
+        "solvers/asteroid_capitalist.py:18091",
+        "solvers/blarglike.py:16036",
+        "solvers/cavebots.py:19285",
+        "solvers/dispatch.py:2630",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:18312",
+        "submission.parquet:853"
+      ]
+    },
+    {
+      "ref": "ozertuu/gga-sglang-cache-builder",
+      "title": "GGA SGLang Cache Builder",
+      "author": "Ertu\u011frul \u00d6zer",
+      "totalVotes": 29,
+      "lastRunTime": "2026-12-10T07:41:56.597Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 7,
+      "pull_rc": 0,
+      "files": [
+        "gga-sglang-cache-builder.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "ozertuu/gga-sglang-cache-builder",
+        "title": "GGA SGLang Cache Builder",
+        "author": "Ertu\u011frul \u00d6zer",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "currentVersionNumberNullable": 14,
+        "datasetDataSources": [
+          "ozertuu/gga-sglang-jit-cache",
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:54:46.0595754Z"
+      },
+      "run_log_chars": 6804,
+      "output_rc": 0,
+      "output_files": [
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "gga-sglang-cache-builder.log:10705",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18648",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:15307",
+        "o1/o1_agent.py:14864",
+        "o1/o1_perception.py:8105",
+        "o1/o1_pickers.py:7231",
+        "scripted_agent.py:245",
+        "serve.log:37265",
+        "sgl-intel-prebuilt.tar.gz:7215590040",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:5742",
+        "solvers/asteroid_capitalist.py:18091",
+        "solvers/blarglike.py:16036",
+        "solvers/cavebots.py:19904",
+        "solvers/dispatch.py:3607",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:18312",
+        "submission.parquet:853"
+      ]
+    },
+    {
+      "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+      "title": "GGA Agent | Qwen actor and background coach",
+      "author": "\u5976\u9f99",
+      "totalVotes": 70,
+      "lastRunTime": "2026-12-10T09:00:44.737Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 8,
+      "pull_rc": 0,
+      "files": [
+        "gga-agent-qwen-actor-and-background-coach.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "dennis6886/gga-agent-qwen-actor-and-background-coach",
+        "title": "GGA Agent | Qwen actor and background coach",
+        "author": "\u5976\u9f99",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "currentVersionNumberNullable": 57,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:58:45.3226005Z"
+      },
+      "run_log_chars": 6652,
+      "output_rc": 0,
+      "output_files": [
+        "000-campaign-proof.json:162",
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "gga-agent-qwen-actor-and-background-coach.log:10595",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18648",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:15307",
+        "o1/o1_agent.py:14864",
+        "o1/o1_perception.py:8105",
+        "o1/o1_pickers.py:7231",
+        "scripted_agent.py:245",
+        "serve.log:36986",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:4699",
+        "solvers/asteroid_capitalist.py:18091",
+        "solvers/blarglike.py:16036",
+        "solvers/cavebots.py:19285",
+        "solvers/dispatch.py:2722",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:18312",
+        "submission.parquet:853"
+      ]
+    },
+    {
+      "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+      "title": "Qwen, You Have 10 Minutes | GGA",
+      "author": "Igor Zharov",
+      "totalVotes": 74,
+      "lastRunTime": "2026-12-09T09:33:34.127Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 9,
+      "pull_rc": 0,
+      "files": [
+        "kernel-metadata.json",
+        "qwen-you-have-10-minutes-gga.ipynb"
+      ],
+      "api_metadata": {
+        "ref": "flexonafft/qwen-you-have-10-minutes-gga",
+        "title": "Qwen, You Have 10 Minutes | GGA",
+        "author": "Igor Zharov",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+        "currentVersionNumberNullable": 47,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:58:53.575528Z"
+      },
+      "run_log_chars": 6054,
+      "output_rc": 0,
+      "output_files": [
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18648",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:13493",
+        "o1/o1_agent.py:12318",
+        "o1/o1_perception.py:6989",
+        "o1/o1_pickers.py:6270",
+        "qwen-you-have-10-minutes-gga.log:9821",
+        "scripted_agent.py:226",
+        "serve.log:36988",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:4534",
+        "solvers/asteroid_capitalist.py:16184",
+        "solvers/blarglike.py:14816",
+        "solvers/cavebots.py:17683",
+        "solvers/dispatch.py:2361",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:15648",
+        "submission.parquet:853"
+      ]
+    },
+    {
+      "ref": "zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes",
+      "title": "GGA bfix3 0.429 (v22 path + 5 coach fixes)",
+      "author": "zhi-tao zou",
+      "totalVotes": 0,
+      "lastRunTime": "2026-12-09T10:42:25.387Z",
+      "totalComments": null,
+      "medal": null,
+      "rank": 10,
+      "pull_rc": 0,
+      "files": [
+        "gga-bfix3-0-429-v22-path-5-coach-fixes.ipynb",
+        "kernel-metadata.json"
+      ],
+      "api_metadata": {
+        "ref": "zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes",
+        "title": "GGA bfix3 0.429 (v22 path + 5 coach fixes)",
+        "author": "zhi-tao zou",
+        "language": "python",
+        "kernelType": "notebook",
+        "enableGpu": true,
+        "enableInternet": false,
+        "machineShape": "NvidiaRtxPro6000",
+        "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+        "currentVersionNumberNullable": 2,
+        "datasetDataSources": [
+          "dfranzen/pennyroyal-v253"
+        ],
+        "kernelDataSources": [
+          "ozertuu/gga-sglang-cache-builder"
+        ],
+        "competitionDataSources": [
+          "generalist-gaming-agent"
+        ],
+        "modelDataSources": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "lastRunTime": "2026-12-07T13:59:01.3751026Z"
+      },
+      "run_log_chars": 2680,
+      "output_rc": 0,
+      "output_files": [
+        "__pycache__/agent.cpython-313.pyc:162",
+        "agent.py:27",
+        "gga-bfix3-0-429-v22-path-5-coach-fixes.log:4896",
+        "o1/__pycache__/o1_actions.cpython-313.pyc:19776",
+        "o1/__pycache__/o1_agent.cpython-313.pyc:18648",
+        "o1/__pycache__/o1_perception.cpython-313.pyc:13330",
+        "o1/o1_actions.py:15307",
+        "o1/o1_agent.py:14864",
+        "o1/o1_perception.py:8105",
+        "o1/o1_pickers.py:7231",
+        "scripted_agent.py:245",
+        "solvers/__init__.py:84",
+        "solvers/__pycache__/__init__.cpython-313.pyc:224",
+        "solvers/__pycache__/dispatch.cpython-313.pyc:4699",
+        "solvers/asteroid_capitalist.py:18091",
+        "solvers/blarglike.py:16036",
+        "solvers/cavebots.py:19285",
+        "solvers/dispatch.py:2722",
+        "solvers/generic.py:633",
+        "solvers/off_line.py:18312",
+        "submission.parquet:853"
+      ]
+    }
+  ]
+}
