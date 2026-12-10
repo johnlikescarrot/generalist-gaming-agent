@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import time
 from datetime import datetime, timedelta, timezone
@@ -56,17 +57,14 @@ def candidate_notebook(candidate: dict[str, Any]) -> Path:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"Candidate directory escapes repository: {candidate['dir']}")
-    metadata = read_json(directory / "kernel-metadata.json", {})
-    code_file = metadata.get("code_file")
-    if code_file:
-        name = Path(str(code_file))
-        if name.is_absolute() or "\\" in str(code_file) or len(name.parts) != 1 or name.suffix.lower() != ".ipynb":
-            raise ValueError(f"Unsafe metadata code_file: {code_file!r}")
-        notebook = (directory / name).resolve()
-        if not notebook.is_relative_to(directory):
-            raise ValueError(f"Metadata code_file escapes candidate directory: {code_file!r}")
-        if not notebook.is_file():
-            raise ValueError(f"Metadata code_file does not exist: {notebook}")
+    selected = candidate.get("notebook_file")
+    if selected:
+        relative = Path(str(selected))
+        notebook = (directory / relative).resolve()
+        if relative.is_absolute() or not notebook.is_relative_to(directory):
+            raise ValueError(f"Candidate notebook escapes its directory: {selected}")
+        if notebook.suffix != ".ipynb" or not notebook.is_file():
+            raise ValueError(f"Candidate notebook is missing or not an .ipynb file: {selected}")
         return notebook
     notebooks = sorted(directory.glob("*.ipynb"))
     if len(notebooks) != 1:
@@ -172,6 +170,10 @@ def recent_submission_count(submissions: list[dict[str, Any]], now: datetime | N
     return count
 
 
+def pending_submission_count(submissions: list[dict[str, Any]]) -> int:
+    return sum(status_name(row.get("status", "")) == "PENDING" for row in submissions)
+
+
 def normalize_submission(value: Any) -> dict[str, Any]:
     def get(name: str, default: Any = None) -> Any:
         return getattr(value, name, None) or default
@@ -208,6 +210,15 @@ def update_ledger_scores(ledger: dict[str, Any], submissions: list[dict[str, Any
     return ledger
 
 
+def preferred_username() -> str:
+    """Prefer explicit Actions configuration, then the checked-in public account cache."""
+    configured = os.environ.get("KAGGLE_USERNAME", "").strip()
+    if configured:
+        return configured
+    cached = read_json(ROOT / "intel" / "me.json", {}) or {}
+    return str(cached.get("username", "")).strip()
+
+
 def doctor(api, username: str) -> dict[str, Any]:
     limits = api.competition_get_submission_limits(COMPETITION)
     submissions = fetch_submissions(api)
@@ -225,9 +236,15 @@ def doctor(api, username: str) -> dict[str, Any]:
 def main() -> int:
     args = parse_args()
     token = require_token()
-    api, username = manual_api(token=token, discover_username=args.mode != "doctor")
-    if args.mode == "doctor" and not username:
-        raise RuntimeError("Could not resolve the Kaggle username; set optional KAGGLE_USERNAME secret to skip probing")
+    username_hint = preferred_username()
+    api, username = manual_api(
+        username=username_hint or None,
+        token=token,
+        discover_username=not bool(username_hint),
+    )
+    username = username or username_hint
+    if not username:
+        raise RuntimeError("Could not resolve the Kaggle username; set the KAGGLE_USERNAME Actions secret")
     ledger = read_json(LEDGER, {"updated_at": utc_now(), "submissions": []})
 
     if args.mode == "doctor":
@@ -240,7 +257,16 @@ def main() -> int:
     ledger = update_ledger_scores(ledger, submissions)
     write_json(LEDGER, ledger)
 
-    if args.mode == "poll" or not args.candidate and select_candidate("", ledger) is None:
+    if args.mode == "poll":
+        print("Score ledger refreshed")
+        return 0
+
+    pending = pending_submission_count(submissions)
+    if pending >= 2:
+        print(f"Submission limit reached ({pending} submissions are still pending); no new competition submission made")
+        return 0
+
+    if not args.candidate and select_candidate("", ledger) is None:
         print("No unsubmitted candidate selected; score ledger refreshed")
         return 0
 

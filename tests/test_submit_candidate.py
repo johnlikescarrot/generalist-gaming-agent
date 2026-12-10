@@ -24,6 +24,23 @@ class SubmitCandidateTests(unittest.TestCase):
         self.assertEqual(submit_candidate.status_name("KernelWorkerStatus.COMPLETE"), "COMPLETE")
         self.assertEqual(submit_candidate.status_name("KERNEL_WORKER_STATUS_RUNNING"), "RUNNING")
 
+    def test_preferred_username_uses_secret_then_cached_account(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_json(root / "intel" / "me.json", {"username": "cached-user"})
+            with patch.object(submit_candidate, "ROOT", root), patch.dict("os.environ", {"KAGGLE_USERNAME": "secret-user"}):
+                self.assertEqual(submit_candidate.preferred_username(), "secret-user")
+            with patch.object(submit_candidate, "ROOT", root), patch.dict("os.environ", {"KAGGLE_USERNAME": ""}):
+                self.assertEqual(submit_candidate.preferred_username(), "cached-user")
+
+    def test_pending_submission_count_handles_sdk_enum_strings(self):
+        rows = [
+            {"status": "SubmissionStatus.PENDING"},
+            {"status": "SubmissionStatus.COMPLETE"},
+            {"status": "pending"},
+        ]
+        self.assertEqual(submit_candidate.pending_submission_count(rows), 2)
+
     def test_recent_submission_count_uses_rolling_24h(self):
         now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
         rows = [
@@ -53,20 +70,31 @@ class SubmitCandidateTests(unittest.TestCase):
             self.assertEqual(metadata["model_sources"], ["owner/model/transformers/default/1"])
             self.assertTrue((target / "kernel-metadata.json").exists())
 
-    def test_candidate_notebook_honors_kernel_metadata_code_file(self):
+    def test_candidate_notebook_resolves_explicit_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "submissions" / "v1"
             source.mkdir(parents=True)
-            selected = source / "gga-improved-v1.ipynb"
+            selected = source / "selected.ipynb"
             selected.write_text("{}", encoding="utf-8")
-            (source / "stale-copy.ipynb").write_text("{}", encoding="utf-8")
-            write_json(source / "kernel-metadata.json", {"code_file": selected.name})
+            (source / "other.ipynb").write_text("{}", encoding="utf-8")
             with patch.object(submit_candidate, "ROOT", root):
                 self.assertEqual(
-                    submit_candidate.candidate_notebook({"dir": "submissions/v1"}),
+                    submit_candidate.candidate_notebook(
+                        {"dir": "submissions/v1", "notebook_file": "selected.ipynb"}
+                    ),
                     selected,
                 )
+
+    def test_candidate_notebook_rejects_path_escape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "submissions" / "v1").mkdir(parents=True)
+            with patch.object(submit_candidate, "ROOT", root):
+                with self.assertRaisesRegex(ValueError, "escapes"):
+                    submit_candidate.candidate_notebook(
+                        {"dir": "submissions/v1", "notebook_file": "../outside.ipynb"}
+                    )
 
     def test_select_candidate_skips_submitted_hash(self):
         with tempfile.TemporaryDirectory() as tmp:

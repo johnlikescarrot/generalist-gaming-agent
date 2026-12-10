@@ -13,7 +13,8 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 class WorkflowSecurityTests(unittest.TestCase):
     def test_no_kaggle_token_literal_or_dispatch_input(self):
         token_value = re.compile(r"KGAT_[A-Za-z0-9_-]{20,}")
-        token_inputs = re.compile(r"^      (?:kaggle_api_token|kaggle_token)\s*:", re.MULTILINE)
+        token_inputs = re.compile(r"^\s+kaggle_(?:api_)?token\s*:", re.MULTILINE)
+        token_input_refs = re.compile(r"inputs\.kaggle_(?:api_)?token", re.IGNORECASE)
         encoded_token_env = re.compile(r"^\s*KAGGLE_TOK_B64\s*:\s*[A-Za-z0-9+/=]{20,}", re.MULTILINE)
         inline_secret_fallback = re.compile(r"secrets\.KAGGLE_API_TOKEN\s*\|\|\s*['\"]")
         for path in WORKFLOWS.glob("*.yml"):
@@ -21,6 +22,7 @@ class WorkflowSecurityTests(unittest.TestCase):
             with self.subTest(workflow=path.name):
                 self.assertIsNone(token_value.search(text), "credential-like literal found in workflow")
                 self.assertIsNone(token_inputs.search(text), "Kaggle token must not be a dispatch input")
+                self.assertIsNone(token_input_refs.search(text), "workflow must not resolve Kaggle credentials from inputs")
                 self.assertIsNone(encoded_token_env.search(text), "encoded Kaggle token found in workflow")
                 self.assertIsNone(inline_secret_fallback.search(text), "inline credential fallback found")
 
