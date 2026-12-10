@@ -1,14 +1,14 @@
 ::add-mask::<token len 37>
-[15:33:04] credentials written (username=sonnguyen10)
-[15:33:09] $ kaggle competitions submissions -c generalist-gaming-agent --csv
-[15:33:10] ref,fileName,date,description,status,publicScore,privateScore
+[15:35:25] credentials written (username=sonnguyen10)
+[15:35:30] $ kaggle competitions submissions -c generalist-gaming-agent --csv
+[15:35:31] ref,fileName,date,description,status,publicScore,privateScore
 59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.PENDING,,
 59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
 59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
 59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
 59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
-[15:33:15] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
-[15:33:16] Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcmGkcSIWKj2iiQHhxGLsCQlI1fX-bEMUb72DPQK4FtcFla4s9RdjhmFfGUFV1qf29E
+[15:35:36] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
+[15:35:37] Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcltrLQxrnMN4Ho42vxUqtCzlEttSOKbjEeLAGXKWYSDw9HjNKcqDj60R6YMdCd8S-g
 teamId,teamName,submissionDate,score
 17457080,Daniel Franzen,2026-12-10 04:30:41.933000,0.588
 17451568,Majkel,2026-12-06 08:44:10.776000,0.505
@@ -30,8 +30,8 @@ teamId,teamName,submissionDate,score
 17497368,maniginam,2026-12-09 16:50:08.130000,0.433
 17518057,denuwan vishwajith,2026-12-10 08:29:18.613000,0.433
 17496151,yus-e,2026-12-09 11:36:50.453000,0.433
-[15:33:21] $ kaggle kernels list --mine --page-size 50 --csv
-[15:33:22] ta CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
+[15:35:42] $ kaggle kernels list --mine --page-size 50 --csv
+[15:35:43] ta CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
 sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
 sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
 sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
@@ -77,4 +77,4 @@ sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:
 ,[Private Notebook],,2010-04-01 00:00:00,0
 ,[Private Notebook],,2010-04-01 00:00:00,0
 sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 20:53:15.003000,0
-[15:33:22] {"at": "2026-12-10T15:33:22Z", "pending": 2, "used_today": 2, "best": 0.403, "n_submissions": 5, "scores": [0.403, 0.321, 0.369]}
+[15:35:43] {"at": "2026-12-10T15:35:43Z", "pending": 2, "used_today": 2, "best": 0.403, "n_submissions": 5, "scores": [0.403, 0.321, 0.369]}
