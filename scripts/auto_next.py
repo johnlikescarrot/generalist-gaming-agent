@@ -180,6 +180,40 @@ def submit(ref: str, version: int, message: str) -> dict:
     return {"exit": code, "tail": out[-1500:], "submitted": code == 0}
 
 
+def write_scores(rows: list[dict[str, str]]) -> None:
+    """ops/scores.md -- every submission ordered by public score, best first.
+
+    The ledger is what PR merges are ordered by, so it must be regenerated from
+    the live Kaggle list rather than hand-edited.
+    """
+    def key(row: dict[str, str]) -> tuple[int, float]:
+        value = (row.get("publicScore") or "").strip()
+        try:
+            return (0, -float(value))
+        except ValueError:
+            return (1, 0.0)
+
+    ordered = sorted(rows, key=key)
+    lines = [
+        "# Kaggle submissions (score ordered)",
+        "",
+        f"Generated {now()} by `scripts/auto_next.py`.",
+        "",
+        "| public score | ref | submitted (UTC) | status | message |",
+        "|---|---|---|---|---|",
+    ]
+    for row in ordered:
+        score = (row.get("publicScore") or "").strip() or "pending"
+        ref = (row.get("ref") or "").strip() or "-"
+        date = (row.get("date") or "").strip()[:19] or "-"
+        status = (row.get("status") or "").replace("SubmissionStatus.", "")
+        message = (row.get("description") or "").replace("|", "/")[:110]
+        lines.append(f"| **{score}** | `{ref}` | {date} | {status} | {message} |")
+    lines.append("")
+    OPS.mkdir(parents=True, exist_ok=True)
+    (OPS / "scores.md").write_text("\n".join(lines), encoding="utf-8")
+
+
 def write_pr(title: str, body: str) -> None:
     OPS.mkdir(parents=True, exist_ok=True)
     (OPS / "pr_title.txt").write_text(title.strip() + "\n", encoding="utf-8")
@@ -199,6 +233,7 @@ def main() -> int:
     best = max((float(value) for value in scored if re.fullmatch(r"0\.\d+", value)), default=0.0)
     state = {"at": now(), "pending": pending, "used_today": used, "best_public": best, "submissions": rows}
     log(json.dumps({k: state[k] for k in ("pending", "used_today", "best_public")}))
+    write_scores(rows)
 
     if pending >= MAX_PENDING:
         write_pr(
