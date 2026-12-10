@@ -1,9 +1,10 @@
-run=48563703427 sha=c658218 at=2026-12-10T14:06:00Z
-job: {"op": "push_submit", "dir": "submissions/synth-v1", "submit": true, "wait_min": 300, "message": "synth-v1: 0.429 base + CtlState colour/lead/steer/dodge + strict score parser"}
+run=48573423077 sha=f0f40c1 at=2026-12-10T14:54:14Z
+job: {"op": "push_submit", "dir": "submissions/synth-v1", "submit": true, "wait_min": 300, "message": "synth-v1: 0.429 base + CtlState colour/lead/steer/dodge + strict score parser", "stamp": "145346", "title": "synth v1"}
 === verify + push + wait + submit: submissions/synth-v1 ===
 + /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3 scripts/verify_synth.py /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb --base-agent /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/top10/08_ozertuu_gga-sglang-cache-builder/gga-sglang-cache-builder.ipynb
 parsed 22 code cells, 36 cells total, 0 failures
 base-integrity OK: all 2214 base agent lines present in order
+attribute closure OK: 36 self.<attr> references all defined
 
 + /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3 scripts/test_synth_features.py /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb
   ok   s.t                     0.4
@@ -31,166 +32,165 @@ base-integrity OK: all 2214 base agent lines present in order
 22/22 merged-feature checks passed
 
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
 Kernel push error: Maximum batch GPU session count of 2 reached.
 
 no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 + kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1
-Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.
-409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push
+Kernel push error: Maximum batch GPU session count of 2 reached.
 
+no GPU session free; waiting 240 s
 PUSH NOT ACCEPTED
 PUSH_SUBMIT_EXIT=1
 === submissions after ===

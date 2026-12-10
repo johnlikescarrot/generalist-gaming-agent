@@ -1,250 +1,250 @@
 {
   "ref": "sonnguyen10/synth-v1",
   "dir": "submissions/synth-v1",
-  "started": "2026-12-10T14:06:00.382095+00:00",
+  "started": "2026-12-10T14:54:14.704080+00:00",
   "notebook": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb",
   "events": [
     {
-      "t": "2026-12-10T14:06:02.192760+00:00",
+      "t": "2026-12-10T14:54:16.513371+00:00",
       "push_attempt": 1,
       "rc": 0,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\nKernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:10:02.759351+00:00",
+      "t": "2026-12-10T14:58:17.783185+00:00",
       "push_attempt": 2,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:11:03.379211+00:00",
+      "t": "2026-12-10T15:02:19.133028+00:00",
       "push_attempt": 3,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:12:03.902491+00:00",
+      "t": "2026-12-10T15:06:20.942208+00:00",
       "push_attempt": 4,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:13:04.505493+00:00",
+      "t": "2026-12-10T15:10:22.374580+00:00",
       "push_attempt": 5,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:14:05.101626+00:00",
+      "t": "2026-12-10T15:14:23.760121+00:00",
       "push_attempt": 6,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:15:05.646878+00:00",
+      "t": "2026-12-10T15:18:25.205936+00:00",
       "push_attempt": 7,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:16:06.080097+00:00",
+      "t": "2026-12-10T15:22:26.427210+00:00",
       "push_attempt": 8,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:17:06.590901+00:00",
+      "t": "2026-12-10T15:26:27.593488+00:00",
       "push_attempt": 9,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:18:07.179117+00:00",
+      "t": "2026-12-10T15:30:28.897048+00:00",
       "push_attempt": 10,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:19:07.562315+00:00",
+      "t": "2026-12-10T15:34:30.275569+00:00",
       "push_attempt": 11,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:20:08.073485+00:00",
+      "t": "2026-12-10T15:38:31.405262+00:00",
       "push_attempt": 12,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:21:08.684558+00:00",
+      "t": "2026-12-10T15:42:32.935038+00:00",
       "push_attempt": 13,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:22:09.297940+00:00",
+      "t": "2026-12-10T15:46:34.430146+00:00",
       "push_attempt": 14,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:23:09.835005+00:00",
+      "t": "2026-12-10T15:50:35.845457+00:00",
       "push_attempt": 15,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:24:10.397355+00:00",
+      "t": "2026-12-10T15:54:36.946228+00:00",
       "push_attempt": 16,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:25:10.874499+00:00",
+      "t": "2026-12-10T15:58:38.280874+00:00",
       "push_attempt": 17,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:26:11.321801+00:00",
+      "t": "2026-12-10T16:02:39.717087+00:00",
       "push_attempt": 18,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:27:11.951232+00:00",
+      "t": "2026-12-10T16:06:41.227296+00:00",
       "push_attempt": 19,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:28:12.496982+00:00",
+      "t": "2026-12-10T16:10:42.600336+00:00",
       "push_attempt": 20,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:29:12.938600+00:00",
+      "t": "2026-12-10T16:14:43.829574+00:00",
       "push_attempt": 21,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:30:13.587581+00:00",
+      "t": "2026-12-10T16:18:45.265343+00:00",
       "push_attempt": 22,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:31:14.024966+00:00",
+      "t": "2026-12-10T16:22:46.409335+00:00",
       "push_attempt": 23,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:32:14.484520+00:00",
+      "t": "2026-12-10T16:26:47.614249+00:00",
       "push_attempt": 24,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:33:15.024788+00:00",
+      "t": "2026-12-10T16:30:49.122279+00:00",
       "push_attempt": 25,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:34:15.581748+00:00",
+      "t": "2026-12-10T16:34:50.474344+00:00",
       "push_attempt": 26,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:35:16.137916+00:00",
+      "t": "2026-12-10T16:38:51.659444+00:00",
       "push_attempt": 27,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:36:16.733392+00:00",
+      "t": "2026-12-10T16:42:53.003516+00:00",
       "push_attempt": 28,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:37:17.239055+00:00",
+      "t": "2026-12-10T16:46:54.369374+00:00",
       "push_attempt": 29,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:38:17.824743+00:00",
+      "t": "2026-12-10T16:50:55.735738+00:00",
       "push_attempt": 30,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:39:18.389605+00:00",
+      "t": "2026-12-10T16:54:57.028394+00:00",
       "push_attempt": 31,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:40:18.951892+00:00",
+      "t": "2026-12-10T16:58:58.229123+00:00",
       "push_attempt": 32,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:41:19.513007+00:00",
+      "t": "2026-12-10T17:02:59.418651+00:00",
       "push_attempt": 33,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:42:20.059610+00:00",
+      "t": "2026-12-10T17:07:00.786712+00:00",
       "push_attempt": 34,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:43:20.703121+00:00",
+      "t": "2026-12-10T17:11:02.025184+00:00",
       "push_attempt": 35,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:44:21.144630+00:00",
+      "t": "2026-12-10T17:15:03.542981+00:00",
       "push_attempt": 36,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:45:21.725214+00:00",
+      "t": "2026-12-10T17:19:04.673204+00:00",
       "push_attempt": 37,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:46:22.338490+00:00",
+      "t": "2026-12-10T17:23:05.791099+00:00",
       "push_attempt": 38,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:47:22.919351+00:00",
+      "t": "2026-12-10T17:27:07.133038+00:00",
       "push_attempt": 39,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     },
     {
-      "t": "2026-12-10T14:48:23.459834+00:00",
+      "t": "2026-12-10T17:31:08.493924+00:00",
       "push_attempt": 40,
-      "rc": 1,
-      "tail": "Your kernel title does not resolve to the specified id. This may result in surprising behavior. We suggest making your title something that resolves to the specified id. See https://en.wikipedia.org/wiki/Clean_URL#Slug for more information on how slugs are determined.\n409 Client Error: Conflict for url: https://www.kaggle.com/api/v1/kernels/push\n"
+      "rc": 0,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
     }
   ],
-  "verify": "parsed 22 code cells, 36 cells total, 0 failures\nbase-integrity OK: all 2214 base agent lines present in order\n",
+  "verify": "parsed 22 code cells, 36 cells total, 0 failures\nbase-integrity OK: all 2214 base agent lines present in order\nattribute closure OK: 36 self.<attr> references all defined\n",
   "features": "  ok   s.t                     0.4\n  ok   s.find                  [(158,433 66x88)]\n  ok   s.color('red')          [(825,433 66x88)]\n  ok   s.color('white')        [(158,433 66x88)]\n  ok   s.moving                [(166,433 83x88)]\n  ok   s.me                    None\n  ok   s.nearest               (825,433 66x88)\n  ok   s.dist                  14.142135623730951\n  ok   s.lead                  (200.0, 80.0)\n  ok   s.vel                   (0.0, 0.0)\n  ok   s.vel_of(tracker)       (0.0, 0.0)\n  ok   s.vel(moving blob)      (0.0, 0.0)\n  ok   s.steer                 'd'\n  ok   s.steer arrows          'ArrowRight'\n  ok   s.dodge                 'a+w'\n  ok   s.rot_steer             'ArrowUp+ArrowLeft'\n  ok   s.box                   (50, 51, 52, 0.0)\n  ok   s.row_x                 None\n  ok   s.grid                  [[(60, 60, 60), (60, 60, 60), (60, 60, 60), (60, 60, 60)], [(24, 28, 34), (24, 28, 34), (2\n  ok   s.bfs                   [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (2, 3)]\n  ok   _parse_score_num        True\n  ok   _parse_score_num noise  True\n22/22 merged-feature checks passed\n"
 }
