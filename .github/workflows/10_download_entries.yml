@@ -19,7 +19,7 @@ jobs:
         run: python3 -m pip install --quiet kaggle nbformat 2>&1 | tail -2
       - name: download
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           TOP_N: '10'
         run: |
           mkdir -p ci_logs
