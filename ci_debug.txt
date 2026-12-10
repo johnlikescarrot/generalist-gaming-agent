@@ -1,13 +1,12 @@
 ===== debug =====
-Thu Dec 10 13:52:59 UTC 2026
+Thu Dec 10 13:59:07 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-f90fb11 ops: fix kaggle cli install (six is an undeclared dep of kaggle 2.2.5)
+998a161 ops: collect top-10 entries + leaderboard snapshot (2026-12-10 refresh)
 arena/5d2b8ad1-generalist-gaming-agent
 --- changed:
  M ci_debug.txt
- M ci_state/submissions.json
  M ci_state/task_history.jsonl
-?? ci_logs/ops_status.txt
-?? ci_state/competitions.json
-?? ci_state/competitions_submissions.csv
-?? ci_state/whoami.json
+?? ci_logs/ops_collect.txt
+?? ci_state/collect_list.json
+?? ci_state/leaderboard.json
+?? top_20261210/
