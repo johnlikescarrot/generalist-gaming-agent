@@ -56,19 +56,28 @@ class QuotaParsingTests(unittest.TestCase):
 
 
 class StateFileTests(unittest.TestCase):
-    def test_status_probe_does_not_overwrite_the_long_job_record(self):
+    def test_records_are_namespaced_by_slug_and_mode(self):
+        """Several candidates share the workflow, so no record may collide."""
         import os
-        old = os.environ.get("MODE")
+        saved = {k: os.environ.get(k) for k in ("MODE", "SLUG")}
         try:
+            os.environ["SLUG"] = "gga-agent-v5-guards"
             os.environ["MODE"] = "status"
-            self.assertEqual(v5_submit.state_path().name, "v5_status.json")
+            status = v5_submit.state_path().name
             os.environ["MODE"] = "full"
-            self.assertEqual(v5_submit.state_path().name, "v5_state.json")
+            full = v5_submit.state_path().name
+            os.environ["SLUG"] = "gga-agent-v5-synthesis"
+            other = v5_submit.state_path().name
+            self.assertEqual(status, "gga-agent-v5-guards_status.json")
+            self.assertEqual(full, "gga-agent-v5-guards_state.json")
+            self.assertEqual(other, "gga-agent-v5-synthesis_state.json")
+            self.assertNotEqual(status, full)
         finally:
-            if old is None:
-                os.environ.pop("MODE", None)
-            else:
-                os.environ["MODE"] = old
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 class ScriptShapeTests(unittest.TestCase):

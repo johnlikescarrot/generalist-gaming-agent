@@ -50,9 +50,16 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def slug_tag() -> str:
+    """Every record is namespaced by kernel slug: several candidates share this workflow."""
+    slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    return re.sub(r"[^A-Za-z0-9_.-]+", "-", slug)
+
+
 def state_path() -> Path:
     """A status probe runs alongside the long job, so it writes its own record."""
-    name = "v5_state.json" if (os.environ.get("MODE") or "full") != "status" else "v5_status.json"
+    name = f"{slug_tag()}_state.json" if (os.environ.get("MODE") or "full") != "status" \
+        else f"{slug_tag()}_status.json"
     return OPS / name
 
 
@@ -247,7 +254,7 @@ def transient_signature(text: str) -> str:
 def dump_log(ref: str) -> None:
     OPS.mkdir(parents=True, exist_ok=True)
     code, out = run(["kaggle", "kernels", "logs", ref], timeout=600)
-    (OPS / "v5_run_log.txt").write_text(out or "", encoding="utf-8")
+    (OPS / f"{slug_tag()}_run_log.txt").write_text(out or "", encoding="utf-8")
     low = (out or "").lower()
     marks = ("flash-next ready", "serving at", "agent error", "traceback", "error", "cuda unavailable")
     keep = [l for l in (out or "").splitlines() if any(m in l.lower() for m in marks)]
@@ -268,7 +275,7 @@ def quota() -> dict:
                      "desc": row.get("description", ""), "status": row.get("status", ""),
                      "public": row.get("publicScore", "")})
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "v5_submissions.csv").write_text(out or "", encoding="utf-8")
+    (OPS / f"{slug_tag()}_submissions.csv").write_text(out or "", encoding="utf-8")
     today = time.strftime("%Y-%m-%d", time.gmtime())
     used = sum(1 for r in rows if r["date"].startswith(today))
     return {"rows": rows, "today": used, "pending": sum(1 for r in rows if "PENDING" in r["status"])}
@@ -312,7 +319,12 @@ def submit(ref: str, version: int | None) -> bool:
     return ok
 
 
-LEDGER = ROOT / "submissions" / "v5-guards" / "SCORES.md"
+def ledger_path() -> Path:
+    folder = ROOT / "submissions" / (os.environ.get("LEDGER_DIR") or "v5-guards")
+    return folder / "SCORES.md"
+
+
+LEDGER = ledger_path()
 BEGIN = "<!-- v5:scores:begin -->"
 END = "<!-- v5:scores:end -->"
 
@@ -327,16 +339,17 @@ def write_scores(rows: list[dict], best: float | None) -> None:
                      f"| {r['public'] or '—'} | {r['desc'][:90]} |")
     lines += ["", f"Best public score of this account: **{best if best is not None else 'none yet'}**.",
               "Target: above the leader's 0.588.", "", END]
+    ledger = ledger_path()
     text = "\n".join(lines)
-    if LEDGER.is_file():
-        old = LEDGER.read_text(encoding="utf-8")
+    if ledger.is_file():
+        old = ledger.read_text(encoding="utf-8")
         if BEGIN in old and END in old:
             head = old.split(BEGIN)[0]
             tail = old.split(END, 1)[1]
             text = head + text + tail
-    LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    LEDGER.write_text(text + "\n", encoding="utf-8")
-    log(f"wrote {LEDGER}")
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    ledger.write_text(text + "\n", encoding="utf-8")
+    log(f"wrote {ledger}")
 
 
 def main() -> int:
@@ -413,7 +426,8 @@ if __name__ == "__main__":
     except Exception:  # noqa: BLE001
         pass
     OPS.mkdir(parents=True, exist_ok=True)
-    log_name = "last_run.log" if (os.environ.get("MODE") or "full") != "status" else "last_status.log"
+    log_name = f"last_{slug_tag()}.log" if (os.environ.get("MODE") or "full") != "status" \
+        else f"last_{slug_tag()}_status.log"
     (OPS / log_name).write_text("\n".join(tail) + "\n", encoding="utf-8")
     log(f"exit {rc}")
     sys.exit(rc)
