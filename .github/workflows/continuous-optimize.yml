@@ -8,11 +8,6 @@ name: Continuous optimize and submit
 on:
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
-        required: false
-        default: ""
-        type: string
       version:
         description: "Version to build (submissions/<version>/) e.g. v2"
         required: true
@@ -43,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -61,7 +56,7 @@ jobs:
       - name: Push kernel + submit
         if: inputs.auto_submit == true
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret or pass dispatch input)"; exit 1; fi
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret )"; exit 1; fi
           META=""
           if ls top10/01_*/*metadata*.json >/dev/null 2>&1; then META="--metadata-from $(ls top10/01_*/*metadata*.json | head -n 1)"; fi
           eval "python scripts/push_and_submit.py --dir 'submissions/${{ inputs.version }}' --title 'GGA Improved Agent ${{ inputs.version }}' --slug 'gga-improved-${{ inputs.version }}' --message '${{ inputs.submit_message }}' --wait-min 45 --submit $META"
