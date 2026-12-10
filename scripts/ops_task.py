@@ -319,10 +319,10 @@ def task_output(ref: str, version: int | None) -> int:
         except OSError:
             continue
         log(f"--- {name} ({len(text)} bytes) head ---")
-        log(text[:2500])
-        if len(text) > 6000:
+        log(text[:6000])
+        if len(text) > 11000:
             log(f"--- {name} tail ---")
-            log(text[-3500:])
+            log(text[-5000:])
     return 0 if code == 0 else 10
 
 
