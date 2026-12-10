@@ -35,7 +35,10 @@ permissions:
   contents: write
 
 concurrency:
-  group: kaggle-api-global
+  # A private group: other sessions' workflows use `kaggle-api-global` with
+  # cancel-in-progress, which would kill this run mid-push. Kaggle's own rate
+  # limiting is handled by the pacing/backoff inside ops_task.py.
+  group: gga-ops-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
