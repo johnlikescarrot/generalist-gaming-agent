@@ -50,9 +50,15 @@ def now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def state_path() -> Path:
+    """A status probe runs alongside the long job, so it writes its own record."""
+    name = "v5_state.json" if (os.environ.get("MODE") or "full") != "status" else "v5_status.json"
+    return OPS / name
+
+
 def save() -> None:
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "v5_state.json").write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
+    state_path().write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
 
 
 def step(name: str, **fields) -> None:
@@ -261,8 +267,9 @@ def main() -> int:
 
     if mode == "status":
         q = quota()
-        step("status", state=status_state(ref), quota={"today": q["today"], "pending": q["pending"]},
-             recent=q["rows"][:5])
+        step("status", kernel_state=status_state(ref),
+             quota={"today": q["today"], "pending": q["pending"]}, recent=q["rows"][:5],
+             best=max((float(r["public"]) for r in q["rows"] if r["public"].strip()), default=None))
         return 0
 
     version = None
@@ -301,10 +308,11 @@ if __name__ == "__main__":
     save()
     tail = []
     try:
-        tail = (OPS / "v5_state.json").read_text(encoding="utf-8").splitlines()[-40:]
+        tail = state_path().read_text(encoding="utf-8").splitlines()[-40:]
     except Exception:  # noqa: BLE001
         pass
     OPS.mkdir(parents=True, exist_ok=True)
-    (OPS / "last_run.log").write_text("\n".join(tail) + "\n", encoding="utf-8")
+    log_name = "last_run.log" if (os.environ.get("MODE") or "full") != "status" else "last_status.log"
+    (OPS / log_name).write_text("\n".join(tail) + "\n", encoding="utf-8")
     log(f"exit {rc}")
     sys.exit(rc)
