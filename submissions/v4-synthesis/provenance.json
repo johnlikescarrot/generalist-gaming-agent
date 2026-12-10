@@ -1,0 +1,20 @@
+{
+  "candidate": "v4-synthesis",
+  "baseline_ref": "ozertuu/gga-agent-0-429",
+  "baseline_public_score": 0.429,
+  "baseline_sha256": "db9f3f0561d5f506b87dc6c257cc3241f180c9913b980fa34e1f8606a985671d",
+  "notebook_sha256": "53a03c4d072dde641eedb79ded841bdc11aebee92d89fe678111a9c8242b6f08",
+  "source_corpus": "top10/",
+  "transplants": [
+    "v3-unstick throttle (this repo)",
+    "dosjannazirbayev #4 V34_SCORE_STAGNATION (peak memory + 45s warning)",
+    "dosjannazirbayev #4 V34_DRAG_FIX scroll(dy=0) guard helper",
+    "dosjannazirbayev #4 V34_FAST_START PROBE_OPEN_S=15.0",
+    "dosjannazirbayev #4 V34_CYCLE_LOOP period-2 warning",
+    "roadmap endgame-urgency (remaining_s <= 60, raw_best is max)"
+  ],
+  "policy_changed": true,
+  "official_score": null,
+  "score_status": "not submitted",
+  "target": ">0.588"
+}
