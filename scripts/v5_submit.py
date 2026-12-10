@@ -118,6 +118,25 @@ def discover_username() -> str | None:
             first = line.split(",")[0].strip()
             if "/" in first:
                 return first.split("/")[0]
+    # Never build "None/<slug>" kernel refs: Kaggle rejects an empty owner with an
+    # opaque error.  Fall back to the account name recorded in committed state.
+    for rel in (".gga/username.txt", "research/account.txt", "ops/identity.json"):
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix == ".json":
+            try:
+                value = str(json.loads(text).get("username") or "")
+            except Exception:  # noqa: BLE001
+                value = ""
+        else:
+            m = re.search(r"(?:username|user)\s*[:=]\s*([A-Za-z0-9_.-]+)", text)
+            value = m.group(1) if m else text.strip().splitlines()[0].strip() if text.strip() else ""
+        value = value.strip()
+        if re.fullmatch(r"[A-Za-z0-9_.-]+", value or ""):
+            log(f"username resolved from committed state ({rel}): {value}")
+            return value
     return None
 
 
@@ -261,6 +280,9 @@ def main() -> int:
     credentials()
     user = discover_username()
     slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    if not user:
+        step("whoami", ok=False, why="no Kaggle username (set KAGGLE_USERNAME or commit .gga/username.txt)")
+        return 2
     ref = f"{user}/{slug}"
     STATE["kernel_ref"] = ref
     step("whoami", user=user, ref=ref)
