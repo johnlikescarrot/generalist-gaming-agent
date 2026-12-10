@@ -4,6 +4,7 @@ These are the two failure modes that cost real quota in the live run: a score ro
 read from the wrong column, and a submission posted for a version that never ran.
 """
 import pathlib
+import tempfile
 import unittest
 
 import v5_submit
@@ -18,7 +19,13 @@ CSV = (
 
 class QuotaParsingTests(unittest.TestCase):
     def setUp(self):
-        self.messages = []
+        self._tmp = tempfile.TemporaryDirectory()
+        self._old_ops = v5_submit.OPS
+        v5_submit.OPS = pathlib.Path(self._tmp.name)
+
+    def tearDown(self):
+        v5_submit.OPS = self._old_ops
+        self._tmp.cleanup()
 
     def _fake_run(self, args, timeout=600, pace=True):
         self.assertEqual(args[:3], ["kaggle", "competitions", "submissions"])

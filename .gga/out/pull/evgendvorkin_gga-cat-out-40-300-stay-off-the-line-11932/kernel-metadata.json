@@ -1,0 +1,28 @@
+{
+  "id": "evgendvorkin/gga-cat-out-40-300-stay-off-the-line-11932",
+  "id_no": 146971041,
+  "title": "GGA | Cat Out: 40\u2192300 | Stay Off the Line: 11932",
+  "code_file": "gga-cat-out-40-300-stay-off-the-line-11932.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaRtxPro6000"
+}

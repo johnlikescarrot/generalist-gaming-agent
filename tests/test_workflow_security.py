@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import base64
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,6 +28,39 @@ class WorkflowSecurityTests(unittest.TestCase):
                 self.assertIsNone(token_input_refs.search(text), "workflow must not resolve Kaggle credentials from inputs")
                 self.assertIsNone(encoded_token_env.search(text), "encoded Kaggle token found in workflow")
                 self.assertIsNone(inline_secret_fallback.search(text), "inline credential fallback found")
+
+    def test_no_base64_encoded_kaggle_token_in_workflows(self):
+        encoded_candidate = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/])")
+        for path in WORKFLOWS.glob("*.yml"):
+            text = path.read_text(encoding="utf-8")
+            for value in encoded_candidate.findall(text):
+                padded = value + "=" * ((-len(value)) % 4)
+                try:
+                    decoded = base64.b64decode(padded, validate=True)
+                except (ValueError, base64.binascii.Error):
+                    continue
+                with self.subTest(workflow=path.name):
+                    self.assertNotIn(b"KGAT_", decoded, "base64-encoded Kaggle token found in workflow")
+
+    def test_kaggle_env_refuses_missing_or_malformed_secret(self):
+        helper = ROOT / "scripts" / "kaggle_env.sh"
+        for token in (None, "not-a-kaggle-token"):
+            with self.subTest(token_present=token is not None), tempfile.TemporaryDirectory() as home:
+                env = os.environ.copy()
+                env["HOME"] = home
+                env.pop("KAGGLE_API_TOKEN", None)
+                if token is not None:
+                    env["KAGGLE_API_TOKEN"] = token
+                result = subprocess.run(
+                    ["bash", "-c", f"source {helper}"],
+                    cwd=ROOT,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse((Path(home) / ".kaggle" / "access_token").exists())
 
     def test_auth_and_workflow_edits_do_not_auto_run_legacy_kaggle_jobs(self):
         for name in ("analyze_entries.yml", "fetch_entries.yml"):

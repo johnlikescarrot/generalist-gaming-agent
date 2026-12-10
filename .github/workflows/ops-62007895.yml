@@ -1,0 +1,133 @@
+name: Ops 62007895
+
+# Command channel: runs .gga/task.sh on a GitHub runner (the only place with Kaggle
+# network access + the KAGGLE_API_TOKEN secret) and commits the results back to the
+# branch so the workspace can read them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'free-form note for the run'
+        required: false
+        default: 'manual'
+  push:
+    branches: ['arena/62007895-generalist-gaming-agent']
+    paths:
+      - '.gga/task.sh'
+      - '.gga/task.json'
+      - '.github/workflows/ops-62007895.yml'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: gga-ops-62007895
+  cancel-in-progress: false
+
+env:
+  BRANCH: arena/62007895-generalist-gaming-agent
+
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Kaggle CLI
+        run: |
+          python -m pip install -q -U 'kaggle==2.2.5' six urllib3 requests
+          kaggle --version
+          kaggle competitions --help 2>&1 | head -5
+
+      - name: Kaggle credentials
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: sonnguyen10
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set -x
+          if [ -n "$KAGGLE_KEY" ]; then echo "secret_present=1"; else echo "secret_present=0"; fi
+          mkdir -p ~/.kaggle
+          python3 - <<'PY'
+          import json, os
+          key = os.environ.get('KAGGLE_KEY') or ''
+          json.dump({'username': os.environ.get('KAGGLE_USERNAME', 'sonnguyen10'), 'key': key},
+                    open(os.path.expanduser('~/.kaggle/kaggle.json'), 'w'))
+          print('kaggle.json written, key_len=%d' % len(key))
+          PY
+          mkdir -p ~/.config/kaggle
+          cp ~/.kaggle/kaggle.json ~/.config/kaggle/kaggle.json
+          chmod 600 ~/.kaggle/kaggle.json ~/.config/kaggle/kaggle.json
+          mkdir -p .gga/logs
+          kaggle competitions list --csv 2>&1 | head -3 | tee .gga/logs/auth.txt || true
+
+      - name: Run task
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: sonnguyen10
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .gga/logs
+          echo "run=$GITHUB_RUN_ID sha=$(git rev-parse --short HEAD) at=$(date -u +%FT%TZ)" | tee .gga/logs/run.txt
+          if [ -f .gga/task.sh ]; then
+            bash .gga/task.sh 2>&1 | tee .gga/logs/task.log || echo "TASK_EXIT=$?" | tee -a .gga/logs/task.log
+          else
+            echo "no .gga/task.sh" | tee .gga/logs/task.log
+          fi
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          {
+            echo "ci: ops run $GITHUB_RUN_ID"
+            echo
+            echo "=== workdir ==="
+            pwd
+            echo "=== .gga tree ==="
+            find .gga -maxdepth 2 -newermt '-2 hours' -type f | head -40
+            echo "=== task.log (tail 400 lines) ==="
+            tail -400 .gga/logs/task.log 2>/dev/null || echo "NO TASK LOG"
+          } > /tmp/msg.txt
+          git add -A -- .gga scores notebooks docs || true
+          git status --short | head -30
+          git commit --allow-empty -F /tmp/msg.txt || echo "commit failed"
+          PUSHED=0
+          for i in 1 2 3; do
+            git fetch origin "$BRANCH" || true
+            git push origin "HEAD:refs/heads/$BRANCH" && { PUSHED=1; break; }
+            sleep 5
+          done
+          echo "PUSHED=$PUSHED"
+          if [ "$PUSHED" != "1" ]; then
+            {
+              echo "CI-RESULT run=$GITHUB_RUN_ID push=failed"
+              echo '```'
+              head -c 55000 /tmp/msg.txt
+              echo '```'
+            } > /tmp/body.md
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/134/comments" -F body=@/tmp/body.md && echo COMMENTED || { echo NO_CHANNEL; exit 1; }
+          fi
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ops-62007895-${{ github.run_id }}
+          path: |
+            .gga/logs/
+            .gga/out/
+          if-no-files-found: ignore
+          retention-days: 14
