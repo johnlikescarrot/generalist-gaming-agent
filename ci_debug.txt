@@ -1,12 +1,9 @@
 ===== debug =====
-Thu Dec 10 13:59:07 UTC 2026
+Thu Dec 10 14:11:50 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-998a161 ops: collect top-10 entries + leaderboard snapshot (2026-12-10 refresh)
+677b7e1 v5: build 0.429+6-fixes base + V43 live bailout, endgame urgency, stagnation cadence, restart probes, actor score trend
 arena/5d2b8ad1-generalist-gaming-agent
 --- changed:
  M ci_debug.txt
  M ci_state/task_history.jsonl
-?? ci_logs/ops_collect.txt
-?? ci_state/collect_list.json
-?? ci_state/leaderboard.json
-?? top_20261210/
+?? ci_logs/ops_ship.txt
