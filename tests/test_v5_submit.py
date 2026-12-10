@@ -149,3 +149,16 @@ class ReadyVersionTests(unittest.TestCase):
                     os.environ.pop(k, None)
                 else:
                     os.environ[k] = v
+
+
+class AuditModeTests(unittest.TestCase):
+    def test_audit_mode_never_pushes_or_submits(self):
+        src = pathlib.Path(v5_submit.__file__).read_text(encoding="utf-8")
+        self.assertIn('if mode == "audit":', src)
+        self.assertLess(src.index('if mode == "audit":'), src.index('    if mode == "log":'))
+        self.assertLess(src.index('if mode == "audit":'), src.index('    ok = submit(ref, version)'))
+
+    def test_audit_refs_env_is_wired(self):
+        wf = pathlib.Path(".github/workflows/v5-submit.yml").read_text(encoding="utf-8")
+        self.assertIn("AUDIT_REFS: ${{ inputs.audit_refs }}", wf)
+        self.assertIn("audit", wf)

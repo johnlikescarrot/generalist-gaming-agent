@@ -390,6 +390,14 @@ def main() -> int:
     STATE["kernel_ref"] = ref
     step("whoami", user=user, ref=ref)
 
+    if mode == "audit":
+        refs = [r.strip() for r in (os.environ.get("AUDIT_REFS") or "").split(",") if r.strip()]
+        rows = []
+        for r in refs:
+            rows.append({"ref": r, "state": status_state(r)})
+        step("audit", rows=rows, counts={})
+        return 0
+
     if mode == "log":
         text = dump_log(ref)
         sig = transient_signature(text)

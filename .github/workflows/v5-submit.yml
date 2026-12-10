@@ -21,6 +21,10 @@ on:
         description: "Kernel slug (owner is derived from the token)"
         type: string
         default: "gga-agent-v5-guards"
+      audit_refs:
+        description: "mode=audit: comma separated kernel refs to report the last state of"
+        required: false
+        default: "sonnguyen10/gga-agent-v5-guards,sonnguyen10/gga-agent-v6-union,sonnguyen10/gga-agent-v7-lopure,sonnguyen10/gga-agent-v9-union,sonnguyen10/gga-v5-union-fixes,sonnguyen10/gga-v6-startladder"
       message:
         description: "Submission description"
         type: string
@@ -28,7 +32,7 @@ on:
       mode:
         description: "full = push, wait, submit | submit = submit the newest completed version | status = report only | log = pull the last run's log (no quota, no GPU)"
         type: choice
-        options: [full, submit, status, log]
+        options: [full, submit, status, log, audit]
         default: full
       wait_min:
         description: "Minutes to wait for the kernel run to finish"
@@ -58,6 +62,7 @@ jobs:
       SLUG: ${{ inputs.slug || 'gga-agent-v5-guards' }}
       MESSAGE: ${{ inputs.message || 'v5 guards' }}
       MODE: ${{ inputs.mode || 'status' }}
+      AUDIT_REFS: ${{ inputs.audit_refs }}
       WAIT_MIN: ${{ inputs.wait_min || '120' }}
     steps:
       - uses: actions/checkout@v4
