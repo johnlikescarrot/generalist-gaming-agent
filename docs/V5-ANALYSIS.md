@@ -2,7 +2,7 @@
 
 This note records what the GitHub-Actions command channel (`ops.yml` + `ci/ops.py`) collected and
 built on 2026-12-10, and why each notebook variant exists. Everything here is reproducible from the
-repository: `ci/ops.py collect` writes `top_20261210/`, `scripts/build_v5.py` writes `notebook/gga_v5`
+repository: `ci/ops.py collect` writes `top_20261210/`, `scripts/build_variants_1210.py` writes `notebook/gga_v5`
 through `gga_v8`.
 
 ## 1. Collection (all ten score-descending code entries)
@@ -50,7 +50,7 @@ logs is 437-792 s, i.e. inside the 15-minute serve budget with 3-9 minutes to sp
 | stall second frame | after 3 frozen replies the actor also sees a 384 px frame from 1.5-5 s ago |
 | score stagnation | the coach's `SCORE:` line is parsed; a flat score for 3 readings / 60 s adds an explicit "your plan is not working" warning |
 
-## 3. The v5-v8 ladder (built by `scripts/build_v5.py`)
+## 3. The v5-v8 ladder (built by `scripts/build_variants_1210.py`)
 
 All four are `#10` plus the same three additive patches, then differ in one axis each so a score
 difference can be attributed:

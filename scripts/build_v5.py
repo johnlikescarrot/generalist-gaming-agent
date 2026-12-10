@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Build the GGA submission notebook from the newest public best (2026-12-10 collect).
+"""Build submissions/v5-guards/ from the verified 0.429 baseline.
 
-Base: `top_20261210/10_zhitaozou__gga-bfix3-0-429-v22-path-5-coach-fixes` — the
-score-descending #1 notebook (`ozertuu/gga-agent-0-429`, public 0.429) plus six
-additive fixes (field rescue, REFLECT lessons, controller auto-resume after a hit
-flash, quieter controller stop, stall second frame, score-stagnation warning).
+Every change is an exact-match textual patch, so a base update can never slip a
+silent no-op through: a patch that does not match exactly `expect` times raises.
 
-Patches added here (each exact-match, each asserted):
-  V43   turns-mode live bailout: 4 consecutive live frames hand control back to
-        the fast actor (flexonatt, author-measured 0.343 -> 0.392)
-  M1    end-of-game urgency in both prompts (uses obs.info['remaining_s'])
-  M2    stagnation cadence: coach replans every 8 s while the score is flat
-  M3    restart probes: 'tap r' / 'click 500 500; tap r' in the UNSTICK cycle
-  M4    the fast actor sees the last three coach SCORE readings
+Changes (all additive, one code cell + one guard cell):
 
-Usage: python3 scripts/build_v5.py [--variant v5|v6] [--out notebook/gga_v5]
+  V43 turn-live bailout      four live frames while a turn move settles hand the
+                             game back to the 0.25 s actor (flexonafft V43)
+  V34 replay cap             the turns-mode instant replay is capped per session
+  V5  stuck ladder           after 14 replies with an unchanged screen, play a
+                             scripted probe that is not a known no-op on that
+                             screen (the baseline only probes when the coach's
+                             own notes name a menu)
+  V5  stagnation advice      the best score read by the coach has not risen for
+                             45 s -> the prompts demand a different strategy
+  V5  endgame note           in the last 60 s the prompts say the score is the
+                             best value reached, so take risks
+
+Usage:  python scripts/build_v5.py [--check]
 """
 from __future__ import annotations
 
@@ -22,265 +26,367 @@ import argparse
 import ast
 import json
 import pathlib
-import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BASE = ROOT / "top_20261210/10_zhitaozou__gga-bfix3-0-429-v22-path-5-coach-fixes/gga-bfix3-0-429-v22-path-5-coach-fixes.ipynb"
+BASE = ROOT / "submissions" / "baseline-v1" / "gga-agent-0-429.ipynb"
+OUT_DIR = ROOT / "submissions" / "v5-guards"
+OUT = OUT_DIR / "gga-agent-v5-guards.ipynb"
 
-# ------------------------------------------------------------------ V43
-V43_OLD = """            else:
-                if self.turn_until is not None and el >= self.turn_until + TURN_QUIET_S:
-                    self.turn_live = max(self.turn_live, active)
-                self.mode = 'turn-wait'
-                return Action('skip'), 0.0
-"""
-V43_NEW = """            else:
-                if self.turn_until is not None and el >= self.turn_until + TURN_QUIET_S:
-                    self.turn_live = max(self.turn_live, active)
-                    # V5: the screen is still moving long after a turn -> this game is live, hand control
-                    # back to the fast actor (flexonafft V43, author-measured 0.343 -> 0.392).
-                    self.turn_live_frames = self.turn_live_frames + 1 if delta >= TURN_LIVE_EPS else 0
-                    if self.turn_live_frames >= 4:
-                        self.turn_hold, self.turn_ops, self.turn_until = False, None, None
-                        self.turn_live_frames = 0
-                else:
-                    self.turn_live_frames = 0
-                if self.turn_hold:
-                    self.mode = 'turn-wait'
-                    return Action('skip'), 0.0
-"""
-V43_INIT_OLD = "        self.turn_live, self.turn_live_prev, self.turn_moves, self.turn_still = 0.0, 0.0, 0, 0\n"
-V43_INIT_NEW = V43_INIT_OLD + "        self.turn_live_frames = 0   # V5\n"
+PROVENANCE = """# GGA Agent v5 Guards — synthesis of the ten top-scoring public entries
 
-# ------------------------------------------------------------------ flags
-FLAGS_OLD = "REFLECT_MAX = 220         # characters per lesson\n"
-FLAGS_NEW = FLAGS_OLD + """
-# ---- v5 flags (this notebook's additions on top of the 0.429 + 6 fixes base) --------------------------
-V5_ENDGAME = True         # last two minutes: both prompts push for score, not exploration
-V5_STAG_CADENCE = True    # coach replans every V5_STAG_CADENCE_S while the score has not moved
-V5_STAG_CADENCE_S = 8.0
-V5_RESTART_PROBES = True  # 'tap r' style restart probes in the UNSTICK cycle
-V5_SCORE_TREND = True     # the fast actor sees the last three coach SCORE readings
-V5_STATS = {'endgame_prompts': 0, 'stag_plans': 0}
+Built by the arena pipeline from **`ozertuu/gga-agent-0-429`** (the highest-scoring public
+notebook, 0.429), which is itself the union of the ten score-descending code entries in
+`top10/` of this repository. The backbone is shared by all ten:
+
+* Qwen3.8-Flash-Next (125B MoE / 6B active, W4A16 AutoRound) + albucino MTP drafter on
+  Pennyroyal SGLang v2.5.3, prebuilt SM120 cache (`ozertuu/gga-sglang-cache-builder`),
+  RTX Pro 6000, internet off — model ready in ~790 s of the 15-min startup budget;
+* a stateful 64k **thinking coach** in a background thread that writes SCREEN/SCORE/
+  LEARNED/PLAN notes, a `MODE: live|turns` verdict, an `ACT` line and (for fast games) a
+  5 Hz **Python controller** (`CODE:`), and a fast single-image **actor** (0.25 s, one line
+  of a compact command language, compiled to a `sequence` program with a 1.5 s commit
+  window);
+* hand-written pixel solvers for the four public sample games.
+
+## What v5 adds (one code cell + one guard cell, everything else byte-identical)
+
+| # | Change | Why it should help the 28 unseen games |
+|---|---|---|
+| 1 | **V43 turn-live bailout** — in `MODE: turns`, four live frames after a coach move release the turns hold and hand the game back to the 0.25 s actor | turns mode is only correct on games that wait for input; on a game that keeps animating it wastes the whole game waiting. Measured by the upstream author at 0.343 -> 0.392 on the same backbone |
+| 2 | **V34 instant-replay cap** — at most 6 ACT replays per turns session, none while the screen moves on its own | the replay re-sent the coach's click on every observation, which in live games hijacks the opening seconds |
+| 3 | **Stuck ladder** — after 14 replies with an unchanged screen, play a scripted probe that is *not* a known no-op on that screen | the baseline only probes when the coach's own notes happen to name a menu; a dead screen (game over, unclicked dialog, unfocused canvas) otherwise burns the game with repeated identical inputs |
+| 4 | **Score-stagnation advice** — best score unrisen for 45 s of game time | the metric is the *best* value reached, so a run that keeps repeating a non-scoring loop is pure loss; the prompts now demand a strategy change |
+| 5 | **Endgame note** — in the last 60 s | same reason: after a plateau the only way up is a risk that raises the peak |
+
+All hooks are additive and wrapped in `try/except`: any failure falls back to exact
+baseline behaviour. No new dependency, no extra startup work, GPU/internet flags unchanged.
+
+## Credits
+
+ozertuu, kindasomethin, shoryakumarmishra, dosjannazirbayev, flexonafft, goodpjw2008,
+areebbb, dennis6886, nihilisticneuralnet, kozykappa, lightningv08, huikang, dfranzen,
+evgendvorkin, b05204047elias, alexchilton.
 """
 
-# ------------------------------------------------------------------ UNSTICK
-UNSTICK_OLD = """UNSTICK = [
-    'click 500 500', 'tap Enter', 'tap Space', 'click 500 620', 'click 500 760', 'tap ArrowDown; tap Enter',
-    'click 500 380', 'hold ArrowRight 600; tap ArrowUp', 'click 500 880', 'click 320 500',
+GUARD_CELL = r'''# ======================================================================================================
+# ARENA v5 GUARDS - additive, self-contained hooks on QwenAgent (see the notebook header).
+#   1. stuck ladder: after V5_STUCK_REPLIES replies with an unchanged screen, play a scripted probe that
+#      is not a known no-op on that screen (the baseline only probes when the coach names a menu);
+#   2. score stagnation: the best score the coach has read not rising for V5_STAGNATION_S -> the actor
+#      and the coach are told to change strategy;
+#   3. endgame: in the last V5_ENDGAME_S seconds the prompts say the score is the best value reached.
+# If any hook raises, the baseline behaviour is kept.
+# ======================================================================================================
+V5_ON = True
+V5_STUCK_REPLIES = 14      # replies with no screen change at all before the scripted ladder runs
+V5_STUCK_MAX = 14          # ladder moves per game (bounds the risk on games that legitimately stand still)
+V5_STAGNATION_S = 45.0     # seconds without a new best score before the prompts ask for a new strategy
+V5_ENDGAME_S = 60.0        # seconds left when the prompts switch to peak-raising advice
+
+# the baseline's probe list, plus the two restarts a dead screen usually needs
+V5_LADDER = list(UNSTICK) + ['tap r', 'click 500 500; tap Enter', 'tap Enter; tap Space']
+
+
+def _v5_num(text):
+    """First number in a score reading ('1,234 pts' -> 1234.0), or None."""
+    if text is None:
+        return None
+    cleaned = str(text).replace(',', '')
+    token = ''
+    for ch in cleaned:
+        if ch.isdigit() or (ch == '.' and token and '.' not in token):
+            token += ch
+        elif token:
+            break
+    try:
+        return float(token) if token else None
+    except ValueError:
+        return None
+
+
+_V5_NEW_GAME = QwenAgent._new_game
+
+
+def _v5_new_game(self):
+    _V5_NEW_GAME(self)
+    self.v5_ladder = 0
+    self.v5_used = {}                 # screen key -> probes already played there
+    self.v5_peak, self.v5_peak_at = None, 0.0
+    self.v5_note = ''
+
+
+def _v5_probe(self, skey):
+    """The first ladder probe not already known to be a no-op on this screen."""
+    used = self.v5_used.setdefault(skey, set())
+    dead = self.noop.get(skey) or set()
+    for j in range(len(V5_LADDER)):
+        cmd = V5_LADDER[(self.unstick_i + j) % len(V5_LADDER)]
+        if cmd not in used and cmd not in dead:
+            used.add(cmd)
+            self.unstick_i += j + 1
+            return cmd
+    return None
+
+
+_V5_WARNINGS = QwenAgent._warnings
+
+
+def _v5_warnings(self, refused, skey):
+    text = _V5_WARNINGS(self, refused, skey)
+    try:
+        extra = []
+        el = float(getattr(self, 'last_elapsed', 0.0) or 0.0)
+        if self.v5_peak is not None and el - self.v5_peak_at >= V5_STAGNATION_S:
+            extra.append(f'Your best score has not risen for {el - self.v5_peak_at:.0f} s '
+                         f'(best {self.v5_peak:g} at {self.v5_peak_at:.0f} s). Do something you have not '
+                         'tried yet in this game: a different button, panel, upgrade, or a restart for a '
+                         'faster run. Repeating the same loop cannot raise the score.')
+        if getattr(self, 'frozen', 0) >= 8:
+            extra.append(f'The screen has been identical for {self.frozen} replies, so your last inputs did '
+                         'nothing at all: do not repeat them. Click a button you can see, press Enter or '
+                         'Space, or use a key the brief names.')
+        if self.v5_note:
+            extra.append(self.v5_note)
+        if extra:
+            text = (text + '\n' if text else '') + '\n'.join(extra)
+    except Exception as e:
+        print('v5 warnings error:', repr(e)[:120])
+    return text
+
+
+_V5_TIME = QwenAgent._time
+
+
+def _v5_time(self, info, el):
+    text = _V5_TIME(self, info, el)
+    try:
+        rem = info.get('remaining_s')
+        if rem is not None and float(rem) <= V5_ENDGAME_S:
+            text += (f' Only {float(rem):.0f} s left, and the score is the best value you reached: stop slow '
+                     'planning and take the risk that can raise it now (next level, bigger combo, or a '
+                     'restart if this run can no longer improve).')
+    except Exception as e:
+        print('v5 time error:', repr(e)[:120])
+    return text
+
+
+_V5_STEP = QwenAgent.step
+
+
+def _v5_step(self, obs, tools):
+    try:
+        for t, s in list(getattr(self, 'scores', ()))[-3:]:
+            v = _v5_num(s)
+            if v is not None and (self.v5_peak is None or v > self.v5_peak):
+                self.v5_peak, self.v5_peak_at = v, float(t)
+    except Exception:
+        pass
+    action = _V5_STEP(self, obs, tools)
+    try:
+        live = (V5_ON and getattr(self, 'mode', '') in ('act', 'repeat')
+                and getattr(self, 'frozen', 0) >= V5_STUCK_REPLIES
+                and getattr(self, 'v5_ladder', 0) < V5_STUCK_MAX
+                and not getattr(self, 'turn_hold', False)
+                and not (self.ctl is not None and self.ctl.on))
+        if live:
+            skey = _screen_key(self.prev_small) if self.prev_small is not None else None
+            cmd = _v5_probe(self, skey)
+            ops = parse_program(cmd) if cmd else []
+            if ops:
+                self.v5_ladder += 1
+                info = getattr(obs, 'info', None) or {}
+                W = int(info.get('width') or 640)
+                H = int(info.get('height') or 640)
+                el = float(getattr(obs, 'elapsed_s', 0.0) or 0.0)
+                self.mode = 'ladder'
+                self.v5_note = (f'A scripted probe was played because the screen stood still: "{cmd}". '
+                                f'If the game moved, keep playing it; if not, try the next obvious input.')
+                return self._send(ops, W, H, el, skey)
+    except Exception as e:
+        print('v5 ladder error:', repr(e)[:160])
+    return action
+
+
+QwenAgent._new_game = _v5_new_game
+QwenAgent._warnings = _v5_warnings
+QwenAgent._time = _v5_time
+QwenAgent.step = _v5_step
+print('ARENA v5 guards installed:', V5_STUCK_REPLIES, V5_STAGNATION_S, V5_ENDGAME_S)
+'''
+
+# ----------------------------------------------------------------------------- patches
+# (name, anchor, replacement, expected occurrences)
+PATCHES = [
+    (
+        "v43_v34_state",
+        "        self.turn_live, self.turn_live_prev, self.turn_moves, self.turn_still = 0.0, 0.0, 0, 0\n",
+        "        self.turn_live, self.turn_live_prev, self.turn_moves, self.turn_still = 0.0, 0.0, 0, 0\n"
+        "        self.turn_live_frames = 0    # ARENA V43: consecutive live frames while a turn move settles\n"
+        "        self.turn_replays = 0        # ARENA V34: instant replays used in this turns session\n",
+        1,
+    ),
+    (
+        "turn_constants",
+        "TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still\n",
+        "TURN_REPLAY_MAX = 6       # ARENA V34: at most this many instant ACT replays per turns session\n"
+        "TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still\n",
+        1,
+    ),
+    (
+        "v43_live_bailout",
+        "            else:\n"
+        "                if self.turn_until is not None and el >= self.turn_until + TURN_QUIET_S:\n"
+        "                    self.turn_live = max(self.turn_live, active)\n"
+        "                self.mode = 'turn-wait'\n"
+        "                return Action('skip'), 0.0\n",
+        "            else:\n"
+        "                if self.turn_until is not None and el >= self.turn_until + TURN_QUIET_S:\n"
+        "                    self.turn_live = max(self.turn_live, active)\n"
+        "                    # ARENA V43: the screen keeps moving with no input -> this game is live, not\n"
+        "                    # turn-based; hand it back to the 0.25 s actor instead of waiting for the coach.\n"
+        "                    self.turn_live_frames = self.turn_live_frames + 1 if delta >= TURN_LIVE_EPS else 0\n"
+        "                    if self.turn_live_frames >= 4:\n"
+        "                        self.turn_hold, self.turn_ops, self.turn_until = False, None, None\n"
+        "                        self.turn_live_frames = 0\n"
+        "                else:\n"
+        "                    self.turn_live_frames = 0\n"
+        "                if self.turn_hold:\n"
+        "                    self.mode = 'turn-wait'\n"
+        "                    return Action('skip'), 0.0\n",
+        1,
+    ),
+    (
+        "v34_replay_cap",
+        "        if mode and mode[0].startswith('turn') and ops and mouse and not busy:\n"
+        "            self.turn_hold, self.turn_ops, self.turn_until = True, ops, None\n"
+        "            self.turn_t = self.last_elapsed\n",
+        "        if mode and mode[0].startswith('turn') and ops and mouse and not busy:\n"
+        "            # ARENA V34: a live game, or a turns session that already went live, must not keep\n"
+        "            # replaying one click at every observation; the replay is capped per session.\n"
+        "            live = (getattr(self, 'turn_live', 0.0) >= TURN_LIVE_EPS\n"
+        "                    or getattr(self, 'turn_live_frames', 0) > 0)\n"
+        "            if getattr(self, 'turn_replays', 0) < TURN_REPLAY_MAX and not live:\n"
+        "                self.turn_replays = getattr(self, 'turn_replays', 0) + 1\n"
+        "                self.turn_hold, self.turn_ops, self.turn_until = True, ops, None\n"
+        "                self.turn_t = self.last_elapsed\n"
+        "            else:\n"
+        "                self.turn_hold, self.turn_ops, self.turn_until = False, None, None\n",
+        1,
+    ),
 ]
-"""
-UNSTICK_NEW = """UNSTICK = [
-    'click 500 500', 'tap Enter', 'tap Space', 'click 500 620', 'click 500 760', 'tap ArrowDown; tap Enter',
-    'click 500 380', 'hold ArrowRight 600; tap ArrowUp', 'click 500 880', 'click 320 500',
-    # v5: 'r' is the restart key in several jam builds ("Press R to restart"), and a click on the
-    # middle of the page then r covers "click Play, then restart" screens. Order keeps the plain
-    # probes first, so a live game still gets a movement/click probe between them.
-    'tap r', 'click 500 500; tap r', 'tap Escape; click 500 500',
-]
-"""
-
-# ------------------------------------------------------------------ M2 cadence
-CADENCE_OLD = """        need_plan = (since is None or since >= (CTL_PLAN_EVERY_S if self.ctl is not None and self.ctl.on
-                                               else T('PLAN_EVERY_S'))
-"""
-CADENCE_NEW = """        _every = T('PLAN_EVERY_S')
-        if V5_STAG_CADENCE and self.score_flat >= STAGNANT_N:
-            _every = min(_every, V5_STAG_CADENCE_S)
-            V5_STATS['stag_plans'] += 1
-        need_plan = (since is None or since >= (CTL_PLAN_EVERY_S if self.ctl is not None and self.ctl.on
-                                               else _every)
-"""
-
-# ------------------------------------------------------------------ M1 + M4 actor prompt
-ACT_OLD = """        if self.notes:
-            text.append('NOTES from your coach:\\n' + self.notes)
-"""
-ACT_NEW = """        if self.notes:
-            text.append('NOTES from your coach:\\n' + self.notes)
-        if V5_SCORE_TREND and self.scores:
-            text.append('Score readings so far: ' + ', '.join(f'{t:.0f}s:{s}' for t, s in self.scores[-3:]))
-        if V5_ENDGAME:
-            _rem = info.get('remaining_s')
-            try:
-                _rem = None if _rem is None else float(_rem)
-            except (TypeError, ValueError):
-                _rem = None
-            if _rem is not None and _rem <= 120:
-                V5_STATS['endgame_prompts'] += 1
-                text.append(f'END OF THIS GAME: {_rem:.0f} s left and only the best value of the run counts. '
-                            'Stop exploring, reading tutorials or opening menus: repeat the single action that '
-                            'last raised the score and keep it going until the clock runs out.')
-"""
-
-# ------------------------------------------------------------------ M1 coach prompt
-PLAN_OLD = """        if self.scores:
-            text.append('Score readings so far: ' + ', '.join(f'{t:.0f}s: {s}' for t, s in self.scores))
-"""
-PLAN_NEW = """        if self.scores:
-            text.append('Score readings so far: ' + ', '.join(f'{t:.0f}s: {s}' for t, s in self.scores))
-        if V5_ENDGAME:
-            _rem = info.get('remaining_s')
-            try:
-                _rem = None if _rem is None else float(_rem)
-            except (TypeError, ValueError):
-                _rem = None
-            if _rem is not None and _rem <= 150:
-                V5_STATS['endgame_prompts'] += 1
-                text.append(f'FINAL {_rem:.0f} s of this game. The score is the best value of the run, so a '
-                            'restart is free but a slow plan is not: give the highest-yield concrete action for '
-                            'the remaining time (buy the best upgrade, send the next wave, take the shot, push '
-                            'the level) and write it into ACT and PLAN.')
-"""
 
 
-# ------------------------------------------------------------------ v7 coach nudge
-CTL_OLD = "a controller cycling the keys plays them fast).\\n\""
-CTL_NEW = ("a controller cycling the keys plays them fast).\\n\\n"
-           "  Prefer CODE over repeating yourself: whenever your PLAN is a motion you would write again and again "
-           "(move toward a target, keep firing while steering, spam one button, cycle two keys, hold a direction "
-           "until something changes), send it as CODE in the same reply instead of one-off ACTs. A controller "
-           "plays every 0.2 s while you are thinking, an ACT only about twice a second. Send ACTs alone only when "
-           "each move must be looked at.\\n\"")
+def cell_source(cell) -> str:
+    src = cell.get("source", "")
+    return src if isinstance(src, str) else "".join(src)
 
 
-def patch(src: str, old: str, new: str, what: str, expect: int = 1) -> str:
-    n = src.count(old)
-    assert n == expect, f"{what}: anchor count {n} != {expect}"
-    return src.replace(old, new)
+def set_source(cell, text: str) -> None:
+    cell["source"] = text.splitlines(keepends=True)
 
 
-def apply_all(nb: dict, variant: str) -> list[str]:
+def apply_patches(nb: dict) -> list[str]:
     applied = []
-    for cell in nb["cells"]:
-        if cell["cell_type"] != "code":
-            continue
-        s = "".join(cell["source"]) if isinstance(cell["source"], list) else cell["source"]
-        orig = s
-        # V43 (only the agent cell has these anchors)
-        if V43_OLD in s:
-            s = patch(s, V43_OLD, V43_NEW, "V43 turn block")
-            s = patch(s, V43_INIT_OLD, V43_INIT_NEW, "V43 init")
-            applied.append("V43")
-        if FLAGS_OLD in s:
-            s = patch(s, FLAGS_OLD, FLAGS_NEW, "v5 flags")
-            applied.append("flags")
-        if UNSTICK_OLD in s:
-            s = patch(s, UNSTICK_OLD, UNSTICK_NEW, "UNSTICK restart probes")
-            applied.append("M3")
-        if CADENCE_OLD in s:
-            s = patch(s, CADENCE_OLD, CADENCE_NEW, "stagnation cadence")
-            applied.append("M2")
-        if ACT_OLD in s:
-            s = patch(s, ACT_OLD, ACT_NEW, "actor endgame + score trend")
-            applied.append("M1a")
-        if PLAN_OLD in s:
-            s = patch(s, PLAN_OLD, PLAN_NEW, "coach endgame")
-            applied.append("M1b")
-        if variant in ("v7", "v8") and CTL_OLD in s:
-            s = patch(s, CTL_OLD, CTL_NEW, "coach controller-first nudge")
-            applied.append("M5")
-        if s != orig:
-            cell["source"] = s
-    # v6: more thinking per game (coach every 10 s, 1400 coach tokens) --- optional variant
-    if variant in ("v6", "v8"):
+    for name, anchor, replacement, expect in PATCHES:
+        hits = 0
         for cell in nb["cells"]:
-            if cell["cell_type"] != "code":
+            if cell.get("cell_type") != "code":
                 continue
-            s = "".join(cell["source"]) if isinstance(cell["source"], list) else cell["source"]
-            if "PLAN_EVERY_S=15.0" in s and "ACT_SECONDS=0.25" in s:
-                s = s.replace("PLAN_EVERY_S=15.0", "PLAN_EVERY_S=10.0").replace(
-                    "PLAN_MAX_TOKENS=1000", "PLAN_MAX_TOKENS=1400")
-                cell["source"] = s
-                applied.append("v6-cadence")
+            src = cell_source(cell)
+            n = src.count(anchor)
+            if not n:
+                continue
+            hits += n
+            if hits > expect:                      # never patch past the declared count
+                raise SystemExit(f"patch {name}: anchor matched more than {expect} times")
+            set_source(cell, src.replace(anchor, replacement, 1))
+        if hits != expect:
+            raise SystemExit(f"patch {name}: matched {hits} code cells, expected {expect}")
+        applied.append(name)
     return applied
 
 
-def provenance(nb: dict, variant: str, applied: list[str]) -> None:
-    note = (
-        "## v5 build (2026-12-10) — newest public best + union of measured fixes\n\n"
-        "Base: `zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes` — the score-descending #1 code entry on "
-        "2026-12-10 (0.429 backbone + field rescue, REFLECT lessons, controller auto-resume, quieter "
-        "controller stop, stall second frame, score-stagnation warning).\n\n"
-        "Added here (each an exact-match patch, asserted at build time):\n"
-        "- **V43 turns-live bailout** — four consecutive live frames after a coach move hand control back to "
-        "the 0.25 s actor (author-measured 0.343 -> 0.392 in the family).\n"
-        "- **M1 end-of-game urgency** — in the last 2 minutes both prompts stop exploring and repeat the "
-        "action that last raised the score (the metric is the best value of the run).\n"
-        "- **M2 stagnation cadence** — while the coach's own SCORE line has not moved for 3 readings, the "
-        "coach replans every 8 s instead of 15 s.\n"
-        "- **M3 restart probes** — `tap r` / `click 500 500; tap r` in the frozen-screen UNSTICK cycle "
-        "('Press R to restart' is common in jam builds).\n"
-        "- **M4 score trend for the actor** — the fast actor sees the last three coach SCORE readings so a "
-        "flat score pushes it to change inputs.\n"
-        f"\nApplied: {', '.join(sorted(set(applied)))}. Variant: {variant}.\n"
-    )
-    nb["cells"].insert(0, {"cell_type": "markdown", "metadata": {}, "source": note})
-
-
-def validate(nb: dict) -> None:
-    bad = []
+def insert_guard_cell(nb: dict) -> int:
+    """Insert the guard cell right after the cell that defines QwenAgent."""
+    target = None
     for i, cell in enumerate(nb["cells"]):
-        if cell["cell_type"] != "code":
-            continue
-        s = "".join(cell["source"]) if isinstance(cell["source"], list) else cell["source"]
-        lines = [ln for ln in s.splitlines() if not ln.lstrip().startswith(("%", "!", "?"))]
-        try:
-            ast.parse("\n".join(lines))
-        except SyntaxError as e:
-            bad.append((i, str(e)))
-    assert not bad, f"syntax errors: {bad}"
-    # nbformat round-trip
-    import nbformat
+        if cell.get("cell_type") == "code" and "class QwenAgent:" in cell_source(cell):
+            target = i
+    if target is None:
+        raise SystemExit("could not find the QwenAgent cell")
+    guard = {
+        "cell_type": "code",
+        "execution_count": None,
+        "metadata": {"arena": "v5-guards"},
+        "outputs": [],
+        "source": GUARD_CELL.splitlines(keepends=True),
+    }
+    nb["cells"].insert(target + 1, guard)
+    return target + 1
 
-    nbformat.validate(nbformat.reads(json.dumps(nb), as_version=4))
-    print("validate: all code cells parse, nbformat valid")
+
+def strip_magics(src: str) -> str:
+    lines = src.splitlines()
+    if lines and lines[0].lstrip().startswith(("%%", "!")):
+        first = lines[0].strip()
+        if first.startswith("%%writefile"):
+            lines = lines[1:]
+        elif first.startswith("%%"):
+            return ""
+    return "\n".join(l for l in lines if not l.lstrip().startswith(("%", "!")))
+
+
+def validate(nb: dict) -> dict:
+    code_cells = 0
+    for i, cell in enumerate(nb["cells"]):
+        if cell.get("cell_type") != "code":
+            continue
+        code_cells += 1
+        body = strip_magics(cell_source(cell))
+        if not body.strip():
+            continue
+        try:
+            ast.parse(body)
+        except SyntaxError as e:
+            raise SystemExit(f"code cell {i} does not parse: {e}")
+    text = json.dumps(nb)
+    if "GGAInferenceServer().run()" not in text:
+        raise SystemExit("serve cell missing")
+    return {"cells": len(nb["cells"]), "code_cells": code_cells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", default="v5")
-    ap.add_argument("--out", default="")
-    ap.add_argument("--title", default="")
-    ap.add_argument("--slug", default="")
+    ap.add_argument("--check", action="store_true", help="build then compare with the committed file")
     args = ap.parse_args()
-    out = ROOT / (args.out or f"notebook/gga_{args.variant}")
-    titles = {"v5": "GGA v5 union fixes", "v6": "GGA v6 union cadence",
-              "v7": "GGA v7 controller nudge", "v8": "GGA v8 full stack"}
-    slugs = {"v5": "gga-v5-union-fixes", "v6": "gga-v6-union-cadence",
-             "v7": "gga-v7-controller-nudge", "v8": "gga-v8-full-stack"}
-    title = args.title or titles.get(args.variant, f"GGA {args.variant}")
-    slug = args.slug or slugs.get(args.variant, f"gga-{args.variant}")
 
-    nb = json.loads(BASE.read_text())
-    applied = apply_all(nb, args.variant)
-    provenance(nb, args.variant, applied)
-    validate(nb)
+    nb = json.loads(BASE.read_text(encoding="utf-8"))
+    original = [cell_source(c) for c in nb["cells"]]
+    applied = apply_patches(nb)
+    patched = [cell_source(c) for c in nb["cells"]]
+    guard_at = insert_guard_cell(nb)
+    nb["cells"].insert(0, {
+        "cell_type": "markdown",
+        "metadata": {"arena": "provenance"},
+        "source": PROVENANCE.splitlines(keepends=True),
+    })
+    stats = validate(nb)
 
-    out.mkdir(parents=True, exist_ok=True)
-    nb_name = f"{slug}.ipynb"
-    (out / nb_name).write_text(json.dumps(nb, indent=1))
-    meta = {
-        "id": f"sonnguyen10/{slug}",
-        "title": title,
-        "code_file": nb_name,
-        "language": "python",
-        "kernel_type": "notebook",
-        "is_private": True,
-        "enable_gpu": True,
-        "enable_tpu": False,
-        "enable_internet": False,
-        "dataset_sources": ["dfranzen/pennyroyal-v253"],
-        "kernel_sources": ["ozertuu/gga-sglang-cache-builder"],
-        "competition_sources": ["generalist-gaming-agent"],
-        "model_sources": ["dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
-                          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"],
-        "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
-        "machine_shape": "NvidiaRtxPro6000",
-    }
-    (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
-    print(f"wrote {out}/{nb_name} ({len(json.dumps(nb))} bytes), applied {sorted(set(applied))}")
+    changed = [i for i in range(len(original)) if patched[i] != original[i]]
+    if changed != [13]:
+        raise SystemExit(f"expected exactly the agent cell (13) to change, got {changed}")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(nb, indent=1, ensure_ascii=False) + "\n"
+    if args.check:
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
+            raise SystemExit("submissions/v5-guards/gga-agent-v5-guards.ipynb is stale; rebuild it")
+        print("v5 notebook is up to date")
+        return 0
+    OUT.write_text(text, encoding="utf-8")
+    summary = {"patches": applied, "guard_cell": guard_at, "changed_code_cells": changed, **stats}
+    (OUT_DIR / "build.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=2))
     return 0
 
 

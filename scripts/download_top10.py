@@ -12,14 +12,20 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import random
 import re
+import stat
+import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
+import zipfile
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Iterable
 
 import requests
