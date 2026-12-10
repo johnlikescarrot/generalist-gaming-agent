@@ -6,7 +6,6 @@ on:
     paths:
       - 'scripts/fetch_entry_sources.py'
       - 'scripts/analyze_entries.py'
-      - '.github/workflows/analyze_entries.yml'
 
 permissions:
   contents: write
