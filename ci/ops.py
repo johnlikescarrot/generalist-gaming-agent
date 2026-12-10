@@ -501,7 +501,7 @@ TASKS = {"status": task_status, "collect": task_collect, "push": task_push,
 
 
 def main() -> int:
-    trig = ROOT / "ci/trigger/task.json"
+    trig = ROOT / (os.environ.get("TRIGGER") or "ci/trigger/task.json")
     spec = json.loads(trig.read_text()) if trig.exists() else {}
     task = os.environ.get("TASK_INPUT") or spec.get("task") or "status"
     args = spec.get("args") or {}
