@@ -1,0 +1,36 @@
+utc=2026-12-10T13:52:59Z rc=0 task=status sha=f90fb11
+
+== ops task: status {} (token len=37) utc=2026-12-10T13:52:57Z
+kaggle user: sonnguyen10
+$ kaggle kernels list --mine --page-size 20 --sort-by dateRun -> rc=0 (1s)
+10/gga-hpa-v3                                  GGA HPA v3                                      Sơn Nguyễn  2026-12-08 21:13:01.390000           0  
+sonnguyen10/gga-v4-fixes-plus                           GGA v4 fixes plus                               Sơn Nguyễn  2026-12-08 21:07:19.783000           0  
+sonnguyen10/gga-v3-adaptive                             Gga V3 Adaptive                                 Sơn Nguyễn  2026-12-08 21:04:41.320000           0  
+sonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            Sơn Nguyễn  2026-12-08 20:53:15.003000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-a65-cognita-cpu                         GGA A65 Cognita CPU                             Sơn Nguyễn  2026-12-08 18:33:21.120000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/gga-generalist-agent                        GGA Generalist Agent                            Sơn Nguyễn  2026-12-08 18:07:42.603000           0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
+sonnguyen10/a65-probe-script                            a65 probe script                                Sơn Nguyễn  2026-12-08 17:14:25.687000           0  
+sonnguyen10/gga-v1-top10-synthesis                      GGA V1 Top10 Synthesis                          Sơn Nguyễn  2026-12-08 17:12:19.127000           1
+ref,fileName,date,description,status,publicScore,privateScore
+59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (3480 bytes)
+  sub 59568506 2026-12-08T22:25:35.66Z complete pub='0.403' priv='' 'GGA variant'
+  sub 59556479 2026-12-08T16:35:18.197Z complete pub='0.321' priv='' 's10 v2: opener/restart guard + proven 0.429 stack'
+  sub 59555397 2026-12-08T16:11:14.737Z complete pub='0.369' priv='' 'probe: can we submit a public kernel'
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/competitions.json (3789 bytes)
+competition: {"ref": "https://www.kaggle.com/competitions/generalist-gaming-agent", "id": 165501, "deadline": "2027-03-01T23:59:00Z", "teamCount": 2266, "maxDailySubmissions": 5, "numPrizes": null, "enabledDate": "2026-11-23T18:30:56.253Z"}
+kernel sonnguyen10/gga-arena-submission status -> 200 {"status": "complete", "failureMessage": "", "hasFailureMessage": false}
+kernel sonnguyen10/gga-generalist-agent status -> 200 {"status": "complete", "failureMessage": "", "hasFailureMessage": false}
+kernel sonnguyen10/gga-arena-submission status -> 200 {"status": "complete", "failureMessage": "", "hasFailureMessage": false}
+== ops task status rc=0

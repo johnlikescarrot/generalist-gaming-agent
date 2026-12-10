@@ -1,0 +1,26 @@
+{
+  "ref": "lopure/gga-agent-research",
+  "title": "GGA Agent Research",
+  "author": "Who am I?",
+  "language": "python",
+  "kernelType": "notebook",
+  "enableGpu": true,
+  "enableInternet": false,
+  "machineShape": "NvidiaRtxPro6000",
+  "dockerImageNullable": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "currentVersionNumberNullable": 9,
+  "datasetDataSources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "kernelDataSources": [
+    "ozertuu/gga-sglang-cache-builder"
+  ],
+  "competitionDataSources": [
+    "generalist-gaming-agent"
+  ],
+  "modelDataSources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "lastRunTime": "2026-12-07T13:54:20.3688865Z"
+}

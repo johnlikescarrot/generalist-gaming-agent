@@ -1,0 +1,21 @@
+run=48563384302 sha=8700087 at=2026-12-10T14:04:24Z
+job: {"op": "push_submit", "dir": "submissions/synth-v1", "submit": true, "wait_min": 300, "message": "synth-v1: 0.429 base + CtlState colour/lead/steer/dodge + strict score parser"}
+=== verify + push + wait + submit: submissions/synth-v1 ===
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3 scripts/verify_synth.py /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb --base-agent /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/top10/08_ozertuu_gga-sglang-cache-builder/gga-sglang-cache-builder.ipynb
+parsed 22 code cells, 36 cells total, 0 failures
+base-integrity OK: all 2214 base agent lines present in order
+
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3 scripts/test_synth_features.py /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/test_synth_features.py", line 17, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+FEATURE TEST FAILED - not pushing
+PUSH_SUBMIT_EXIT=1
+=== submissions after ===
+fileName,date,description,status,publicScore,privateScore
+submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+=== done ===
