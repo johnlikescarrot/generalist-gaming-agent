@@ -32,7 +32,7 @@ GGA entries and fixes known bugs found in their traces:
     - Failure REFLECT memory + period-2/3 cycle detection + numeric 45s
       score-stagnation warning + 60s peak-score endgame urgency
 
-Usage:  python scripts/build_v6.py [--check]
+Usage:  python scripts/build_v6_apex.py [--check]
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ OUT = OUT_DIR / "gga-agent-v6-apex.ipynb"
 
 PROVENANCE = """# GGA Agent v6 Apex — Full Top-10 Synthesis & Bugfix Build
 
-Built reproducibly by `scripts/build_v6.py` on top of `ozertuu/gga-agent-0-429`
+Built reproducibly by `scripts/build_v6_apex.py` on top of `ozertuu/gga-agent-0-429`
 (0.429, rank #1 public Code entry), integrating the strongest verified mechanisms
 from all 10 top-scoring public entries and fixing trace-proven runtime bugs:
 
@@ -330,10 +330,15 @@ CELL13_PATCHES = [
         "_FIELD = _re.compile(r'^\\s*\\**\\s*(SCREEN|SCORE|LEARNED|PLAN|MODE|ACT|CODE)\\s*\\**\\s*:', _re.I)\n",
         "V6_CTL_V2 = True\n"
         "V6_TURNS_V3 = True\n"
+        "V6_LIVE_BAIL = True\n"
         "V6_DRAG_FIX = True\n"
         "V6_STAGNATION = True\n"
         "V6_CYCLE_LOOP = True\n"
         "V6_REFLECT = True\n"
+        "V6_DEATH_LEARNED = True\n"
+        "V6_ACT_PREV = True\n"
+        "PREV_SIDE = 512\n"
+        "PREV_MAX_AGE_S = 4.0\n"
         "V6_STALL_ACT = True\n"
         "V6_STALL_FRAME = True\n"
         "V6_CTL_RESUME = True\n"
@@ -345,6 +350,7 @@ CELL13_PATCHES = [
         "V6_ENDGAME_S = 60.0\n"
         "V6_REFLECT_KEEP = 3\n"
         "V6_REFLECT_MAX = 220\n"
+        "_V6_DEATH_RE = _re.compile(r'game ?over|you (died|lose|lost)|try again|retry|continue\\?|restart|level failed|failed', _re.I)\n"
         "V6_STATS = {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0,\n"
         "            'stall_act': 0, 'stall_frame': 0, 'turn_abort': 0, 'ladder': 0}\n"
         "_V6_SCORE_NUM = _re.compile(r'(-?\\d[\\d,]*(?:\\.\\d+)?)\\s*([kKmMbB])?\\b')\n"
@@ -1078,8 +1084,8 @@ CELL13_PATCHES = [
         "TURN_QUIET_S = 3.0        # motion later than this after a move, with no input, means the game is live\n"
         "TURN_LIVE_EPS = 0.008     # ... when the screen changes by more than this (mean |diff|, 0..1)\n",
         "TURN_REPLAY_MAX = 6       # V34: at most this many instant ACT replays per turns session\n"
-        "TURN_SETTLE_S = 0.6       # V34: faster turns settle\n"
-        "TURN_SETTLE_MAX_S = 2.5   # V34: faster max settle cap\n"
+        "TURN_SETTLE_S = 0.8       # verified 0.429 settle window (paired with V6_LIVE_BAIL)\n"
+        "TURN_SETTLE_MAX_S = 3.0   # verified 0.429 max settle cap\n"
         "TURN_QUIET_S = 1.5        # V34/V43: motion later than this after a move means the game is live\n"
         "TURN_LIVE_EPS = 0.008     # ... when the screen changes by more than this (mean |diff|, 0..1)\n"
         "TURN_LIVE_FRAMES = 3      # V43/lopure: consecutive live frames -> auto-exit Turn Mode\n",
@@ -1122,6 +1128,7 @@ CELL13_PATCHES = [
         "        self.fresh_coach_move = None\n"
         "        self.coach_request_frame = None\n"
         "        self.scene_pre_small = None\n"
+        "        self.act_prev = None\n"
         "        self.v6_ladder = 0\n"
         "        self.v6_used = {}\n",
         1,
@@ -1156,6 +1163,7 @@ CELL13_PATCHES = [
         "        self.pending_plan = None\n"
         "        self.fresh_coach_move = None\n"
         "        self.scene_pre_small = None\n"
+        "        self.act_prev = None\n"
         "        self.game_epoch += 1\n"
         "        self.frozen = 0\n"
         "        self.win_active = 0.0\n"
@@ -1226,6 +1234,7 @@ CELL13_PATCHES = [
         "            V6_STATS['ctl_scene_stop'] += 1\n"
         "        if delta > BIG_CHANGE:\n"
         "            self.coach_reply_can_act = False\n"
+        "            self.act_prev = None\n"
         "            if self.pending_plan is not None:\n"
         "                self.plan_stale_scene = True\n"
         "            if self.frames and self.steps > 2:\n"
@@ -1282,9 +1291,10 @@ CELL13_PATCHES = [
         "                    self._read_advice(advice, self.plan_t, allow_actions=self.coach_reply_can_act)\n"
         "        still_req = 2 if V6_TURNS_V3 else 3\n"
         "        if self.turn_hold and not (self.ctl is not None and self.ctl.on):\n"
-        "            # turns: ask again once the coach's move has played and the screen has settled\n"
+        "            # turns: ask again once the coach's move has played and the screen has settled (or bail if live)\n"
         "            need_plan = (self.turn_ops is None and self.turn_until is not None and el >= self.turn_until\n"
-        "                         and (self.turn_still >= still_req or el >= self.turn_until + TURN_SETTLE_MAX_S))\n"
+        "                         and (self.turn_still >= still_req or el >= self.turn_until + TURN_SETTLE_MAX_S\n"
+        "                              or (V6_LIVE_BAIL and el >= self.turn_until + 0.5 and active >= 0.015)))\n"
         "        if need_plan and self.pending_plan is None and BACKGROUND_COACH.available():\n"
         "            self.coach_reply_can_act = True\n"
         "            self.plan_stale_scene = False\n"
@@ -1384,11 +1394,20 @@ CELL13_PATCHES = [
         "        else:\n"
         "            self.mode = 'act'\n"
         "            img = self._view(frame)\n"
+        "            pref, prev_age, pa = [], None, getattr(self, 'act_prev', None)\n"
+        "            if V6_ACT_PREV and pa is not None and 0.0 < el - pa[0] <= PREV_MAX_AGE_S:\n"
+        "                try:\n"
+        "                    pim = self._view(Image.open(io.BytesIO(pa[1])).convert('RGB'))\n"
+        "                    pim.thumbnail((PREV_SIDE, PREV_SIDE))\n"
+        "                    pref, prev_age = [pim], el - pa[0]\n"
+        "                except Exception:\n"
+        "                    pref, prev_age = [], None\n"
+        "            self.act_prev = (el, obs.image)\n"
         "            try:\n"
-        "                imgs, prompt = [img], self._act_prompt(info, el, refused, skey)\n"
-        "                if V6_STALL_FRAME:\n"
+        "                imgs, prompt = [img], self._act_prompt(info, el, refused, skey, prev_age)\n"
+        "                if V6_STALL_FRAME and prev_age is None:\n"
         "                    imgs, prompt = self._stall_inputs(img, el, refused, prompt)\n"
-        "                text = MANAGER.generate(SYSTEM_ACT, imgs, prompt, '', T('ACT_MAX_TOKENS'), 'line')\n"
+        "                text = MANAGER.generate(SYSTEM_ACT, pref + imgs, prompt, '', T('ACT_MAX_TOKENS'), 'line')\n"
         "            except Exception as e:\n"
         "                print('actor error:', repr(e)[:160])\n"
         "                text = ''\n",
@@ -1565,7 +1584,7 @@ CELL13_PATCHES = [
         "        except Exception:\n"
         "            return [current], prompt\n"
         "\n"
-        "    def _act_prompt(self, info, el, refused, skey):\n"
+        "    def _act_prompt(self, info, el, refused, skey, prev_age=None):\n"
         "        text = [self._brief(info), self._time(info, el)]\n"
         "        if self.notes:\n"
         "            text.append('NOTES from your coach:\\n' + self.notes)\n"
@@ -1573,6 +1592,17 @@ CELL13_PATCHES = [
         "            text.append('LESSONS from earlier failed tries in this game (apply the change): '\n"
         "                        + ' | '.join(r for _, r in self.reflections))\n"
         "        text.append('Recent inputs (oldest first):\\n' + self._log_text(4))\n",
+        1,
+    ),
+    (
+        "c13_act_prompt_tail",
+        "        text.append('The screenshot is NOW. Your commands:')\n",
+        "        if prev_age is not None:\n"
+        "            text.append(f'Two screenshots: the first (smaller) was at your previous reply ({prev_age:.1f} s ago), '\n"
+        "                        'before your last commands ran; the second is NOW. Use the second for coordinates; '\n"
+        "                        'compare what changed (movement, pickup, UI). Your commands for NOW:')\n"
+        "        else:\n"
+        "            text.append('The screenshot is NOW. Your commands:')\n",
         1,
     ),
     (
@@ -1657,6 +1687,11 @@ CELL13_PATCHES = [
         "                      f'{100 * self.turn_live_prev:.1f}% a step): if things move on their own, the game is live.')\n"
         "            text.append(t)\n"
         "        text.append(self._ctl_brief(el))\n"
+        "        if V6_DEATH_LEARNED:\n"
+        "            _scr = next((l for l in (self.notes or '').splitlines() if l.upper().startswith('SCREEN')), '')\n"
+        "            if _scr and _V6_DEATH_RE.search(_scr):\n"
+        "                text.append('If the run just ended (game over, lost life, reset or failed level), write in '\n"
+        "                            'REFLECT and LEARNED what ended it and the ONE concrete change to apply on retry.')\n"
         "        bb = self.big_before\n"
         "        scene_changed = bb is not None and (self.plan_t is None or bb[2] > self.plan_t)\n"
         "        if scene_changed:\n"
@@ -2059,7 +2094,7 @@ def main() -> int:
 
     if args.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
-            raise SystemExit("submissions/v6-apex/gga-agent-v6-apex.ipynb is stale; run python scripts/build_v6.py")
+            raise SystemExit("submissions/v6-apex/gga-agent-v6-apex.ipynb is stale; run python scripts/build_v6_apex.py")
         print("v6-apex notebook is up to date")
         return 0
 

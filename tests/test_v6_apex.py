@@ -89,7 +89,7 @@ class V6ApexTests(unittest.TestCase):
         cls.ns = _load_v6_namespace() if (np is not None and Image is not None) else {}
 
     def test_reproducible_build_check(self):
-        proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_v6.py"), "--check"],
+        proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_v6_apex.py"), "--check"],
                               capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
@@ -210,6 +210,22 @@ class V6ApexTests(unittest.TestCase):
             ag.step(obs, tools)
         self.assertFalse(ag.turn_hold)
         self.assertEqual(ag.mode, "turn-abort")
+
+        # Two-frame actor context (act_prev) and DEATH_RE prompt trigger
+        ag.turn_hold = False
+        ag.frozen = 0
+        ag.notes = "SCREEN: Game Over - try again?"
+        ag.plan_t = 999.0
+        ag.pending_plan = None
+        ag.act_prev = (4.0, _jpeg_bytes(f1))
+        obs2 = SimpleNamespace(image=_jpeg_bytes(f2), elapsed_s=5.0,
+                               info={"width": 120, "height": 120, "description": "test"},
+                               frames=[], last_action={})
+        ag.step(obs2, tools)
+        self.assertEqual(ag.mode, "act")
+        self.assertEqual(self.ns["MANAGER"].calls[-1][2], 2)
+        _, _, ptxt, _, _, _, _, _ = ag._plan_request({"width": 120, "height": 120, "description": "test"}, 6.0, "")
+        self.assertIn("ONE concrete change", ptxt)
 
     @unittest.skipIf(np is None or Image is None, "numpy/Pillow required for runtime agent simulation")
     def test_coach_cache_fb_preserves_user_turn(self):

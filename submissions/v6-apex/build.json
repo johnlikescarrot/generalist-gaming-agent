@@ -39,6 +39,7 @@
     "c13_view_debug_overlay",
     "c13_looping_cycle",
     "c13_warnings_time_stall_helpers",
+    "c13_act_prompt_tail",
     "c13_plan_request_v6",
     "c13_turn_advice_v6",
     "c13_read_advice_v6",

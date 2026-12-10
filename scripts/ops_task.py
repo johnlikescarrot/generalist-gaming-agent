@@ -285,8 +285,18 @@ def task_submit(slug: str, version: int | None, message: str, force: bool = Fals
         save("last_submit.json", {"at": now(), "ref": ref, "version": version,
                                   "state": state, "submitted": False})
         return 7
-    code, out = run(["kaggle", "competitions", "submit", "-c", COMP, "-f", OUTPUT_FILE,
-                     "-k", ref, "-v", str(version), "-m", message], timeout=900)
+    code, out = 1, ""
+    for attempt in range(1, 5):
+        code, out = run(["kaggle", "competitions", "submit", "-c", COMP, "-f", OUTPUT_FILE,
+                         "-k", ref, "-v", str(version), "-m", message], timeout=900)
+        if code == 0:
+            break
+        low = out.lower()
+        if ("pending" in low or "429" in low or "too many" in low) and attempt < 4:
+            log(f"submit slot busy/rate-limited (attempt {attempt}/4); sleeping 120s")
+            time.sleep(120)
+            continue
+        break
     record = {"at": now(), "ref": ref, "version": version, "message": message,
               "exit": code, "submitted": code == 0, "tail": out[-2500:]}
     save("last_submit.json", record)
@@ -313,27 +323,50 @@ def task_output(ref: str, version: int | None) -> int:
     return 0 if code == 0 else 10
 
 
+TRANSIENT_CUDA = ("cuda unavailable", "no cuda gpus", "libcuda.so", "cuda driver",
+                  "failed to load cuda", "nvidia-smi", "no supported device",
+                  "cuda initialization", "no kernel image is available",
+                  "invalid device function", "out of memory")
+
+
+def transient_cuda_sig(text: str) -> str:
+    low = (text or "").lower()
+    for sig in TRANSIENT_CUDA:
+        if sig in low:
+            return sig
+    return ""
+
+
 # ---------------------------------------------------------------------------- full
 def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
     waits = [180, 300, 420, 480, 600]
-    code = 1
-    for attempt in range(len(waits) + 1):
-        code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
-        last = json.loads((OPS / "last_push.json").read_text()) if (OPS / "last_push.json").exists() else {}
-        if code == 0 and last.get("version"):
+    max_rerolls = 4
+    ref, version = ref_from(slug), None
+    for reroll in range(1, max_rerolls + 1):
+        code = 1
+        for attempt in range(len(waits) + 1):
+            code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
+            last = json.loads((OPS / "last_push.json").read_text()) if (OPS / "last_push.json").exists() else {}
+            if code == 0 and last.get("version"):
+                break
+            if last.get("blocked_gpu_slots") and attempt < len(waits):
+                log(f"GPU slots busy (attempt {attempt + 1}/{len(waits) + 1}); sleeping {waits[attempt]}s")
+                time.sleep(waits[attempt])
+                continue
+            return code
+        last = json.loads((OPS / "last_push.json").read_text())
+        ref, version = last["ref"], last["version"]
+        log(f"pushed {ref}/{version} (worker attempt {reroll}/{max_rerolls}); waiting for GPU run (up to {wait_min}m)")
+        code = wait_version(ref, version, wait_min)
+        _, klog = run(["kaggle", "kernels", "logs", f"{ref}/{version}"], timeout=600)
+        (OPS / "last_kernel_log.txt").write_text(klog or "", encoding="utf-8")
+        if code == 0:
             break
-        if last.get("blocked_gpu_slots") and attempt < len(waits):
-            log(f"GPU slots busy (attempt {attempt + 1}/{len(waits) + 1}); sleeping {waits[attempt]}s")
-            time.sleep(waits[attempt])
+        sig = transient_cuda_sig(klog or "")
+        if sig and reroll < max_rerolls:
+            log(f"transient worker error ({sig!r}); re-rolling worker in 60s")
+            time.sleep(60)
             continue
-        return code
-    last = json.loads((OPS / "last_push.json").read_text())
-    ref, version = last["ref"], last["version"]
-    log(f"pushed {ref}/{version}; waiting for GPU run (up to {wait_min}m)")
-    code = wait_version(ref, version, wait_min)
-    _, klog = run(["kaggle", "kernels", "logs", f"{ref}/{version}"], timeout=600)
-    (OPS / "last_kernel_log.txt").write_text(klog or "", encoding="utf-8")
-    if code != 0:
         log("run did not complete; not submitting")
         return code
     sub_rc = task_submit(slug, version, message)
