@@ -575,6 +575,82 @@ def task_ledger(args: dict) -> int:
     return 0
 
 
+def _submissions():
+    st, j = rest(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+    return j if isinstance(j, list) else []
+
+
+def _submitted_versions():
+    out = set()
+    hist = STATE / "ship_history.jsonl"
+    if hist.exists():
+        for line in hist.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except Exception:  # noqa: BLE001
+                continue
+            if r.get("submit") == 200:
+                out.add((r.get("slug"), int(r["version"]) if r.get("version") else None))
+    return out
+
+
+def _try_submit(user: str, slug: str, version, message: str):
+    body = {"fileName": "submission.parquet", "competitionName": COMP,
+            "submissionDescription": message, "kernelOwner": user, "kernelSlug": slug}
+    if version:
+        body["kernelVersion"] = int(version)
+    st, b = rest("https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+                 method="POST", data=body, timeout=180)
+    txt = b if isinstance(b, str) else json.dumps(b)
+    log(f"submit {slug} v{version} -> {st} {txt[:400]}")
+    rec = {"utc": now(), "slug": slug, "version": version, "submit": st, "message": message}
+    with (STATE / "ship_history.jsonl").open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+    return st, txt
+
+
+def task_autosubmit(args: dict) -> int:
+    """One scheduled cycle: submit the best built variant the account is allowed to submit right now.
+
+    Kaggle rejects a code submission while the team has two pending submissions, and pushes fail
+    when both batch GPU sessions are busy - so this is written to do nothing, loudly, in those cases
+    and to make progress as soon as either limit clears.
+    """
+    user = whoami()
+    subs = _submissions()
+    pending = [s for s in subs if str(s.get("status", "")).lower().endswith("pending")]
+    log(f"submissions on record: {len(subs)}, pending: {len(pending)}")
+    if len(pending) >= 2:
+        log("two pending submissions; nothing to do this cycle")
+        task_ledger({})
+        return 0
+    order = args.get("order") or ["gga-v9-coach-act-relay", "gga-v7-controller-nudge", "gga-v5-union-fixes"]
+    done = _submitted_versions()
+    described = " | ".join((s.get("description") or "") for s in subs)
+    for slug in order:
+        st, j = rest(f"https://www.kaggle.com/api/v1/kernels/status?userName={user}&kernelSlug={slug}")
+        status = (j or {}).get("status") if isinstance(j, dict) else None
+        log(f"candidate {slug}: status={status} ({st})")
+        if status != "complete":
+            log(f"  {slug} has no completed version yet; skipping this cycle")
+            continue
+        if (slug, None) in done or slug in described:
+            log(f"  {slug} already submitted")
+            continue
+        # find the version: the kernel metadata carries the current version number
+        vst, vj = rest(f"https://www.kaggle.com/api/v1/kernels/pull/{user}/{slug}")
+        version = None
+        if vst == 200 and isinstance(vj, dict):
+            md = vj.get("metadata") or {}
+            version = md.get("currentVersionNumberNullable") or md.get("currentVersionNumber")
+        log(f"  submitting {slug} version {version}")
+        st, txt = _try_submit(user, slug, version, args.get("messages", {}).get(slug, f"{slug} {now()}"))
+        if st == 200:
+            break
+    task_ledger({})
+    return 0
+
+
 def task_py(args: dict) -> int:
     src = args.get("src") or ""
     if not src:
@@ -589,7 +665,8 @@ def task_py(args: dict) -> int:
 
 TASKS = {"status": task_status, "collect": task_collect, "push": task_push,
          "wait": task_wait, "submit": task_submit, "poll": task_poll, "ship": task_ship,
-         "ship_many": task_ship_many, "ledger": task_ledger, "py": task_py}
+         "ship_many": task_ship_many, "ledger": task_ledger,
+         "autosubmit": task_autosubmit, "py": task_py}
 
 
 def main() -> int:
