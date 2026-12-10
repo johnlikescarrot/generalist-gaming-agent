@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build the "synth" candidate notebook: the best-scoring public stack
-(`ozertuu/gga-sglang-cache-builder`, public 0.429, "Turn-Live Guard") plus a
-small, dependency-closed set of additions from `dosjannazirbayev/notebook47bfca4f36`
-(v34, public 0.401).
+"""Build a controller-capability candidate on the best public GGA notebook.
+
+Base: `ozertuu/gga-agent-0-429` (public 0.429, highest-scoring entry in the
+tracked 2026-12-10 refresh). Donor: a small, dependency-closed set of additions
+from `dosjannazirbayev/notebook47bfca4f36` (v34, public 0.401).
 
 Why this shape
 --------------
@@ -50,7 +51,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = ROOT / "top10"
-BASE_DIR = "08_ozertuu_gga-sglang-cache-builder"
+BASE_DIR = "01_ozertuu_gga-agent-0-429"
 DONOR_DIR = "04_dosjannazirbayev_notebook47bfca4f36"
 CELL_AGENT = 13
 
@@ -170,7 +171,9 @@ def resolve(wanted: set[tuple[str | None, str]], base: dict, donor: dict,
 
     `taken` is shared across calls so a helper pulled in by two dependants is
     only added once."""
-    queue = list(wanted)
+    # Sort set-based roots before traversing them; otherwise process-randomized
+    # hash order can change donor block insertion order between builds.
+    queue = sorted(wanted, key=lambda item: (item[0] or "", item[1]), reverse=True)
     taken = taken if taken is not None else set()
     unresolved: set[str] = set()
     while queue:
@@ -308,8 +311,8 @@ def build(out: Path, name: str) -> Path:
     cells.insert(0, {"cell_type": "markdown", "metadata": {}, "source": [
         f"# GGA synth · {name}\n",
         "\n",
-        "**Base:** `ozertuu/gga-sglang-cache-builder` — public **0.429**, best public notebook on\n",
-        "the Code tab (score-descending, accessible inputs).\n",
+        "**Base:** `ozertuu/gga-agent-0-429` — public **0.429**, highest-scoring public notebook\n",
+        "in the tracked Code-tab snapshot.\n",
         "\n",
         "**Donor:** `dosjannazirbayev/notebook47bfca4f36` (v34) — public **0.401**, most\n",
         "feature-complete fork in the top ten.\n",
