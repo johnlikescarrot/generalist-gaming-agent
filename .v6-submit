@@ -3,4 +3,4 @@ v6-complete submission trigger — bump this file to fire .github/workflows/v6-s
 notebook: submissions/v6-complete/gga-agent-v6-complete.ipynb
 slug: gga-agent-v6-complete
 target: > 0.588 (public leaderboard leader 0.588, best public notebook 0.429)
-fired: 2026-12-10T14:30:00Z
+fired: 2026-12-10T15:36:00Z (retry: GPU sessions were busy 14:27-15:23)
