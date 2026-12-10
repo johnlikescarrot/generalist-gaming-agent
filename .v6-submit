@@ -1,6 +1,5 @@
-v6-complete submission trigger — bump this file to fire .github/workflows/v6-submit-on-push.yml
-
-notebook: submissions/v6-complete/gga-agent-v6-complete.ipynb
-slug: gga-agent-v6-complete
-target: > 0.588 (public leaderboard leader 0.588, best public notebook 0.429)
-fired: 2026-12-10T18:40:00Z (retry 4: 120x90s GPU-gap sniper)
+submit-only trigger for gga-agent-v6-complete version 2 (run completed ~19:00 UTC)
+mode=submit does not push or run: it submits the newest completed kernel version and
+waits out the 2-pending scoring cap (59656882 scores ~20:16 UTC, 59657905 ~20:46 UTC).
+bump this file to fire .github/workflows/v6-submit-on-push.yml in submit-only mode
+fired: 2026-12-10T19:47:00Z

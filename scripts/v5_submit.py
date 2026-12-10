@@ -216,9 +216,15 @@ def push(ref: str) -> int | None:
 def wait_run(ref: str, minutes: float) -> str:
     deadline = time.time() + minutes * 60
     state = "unknown"
+    started = time.time()
     while time.time() < deadline:
         state = status_state(ref)
         step("wait", state=state, left_min=round((deadline - time.time()) / 60, 1))
+        # A freshly pushed version can briefly report the PREVIOUS version's
+        # 'complete'; never trust a terminal state in the first 120 s.
+        if time.time() - started < 120:
+            time.sleep(30)
+            continue
         if state in ("complete", "error") or state.startswith("unknown"):
             break
         time.sleep(90)

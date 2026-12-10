@@ -31,7 +31,7 @@ jobs:
       NOTEBOOK: submissions/v6-complete/gga-agent-v6-complete.ipynb
       SLUG: gga-agent-v6-complete
       MESSAGE: "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)"
-      MODE: full
+      MODE: submit
       WAIT_MIN: "60"
     steps:
       - uses: actions/checkout@v4
