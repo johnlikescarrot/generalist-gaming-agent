@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import shutil
 import time
 from datetime import datetime, timedelta, timezone
@@ -95,10 +94,15 @@ def prepare_kernel_dir(candidate: dict[str, Any], username: str, slug: str, titl
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(notebook, target / notebook.name)
     metadata = read_json(source_dir / "kernel-metadata.json", {})
+    kernel_title = " ".join(
+        part.upper() if part.lower() == "gga" else part.capitalize()
+        for part in slug.split("-")
+    )
     metadata.update(
         {
             "id": f"{username}/{slug}",
-            "title": title,
+            # Kaggle derives a kernel's slug from its title; keep both aligned.
+            "title": kernel_title,
             "code_file": notebook.name,
             "language": "python",
             "kernel_type": "notebook",
@@ -210,15 +214,6 @@ def update_ledger_scores(ledger: dict[str, Any], submissions: list[dict[str, Any
     return ledger
 
 
-def preferred_username() -> str:
-    """Prefer explicit Actions configuration, then the checked-in public account cache."""
-    configured = os.environ.get("KAGGLE_USERNAME", "").strip()
-    if configured:
-        return configured
-    cached = read_json(ROOT / "intel" / "me.json", {}) or {}
-    return str(cached.get("username", "")).strip()
-
-
 def doctor(api, username: str) -> dict[str, Any]:
     limits = api.competition_get_submission_limits(COMPETITION)
     submissions = fetch_submissions(api)
@@ -236,15 +231,9 @@ def doctor(api, username: str) -> dict[str, Any]:
 def main() -> int:
     args = parse_args()
     token = require_token()
-    username_hint = preferred_username()
-    api, username = manual_api(
-        username=username_hint or None,
-        token=token,
-        discover_username=not bool(username_hint),
-    )
-    username = username or username_hint
-    if not username:
-        raise RuntimeError("Could not resolve the Kaggle username; set the KAGGLE_USERNAME Actions secret")
+    api, username = manual_api(token=token, discover_username=args.mode != "doctor")
+    if args.mode == "doctor" and not username:
+        raise RuntimeError("Could not resolve the Kaggle username; set optional KAGGLE_USERNAME secret to skip probing")
     ledger = read_json(LEDGER, {"updated_at": utc_now(), "submissions": []})
 
     if args.mode == "doctor":

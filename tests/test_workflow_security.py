@@ -36,6 +36,10 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertNotRegex(gga, re.compile(r"^  push:", re.MULTILINE))
         self.assertIn("secrets.KAGGLE_API_TOKEN", gga)
 
+    def test_submission_workflow_supplies_known_kernel_owner(self):
+        workflow = (WORKFLOWS / "submit-candidate.yml").read_text(encoding="utf-8")
+        self.assertIn("KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'sonnguyen10' }}", workflow)
+
     def test_push_script_rejects_paths_outside_submissions(self):
         result = subprocess.run(
             [

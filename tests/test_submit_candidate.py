@@ -24,15 +24,6 @@ class SubmitCandidateTests(unittest.TestCase):
         self.assertEqual(submit_candidate.status_name("KernelWorkerStatus.COMPLETE"), "COMPLETE")
         self.assertEqual(submit_candidate.status_name("KERNEL_WORKER_STATUS_RUNNING"), "RUNNING")
 
-    def test_preferred_username_uses_secret_then_cached_account(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            write_json(root / "intel" / "me.json", {"username": "cached-user"})
-            with patch.object(submit_candidate, "ROOT", root), patch.dict("os.environ", {"KAGGLE_USERNAME": "secret-user"}):
-                self.assertEqual(submit_candidate.preferred_username(), "secret-user")
-            with patch.object(submit_candidate, "ROOT", root), patch.dict("os.environ", {"KAGGLE_USERNAME": ""}):
-                self.assertEqual(submit_candidate.preferred_username(), "cached-user")
-
     def test_pending_submission_count_handles_sdk_enum_strings(self):
         rows = [
             {"status": "SubmissionStatus.PENDING"},
@@ -63,6 +54,7 @@ class SubmitCandidateTests(unittest.TestCase):
                     candidate, "tester", "gga-high-performance-v2", "GGA high performance v2"
                 )
             self.assertEqual(metadata["id"], "tester/gga-high-performance-v2")
+            self.assertEqual(metadata["title"], "GGA High Performance V2")
             self.assertIs(metadata["is_private"], True)
             self.assertIs(metadata["enable_internet"], False)
             self.assertIs(metadata["enable_gpu"], True)

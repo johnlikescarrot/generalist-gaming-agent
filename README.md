@@ -2,18 +2,18 @@
 
 Research, tooling and the live submission pipeline for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08; the leaderboard's private **#1 sits at 0.588**, which is the target to beat (**> 0.588**). No score above 0.588 is claimed yet.
 
-The repository includes an experimental exploration-first policy in `notebook/agent.py` and generated submission notebook `notebook/gga_agent.ipynb`, candidate notebooks under `submissions/` (v1 top-10 synthesis, v2 0.429 baseline + guards), and a cells-based notebook pipeline under `notebook_cells/` (built by `scripts/build_cells_notebook.py` into `notebook/notebook.ipynb`, pushed by `submit.yml`). Run CI before use; local tests cannot reproduce the official hidden-game score.
+The repository includes an experimental exploration-first policy in `notebook/agent.py`, earlier candidates under `submissions/`, and the current reproducible submission candidate at `notebook/gga_submission.ipynb`. It is built from the public 0.429 notebook with the V43 turn-live bailout and V34 bounded-replay guard (`python ci/build_candidate.py`; `--check` verifies exact reproducibility). The combined candidate has not been scored, and no score above 0.588 is claimed. Local tests can validate packaging and syntax but cannot reproduce the official hidden-game score.
 
 ## Score-driven GitHub Actions (this branch)
 
 | workflow | trigger | what it does |
 |---|---|---|
-| `submit.yml` | every 2h + manual | Collects scores for **all** pending submissions (any session's), then — when quota allows and nothing is pending — builds `notebook/` from cells, pushes the kernel, waits for the run, submits it, and opens a PR **titled with the resulting score** (`scores/`, `registry.md`) |
+| `submit.yml` | manual | Safe dispatcher to `submit-candidate.yml`; the delegated runner validates candidates, enforces the daily quota/idempotency guard, submits only with the repository `KAGGLE_API_TOKEN` secret, and records a PR-ready ledger. No recurring submit schedule. |
 | `refresh-top10.yml` | weekly + manual | Re-pulls the top-10 code entries (source/outputs/logs) **plus the two official starter notebooks** and harness source; PR under `downloads/` |
 | `dev-run.yml` | manual | Push + run the kernel for debugging **without** consuming a submission; archives logs under `devlogs/` via PR |
 | `probe.yml` | manual | workflow_dispatch input-visibility diagnostic (fake value only) |
 
-PRs are merged automatically per operator instruction and organized by the score of the notebook they delivered (see `registry.md`; `SUBMISSIONS.md` keeps the cross-session ledger).
+The submission workflow records each exact notebook hash, kernel version, submission reference, and returned score in a ledger; it opens a PR for reviewable state changes. A PR merge is a separate GitHub operation and does not itself change Kaggle submission status or scores.
 
 ## GitHub Actions (collection & research, from main)
 
@@ -29,7 +29,9 @@ The scheduled dispatcher is concurrency-limited and delegates to explicit submit
 
 ## Authentication, artifact visibility, and safety
 
-A Kaggle API token was exposed in public workflow revisions. **Treat it as compromised: revoke it and create a fresh token.** Store the fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Workflows use that secret only; never pass Kaggle credentials through dispatch inputs, source files, commits, or logs. The exposed token may remain in public Git history, so removing it from current files does not make it safe to reuse.
+A Kaggle API token was exposed in public workflow revisions. **Treat it as compromised: revoke it in Kaggle and create a fresh token.** Store the fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Workflows use that secret only; never pass Kaggle credentials through dispatch inputs, source files, commits, or logs. The exposed token may remain in public Git history, so removing it from current files does not make it safe to reuse.
+
+The recorded Kaggle submission attempt returned HTTP 403: `competitions.participate` was denied. This indicates the Kaggle account used by the workflow needs competition participation access (join the competition and accept its rules) before a code submission can succeed. A valid API token alone cannot bypass that permission.
 
 Kaggle API requests are rate-limited (HTTP 429) under concurrent load — scripts retry with backoff and keep call counts low. A valid, rotated secret is required to run authenticated Actions jobs.
 

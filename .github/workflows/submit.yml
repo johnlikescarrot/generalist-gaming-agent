@@ -1,106 +1,46 @@
-name: Submit high-performance notebook
-# Collects scores for pending submissions, then (when quota allows and nothing
-# is pending) pushes the current best notebook to Kaggle and submits it.
-# Opens a pull request titled with the resulting score.
+name: Submit high-performance candidate
+
+# Thin manual dispatcher for the single quota-aware Kaggle submission path.
+# The delegated workflow reads only the repository Actions secret and records
+# the exact candidate/version in the ledger before opening a PR.
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: "submit = push+submit when possible; collect = only record scores"
-        type: choice
-        options:
-          - submit
-          - collect
-        default: submit
-      force:
-        description: "Force a submission even if one is pending / quota is low"
-        type: boolean
-        default: false
-  schedule:
-    - cron: "13 */2 * * *" # every 2 hours
+      candidate:
+        description: Candidate name from research/candidates.json (empty selects the next eligible one)
+        required: false
+        default: ""
+      wait_min:
+        description: Minutes to wait for the Kaggle kernel run
+        required: false
+        default: "45"
+
 permissions:
-  contents: write
-  pull-requests: write
+  actions: write
+
 concurrency:
-  group: submit-pipeline
+  group: gga-submit-dispatch
   cancel-in-progress: false
+
 jobs:
-  run:
+  dispatch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install dependencies
-        run: pip install -q "kaggle==2.2.5" six requests
-      - name: Resolve Kaggle token
-        env:
-          SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-          SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
-        run: |
-          set +x
-          TOK="${SECRET_TOKEN:-}"
-          if [ -n "$TOK" ]; then
-            echo "::add-mask::$TOK"
-            mkdir -p "$HOME/.kaggle"
-            printf '%s' "$TOK" > "$HOME/.kaggle/access_token"
-            chmod 600 "$HOME/.kaggle/access_token"
-            echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
-          else
-            echo "::warning::No Kaggle token available; configure repository Actions secret KAGGLE_API_TOKEN"
-          fi
-          if [ -n "${SECRET_USER:-}" ]; then
-            echo "KAGGLE_USERNAME=$SECRET_USER" >> "$GITHUB_ENV"
-            echo "username secret present (len ${#SECRET_USER})"
-          else
-            echo "username secret not set"
-          fi
-      - name: Submit or collect
-        env:
-          MODE: ${{ inputs.mode || 'submit' }}
-          FORCE: ${{ inputs.force }}
-        run: |
-          EXTRA=""
-          if [ "$FORCE" = "true" ]; then EXTRA="--force"; fi
-          set +e
-          python -u scripts/submit_notebook.py --mode "$MODE" --wait-run-min 45 --poll-min 12 $EXTRA 2>&1 | tee /tmp/submit.log
-          rc=${PIPESTATUS[0]}
-          echo "submit exit=$rc" >> "$GITHUB_STEP_SUMMARY"
-          if [ ! -f scores/pr_title.txt ]; then
-            mkdir -p scores
-            { echo "submit script exit=$rc without writing state"; echo '--- log tail ---'; tail -c 3500 /tmp/submit.log; } > scores/last_error.txt
-            python3 - <<'PY'
-          import pathlib, datetime
-          log = pathlib.Path('/tmp/submit.log').read_text(errors='replace')[-3500:]
-          pathlib.Path('scores/pr_title.txt').write_text('submit failed before writing state\n')
-          pathlib.Path('scores/pr_body.md').write_text('```\n' + log + '\n```\n')
-          PY
-          fi
-          exit $rc
-      - name: Open pull request with score update
-        if: always()
+      - name: Dispatch quota-aware Kaggle submit workflow
         env:
           GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+          CANDIDATE: ${{ inputs.candidate }}
+          WAIT_MIN: ${{ inputs.wait_min || '45' }}
         run: |
           set -euo pipefail
-          if [ ! -f scores/pr_title.txt ]; then
-            echo "No state written; nothing to PR."
-            exit 0
+          if ! [[ "$WAIT_MIN" =~ ^[0-9]+$ ]] || [ "$WAIT_MIN" -lt 1 ] || [ "$WAIT_MIN" -gt 180 ]; then
+            echo "::error::wait_min must be between 1 and 180"
+            exit 2
           fi
-          TITLE="$(head -n1 scores/pr_title.txt)"
-          BR="scores/run-$(date -u +%Y%m%d-%H%M%S)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BR"
-          git add scores/ registry.md devlogs/ notebook/notebook.ipynb 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "No score changes to commit."
-            exit 0
-          fi
-          git commit -m "$TITLE"
-          git push origin "$BR"
-          gh pr create --base main --head "$BR" --title "$TITLE" \
-            --body-file scores/pr_body.md \
-            || echo "PR already exists for this branch."
+          args=(--repo "$REPOSITORY" --ref "$REF_NAME" --field mode=submit --field "wait_min=$WAIT_MIN")
+          if [ -n "$CANDIDATE" ]; then args+=(--field "candidate=$CANDIDATE"); fi
+          gh workflow run submit-candidate.yml "${args[@]}"
+          echo "Dispatched submit-candidate.yml on $REF_NAME; follow that workflow run for the Kaggle result."
