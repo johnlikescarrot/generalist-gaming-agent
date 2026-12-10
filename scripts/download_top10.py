@@ -9,6 +9,7 @@ Auth: env KAGGLE_API_TOKEN (KGAT_...) as Bearer, or KAGGLE_USERNAME/KAGGLE_KEY.
 from __future__ import annotations
 
 import argparse
+import os
 import csv
 import hashlib
 import json
