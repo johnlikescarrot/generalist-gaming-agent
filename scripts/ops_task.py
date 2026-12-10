@@ -356,12 +356,13 @@ def main() -> int:
                                      "score", "probe"])
     ap.add_argument("--notebook", default="")
     ap.add_argument("--slug", default="")
-    ap.add_argument("--version", type=int, default=None)
+    ap.add_argument("--version", default="")
     ap.add_argument("--message", default="gga agent")
     ap.add_argument("--wait", action="store_true")
     ap.add_argument("--wait-min", type=int, default=90)
     ap.add_argument("--timeout-min", type=int, default=300)
     a = ap.parse_args()
+    a.version = int(a.version) if str(a.version).strip().isdigit() else None
     OPS.mkdir(parents=True, exist_ok=True)
     credentials()
     if a.task == "state":
