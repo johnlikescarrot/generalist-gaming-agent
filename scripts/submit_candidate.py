@@ -56,13 +56,14 @@ def candidate_notebook(candidate: dict[str, Any]) -> Path:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"Candidate directory escapes repository: {candidate['dir']}")
-    selected = candidate.get("notebook")
+    selected = candidate.get("notebook_file")
     if selected:
-        notebook = (directory / selected).resolve()
-        if not notebook.is_relative_to(directory) or notebook.suffix != ".ipynb":
-            raise ValueError(f"Candidate notebook must be a .ipynb inside {directory}: {selected}")
-        if not notebook.is_file():
-            raise FileNotFoundError(f"Candidate notebook does not exist: {notebook}")
+        relative = Path(str(selected))
+        notebook = (directory / relative).resolve()
+        if relative.is_absolute() or not notebook.is_relative_to(directory):
+            raise ValueError(f"Candidate notebook escapes its directory: {selected}")
+        if notebook.suffix != ".ipynb" or not notebook.is_file():
+            raise ValueError(f"Candidate notebook is missing or not an .ipynb file: {selected}")
         return notebook
     notebooks = sorted(directory.glob("*.ipynb"))
     if len(notebooks) != 1:
@@ -93,10 +94,15 @@ def prepare_kernel_dir(candidate: dict[str, Any], username: str, slug: str, titl
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(notebook, target / notebook.name)
     metadata = read_json(source_dir / "kernel-metadata.json", {})
+    kernel_title = " ".join(
+        part.upper() if part.lower() == "gga" else part.capitalize()
+        for part in slug.split("-")
+    )
     metadata.update(
         {
             "id": f"{username}/{slug}",
-            "title": title,
+            # Kaggle derives a kernel's slug from its title; keep both aligned.
+            "title": kernel_title,
             "code_file": notebook.name,
             "language": "python",
             "kernel_type": "notebook",
@@ -168,6 +174,10 @@ def recent_submission_count(submissions: list[dict[str, Any]], now: datetime | N
     return count
 
 
+def pending_submission_count(submissions: list[dict[str, Any]]) -> int:
+    return sum(status_name(row.get("status", "")) == "PENDING" for row in submissions)
+
+
 def normalize_submission(value: Any) -> dict[str, Any]:
     def get(name: str, default: Any = None) -> Any:
         return getattr(value, name, None) or default
@@ -236,7 +246,16 @@ def main() -> int:
     ledger = update_ledger_scores(ledger, submissions)
     write_json(LEDGER, ledger)
 
-    if args.mode == "poll" or not args.candidate and select_candidate("", ledger) is None:
+    if args.mode == "poll":
+        print("Score ledger refreshed")
+        return 0
+
+    pending = pending_submission_count(submissions)
+    if pending >= 2:
+        print(f"Submission limit reached ({pending} submissions are still pending); no new competition submission made")
+        return 0
+
+    if not args.candidate and select_candidate("", ledger) is None:
         print("No unsubmitted candidate selected; score ledger refreshed")
         return 0
 

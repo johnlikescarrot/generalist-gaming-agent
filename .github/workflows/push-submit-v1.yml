@@ -72,7 +72,7 @@ jobs:
         run: pip install -q 'kaggle==2.2.5' six requests
       - name: Push kernel (+ submit)
         run: |
-          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set the repository Actions secret)"; exit 1; fi
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "::error::KAGGLE_API_TOKEN missing (set repo secret )"; exit 1; fi
           ARGS="--dir '${{ inputs.kernel_dir }}' --title '${{ inputs.title }}' --slug '${{ inputs.slug }}' --message '${{ inputs.message }}' --wait-min '${{ inputs.wait_min }}'"
           if [ -n "${{ inputs.username }}" ]; then ARGS="$ARGS --username '${{ inputs.username }}'"; fi
           if [ -n "${{ inputs.metadata_from }}" ]; then ARGS="$ARGS --metadata-from '${{ inputs.metadata_from }}'"; fi

@@ -37,7 +37,7 @@ jobs:
             chmod 600 "$HOME/.kaggle/access_token"
             echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
           else
-            echo "::warning::No Kaggle token available (repository Actions secret KAGGLE_API_TOKEN)"
+            echo "::warning::No Kaggle token available (repository secret KAGGLE_API_TOKEN)"
           fi
           if [ -n "${SECRET_USER:-}" ]; then
             echo "KAGGLE_USERNAME=$SECRET_USER" >> "$GITHUB_ENV"

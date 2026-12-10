@@ -71,18 +71,39 @@ jobs:
           NAME=$(python -c "import json;print(json.load(open('$V'))['name'])")
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           cat "submissions/$NAME/kernel-metadata.json"
+          cat "submissions/$NAME/variant.json"
 
       - name: Push and submit
         if: ${{ !inputs.build_only }}
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ inputs.user || 'sonnguyen10' }}
+          CANDIDATE_NAME: ${{ steps.build.outputs.name }}
+          WAIT_MIN: ${{ inputs.wait_min || '110' }}
+          DO_SUBMIT: ${{ inputs.submit }}
         run: |
           set -euo pipefail
-          ARGS="--dir submissions/${{ steps.build.outputs.name }} --user ${{ inputs.user || 'sonnguyen10' }} --wait-min ${{ inputs.wait_min || '110' }} --push-wait-min ${{ inputs.push_wait_min || '150' }}"
-          if [ "${{ inputs.submit }}" = "true" ] || [ -z "${{ inputs.submit }}" ]; then ARGS="$ARGS --submit"; fi
-          SW="${{ inputs.score_wait_min }}"
-          if [ -n "$SW" ] && [ "$SW" != "0" ]; then ARGS="$ARGS --score-wait-min $SW"; fi
-          python scripts/push_submit.py $ARGS
+          if [ -z "$KAGGLE_API_TOKEN" ]; then
+            echo "::error::Configure the repository Actions secret KAGGLE_API_TOKEN before dispatching this workflow."
+            exit 1
+          fi
+          python - <<'PY'
+          import json, os, subprocess, sys
+          name = os.environ['CANDIDATE_NAME']
+          meta_path = f"submissions/{name}/variant.json"
+          variant = json.load(open(meta_path, encoding='utf-8'))
+          args = [
+              sys.executable, 'scripts/push_and_submit.py',
+              '--dir', f'submissions/{name}',
+              '--title', variant['title'], '--slug', variant['slug'],
+              '--username', os.environ['KAGGLE_USERNAME'],
+              '--message', f"GGA {name}: {variant.get('hypothesis', 'top-entry synthesis')}",
+              '--wait-min', os.environ['WAIT_MIN'],
+          ]
+          if os.environ.get('DO_SUBMIT', 'true').lower() == 'true':
+              args.append('--submit')
+          raise SystemExit(subprocess.call(args))
+          PY
 
       - name: Record results
         if: always()
@@ -90,10 +111,11 @@ jobs:
           git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
           git add -f submissions
           git commit -m "submission: ${{ steps.build.outputs.name }} result [skip ci]" || echo "nothing"
+          TARGET_BRANCH="${GITHUB_REF_NAME}"
           for i in 1 2 3 4 5; do
-            git fetch origin arena/d59eee47-generalist-gaming-agent
-            git rebase origin/arena/d59eee47-generalist-gaming-agent || git rebase --abort
-            git push origin HEAD:arena/d59eee47-generalist-gaming-agent && break
+            git fetch origin "$TARGET_BRANCH"
+            git rebase "origin/$TARGET_BRANCH" || git rebase --abort
+            if git push origin "HEAD:$TARGET_BRANCH"; then break; fi
             sleep 10
           done
 
