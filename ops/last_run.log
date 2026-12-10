@@ -1,40 +1,47 @@
-    }
-  ],
-  "push_attempts": [],
-  "result": {
-    "submitted": {
-      "ref": "sonnguyen10/gga-agent-v6-complete",
-      "version": 2,
-      "message": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
-      "at": "2026-12-10T20:38:13Z"
-    },
-    "submissions": [
-      {
-        "ref": "59670604",
-        "date": "2026-12-10 20:38:11.173000",
-        "desc": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
-        "status": "SubmissionStatus.PENDING",
-        "public": ""
-      },
-      {
-        "ref": "59657905",
-        "date": "2026-12-10 14:46:11.463000",
-        "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
-        "status": "SubmissionStatus.PENDING",
-        "public": ""
-      },
-      {
-        "ref": "59656882",
-        "date": "2026-12-10 14:16:06.890000",
-        "desc": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
-        "status": "SubmissionStatus.COMPLETE",
-        "public": "0.362"
-      }
-    ],
-    "best_public": 0.403
-  },
-  "mode": "submit",
-  "notebook": "submissions/v6-complete/gga-agent-v6-complete.ipynb",
-  "kernel_ref": "sonnguyen10/gga-agent-v6-complete",
-  "rc": 0
-}
+::add-mask::<token len 37>
+[20:43:56] credentials written (username=sonnguyen10)
+[20:44:02] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c1_v34_multigenre
+[20:44:05] Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c1-v34-multigenre
+[20:44:05] pushed sonnguyen10/gga-c1-v34-multigenre/2 (attempt 1/3); waiting for the run
+[20:44:11] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:44:12] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:44:12] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:45:03] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:45:03] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:45:03] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:45:54] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:45:55] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:45:55] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:46:46] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:46:46] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:46:46] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:47:37] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:47:38] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:47:38] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:48:29] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:48:29] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:48:29] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:49:20] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:49:21] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:49:21] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:50:12] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:50:13] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:50:13] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:51:04] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:51:04] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:51:04] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:51:55] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:51:56] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:51:56] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:52:47] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:52:47] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:52:47] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:53:38] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:53:39] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.RUNNING"
+[20:53:39] sonnguyen10/gga-c1-v34-multigenre/2 -> running
+[20:54:30] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:54:31] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.COMPLETE"
+[20:54:31] sonnguyen10/gga-c1-v34-multigenre/2 -> complete
+[20:54:37] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[20:54:37] sonnguyen10/gga-c1-v34-multigenre/2 has status "KernelWorkerStatus.COMPLETE"
+[20:54:40] {"message": "", "ref": 59671020}
