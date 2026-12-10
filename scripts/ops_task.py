@@ -286,15 +286,15 @@ def task_submit(slug: str, version: int | None, message: str, force: bool = Fals
                                   "state": state, "submitted": False})
         return 7
     code, out = 1, ""
-    for attempt in range(1, 5):
+    for attempt in range(1, 11):
         code, out = run(["kaggle", "competitions", "submit", "-c", COMP, "-f", OUTPUT_FILE,
                          "-k", ref, "-v", str(version), "-m", message], timeout=900)
         if code == 0:
             break
         low = out.lower()
-        if ("pending" in low or "429" in low or "too many" in low) and attempt < 4:
-            log(f"submit slot busy/rate-limited (attempt {attempt}/4); sleeping 120s")
-            time.sleep(120)
+        if ("pending" in low or "400" in low or "429" in low or "too many" in low) and attempt < 10:
+            log(f"submit slot busy/rate-limited (attempt {attempt}/10); sleeping 180s")
+            time.sleep(180)
             continue
         break
     record = {"at": now(), "ref": ref, "version": version, "message": message,
@@ -339,7 +339,7 @@ def transient_cuda_sig(text: str) -> str:
 
 # ---------------------------------------------------------------------------- full
 def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
-    waits = [180, 300, 420, 480, 600]
+    waits = [300] * 12 + [420] * 10  # up to ~130 min waiting for batch GPU sessions to free
     max_rerolls = 4
     ref, version = ref_from(slug), None
     for reroll in range(1, max_rerolls + 1):
