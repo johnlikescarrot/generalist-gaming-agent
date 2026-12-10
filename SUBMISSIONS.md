@@ -21,6 +21,19 @@ and **`gga-agent-v6-complete`** (this branch: v5 synthesis + native drag contrac
 fix + anim-safe taps + turn live-bail + adaptive think + death-learned — see
 `submissions/v6-complete/CHANGES.md`). PR order by expected score in `registry.md`.
 
+## 2026-12-10 20:38 UTC — v6-complete submitted (ref 59670604)
+
+`sonnguyen10/gga-agent-v6-complete` version 2 was accepted as submission
+**`59670604`** ("v6 complete: v5 synthesis + drag contract fix + turn timing +
+adaptive think + death-learned"), scoring now, expected result ~02:38 UTC.
+Also scored since the previous update: `59656882` (v6-union-cadence) = **0.362**.
+The best completed result remains **0.403**; three submissions are scored
+(0.403 / 0.369 / 0.362 / 0.321), two are pending (`59670604`, `59657905`).
+Operational notes recorded in `ops/v5_state.json`: the account's 2 batch GPU
+sessions are continuously contended (push retries needed), a fresh push can
+report the previous version's `complete` (wait_run now guards 120 s), and code
+competition submissions require an explicit `-v <version>`.
+
 ## Awaiting a score
 
 | Submission | Created | Status | Description |
