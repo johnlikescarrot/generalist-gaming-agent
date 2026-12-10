@@ -1,6 +1,9 @@
 __pycache__/
 *.pyc
 .gga/tmp/
+ops/push/
+ops/output/
+work/
 
 # scratch records written by the v5 driver when run outside a workflow
 ops/v5_submissions.csv

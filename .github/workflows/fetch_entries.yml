@@ -9,7 +9,6 @@ on:
   push:
     paths:
       - 'scripts/fetch_top_entries.py'
-      - '.github/workflows/fetch_entries.yml'
 
 permissions:
   contents: write
