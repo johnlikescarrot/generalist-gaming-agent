@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-10T13:53:36Z",
+  "at": "2026-12-10T15:02:04Z",
   "best": 0.403,
-  "n_submissions": 3,
-  "pending": 0,
+  "n_submissions": 5,
+  "pending": 2,
   "scores": [
     0.403,
     0.321,
     0.369
   ],
-  "used_today": 0
+  "used_today": 2
 }
