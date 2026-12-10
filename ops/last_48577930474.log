@@ -1,0 +1,5 @@
+::add-mask::<token len 37>
+[15:15:26] credentials written (username=sonnguyen10)
+[15:15:31] $ kaggle kernels output sonnguyen10/gga-agent-v7-lopure/2 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure
+[15:15:32] Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log
+[15:15:32]   gga-agent-v7-lopure.log (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log)
