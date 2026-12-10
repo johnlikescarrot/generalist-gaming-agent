@@ -188,7 +188,7 @@ def push(ref: str) -> int | None:
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     log(f"push payload: {sorted(p.name for p in folder.iterdir())}")
 
-    waits = [300, 420, 480, 600, 600, 900]
+    waits = [int(w) for w in os.environ.get("GPU_SLOT_WAITS", "300,420,480,600,600,900").split(",") if w.strip()]
     for attempt in range(1, len(waits) + 2):
         code, out = run(["kaggle", "kernels", "push", "-p", str(folder)], timeout=1800)
         low = out.lower()
