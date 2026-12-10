@@ -26,6 +26,11 @@ jobs:
       - name: Install test deps
         run: python -m pip install --upgrade pillow nbformat requests
 
+      - name: Rebuild and verify the competition candidate
+        run: |
+          python ci/build_candidate.py --check
+          python ci/verify_notebook.py notebook/gga_submission.ipynb
+
       - name: Run archive and workflow safety tests
         env:
           PYTHONPATH: scripts
