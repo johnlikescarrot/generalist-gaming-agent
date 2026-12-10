@@ -38,6 +38,19 @@ class ValidateCandidatesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "does not compile"):
                 validation.compile_notebook(path)
 
+    def test_candidate_notebook_uses_metadata_code_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            selected = directory / "selected.ipynb"
+            (directory / "stale-copy.ipynb").write_text("{}", encoding="utf-8")
+            selected.write_text("{}", encoding="utf-8")
+            self.assertEqual(
+                validation.candidate_notebook(directory, {"code_file": "selected.ipynb"}),
+                selected,
+            )
+            with self.assertRaisesRegex(ValueError, "unsafe metadata code_file"):
+                validation.candidate_notebook(directory, {"code_file": "../selected.ipynb"})
+
 
 if __name__ == "__main__":
     unittest.main()

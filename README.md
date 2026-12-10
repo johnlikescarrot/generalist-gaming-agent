@@ -29,9 +29,9 @@ The scheduled dispatcher is concurrency-limited and delegates to explicit submit
 
 ## Authentication, artifact visibility, and safety
 
-A Kaggle API token was exposed in a public workflow revision. **Revoke exposed tokens and generate a fresh one.** The token provided in the latest request should also be treated as compromised. Store a fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, dispatch inputs, commits, or logs. The exposed token may remain in public Git history; deleting a workflow line does not make that token safe to reuse.
+A Kaggle API token was hardcoded in public workflow revisions. **Treat it as compromised: revoke it and generate a fresh one.** Store a fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, dispatch inputs, commits, or logs. The exposed token may remain in public Git history; deleting a workflow line does not make that token safe to reuse.
 
-Workflows read `secrets.KAGGLE_API_TOKEN` first and accept a masked `kaggle_token` dispatch input only as a fallback; values are registered with `::add-mask::` so they never appear in logs. The Kaggle API rate-limits (HTTP 429) under concurrent load — all scripts retry with backoff and keep call counts low.
+Kaggle workflows now read credentials only from the repository Actions secret `secrets.KAGGLE_API_TOKEN`; they do not accept tokens as dispatch inputs or contain fallback values. Configure a freshly rotated token before running authenticated Actions. The Kaggle API rate-limits (HTTP 429) under concurrent load — all scripts retry with backoff and keep call counts low.
 
 This repository is public. Its GitHub Actions artifacts may be accessible to repository readers. Before running a collection workflow, confirm Kaggle's competition and each data/model source's license and access terms permit storing the downloaded inputs and outputs in an artifact here. The workflows keep bulk model weights out of Git, but artifacts are still hosted by GitHub.
 

@@ -53,6 +53,21 @@ class SubmitCandidateTests(unittest.TestCase):
             self.assertEqual(metadata["model_sources"], ["owner/model/transformers/default/1"])
             self.assertTrue((target / "kernel-metadata.json").exists())
 
+    def test_candidate_notebook_honors_kernel_metadata_code_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            selected = source / "gga-improved-v1.ipynb"
+            selected.write_text("{}", encoding="utf-8")
+            (source / "stale-copy.ipynb").write_text("{}", encoding="utf-8")
+            write_json(source / "kernel-metadata.json", {"code_file": selected.name})
+            with patch.object(submit_candidate, "ROOT", root):
+                self.assertEqual(
+                    submit_candidate.candidate_notebook({"dir": "submissions/v1"}),
+                    selected,
+                )
+
     def test_select_candidate_skips_submitted_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

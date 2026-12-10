@@ -5,10 +5,6 @@ name: Submit high-performance notebook
 on:
   workflow_dispatch:
     inputs:
-      kaggle_token:
-        description: "Kaggle API token (only if the repo secret is not configured)"
-        required: false
-        default: ""
       mode:
         description: "submit = push+submit when possible; collect = only record scores"
         type: choice
@@ -43,10 +39,9 @@ jobs:
         env:
           SECRET_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           SECRET_USER: ${{ secrets.KAGGLE_USERNAME }}
-          INPUT_TOKEN: ${{ inputs.kaggle_token }}
         run: |
           set +x
-          TOK="${SECRET_TOKEN:-$INPUT_TOKEN}"
+          TOK="${SECRET_TOKEN:-}"
           if [ -n "$TOK" ]; then
             echo "::add-mask::$TOK"
             mkdir -p "$HOME/.kaggle"
@@ -54,7 +49,7 @@ jobs:
             chmod 600 "$HOME/.kaggle/access_token"
             echo "KAGGLE_API_TOKEN=$TOK" >> "$GITHUB_ENV"
           else
-            echo "::warning::No Kaggle token available; collect will fail"
+            echo "::warning::No Kaggle token available; configure repository Actions secret KAGGLE_API_TOKEN"
           fi
           if [ -n "${SECRET_USER:-}" ]; then
             echo "KAGGLE_USERNAME=$SECRET_USER" >> "$GITHUB_ENV"

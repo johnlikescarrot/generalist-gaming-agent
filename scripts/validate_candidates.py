@@ -57,17 +57,34 @@ def compile_notebook(path: Path) -> dict[str, Any]:
     }
 
 
+def candidate_notebook(directory: Path, metadata: dict[str, Any]) -> Path:
+    """Resolve the notebook declared in Kaggle metadata, with safe fallback."""
+    code_file = metadata.get("code_file")
+    if code_file:
+        name = Path(str(code_file))
+        if name.is_absolute() or "\\" in str(code_file) or len(name.parts) != 1 or name.suffix.lower() != ".ipynb":
+            raise ValueError(f"unsafe metadata code_file: {code_file!r}")
+        notebook = (directory / name).resolve()
+        if not notebook.is_relative_to(directory.resolve()):
+            raise ValueError(f"metadata code_file escapes candidate directory: {code_file!r}")
+        if not notebook.is_file():
+            raise ValueError(f"metadata code_file does not exist: {notebook}")
+        return notebook
+    notebooks = sorted(directory.glob("*.ipynb"))
+    if len(notebooks) != 1:
+        raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
+    return notebooks[0]
+
+
 def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"candidate directory escapes repository: {candidate['dir']}")
-    notebooks = sorted(directory.glob("*.ipynb"))
-    if len(notebooks) != 1:
-        raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
     metadata_path = directory / "kernel-metadata.json"
     if not metadata_path.exists():
         raise ValueError(f"missing {metadata_path}")
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    notebook = candidate_notebook(directory, metadata)
     if metadata.get("kernel_type") != "notebook":
         raise ValueError("kernel_type must be notebook")
     if metadata.get("enable_gpu") is not True:
@@ -79,14 +96,14 @@ def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"missing metadata source list: {key}")
     if TOKEN_RE.search(metadata_path.read_text(encoding="utf-8")):
         raise ValueError("credential literal found in metadata")
-    summary = compile_notebook(notebooks[0])
+    summary = compile_notebook(notebook)
     provenance_path = directory / "provenance.json"
     if provenance_path.exists():
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         expected = provenance.get("notebook_sha256")
         if expected and expected != summary["sha256"]:
             raise ValueError("notebook hash does not match provenance.json")
-    return {"candidate": candidate["candidate"], "notebook": str(notebooks[0].relative_to(ROOT)), **summary}
+    return {"candidate": candidate["candidate"], "notebook": str(notebook.relative_to(ROOT)), **summary}
 
 
 def main() -> int:

@@ -14,11 +14,15 @@ class WorkflowSecurityTests(unittest.TestCase):
     def test_no_kaggle_token_literal_or_dispatch_input(self):
         token_value = re.compile(r"KGAT_[A-Za-z0-9_-]{20,}")
         token_inputs = re.compile(r"^      (?:kaggle_api_token|kaggle_token)\s*:", re.MULTILINE)
+        encoded_token_env = re.compile(r"^\s*KAGGLE_TOK_B64\s*:\s*[A-Za-z0-9+/=]{20,}", re.MULTILINE)
+        inline_secret_fallback = re.compile(r"secrets\.KAGGLE_API_TOKEN\s*\|\|\s*['\"]")
         for path in WORKFLOWS.glob("*.yml"):
             text = path.read_text(encoding="utf-8")
             with self.subTest(workflow=path.name):
                 self.assertIsNone(token_value.search(text), "credential-like literal found in workflow")
                 self.assertIsNone(token_inputs.search(text), "Kaggle token must not be a dispatch input")
+                self.assertIsNone(encoded_token_env.search(text), "encoded Kaggle token found in workflow")
+                self.assertIsNone(inline_secret_fallback.search(text), "inline credential fallback found")
 
     def test_submission_is_manual_and_opt_in(self):
         push_submit = (WORKFLOWS / "push-submit.yml").read_text(encoding="utf-8")
