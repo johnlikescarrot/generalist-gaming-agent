@@ -16,8 +16,11 @@ import os
 import random
 import re
 import stat
+import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 import zipfile
 from collections import Counter
 from dataclasses import dataclass, field

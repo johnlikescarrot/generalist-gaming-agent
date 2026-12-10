@@ -39,9 +39,11 @@ This repository is public. Its GitHub Actions artifacts may be accessible to rep
 
 The current Kaggle CLI provides score-descending ordering but does not expose numeric scores in its kernel-list response. The collector records server order and best-effort score/version metadata scraped from each public code page; failed lookups remain unknown rather than being inferred. The browser URL's `excludeNonAccessedDatasources=true` filter has no equivalent CLI option; inaccessible dependencies are reported in the collection manifest. Standard Kaggle API/CLI endpoints also cannot guarantee a complete copy of every historical run log or access-restricted source.
 
-See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), and [the submission ledger](SUBMISSIONS.md).
+See [the leaderboard snapshot and entry findings](docs/top-entry-research.md), [the analysis/collection notes](ANALYSIS.md), the [2026-12-10 corpus/submission assessment](docs/assessment-2026-12-10.md), and [the submission ledger](SUBMISSIONS.md).
 
-## Current status (2026-12-08, this session)
+## Status snapshot (last Kaggle refresh: 2026-12-08)
+
+The table below is historical local evidence, not a live leaderboard/API poll. The 2026-12-10 audit is in [docs/assessment-2026-12-10.md](docs/assessment-2026-12-10.md); no new Kaggle score was verified in this turn.
 
 | Item | State |
 |---|---|
