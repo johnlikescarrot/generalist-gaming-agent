@@ -1,15 +1,13 @@
 {
   "task": "ship_many",
   "args": {
-    "budget_s": 15000,
+    "budget_s": 14000,
     "timeout_s": 2400,
     "items": [
-      {"nbdir": "notebook/gga_v5", "slug": "gga-v5-union-fixes",
-       "message": "GGA v5: 0.429 + 6 fixes + V43 live bailout + endgame urgency + stagnation cadence"},
-      {"nbdir": "notebook/gga_v7", "slug": "gga-v7-controller-nudge",
-       "message": "GGA v7: v5 stack + controller-first coach prompt"}
+      {"nbdir": "notebook/gga_v9", "slug": "gga-v9-coach-act-relay",
+       "message": "GGA v9: v8 (union fixes + cadence + controller nudge) + coach ACT relay"}
     ]
   },
-  "utc": "2026-12-10T02:00:00Z",
-  "note": "v6 already submitted (ref 59656882); ship the control (v5) and the controller-nudge variant (v7)"
+  "utc": "2026-12-10T03:35:00Z",
+  "note": "queued behind the v5/v7 ship run in the same concurrency group"
 }
