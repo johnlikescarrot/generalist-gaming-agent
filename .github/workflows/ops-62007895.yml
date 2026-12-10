@@ -88,9 +88,19 @@ jobs:
         run: |
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
+          {
+            echo "ci: ops run $GITHUB_RUN_ID"
+            echo
+            echo "=== workdir ==="
+            pwd
+            echo "=== .gga tree ==="
+            find .gga -maxdepth 2 -newermt '-2 hours' -type f | head -40
+            echo "=== task.log (tail 400 lines) ==="
+            tail -400 .gga/logs/task.log 2>/dev/null || echo "NO TASK LOG"
+          } > /tmp/msg.txt
           git add -A .gga scores submission_logs notebooks 2>/dev/null || true
-          git status --short | head -50
-          git commit -m "ci: ops run $GITHUB_RUN_ID [skip ci]" || echo "no changes to commit"
+          git status --short | head -30
+          git commit --allow-empty -F /tmp/msg.txt || echo "commit failed"
           PUSHED=0
           for i in 1 2 3; do
             git fetch origin "$BRANCH" || true
@@ -102,12 +112,11 @@ jobs:
             {
               echo "CI-RESULT run=$GITHUB_RUN_ID push=failed"
               echo '```'
-              head -c 55000 .gga/logs/task.log 2>/dev/null
+              head -c 55000 /tmp/msg.txt
               echo '```'
             } > /tmp/body.md
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/134/comments" -F body=@/tmp/body.md && echo COMMENTED || { echo NO_CHANNEL; exit 1; }
           fi
-          git log --oneline -3
 
       - name: Upload logs
         if: always()
