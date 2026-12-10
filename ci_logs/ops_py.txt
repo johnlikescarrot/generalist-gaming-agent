@@ -1,31 +1,7 @@
-utc=2026-12-10T15:18:31Z rc=0 task=py sha=c02a245
+utc=2026-12-10T16:16:22Z rc=0 task=py sha=4bfea6e
 
-== ops task: py {"src": "import json,subprocess\nout=subprocess.run(['kaggle','kernels','list','--mine','--page-size','25','--sort-by','dateRun'],capture_output=True,text=True)\nlog(out.stdout[-3000:])\nlog(out.stderr[-1000:])\nrows=[]\nfor slug in ['gga-v5-union-fixes','gga-v6-union-cadence','gga-v7-controller-nudge','gga-v9-coach-act-relay']:\n    st,j=rest(f'https://www.kaggle.com/api/v1/kernels/status?userNam (token len=37) utc=2026-12-10T15:18:30Z
-00           0  
-sonnguyen10/gga-v7-synthesis                            GGA v7 synthesis                                Sơn Nguyễn  2026-12-10 14:57:08.350000           0  
-sonnguyen10/gga-v5-union-fixes                          GGA v5 union fixes                              Sơn Nguyễn  2026-12-10 14:56:16.097000           0  
-                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
-                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
-sonnguyen10/gga-agent-v6-apex                           GGA Agent v6 Apex                               Sơn Nguyễn  2026-12-10 14:46:30.473000           0  
-sonnguyen10/gga-c2-hybrid-antihijack                    GGA C2 Hybrid Antihijack                        Sơn Nguyễn  2026-12-10 14:33:33.450000           0  
-sonnguyen10/gga-v6-union-cadence                        GGA v6 union cadence                            Sơn Nguyễn  2026-12-10 14:15:22.333000           0  
-sonnguyen10/gga-agent-v5-guards                         GGA Agent v5 Guards                             Sơn Nguyễn  2026-12-10 14:13:05.987000           0  
-                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
-sonnguyen10/gga-improved-v1                             GGA Improved V1                                 Sơn Nguyễn  2026-12-10 14:05:12.743000           0  
-sonnguyen10/gga-v1-429-turnmode                         GGA v1 429 TurnMode                             Sơn Nguyễn  2026-12-08 22:30:54.413000           0  
-sonnguyen10/gga-apex                                    GGA APEX                                        Sơn Nguyễn  2026-12-08 22:26:09.517000           0  
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns  GGA Agent v1 | 64k Replay Coach + Faster Turns  Sơn Nguyễn  2026-12-08 21:36:58.217000           7  
-sonnguyen10/gga-v3-opener-guard                         GGA v3 opener guard                             Sơn Nguyễn  2026-12-08 21:28:06.927000           0  
-sonnguyen10/gga-hpa-v3                                  GGA HPA v3                                      Sơn Nguyễn  2026-12-08 21:13:01.390000           0  
-sonnguyen10/gga-v4-fixes-plus                           GGA v4 fixes plus                               Sơn Nguyễn  2026-12-08 21:07:19.783000           0  
-sonnguyen10/gga-v3-adaptive                             Gga V3 Adaptive                                 Sơn Nguyễn  2026-12-08 21:04:41.320000           0  
-sonnguyen10/gga-v1-baseline-0429                        GGA v1 baseline 0429                            Sơn Nguyễn  2026-12-08 20:53:15.003000           0  
-                                                        [Private Notebook]                                          2010-04-01 00:00:00                  0  
-
-
-gga-v5-union-fixes: 200 {'status': 'complete', 'failureMessage': '', 'hasFailureMessage': False}
-gga-v6-union-cadence: 200 {'status': 'complete', 'failureMessage': '', 'hasFailureMessage': False}
-gga-v7-controller-nudge: 404 {"code":404,"message":"No runs found for this kernel."}
-gga-v9-coach-act-relay: 403 {"code":403,"message":"Permission \u0027kernels.get\u0027 was denied"}
-wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/kernel_status_now.json (648 bytes)
+== ops task: py {"src": "import json\nst, j = rest('https://www.kaggle.com/api/v1/kernels/list/sonnguyen10/gga-v5-union-fixes')\nlog(f'list -> {st} {json.dumps(j)[:700]}')\nst2, subs = rest('https://www.kaggle.com/api/v1/competitions/submissions/list/generalist-gaming-agent')\ndesc = [s.get('description') for s in (subs if isinstance(subs,list) else [])]\nlog('submissions: ' + json.dumps(desc)[:600])\nif not any( (token len=37) utc=2026-12-10T16:16:21Z
+list -> 404 "\r\n\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n  <title>Kaggle: Your Home for Data Science</title>\r\n  <meta charset=\"utf-8\" />\r\n    <meta name=\"robots\" content=\"index, follow\" />\r\n  <meta name=\"description\" content=\"Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons.\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0\">\r\n  <meta name=\"theme-color\" content=\"#008ABC\" />\r\n  <script nonce=\"pD1MSenwucuCkl3C&#x2B;4NbWw==\" type=\"text/javascri
+submissions: ["c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate", "GGA v6: v5 stack + coach every 10s and 1400 coach tokens", "GGA variant", "s10 v2: opener/restart guard + proven 0.429 stack", "probe: can we submit a public kernel"]
+submit v5 v1 -> 400 {"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring.","status":"FAILED_PRECONDITION"}}
 == ops task py rc=0
