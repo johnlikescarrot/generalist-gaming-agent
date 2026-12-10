@@ -1,0 +1,221 @@
+::add-mask::<token len 37>
+[16:32:43] credentials written (username=sonnguyen10)
+[16:32:49] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[16:32:52] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:32:52] both batch GPU sessions are busy; sleeping 420s (attempt 1/9)
+[16:39:58] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[16:40:00] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:40:00] both batch GPU sessions are busy; sleeping 420s (attempt 2/9)
+[16:47:06] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[16:47:08] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:47:08] both batch GPU sessions are busy; sleeping 420s (attempt 3/9)
+[16:54:14] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[16:54:15] Kernel push error: Maximum batch GPU session count of 2 reached.
+[16:54:15] both batch GPU sessions are busy; sleeping 420s (attempt 4/9)
+[17:01:21] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[17:01:23] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:01:23] both batch GPU sessions are busy; sleeping 420s (attempt 5/9)
+[17:08:29] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[17:08:31] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:08:31] both batch GPU sessions are busy; sleeping 420s (attempt 6/9)
+[17:15:37] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[17:15:39] Kernel push error: Maximum batch GPU session count of 2 reached.
+[17:15:39] both batch GPU sessions are busy; sleeping 420s (attempt 7/9)
+[17:22:45] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[17:22:47] Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-union
+[17:22:47] pushed sonnguyen10/gga-agent-v6-union/4 (attempt 1/3); waiting for the run
+[17:22:53] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:22:54] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:22:54] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:23:45] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:23:46] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:23:46] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:24:37] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:24:38] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:24:38] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:25:29] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:25:29] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:25:29] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:26:20] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:26:21] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:26:21] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:27:12] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:27:13] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:27:13] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:28:04] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:28:04] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:28:04] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:28:55] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:28:56] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:28:56] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:29:47] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:29:47] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:29:47] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:30:38] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:30:39] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:30:39] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:31:30] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:31:31] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:31:31] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:32:22] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:32:22] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:32:22] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:33:13] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:33:14] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:33:14] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:34:05] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:34:06] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:34:06] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:34:57] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:34:57] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:34:57] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:35:48] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:35:49] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:35:49] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:36:40] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:36:41] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:36:41] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:37:32] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:37:32] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:37:32] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:38:23] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:38:24] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:38:24] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:39:15] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:39:16] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:39:16] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:40:07] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:40:07] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:40:07] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:40:58] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:40:59] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:40:59] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:41:50] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:41:51] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:41:51] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:42:42] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:42:42] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:42:42] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:43:33] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:43:34] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.QUEUED"
+[17:43:34] sonnguyen10/gga-agent-v6-union/4 -> queued
+[17:44:25] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:44:26] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.RUNNING"
+[17:44:26] sonnguyen10/gga-agent-v6-union/4 -> running
+[17:45:17] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:45:17] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.RUNNING"
+[17:45:17] sonnguyen10/gga-agent-v6-union/4 -> running
+[17:46:08] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/4
+[17:46:09] sonnguyen10/gga-agent-v6-union/4 has status "KernelWorkerStatus.ERROR"
+[17:46:09] sonnguyen10/gga-agent-v6-union/4 -> error
+[17:46:09] run did not complete (exit 7); re-pushing
+[17:48:15] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[17:48:18] Kernel version 5 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-union
+[17:48:18] pushed sonnguyen10/gga-agent-v6-union/5 (attempt 2/3); waiting for the run
+[17:48:24] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:48:25] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:48:25] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:49:16] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:49:16] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:49:16] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:50:07] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:50:08] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:50:08] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:50:59] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:51:00] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:51:00] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:51:51] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:51:51] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:51:51] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:52:42] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:52:43] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:52:43] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:53:34] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:53:35] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:53:35] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:54:26] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:54:26] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:54:26] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:55:17] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:55:18] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:55:18] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:56:09] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:56:10] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:56:10] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:57:01] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:57:01] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:57:01] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:57:52] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:57:53] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:57:53] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:58:44] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:58:45] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:58:45] sonnguyen10/gga-agent-v6-union/5 -> queued
+[17:59:36] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[17:59:36] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[17:59:36] sonnguyen10/gga-agent-v6-union/5 -> queued
+[18:00:27] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:00:28] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[18:00:28] sonnguyen10/gga-agent-v6-union/5 -> queued
+[18:01:19] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:01:20] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[18:01:20] sonnguyen10/gga-agent-v6-union/5 -> queued
+[18:02:11] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:02:11] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[18:02:11] sonnguyen10/gga-agent-v6-union/5 -> queued
+[18:03:02] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:03:03] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[18:03:03] sonnguyen10/gga-agent-v6-union/5 -> queued
+[18:03:54] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:03:55] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.QUEUED"
+[18:03:55] sonnguyen10/gga-agent-v6-union/5 -> queued
+[18:04:46] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:04:46] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.RUNNING"
+[18:04:46] sonnguyen10/gga-agent-v6-union/5 -> running
+[18:05:37] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:05:38] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.RUNNING"
+[18:05:38] sonnguyen10/gga-agent-v6-union/5 -> running
+[18:06:29] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:06:30] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.RUNNING"
+[18:06:30] sonnguyen10/gga-agent-v6-union/5 -> running
+[18:07:21] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/5
+[18:07:21] sonnguyen10/gga-agent-v6-union/5 has status "KernelWorkerStatus.ERROR"
+[18:07:21] sonnguyen10/gga-agent-v6-union/5 -> error
+[18:07:21] run did not complete (exit 7); re-pushing
+[18:09:27] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_union
+[18:09:30] Kernel version 6 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-union
+[18:09:30] pushed sonnguyen10/gga-agent-v6-union/6 (attempt 3/3); waiting for the run
+[18:09:36] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:09:37] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:09:37] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:10:28] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:10:28] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:10:28] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:11:19] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:11:20] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:11:20] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:12:11] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:12:12] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:12:12] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:13:03] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:13:03] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:13:03] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:13:54] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:13:55] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:13:55] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:14:46] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:14:47] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:14:47] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:15:38] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:15:39] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.QUEUED"
+[18:15:39] sonnguyen10/gga-agent-v6-union/6 -> queued
+[18:16:30] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:16:30] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.RUNNING"
+[18:16:30] sonnguyen10/gga-agent-v6-union/6 -> running
+[18:17:21] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:17:22] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.RUNNING"
+[18:17:22] sonnguyen10/gga-agent-v6-union/6 -> running
+[18:18:13] $ kaggle kernels status sonnguyen10/gga-agent-v6-union/6
+[18:18:14] sonnguyen10/gga-agent-v6-union/6 has status "KernelWorkerStatus.ERROR"
+[18:18:14] sonnguyen10/gga-agent-v6-union/6 -> error
+[18:18:14] run did not complete (exit 7); not submitting
