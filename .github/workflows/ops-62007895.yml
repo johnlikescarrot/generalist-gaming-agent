@@ -101,7 +101,7 @@ jobs:
             echo "=== task.log (tail 400 lines) ==="
             tail -400 .gga/logs/task.log 2>/dev/null || echo "NO TASK LOG"
           } > /tmp/msg.txt
-          git add -A .gga scores submission_logs notebooks 2>/dev/null || true
+          git add -A -- .gga scores notebooks docs || true
           git status --short | head -30
           git commit --allow-empty -F /tmp/msg.txt || echo "commit failed"
           PUSHED=0
