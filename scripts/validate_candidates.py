@@ -57,26 +57,37 @@ def compile_notebook(path: Path) -> dict[str, Any]:
     }
 
 
+def candidate_notebook(candidate: dict[str, Any], directory: Path) -> Path:
+    """Resolve one notebook, allowing an explicit filename in multi-notebook dirs."""
+    metadata: dict[str, Any] = {}
+    try:
+        metadata = json.loads((directory / "kernel-metadata.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        pass
+    selected = candidate.get("notebook_file") or candidate.get("notebook") or metadata.get("code_file")
+    if selected:
+        relative = Path(str(selected))
+        notebook = (directory / relative).resolve()
+        if relative.is_absolute() or not notebook.is_relative_to(directory):
+            raise ValueError(f"candidate notebook escapes its directory: {selected}")
+        if notebook.suffix.lower() != ".ipynb" or not notebook.is_file():
+            raise ValueError(f"candidate notebook is missing or not an .ipynb file: {selected}")
+        return notebook
+    notebooks = sorted(directory.glob("*.ipynb"))
+    if len(notebooks) != 1:
+        raise ValueError(f"expected one notebook or an explicit code_file in {directory}, found {len(notebooks)}")
+    return notebooks[0]
+
+
 def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"candidate directory escapes repository: {candidate['dir']}")
-    notebooks = sorted(directory.glob("*.ipynb"))
+    notebook = candidate_notebook(candidate, directory)
     metadata_path = directory / "kernel-metadata.json"
     if not metadata_path.exists():
         raise ValueError(f"missing {metadata_path}")
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-    notebook_name = candidate.get("notebook") or metadata.get("code_file")
-    if notebook_name:
-        notebook_path = (directory / notebook_name).resolve()
-        if not notebook_path.is_relative_to(directory) or notebook_path.suffix.lower() != ".ipynb":
-            raise ValueError(f"candidate code_file must be an .ipynb inside {directory}: {notebook_name!r}")
-        if not notebook_path.is_file():
-            raise ValueError(f"candidate notebook does not exist: {notebook_path}")
-    elif len(notebooks) == 1:
-        notebook_path = notebooks[0]
-    else:
-        raise ValueError(f"expected one notebook or an explicit metadata code_file in {directory}, found {len(notebooks)}")
     if metadata.get("kernel_type") != "notebook":
         raise ValueError("kernel_type must be notebook")
     if metadata.get("enable_gpu") is not True:
@@ -88,14 +99,14 @@ def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"missing metadata source list: {key}")
     if TOKEN_RE.search(metadata_path.read_text(encoding="utf-8")):
         raise ValueError("credential literal found in metadata")
-    summary = compile_notebook(notebook_path)
+    summary = compile_notebook(notebook)
     provenance_path = directory / "provenance.json"
     if provenance_path.exists():
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         expected = provenance.get("notebook_sha256")
         if expected and expected != summary["sha256"]:
             raise ValueError("notebook hash does not match provenance.json")
-    return {"candidate": candidate["candidate"], "notebook": str(notebook_path.relative_to(ROOT)), **summary}
+    return {"candidate": candidate["candidate"], "notebook": str(notebook.relative_to(ROOT)), **summary}
 
 
 def main() -> int:

@@ -2,7 +2,7 @@
 
 Research, tooling and the live submission pipeline for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08; the leaderboard's private **#1 sits at 0.588**, which is the target to beat (**> 0.588**). No score above 0.588 is claimed yet.
 
-The repository includes an experimental exploration-first policy in `notebook/agent.py` and generated submission notebook `notebook/gga_agent.ipynb`, candidate notebooks under `submissions/` (v1 top-10 synthesis, v2 0.429 baseline + guards), and a cells-based notebook pipeline under `notebook_cells/` (built by `scripts/build_cells_notebook.py` into `notebook/notebook.ipynb`, pushed by `submit.yml`). Run CI before use; local tests cannot reproduce the official hidden-game score.
+The repository includes an experimental exploration-first policy in `notebook/agent.py`, earlier candidates under `submissions/`, and the current reproducible submission candidate at `notebook/gga_submission.ipynb`. It is built from the public 0.429 notebook with the V43 turn-live bailout and V34 bounded-replay guard (`python ci/build_candidate.py`; `--check` verifies exact reproducibility). The combined candidate has not been scored, and no score above 0.588 is claimed. Local tests can validate packaging and syntax but cannot reproduce the official hidden-game score.
 
 ## Score-driven GitHub Actions (this branch)
 
@@ -29,9 +29,11 @@ The scheduled dispatcher is concurrency-limited and delegates to explicit submit
 
 ## Authentication, artifact visibility, and safety
 
-A Kaggle API token was exposed in a public workflow revision. **Revoke exposed tokens and generate a fresh one.** The token provided in the latest request should also be treated as compromised. Store a fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Do not put credentials in source files, dispatch inputs, commits, or logs. The exposed token may remain in public Git history; deleting a workflow line does not make that token safe to reuse.
+A Kaggle API token was exposed in public workflow revisions. **Treat it as compromised: revoke it in Kaggle and create a fresh token.** Store the fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Workflows use that secret only; never pass Kaggle credentials through dispatch inputs, source files, commits, or logs. The exposed token may remain in public Git history, so removing it from current files does not make it safe to reuse.
 
-Workflows now read Kaggle credentials only from the repository Actions secret `KAGGLE_API_TOKEN`; token-valued dispatch inputs and hard-coded fallback credentials have been removed from workflow files. Keep the secret masked and rotate it if it was ever exposed. The Kaggle API rate-limits (HTTP 429) under concurrent load — collection scripts use paced retries.
+The recorded Kaggle submission attempt returned HTTP 403: `competitions.participate` was denied. This indicates the Kaggle account used by the workflow needs competition participation access (join the competition and accept its rules) before a code submission can succeed. A valid API token alone cannot bypass that permission.
+
+Kaggle API requests are rate-limited (HTTP 429) under concurrent load — scripts retry with backoff and keep call counts low. A valid, rotated secret is required to run authenticated Actions jobs.
 
 This repository is public. Its GitHub Actions artifacts may be accessible to repository readers. Before running a collection workflow, confirm Kaggle's competition and each data/model source's license and access terms permit storing the downloaded inputs and outputs in an artifact here. The workflows keep bulk model weights out of Git, but artifacts are still hosted by GitHub.
 
