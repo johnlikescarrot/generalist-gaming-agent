@@ -1,74 +1,128 @@
 ::add-mask::<token len 37>
-[14:14:18] credentials written (username=sonnguyen10)
-[14:14:23] $ kaggle competitions submissions -c generalist-gaming-agent --csv
-[14:14:24] ref,fileName,date,description,status,publicScore,privateScore
-59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
-59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
-59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
-[14:14:29] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
-[14:14:30] Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJckspFS8J5QWQvTdQj9hURswSbrmXL3xtSUg4W5ay6uhQn9Ha4Muf1BUar6hoUlqea8
-teamId,teamName,submissionDate,score
-17457080,Daniel Franzen,2026-12-10 04:30:41.933000,0.588
-17451568,Majkel,2026-12-06 08:44:10.776000,0.505
-17459481,Elias T.-H. Shieh,2026-12-03 03:03:38.930000,0.494
-17471660,Android,2026-12-06 12:20:58.330000,0.490
-17523007,Naoism,2026-12-10 05:32:48.040000,0.484
-17431655,Zero,2026-12-10 04:58:44.993000,0.478
-17431467,Keith Tyser,2026-12-07 16:46:26.993000,0.477
-17481541,root,2026-12-10 06:19:04.226000,0.473
-17430219,Emre Cirak,2026-12-09 19:37:27.273000,0.446
-17523811,amashigure,2026-12-10 06:24:18.873000,0.445
-17430967,Dries,2026-12-08 11:34:13.100000,0.444
-17443123,Lebxgue.,2026-12-06 14:12:01.310000,0.441
-17460671,Kagozi Alex,2026-12-10 04:06:06.316000,0.439
-17508113,Jiawei Liu159,2026-12-10 02:41:17.730000,0.436
-17474820,Mazka Buana Hidayat,2026-12-07 06:17:44.433000,0.434
-17528581,idreamer,2026-12-09 20:39:22.780000,0.434
-17460682,Mengfei Li,2026-12-09 06:17:49.440000,0.433
-17497368,maniginam,2026-12-09 16:50:08.130000,0.433
-17496151,yus-e,2026-12-09 11:36:50.453000,0.433
-17469135,hwlee,2026-12-10 06:18:45.046000,0.431
-[14:14:35] $ kaggle kernels list --mine --page-size 50 --csv
-[14:14:35] ref,title,author,lastRunTime,totalVotes
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 21:36:58.217000,7
-sonnguyen10/gga-v1-top10-synthesis,GGA V1 Top10 Synthesis,Sơn Nguyễn,2026-12-08 17:12:19.127000,1
-sonnguyen10/gga-apex,GGA APEX,Sơn Nguyễn,2026-12-08 22:26:09.517000,0
-sonnguyen10/gga-v4-fixes-plus,GGA v4 fixes plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
-sonnguyen10/gga-a65-cognita-cpu,GGA A65 Cognita CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
-sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
-sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-sonnguyen10/gga-v6-startladder,gga v6 startladder,Sơn Nguyễn,2026-12-10 14:12:46.333000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 14:13:05.987000,0
-sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:02:19.820000,0
-sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 20:53:15.003000,0
-[14:14:35] {"at": "2026-12-10T14:14:35Z", "pending": 0, "used_today": 0, "best": 0.403, "n_submissions": 3, "scores": [0.403, 0.321, 0.369]}
+[14:16:39] credentials written (username=sonnguyen10)
+[14:16:44] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[14:16:46] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:16:46] no free batch GPU session; retry this task later
+[14:16:51] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:16:51] 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+[14:16:51] push did not yield a version
+[14:16:51] GPU slots busy (attempt 1/6); sleeping 180s
+[14:19:56] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[14:19:58] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:19:58] no free batch GPU session; retry this task later
+[14:20:03] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:20:03] 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+[14:20:03] push did not yield a version
+[14:20:03] GPU slots busy (attempt 2/6); sleeping 300s
+[14:25:08] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[14:25:10] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:25:10] no free batch GPU session; retry this task later
+[14:25:15] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:25:15] 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+[14:25:15] push did not yield a version
+[14:25:15] GPU slots busy (attempt 3/6); sleeping 420s
+[14:32:20] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[14:32:23] Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-apex
+[14:32:23] pushed sonnguyen10/gga-agent-v6-apex/1; waiting for GPU run (up to 90m)
+[14:32:28] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:32:28] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:32:28] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:33:18] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:33:19] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:33:19] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:34:09] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:34:10] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:34:10] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:35:00] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:35:00] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:35:00] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:35:50] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:35:51] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:35:51] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:36:41] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:36:41] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:36:41] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:37:31] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:37:32] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:37:32] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:38:22] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:38:23] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:38:23] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:39:13] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:39:13] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:39:13] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:40:03] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:40:04] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:40:04] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:40:54] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:40:55] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:40:55] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:41:45] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:41:45] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:41:45] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:42:35] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:42:36] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:42:36] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:43:26] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:43:26] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:43:26] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:44:16] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:44:17] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:44:17] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:45:07] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:45:07] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:45:07] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:45:57] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:45:58] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.QUEUED"
+[14:45:58] sonnguyen10/gga-agent-v6-apex/1 -> queued
+[14:46:48] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:46:48] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.RUNNING"
+[14:46:48] sonnguyen10/gga-agent-v6-apex/1 -> running
+[14:47:38] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:47:39] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.RUNNING"
+[14:47:39] sonnguyen10/gga-agent-v6-apex/1 -> running
+[14:48:29] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:48:30] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.RUNNING"
+[14:48:30] sonnguyen10/gga-agent-v6-apex/1 -> running
+[14:49:20] $ kaggle kernels status sonnguyen10/gga-agent-v6-apex/1
+[14:49:20] sonnguyen10/gga-agent-v6-apex/1 has status "KernelWorkerStatus.ERROR"
+[14:49:20] sonnguyen10/gga-agent-v6-apex/1 -> error
+[14:49:25] $ kaggle kernels logs sonnguyen10/gga-agent-v6-apex/1
+[14:49:26] \n"}
+,{"stream_name":"stderr","time":111.613496948,"data":"    392     print(\"Host compiler:\", CXX)\n"}
+,{"stream_name":"stderr","time":111.613497878,"data":"    393     # Report the optional later caching patch. This cell does not modify wheel code.\n"}
+,{"stream_name":"stderr","time":111.613498768,"data":"--\u003e 394     run([PYTHON, \"-c\", \"import sglang, torch; \"\n"}
+,{"stream_name":"stderr","time":111.613499708,"data":"    395          \"print('sglang', sglang.__version__, '| torch', torch.__version__); \"\n"}
+,{"stream_name":"stderr","time":111.613500558,"data":"    396          \"assert torch.cuda.is_available(), 'CUDA unavailable'; \"\n"}
+,{"stream_name":"stderr","time":111.613503548,"data":"\n"}
+,{"stream_name":"stderr","time":111.613504748,"data":"/tmp/ipykernel_64/3480619960.py in run(cmd, check, env)\n"}
+,{"stream_name":"stderr","time":111.613505598,"data":"     52     if result.stderr.strip() and result.returncode: print(result.stderr.strip()[-6000:])\n"}
+,{"stream_name":"stderr","time":111.613506408,"data":"     53     if check and result.returncode:\n"}
+,{"stream_name":"stderr","time":111.613507138,"data":"---\u003e 54         raise RuntimeError(f\"Command failed ({result.returncode}): {shlex.join(cmd)}\")\n"}
+,{"stream_name":"stderr","time":111.613508158,"data":"     55     return result\n"}
+,{"stream_name":"stderr","time":111.613509018,"data":"     56 \n"}
+,{"stream_name":"stderr","time":111.613509848,"data":"\n"}
+,{"stream_name":"stderr","time":111.613510708,"data":"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
+,{"stream_name":"stderr","time":111.613512198,"data":"\n"}
+,{"stream_name":"stderr","time":112.718594444,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":112.718611314,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":112.804185545,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":112.804197185,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":113.186257511,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":113.228461027,"data":"[NbConvertApp] Writing 421393 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":114.400870327,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":115.21793442,"data":"[NbConvertApp] Writing 2021410 bytes to __results__.html\n"}
+]
+[14:49:26] run did not complete; not submitting
