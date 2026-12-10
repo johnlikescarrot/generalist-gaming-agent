@@ -64,6 +64,5 @@ class ValidateCandidatesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "does not compile"):
                 validation.compile_notebook(path)
 
-
 if __name__ == "__main__":
     unittest.main()
