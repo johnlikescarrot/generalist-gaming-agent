@@ -270,6 +270,21 @@ def task_status(ref: str, version: int | None) -> int:
     return 0
 
 
+def task_versions(slug: str) -> int:
+    """Run state of the recent versions of one kernel (no GPU needed)."""
+    ref = ref_from(slug)
+    latest = latest_version(ref)
+    if not latest:
+        log("no version found")
+        return 6
+    out = {}
+    for version in range(max(1, latest - 4), latest + 1):
+        out[version] = version_state(ref, version)
+    save("last_versions.json", {"at": now(), "ref": ref, "versions": out})
+    log(json.dumps(out))
+    return 0
+
+
 def latest_version(ref: str) -> int | None:
     probe = ROOT / "ops" / "push" / "_probe"
     shutil.rmtree(probe, ignore_errors=True)
@@ -418,8 +433,8 @@ def task_probe() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("task", choices=["state", "push", "submit", "status", "output", "full",
-                                     "ship", "score", "probe"])
+    ap.add_argument("task", choices=["state", "push", "submit", "status", "versions", "output",
+                                     "full", "ship", "score", "probe"])
     ap.add_argument("--notebook", default="")
     ap.add_argument("--slug", default="")
     ap.add_argument("--version", default="")
@@ -441,6 +456,8 @@ def main() -> int:
         return task_push(a.notebook, a.slug or "gga-agent", a.wait, a.wait_min, a.run)
     if a.task == "submit":
         return task_submit(a.slug or "gga-agent", a.version, a.message, a.force)
+    if a.task == "versions":
+        return task_versions(a.slug or "gga-agent")
     if a.task == "status":
         return task_status(a.slug or "gga-agent", a.version)
     if a.task == "output":

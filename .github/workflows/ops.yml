@@ -8,7 +8,7 @@ on:
       task:
         description: "state | push | submit | status | output | full | score | probe"
         type: choice
-        options: [state, ship, push, submit, status, output, full, score, probe]
+        options: [state, versions, ship, push, submit, status, output, full, score, probe]
         default: state
       notebook:
         description: "Repository-relative .ipynb (push/full)"
