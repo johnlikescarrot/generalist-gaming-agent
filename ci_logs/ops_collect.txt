@@ -1,0 +1,70 @@
+utc=2026-12-10T13:59:07Z rc=0 task=collect sha=998a161
+
+== ops task: collect {"n": 10, "dest": "top_20261210"} (token len=37) utc=2026-12-10T13:53:56Z
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/leaderboard.json (2000 bytes)
+kernels/list page=1 -> 200 n=50
+kernels/list page=2 -> 200 n=50
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/collect_list.json (8757 bytes)
+
+=== [1/10] ozertuu/gga-agent-0-429 votes=230 title='GGA Agent 0.429+'
+pull rc=0 files=['gga-agent-0-429.ipynb', 'kernel-metadata.json']
+  version=22 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 456 chars
+  output rc=0 files=1 bytes=809
+
+=== [2/10] kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode votes=95 title='GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode'
+pull rc=0 files=['gga-0-415-thinking-coach-fast-actor-turn-mode.ipynb', 'kernel-metadata.json']
+  version=2 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 1123 chars
+  output rc=0 files=1 bytes=2314
+
+=== [3/10] shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin votes=15 title='GGA rebuild 0.399 credited (kindasomethin)'
+pull rc=0 files=['gga-rebuild-0-399-credited-kindasomethin.ipynb', 'kernel-metadata.json']
+  version=1 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 2598 chars
+  output rc=0 files=21 bytes=183178
+
+=== [4/10] lopure/gga-agent-research votes=8 title='GGA Agent Research'
+pull rc=0 files=['gga-agent-research.ipynb', 'kernel-metadata.json']
+  version=9 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 6053 chars
+  output rc=0 files=22 bytes=225687
+
+=== [5/10] sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns votes=7 title='GGA Agent v1 | 64k Replay Coach + Faster Turns'
+pull rc=0 files=['gga-agent-v1-64k-replay-coach-faster-turns.ipynb', 'kernel-metadata.json']
+  version=3 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 2809 chars
+  output rc=0 files=21 bytes=183446
+
+=== [6/10] dosjannazirbayev/notebook47bfca4f36 votes=31 title='notebook47bfca4f36'
+pull rc=0 files=['kernel-metadata.json', 'notebook47bfca4f36.ipynb']
+  version=33 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 7424 chars
+  output rc=0 files=26 bytes=555344
+
+=== [7/10] ozertuu/gga-sglang-cache-builder votes=29 title='GGA SGLang Cache Builder'
+pull rc=0 files=['gga-sglang-cache-builder.ipynb', 'kernel-metadata.json']
+  version=14 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=[]
+  run log 6804 chars
+  output rc=0 files=23 bytes=7215819191
+
+=== [8/10] dennis6886/gga-agent-qwen-actor-and-background-coach votes=70 title='GGA Agent | Qwen actor and background coach'
+pull rc=0 files=['gga-agent-qwen-actor-and-background-coach.ipynb', 'kernel-metadata.json']
+  version=57 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 6652 chars
+  output rc=0 files=23 bytes=226377
+
+=== [9/10] flexonafft/qwen-you-have-10-minutes-gga votes=74 title='Qwen, You Have 10 Minutes | GGA'
+pull rc=0 files=['kernel-metadata.json', 'qwen-you-have-10-minutes-gga.ipynb']
+  version=47 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 6054 chars
+  output rc=0 files=22 bytes=211068
+
+=== [10/10] zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes votes=0 title='GGA bfix3 0.429 (v22 path + 5 coach fixes)'
+pull rc=0 files=['gga-bfix3-0-429-v22-path-5-coach-fixes.ipynb', 'kernel-metadata.json']
+  version=2 models=['dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1', 'dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1'] kernels=['ozertuu/gga-sglang-cache-builder']
+  run log 2680 chars
+  output rc=0 files=21 bytes=183530
+
+collect done: 10 entries -> /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/top_20261210
+== ops task collect rc=0

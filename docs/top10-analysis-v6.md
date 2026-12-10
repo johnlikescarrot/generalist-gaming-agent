@@ -5,7 +5,7 @@ metadata, outputs and logs — refreshed by the Actions runs
 `collect-kaggle-top-entries` + `refresh-top10` on this branch), focused on the three
 entries the first pass left "pending re-download analysis": **#4 dosjannazirbayev
 (0.401)**, **#5 flexonafft (0.392)** and **#6 kindasomethin stateful (0.388)**.
-This pass produced `submissions/v6-complete/` (built by `scripts/build_v6.py`).
+This pass produced `submissions/v6-complete/` (built by `scripts/build_v6_complete.py`).
 
 ## What has since scored (competition submissions, 2026-12-08 batch)
 

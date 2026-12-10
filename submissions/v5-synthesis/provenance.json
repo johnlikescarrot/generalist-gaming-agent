@@ -14,6 +14,7 @@
     "submissions/v3-unstick (frozen-screen throttle, carried via v4)",
     "submissions/v4-synthesis (stagnation/endgame/cycle, carried forward)"
   ],
-  "built_by": "scripts/build_v5.py (anchored patch build, ast-validated)",
-  "built_at_utc": "2026-12-10T00:00:00Z"
+  "built_by": "anchored patch build (ast-validated); 2026-12-10 settle restoration: TURN_SETTLE_S 1.2 -> 0.8 and TURN_SETTLE_MAX_S 4.0 -> 3.0 (verified #1 values, docs/deltas.md)",
+  "built_at_utc": "2026-12-10T00:00:00Z",
+  "settle_restored_utc": "2026-12-10T14:30:00Z"
 }

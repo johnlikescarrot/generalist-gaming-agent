@@ -1,0 +1,23 @@
+usage: kaggle competitions submit [-h] [-f FILE_NAME] [-k KERNEL] -m MESSAGE
+                                  [-v VERSION] [-q] [--sandbox]
+                                  [--wait [WAIT]]
+                                  [--poll-interval POLL_INTERVAL]
+                                  [competition]
+
+options:
+  -h, --help            show this help message and exit
+  competition           Competition URL suffix (use "kaggle competitions list" to show options)
+                        If empty, the default competition will be used (use "kaggle config set competition")"
+  -f FILE_NAME, --file FILE_NAME
+                        File for upload (full path), or the name of the output file produced by a kernel (for code competitions)
+  -k KERNEL, --kernel KERNEL
+                        Name of kernel (notebook) to submit to a code competition
+  -m MESSAGE, --message MESSAGE
+                        Message describing this submission
+  -v VERSION, --version VERSION
+                        Version of kernel to submit to a code competition, e.g. "3"
+  -q, --quiet           Suppress printing information about the upload/download progress
+  --sandbox             Mark submission as a sandbox submission (competition hosts/admins only)
+  --wait [WAIT]         Wait for the submission to finish scoring. Optionally specify a timeout in seconds (0 or omit value = wait up to 12 hours, the maximum notebook runtime)
+  --poll-interval POLL_INTERVAL
+                        Maximum seconds between status polls while waiting (default: 60, minimum: 5). Polling starts at 5s and increases automatically
