@@ -1,13 +1,15 @@
 {
   "task": "ship_many",
   "args": {
-    "budget_s": 14000,
+    "budget_s": 12000,
     "timeout_s": 2400,
     "items": [
+      {"submit_only": true, "slug": "gga-v5-union-fixes", "version": 1,
+       "message": "GGA v5 (control): 0.429 + six fixes + V43 + endgame/stagnation/restart/score-trend"},
       {"nbdir": "notebook/gga_v9", "slug": "gga-v9-coach-act-relay",
        "message": "GGA v9: v8 (union fixes + cadence + controller nudge) + coach ACT relay"}
     ]
   },
-  "utc": "2026-12-10T03:35:00Z",
-  "note": "queued behind the v5/v7 ship run in the same concurrency group"
+  "utc": "2026-12-10T04:00:00Z",
+  "note": "v5 version 1 already ran (complete) but its wait timed out, so submit it by version; then ship v9"
 }

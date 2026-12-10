@@ -445,6 +445,21 @@ def task_ship_many(args: dict) -> int:
     wait_s = int(args.get("timeout_s", 2400))
     results = []
     for it in items:
+        if it.get("submit_only"):
+            slug = it["slug"]
+            version = int(it["version"]) if it.get("version") else None
+            st, b = rest("https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+                         method="POST", data={"fileName": "submission.parquet", "competitionName": COMP,
+                                              "submissionDescription": it.get("message") or f"{slug} {now()}",
+                                              "kernelOwner": user, "kernelSlug": slug,
+                                              **({"kernelVersion": version} if version else {})}, timeout=180)
+            log(f"SUBMIT(existing) {slug} v{version} -> {st} "
+                f"{json.dumps(b)[:400] if not isinstance(b, str) else b[:400]}")
+            results.append({"slug": slug, "version": version, "submit": st, "utc": now(),
+                            "submit_only": True})
+            with (STATE / "ship_history.jsonl").open("a") as f:
+                f.write(json.dumps(results[-1]) + "\n")
+            continue
         nbdir = ROOT / it["nbdir"]
         slug = it.get("slug") or json.loads((nbdir / "kernel-metadata.json").read_text())["id"].split("/")[1]
         msg = it.get("message") or f"{slug} {now()}"
