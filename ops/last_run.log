@@ -1,72 +1,92 @@
 ::add-mask::<token len 37>
-[14:09:16] credentials written (username=sonnguyen10)
-[14:09:22] $ kaggle competitions submissions -c generalist-gaming-agent --csv
-[14:09:23] ref,fileName,date,description,status,publicScore,privateScore
-59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
-59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
-59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
-[14:09:29] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
-[14:09:30] Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcn2TC3lXztbyND6UHHlP6sPfUyDdmcmhkFA7mSJjc5XWFsy0CnKCEeHE44JS-QYu-k
-teamId,teamName,submissionDate,score
-17457080,Daniel Franzen,2026-12-10 04:30:41.933000,0.588
-17451568,Majkel,2026-12-06 08:44:10.776000,0.505
-17459481,Elias T.-H. Shieh,2026-12-03 03:03:38.930000,0.494
-17471660,Android,2026-12-06 12:20:58.330000,0.490
-17523007,Naoism,2026-12-10 05:32:48.040000,0.484
-17431655,Zero,2026-12-10 04:58:44.993000,0.478
-17431467,Keith Tyser,2026-12-07 16:46:26.993000,0.477
-17481541,root,2026-12-10 06:19:04.226000,0.473
-17430219,Emre Cirak,2026-12-09 19:37:27.273000,0.446
-17523811,amashigure,2026-12-10 06:24:18.873000,0.445
-17430967,Dries,2026-12-08 11:34:13.100000,0.444
-17443123,Lebxgue.,2026-12-06 14:12:01.310000,0.441
-17460671,Kagozi Alex,2026-12-10 04:06:06.316000,0.439
-17508113,Jiawei Liu159,2026-12-10 02:41:17.730000,0.436
-17474820,Mazka Buana Hidayat,2026-12-07 06:17:44.433000,0.434
-17528581,idreamer,2026-12-09 20:39:22.780000,0.434
-17460682,Mengfei Li,2026-12-09 06:17:49.440000,0.433
-17497368,maniginam,2026-12-09 16:50:08.130000,0.433
-17496151,yus-e,2026-12-09 11:36:50.453000,0.433
-17469135,hwlee,2026-12-10 06:18:45.046000,0.431
-[14:09:36] $ kaggle kernels list --mine --page-size 50 --csv
-[14:09:37] ref,title,author,lastRunTime,totalVotes
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 21:36:58.217000,7
-sonnguyen10/gga-v1-top10-synthesis,GGA V1 Top10 Synthesis,Sơn Nguyễn,2026-12-08 17:12:19.127000,1
-sonnguyen10/gga-apex,GGA APEX,Sơn Nguyễn,2026-12-08 22:26:09.517000,0
-sonnguyen10/gga-v4-fixes-plus,GGA v4 fixes plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
-sonnguyen10/gga-a65-cognita-cpu,GGA A65 Cognita CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
-sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
-sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 13:58:06.717000,0
-sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:02:19.820000,0
-sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 20:53:15.003000,0
-[14:09:37] {"at": "2026-12-10T14:09:37Z", "pending": 0, "used_today": 0, "best": 0.403, "n_submissions": 3, "scores": [0.403, 0.321, 0.369]}
+[14:10:05] credentials written (username=sonnguyen10)
+[14:10:11] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:10:12] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:10:12] both batch GPU sessions are busy; sleeping 420s (attempt 1/7)
+[14:17:18] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:17:20] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:17:20] both batch GPU sessions are busy; sleeping 420s (attempt 2/7)
+[14:24:26] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:24:28] Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c2-hybrid-antihijack
+[14:24:28] pushed sonnguyen10/gga-c2-hybrid-antihijack/4; waiting for the run
+[14:24:34] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:24:35] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:24:35] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:25:26] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:25:26] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:25:26] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:26:17] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:26:18] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:26:18] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:27:09] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:27:09] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:27:09] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:28:00] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:28:01] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:28:01] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:28:52] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:28:53] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:28:53] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:29:44] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:29:44] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:29:44] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:30:35] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:30:36] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:30:36] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:31:27] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:31:27] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:31:27] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:32:18] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:32:19] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:32:19] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:33:10] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:33:10] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:33:10] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:34:01] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:34:02] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:34:02] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:34:53] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:34:53] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:34:53] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:35:44] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:35:45] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:35:45] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:36:36] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:36:37] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:36:37] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:37:28] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:37:28] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:37:28] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:38:19] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:38:20] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:38:20] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:39:11] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:39:11] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:39:11] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:40:02] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:40:03] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:40:03] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:40:54] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:40:54] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:40:54] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:41:45] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:41:46] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:41:46] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:42:37] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:42:37] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:42:37] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:43:28] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:43:29] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:43:29] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:44:20] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:44:21] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:44:21] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:45:12] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:45:12] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:45:12] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:46:03] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:46:04] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.COMPLETE"
+[14:46:04] sonnguyen10/gga-c2-hybrid-antihijack/4 -> complete
+[14:46:10] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:46:10] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.COMPLETE"
+[14:46:13] {"message": "", "ref": 59657905}
