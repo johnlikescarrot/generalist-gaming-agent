@@ -5,7 +5,7 @@ name: Submit synth candidate
 # Verification (cell parse + base-integrity + merged-feature execution) runs
 # first and blocks the push when it fails.
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       dir:

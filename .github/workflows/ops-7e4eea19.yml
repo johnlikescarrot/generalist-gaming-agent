@@ -4,7 +4,7 @@ name: Ops 7e4eea19
 # Kaggle network access + the KAGGLE_API_TOKEN secret) and commits results back
 # to this branch so the Arena workspace can read them.
 
-on:
+"on":
   workflow_dispatch:
     inputs:
       note:
