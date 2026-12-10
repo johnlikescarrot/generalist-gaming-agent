@@ -86,7 +86,6 @@ jobs:
       - name: Commit results
         if: always()
         run: |
-          set -x
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git add -A .gga scores submission_logs notebooks 2>/dev/null || true
@@ -100,13 +99,13 @@ jobs:
           done
           echo "PUSHED=$PUSHED"
           if [ "$PUSHED" != "1" ]; then
-            # fallback channel: a PR comment carrying the task output
-            BODY=$(head -c 60000 .gga/logs/task.log 2>/dev/null | sed 's/\r//g')
-            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/1/comments" \
-              -f body="CI-RESULT run=$GITHUB_RUN_ID (push failed)
-\`\`\`
-$BODY
-\`\`\`" && echo "COMMENTED" || { echo "NO CHANNEL"; exit 1; }
+            {
+              echo "CI-RESULT run=$GITHUB_RUN_ID push=failed"
+              echo '```'
+              head -c 55000 .gga/logs/task.log 2>/dev/null
+              echo '```'
+            } > /tmp/body.md
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/134/comments" -F body=@/tmp/body.md && echo COMMENTED || { echo NO_CHANNEL; exit 1; }
           fi
           git log --oneline -3
 
