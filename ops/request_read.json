@@ -1,6 +1,6 @@
 {
-  "task": "versions",
-  "slug": "gga-c1-v34-multigenre",
-  "wait_min": 20,
-  "queued_at": "2026-12-10T14:57:32Z"
+  "task": "state",
+  "slug": "gga-agent",
+  "wait_min": 10,
+  "queued_at": "2026-12-10T15:09:38Z"
 }
