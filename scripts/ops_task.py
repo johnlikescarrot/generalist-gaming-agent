@@ -315,17 +315,30 @@ def task_output(ref: str, version: int | None) -> int:
 
 # ---------------------------------------------------------------------------- full
 def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
-    code = task_push(notebook, slug, wait=False, timeout_min=timeout_min)
-    if code != 0:
+    waits = [180, 300, 420, 480, 600]
+    code = 1
+    for attempt in range(len(waits) + 1):
+        code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
+        last = json.loads((OPS / "last_push.json").read_text()) if (OPS / "last_push.json").exists() else {}
+        if code == 0 and last.get("version"):
+            break
+        if last.get("blocked_gpu_slots") and attempt < len(waits):
+            log(f"GPU slots busy (attempt {attempt + 1}/{len(waits) + 1}); sleeping {waits[attempt]}s")
+            time.sleep(waits[attempt])
+            continue
         return code
     last = json.loads((OPS / "last_push.json").read_text())
     ref, version = last["ref"], last["version"]
-    log(f"pushed {ref}/{version}; waiting for the run")
+    log(f"pushed {ref}/{version}; waiting for GPU run (up to {wait_min}m)")
     code = wait_version(ref, version, wait_min)
+    _, klog = run(["kaggle", "kernels", "logs", f"{ref}/{version}"], timeout=600)
+    (OPS / "last_kernel_log.txt").write_text(klog or "", encoding="utf-8")
     if code != 0:
         log("run did not complete; not submitting")
         return code
-    return task_submit(slug, version, message)
+    sub_rc = task_submit(slug, version, message)
+    task_state()
+    return sub_rc
 
 
 # --------------------------------------------------------------------------- score
