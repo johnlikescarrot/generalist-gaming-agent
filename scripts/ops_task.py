@@ -270,18 +270,22 @@ def task_status(ref: str, version: int | None) -> int:
     return 0
 
 
-def task_versions(slug: str) -> int:
+def task_versions(slug: str, explicit: int | None = None) -> int:
     """Run state of the recent versions of one kernel (no GPU needed)."""
     ref = ref_from(slug)
-    latest = latest_version(ref)
-    if not latest:
-        log("no version found")
-        return 6
-    out = {}
-    for version in range(max(1, latest - 4), latest + 1):
-        out[version] = version_state(ref, version)
+    latest = explicit or latest_version(ref)
+    candidates = range(max(1, latest - 4), latest + 1) if latest else range(1, 9)
+    out: dict[str, str] = {}
+    for version in candidates:
+        code, raw = run(["kaggle", "kernels", "status", f"{ref}/{version}"], timeout=300)
+        state = "unknown"
+        for name in ("complete", "error", "canceled", "cancelled", "running", "queued"):
+            if name in (raw or "").lower():
+                state = name
+                break
+        out[str(version)] = f"{state} ({raw.strip().splitlines()[-1][:120] if raw.strip() else ''})"
     save("last_versions.json", {"at": now(), "ref": ref, "versions": out})
-    log(json.dumps(out))
+    log(json.dumps(out, indent=1))
     return 0
 
 
@@ -293,6 +297,7 @@ def latest_version(ref: str) -> int | None:
     meta_path = probe / "kernel-metadata.json"
     if code == 0 and meta_path.exists():
         meta = json.loads(meta_path.read_text())
+        log(f"pulled metadata keys: {sorted(meta)}")
         for key in ("version", "currentVersionNumber"):
             if isinstance(meta.get(key), int) and meta[key] > 0:
                 return int(meta[key])
@@ -457,7 +462,7 @@ def main() -> int:
     if a.task == "submit":
         return task_submit(a.slug or "gga-agent", a.version, a.message, a.force)
     if a.task == "versions":
-        return task_versions(a.slug or "gga-agent")
+        return task_versions(a.slug or "gga-agent", a.version)
     if a.task == "status":
         return task_status(a.slug or "gga-agent", a.version)
     if a.task == "output":
