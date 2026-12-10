@@ -6,7 +6,7 @@
     "v4 synthesis: score-stagnation + endgame + cycle warning (this repo)",
     "v5 synthesis: reflection/stall-guards/ctl-resume/turn-handoff (this repo)"
   ],
-  "builder": "scripts/build_v6_complete.py",
+  "builder": "scripts/build_v6.py",
   "hunks": [
     "V5_DRAG_FIX native drag contract + commit window + scaled segments",
     "V5_TAP_GAP anim-safe tap spacing in turns",

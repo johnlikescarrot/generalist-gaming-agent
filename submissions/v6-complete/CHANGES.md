@@ -1,7 +1,7 @@
 # v6-complete — the last universal fixes from the top-10 delta analysis (target > 0.588)
 
 Base: `submissions/v5-synthesis/` (0.429 backbone + v4 guards + v5 reflection/stall/turn guards).
-Built reproducibly by `scripts/build_v6_complete.py`; every anchor asserts exactly one hit.
+Built reproducibly by `scripts/build_v6.py`; every anchor asserts exactly one hit.
 
 ## Diff (two code cells: the agent cell and the model-backend cell)
 
@@ -18,7 +18,7 @@ cell are byte-identical to v5-synthesis except the hunks above.
 
 ## Verification
 
-* `python scripts/build_v6_complete.py --check` — the committed notebook is byte-identical to a fresh build;
+* `python scripts/build_v6.py --check` — the committed notebook is byte-identical to a fresh build;
 * every patch anchor must match exactly once (a base update cannot silently no-op);
 * every code cell passes `ast.parse`; markers `V5_*`, `DEATH_RE`, `COACH_THINK_FAST` present;
 * no credential literal; GPU/internet flags and pinned sources unchanged.
