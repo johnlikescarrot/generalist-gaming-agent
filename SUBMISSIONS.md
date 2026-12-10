@@ -2,7 +2,24 @@
 
 Rendered 2026-12-08 18:00 UTC by `scripts/render_ledger.py`.
 
-_No scored submission yet._
+## 2026-12-10 update (arena/1ec41a71 — v6 complete + second-pass top-10 analysis)
+
+Scores for the 2026-12-08 batch landed (competition submissions API):
+
+| public | ref | description |
+|---:|---|---|
+| **0.403** | `59568506` | "GGA variant" |
+| **0.369** | `59555397` | probe: public `ozertuu/gga-agent-0-429` kernel |
+| **0.321** | `59556479` | s10 v2: opener/restart guard + 0.429 stack |
+
+Two lessons recorded in `docs/top10-analysis-v6.md`: (1) rerun variance is
+±0.03-0.06 (the 0.429-badge public kernel scored 0.369 on our rerun), so one
+number cannot validate a change; (2) guard-only edits can hurt badly (s10 v2).
+
+In flight 2026-12-10 (quota 3/5): `gga-agent-v5-guards`, `gga-agent-v5-synthesis`,
+and **`gga-agent-v6-complete`** (this branch: v5 synthesis + native drag contract
+fix + anim-safe taps + turn live-bail + adaptive think + death-learned — see
+`submissions/v6-complete/CHANGES.md`). PR order by expected score in `registry.md`.
 
 ## Awaiting a score
 
