@@ -1,0 +1,107 @@
+name: Submit synth candidate
+
+# Push a candidate notebook to Kaggle, wait for the GPU run, submit the version
+# that completed, and commit every result back to this branch.
+# Verification (cell parse + base-integrity + merged-feature execution) runs
+# first and blocks the push when it fails.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dir:
+        description: 'candidate directory (submissions/<name>)'
+        required: true
+        default: 'submissions/synth-v1'
+      submit:
+        description: 'submit the completed version to the competition'
+        required: true
+        default: 'true'
+      wait_min:
+        description: 'minutes to wait for a GPU session + the run'
+        required: false
+        default: '320'
+      message:
+        description: 'submission description'
+        required: false
+        default: 'gga synth candidate'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gga-submit-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GGA_BRANCH: arena/7e4eea19-generalist-gaming-agent
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          python -m pip install -q --upgrade pip
+          python -m pip install -q 'kaggle==1.7.4.5' six urllib3 requests numpy pillow
+
+      - name: Kaggle credentials
+        env:
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p ~/.kaggle
+          python3 - <<'PY'
+          import json, os
+          key = os.environ.get('KAGGLE_KEY') or ''
+          json.dump({'username': 'sonnguyen10', 'key': key},
+                    open(os.path.expanduser('~/.kaggle/kaggle.json'), 'w'))
+          print('kaggle.json written, key_len=%d' % len(key))
+          PY
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Push, run, submit
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: sonnguyen10
+          KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          set +e
+          python scripts/push_candidate.py \
+            --dir "${{ inputs.dir }}" \
+            --wait-min "${{ inputs.wait_min }}" \
+            --message "${{ inputs.message }}" \
+            $( [ "${{ inputs.submit }}" = "true" ] && echo --submit ) \
+            2>&1 | tee .gga/ops/out/submit_$(date -u +%H%M%S).log
+          echo "exit=$?" >> .gga/ops/out/submit_exit.txt
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A .gga/ops scores submissions 2>/dev/null || true
+          git status --short | head -40
+          git commit -m "submit: ${{ inputs.dir }} run $GITHUB_RUN_ID [skip ci]" || echo "no changes"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$GGA_BRANCH" || true
+            git -c rebase.autoStash=true pull --rebase -q origin "$GGA_BRANCH" || true
+            if git push -q origin "HEAD:$GGA_BRANCH"; then echo "PUSHED attempt $i"; break; fi
+            sleep 5
+          done
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: submit-${{ github.run_id }}
+          path: .gga/ops/out/
+          if-no-files-found: ignore
+          retention-days: 14
