@@ -1,10 +1,30 @@
 {
-  "at": "2026-12-10T15:25:52Z",
+  "at": "2026-12-10T15:27:53Z",
   "exit": 0,
   "files": [
-    "gga-agent-v7-lopure.log"
+    "__pycache__/agent.cpython-313.pyc",
+    "agent.py",
+    "gga-v6-union-cadence.log",
+    "o1/__pycache__/o1_actions.cpython-313.pyc",
+    "o1/__pycache__/o1_agent.cpython-313.pyc",
+    "o1/__pycache__/o1_perception.cpython-313.pyc",
+    "o1/o1_actions.py",
+    "o1/o1_agent.py",
+    "o1/o1_perception.py",
+    "o1/o1_pickers.py",
+    "scripted_agent.py",
+    "solvers/__init__.py",
+    "solvers/__pycache__/__init__.cpython-313.pyc",
+    "solvers/__pycache__/dispatch.cpython-313.pyc",
+    "solvers/asteroid_capitalist.py",
+    "solvers/blarglike.py",
+    "solvers/cavebots.py",
+    "solvers/dispatch.py",
+    "solvers/generic.py",
+    "solvers/off_line.py",
+    "submission.parquet"
   ],
-  "ref": "sonnguyen10/gga-agent-v7-lopure",
-  "tail": "Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log \n",
-  "version": 2
+  "ref": "sonnguyen10/gga-v6-union-cadence",
+  "tail": "utput file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/dispatch.py\nDownloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers\n\n  0%|          | 0.00/633 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 633/633 [00:00<00:00, 4.37MB/s]\n\nOutput file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/generic.py\nDownloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers\n\n  0%|          | 0.00/17.9k [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 17.9k/17.9k [00:00<00:00, 1.20MB/s]\n\nOutput file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/off_line.py\nDownloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence\n\n  0%|          | 0.00/853 [00:00<?, ?B/s]\n100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 853/853 [00:00<00:00, 6.46MB/s]\n\nOutput file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/submission.parquet\nKernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/gga-v6-union-cadence.log \n",
+  "version": null
 }
