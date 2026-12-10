@@ -3,12 +3,6 @@ name: Kaggle whoami probe
 on:
   workflow_dispatch:
     inputs:
-      kaggle_api_token:
-        description: "Kaggle API token (KGAT_...). Leave empty if repo secret KAGGLE_API_TOKEN is set."
-        required: false
-        default: ""
-        type: string
-
 permissions:
   contents: write
 
@@ -17,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      KAGGLE_API_TOKEN: ${{ inputs.kaggle_api_token || secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

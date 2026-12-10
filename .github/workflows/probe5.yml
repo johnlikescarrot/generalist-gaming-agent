@@ -15,7 +15,7 @@ jobs:
         with: {ref: arena/bb024b4e-generalist-gaming-agent, fetch-depth: 0}
       - name: probe
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
           mkdir -p ci_logs
           python3 ci/probe5.py 2>&1 | tee ci_logs/probe5.txt

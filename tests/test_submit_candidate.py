@@ -24,6 +24,14 @@ class SubmitCandidateTests(unittest.TestCase):
         self.assertEqual(submit_candidate.status_name("KernelWorkerStatus.COMPLETE"), "COMPLETE")
         self.assertEqual(submit_candidate.status_name("KERNEL_WORKER_STATUS_RUNNING"), "RUNNING")
 
+    def test_pending_submission_count_handles_sdk_enum_strings(self):
+        rows = [
+            {"status": "SubmissionStatus.PENDING"},
+            {"status": "SubmissionStatus.COMPLETE"},
+            {"status": "pending"},
+        ]
+        self.assertEqual(submit_candidate.pending_submission_count(rows), 2)
+
     def test_recent_submission_count_uses_rolling_24h(self):
         now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
         rows = [
@@ -52,6 +60,32 @@ class SubmitCandidateTests(unittest.TestCase):
             self.assertEqual(metadata["machine_shape"], "NvidiaRtxPro6000")
             self.assertEqual(metadata["model_sources"], ["owner/model/transformers/default/1"])
             self.assertTrue((target / "kernel-metadata.json").exists())
+
+    def test_candidate_notebook_resolves_explicit_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            selected = source / "selected.ipynb"
+            selected.write_text("{}", encoding="utf-8")
+            (source / "other.ipynb").write_text("{}", encoding="utf-8")
+            with patch.object(submit_candidate, "ROOT", root):
+                self.assertEqual(
+                    submit_candidate.candidate_notebook(
+                        {"dir": "submissions/v1", "notebook_file": "selected.ipynb"}
+                    ),
+                    selected,
+                )
+
+    def test_candidate_notebook_rejects_path_escape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "submissions" / "v1").mkdir(parents=True)
+            with patch.object(submit_candidate, "ROOT", root):
+                with self.assertRaisesRegex(ValueError, "escapes"):
+                    submit_candidate.candidate_notebook(
+                        {"dir": "submissions/v1", "notebook_file": "../outside.ipynb"}
+                    )
 
     def test_select_candidate_skips_submitted_hash(self):
         with tempfile.TemporaryDirectory() as tmp:

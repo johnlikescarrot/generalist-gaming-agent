@@ -5,7 +5,8 @@
     "slug": "gga-improved-v1",
     "title": "GGA improved v1 — top-10 synthesis",
     "priority": 1,
-    "message": "GGA v1: top-10 synthesis on the 0.429 backbone with guarded coach/controller/reload/drag fixes; target >0.588"
+    "message": "GGA v1: top-10 synthesis on the 0.429 backbone with guarded coach/controller/reload/drag fixes; target >0.588",
+    "notebook_file": "gga-improved-v1.ipynb"
   },
   {
     "candidate": "v2",
