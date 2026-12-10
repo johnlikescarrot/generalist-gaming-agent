@@ -83,6 +83,26 @@ def check(nb_path: Path, base_agent: Path | None, show: bool) -> int:
             for ln in difflib.unified_diff(bsrc, csrc, "base", "candidate", lineterm="", n=0):
                 if ln.startswith("+") and not ln.startswith("+++"):
                     print("  " + ln)
+    # 5. every `self.<attr>` the merged code touches must exist somewhere in the
+    #    candidate's CtlTracker/CtlState (a missed attribute is a runtime failure
+    #    on the very first controller call, which no parse check would catch).
+    merged = json.loads(nb_path.read_text())["cells"][15]
+    text = "".join(merged["source"]) if isinstance(merged["source"], list) else merged["source"]
+    body = text[text.index("class CtlTracker"):text.index("class _Budget")]
+    defined = (set(re.findall(r"self\.(\w+)\s*[,=]", body))
+               | set(re.findall(r"def (\w+)\s*\(", body))       # methods, incl. @staticmethod
+               | set(re.findall(r"@property\s*\n\s*def (\w+)", body)))
+    # CtlTracker attributes are on the tracker, not the state; check them too
+    tr = body[body.index("class CtlTracker"):body.index("class CtlState")] if "class CtlState" in body else body
+    defined |= (set(re.findall(r"self\.(\w+)\s*[,=]", tr))
+                | set(re.findall(r"def (\w+)\s*\(", tr)))
+    used = set(re.findall(r"self\.(\w+)", body))
+    missing_attrs = sorted(a for a in used if a not in defined and not a.startswith("__"))
+    if missing_attrs:
+        print(f"FAIL attribute closure: merged code uses undefined self.<attr>: {missing_attrs}")
+        bad += 1
+    else:
+        print(f"attribute closure OK: {len(used)} self.<attr> references all defined")
     return bad
 
 
