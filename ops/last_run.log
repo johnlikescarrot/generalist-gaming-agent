@@ -1,10 +1,10 @@
 ::add-mask::<token len 37>
-[16:19:58] credentials written (username=sonnguyen10)
-[16:20:03] $ kaggle kernels output sonnguyen10/gga-agent-v7-lopure/3 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure
-[16:20:04] Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log
-[16:20:04]   gga-agent-v7-lopure.log (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log)
-[16:20:04] --- gga-agent-v7-lopure.log (9959 bytes) head ---
-[16:20:04] [{"stream_name":"stderr","time":4.279121258,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+[16:23:12] credentials written (username=sonnguyen10)
+[16:23:17] $ kaggle kernels output sonnguyen10/gga-agent-v7-lopure/3 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure
+[16:23:18] Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log
+[16:23:18]   gga-agent-v7-lopure.log (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log)
+[16:23:18] --- gga-agent-v7-lopure.log (9959 bytes) head ---
+[16:23:18] [{"stream_name":"stderr","time":4.279121258,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
 ,{"stream_name":"stderr","time":4.279148098,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
 ,{"stream_name":"stderr","time":4.279149938,"data":"0.00s - to python to disable frozen modules.\n"}
 ,{"stream_name":"stderr","time":4.279151208,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
@@ -25,8 +25,8 @@
 ,{"stream_name":"stdout","time":93.773701766,"data":"=== extracted in 81.7s ===\n"}
 ,{"stream_name":"stdout","time":93.773722906,"data":"Matching offline bundle already installed at /tmp/sgl-intel/venv\n"}
 ,{"stream_name":"stdout","time":93.773725366,"data":"$ /tmp/sgl-intel/venv/lib/python3.12/site-packages/nvidia
-[16:20:04] --- gga-agent-v7-lopure.log tail ---
-[16:20:04] tderr","time":100.060902487,"data":"    498     threading.Thread(target=precache, args=(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or FLASH_MODEL_DIR)),\n"}
+[16:23:18] --- gga-agent-v7-lopure.log tail ---
+[16:23:18] tderr","time":100.060902487,"data":"    498     threading.Thread(target=precache, args=(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or FLASH_MODEL_DIR)),\n"}
 ,{"stream_name":"stderr","time":100.060903257,"data":"    499                      kwargs={\"threads\": 3}, daemon=True).start()\n"}
 ,{"stream_name":"stderr","time":100.060904087,"data":"\n"}
 ,{"stream_name":"stderr","time":100.060904807,"data":"/tmp/ipykernel_64/2489828208.py in _prepare_flashnext(MODEL_DIR, DRAFT_MODEL_DIR, WHEELHOUSE_DIR)\n"}
