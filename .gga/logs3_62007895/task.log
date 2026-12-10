@@ -1,4 +1,6 @@
-=== submissions ===
+=== try submit v6-startladder v1 ===
+No file specified
+=== submissions after ===
 ref,fileName,date,description,status,publicScore,privateScore
 59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
 59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
@@ -8,9 +10,4 @@ ref,fileName,date,description,status,publicScore,privateScore
 Submissions today: 1
 Lifetime submissions: 4
 Remaining today: 4
-=== v6-startladder ===
-sonnguyen10/gga-v6-startladder has status "KernelWorkerStatus.COMPLETE"
-=== v5-genbase ===
-References are usually '<owner>/<slug>', which you can find in the resource's URL.
-To search for one, try 'kaggle search <query>'.
-=== done 2026-12-10T14:43:32Z ===
+=== done 2026-12-10T14:44:54Z ===
