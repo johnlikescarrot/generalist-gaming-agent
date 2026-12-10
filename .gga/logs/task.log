@@ -1,66 +1,49 @@
-=== helps ===
-usage: kaggle competitions submit [-h] [-f FILE_NAME] [-k KERNEL] -m MESSAGE
-                                  [-v VERSION] [-q] [--sandbox]
-                                  [--wait [WAIT]]
-                                  [--poll-interval POLL_INTERVAL]
-                                  [competition]
-
-options:
-  -h, --help            show this help message and exit
-  competition           Competition URL suffix (use "kaggle competitions list" to show options)
-                        If empty, the default competition will be used (use "kaggle config set competition")"
-  -f FILE_NAME, --file FILE_NAME
-                        File for upload (full path), or the name of the output file produced by a kernel (for code competitions)
-  -k KERNEL, --kernel KERNEL
-                        Name of kernel (notebook) to submit to a code competition
-  -m MESSAGE, --message MESSAGE
-                        Message describing this submission
-  -v VERSION, --version VERSION
-                        Version of kernel to submit to a code competition, e.g. "3"
-  -q, --quiet           Suppress printing information about the upload/download progress
-  --sandbox             Mark submission as a sandbox submission (competition hosts/admins only)
-  --wait [WAIT]         Wait for the submission to finish scoring. Optionally specify a timeout in seconds (0 or omit value = wait up to 12 hours, the maximum notebook runtime)
-  --poll-interval POLL_INTERVAL
-                        Maximum seconds between status polls while waiting (default: 60, minimum: 5). Polling starts at 5s and increases automatically
-usage: kaggle kernels list [-h] [-m] [--page-token PAGE_TOKEN]
-                           [--page-size PAGE_SIZE] [-p PAGE] [-s SEARCH]
-                           [-v | --format OUTPUT_FORMAT] [--parent PARENT]
-                           [--competition COMPETITION] [--dataset DATASET]
-                           [--user USER] [--language LANGUAGE]
-                           [--kernel-type KERNEL_TYPE]
-                           [--output-type OUTPUT_TYPE] [--sort-by SORT_BY]
-
-options:
-  -h, --help            show this help message and exit
-  -m, --mine            Display only my items
-  --page-token PAGE_TOKEN
-                        Page token for results paging.
-  --page-size PAGE_SIZE
-                        Number of items to show on a page. Default size is 20, max is 200
-  -p PAGE, --page PAGE  Page number for results paging. Page size is 20 by default
-  -s SEARCH, --search SEARCH
-                        Term(s) to search for
-  -v, --csv             Print results in CSV format (if not set print in table format)
-  --format OUTPUT_FORMAT
-                        Print results in selected format (csv, table, json). For details on advanced options, see
-                        https://github.com/Kaggle/kaggle-cli/blob/main/docs/output_format.md
-  --parent PARENT       Find children of the specified parent kernel
-  --competition COMPETITION
-                        Find kernels for a given competition slug
-  --dataset DATASET     Find kernels for a given dataset slug. Format is {username/dataset-slug}
-  --user USER           Find kernels created by a given username
-  --language LANGUAGE   Specify the language the kernel is written in. Default is 'all'. Valid options are 'all', 'python', 'r', 'sqlite', and 'julia'
-  --kernel-type KERNEL_TYPE
-                        Specify the type of kernel. Default is 'all'. Valid options are 'all', 'script', and 'notebook'
-  --output-type OUTPUT_TYPE
-                        Search for specific kernel output types. Default is 'all'.  Valid options are 'all', 'visualizations', and 'data'
-  --sort-by SORT_BY     Sort list results. Default is 'hotness'. Valid options are 'hotness', 'commentCount', 'dateCreated', 'dateRun', 'relevance', 'scoreAscending', 'scoreDescending', 'viewCount', and 'voteCount'. 'relevance' is only applicable if a search term is specified.
-=== api: kernels list ===
-{"code":401,"message":"Unauthenticated"}
-n= 0
-=== submit ===
-V04=
-V02=
+=== kernels (score desc) ===
+[
+  {
+    "ref": "ozertuu/gga-agent-0-429",
+    "title": "GGA Agent 0.429+",
+    "author": "Ertu\u011frul \u00d6zer",
+    "lastRunTime": "2026-12-08T00:02:38.287000",
+    "totalVotes": 231
+  },
+  {
+    "ref": "kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode",
+    "title": "GGA 0.415 | Th
+n= 50
+ozertuu/gga-agent-0-429 | v None | votes 231 | GGA Agent 0.429+ | 2026-12-08T00:02:38
+kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode | v None | votes 95 | GGA 0.415 | Thinking Coach, Fast Actor, Turn Mode | 2026-12-05T05:11:03
+shoryakumarmishra/gga-rebuild-0-399-credited-kindasomethin | v None | votes 15 | GGA rebuild 0.399 credited (kindasomethin) | 2026-12-05T08:51:40
+lopure/gga-agent-research | v None | votes 8 | GGA Agent Research | 2026-12-09T11:00:48
+sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns | v None | votes 7 | GGA Agent v1 | 64k Replay Coach + Faster Turns | 2026-12-08T21:36:58
+dosjannazirbayev/notebook47bfca4f36 | v None | votes 31 | notebook47bfca4f36 | 2026-12-06T04:13:46
+ozertuu/gga-sglang-cache-builder | v None | votes 30 | GGA SGLang Cache Builder | 2026-12-10T07:41:56
+dennis6886/gga-agent-qwen-actor-and-background-coach | v None | votes 70 | GGA Agent | Qwen actor and background coach | 2026-12-10T09:00:44
+flexonafft/qwen-you-have-10-minutes-gga | v None | votes 74 | Qwen, You Have 10 Minutes | GGA | 2026-12-09T09:33:34
+zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes | v None | votes 0 | GGA bfix3 0.429 (v22 path + 5 coach fixes) | 2026-12-09T10:42:25
+ayhampar/gga-agent-coder-fast | v None | votes 0 | gga-agent-coder-fast | 2026-12-07T17:59:49
+kindasomethin/gga-0-388-stateful-thinking-coach-fast-actor | v None | votes 143 | GGA 0.388 | Stateful Thinking Coach + Fast Actor | 2026-12-02T16:48:11
+goodpjw2008/gga-coach-agent-fixes-noise-a-b-lb-0-388 | v None | votes 22 | GGA | Coach Agent Fixes + Noise A/B | LB 0.388 | 2026-12-10T13:11:50
+zhitaozou/gga-bfix5f | v None | votes 0 | gga bfix5f | 2026-12-09T12:52:18
+areebbb/gga-0-387-when-should-an-agent-ignore-its-coach | v None | votes 71 | GGA 0.387 | When Should an Agent Ignore Its Coach? | 2026-12-10T11:15:44
+zhitaozou/gga-bfix3f-fp8ple-5-coach-fixes | v None | votes 0 | gga bfix3f fp8ple 5 coach fixes | 2026-12-09T10:36:16
+evgendvorkin/gga-cat-out-40-300-stay-off-the-line-11932 | v None | votes 85 | GGA | Cat Out: 40→300 | Stay Off the Line: 11932 | 2026-12-10T08:33:43
+salemali7/gga-v7-hud-3min-video-check-the-output | v None | votes 9 | GGA v7 HUD 3min video check the output | 2026-12-05T12:22:32
+dariushafshar/gga-0-371-0-344-coach-actor-one-line-knob | v None | votes 5 | GGA 0.371 / 0.344 | Coach + Actor, one-line knob | 2026-12-09T20:42:30
+ctogaurav/gga-v39-fresh-stall | v None | votes 0 | GGA v39 fresh stall | 2026-12-05T02:53:06
+salemali7/gga-0-399-v7-hud-game | v None | votes 3 | GGA 0.399 v7 HUD GAME | 2026-12-05T17:12:37
+asteriospanoras/gga-best-public-agents-explained-in-pictures | v None | votes 49 | GGA | Best public agents, Explained in Pictures | 2026-12-06T21:09:54
+alexchilton/gga-0-369-failure-notes-two-frames-measured | v None | votes 29 | GGA 0.369 | Failure Notes + Two Frames: Measured | 2026-12-10T00:57:39
+kozykappa/gga-lb-0-360 | v None | votes 158 | GGA LB[0.360] | 2026-11-28T09:07:53
+huikang/gga-public-solver | v None | votes 76 | GGA Public Solver | 2026-12-04T21:26:51
+lucifer19/black-cat-reflex-gga-baseline-agent | v None | votes 7 | 🐈‍⬛ Black Cat Reflex | GGA Baseline Agent | 2026-12-04T17:23:01
+ctogaurav/gga-v34-kindred | v None | votes 0 | GGA v34 kindred | 2026-12-10T04:55:31
+lightningv08/0-354-qwen3-8-flash-next-writes-game-controllers | v None | votes 47 | 0.354 | Qwen3.8-Flash-Next Writes Game Controllers | 2026-12-04T05:04:38
+alexchilton/gga-qwen-coach-ca2 | v None | votes 24 | GGA Qwen Coach CA2 | 2026-11-27T13:01:20
+hohohozzz/gga-qwen3-8-flash-next-baseline | v None | votes 2 | GGA Qwen3-8 Flash-Next Baseline | 2026-12-05T13:06:01
+=== submit calib A/B ===
+NO VERSION for dosjannazirbayev/notebook47bfca4f36
+NO VERSION for kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode
 === after ===
 ref,fileName,date,description,status,publicScore,privateScore
 59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
@@ -69,4 +52,4 @@ ref,fileName,date,description,status,publicScore,privateScore
 Submissions today: 0
 Lifetime submissions: 3
 Remaining today: 5
-=== done 2026-12-10T14:05:41Z ===
+=== done 2026-12-10T14:07:24Z ===
