@@ -20,6 +20,8 @@ on:
 
 permissions:
   contents: write
+  issues: write
+  pull-requests: write
 
 concurrency:
   group: gga-ops-62007895
@@ -84,18 +86,28 @@ jobs:
       - name: Commit results
         if: always()
         run: |
+          set -x
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git add -A .gga scores submission_logs notebooks 2>/dev/null || true
           git status --short | head -50
-          git commit -m "ci: ops run $GITHUB_RUN_ID [skip ci]" || echo "no changes"
-          echo "--- pushing to $BRANCH ---"
-          for i in 1 2 3 4 5; do
+          git commit -m "ci: ops run $GITHUB_RUN_ID [skip ci]" || echo "no changes to commit"
+          PUSHED=0
+          for i in 1 2 3; do
             git fetch origin "$BRANCH" || true
-            git -c rebase.autoStash=false pull --rebase origin "$BRANCH" || true
-            if git push origin "HEAD:refs/heads/$BRANCH"; then echo "PUSHED on attempt $i"; break; fi
+            git push origin "HEAD:refs/heads/$BRANCH" && { PUSHED=1; break; }
             sleep 5
           done
+          echo "PUSHED=$PUSHED"
+          if [ "$PUSHED" != "1" ]; then
+            # fallback channel: a PR comment carrying the task output
+            BODY=$(head -c 60000 .gga/logs/task.log 2>/dev/null | sed 's/\r//g')
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/1/comments" \
+              -f body="CI-RESULT run=$GITHUB_RUN_ID (push failed)
+\`\`\`
+$BODY
+\`\`\`" && echo "COMMENTED" || { echo "NO CHANNEL"; exit 1; }
+          fi
           git log --oneline -3
 
       - name: Upload logs
