@@ -480,6 +480,10 @@ def task_ship_many(args: dict) -> int:
     save("last_ship_many.json", {"utc": now(), "results": results})
     ok = sum(1 for r in results if r.get("submit") == 200)
     log(f"ship_many: {ok}/{len(results)} submitted")
+    try:
+        task_ledger({})   # refresh scores/ledger.csv + registry.md in the same run
+    except Exception as e:  # noqa: BLE001
+        log(f"ledger refresh failed: {e!r}")
     return 0 if ok else 7
 
 
