@@ -11,7 +11,7 @@ The v6 hunks are the remaining universal fixes from the top-10 delta analysis
   V5_ADAPTIVE_THINK - routine turns / healthy controller -> COACH_THINK_FAST=1300 budget
   V5_DEATH_LEARNED  - the coach's SCREEN says the run ended -> ask for the retry lesson
 
-Deterministic: `python scripts/build_v6.py` writes the notebook; `--check` rebuilds
+Deterministic: `python scripts/build_v6_complete.py` writes the notebook; `--check` rebuilds
 in memory and byte-compares against the committed file. Every anchor must match
 exactly once or the build fails loudly.
 """
@@ -280,7 +280,7 @@ KERNEL_METADATA = {
 CHANGES = """# v6-complete — the last universal fixes from the top-10 delta analysis (target > 0.588)
 
 Base: `submissions/v5-synthesis/` (0.429 backbone + v4 guards + v5 reflection/stall/turn guards).
-Built reproducibly by `scripts/build_v6.py`; every anchor asserts exactly one hit.
+Built reproducibly by `scripts/build_v6_complete.py`; every anchor asserts exactly one hit.
 
 ## Diff (two code cells: the agent cell and the model-backend cell)
 
@@ -297,7 +297,7 @@ cell are byte-identical to v5-synthesis except the hunks above.
 
 ## Verification
 
-* `python scripts/build_v6.py --check` — the committed notebook is byte-identical to a fresh build;
+* `python scripts/build_v6_complete.py --check` — the committed notebook is byte-identical to a fresh build;
 * every patch anchor must match exactly once (a base update cannot silently no-op);
 * every code cell passes `ast.parse`; markers `V5_*`, `DEATH_RE`, `COACH_THINK_FAST` present;
 * no credential literal; GPU/internet flags and pinned sources unchanged.
@@ -311,7 +311,7 @@ PROVENANCE = {
         "v4 synthesis: score-stagnation + endgame + cycle warning (this repo)",
         "v5 synthesis: reflection/stall-guards/ctl-resume/turn-handoff (this repo)",
     ],
-    "builder": "scripts/build_v6.py",
+    "builder": "scripts/build_v6_complete.py",
     "hunks": [
         "V5_DRAG_FIX native drag contract + commit window + scaled segments",
         "V5_TAP_GAP anim-safe tap spacing in turns",
@@ -334,7 +334,7 @@ def main() -> None:
         if not OUT_NB.exists():
             raise SystemExit(f"missing {OUT_NB}")
         if OUT_NB.read_bytes() != data:
-            raise SystemExit("committed v6 notebook is NOT reproducible from scripts/build_v6.py")
+            raise SystemExit("committed v6 notebook is NOT reproducible from scripts/build_v6_complete.py")
         print(f"[ok] {OUT_NB} is reproducible ({len(data)} bytes, sha256={hashlib.sha256(data).hexdigest()[:12]})")
         return
 
