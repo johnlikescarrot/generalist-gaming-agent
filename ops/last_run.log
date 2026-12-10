@@ -1,16 +1,16 @@
 ::add-mask::<token len 37>
-[15:04:29] credentials written (username=sonnguyen10)
-[15:04:29] title realigned to 'Gga Agent V7 Lopure'
-[15:04:34] $ kaggle kernels push --no-run -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
-[15:04:36] Kernel version 1 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-agent-v7-lopure
-[15:04:36] pushed sonnguyen10/gga-agent-v7-lopure/1; waiting for the run
-[15:04:41] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/1
-[15:04:42] sonnguyen10/gga-agent-v7-lopure/1 has status "KernelWorkerStatus.RUNNING"
-[15:04:42] sonnguyen10/gga-agent-v7-lopure/1 -> running
-[15:05:32] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/1
-[15:05:32] sonnguyen10/gga-agent-v7-lopure/1 has status "KernelWorkerStatus.COMPLETE"
-[15:05:32] sonnguyen10/gga-agent-v7-lopure/1 -> complete
-[15:05:37] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/1
-[15:05:38] sonnguyen10/gga-agent-v7-lopure/1 has status "KernelWorkerStatus.COMPLETE"
-[15:05:43] $ kaggle competitions submit -c generalist-gaming-agent -f submission.parquet -k sonnguyen10/gga-agent-v7-lopure -v 1 -m v7 lopure: rank-4 code-tab entry (0.429 base + turn-abort, keyboard turns, template/projectiles/lane_center)
-[15:05:44] 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
+[15:10:12] credentials written (username=sonnguyen10)
+[15:10:12] title realigned to 'Gga Agent V7 Lopure'
+[15:10:17] $ kaggle kernels push --no-run -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:10:20] Kernel version 2 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-agent-v7-lopure
+[15:10:20] pushed sonnguyen10/gga-agent-v7-lopure/2; waiting for the run
+[15:10:25] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/2
+[15:10:26] sonnguyen10/gga-agent-v7-lopure/2 has status "KernelWorkerStatus.RUNNING"
+[15:10:26] sonnguyen10/gga-agent-v7-lopure/2 -> running
+[15:11:16] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/2
+[15:11:16] sonnguyen10/gga-agent-v7-lopure/2 has status "KernelWorkerStatus.COMPLETE"
+[15:11:16] sonnguyen10/gga-agent-v7-lopure/2 -> complete
+[15:11:21] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/2
+[15:11:22] sonnguyen10/gga-agent-v7-lopure/2 has status "KernelWorkerStatus.COMPLETE"
+[15:11:27] $ kaggle competitions submit -c generalist-gaming-agent -f submission.parquet -k sonnguyen10/gga-agent-v7-lopure -v 2 -m v7 lopure: rank-4 code-tab entry (0.429 base + turn-abort, keyboard turns, template/projectiles/lane_center)
+[15:11:28] 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission

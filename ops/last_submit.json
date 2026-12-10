@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T15:05:44Z",
+  "at": "2026-12-10T15:11:28Z",
   "exit": 1,
   "message": "v7 lopure: rank-4 code-tab entry (0.429 base + turn-abort, keyboard turns, template/projectiles/lane_center)",
   "ref": "sonnguyen10/gga-agent-v7-lopure",
   "submitted": false,
   "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
-  "version": 1
+  "version": 2
 }
