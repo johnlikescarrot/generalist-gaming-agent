@@ -17,7 +17,7 @@ jobs:
         with: {ref: arena/bb024b4e-generalist-gaming-agent, fetch-depth: 0}
       - name: fetch
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           TOP_N: ${{ github.event.inputs.top_n || '10' }}
         run: |
           mkdir -p ci_logs

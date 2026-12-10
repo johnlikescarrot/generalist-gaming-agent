@@ -24,7 +24,7 @@ jobs:
         run: python3 -m pip install --quiet kaggle nbformat 2>&1 | tail -2
       - name: task
         env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN || 'KGAT_085c61579a428621ece4c36b896b0c94' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           TASK: ${{ github.event.inputs.task || 'publish' }}
           TITLE: ${{ github.event.inputs.title || 'GGA Arena Submission' }}
           KERNEL_SLUG: ${{ github.event.inputs.slug || 'gga-arena-submission' }}

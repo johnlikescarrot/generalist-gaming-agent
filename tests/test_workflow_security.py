@@ -13,12 +13,14 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 class WorkflowSecurityTests(unittest.TestCase):
     def test_no_kaggle_token_literal_or_dispatch_input(self):
         token_value = re.compile(r"KGAT_[A-Za-z0-9_-]{20,}")
-        token_inputs = re.compile(r"^      (?:kaggle_api_token|kaggle_token)\s*:", re.MULTILINE)
+        token_inputs = re.compile(r"^\s+kaggle_(?:api_)?token\s*:", re.MULTILINE)
+        token_input_refs = re.compile(r"inputs\.kaggle_(?:api_)?token", re.IGNORECASE)
         for path in WORKFLOWS.glob("*.yml"):
             text = path.read_text(encoding="utf-8")
             with self.subTest(workflow=path.name):
                 self.assertIsNone(token_value.search(text), "credential-like literal found in workflow")
                 self.assertIsNone(token_inputs.search(text), "Kaggle token must not be a dispatch input")
+                self.assertIsNone(token_input_refs.search(text), "workflow must not resolve Kaggle credentials from inputs")
 
     def test_submission_is_manual_and_opt_in(self):
         push_submit = (WORKFLOWS / "push-submit.yml").read_text(encoding="utf-8")
@@ -29,6 +31,10 @@ class WorkflowSecurityTests(unittest.TestCase):
         self.assertNotIn("success() || failure()", publish_submit)
         self.assertNotRegex(gga, re.compile(r"^  push:", re.MULTILINE))
         self.assertIn("secrets.KAGGLE_API_TOKEN", gga)
+
+    def test_submission_workflow_supplies_known_kernel_owner(self):
+        workflow = (WORKFLOWS / "submit-candidate.yml").read_text(encoding="utf-8")
+        self.assertIn("KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'sonnguyen10' }}", workflow)
 
     def test_push_script_rejects_paths_outside_submissions(self):
         result = subprocess.run(
