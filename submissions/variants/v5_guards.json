@@ -1,0 +1,21 @@
+{
+  "name": "v5-guards",
+  "slug": "gga-agent-v5-guards",
+  "title": "GGA Agent v5 Guards",
+  "username": "sonnguyen10",
+  "notebook": "submissions/v5-guards/gga-agent-v5-guards.ipynb",
+  "metadata": "submissions/v5-guards/kernel-metadata.json",
+  "builder": "scripts/build_v5.py",
+  "base_ref": "ozertuu/gga-agent-0-429",
+  "base_public_score": 0.429,
+  "account_best_public_score": 0.403,
+  "target": 0.588,
+  "changes": [
+    "V43 turn-live bailout (4 live frames release MODE: turns back to the 0.25 s actor)",
+    "V34 instant-replay cap (6 per turns session, none while the screen moves on its own)",
+    "v5 stuck ladder (scripted probe after 14 unchanged replies, skipping known no-ops)",
+    "v5 score-stagnation advice (best score flat for 45 s -> different strategy demanded)",
+    "v5 endgame note (last 60 s: raise the peak, take the risk)"
+  ],
+  "expected": ">= 0.429, targeting > 0.588"
+}

@@ -1,0 +1,137 @@
+name: GGA v5 submit
+# Push submissions/v5-guards to Kaggle, wait for the GPU run, then submit that exact
+# kernel version to the generalist-gaming-agent competition and commit every result
+# back to the dispatching branch (ops/ records + SUBMISSIONS.md ledger row).
+#
+# The development sandbox has no route to kaggle.com, so this workflow is the only
+# place Kaggle is ever called. Credentials come from the repository secret only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      notebook:
+        description: "Repository-relative .ipynb to publish"
+        type: string
+        default: "submissions/v5-guards/gga-agent-v5-guards.ipynb"
+      slug:
+        description: "Kernel slug (owner is derived from the token)"
+        type: string
+        default: "gga-agent-v5-guards"
+      message:
+        description: "Submission description"
+        type: string
+        default: "v5 guards: V43 live bailout + V34 replay cap + stuck ladder + stagnation/endgame prompts"
+      mode:
+        description: "full = push, wait, submit | submit = submit the newest completed version | status = report only"
+        type: choice
+        options: [full, submit, status]
+        default: full
+      wait_min:
+        description: "Minutes to wait for the kernel run to finish"
+        type: string
+        default: "120"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: kaggle-api-global
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_PACE_SECONDS: "5"
+      PYTHONUNBUFFERED: "1"
+      GGA_BRANCH: ${{ github.ref_name }}
+      NOTEBOOK: ${{ inputs.notebook }}
+      SLUG: ${{ inputs.slug }}
+      MESSAGE: ${{ inputs.message }}
+      MODE: ${{ inputs.mode }}
+      WAIT_MIN: ${{ inputs.wait_min }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check -q "kaggle==2.2.5" six requests
+
+      - name: Fail fast when the secret is missing
+        run: |
+          if [ -z "${KAGGLE_API_TOKEN}" ]; then
+            echo "::error::KAGGLE_API_TOKEN secret is not configured for this repository."
+            exit 1
+          fi
+          echo "::add-mask::${KAGGLE_API_TOKEN}"
+          echo "token length: ${#KAGGLE_API_TOKEN}"
+
+      - name: Validate the notebook before spending a GPU slot
+        run: |
+          python - <<'PY'
+          import ast, json, pathlib, sys
+          p = pathlib.Path("${{ inputs.notebook }}")
+          if not p.is_file():
+              sys.exit(f"notebook not found: {p}")
+          nb = json.loads(p.read_text(encoding="utf-8"))
+          code = 0
+          for i, cell in enumerate(nb["cells"]):
+              if cell.get("cell_type") != "code":
+                  continue
+              code += 1
+              src = cell.get("source", "")
+              src = src if isinstance(src, str) else "".join(src)
+              lines = src.splitlines()
+              if lines and lines[0].lstrip().startswith("%%"):
+                  lines = lines[1:]
+              body = "\n".join(l for l in lines if not l.lstrip().startswith(("%", "!")))
+              if body.strip():
+                  try:
+                      ast.parse(body)
+                  except SyntaxError as e:
+                      sys.exit(f"cell {i} does not parse: {e}")
+          text = p.read_text(encoding="utf-8")
+          assert "GGAInferenceServer().run()" in text, "serve cell missing"
+          assert "class QwenAgent" in text, "agent cell missing"
+          print(f"validated {p}: {len(nb['cells'])} cells ({code} code)")
+          PY
+
+      - name: Push, wait, submit
+        run: python scripts/v5_submit.py
+
+      - name: Commit results back to the branch
+        if: always()
+        run: |
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          git add -f ops submissions/SUBMISSIONS.md SUBMISSIONS.md 2>/dev/null || git add -f ops
+          if git diff --cached --quiet; then
+            echo "no result changes to commit"
+          else
+            git commit -m "v5: kaggle push/submit result (${{ github.run_id }}) [skip ci]"
+            for i in 1 2 3 4 5; do
+              git fetch origin "${GGA_BRANCH}"
+              git rebase "origin/${GGA_BRANCH}" || git rebase --abort
+              git push origin "HEAD:${GGA_BRANCH}" && break
+              sleep 10
+            done
+          fi
+
+      - name: Upload the ops record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gga-v5-ops-${{ github.run_id }}
+          path: ops/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Push a notebook to Kaggle, wait for its GPU run, then submit that exact version.
+
+This is the one script the ``GGA v5 submit`` workflow runs. It is deliberately
+linear and records everything under ``ops/`` so the result is visible in git
+from the development sandbox (which cannot reach kaggle.com):
+
+    ops/v5_state.json     every step, every Kaggle response, exit codes
+    ops/v5_run_log.txt    the kernel's own log tail (model readiness, errors)
+    ops/last_run.log      the tail of this script's own output
+
+Modes (env ``MODE``)
+    full     validate -> push (run) -> wait -> submit the version that ran
+    submit   submit the newest completed kernel version (no push)
+    status   report quota, submissions and the kernel state only
+
+Environment
+    KAGGLE_API_TOKEN   credential (required)
+    KAGGLE_USERNAME    optional; discovered from a kernel push otherwise
+    NOTEBOOK           repository-relative .ipynb
+    SLUG               kernel slug (owner/<slug> is derived)
+    MESSAGE            submission description
+    WAIT_MIN           minutes to wait for the run
+    GGA_BRANCH         branch to commit results back to (workflow does the commit)
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OPS = ROOT / "ops"
+COMP = "generalist-gaming-agent"
+STATE = {"utc_start": None, "steps": [], "push_attempts": [], "result": {}}
+PACE = float(os.environ.get("KAGGLE_PACE_SECONDS", "5"))
+
+
+def log(msg: str) -> None:
+    print(f"[{time.strftime('%H:%M:%SZ', time.gmtime())}] {msg}", flush=True)
+
+
+def now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def save() -> None:
+    OPS.mkdir(parents=True, exist_ok=True)
+    (OPS / "v5_state.json").write_text(json.dumps(STATE, indent=2) + "\n", encoding="utf-8")
+
+
+def step(name: str, **fields) -> None:
+    STATE["steps"].append({"utc": now(), "step": name, **fields})
+    log(f"{name}: {json.dumps(fields)[:400]}")
+    save()
+
+
+def credentials() -> None:
+    token = (os.environ.get("KAGGLE_API_TOKEN") or "").strip()
+    if not token:
+        raise SystemExit("KAGGLE_API_TOKEN is not set")
+    print(f"::add-mask::{token}")
+    cfg = Path.home() / ".kaggle"
+    cfg.mkdir(parents=True, exist_ok=True)
+    (cfg / "access_token").write_text(token + "\n", encoding="utf-8")
+    (cfg / "access_token").chmod(0o600)
+    user = (os.environ.get("KAGGLE_USERNAME") or "").strip()
+    if user:
+        (cfg / "kaggle.json").write_text(json.dumps({"username": user, "key": token}), encoding="utf-8")
+        (cfg / "kaggle.json").chmod(0o600)
+    log(f"credentials written (username={user or 'discovered later'})")
+
+
+def run(args: list[str], timeout: int = 1800, pace: bool = True) -> tuple[int, str]:
+    """One Kaggle CLI call, retrying only on rate limiting / transport errors."""
+    if pace and PACE:
+        time.sleep(PACE)
+    delays = [30, 60, 120]
+    out, code = "", 1
+    for attempt in range(len(delays) + 1):
+        log("$ " + " ".join(args))
+        try:
+            proc = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, errors="replace", timeout=timeout)
+            out, code = proc.stdout or "", proc.returncode
+        except subprocess.TimeoutExpired:
+            return 124, f"TIMEOUT after {timeout}s"
+        log(out.strip()[-2500:])
+        low = out.lower()
+        limited = code != 0 and ("429" in out or "too many requests" in low or "rate limit" in low)
+        if limited and attempt < len(delays):
+            log(f"rate limited; sleeping {delays[attempt]}s")
+            time.sleep(delays[attempt])
+            continue
+        return code, out
+    return code, out
+
+
+def discover_username() -> str | None:
+    user = (os.environ.get("KAGGLE_USERNAME") or "").strip()
+    if user:
+        return user
+    code, out = run(["kaggle", "kernels", "list", "--mine", "--page-size", "3", "--csv"], timeout=180)
+    if code == 0:
+        for line in out.splitlines()[1:]:
+            first = line.split(",")[0].strip()
+            if "/" in first:
+                return first.split("/")[0]
+    return None
+
+
+def status_state(ref: str) -> str:
+    code, out = run(["kaggle", "kernels", "status", ref], timeout=180)
+    low = out.lower()
+    if "complete" in low and "incomplete" not in low:
+        return "complete"
+    if any(w in low for w in ("queued", "running", "pending", "started")):
+        return "running"
+    if any(w in low for w in ("error", "failed", "cancelled")):
+        return "error"
+    return f"unknown(rc={code})"
+
+
+def latest_version(ref: str) -> int | None:
+    """Newest version number, from the kernel's own metadata."""
+    tmp = Path(tempfile.mkdtemp(prefix="ver_"))
+    try:
+        run(["kaggle", "kernels", "pull", ref, "-p", str(tmp), "-m"], timeout=300)
+        meta_path = tmp / "kernel-metadata.json"
+        if meta_path.is_file():
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            for key in ("version", "currentVersionNumber", "current_version_number"):
+                v = meta.get(key)
+                if isinstance(v, int) and v > 0:
+                    return v
+                if isinstance(v, str) and v.isdigit() and int(v) > 0:
+                    return int(v)
+    except Exception as e:  # noqa: BLE001
+        log(f"version probe failed: {e}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return None
+
+
+def push(ref: str) -> int | None:
+    """kaggle kernels push with GPU-slot retries. Returns the accepted version or None."""
+    folder = ROOT / ".push_v5"
+    if folder.exists():
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True)
+    nb = ROOT / os.environ.get("NOTEBOOK", "submissions/v5-guards/gga-agent-v5-guards.ipynb")
+    meta_src = nb.parent / "kernel-metadata.json"
+    meta = json.loads(meta_src.read_text(encoding="utf-8"))
+    meta["id"] = ref
+    meta["code_file"] = nb.name
+    shutil.copy2(nb, folder / nb.name)
+    (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    log(f"push payload: {sorted(p.name for p in folder.iterdir())}")
+
+    waits = [300, 420, 480, 600, 600, 900]
+    for attempt in range(1, len(waits) + 2):
+        code, out = run(["kaggle", "kernels", "push", "-p", str(folder)], timeout=1800)
+        low = out.lower()
+        ok = code == 0 and "kernel push error" not in low and "maximum batch gpu" not in low
+        m = re.search(r"Kernel version (\d+)", out)
+        rec = {"attempt": attempt, "rc": code, "ok": ok, "version": int(m.group(1)) if m else None,
+               "tail": out[-1200:]}
+        STATE["push_attempts"].append(rec)
+        save()
+        if ok:
+            step("push", attempt=attempt, version=rec["version"])
+            return rec["version"]
+        if "maximum batch gpu" in low and attempt <= len(waits):
+            wait = waits[attempt - 1]
+            log(f"no free GPU session; waiting {wait}s")
+            time.sleep(wait)
+            continue
+        if rec["version"]:
+            step("push", attempt=attempt, version=rec["version"], note="version reported despite error text")
+            return rec["version"]
+        return None
+    return None
+
+
+def wait_run(ref: str, minutes: float) -> str:
+    deadline = time.time() + minutes * 60
+    state = "unknown"
+    while time.time() < deadline:
+        state = status_state(ref)
+        step("wait", state=state, left_min=round((deadline - time.time()) / 60, 1))
+        if state in ("complete", "error") or state.startswith("unknown"):
+            break
+        time.sleep(90)
+    return state
+
+
+def dump_log(ref: str) -> None:
+    OPS.mkdir(parents=True, exist_ok=True)
+    code, out = run(["kaggle", "kernels", "logs", ref], timeout=600)
+    (OPS / "v5_run_log.txt").write_text(out or "", encoding="utf-8")
+    low = (out or "").lower()
+    marks = ("flash-next ready", "serving at", "agent error", "traceback", "error", "cuda unavailable")
+    keep = [l for l in (out or "").splitlines() if any(m in l.lower() for m in marks)]
+    step("run_log", rc=code, chars=len(out or ""), marks=keep[-12:])
+
+
+def quota() -> dict:
+    code, out = run(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=180)
+    rows = []
+    for line in out.splitlines()[1:]:
+        parts = line.split(",")
+        if len(parts) >= 5:
+            rows.append({"ref": parts[0], "date": parts[2], "desc": ",".join(parts[3:-2]),
+                         "status": parts[-2], "public": parts[-1]})
+    (OPS / "v5_submissions.csv").write_text(out or "", encoding="utf-8")
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    used = sum(1 for r in rows if r["date"].startswith(today))
+    return {"rows": rows, "today": used, "pending": sum(1 for r in rows if "PENDING" in r["status"])}
+
+
+def submit(ref: str, version: int | None) -> bool:
+    q = quota()
+    step("quota", today=q["today"], pending=q["pending"], recent=q["rows"][:3])
+    if q["today"] >= 5:
+        step("submit", ok=False, why="daily submission cap reached")
+        return False
+    msg = os.environ.get("MESSAGE", "v5 guards")
+    args = ["kaggle", "competitions", "submit", "-c", COMP, "-k", ref, "-f", "submission.parquet", "-m", msg]
+    if version:
+        args += ["-v", str(version)]
+    code, out = run(args, timeout=600)
+    ok = code == 0 and "error" not in out.lower()[:800]
+    step("submit", ok=ok, rc=code, version=version, tail=out[-800:])
+    if ok:
+        STATE["result"]["submitted"] = {"ref": ref, "version": version, "message": msg, "at": now()}
+        save()
+        q2 = quota()
+        STATE["result"]["submissions"] = q2["rows"][:3]
+        save()
+    return ok
+
+
+def main() -> int:
+    STATE["utc_start"] = now()
+    mode = (os.environ.get("MODE") or "full").strip().lower()
+    notebook = os.environ.get("NOTEBOOK", "submissions/v5-guards/gga-agent-v5-guards.ipynb")
+    STATE["mode"] = mode
+    STATE["notebook"] = notebook
+    credentials()
+    user = discover_username()
+    slug = (os.environ.get("SLUG") or "gga-agent-v5-guards").strip()
+    ref = f"{user}/{slug}"
+    STATE["kernel_ref"] = ref
+    step("whoami", user=user, ref=ref)
+
+    if mode == "status":
+        q = quota()
+        step("status", state=status_state(ref), quota={"today": q["today"], "pending": q["pending"]},
+             recent=q["rows"][:5])
+        return 0
+
+    version = None
+    if mode == "full":
+        version = push(ref)
+        if version is None:
+            step("push", ok=False, why="not accepted (GPU sessions busy?)")
+            dump_log(ref)
+            return 3
+        step("pushed", version=version)
+        state = wait_run(ref, float(os.environ.get("WAIT_MIN", "120")))
+        dump_log(ref)
+        if state != "complete":
+            step("wait", final=state, note="not submitting a version that did not run")
+            return 4
+        latest = latest_version(ref)
+        STATE["result"]["latest_version"] = latest
+        version = latest or version
+        step("version", using=version)
+    else:
+        state = status_state(ref)
+        if state != "complete":
+            step("submit", ok=False, why=f"kernel is {state}")
+            return 4
+        version = latest_version(ref)
+        step("version", using=version)
+
+    ok = submit(ref, version)
+    dump_log(ref)
+    return 0 if ok else 5
+
+
+if __name__ == "__main__":
+    rc = main()
+    STATE["rc"] = rc
+    save()
+    tail = []
+    try:
+        tail = (OPS / "v5_state.json").read_text(encoding="utf-8").splitlines()[-40:]
+    except Exception:  # noqa: BLE001
+        pass
+    OPS.mkdir(parents=True, exist_ok=True)
+    (OPS / "last_run.log").write_text("\n".join(tail) + "\n", encoding="utf-8")
+    log(f"exit {rc}")
+    sys.exit(rc)
