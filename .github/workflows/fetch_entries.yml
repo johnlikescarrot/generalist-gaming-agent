@@ -9,7 +9,6 @@ on:
   push:
     paths:
       - 'scripts/fetch_top_entries.py'
-      - '.github/workflows/fetch_entries.yml'
 
 permissions:
   contents: write
@@ -23,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:

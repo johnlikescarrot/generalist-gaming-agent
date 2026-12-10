@@ -33,6 +33,8 @@ checks = {
     "flash model": "flash-next-w4a16" in allcode,
     "draft model": "flash-next-drafter" in allcode,
     "sglang cache": "sglang" in allcode.lower(),
+    "turn-live bailout patch": "turn_live_frames" in allcode and "TURN_LIVE_EPS" in allcode,
+    "bounded turn replay patch": "TURN_REPLAY_MAX" in allcode,
 }
 for k, ok in checks.items():
     if not ok:

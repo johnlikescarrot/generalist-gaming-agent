@@ -54,6 +54,7 @@ class SubmitCandidateTests(unittest.TestCase):
                     candidate, "tester", "gga-high-performance-v2", "GGA high performance v2"
                 )
             self.assertEqual(metadata["id"], "tester/gga-high-performance-v2")
+            self.assertEqual(metadata["title"], "GGA High Performance V2")
             self.assertIs(metadata["is_private"], True)
             self.assertIs(metadata["enable_internet"], False)
             self.assertIs(metadata["enable_gpu"], True)
@@ -74,6 +75,21 @@ class SubmitCandidateTests(unittest.TestCase):
                     submit_candidate.candidate_notebook(
                         {"dir": "submissions/v1", "notebook_file": "selected.ipynb"}
                     ),
+                    selected,
+                )
+
+    def test_candidate_notebook_uses_kernel_metadata_code_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            selected = source / "selected.ipynb"
+            write_json(selected, {"cells": []})
+            write_json(source / "older.ipynb", {"cells": []})
+            write_json(source / "kernel-metadata.json", {"code_file": "selected.ipynb"})
+            with patch.object(submit_candidate, "ROOT", root):
+                self.assertEqual(
+                    submit_candidate.candidate_notebook({"dir": "submissions/v1"}),
                     selected,
                 )
 

@@ -12,10 +12,6 @@ concurrency:
   group: gga-smoke-${{ github.ref }}
   cancel-in-progress: true
 
-concurrency:
-  group: gga-a65-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   smoke:
     runs-on: ubuntu-latest
