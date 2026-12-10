@@ -310,6 +310,19 @@ def task_output(ref: str, version: int | None) -> int:
                               "files": files, "tail": out[-1500:]})
     for name in files[:20]:
         log(f"  {name} ({dest / name})")
+    # Surface kernel log content: a submission400 usually means the run died
+    # early and never wrote submission.parquet, and the log says why.
+    for name in [n for n in files if n.endswith(".log")][:3]:
+        p = dest / name
+        try:
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        log(f"--- {name} ({len(text)} bytes) head ---")
+        log(text[:2500])
+        if len(text) > 6000:
+            log(f"--- {name} tail ---")
+            log(text[-3500:])
     return 0 if code == 0 else 10
 
 
