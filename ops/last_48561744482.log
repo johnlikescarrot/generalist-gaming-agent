@@ -1,0 +1,16 @@
+::add-mask::KGAT_6f6d1e86d587dbef153343a0a1a1c4b5
+[13:56:00] credentials written (username=sonnguyen10)
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/ops_task.py", line 410, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/ops_task.py", line 401, in main
+    return task_ship(a.notebook, a.slug or "gga-agent", a.message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/ops_task.py", line 338, in task_ship
+    code = task_push(notebook, slug, wait=False, timeout_min=60, run=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/ops_task.py", line 187, in task_push
+    code, out = run(args, timeout=3600)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'bool' object is not callable
