@@ -1,0 +1,93 @@
+::add-mask::<token len 37>
+[14:53:13] credentials written (username=sonnguyen10)
+[14:53:19] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c1_v34_multigenre
+[14:53:21] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:53:21] both batch GPU sessions are busy; sleeping 420s (attempt 1/9)
+[15:00:27] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c1_v34_multigenre
+[15:00:29] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:00:29] both batch GPU sessions are busy; sleeping 420s (attempt 2/9)
+[15:07:35] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c1_v34_multigenre
+[15:07:37] Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c1-v34-multigenre
+[15:07:37] pushed sonnguyen10/gga-c1-v34-multigenre/1; waiting for the run
+[15:07:43] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:07:44] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:07:44] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:08:35] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:08:35] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:08:35] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:09:26] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:09:27] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:09:27] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:10:18] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:10:19] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:10:19] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:11:10] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:11:10] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:11:10] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:12:01] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:12:02] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:12:02] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:12:53] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:12:54] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:12:54] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:13:45] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:13:45] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:13:45] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:14:36] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:14:37] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:14:37] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:15:28] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:15:29] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:15:29] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:16:20] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:16:20] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:16:20] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:17:11] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:17:12] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:17:12] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:18:03] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:18:04] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.QUEUED"
+[15:18:04] sonnguyen10/gga-c1-v34-multigenre/1 -> queued
+[15:18:55] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:18:55] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:18:55] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:19:46] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:19:47] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:19:47] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:20:38] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:20:39] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:20:39] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:21:30] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:21:30] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:21:30] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:22:21] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:22:22] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:22:22] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:23:13] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:23:14] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:23:14] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:24:05] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:24:05] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:24:05] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:24:56] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:24:57] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:24:57] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:25:48] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:25:49] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:25:49] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:26:40] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:26:40] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:26:40] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:27:31] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:27:32] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:27:32] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:28:23] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:28:24] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.RUNNING"
+[15:28:24] sonnguyen10/gga-c1-v34-multigenre/1 -> running
+[15:29:15] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:29:15] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.COMPLETE"
+[15:29:15] sonnguyen10/gga-c1-v34-multigenre/1 -> complete
+[15:29:21] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[15:29:22] sonnguyen10/gga-c1-v34-multigenre/1 has status "KernelWorkerStatus.COMPLETE"
+[15:29:23] HTTPError: 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission | body={"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring.","status":"FAILED_PRECONDITION"}}
+[15:29:23] SDK submission rejected

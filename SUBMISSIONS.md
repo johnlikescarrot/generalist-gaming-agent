@@ -100,3 +100,32 @@ Leader: **0.588**. Target: **> 0.588**.
   once a run completes. Run 48167360661 dispatched with wait_min=300.
 - No scored submission from this branch yet; score expected ~6 h after a
   successful submit.
+
+## 2026-12-10 update (arena/fc06364f — ops channel + four candidates)
+
+The Kaggle channel for this branch is `scripts/ops_task.py` driven by
+`.github/workflows/ops.yml` (write) and `.github/workflows/gga_ops_read.yml`
+(read-only), queued with a plain `git push` (`scripts/request.sh`,
+`scripts/request_read.sh`) because the shared GitHub API is rate-limited.
+
+| public | ref | what was submitted |
+|---:|---|---|
+| **0.403** | `59568506` | GGA variant (entry 1 lineage) |
+| 0.369 | `59555397` | public `ozertuu/gga-agent-0-429` version 374126166 |
+| 0.321 | `59556479` | entry 1 + opener/restart guard (v3-unstick) |
+
+Shipped 2026-12-10 from this branch (each waits for a batch GPU session, runs
+~5 min, then submits):
+
+| candidate | kernel | base | change | submission |
+|---|---|---|---|---|
+| `c2-hybrid-antihijack` | `sonnguyen10/gga-c2-hybrid-antihijack` | entry 1 (0.429) | start-step anti-hijack + static-gated opening menu + `SERVE_AT_S` 13.0 min | **59657905** |
+| `c1-v34-multigenre` | `sonnguyen10/gga-c1-v34-multigenre` | entry 4 (0.401) | verbatim multi-genre upgrade | queued |
+| `c3-turnmode-0415` | `sonnguyen10/gga-c3-turnmode-0415` | entry 2 (0.415) | verbatim turn-mode backbone | built |
+| `c4-entry1-control` | `sonnguyen10/gga-c4-entry1-control` | entry 1 (0.429) | verbatim control | built |
+
+Mechanism (learned the hard way): a submitted version must have **run**; a
+`--no-run` version is marked COMPLETE in seconds with no output file and
+`CreateCodeSubmission` answers `400 … Did not find provided Notebook Output
+File`. See `docs/CANDIDATE_NOTES.md` for the full analysis, including why a
+fork of this corpus cannot reach 0.588.

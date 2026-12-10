@@ -1,0 +1,47 @@
+::add-mask::<token len 37>
+[14:45:25] credentials written (username=sonnguyen10)
+[14:45:31] $ kaggle kernels pull sonnguyen10/gga-c2-hybrid-antihijack -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:45:33] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[14:45:33] pulled metadata keys: ['code_file', 'competition_sources', 'dataset_sources', 'docker_image', 'enable_gpu', 'enable_internet', 'enable_tpu', 'id', 'id_no', 'is_private', 'kernel_sources', 'kernel_type', 'keywords', 'language', 'machine_shape', 'model_sources', 'title']
+[14:45:39] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/1
+[14:45:39] sonnguyen10/gga-c2-hybrid-antihijack/1 has status "KernelWorkerStatus.COMPLETE"
+[14:45:45] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/2
+[14:45:46] sonnguyen10/gga-c2-hybrid-antihijack/2 has status "KernelWorkerStatus.COMPLETE"
+[14:45:52] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/3
+[14:45:52] sonnguyen10/gga-c2-hybrid-antihijack/3 has status "KernelWorkerStatus.COMPLETE"
+[14:45:58] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:45:59] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.COMPLETE"
+[14:46:05] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/5
+[14:46:06] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:46:12] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/6
+[14:46:12] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:46:18] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/7
+[14:46:19] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:46:25] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/8
+[14:46:26] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:46:26] {
+ "1": "complete (sonnguyen10/gga-c2-hybrid-antihijack/1 has status \"KernelWorkerStatus.COMPLETE\")",
+ "2": "complete (sonnguyen10/gga-c2-hybrid-antihijack/2 has status \"KernelWorkerStatus.COMPLETE\")",
+ "3": "complete (sonnguyen10/gga-c2-hybrid-antihijack/3 has status \"KernelWorkerStatus.COMPLETE\")",
+ "4": "complete (sonnguyen10/gga-c2-hybrid-antihijack/4 has status \"KernelWorkerStatus.COMPLETE\")",
+ "5": "error (To search for one, try 'kaggle search <query>'.)",
+ "6": "error (To search for one, try 'kaggle search <query>'.)",
+ "7": "error (To search for one, try 'kaggle search <query>'.)",
+ "8": "error (To search for one, try 'kaggle search <query>'.)"
+}

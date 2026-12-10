@@ -1,0 +1,92 @@
+::add-mask::<token len 37>
+[14:10:05] credentials written (username=sonnguyen10)
+[14:10:11] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:10:12] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:10:12] both batch GPU sessions are busy; sleeping 420s (attempt 1/7)
+[14:17:18] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:17:20] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:17:20] both batch GPU sessions are busy; sleeping 420s (attempt 2/7)
+[14:24:26] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:24:28] Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c2-hybrid-antihijack
+[14:24:28] pushed sonnguyen10/gga-c2-hybrid-antihijack/4; waiting for the run
+[14:24:34] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:24:35] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:24:35] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:25:26] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:25:26] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:25:26] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:26:17] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:26:18] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:26:18] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:27:09] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:27:09] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:27:09] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:28:00] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:28:01] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:28:01] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:28:52] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:28:53] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:28:53] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:29:44] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:29:44] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:29:44] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:30:35] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:30:36] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:30:36] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:31:27] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:31:27] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:31:27] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:32:18] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:32:19] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:32:19] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:33:10] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:33:10] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.QUEUED"
+[14:33:10] sonnguyen10/gga-c2-hybrid-antihijack/4 -> queued
+[14:34:01] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:34:02] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:34:02] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:34:53] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:34:53] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:34:53] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:35:44] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:35:45] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:35:45] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:36:36] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:36:37] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:36:37] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:37:28] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:37:28] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:37:28] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:38:19] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:38:20] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:38:20] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:39:11] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:39:11] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:39:11] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:40:02] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:40:03] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:40:03] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:40:54] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:40:54] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:40:54] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:41:45] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:41:46] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:41:46] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:42:37] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:42:37] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:42:37] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:43:28] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:43:29] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:43:29] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:44:20] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:44:21] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:44:21] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:45:12] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:45:12] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.RUNNING"
+[14:45:12] sonnguyen10/gga-c2-hybrid-antihijack/4 -> running
+[14:46:03] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:46:04] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.COMPLETE"
+[14:46:04] sonnguyen10/gga-c2-hybrid-antihijack/4 -> complete
+[14:46:10] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/4
+[14:46:10] sonnguyen10/gga-c2-hybrid-antihijack/4 has status "KernelWorkerStatus.COMPLETE"
+[14:46:13] {"message": "", "ref": 59657905}

@@ -1,0 +1,8 @@
+::add-mask::<token len 37>
+[14:04:42] credentials written (username=sonnguyen10)
+[14:04:47] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
+[14:04:49] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:04:49] no free batch GPU session; retry this task later
+[14:04:54] $ kaggle kernels pull sonnguyen10/gga-c2-hybrid-antihijack -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:04:55] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[14:04:55] push did not yield a version

@@ -1,0 +1,5 @@
+::add-mask::<token len 37>
+[14:43:13] credentials written (username=sonnguyen10)
+[14:43:19] $ kaggle kernels pull sonnguyen10/gga-c2-hybrid-antihijack -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:43:21] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[14:43:21] no version found
