@@ -35,6 +35,11 @@ class OpsTaskFullTests(unittest.TestCase):
         self.assertIn("blocked_gpu_slots", body)
         self.assertIn("time.sleep(120)", body)
 
+    def test_full_repushes_after_a_failed_run(self):
+        body = _task_full_body()
+        self.assertIn("attempts = 3", body)
+        self.assertIn("re-pushing", body)
+
 
 if __name__ == "__main__":
     unittest.main()
