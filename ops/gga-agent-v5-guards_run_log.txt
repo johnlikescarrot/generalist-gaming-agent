@@ -1,347 +1,78 @@
-[{"stream_name":"stderr","time":8.124106446,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.12415497,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.124159509,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.124162167,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":8.752214098,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.752247431,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.752251533,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.752254133,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":11.140372065,"data":"rerun=False\n"}
-,{"stream_name":"stdout","time":11.140422599,"data":"wheelhouse=/kaggle/input/datasets/dfranzen/pennyroyal-v253\n"}
-,{"stream_name":"stdout","time":11.140429322,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
-,{"stream_name":"stdout","time":11.140434286,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
-,{"stream_name":"stdout","time":16.212301586,"data":"common setup done at 6s\n"}
-,{"stream_name":"stdout","time":16.938294619,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
-,{"stream_name":"stdout","time":16.938320325,"data":"Precaching: Started...\n"}
-,{"stream_name":"stdout","time":30.742817223,"data":"Precaching: loaded 211 files (6.70 GB) in 13.83 seconds.\n"}
-,{"stream_name":"stdout","time":30.742837924,"data":"\n"}
-,{"stream_name":"stdout","time":30.742841386,"data":"=== extracting prebuilt SGLang + SM120 cache from /kaggle/input/notebooks/ozertuu/gga-sglang-cache-builder/sgl-intel-prebuilt.tar.gz ===\n"}
-,{"stream_name":"stdout","time":218.378147703,"data":"=== extracted in 187.6s ===\n"}
-,{"stream_name":"stdout","time":218.378206056,"data":"Matching offline bundle already installed at /tmp/sgl-intel/venv\n"}
-,{"stream_name":"stdout","time":218.378215371,"data":"$ /tmp/sgl-intel/venv/lib/python3.12/site-packages/nvidia/cu13/bin/nvcc --version\n"}
-,{"stream_name":"stdout","time":218.378221527,"data":"nvcc: NVIDIA (R) Cuda compiler driver\n"}
-,{"stream_name":"stdout","time":218.378227206,"data":"Copyright (c) 2005-2025 NVIDIA Corporation\n"}
-,{"stream_name":"stdout","time":218.378232341,"data":"Built on Wed_Aug_20_01:58:59_PM_PDT_2025\n"}
-,{"stream_name":"stdout","time":218.378237386,"data":"Cuda compilation tools, release 13.0, V13.0.88\n"}
-,{"stream_name":"stdout","time":218.37824253,"data":"Build cuda_13.0.r13.0/compiler.36424714_0\n"}
-,{"stream_name":"stdout","time":218.378247563,"data":"Host compiler: g++-13\n"}
-,{"stream_name":"stdout","time":218.378254138,"data":"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
-,{"stream_name":"stdout","time":237.986891835,"data":"sglang 0.5.19+gd00d88efc8d6 | torch 2.13.0+cu130\n"}
-,{"stream_name":"stdout","time":237.986937546,"data":"GPU: Tesla T4 capability: (7, 5)\n"}
-,{"stream_name":"stdout","time":238.213938726,"data":"Target: /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1 | shards: 38 | PLE dtype: checkpoint default (typically BF16)\n"}
-,{"stream_name":"stdout","time":238.213970866,"data":"Draft source: /kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
-,{"stream_name":"stdout","time":238.213978231,"data":"SGLang draft view: /tmp/sgl-intel/draft-view-746747f37bf36968 (2 linked weight shards)\n"}
-,{"stream_name":"stdout","time":238.294847499,"data":"\n"}
-,{"stream_name":"stdout","time":238.294877919,"data":"/tmp/sgl-intel/venv/bin/sglang serve --model-path /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1 --load-format safetensors --model-loader-extra-config '{\"enable_multithread_load\":false}' --served-model-name flashnext --host 127.0.0.1 --port 8001 --tensor-parallel-size 1 --dtype bfloat16 --quantization auto-round --kv-cache-dtype fp8_e4m3 --mem-fraction-static 0.94 --context-length 65536 --page-size 64 --max-running-requests 2 --chunked-prefill-size 8192 --max-prefill-tokens 16384 --cuda-graph-max-bs-decode 2 --cuda-graph-bs-decode 1 2 --mamba-ssm-dtype bfloat16 --max-mamba-cache-size 16 --mamba-radix-cache-strategy extra_buffer --mamba-track-interval 64 --mamba-backend flashinfer --linear-attn-decode-backend flashinfer --linear-attn-prefill-backend flashinfer --moe-runner-backend auto --ple-offload-embedding --trust-remote-code --mm-feature-transport cpu --image-processor-backend pil --reasoning-parser qwen3 --tool-call-parser qwen3_coder --default-chat-template-kwargs '{\"preserve_thinking\":true}' --watchdog-timeout 1800 --schedule-policy lpm --warmups structured_output --enable-cache-report --enable-metrics --enable-request-time-stats-logging --weight-loader-prefetch-checkpoints --weight-loader-drop-cache-after-load --chat-template /kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1/chat_template.jinja --gdn-mtp-cache-mode none --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4 --speculative-draft-model-path /tmp/sgl-intel/draft-view-746747f37bf36968 --speculative-draft-model-quantization compressed-tensors --speculative-moe-runner-backend auto --speculative-draft-kv-cache-dtype fp8_e4m3 --speculative-accept-threshold-single 1.0 --speculative-accept-threshold-acc 1.0 --speculative-token-map /kaggle/input/datasets/dfranzen/pennyroyal-v253/hot_tokens_64k.pt\n"}
-,{"stream_name":"stdout","time":238.294894859,"data":"Precaching: Started...\n"}
-,{"stream_name":"stdout","time":238.294898293,"data":"\n"}
-,{"stream_name":"stdout","time":238.294901528,"data":"SGLang pid 341 -\u003e /kaggle/working/serve.log (launched at 228s)\n"}
-,{"stream_name":"stdout","time":239.518829521,"data":"ARENA v5 guards installed: 14 45.0 60.0\n"}
-,{"stream_name":"stdout","time":239.606600594,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
-,{"stream_name":"stdout","time":239.662027032,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
-,{"stream_name":"stdout","time":239.709245173,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
-,{"stream_name":"stdout","time":239.769230674,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
-,{"stream_name":"stdout","time":239.964812208,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
-,{"stream_name":"stdout","time":240.007300666,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
-,{"stream_name":"stdout","time":240.066814941,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
-,{"stream_name":"stdout","time":240.12400882,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
-,{"stream_name":"stdout","time":240.184316471,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
-,{"stream_name":"stdout","time":240.229169914,"data":"Writing /kaggle/working/solvers/generic.py\n"}
-,{"stream_name":"stdout","time":240.48574834,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
-,{"stream_name":"stdout","time":240.527100181,"data":"Writing /kaggle/working/scripted_agent.py\n"}
-,{"stream_name":"stdout","time":301.082225166,"data":"SGLang problem: server exited with code -9\n"}
-,{"stream_name":"stdout","time":301.082292228,"data":"_quantized': False, 'desc_act': False, 'dynamic': {}, 'checkpoint_format': '', 'true_sequential': False, 'static_groups': False}.\n"}
-,{"stream_name":"stdout","time":301.0822985,"data":"[2026-12-10 18:14:09] FlashInfer TRTLLM MoE deferred finalize is disabled (moe_runner_backend=auto, quant_method=MoeWNA16Method).\n"}
-,{"stream_name":"stdout","time":301.082303975,"data":"[2026-12-10 18:14:09] Scheduler hit an exception: Traceback (most recent call last):\n"}
-,{"stream_name":"stdout","time":301.082309066,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 853, in __init__\n"}
-,{"stream_name":"stdout","time":301.082314331,"data":"    _allocate_pinned_table(source_weight.shape, source_weight.dtype),\n"}
-,{"stream_name":"stdout","time":301.082319296,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082323721,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 793, in _allocate_pinned_table\n"}
-,{"stream_name":"stdout","time":301.082328228,"data":"    raise RuntimeError(f\"cudaHostRegister failed: {err}\")\n"}
-,{"stream_name":"stdout","time":301.082333102,"data":"RuntimeError: cudaHostRegister failed: cudaError.???\n"}
-,{"stream_name":"stdout","time":301.082337758,"data":"\n"}
-,{"stream_name":"stdout","time":301.082342229,"data":"The above exception was the direct cause of the following exception:\n"}
-,{"stream_name":"stdout","time":301.082347165,"data":"\n"}
-,{"stream_name":"stdout","time":301.082351739,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stdout","time":301.082355917,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 5243, in run_scheduler_process\n"}
-,{"stream_name":"stdout","time":301.082360278,"data":"    scheduler = Scheduler(\n"}
-,{"stream_name":"stdout","time":301.082364338,"data":"                ^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082368306,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 526, in __init__\n"}
-,{"stream_name":"stdout","time":301.082378079,"data":"    self.init_model_worker()\n"}
-,{"stream_name":"stdout","time":301.082382138,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 1011, in init_model_worker\n"}
-,{"stream_name":"stdout","time":301.082389239,"data":"    self.init_tp_model_worker()\n"}
-,{"stream_name":"stdout","time":301.082394883,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 937, in init_tp_model_worker\n"}
-,{"stream_name":"stdout","time":301.082404263,"data":"    self.tp_worker = TpModelWorker(**worker_kwargs)\n"}
-,{"stream_name":"stdout","time":301.082408038,"data":"                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082410959,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py\", line 344, in __init__\n"}
-,{"stream_name":"stdout","time":301.082414108,"data":"    self._init_model_runner()\n"}
-,{"stream_name":"stdout","time":301.082418028,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py\", line 473, in _init_model_runner\n"}
-,{"stream_name":"stdout","time":301.082452087,"data":"    self._model_runner = ModelRunner(\n"}
-,{"stream_name":"stdout","time":301.082475677,"data":"                         ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082494748,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 454, in __init__\n"}
-,{"stream_name":"stdout","time":301.082514696,"data":"    self.initialize()\n"}
-,{"stream_name":"stdout","time":301.082519081,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 649, in initialize\n"}
-,{"stream_name":"stdout","time":301.082523176,"data":"    self.load_model()\n"}
-,{"stream_name":"stdout","time":301.082526788,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 1150, in load_model\n"}
-,{"stream_name":"stdout","time":301.082531598,"data":"    loaded = load_model_with_memory_saver(\n"}
-,{"stream_name":"stdout","time":301.082535458,"data":"             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082539728,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner_components/load_model_utils.py\", line 332, in load_model_with_memory_saver\n"}
-,{"stream_name":"stdout","time":301.082543974,"data":"    model = loader.load_model(\n"}
-,{"stream_name":"stdout","time":301.082547873,"data":"            ^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082551791,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py\", line 957, in load_model\n"}
-,{"stream_name":"stdout","time":301.082555541,"data":"    model = _initialize_model(\n"}
-,{"stream_name":"stdout","time":301.082587919,"data":"            ^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082592812,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py\", line 299, in _initialize_model\n"}
-,{"stream_name":"stdout","time":301.082604965,"data":"    return model_class(**kwargs)\n"}
-,{"stream_name":"stdout","time":301.082609028,"data":"           ^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082612766,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n"}
-,{"stream_name":"stdout","time":301.082617085,"data":"    super().__init__(config, quant_config, prefix, language_model_cls)\n"}
-,{"stream_name":"stdout","time":301.082621124,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n"}
-,{"stream_name":"stdout","time":301.082629503,"data":"    self.model = language_model_cls(\n"}
-,{"stream_name":"stdout","time":301.082636238,"data":"                 ^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082639819,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n"}
-,{"stream_name":"stdout","time":301.082643851,"data":"    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n"}
-,{"stream_name":"stdout","time":301.082647773,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n"}
-,{"stream_name":"stdout","time":301.082651734,"data":"    super().__init__(config, quant_config, prefix, is_nextn)\n"}
-,{"stream_name":"stdout","time":301.082655553,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n"}
-,{"stream_name":"stdout","time":301.082666445,"data":"    self.layers, self._start_layer, self._end_layer = make_layers(\n"}
-,{"stream_name":"stdout","time":301.082671443,"data":"                                                      ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082675055,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n"}
-,{"stream_name":"stdout","time":301.082678703,"data":"    + get_offloader().wrap_modules(\n"}
-,{"stream_name":"stdout","time":301.082681931,"data":"      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082685174,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n"}
-,{"stream_name":"stdout","time":301.082688745,"data":"    return list(all_modules_generator)\n"}
-,{"stream_name":"stdout","time":301.082691898,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.0826953,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in \u003cgenexpr\u003e\n"}
-,{"stream_name":"stdout","time":301.082700071,"data":"    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n"}
-,{"stream_name":"stdout","time":301.082703858,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n"}
-,{"stream_name":"stdout","time":301.082707826,"data":"    return layer_class(\n"}
-,{"stream_name":"stdout","time":301.082711709,"data":"           ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082715526,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n"}
-,{"stream_name":"stdout","time":301.082719194,"data":"    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n"}
-,{"stream_name":"stdout","time":301.082745201,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n"}
-,{"stream_name":"stdout","time":301.082749553,"data":"    self.ple = Qwen4ExpPLELayer(\n"}
-,{"stream_name":"stdout","time":301.082752896,"data":"               ^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082756162,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n"}
-,{"stream_name":"stdout","time":301.082773409,"data":"    self.ple_embedding = Qwen4ExpNGramEmbedding(\n"}
-,{"stream_name":"stdout","time":301.082777811,"data":"                         ^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":301.082781492,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n"}
-,{"stream_name":"stdout","time":301.082785678,"data":"    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n"}
-,{"stream_name":"stdout","time":301.082789674,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n"}
-,{"stream_name":"stdout","time":301.082793846,"data":"    raise RuntimeError(\n"}
-,{"stream_name":"stdout","time":301.082797805,"data":"RuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n"}
-,{"stream_name":"stdout","time":301.08282474,"data":"\n"}
-,{"stream_name":"stdout","time":301.082828898,"data":"[2026-12-10 18:14:09] Received sigquit from a child process. It usually means the child failed.\n"}
-,{"stream_name":"stdout","time":301.082832789,"data":"[2026-12-10 18:14:09] kill_process_tree called: parent_pid=341, include_parent=True, pid=341\n"}
-,{"stream_name":"stdout","time":301.082842309,"data":"\n"}
-,{"stream_name":"stdout","time":306.073869286,"data":"SGLang pid 429 -\u003e /kaggle/working/serve.log (launched at 296s)\n"}
-,{"stream_name":"stdout","time":368.09692649,"data":"SGLang problem: server exited with code -9\n"}
-,{"stream_name":"stdout","time":368.096961177,"data":"_quantized': False, 'desc_act': False, 'dynamic': {}, 'checkpoint_format': '', 'true_sequential': False, 'static_groups': False}.\n"}
-,{"stream_name":"stdout","time":368.096967078,"data":"[2026-12-10 18:15:12] FlashInfer TRTLLM MoE deferred finalize is disabled (moe_runner_backend=auto, quant_method=MoeWNA16Method).\n"}
-,{"stream_name":"stdout","time":368.096971721,"data":"[2026-12-10 18:15:13] Scheduler hit an exception: Traceback (most recent call last):\n"}
-,{"stream_name":"stdout","time":368.096976518,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 853, in __init__\n"}
-,{"stream_name":"stdout","time":368.096981095,"data":"    _allocate_pinned_table(source_weight.shape, source_weight.dtype),\n"}
-,{"stream_name":"stdout","time":368.096988749,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.096993044,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 793, in _allocate_pinned_table\n"}
-,{"stream_name":"stdout","time":368.096997433,"data":"    raise RuntimeError(f\"cudaHostRegister failed: {err}\")\n"}
-,{"stream_name":"stdout","time":368.09700341,"data":"RuntimeError: cudaHostRegister failed: cudaError.???\n"}
-,{"stream_name":"stdout","time":368.097011414,"data":"\n"}
-,{"stream_name":"stdout","time":368.097014354,"data":"The above exception was the direct cause of the following exception:\n"}
-,{"stream_name":"stdout","time":368.097017278,"data":"\n"}
-,{"stream_name":"stdout","time":368.097019931,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stdout","time":368.097022873,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 5243, in run_scheduler_process\n"}
-,{"stream_name":"stdout","time":368.097025933,"data":"    scheduler = Scheduler(\n"}
-,{"stream_name":"stdout","time":368.097028777,"data":"                ^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.09703149,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 526, in __init__\n"}
-,{"stream_name":"stdout","time":368.097034464,"data":"    self.init_model_worker()\n"}
-,{"stream_name":"stdout","time":368.097037128,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 1011, in init_model_worker\n"}
-,{"stream_name":"stdout","time":368.097039998,"data":"    self.init_tp_model_worker()\n"}
-,{"stream_name":"stdout","time":368.097075444,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 937, in init_tp_model_worker\n"}
-,{"stream_name":"stdout","time":368.097080726,"data":"    self.tp_worker = TpModelWorker(**worker_kwargs)\n"}
-,{"stream_name":"stdout","time":368.097085193,"data":"                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.09709004,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py\", line 344, in __init__\n"}
-,{"stream_name":"stdout","time":368.097094875,"data":"    self._init_model_runner()\n"}
-,{"stream_name":"stdout","time":368.097099362,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py\", line 473, in _init_model_runner\n"}
-,{"stream_name":"stdout","time":368.097117829,"data":"    self._model_runner = ModelRunner(\n"}
-,{"stream_name":"stdout","time":368.097121316,"data":"                         ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097126978,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 454, in __init__\n"}
-,{"stream_name":"stdout","time":368.097130602,"data":"    self.initialize()\n"}
-,{"stream_name":"stdout","time":368.097133791,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 649, in initialize\n"}
-,{"stream_name":"stdout","time":368.097137282,"data":"    self.load_model()\n"}
-,{"stream_name":"stdout","time":368.097140501,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 1150, in load_model\n"}
-,{"stream_name":"stdout","time":368.09714412,"data":"    loaded = load_model_with_memory_saver(\n"}
-,{"stream_name":"stdout","time":368.097147423,"data":"             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.09715081,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner_components/load_model_utils.py\", line 332, in load_model_with_memory_saver\n"}
-,{"stream_name":"stdout","time":368.097154543,"data":"    model = loader.load_model(\n"}
-,{"stream_name":"stdout","time":368.09715818,"data":"            ^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097161805,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py\", line 957, in load_model\n"}
-,{"stream_name":"stdout","time":368.097165841,"data":"    model = _initialize_model(\n"}
-,{"stream_name":"stdout","time":368.097169119,"data":"            ^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097172944,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py\", line 299, in _initialize_model\n"}
-,{"stream_name":"stdout","time":368.097176596,"data":"    return model_class(**kwargs)\n"}
-,{"stream_name":"stdout","time":368.097179829,"data":"           ^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097183447,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n"}
-,{"stream_name":"stdout","time":368.097201456,"data":"    super().__init__(config, quant_config, prefix, language_model_cls)\n"}
-,{"stream_name":"stdout","time":368.09720558,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n"}
-,{"stream_name":"stdout","time":368.097209038,"data":"    self.model = language_model_cls(\n"}
-,{"stream_name":"stdout","time":368.097212347,"data":"                 ^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097215541,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n"}
-,{"stream_name":"stdout","time":368.097219158,"data":"    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n"}
-,{"stream_name":"stdout","time":368.097222469,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n"}
-,{"stream_name":"stdout","time":368.097225988,"data":"    super().__init__(config, quant_config, prefix, is_nextn)\n"}
-,{"stream_name":"stdout","time":368.097229349,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n"}
-,{"stream_name":"stdout","time":368.097232786,"data":"    self.layers, self._start_layer, self._end_layer = make_layers(\n"}
-,{"stream_name":"stdout","time":368.097240973,"data":"                                                      ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097245066,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n"}
-,{"stream_name":"stdout","time":368.09724909,"data":"    + get_offloader().wrap_modules(\n"}
-,{"stream_name":"stdout","time":368.09725308,"data":"      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.09725704,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n"}
-,{"stream_name":"stdout","time":368.097261381,"data":"    return list(all_modules_generator)\n"}
-,{"stream_name":"stdout","time":368.097264728,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097267937,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in \u003cgenexpr\u003e\n"}
-,{"stream_name":"stdout","time":368.097271995,"data":"    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n"}
-,{"stream_name":"stdout","time":368.097275345,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n"}
-,{"stream_name":"stdout","time":368.097278823,"data":"    return layer_class(\n"}
-,{"stream_name":"stdout","time":368.097281973,"data":"           ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097285176,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n"}
-,{"stream_name":"stdout","time":368.097288664,"data":"    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n"}
-,{"stream_name":"stdout","time":368.097292046,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n"}
-,{"stream_name":"stdout","time":368.097295656,"data":"    self.ple = Qwen4ExpPLELayer(\n"}
-,{"stream_name":"stdout","time":368.097298833,"data":"               ^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.097302008,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n"}
-,{"stream_name":"stdout","time":368.097305459,"data":"    self.ple_embedding = Qwen4ExpNGramEmbedding(\n"}
-,{"stream_name":"stdout","time":368.097308719,"data":"                         ^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":368.09731195,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n"}
-,{"stream_name":"stdout","time":368.097315355,"data":"    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n"}
-,{"stream_name":"stdout","time":368.097323496,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n"}
-,{"stream_name":"stdout","time":368.097326934,"data":"    raise RuntimeError(\n"}
-,{"stream_name":"stdout","time":368.097342594,"data":"RuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n"}
-,{"stream_name":"stdout","time":368.097346815,"data":"\n"}
-,{"stream_name":"stdout","time":368.097368874,"data":"[2026-12-10 18:15:13] Received sigquit from a child process. It usually means the child failed.\n"}
-,{"stream_name":"stdout","time":368.097372985,"data":"[2026-12-10 18:15:13] kill_process_tree called: parent_pid=429, include_parent=True, pid=429\n"}
-,{"stream_name":"stdout","time":368.09737644,"data":"\n"}
-,{"stream_name":"stdout","time":373.087421145,"data":"SGLang pid 494 -\u003e /kaggle/working/serve.log (launched at 363s)\n"}
-,{"stream_name":"stdout","time":430.936386122,"data":"SGLang problem: server exited with code -9\n"}
-,{"stream_name":"stdout","time":430.936967672,"data":"_quantized': False, 'desc_act': False, 'dynamic': {}, 'checkpoint_format': '', 'true_sequential': False, 'static_groups': False}.\n"}
-,{"stream_name":"stdout","time":430.938278689,"data":"[2026-12-10 18:16:18] FlashInfer TRTLLM MoE deferred finalize is disabled (moe_runner_backend=auto, quant_method=MoeWNA16Method).\n"}
-,{"stream_name":"stdout","time":430.938506454,"data":"[2026-12-10 18:16:18] Scheduler hit an exception: Traceback (most recent call last):\n"}
-,{"stream_name":"stdout","time":430.93852231,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 853, in __init__\n"}
-,{"stream_name":"stdout","time":430.938528051,"data":"    _allocate_pinned_table(source_weight.shape, source_weight.dtype),\n"}
-,{"stream_name":"stdout","time":430.938533159,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938538813,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 793, in _allocate_pinned_table\n"}
-,{"stream_name":"stdout","time":430.938544446,"data":"    raise RuntimeError(f\"cudaHostRegister failed: {err}\")\n"}
-,{"stream_name":"stdout","time":430.938548939,"data":"RuntimeError: cudaHostRegister failed: cudaError.???\n"}
-,{"stream_name":"stdout","time":430.938553934,"data":"\n"}
-,{"stream_name":"stdout","time":430.938558542,"data":"The above exception was the direct cause of the following exception:\n"}
-,{"stream_name":"stdout","time":430.938563502,"data":"\n"}
-,{"stream_name":"stdout","time":430.938568327,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stdout","time":430.938573342,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 5243, in run_scheduler_process\n"}
-,{"stream_name":"stdout","time":430.938578018,"data":"    scheduler = Scheduler(\n"}
-,{"stream_name":"stdout","time":430.938582753,"data":"                ^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938587494,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 526, in __init__\n"}
-,{"stream_name":"stdout","time":430.938592442,"data":"    self.init_model_worker()\n"}
-,{"stream_name":"stdout","time":430.938597224,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 1011, in init_model_worker\n"}
-,{"stream_name":"stdout","time":430.938602706,"data":"    self.init_tp_model_worker()\n"}
-,{"stream_name":"stdout","time":430.938608226,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py\", line 937, in init_tp_model_worker\n"}
-,{"stream_name":"stdout","time":430.938613459,"data":"    self.tp_worker = TpModelWorker(**worker_kwargs)\n"}
-,{"stream_name":"stdout","time":430.938618572,"data":"                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938623435,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py\", line 344, in __init__\n"}
-,{"stream_name":"stdout","time":430.938629079,"data":"    self._init_model_runner()\n"}
-,{"stream_name":"stdout","time":430.938633538,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py\", line 473, in _init_model_runner\n"}
-,{"stream_name":"stdout","time":430.938638682,"data":"    self._model_runner = ModelRunner(\n"}
-,{"stream_name":"stdout","time":430.938655068,"data":"                         ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938662246,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 454, in __init__\n"}
-,{"stream_name":"stdout","time":430.938666377,"data":"    self.initialize()\n"}
-,{"stream_name":"stdout","time":430.938670454,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 649, in initialize\n"}
-,{"stream_name":"stdout","time":430.93867433,"data":"    self.load_model()\n"}
-,{"stream_name":"stdout","time":430.938677984,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py\", line 1150, in load_model\n"}
-,{"stream_name":"stdout","time":430.93868209,"data":"    loaded = load_model_with_memory_saver(\n"}
-,{"stream_name":"stdout","time":430.938686066,"data":"             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938690084,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner_components/load_model_utils.py\", line 332, in load_model_with_memory_saver\n"}
-,{"stream_name":"stdout","time":430.938694949,"data":"    model = loader.load_model(\n"}
-,{"stream_name":"stdout","time":430.938699057,"data":"            ^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938702931,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py\", line 957, in load_model\n"}
-,{"stream_name":"stdout","time":430.938707289,"data":"    model = _initialize_model(\n"}
-,{"stream_name":"stdout","time":430.938710934,"data":"            ^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938714858,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/model_loader/loader.py\", line 299, in _initialize_model\n"}
-,{"stream_name":"stdout","time":430.938718085,"data":"    return model_class(**kwargs)\n"}
-,{"stream_name":"stdout","time":430.938721984,"data":"           ^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.938725971,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n"}
-,{"stream_name":"stdout","time":430.939369753,"data":"    super().__init__(config, quant_config, prefix, language_model_cls)\n"}
-,{"stream_name":"stdout","time":430.93938834,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n"}
-,{"stream_name":"stdout","time":430.939394035,"data":"    self.model = language_model_cls(\n"}
-,{"stream_name":"stdout","time":430.939398529,"data":"                 ^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.939402543,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n"}
-,{"stream_name":"stdout","time":430.939406736,"data":"    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n"}
-,{"stream_name":"stdout","time":430.939411921,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n"}
-,{"stream_name":"stdout","time":430.939416722,"data":"    super().__init__(config, quant_config, prefix, is_nextn)\n"}
-,{"stream_name":"stdout","time":430.939421389,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n"}
-,{"stream_name":"stdout","time":430.939426134,"data":"    self.layers, self._start_layer, self._end_layer = make_layers(\n"}
-,{"stream_name":"stdout","time":430.939433941,"data":"                                                      ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.939447166,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n"}
-,{"stream_name":"stdout","time":430.939452026,"data":"    + get_offloader().wrap_modules(\n"}
-,{"stream_name":"stdout","time":430.939456304,"data":"      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.939460751,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n"}
-,{"stream_name":"stdout","time":430.939465109,"data":"    return list(all_modules_generator)\n"}
-,{"stream_name":"stdout","time":430.939468964,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.939473594,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in \u003cgenexpr\u003e\n"}
-,{"stream_name":"stdout","time":430.939478687,"data":"    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n"}
-,{"stream_name":"stdout","time":430.939494116,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n"}
-,{"stream_name":"stdout","time":430.939497897,"data":"    return layer_class(\n"}
-,{"stream_name":"stdout","time":430.939501426,"data":"           ^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.939505868,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n"}
-,{"stream_name":"stdout","time":430.939510347,"data":"    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n"}
-,{"stream_name":"stdout","time":430.939514924,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n"}
-,{"stream_name":"stdout","time":430.9395193,"data":"    self.ple = Qwen4ExpPLELayer(\n"}
-,{"stream_name":"stdout","time":430.939523049,"data":"               ^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.939526905,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n"}
-,{"stream_name":"stdout","time":430.939531183,"data":"    self.ple_embedding = Qwen4ExpNGramEmbedding(\n"}
-,{"stream_name":"stdout","time":430.939535403,"data":"                         ^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stdout","time":430.939539508,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n"}
-,{"stream_name":"stdout","time":430.939543985,"data":"    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n"}
-,{"stream_name":"stdout","time":430.939548163,"data":"  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n"}
-,{"stream_name":"stdout","time":430.939552536,"data":"    raise RuntimeError(\n"}
-,{"stream_name":"stdout","time":430.939556566,"data":"RuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n"}
-,{"stream_name":"stdout","time":430.939560897,"data":"\n"}
-,{"stream_name":"stdout","time":430.939564757,"data":"[2026-12-10 18:16:18] Received sigquit from a child process. It usually means the child failed.\n"}
-,{"stream_name":"stdout","time":430.939568906,"data":"[2026-12-10 18:16:18] kill_process_tree called: parent_pid=494, include_parent=True, pid=494\n"}
-,{"stream_name":"stdout","time":430.939573411,"data":"\n"}
-,{"stream_name":"stderr","time":433.601533646,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":433.602207833,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":433.602223062,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
-,{"stream_name":"stderr","time":433.602229057,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":433.602233279,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
-,{"stream_name":"stderr","time":433.602238779,"data":"    raise_for_execution_errors(nb, output_path)\n"}
-,{"stream_name":"stderr","time":433.602242541,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":433.602247829,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
-,{"stream_name":"stderr","time":433.602252481,"data":"    raise error\n"}
-,{"stream_name":"stderr","time":433.602256187,"data":"papermill.exceptions.PapermillExecutionError: \n"}
-,{"stream_name":"stderr","time":433.602259957,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":433.602264329,"data":"Exception encountered at \"In [22]\":\n"}
-,{"stream_name":"stderr","time":433.602268359,"data":"---------------------------------------------------------------------------\n"}
-,{"stream_name":"stderr","time":433.602272705,"data":"RuntimeError                              Traceback (most recent call last)\n"}
-,{"stream_name":"stderr","time":433.602277155,"data":"/tmp/ipykernel_23/3321866398.py in \u003ccell line: 0\u003e()\n"}
-,{"stream_name":"stderr","time":433.602280979,"data":"      7     print('warning: Chromium install returned an error')\n"}
-,{"stream_name":"stderr","time":433.602284561,"data":"      8 if RERUN or FULL_COMMIT:\n"}
-,{"stream_name":"stderr","time":433.602287991,"data":"----\u003e 9     MANAGER.wait_until(SERVE_AT_S)\n"}
-,{"stream_name":"stderr","time":433.602291489,"data":"     10 print(f'serving at {time.time() - NOTEBOOK_START_TIME:.0f}s, model={MANAGER.state}')\n"}
-,{"stream_name":"stderr","time":433.602295105,"data":"     11 Path('/kaggle/working/agent.py').write_text('from __main__ import Agent\\n')\n"}
-,{"stream_name":"stderr","time":433.602298831,"data":"\n"}
-,{"stream_name":"stderr","time":433.602303852,"data":"/tmp/ipykernel_23/384461557.py in wait_until(self, deadline_s, poll)\n"}
-,{"stream_name":"stderr","time":433.602310905,"data":"    221                 return True\n"}
-,{"stream_name":"stderr","time":433.602313262,"data":"    222             if FLASH_PROC is not None and FLASH_PROC.poll() is not None and self.relaunches \u003e= 2:\n"}
-,{"stream_name":"stderr","time":433.60231578,"data":"--\u003e 223                 raise RuntimeError('SGLang keeps exiting; see /kaggle/working/serve.log')\n"}
-,{"stream_name":"stderr","time":433.602318278,"data":"    224             time.sleep(poll)\n"}
-,{"stream_name":"stderr","time":433.602320551,"data":"    225         return self.ready()\n"}
-,{"stream_name":"stderr","time":433.602322801,"data":"\n"}
-,{"stream_name":"stderr","time":433.602324968,"data":"RuntimeError: SGLang keeps exiting; see /kaggle/working/serve.log\n"}
-,{"stream_name":"stderr","time":433.602327367,"data":"\n"}
-,{"stream_name":"stderr","time":436.113050135,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":436.113117047,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":436.324219334,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":436.324247792,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":437.183887034,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":437.291230784,"data":"[NbConvertApp] Writing 408204 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":439.942108217,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":441.804058322,"data":"[NbConvertApp] Writing 1836009 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":4.369039601,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.369060561,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.369062531,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.369063821,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":4.67133378,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.67135183,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.67135355,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.6713547,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":5.593224171,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":5.593236451,"data":"wheelhouse=/kaggle/input/datasets/dfranzen/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":5.593237881,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":5.593239191,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":7.7369839129999995,"data":"common setup done at 2s\n"}
+,{"stream_name":"stdout","time":7.936909864,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":7.9369255039999995,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":11.490098926,"data":"Precaching: loaded 211 files (6.70 GB) in 3.40 seconds.\n"}
+,{"stream_name":"stdout","time":11.490115136,"data":"\n"}
+,{"stream_name":"stdout","time":12.053343753,"data":"=== extracting prebuilt SGLang + SM120 cache from /kaggle/input/notebooks/ozertuu/gga-sglang-cache-builder/sgl-intel-prebuilt.tar.gz ===\n"}
+,{"stream_name":"stdout","time":100.820952211,"data":"=== extracted in 88.8s ===\n"}
+,{"stream_name":"stdout","time":100.820973721,"data":"Matching offline bundle already installed at /tmp/sgl-intel/venv\n"}
+,{"stream_name":"stdout","time":100.820975921,"data":"$ /tmp/sgl-intel/venv/lib/python3.12/site-packages/nvidia/cu13/bin/nvcc --version\n"}
+,{"stream_name":"stdout","time":100.820977411,"data":"nvcc: NVIDIA (R) Cuda compiler driver\n"}
+,{"stream_name":"stdout","time":100.820978591,"data":"Copyright (c) 2005-2025 NVIDIA Corporation\n"}
+,{"stream_name":"stdout","time":100.820979681,"data":"Built on Wed_Aug_20_01:58:59_PM_PDT_2025\n"}
+,{"stream_name":"stdout","time":100.820980641,"data":"Cuda compilation tools, release 13.0, V13.0.88\n"}
+,{"stream_name":"stdout","time":100.820981711,"data":"Build cuda_13.0.r13.0/compiler.36424714_0\n"}
+,{"stream_name":"stdout","time":100.820982731,"data":"Host compiler: g++-13\n"}
+,{"stream_name":"stdout","time":100.820987011,"data":"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
+,{"stream_name":"stdout","time":111.885222565,"data":"sglang 0.5.19+gd00d88efc8d6 | torch 2.13.0+cu130\n"}
+,{"stream_name":"stdout","time":111.885240005,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":111.885249625,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":111.885251365,"data":"AssertionError: CUDA unavailable\n"}
+,{"stream_name":"stderr","time":114.511326031,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":114.511615941,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":114.511619061,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":114.511620981,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":114.511622111,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":114.511623171,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":114.511623981,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":114.511624801,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":114.511625661,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":114.511626651,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":114.511627441,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":114.511628231,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":114.511629081,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":114.511629861,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":114.511630631,"data":"/tmp/ipykernel_64/3480619960.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":114.511631511,"data":"    495 else:\n"}
+,{"stream_name":"stderr","time":114.511632231,"data":"    496     precache(str(WHEELHOUSE_DIR))   # wheels first (the install reads them), weights stream in meanwhile\n"}
+,{"stream_name":"stderr","time":114.511633051,"data":"--\u003e 497     FLASH_ARGS, FLASH_ENV = _prepare_flashnext(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or \"\"), str(WHEELHOUSE_DIR))\n"}
+,{"stream_name":"stderr","time":114.511633991,"data":"    498     threading.Thread(target=precache, args=(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or FLASH_MODEL_DIR)),\n"}
+,{"stream_name":"stderr","time":114.511634821,"data":"    499                      kwargs={\"threads\": 8}, daemon=True).start()\n"}
+,{"stream_name":"stderr","time":114.511635691,"data":"\n"}
+,{"stream_name":"stderr","time":114.511636421,"data":"/tmp/ipykernel_64/3480619960.py in _prepare_flashnext(MODEL_DIR, DRAFT_MODEL_DIR, WHEELHOUSE_DIR)\n"}
+,{"stream_name":"stderr","time":114.511637241,"data":"    392     print(\"Host compiler:\", CXX)\n"}
+,{"stream_name":"stderr","time":114.511638071,"data":"    393     # Report the optional later caching patch. This cell does not modify wheel code.\n"}
+,{"stream_name":"stderr","time":114.511638891,"data":"--\u003e 394     run([PYTHON, \"-c\", \"import sglang, torch; \"\n"}
+,{"stream_name":"stderr","time":114.511639751,"data":"    395          \"print('sglang', sglang.__version__, '| torch', torch.__version__); \"\n"}
+,{"stream_name":"stderr","time":114.511644951,"data":"    396          \"assert torch.cuda.is_available(), 'CUDA unavailable'; \"\n"}
+,{"stream_name":"stderr","time":114.511646031,"data":"\n"}
+,{"stream_name":"stderr","time":114.511647051,"data":"/tmp/ipykernel_64/3480619960.py in run(cmd, check, env)\n"}
+,{"stream_name":"stderr","time":114.511647881,"data":"     52     if result.stderr.strip() and result.returncode: print(result.stderr.strip()[-6000:])\n"}
+,{"stream_name":"stderr","time":114.511648701,"data":"     53     if check and result.returncode:\n"}
+,{"stream_name":"stderr","time":114.511649461,"data":"---\u003e 54         raise RuntimeError(f\"Command failed ({result.returncode}): {shlex.join(cmd)}\")\n"}
+,{"stream_name":"stderr","time":114.511650331,"data":"     55     return result\n"}
+,{"stream_name":"stderr","time":114.511651081,"data":"     56 \n"}
+,{"stream_name":"stderr","time":114.511651801,"data":"\n"}
+,{"stream_name":"stderr","time":114.511652661,"data":"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
+,{"stream_name":"stderr","time":114.511654131,"data":"\n"}
+,{"stream_name":"stderr","time":115.632992454,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":115.633010154,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":115.719199551,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":115.719206311,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":116.115505664,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":116.157696173,"data":"[NbConvertApp] Writing 382363 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":117.359633006,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":118.095073321,"data":"[NbConvertApp] Writing 1812653 bytes to __results__.html\n"}
 ]

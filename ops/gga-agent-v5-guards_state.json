@@ -1,44 +1,278 @@
 {
-  "utc_start": "2026-12-10T19:22:52Z",
+  "utc_start": "2026-12-10T19:25:03Z",
   "steps": [
     {
-      "utc": "2026-12-10T19:22:58Z",
+      "utc": "2026-12-10T19:25:08Z",
       "step": "whoami",
       "user": "sonnguyen10",
       "ref": "sonnguyen10/gga-agent-v5-guards"
     },
     {
-      "utc": "2026-12-10T19:23:04Z",
+      "utc": "2026-12-10T19:25:16Z",
+      "step": "push",
+      "attempt": 1,
+      "version": 7
+    },
+    {
+      "utc": "2026-12-10T19:25:16Z",
+      "step": "pushed",
+      "version": 7,
+      "kernel_attempt": 1
+    },
+    {
+      "utc": "2026-12-10T19:25:22Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 44.9
+    },
+    {
+      "utc": "2026-12-10T19:26:58Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 43.3
+    },
+    {
+      "utc": "2026-12-10T19:28:34Z",
+      "step": "wait",
+      "state": "error",
+      "left_min": 41.7
+    },
+    {
+      "utc": "2026-12-10T19:28:39Z",
       "step": "run_log",
       "rc": 0,
-      "chars": 46053,
+      "chars": 9976,
       "marks": [
-        ",{\"stream_name\":\"stdout\",\"time\":430.939556566,\"data\":\"RuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.601533646,\"data\":\"Traceback (most recent call last):\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602223062,\"data\":\"    import sys;import papermill as pm;pm.execute_notebook(\\\"__notebook__.ipynb\\\",\\\"__notebook__.ipynb\\\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602238779,\"data\":\"    raise_for_execution_errors(nb, output_path)\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602247829,\"data\":\"  File \\\"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\\\", line 251, in raise_for_execution_errors\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602252481,\"data\":\"    raise error\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602256187,\"data\":\"papermill.exceptions.PapermillExecutionError: \\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602272705,\"data\":\"RuntimeError                              Traceback (most recent call last)\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602280979,\"data\":\"      7     print('warning: Chromium install returned an error')\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602291489,\"data\":\"     10 print(f'serving at {time.time() - NOTEBOOK_START_TIME:.0f}s, model={MANAGER.state}')\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.60231578,\"data\":\"--\\u003e 223                 raise RuntimeError('SGLang keeps exiting; see /kaggle/working/serve.log')\\n\"}",
-        ",{\"stream_name\":\"stderr\",\"time\":433.602324968,\"data\":\"RuntimeError: SGLang keeps exiting; see /kaggle/working/serve.log\\n\"}"
+        ",{\"stream_name\":\"stdout\",\"time\":106.748491074,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":106.748502904,\"data\":\"AssertionError: CUDA unavailable\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.374875107,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375175527,\"data\":\"    import sys;import papermill as pm;pm.execute_notebook(\\\"__notebook__.ipynb\\\",\\\"__notebook__.ipynb\\\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375179347,\"data\":\"    raise_for_execution_errors(nb, output_path)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375180837,\"data\":\"  File \\\"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\\\", line 251, in raise_for_execution_errors\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375182037,\"data\":\"    raise error\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375182997,\"data\":\"papermill.exceptions.PapermillExecutionError: \\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375186167,\"data\":\"RuntimeError                              Traceback (most recent call last)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375199747,\"data\":\"    396          \\\"assert torch.cuda.is_available(), 'CUDA unavailable'; \\\"\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375203847,\"data\":\"---\\u003e 54         raise RuntimeError(f\\\"Command failed ({result.returncode}): {shlex.join(cmd)}\\\")\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":109.375207047,\"data\":\"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}"
       ]
     },
     {
-      "utc": "2026-12-10T19:23:04Z",
-      "step": "log",
-      "signature": "cuda unavailable",
-      "chars": 46053,
-      "head": "erve.log')\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":433.602318278,\"data\":\"    224             time.sleep(poll)\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":433.602320551,\"data\":\"    225         return self.ready()\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":433.602322801,\"data\":\"\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":433.602324968,\"data\":\"RuntimeError: SGLang keeps exiting; see /kaggle/working/serve.log\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":433.602327367,\"data\":\"\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":436.113050135,\"data\":\"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\\\|'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":436.113117047,\"data\":\"  cells[i][c] = re.sub('\\\\\\\\\\\\\\\\\\\\|', '|', cell)\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":436.324219334,\"data\":\"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\\\_'\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":436.324247792,\"data\":\"  text = re.sub(r'_', '\\\\_', text) # Escape underscores in display text\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":437.183887034,\"data\":\"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":437.291230784,\"data\":\"[NbConvertApp] Writing 408204 bytes to __notebook__.ipynb\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":439.942108217,\"data\":\"[NbConvertApp] Converting notebook __notebook__.ipynb to html\\n\"}\n,{\"stream_name\":\"stderr\",\"time\":441.804058322,\"data\":\"[NbConvertApp] Writing 1836009 bytes to __results__.html\\n\"}\n]\n"
+      "utc": "2026-12-10T19:29:47Z",
+      "step": "push",
+      "attempt": 1,
+      "version": 8
+    },
+    {
+      "utc": "2026-12-10T19:29:47Z",
+      "step": "pushed",
+      "version": 8,
+      "kernel_attempt": 2
+    },
+    {
+      "utc": "2026-12-10T19:29:52Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 44.9
+    },
+    {
+      "utc": "2026-12-10T19:31:28Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 43.3
+    },
+    {
+      "utc": "2026-12-10T19:33:03Z",
+      "step": "wait",
+      "state": "error",
+      "left_min": 41.7
+    },
+    {
+      "utc": "2026-12-10T19:33:09Z",
+      "step": "run_log",
+      "rc": 0,
+      "chars": 9978,
+      "marks": [
+        ",{\"stream_name\":\"stdout\",\"time\":104.001971889,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":104.001986329,\"data\":\"AssertionError: CUDA unavailable\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629617395,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629938435,\"data\":\"    import sys;import papermill as pm;pm.execute_notebook(\\\"__notebook__.ipynb\\\",\\\"__notebook__.ipynb\\\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629943335,\"data\":\"    raise_for_execution_errors(nb, output_path)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.62994496499999,\"data\":\"  File \\\"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\\\", line 251, in raise_for_execution_errors\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629945815,\"data\":\"    raise error\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629946565,\"data\":\"papermill.exceptions.PapermillExecutionError: \\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629949795,\"data\":\"RuntimeError                              Traceback (most recent call last)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629966035,\"data\":\"    396          \\\"assert torch.cuda.is_available(), 'CUDA unavailable'; \\\"\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629970715,\"data\":\"---\\u003e 54         raise RuntimeError(f\\\"Command failed ({result.returncode}): {shlex.join(cmd)}\\\")\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":106.629974065,\"data\":\"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}"
+      ]
+    },
+    {
+      "utc": "2026-12-10T19:34:17Z",
+      "step": "push",
+      "attempt": 1,
+      "version": 9
+    },
+    {
+      "utc": "2026-12-10T19:34:17Z",
+      "step": "pushed",
+      "version": 9,
+      "kernel_attempt": 3
+    },
+    {
+      "utc": "2026-12-10T19:34:22Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 44.9
+    },
+    {
+      "utc": "2026-12-10T19:35:58Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 43.3
+    },
+    {
+      "utc": "2026-12-10T19:37:34Z",
+      "step": "wait",
+      "state": "error",
+      "left_min": 41.7
+    },
+    {
+      "utc": "2026-12-10T19:37:39Z",
+      "step": "run_log",
+      "rc": 0,
+      "chars": 9981,
+      "marks": [
+        ",{\"stream_name\":\"stdout\",\"time\":107.59696236,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":107.59697539,\"data\":\"AssertionError: CUDA unavailable\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.223682753,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.223970533,\"data\":\"    import sys;import papermill as pm;pm.execute_notebook(\\\"__notebook__.ipynb\\\",\\\"__notebook__.ipynb\\\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.223975393,\"data\":\"    raise_for_execution_errors(nb, output_path)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.223977043,\"data\":\"  File \\\"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\\\", line 251, in raise_for_execution_errors\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.223977973,\"data\":\"    raise error\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.224000913,\"data\":\"papermill.exceptions.PapermillExecutionError: \\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.224007613,\"data\":\"RuntimeError                              Traceback (most recent call last)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.224022813,\"data\":\"    396          \\\"assert torch.cuda.is_available(), 'CUDA unavailable'; \\\"\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.224026773,\"data\":\"---\\u003e 54         raise RuntimeError(f\\\"Command failed ({result.returncode}): {shlex.join(cmd)}\\\")\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":110.224030033,\"data\":\"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}"
+      ]
+    },
+    {
+      "utc": "2026-12-10T19:38:47Z",
+      "step": "push",
+      "attempt": 1,
+      "version": 10
+    },
+    {
+      "utc": "2026-12-10T19:38:47Z",
+      "step": "pushed",
+      "version": 10,
+      "kernel_attempt": 4
+    },
+    {
+      "utc": "2026-12-10T19:38:53Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 44.9
+    },
+    {
+      "utc": "2026-12-10T19:40:28Z",
+      "step": "wait",
+      "state": "running",
+      "left_min": 43.3
+    },
+    {
+      "utc": "2026-12-10T19:42:04Z",
+      "step": "wait",
+      "state": "error",
+      "left_min": 41.7
+    },
+    {
+      "utc": "2026-12-10T19:42:09Z",
+      "step": "run_log",
+      "rc": 0,
+      "chars": 9983,
+      "marks": [
+        ",{\"stream_name\":\"stdout\",\"time\":111.885240005,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":111.885251365,\"data\":\"AssertionError: CUDA unavailable\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511326031,\"data\":\"Traceback (most recent call last):\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511619061,\"data\":\"    import sys;import papermill as pm;pm.execute_notebook(\\\"__notebook__.ipynb\\\",\\\"__notebook__.ipynb\\\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511623171,\"data\":\"    raise_for_execution_errors(nb, output_path)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511624801,\"data\":\"  File \\\"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\\\", line 251, in raise_for_execution_errors\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511625661,\"data\":\"    raise error\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511626651,\"data\":\"papermill.exceptions.PapermillExecutionError: \\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511629861,\"data\":\"RuntimeError                              Traceback (most recent call last)\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511644951,\"data\":\"    396          \\\"assert torch.cuda.is_available(), 'CUDA unavailable'; \\\"\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511649461,\"data\":\"---\\u003e 54         raise RuntimeError(f\\\"Command failed ({result.returncode}): {shlex.join(cmd)}\\\")\\n\"}",
+        ",{\"stream_name\":\"stderr\",\"time\":114.511652661,\"data\":\"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}"
+      ]
+    },
+    {
+      "utc": "2026-12-10T19:42:09Z",
+      "step": "wait",
+      "final": "error",
+      "note": "not submitting a version that did not run"
     }
   ],
-  "push_attempts": [],
+  "push_attempts": [
+    {
+      "attempt": 1,
+      "rc": 0,
+      "ok": true,
+      "version": 7,
+      "tail": "Kernel version 7 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    },
+    {
+      "attempt": 1,
+      "rc": 0,
+      "ok": true,
+      "version": 8,
+      "tail": "Kernel version 8 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    },
+    {
+      "attempt": 1,
+      "rc": 0,
+      "ok": true,
+      "version": 9,
+      "tail": "Kernel version 9 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    },
+    {
+      "attempt": 1,
+      "rc": 0,
+      "ok": true,
+      "version": 10,
+      "tail": "Kernel version 10 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v5-guards\n"
+    }
+  ],
   "result": {},
-  "mode": "log",
+  "mode": "full",
   "notebook": "submissions/v5-guards/gga-agent-v5-guards.ipynb",
   "kernel_ref": "sonnguyen10/gga-agent-v5-guards",
-  "rc": 0
+  "kernel_attempts": [
+    {
+      "attempt": 1,
+      "version": 7,
+      "state": "error",
+      "signature": "cuda unavailable"
+    },
+    {
+      "attempt": 2,
+      "version": 8,
+      "state": "error",
+      "signature": "cuda unavailable"
+    },
+    {
+      "attempt": 3,
+      "version": 9,
+      "state": "error",
+      "signature": "cuda unavailable"
+    },
+    {
+      "attempt": 4,
+      "version": 10,
+      "state": "error",
+      "signature": "cuda unavailable"
+    }
+  ],
+  "rc": 4
 }
