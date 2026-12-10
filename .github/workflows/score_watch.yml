@@ -1,6 +1,7 @@
 name: Score watch
 
-# Score watcher: every two hours, poll the competition submissions, record every public
+# Score watcher + autosubmit: every two hours, submit the best built variant the account is
+# allowed to submit (two pending submissions and two GPU sessions are the hard caps), record every public
 # score in scores/ledger.csv, regenerate registry.md, and — when a new score appears —
 # open a pull request titled with the best score (the repository's PR convention).
 # It only reads from Kaggle and never submits.
@@ -101,7 +102,7 @@ jobs:
         env:
           TASK_INPUT: ${{ github.event.inputs.task }}
           TRIGGER: ci/trigger/read.json
-          DEFAULT_TASK: ledger
+          DEFAULT_TASK: autosubmit
           PYTHONUNBUFFERED: "1"
           KERNEL_SLUG: gga-arena-submission
         run: |
