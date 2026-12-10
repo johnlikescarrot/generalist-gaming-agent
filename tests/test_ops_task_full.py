@@ -30,6 +30,11 @@ class OpsTaskFullTests(unittest.TestCase):
         self.assertIn("task_submit", body)
         self.assertLess(body.index("wait_version"), body.index("task_submit"))
 
+    def test_full_retries_a_blocked_gpu_slot(self):
+        body = _task_full_body()
+        self.assertIn("blocked_gpu_slots", body)
+        self.assertIn("time.sleep(120)", body)
+
 
 if __name__ == "__main__":
     unittest.main()
