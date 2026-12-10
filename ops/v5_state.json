@@ -1,59 +1,126 @@
 {
-  "utc_start": "2026-12-10T14:06:46Z",
+  "utc_start": "2026-12-10T19:57:24Z",
   "steps": [
     {
-      "utc": "2026-12-10T14:06:52Z",
+      "utc": "2026-12-10T19:57:30Z",
       "step": "whoami",
       "user": "sonnguyen10",
-      "ref": "sonnguyen10/gga-agent-v5-synthesis"
-    }
-  ],
-  "push_attempts": [
+      "ref": "sonnguyen10/gga-agent-v6-complete"
+    },
     {
+      "utc": "2026-12-10T19:57:36Z",
+      "step": "version",
+      "using": 2
+    },
+    {
+      "utc": "2026-12-10T19:57:41Z",
+      "step": "quota",
+      "today": 2,
+      "pending": 2,
+      "recent": [
+        {
+          "ref": "59657905",
+          "date": "2026-12-10 14:46:11.463000",
+          "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
+          "status": "SubmissionStatus.PENDING",
+          "public": ""
+        },
+        {
+          "ref": "59656882",
+          "date": "2026-12-10 14:16:06.890000",
+          "desc": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
+          "status": "SubmissionStatus.PENDING",
+          "public": ""
+        },
+        {
+          "ref": "59568506",
+          "date": "2026-12-08 22:25:35.660000",
+          "desc": "GGA variant",
+          "status": "SubmissionStatus.COMPLETE",
+          "public": "0.403"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-10T19:57:47Z",
+      "step": "submit_retry",
       "attempt": 1,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
+      "utc": "2026-12-10T20:07:53Z",
+      "step": "submit_retry",
       "attempt": 2,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
+      "utc": "2026-12-10T20:17:59Z",
+      "step": "submit_retry",
       "attempt": 3,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
+      "utc": "2026-12-10T20:28:05Z",
+      "step": "submit_retry",
       "attempt": 4,
-      "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "attempt": 5,
+      "utc": "2026-12-10T20:38:13Z",
+      "step": "submit",
+      "ok": true,
       "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "version": 2,
+      "tail": "Submission ref: 59670604\n2 submissions remaining today.\n"
     },
     {
-      "attempt": 6,
+      "utc": "2026-12-10T20:38:25Z",
+      "step": "run_log",
       "rc": 0,
-      "ok": false,
-      "version": null,
-      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+      "chars": 9913,
+      "marks": [
+        ",{\"stream_name\":\"stdout\",\"time\":103.968438674,\"data\":\"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864369157,\"data\":\"Flash-Next ready at notebook 731s\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864389967,\"data\":\"serving at 732s, model=ready\\n\"}",
+        ",{\"stream_name\":\"stdout\",\"time\":737.864392377,\"data\":\"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0} | v5: {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0, 'stall_act': 0, 'stall_frame': 0, 'turn_handoff': 0}\\n\"}"
+      ]
     }
   ],
-  "result": {},
-  "mode": "full",
-  "notebook": "submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb",
-  "kernel_ref": "sonnguyen10/gga-agent-v5-synthesis"
+  "push_attempts": [],
+  "result": {
+    "submitted": {
+      "ref": "sonnguyen10/gga-agent-v6-complete",
+      "version": 2,
+      "message": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+      "at": "2026-12-10T20:38:13Z"
+    },
+    "submissions": [
+      {
+        "ref": "59670604",
+        "date": "2026-12-10 20:38:11.173000",
+        "desc": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+        "status": "SubmissionStatus.PENDING",
+        "public": ""
+      },
+      {
+        "ref": "59657905",
+        "date": "2026-12-10 14:46:11.463000",
+        "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
+        "status": "SubmissionStatus.PENDING",
+        "public": ""
+      },
+      {
+        "ref": "59656882",
+        "date": "2026-12-10 14:16:06.890000",
+        "desc": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
+        "status": "SubmissionStatus.COMPLETE",
+        "public": "0.362"
+      }
+    ],
+    "best_public": 0.403
+  },
+  "mode": "submit",
+  "notebook": "submissions/v6-complete/gga-agent-v6-complete.ipynb",
+  "kernel_ref": "sonnguyen10/gga-agent-v6-complete",
+  "rc": 0
 }

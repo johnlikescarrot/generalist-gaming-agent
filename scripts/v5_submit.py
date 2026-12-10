@@ -189,7 +189,7 @@ def latest_version(ref: str) -> int | None:
         meta_path = tmp / "kernel-metadata.json"
         if meta_path.is_file():
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
-            for key in ("version", "currentVersionNumber", "current_version_number"):
+            for key in ("version", "currentVersionNumber", "current_version_number", "currentVersion", "versionNumber"):
                 v = meta.get(key)
                 if isinstance(v, int) and v > 0:
                     return v
@@ -217,7 +217,7 @@ def push(ref: str) -> int | None:
     (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     log(f"push payload: {sorted(p.name for p in folder.iterdir())}")
 
-    waits = [300, 420, 480, 600, 600, 900]
+    waits = [int(w) for w in os.environ.get("GPU_SLOT_WAITS", "300,420,480,600,600,900").split(",") if w.strip()]
     for attempt in range(1, len(waits) + 2):
         code, out = run(["kaggle", "kernels", "push", "-p", str(folder)], timeout=1800)
         low = out.lower()
@@ -245,9 +245,15 @@ def push(ref: str) -> int | None:
 def wait_run(ref: str, minutes: float) -> str:
     deadline = time.time() + minutes * 60
     state = "unknown"
+    started = time.time()
     while time.time() < deadline:
         state = status_state(ref)
         step("wait", state=state, left_min=round((deadline - time.time()) / 60, 1))
+        # A freshly pushed version can briefly report the PREVIOUS version's
+        # 'complete'; never trust a terminal state in the first 120 s.
+        if time.time() - started < 120:
+            time.sleep(30)
+            continue
         if state in ("complete", "error") or state.startswith("unknown"):
             break
         time.sleep(90)
@@ -438,9 +444,9 @@ def main() -> int:
         if state != "complete":
             step("submit", ok=False, why=f"kernel is {state}")
             return 4
-        ready = recall_ready(ref)
-        version = ready or latest_version(ref)
-        step("version", using=version, from_ready_record=bool(ready))
+        env_ver = (os.environ.get("VERSION") or "").strip()
+        version = int(env_ver) if env_ver.isdigit() else (recall_ready(ref) or latest_version(ref))
+        step("version", using=version)
 
     ok = submit(ref, version)
     dump_log(ref)
