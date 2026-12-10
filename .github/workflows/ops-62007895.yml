@@ -25,6 +25,9 @@ concurrency:
   group: gga-ops-62007895
   cancel-in-progress: false
 
+env:
+  BRANCH: arena/62007895-generalist-gaming-agent
+
 jobs:
   ops:
     runs-on: ubuntu-latest
@@ -68,7 +71,6 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: sonnguyen10
           KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
-          GGA_BRANCH: arena/62007895-generalist-gaming-agent
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p .gga/logs
@@ -84,13 +86,14 @@ jobs:
         run: |
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          git add -A .gga scores submission_logs 2>/dev/null || true
+          git add -A .gga scores submission_logs notebooks 2>/dev/null || true
           git status --short | head -50
           git commit -m "ci: ops run $GITHUB_RUN_ID [skip ci]" || echo "no changes"
+          echo "--- pushing to $BRANCH ---"
           for i in 1 2 3 4 5; do
-            git fetch -q origin "$GGA_BRANCH" || true
-            git -c rebase.autoStash=false pull --rebase -q origin "$GGA_BRANCH" || true
-            if git push -q origin "HEAD:$GGA_BRANCH"; then echo "PUSHED on attempt $i"; break; fi
+            git fetch origin "$BRANCH" || true
+            git -c rebase.autoStash=false pull --rebase origin "$BRANCH" || true
+            if git push origin "HEAD:refs/heads/$BRANCH"; then echo "PUSHED on attempt $i"; break; fi
             sleep 5
           done
           git log --oneline -3

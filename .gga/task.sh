@@ -23,3 +23,6 @@ echo "=== 5. competition files ==="
 kaggle competitions files -c "$C" --csv 2>&1 | head -20 | tee .gga/out/comp_files.csv
 
 echo "=== done ==="
+echo "=== 6. quota / limits ==="
+kaggle competitions limits -c "$C" 2>&1 | head -20 | tee .gga/out/limits.txt || true
+date -u +%FT%TZ | tee .gga/out/finished_at.txt
