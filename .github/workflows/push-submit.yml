@@ -90,7 +90,6 @@ jobs:
           python scripts/push_and_submit.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: push-submit-result
           path: "**/push_submit_result.json"
