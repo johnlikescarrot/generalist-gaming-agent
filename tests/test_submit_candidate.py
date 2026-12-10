@@ -54,6 +54,7 @@ class SubmitCandidateTests(unittest.TestCase):
                     candidate, "tester", "gga-high-performance-v2", "GGA high performance v2"
                 )
             self.assertEqual(metadata["id"], "tester/gga-high-performance-v2")
+            self.assertEqual(metadata["title"], "GGA High Performance V2")
             self.assertIs(metadata["is_private"], True)
             self.assertIs(metadata["enable_internet"], False)
             self.assertIs(metadata["enable_gpu"], True)
