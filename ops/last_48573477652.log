@@ -1,0 +1,43 @@
+::add-mask::<token len 37>
+[14:54:17] credentials written (username=sonnguyen10)
+[14:54:22] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[14:54:23] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:54:23] no free batch GPU session; retry this task later
+[14:54:28] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:54:29] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[14:54:29] push did not yield a version
+[14:54:29] GPU slots busy (attempt 1/6); sleeping 180s
+[14:57:34] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[14:57:36] Kernel push error: Maximum batch GPU session count of 2 reached.
+[14:57:36] no free batch GPU session; retry this task later
+[14:57:41] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:57:42] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[14:57:42] push did not yield a version
+[14:57:42] GPU slots busy (attempt 2/6); sleeping 300s
+[15:02:47] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[15:02:48] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:02:48] no free batch GPU session; retry this task later
+[15:02:53] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:02:54] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:02:54] push did not yield a version
+[15:02:54] GPU slots busy (attempt 3/6); sleeping 420s
+[15:09:59] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[15:10:01] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:10:01] no free batch GPU session; retry this task later
+[15:10:06] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:10:07] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:10:07] push did not yield a version
+[15:10:07] GPU slots busy (attempt 4/6); sleeping 480s
+[15:18:12] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[15:18:14] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:18:14] no free batch GPU session; retry this task later
+[15:18:19] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:18:20] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:18:20] push did not yield a version
+[15:18:20] GPU slots busy (attempt 5/6); sleeping 600s
+[15:28:25] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v6_apex
+[15:28:26] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:28:26] no free batch GPU session; retry this task later
+[15:28:31] $ kaggle kernels pull sonnguyen10/gga-agent-v6-apex -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:28:32] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:28:32] push did not yield a version

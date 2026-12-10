@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T14:32:23Z",
-  "blocked_gpu_slots": false,
+  "at": "2026-12-10T15:28:26Z",
+  "blocked_gpu_slots": true,
   "exit": 0,
   "notebook": "submissions/v6-apex/gga-agent-v6-apex.ipynb",
   "ref": "sonnguyen10/gga-agent-v6-apex",
-  "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v6-apex\n",
-  "version": 1
+  "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n",
+  "version": null
 }
