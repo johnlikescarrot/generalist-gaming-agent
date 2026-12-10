@@ -1,15 +1,12 @@
 # Submissions (ordered by public score)
 
-Rendered 2026-12-08 18:00 UTC by `scripts/render_ledger.py`.
+Rendered 2026-12-10 13:51 UTC by `scripts/render_ledger.py`.
 
-_No scored submission yet._
-
-## Awaiting a score
-
-| Submission | Created | Status | Description |
-|---|---|---|---|
-| `59555397` | 2026-12-08 16:11:14.737000 | SubmissionStatus.PENDING | probe: can we submit a public kernel |
-| `59556479` | 2026-12-08 16:35:18.197000 | SubmissionStatus.PENDING | s10 v2: opener/restart guard + proven 0.429 stack |
+| Public score | Submission | Created | Status | Description |
+|---:|---|---|---|---|
+| **0.403** | `59568506` | 2026-12-08 22:25:35.660000 | SubmissionStatus.COMPLETE | GGA variant |
+| **0.369** | `59555397` | 2026-12-08 16:11:14.737000 | SubmissionStatus.COMPLETE | probe: can we submit a public kernel |
+| **0.321** | `59556479` | 2026-12-08 16:35:18.197000 | SubmissionStatus.COMPLETE | s10 v2: opener/restart guard + proven 0.429 stack |
 
 ## Public leaderboard (top 10)
 
@@ -19,12 +16,12 @@ _No scored submission yet._
 | 2 | Majkel | 0.505 |
 | 3 | Elias T.-H. Shieh | 0.494 |
 | 4 | Android | 0.49 |
-| 5 | Keith Tyser | 0.477 |
-| 6 | root | 0.473 |
-| 7 | Zero | 0.448 |
-| 8 | Emre Cirak | 0.446 |
-| 9 | Dries | 0.444 |
-| 10 | Naoism | 0.444 |
+| 5 | Naoism | 0.484 |
+| 6 | Zero | 0.478 |
+| 7 | Keith Tyser | 0.477 |
+| 8 | root | 0.473 |
+| 9 | Emre Cirak | 0.446 |
+| 10 | amashigure | 0.445 |
 
 Leader: **0.588**. Target: **> 0.588**.
 
@@ -50,36 +47,3 @@ Leader: **0.588**. Target: **> 0.588**.
 | 50 | `submissions/v1/` | `` |
 | 50 | `submissions/v1_coach_memory_turn_cadence/` | `sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns` |
 | 50 | `submissions/v2/` | `` |
-
-## Update from v1-synthesis branch (2026-12-08 ~18:05 UTC)
-
-- Kaggle token account is **sonnguyen10** (not johnlikescarrot, the GitHub
-  owner name all sessions initially assumed; found via `kernels list --mine`
-  probe run 48113346066).
-- Kernel `sonnguyen10/gga-v1-top10-synthesis` v1 exists (saved --no-run) but
-  submission is rejected (400) until a version completes a run with outputs.
-- The 2 pending submissions above occupy both batch GPU sessions
-  ("Maximum batch GPU session count of 2"), blocking new kernel runs.
-- Long retry job (push-submit-v1) retries the v1 push every 300 s within a
-  285-min window, then runs + submits automatically when a GPU slot frees
-  (expected ~22:11-22:35 UTC). v1 = ozertuu 0.429 base + top-10 ports
-  (see ANALYSIS.md). Earlier attempts: run 48124435719 cancelled (window too
-  short), 48124660227 crashed instantly (--wait-min 300 > script ceiling 180;
-  fixed to 330).
-
-## Update from v1-synthesis branch (2026-12-08 ~21:40 UTC)
-
-- Token account is **sonnguyen10** (probe run 48113346066). Kernel:
-  `sonnguyen10/gga-v1-top10-synthesis` (v1 = ozertuu 0.429 base + top-10 ports).
-- v2 and v3 pushed successfully but errored ~2 min into execution:
-  `AssertionError: CUDA unavailable` in the venv-torch check inside
-  `_prepare_flashnext`. Our notebook cells 0-1 are byte-identical to
-  ozertuu #1 and metadata matches the parallel session's kernel, whose log
-  (`ci_state/run_log.json`) shows the same check passing on an
-  RTX PRO 6000 Blackwell worker → transient worker assignment, not our code.
-  Diag log: `submissions/v1/diag/`.
-- `push_and_submit.py` now auto-re-pushes a fresh version when a kernel
-  ERRORs with a transient CUDA signature (up to 15 attempts), then submits
-  once a run completes. Run 48167360661 dispatched with wait_min=300.
-- No scored submission from this branch yet; score expected ~6 h after a
-  successful submit.

@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-08T18:00:12Z",
-  "best_score": null,
+  "at": "2026-12-10T13:51:07Z",
+  "best_score": 0.403,
   "leaderboard_best": 0.588,
   "leaderboard_exit": 0,
-  "leaderboard_tail": "Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcleIqQ9zTwygXyZh2LxawzYTcjD8E7RxXMFa4QSEJ12kEt7LZFrDDi20yk-JqUXJ5Y\n  teamId  teamName             submissionDate              score  \n--------  -------------------  --------------------------  -----  \n17457080  Daniel Franzen       2026-12-05 22:39:58.036000  0.588  \n17451568  Majkel               2026-12-06 08:44:10.776000  0.505  \n17459481  Elias T.-H. Shieh    2026-12-03 03:03:38.930000  0.494  \n17471660  Android              2026-12-06 12:20:58.330000  0.490  \n17431467  Keith Tyser          2026-12-07 16:46:26.993000  0.477  \n17481541  root                 2026-12-08 06:59:15.113000  0.473  \n17431655  Zero                 2026-12-07 12:11:05.516000  0.448  \n17430219  Emre Cirak           2026-12-08 08:58:19.623000  0.446  \n17430967  Dries                2026-12-08 11:34:13.100000  0.444  \n17523007  Naoism               2026-12-08 06:11:02.456000  0.444  \n17443123  Lebxgue.             2026-12-06 14:12:01.310000  0.441  \n17460671  Kagozi Alex          2026-12-06 23:24:25.593000  0.439  \n17508113  Jiawei Liu159        2026-12-08 05:14:30.903000  0.436  \n17474820  Mazka Buana Hidayat  2026-12-07 06:17:44.433000  0.434  \n17528581  idreamer             2026-12-06 20:13:53.880000  0.434  \n17460682  Mengfei Li           2026-12-08 06:21:22.573000  0.433  \n17497368  maniginam            2026-12-08 01:28:37.886000  0.433  \n17496151  yus-e                2026-12-08 09:25:25.733000  0.433  \n17455375  Dapeng               2026-12-08 02:03:54.220000  0.430  \n17452036  llmcini              2026-12-08 05:23:54.320000  0.429  \n",
+  "leaderboard_tail": "Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcnk-ID_yjPz0U2jpTB5lRS-vnjlwChLr5FbJXcobuoSxQG1Yff0hRQS9lLF3U--9Kk\n  teamId  teamName             submissionDate              score  \n--------  -------------------  --------------------------  -----  \n17457080  Daniel Franzen       2026-12-10 04:30:41.933000  0.588  \n17451568  Majkel               2026-12-06 08:44:10.776000  0.505  \n17459481  Elias T.-H. Shieh    2026-12-03 03:03:38.930000  0.494  \n17471660  Android              2026-12-06 12:20:58.330000  0.490  \n17523007  Naoism               2026-12-10 05:32:48.040000  0.484  \n17431655  Zero                 2026-12-10 04:58:44.993000  0.478  \n17431467  Keith Tyser          2026-12-07 16:46:26.993000  0.477  \n17481541  root                 2026-12-10 06:19:04.226000  0.473  \n17430219  Emre Cirak           2026-12-09 19:37:27.273000  0.446  \n17523811  amashigure           2026-12-10 06:24:18.873000  0.445  \n17430967  Dries                2026-12-08 11:34:13.100000  0.444  \n17443123  Lebxgue.             2026-12-06 14:12:01.310000  0.441  \n17460671  Kagozi Alex          2026-12-10 04:06:06.316000  0.439  \n17508113  Jiawei Liu159        2026-12-10 02:41:17.730000  0.436  \n17474820  Mazka Buana Hidayat  2026-12-07 06:17:44.433000  0.434  \n17528581  idreamer             2026-12-09 20:39:22.780000  0.434  \n17460682  Mengfei Li           2026-12-09 06:17:49.440000  0.433  \n17497368  maniginam            2026-12-09 16:50:08.130000  0.433  \n17496151  yus-e                2026-12-09 11:36:50.453000  0.433  \n17469135  hwlee                2026-12-10 06:18:45.046000  0.431  \n",
   "leaderboard_top": [
     {
       "score": 0.588,
@@ -26,6 +26,16 @@
       "team_id": "17471660"
     },
     {
+      "score": 0.484,
+      "team": "Naoism",
+      "team_id": "17523007"
+    },
+    {
+      "score": 0.478,
+      "team": "Zero",
+      "team_id": "17431655"
+    },
+    {
       "score": 0.477,
       "team": "Keith Tyser",
       "team_id": "17431467"
@@ -36,24 +46,19 @@
       "team_id": "17481541"
     },
     {
-      "score": 0.448,
-      "team": "Zero",
-      "team_id": "17431655"
-    },
-    {
       "score": 0.446,
       "team": "Emre Cirak",
       "team_id": "17430219"
     },
     {
-      "score": 0.444,
-      "team": "Dries",
-      "team_id": "17430967"
+      "score": 0.445,
+      "team": "amashigure",
+      "team_id": "17523811"
     },
     {
       "score": 0.444,
-      "team": "Naoism",
-      "team_id": "17523007"
+      "team": "Dries",
+      "team_id": "17430967"
     },
     {
       "score": 0.441,
@@ -96,17 +101,16 @@
       "team_id": "17496151"
     },
     {
-      "score": 0.43,
-      "team": "Dapeng",
-      "team_id": "17455375"
-    },
-    {
-      "score": 0.429,
-      "team": "llmcini",
-      "team_id": "17452036"
+      "score": 0.431,
+      "team": "hwlee",
+      "team_id": "17469135"
     }
   ],
-  "parsed_scores": [],
-  "submissions_csv": "ref,fileName,date,description,status,publicScore,privateScore\n59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.PENDING,,\n59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.PENDING,,\n",
+  "parsed_scores": [
+    0.403,
+    0.321,
+    0.369
+  ],
+  "submissions_csv": "ref,fileName,date,description,status,publicScore,privateScore\n59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,\n59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,\n59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,\n",
   "submissions_exit": 0
 }
