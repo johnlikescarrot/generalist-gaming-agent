@@ -1,0 +1,66 @@
+::add-mask::<token len 37>
+[14:57:48] credentials written (username=sonnguyen10)
+[14:57:54] $ kaggle kernels pull sonnguyen10/gga-c1-v34-multigenre -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[14:57:55] 403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+[14:58:01] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/1
+[14:58:01] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:07] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/2
+[14:58:08] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:14] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/3
+[14:58:14] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:20] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/4
+[14:58:21] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:27] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/5
+[14:58:28] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:34] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/6
+[14:58:34] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:40] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/7
+[14:58:41] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:47] $ kaggle kernels status sonnguyen10/gga-c1-v34-multigenre/8
+[14:58:47] 404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
+[14:58:47] {
+ "1": "error (To search for one, try 'kaggle search <query>'.)",
+ "2": "error (To search for one, try 'kaggle search <query>'.)",
+ "3": "error (To search for one, try 'kaggle search <query>'.)",
+ "4": "error (To search for one, try 'kaggle search <query>'.)",
+ "5": "error (To search for one, try 'kaggle search <query>'.)",
+ "6": "error (To search for one, try 'kaggle search <query>'.)",
+ "7": "error (To search for one, try 'kaggle search <query>'.)",
+ "8": "error (To search for one, try 'kaggle search <query>'.)"
+}

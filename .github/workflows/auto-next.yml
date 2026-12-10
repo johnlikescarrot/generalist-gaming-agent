@@ -1,9 +1,10 @@
 name: Auto-submit next candidate (PR-gated)
 
-# Keeps a high-scoring notebook in the Kaggle queue without touching a GPU
-# session: `kernels push --no-run` saves a version and the competition's own
-# rerun executes it.  Run this every 30 minutes; it only acts when nothing is
-# pending and the daily quota allows, so it never wastes a submission slot.
+# Runs the highest-priority unsubmitted candidate on Kaggle, waits for that
+# version, then submits it.  A `kernels push --no-run` save cannot be submitted
+# (Kaggle marks it COMPLETE without competition outputs and CreateCodeSubmission
+# answers 400), so the real GPU run is required.  The job short-circuits before
+# any GPU work while 2 submissions are pending or the 5/24h quota is spent.
 #
 # Every action is recorded in ops/ and opened as a PR whose title carries the
 # score, so merges stay ordered by measured result.
@@ -19,6 +20,10 @@ on:
         description: "Force one candidate name from research/candidates.json (empty = highest priority)"
         type: string
         default: ""
+      allow_pending:
+        description: "Submit even while 2 submissions are pending (Kaggle's real limit is 5 per 24h)"
+        type: boolean
+        default: false
   schedule:
     - cron: "17,47 * * * *" # twice an hour
 
@@ -34,7 +39,7 @@ concurrency:
 jobs:
   auto-next:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 330
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -63,9 +68,10 @@ jobs:
 
       - name: Submit next candidate when a slot is free
         run: |
-          ARGS=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          ARGS="--wait-min 240"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.candidate }}" ]; then ARGS="$ARGS --force-candidate '${{ inputs.candidate }}'"; fi
+          if [ "${{ inputs.allow_pending }}" = "true" ]; then ARGS="$ARGS --allow-pending"; fi
           eval "python -u scripts/auto_next.py $ARGS"
 
       - name: Commit records on a PR branch and open it

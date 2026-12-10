@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "gga-v5-union-fixes",
+    "status": 200,
+    "body": {
+      "status": "complete",
+      "failureMessage": "",
+      "hasFailureMessage": false
+    }
+  },
+  {
+    "slug": "gga-v6-union-cadence",
+    "status": 200,
+    "body": {
+      "status": "complete",
+      "failureMessage": "",
+      "hasFailureMessage": false
+    }
+  },
+  {
+    "slug": "gga-v7-controller-nudge",
+    "status": 404,
+    "body": "{\"code\":404,\"message\":\"No runs found for this kernel.\"}"
+  },
+  {
+    "slug": "gga-v9-coach-act-relay",
+    "status": 403,
+    "body": "{\"code\":403,\"message\":\"Permission \\u0027kernels.get\\u0027 was denied\"}"
+  }
+]

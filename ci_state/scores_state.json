@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-10T15:30:19Z",
+  "best": "0.403",
+  "new_scores": [
+    {
+      "ref": 59568506,
+      "utc": "2026-12-08T22:25:35.66Z",
+      "status": "complete",
+      "public": "0.403",
+      "private": "",
+      "description": "GGA variant",
+      "url": "/code/sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns?scriptVersionId=380044098"
+    },
+    {
+      "ref": 59556479,
+      "utc": "2026-12-08T16:35:18.197Z",
+      "status": "complete",
+      "public": "0.321",
+      "private": "",
+      "description": "s10 v2: opener/restart guard + proven 0.429 stack",
+      "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=374126166"
+    },
+    {
+      "ref": 59555397,
+      "utc": "2026-12-08T16:11:14.737Z",
+      "status": "complete",
+      "public": "0.369",
+      "private": "",
+      "description": "probe: can we submit a public kernel",
+      "url": "/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190"
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-ValueError: Kernel must be specified in the form of '{username}/{kernel-slug}' or '{username}/{kernel-slug}/{version}'
+RuntimeError: Kernel run did not complete: timeout after 150m (last status COMPLETE)
