@@ -253,8 +253,38 @@ def submit(ref: str, version: int | None) -> bool:
         save()
         q2 = quota()
         STATE["result"]["submissions"] = q2["rows"][:3]
+        best = max((float(r["public"]) for r in q2["rows"] if r["public"].strip()), default=None)
+        STATE["result"]["best_public"] = best
+        write_scores(q2["rows"], best)
         save()
     return ok
+
+
+LEDGER = ROOT / "submissions" / "v5-guards" / "SCORES.md"
+BEGIN = "<!-- v5:scores:begin -->"
+END = "<!-- v5:scores:end -->"
+
+
+def write_scores(rows: list[dict], best: float | None) -> None:
+    """Record the account's submissions in a reviewable table (idempotent)."""
+    lines = [BEGIN, "", "## v5 submission ledger (written by the Kaggle command channel)", ""]
+    lines.append("| submission | created | status | public | description |")
+    lines.append("|---:|---|---|---:|---|")
+    for r in rows:
+        lines.append(f"| {r['ref']} | {r['date'][:19]} | {r['status'].replace('SubmissionStatus.', '')} "
+                     f"| {r['public'] or '—'} | {r['desc'][:90]} |")
+    lines += ["", f"Best public score of this account: **{best if best is not None else 'none yet'}**.",
+              "Target: above the leader's 0.588.", "", END]
+    text = "\n".join(lines)
+    if LEDGER.is_file():
+        old = LEDGER.read_text(encoding="utf-8")
+        if BEGIN in old and END in old:
+            head = old.split(BEGIN)[0]
+            tail = old.split(END, 1)[1]
+            text = head + text + tail
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER.write_text(text + "\n", encoding="utf-8")
+    log(f"wrote {LEDGER}")
 
 
 def main() -> int:
@@ -272,9 +302,10 @@ def main() -> int:
 
     if mode == "status":
         q = quota()
+        best = max((float(r["public"]) for r in q["rows"] if r["public"].strip()), default=None)
         step("status", kernel_state=status_state(ref),
-             quota={"today": q["today"], "pending": q["pending"]}, recent=q["rows"][:5],
-             best=max((float(r["public"]) for r in q["rows"] if r["public"].strip()), default=None))
+             quota={"today": q["today"], "pending": q["pending"]}, recent=q["rows"][:5], best=best)
+        write_scores(q["rows"], best)
         return 0
 
     version = None
