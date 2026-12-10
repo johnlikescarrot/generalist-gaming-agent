@@ -1,90 +1,107 @@
 ::add-mask::<token len 37>
-[15:27:41] credentials written (username=sonnguyen10)
-[15:27:46] $ kaggle kernels output sonnguyen10/gga-v6-union-cadence -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence
-[15:27:53] pycache__/dispatch.cpython-313.pyc
-Downloading asteroid_capitalist.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers
-
-  0%|          | 0.00/17.7k [00:00<?, ?B/s]
-100%|██████████| 17.7k/17.7k [00:00<00:00, 940kB/s]
-
-Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/asteroid_capitalist.py
-Downloading blarglike.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers
-
-  0%|          | 0.00/15.7k [00:00<?, ?B/s]
-100%|██████████| 15.7k/15.7k [00:00<00:00, 823kB/s]
-
-Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/blarglike.py
-Downloading cavebots.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers
-
-  0%|          | 0.00/18.8k [00:00<?, ?B/s]
-100%|██████████| 18.8k/18.8k [00:00<00:00, 1.26MB/s]
-
-Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/cavebots.py
-Downloading dispatch.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers
-
-  0%|          | 0.00/2.66k [00:00<?, ?B/s]
-100%|██████████| 2.66k/2.66k [00:00<00:00, 15.1MB/s]
-
-Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/dispatch.py
-Downloading generic.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers
-
-  0%|          | 0.00/633 [00:00<?, ?B/s]
-100%|██████████| 633/633 [00:00<00:00, 4.37MB/s]
-
-Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/generic.py
-Downloading off_line.py to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers
-
-  0%|          | 0.00/17.9k [00:00<?, ?B/s]
-100%|██████████| 17.9k/17.9k [00:00<00:00, 1.20MB/s]
-
-Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/off_line.py
-Downloading submission.parquet to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence
-
-  0%|          | 0.00/853 [00:00<?, ?B/s]
-100%|██████████| 853/853 [00:00<00:00, 6.46MB/s]
-
-Output file downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/submission.parquet
-Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/gga-v6-union-cadence.log
-[15:27:53]   __pycache__/agent.cpython-313.pyc (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/__pycache__/agent.cpython-313.pyc)
-[15:27:53]   agent.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/agent.py)
-[15:27:53]   gga-v6-union-cadence.log (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/gga-v6-union-cadence.log)
-[15:27:53]   o1/__pycache__/o1_actions.cpython-313.pyc (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/o1/__pycache__/o1_actions.cpython-313.pyc)
-[15:27:53]   o1/__pycache__/o1_agent.cpython-313.pyc (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/o1/__pycache__/o1_agent.cpython-313.pyc)
-[15:27:53]   o1/__pycache__/o1_perception.cpython-313.pyc (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/o1/__pycache__/o1_perception.cpython-313.pyc)
-[15:27:53]   o1/o1_actions.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/o1/o1_actions.py)
-[15:27:53]   o1/o1_agent.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/o1/o1_agent.py)
-[15:27:53]   o1/o1_perception.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/o1/o1_perception.py)
-[15:27:53]   o1/o1_pickers.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/o1/o1_pickers.py)
-[15:27:53]   scripted_agent.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/scripted_agent.py)
-[15:27:53]   solvers/__init__.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/__init__.py)
-[15:27:53]   solvers/__pycache__/__init__.cpython-313.pyc (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/__pycache__/__init__.cpython-313.pyc)
-[15:27:53]   solvers/__pycache__/dispatch.cpython-313.pyc (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/__pycache__/dispatch.cpython-313.pyc)
-[15:27:53]   solvers/asteroid_capitalist.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/asteroid_capitalist.py)
-[15:27:53]   solvers/blarglike.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/blarglike.py)
-[15:27:53]   solvers/cavebots.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/cavebots.py)
-[15:27:53]   solvers/dispatch.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/dispatch.py)
-[15:27:53]   solvers/generic.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/generic.py)
-[15:27:53]   solvers/off_line.py (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_v6_union_cadence/solvers/off_line.py)
-[15:27:53] --- gga-v6-union-cadence.log (4872 bytes) head ---
-[15:27:53] [{"stream_name":"stderr","time":4.728802864,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":4.728828894,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":4.728830844,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":4.728832134,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":5.03283183,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":5.03285255,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":5.03285425,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":5.03285548,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":7.32615462,"data":"rerun=False\n"}
-,{"stream_name":"stdout","time":7.32617587,"data":"wheelhouse=/kaggle/input/pennyroyal-v253\n"}
-,{"stream_name":"stdout","time":7.32617741,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
-,{"stream_name":"stdout","time":7.32617856,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
-,{"stream_name":"stdout","time":10.566821933,"data":"common setup done at 5s\n"}
-,{"stream_name":"stdout","time":10.706518737,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
-,{"stream_name":"stdout","time":10.706528447,"data":"commit run (not a competition rerun): the model server starts only in the rerun\n"}
-,{"stream_name":"stdout","time":11.016728202,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
-,{"stream_name":"stdout","time":11.028230141,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
-,{"stream_name":"stdout","time":11.03815245,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
-,{"stream_name":"stdout","time":11.049342678,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
-,{"stream_name":"stdout","time":11.091769273,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
-,{"stream_name":"stdout","time":11.100552082,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
-,{"stream_name":"stdout","time":11.112279441,"data":"
+[15:45:16] credentials written (username=sonnguyen10)
+[15:45:16] title realigned to 'Gga Agent V7 Lopure'
+[15:45:21] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:45:23] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:45:23] no free batch GPU session; retry this task later
+[15:45:28] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:45:30] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:45:30] push did not yield a version
+[15:45:30] no free batch GPU session; retrying in 120 s
+[15:47:30] title realigned to 'Gga Agent V7 Lopure'
+[15:47:35] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:47:36] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:47:36] no free batch GPU session; retry this task later
+[15:47:41] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:47:42] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:47:42] push did not yield a version
+[15:47:42] no free batch GPU session; retrying in 120 s
+[15:49:42] title realigned to 'Gga Agent V7 Lopure'
+[15:49:47] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:49:50] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:49:50] no free batch GPU session; retry this task later
+[15:49:55] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:49:56] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:49:56] push did not yield a version
+[15:49:56] no free batch GPU session; retrying in 120 s
+[15:51:56] title realigned to 'Gga Agent V7 Lopure'
+[15:52:01] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:52:03] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:52:03] no free batch GPU session; retry this task later
+[15:52:08] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:52:09] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:52:09] push did not yield a version
+[15:52:09] no free batch GPU session; retrying in 120 s
+[15:54:09] title realigned to 'Gga Agent V7 Lopure'
+[15:54:14] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:54:16] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:54:16] no free batch GPU session; retry this task later
+[15:54:21] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:54:22] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:54:22] push did not yield a version
+[15:54:22] no free batch GPU session; retrying in 120 s
+[15:56:22] title realigned to 'Gga Agent V7 Lopure'
+[15:56:27] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:56:30] Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v7-lopure
+[15:56:30] pushed sonnguyen10/gga-agent-v7-lopure/3; waiting for the run
+[15:56:35] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:56:35] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:56:35] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:57:25] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:57:26] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:57:26] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:58:16] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:58:17] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:58:17] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:59:07] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:59:07] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:59:07] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:59:57] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:59:58] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:59:58] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:00:48] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:00:49] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:00:49] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:01:39] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:01:39] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:01:39] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:02:29] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:02:30] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:02:30] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:03:20] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:03:21] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:03:21] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:04:11] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:04:11] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:04:11] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:05:01] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:05:02] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:05:02] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:05:52] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:05:52] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:05:52] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:06:42] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:06:43] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:06:43] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:07:33] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:07:34] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:07:34] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:08:24] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:08:24] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:08:24] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:09:14] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:09:15] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:09:15] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:10:05] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:10:06] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
+[16:10:06] sonnguyen10/gga-agent-v7-lopure/3 -> running
+[16:10:56] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:10:56] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
+[16:10:56] sonnguyen10/gga-agent-v7-lopure/3 -> running
+[16:11:46] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:11:47] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
+[16:11:47] sonnguyen10/gga-agent-v7-lopure/3 -> running
+[16:12:37] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:12:38] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.ERROR"
+[16:12:38] sonnguyen10/gga-agent-v7-lopure/3 -> error
+[16:12:38] run did not complete; not submitting

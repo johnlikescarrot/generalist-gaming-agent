@@ -1,0 +1,107 @@
+::add-mask::<token len 37>
+[15:45:16] credentials written (username=sonnguyen10)
+[15:45:16] title realigned to 'Gga Agent V7 Lopure'
+[15:45:21] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:45:23] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:45:23] no free batch GPU session; retry this task later
+[15:45:28] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:45:30] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:45:30] push did not yield a version
+[15:45:30] no free batch GPU session; retrying in 120 s
+[15:47:30] title realigned to 'Gga Agent V7 Lopure'
+[15:47:35] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:47:36] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:47:36] no free batch GPU session; retry this task later
+[15:47:41] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:47:42] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:47:42] push did not yield a version
+[15:47:42] no free batch GPU session; retrying in 120 s
+[15:49:42] title realigned to 'Gga Agent V7 Lopure'
+[15:49:47] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:49:50] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:49:50] no free batch GPU session; retry this task later
+[15:49:55] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:49:56] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:49:56] push did not yield a version
+[15:49:56] no free batch GPU session; retrying in 120 s
+[15:51:56] title realigned to 'Gga Agent V7 Lopure'
+[15:52:01] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:52:03] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:52:03] no free batch GPU session; retry this task later
+[15:52:08] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:52:09] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:52:09] push did not yield a version
+[15:52:09] no free batch GPU session; retrying in 120 s
+[15:54:09] title realigned to 'Gga Agent V7 Lopure'
+[15:54:14] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:54:16] Kernel push error: Maximum batch GPU session count of 2 reached.
+[15:54:16] no free batch GPU session; retry this task later
+[15:54:21] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
+[15:54:22] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
+[15:54:22] push did not yield a version
+[15:54:22] no free batch GPU session; retrying in 120 s
+[15:56:22] title realigned to 'Gga Agent V7 Lopure'
+[15:56:27] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
+[15:56:30] Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v7-lopure
+[15:56:30] pushed sonnguyen10/gga-agent-v7-lopure/3; waiting for the run
+[15:56:35] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:56:35] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:56:35] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:57:25] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:57:26] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:57:26] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:58:16] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:58:17] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:58:17] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:59:07] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:59:07] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:59:07] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[15:59:57] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[15:59:58] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[15:59:58] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:00:48] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:00:49] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:00:49] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:01:39] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:01:39] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:01:39] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:02:29] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:02:30] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:02:30] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:03:20] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:03:21] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:03:21] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:04:11] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:04:11] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:04:11] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:05:01] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:05:02] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:05:02] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:05:52] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:05:52] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:05:52] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:06:42] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:06:43] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:06:43] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:07:33] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:07:34] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:07:34] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:08:24] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:08:24] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:08:24] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:09:14] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:09:15] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
+[16:09:15] sonnguyen10/gga-agent-v7-lopure/3 -> queued
+[16:10:05] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:10:06] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
+[16:10:06] sonnguyen10/gga-agent-v7-lopure/3 -> running
+[16:10:56] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:10:56] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
+[16:10:56] sonnguyen10/gga-agent-v7-lopure/3 -> running
+[16:11:46] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:11:47] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
+[16:11:47] sonnguyen10/gga-agent-v7-lopure/3 -> running
+[16:12:37] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
+[16:12:38] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.ERROR"
+[16:12:38] sonnguyen10/gga-agent-v7-lopure/3 -> error
+[16:12:38] run did not complete; not submitting
