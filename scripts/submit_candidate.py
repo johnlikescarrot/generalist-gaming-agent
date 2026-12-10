@@ -56,7 +56,7 @@ def candidate_notebook(candidate: dict[str, Any]) -> Path:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"Candidate directory escapes repository: {candidate['dir']}")
-    selected = candidate.get("notebook_file")
+    selected = candidate.get("notebook_file") or candidate.get("notebook")
     if selected:
         relative = Path(str(selected))
         notebook = (directory / relative).resolve()

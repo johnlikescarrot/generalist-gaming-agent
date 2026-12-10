@@ -2,7 +2,7 @@
 
 Research, tooling and the live submission pipeline for the [Kaggle Generalist Gaming Agent competition](https://www.kaggle.com/competitions/generalist-gaming-agent) (competition 165501). The public Code-tab snapshot in [docs/top-entry-research.md](docs/top-entry-research.md) showed a best public score of **0.429** on 2026-12-08; the leaderboard's private **#1 sits at 0.588**, which is the target to beat (**> 0.588**). No score above 0.588 is claimed yet.
 
-The repository includes an experimental exploration-first policy in `notebook/agent.py`, earlier candidates under `submissions/`, and the current reproducible submission candidate at `notebook/gga_submission.ipynb`. It is built from the public 0.429 notebook with the V43 turn-live bailout and V34 bounded-replay guard (`python ci/build_candidate.py`; `--check` verifies exact reproducibility). The combined candidate has not been scored, and no score above 0.588 is claimed. Local tests can validate packaging and syntax but cannot reproduce the official hidden-game score.
+The repository includes an experimental exploration-first policy in `notebook/agent.py`, earlier candidates under `submissions/`, and the current reproducible submission candidates: `notebook/gga_submission.ipynb` (public 0.429 notebook + V43 turn-live bailout + V34 bounded-replay guard, `python ci/build_candidate.py`) and `submissions/v5-guards/` (the full top-10 synthesis: V43 + V34 + stuck ladder + stagnation/endgame prompts, `python scripts/build_v5.py --check`), plus the isolated `submissions/v4_turn_live_bailout/` experiment. None has been scored above 0.588. Local tests can validate packaging and syntax but cannot reproduce the official hidden-game score.
 
 ## Score-driven GitHub Actions (this branch)
 
@@ -31,6 +31,8 @@ The scheduled dispatcher is concurrency-limited and delegates to explicit submit
 
 A Kaggle API token was exposed in public workflow revisions. **Treat it as compromised: revoke it in Kaggle and create a fresh token.** Store the fresh token only as the repository Actions secret `KAGGLE_API_TOKEN`. Workflows use that secret only; never pass Kaggle credentials through dispatch inputs, source files, commits, or logs. The exposed token may remain in public Git history, so removing it from current files does not make it safe to reuse.
 
+Kaggle Actions workflows accept credentials only from the repository secret `secrets.KAGGLE_API_TOKEN`; they do not accept token dispatch inputs or checked-in/base64 fallbacks. `scripts/kaggle_env.sh` refuses a missing or malformed token and writes it only to the runner's private Kaggle config. Rotate any credential exposed in Git history before using these workflows.
+
 The recorded Kaggle submission attempt returned HTTP 403: `competitions.participate` was denied. This indicates the Kaggle account used by the workflow needs competition participation access (join the competition and accept its rules) before a code submission can succeed. A valid API token alone cannot bypass that permission.
 
 Kaggle API requests are rate-limited (HTTP 429) under concurrent load — scripts retry with backoff and keep call counts low. A valid, rotated secret is required to run authenticated Actions jobs.
@@ -50,6 +52,7 @@ The table below is historical local evidence, not a live leaderboard/API poll. T
 | Public leader #1 | **0.588** (Daniel Franzen). Best *public notebook*: 0.429 (`ozertuu/gga-agent-0-429`). |
 | Baseline reproduced | `submissions/baseline-v1/` - the 0.429 notebook **verbatim** + its pinned environment (`dfranzen/intel-qwen3.8-flash-next-w4a16-autoround`, `dfranzen/albucino-qwen3-8-flash-next-drafter`, `dfranzen/pennyroyal-v253`, `ozertuu/gga-sglang-cache-builder`, RTX Pro 6000, internet off). |
 | First improvement | `submissions/v3-unstick/` - three additive hunks: throttle actor/coach work on a screen that has stopped moving (probe every 8 s of game time, never a full stop). One code cell differs; every cell parses. |
+| Next controlled experiment | `submissions/v4_turn_live_bailout/` - one isolated V43-style turn-live handoff on the 0.429 source; four-frame counter reset per game. Built and statically tested, not submitted or scored. |
 | Independent fallback | `notebook/agent.py` - model-free frame-delta + UCB policy, tested offline in CI. |
 | Loop | `.github/workflows/autopilot.yml` (every 30 min) picks the best unscored candidate, waits for a free GPU session, pushes, waits for that version, submits **that exact version**, records `submissions/`. |
 | Ledger | `SUBMISSIONS.md`, regenerated each cycle by `scripts/render_ledger.py`, **ordered by public score**. |

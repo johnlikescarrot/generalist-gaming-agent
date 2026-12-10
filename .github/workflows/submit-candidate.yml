@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: Candidate name from research/candidates.json (empty = next unsubmitted)
+        description: Candidate name from research/candidates.json
         required: false
-        default: ""
+        default: "v4_turn_live_bailout"
       mode:
         description: submit, poll scores, or read-only doctor
         required: true
@@ -16,7 +16,7 @@ on:
       wait_min:
         description: Minutes to wait for the Kaggle notebook run before submitting
         required: false
-        default: "45"
+        default: "110"
       force:
         description: Resubmit even if this notebook hash is already recorded
         required: false
@@ -78,8 +78,8 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'sonnguyen10' }}
         run: |
           mkdir -p artifacts
-          args=(--mode "${{ inputs.mode || 'submit' }}" --wait-min "${{ inputs.wait_min || '45' }}")
-          if [ -n "${{ inputs.candidate }}" ]; then args+=(--candidate "${{ inputs.candidate }}"); fi
+          args=(--mode "${{ inputs.mode || 'submit' }}" --wait-min "${{ inputs.wait_min || '110' }}")
+          args+=(--candidate "${{ inputs.candidate || 'v4_turn_live_bailout' }}")
           if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
           if [ "${{ inputs.no_submit }}" = "true" ]; then args+=(--no-submit); fi
           set -o pipefail

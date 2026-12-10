@@ -14,8 +14,6 @@ on:
       - 'requests/**'
       - 'patches/**'
       - 'scripts/kaggle_hpa.py'
-      - 'scripts/kaggle_env.sh'
-      - '.github/workflows/gga_hpa_run.yml'
 
 permissions:
   contents: write

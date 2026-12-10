@@ -1,0 +1,34 @@
+{
+  "name": "v4_turn_live_bailout",
+  "slug": "gga-v4-turn-live-bailout",
+  "title": "GGA V4 Turn Live Bailout",
+  "base_ref": "ozertuu/gga-agent-0-429",
+  "base_dir": "submissions/baseline-v1",
+  "username": "sonnguyen10",
+  "hypothesis": "Some games classified as turn-based continue changing without input. After the existing TURN_QUIET_S window, four consecutive live-motion observations should release the turn hold and let the low-latency actor respond instead of continuing to skip.",
+  "expected": "Unscored experiment on the best public 0.429 source. No score above 0.588 is claimed; the handoff is not isolated by the source entries and requires an official Kaggle run.",
+  "notes": "One behavioral change only: transfer control from turn-wait to the existing fast actor after persistent autonomous motion. The live-frame counter is reset in _new_game because the inference server uses one Agent instance across all 32 games. Model, solver, controller, prompts, environment, and all other baseline behavior stay unchanged.",
+  "patches": [
+    {
+      "name": "define_live_motion_frame_threshold",
+      "find": "^TURN_LIVE_EPS = 0\\.008.*$",
+      "replace": "TURN_LIVE_EPS = 0.008     # ... when the screen changes by more than this (mean |diff|, 0..1)\nTURN_LIVE_FRAMES = 4      # consecutive autonomous-motion frames needed to leave turn-wait",
+      "expect": 1,
+      "why": "Use the four-frame live handoff described in top-entry #10, while keeping the threshold explicit and auditable."
+    },
+    {
+      "name": "reset_live_motion_counter_each_game",
+      "find": "^        self\\.turn_live, self\\.turn_live_prev, self\\.turn_moves, self\\.turn_still = 0\\.0, 0\\.0, 0, 0$",
+      "replace": "        self.turn_live, self.turn_live_prev, self.turn_moves, self.turn_still = 0.0, 0.0, 0, 0\n        self.turn_live_frames = 0",
+      "expect": 1,
+      "why": "The evaluator reuses one Agent instance across games; state must not leak from one game into the next."
+    },
+    {
+      "name": "bail_out_of_turn_wait_on_persistent_live_motion",
+      "find": "^                if self\\.turn_until is not None and el >= self\\.turn_until \\+ TURN_QUIET_S:\n                    self\\.turn_live = max\\(self\\.turn_live, active\\)\n                self\\.mode = 'turn-wait'\n                return Action\\('skip'\\), 0\\.0$",
+      "replace": "                if self.turn_until is not None and el >= self.turn_until + TURN_QUIET_S:\n                    self.turn_live = max(self.turn_live, active)\n                    self.turn_live_frames = self.turn_live_frames + 1 if delta >= TURN_LIVE_EPS else 0\n                    if self.turn_live_frames >= TURN_LIVE_FRAMES:\n                        self.turn_hold, self.turn_ops, self.turn_until = False, None, None\n                        self.turn_live_frames = 0\n                else:\n                    self.turn_live_frames = 0\n                if self.turn_hold:\n                    self.mode = 'turn-wait'\n                    return Action('skip'), 0.0",
+      "expect": 1,
+      "why": "Four consecutive no-input motion frames after the existing quiet window suggest a live game, so hand control back to the already-present actor."
+    }
+  ]
+}
