@@ -16,7 +16,7 @@ on:
       wait_min:
         description: Minutes to wait for the Kaggle notebook run before submitting
         required: false
-        default: "45"
+        default: "110"
       force:
         description: Resubmit even if this notebook hash is already recorded
         required: false
@@ -78,7 +78,7 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'sonnguyen10' }}
         run: |
           mkdir -p artifacts
-          args=(--mode "${{ inputs.mode || 'submit' }}" --wait-min "${{ inputs.wait_min || '45' }}")
+          args=(--mode "${{ inputs.mode || 'submit' }}" --wait-min "${{ inputs.wait_min || '110' }}")
           if [ -n "${{ inputs.candidate }}" ]; then args+=(--candidate "${{ inputs.candidate }}"); fi
           if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
           if [ "${{ inputs.no_submit }}" = "true" ]; then args+=(--no-submit); fi
