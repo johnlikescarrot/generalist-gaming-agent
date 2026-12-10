@@ -272,6 +272,24 @@ def latest_version(ref: str) -> int | None:
 
 
 # -------------------------------------------------------------------------- submit
+def submit_sdk(ref: str, version: int, message: str) -> tuple[int, str]:
+    """Submit through the SDK: the raised exception carries Kaggle's reason."""
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+    except Exception as exc:                       # noqa: BLE001
+        return 1, f"sdk unavailable: {exc!r}"
+    try:
+        api = KaggleApi()
+        api.authenticate()
+        response = api.competition_submit_code(file_name=OUTPUT_FILE, message=message,
+                                               competition=COMP, kernel=ref,
+                                               kernel_version=int(version))
+        return 0, str(response)
+    except Exception as exc:                       # noqa: BLE001
+        body = getattr(getattr(exc, "response", None), "text", "") or ""
+        return 1, f"{type(exc).__name__}: {str(exc)[:400]} | body={body[:800]}"
+
+
 def task_submit(slug: str, version: int | None, message: str, force: bool = False) -> int:
     ref = ref_from(slug)
     if version is None:
@@ -285,8 +303,11 @@ def task_submit(slug: str, version: int | None, message: str, force: bool = Fals
         save("last_submit.json", {"at": now(), "ref": ref, "version": version,
                                   "state": state, "submitted": False})
         return 7
-    code, out = run(["kaggle", "competitions", "submit", "-c", COMP, "-f", OUTPUT_FILE,
-                     "-k", ref, "-v", str(version), "-m", message], timeout=900)
+    code, out = submit_sdk(ref, int(version), message)
+    log(out)
+    if code:
+        # the CLI adds nothing on a 400; keep the SDK message only
+        log("SDK submission rejected")
     record = {"at": now(), "ref": ref, "version": version, "message": message,
               "exit": code, "submitted": code == 0, "tail": out[-2500:]}
     save("last_submit.json", record)
@@ -314,8 +335,13 @@ def task_output(ref: str, version: int | None) -> int:
 
 
 # ---------------------------------------------------------------------------- full
-def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
-    code = task_push(notebook, slug, wait=False, timeout_min=timeout_min)
+def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int,
+              execute: bool = True) -> int:
+    # A submitted version must have produced its output file, which only a real
+    # run does: `--no-run` saves a version that Kaggle marks COMPLETE with no
+    # output, and CreateCodeSubmission then answers 400 "Did not find provided
+    # Notebook Output File".
+    code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=execute)
     if code != 0:
         return code
     last = json.loads((OPS / "last_push.json").read_text())
@@ -330,18 +356,23 @@ def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min
 
 # --------------------------------------------------------------------------- score
 def task_ship(notebook: str, slug: str, message: str) -> int:
-    """Save a version without running it, then submit that version.
+    """Run the notebook, wait for the run, then submit that exact version.
 
     The competition's own rerun executes the notebook against the games, so a
     local GPU run would only burn one of the two batch sessions this account
     has. Both steps are recorded under ``ops/``.
     """
-    code = task_push(notebook, slug, wait=False, timeout_min=60, execute=False)
+    code = task_push(notebook, slug, wait=False, timeout_min=60, execute=True)
     if code != 0:
         log("push failed; not submitting")
         return code
     last = json.loads((OPS / "last_push.json").read_text())
-    return task_submit(slug, int(last["version"]), message, force=True)
+    ref, version = last["ref"], int(last["version"])
+    code = wait_version(ref, version, 120)
+    if code != 0:
+        log("the run did not complete; not submitting")
+        return code
+    return task_submit(slug, version, message, force=True)
 
 
 def task_score(limit_min: int) -> int:
@@ -401,7 +432,8 @@ def main() -> int:
     if a.task == "ship":
         return task_ship(a.notebook, a.slug or "gga-agent", a.message)
     if a.task == "full":
-        return task_full(a.notebook, a.slug or "gga-agent", a.message, a.wait_min, a.timeout_min)
+        return task_full(a.notebook, a.slug or "gga-agent", a.message, a.wait_min,
+                         a.timeout_min, execute=True)
     if a.task == "score":
         return task_score(a.wait_min)
     raise SystemExit("unreachable")
