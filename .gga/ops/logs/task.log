@@ -1,99 +1,21 @@
-run=48563021156 sha=939b0db at=2026-12-10T14:02:31Z
-=== 0. token present ===
-KAGGLE_API_TOKEN len: 37
-=== 1. whoami ===
-ref,deadline,category,reward,teamCount,userHasEntered
-https://www.kaggle.com/competitions/physical-engineerings-last-exam,2027-01-05 23:59:59,Featured,"400,000 Usd",226,False
-https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation,2027-01-20 23:59:00,Featured,"150,000 Usd",4549,True
-=== 2. submissions ===
+run=48563384302 sha=8700087 at=2026-12-10T14:04:24Z
+job: {"op": "push_submit", "dir": "submissions/synth-v1", "submit": true, "wait_min": 300, "message": "synth-v1: 0.429 base + CtlState colour/lead/steer/dodge + strict score parser"}
+=== verify + push + wait + submit: submissions/synth-v1 ===
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3 scripts/verify_synth.py /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb --base-agent /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/top10/08_ozertuu_gga-sglang-cache-builder/gga-sglang-cache-builder.ipynb
+parsed 22 code cells, 36 cells total, 0 failures
+base-integrity OK: all 2214 base agent lines present in order
+
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3 scripts/test_synth_features.py /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/test_synth_features.py", line 17, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+FEATURE TEST FAILED - not pushing
+PUSH_SUBMIT_EXIT=1
+=== submissions after ===
 fileName,date,description,status,publicScore,privateScore
 submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
 submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
 submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
-=== 3. leaderboard ===
-teamId,teamName,submissionDate,score
-17457080,Daniel Franzen,2026-12-10 04:30:41.933000,0.588
-17451568,Majkel,2026-12-06 08:44:10.776000,0.505
-17459481,Elias T.-H. Shieh,2026-12-03 03:03:38.930000,0.494
-17471660,Android,2026-12-06 12:20:58.330000,0.490
-17523007,Naoism,2026-12-10 05:32:48.040000,0.484
-17431655,Zero,2026-12-10 04:58:44.993000,0.478
-17431467,Keith Tyser,2026-12-07 16:46:26.993000,0.477
-17481541,root,2026-12-10 06:19:04.226000,0.473
-17430219,Emre Cirak,2026-12-09 19:37:27.273000,0.446
-17523811,amashigure,2026-12-10 06:24:18.873000,0.445
-17430967,Dries,2026-12-08 11:34:13.100000,0.444
-17443123,Lebxgue.,2026-12-06 14:12:01.310000,0.441
-17460671,Kagozi Alex,2026-12-10 04:06:06.316000,0.439
-17508113,Jiawei Liu159,2026-12-10 02:41:17.730000,0.436
-17474820,Mazka Buana Hidayat,2026-12-07 06:17:44.433000,0.434
-17528581,idreamer,2026-12-09 20:39:22.780000,0.434
-17460682,Mengfei Li,2026-12-09 06:17:49.440000,0.433
-17497368,maniginam,2026-12-09 16:50:08.130000,0.433
-17496151,yus-e,2026-12-09 11:36:50.453000,0.433
-17469135,hwlee,2026-12-10 06:18:45.046000,0.431
-=== 4. my kernels ===
-ref,title,author,lastRunTime,totalVotes
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 21:36:58.217000,7
-sonnguyen10/gga-v1-top10-synthesis,GGA V1 Top10 Synthesis,Sơn Nguyễn,2026-12-08 17:12:19.127000,1
-sonnguyen10/gga-apex,GGA APEX,Sơn Nguyễn,2026-12-08 22:26:09.517000,0
-sonnguyen10/gga-v4-fixes-plus,GGA v4 fixes plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
-sonnguyen10/gga-a65-cognita-cpu,GGA A65 Cognita CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
-sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
-sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 13:58:06.717000,0
-sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:02:19.820000,0
-sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 13:54:21.210000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v1-baseline-0429,GGA v1 baseline 0429,Sơn Nguyễn,2026-12-08 20:53:15.003000,0
-=== 5. top code entries (score desc) ===
-usage: kaggle [-h] [-v] [-W]
-              {competitions,c,datasets,d,kernels,k,models,m,files,f,config}
-              ...
-kaggle: error: unrecognized arguments: -c generalist-gaming-agent
-=== 6. competition files ===
-Next Page Token = CfDJ8DXPm6Y-hepMoQLWDOQfJcksfZsrl0kbkirEsDUEoJGjbBxsKhLzyKUNoV2RSfXKZqye-SoH2E82l8pv0oGz5wsxCA0CwqaT6ntX8jFapW44pEwhfEl7k3e2m3yXOJFUqTjqv2LZB6kkT1p8cqbqC7qzewe7WDYy7XDVyruuGmJcZVnhgUpzbKSW1E-PLQhLsFumguqpD4zt30jWo1tIEpL3uWNZrtFAXg
-name,size,creationDate
-__init__.py,0,2026-11-16 13:38:20.777000
-assets.sha256,7999,2026-11-16 13:38:21.254000
-assets/Action/asteroid-capitalist/web_build/dist/354337d09524f59508fa49a53bb4a2fd.ttf,34100,2026-11-16 13:38:20.802000
-assets/Action/asteroid-capitalist/web_build/dist/app.js,1371031,2026-11-16 13:38:20.908000
-assets/Action/asteroid-capitalist/web_build/dist/assets/audio/explosion.ogg,15756,2026-11-16 13:38:20.828000
-assets/Action/asteroid-capitalist/web_build/dist/assets/audio/laser6.ogg,6622,2026-11-16 13:38:20.900000
-assets/Action/asteroid-capitalist/web_build/dist/assets/audio/powerup.ogg,14867,2026-11-16 13:38:20.921000
-assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldDown.ogg,7931,2026-11-16 13:38:20.890000
-assets/Action/asteroid-capitalist/web_build/dist/assets/audio/shieldUp.ogg,9797,2026-11-16 13:38:20.910000
-assets/Action/asteroid-capitalist/web_build/dist/assets/audio/siren.ogg,78273,2026-11-16 13:38:20.937000
-assets/Action/asteroid-capitalist/web_build/dist/assets/audio/zombies_are_coming.ogg,1730976,2026-11-16 13:38:21.030000
-assets/Action/asteroid-capitalist/web_build/dist/assets/images/Backgrounds/blue.png,2760,2026-11-16 13:38:21.012000
-assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Effects/shield.png,2923,2026-11-16 13:38:21.010000
-assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserBlue03.png,274,2026-11-16 13:38:21.018000
-assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserGreen05.png,278,2026-11-16 13:38:21.025000
-assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Lasers/laserRed03.png,275,2026-11-16 13:38:21.020000
-assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/shield_silver.png,781,2026-11-16 13:38:21.019000
-assets/Action/asteroid-capitalist/web_build/dist/assets/images/PNG/Power-ups/things_gold.png,565,2026-11-16 13:38:21.034000
 === done ===
