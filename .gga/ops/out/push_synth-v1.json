@@ -1,0 +1,9 @@
+{
+  "ref": "sonnguyen10/synth-v1",
+  "dir": "submissions/synth-v1",
+  "started": "2026-12-10T14:04:24.976734+00:00",
+  "notebook": "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/synth-v1/synth-v1.ipynb",
+  "events": [],
+  "verify": "parsed 22 code cells, 36 cells total, 0 failures\nbase-integrity OK: all 2214 base agent lines present in order\n",
+  "features": "Traceback (most recent call last):\n  File \"/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/test_synth_features.py\", line 17, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'\n"
+}

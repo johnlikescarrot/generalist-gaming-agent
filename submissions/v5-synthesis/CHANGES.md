@@ -13,7 +13,7 @@ Base: `submissions/v4-synthesis/` (which itself is `ozertuu/gga-agent-0-429` pub
 | 5 | Controller quiet timeout 15s (instead of 5s) | #7 goodpjw2008 | Avoids killing a controller that is legitimately waiting for a slow game state. |
 | 6 | Controller auto-resume after transient scene change (hit flash/shake) when the game area returns | #7 goodpjw2008 | Keeps real-time control alive across harmless visual flashes. |
 | 7 | Turn-live handoff: after 4 live frames in turn-wait, release to fast actor | #10 dennis6886 (0.386) + #5 flexonafft | Prevents skipping while the game is still animating after a turn. |
-| 8 | More conservative turn settle (`TURN_SETTLE_S=1.2`, `TURN_SETTLE_MAX_S=4.0`) | #2 kindasomethin (0.415), #5 flexonafft (0.392) | Reduces premature coach re-plans on slow turn animations. |
+| 8 | Turn settle kept at the **verified winning values** (`TURN_SETTLE_S=0.8`, `TURN_SETTLE_MAX_S=3.0`) | #1 ozertuu 0.429 delta over #2 (`docs/deltas.md`) | An earlier draft of this candidate used the older 1.2/4.0 from #2/#5, but #1's measured +0.014 delta (0.415 → 0.429) explicitly tightened these to 0.8/3.0; 1.2 s wastes a grid point per turn. Restored 2026-12-10. |
 
 ## Kept from v4
 
