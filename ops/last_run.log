@@ -1,40 +1,40 @@
-          "status": "SubmissionStatus.PENDING",
-          "public": ""
-        },
-        {
-          "ref": "59568506",
-          "date": "2026-12-08 22:25:35.660000",
-          "desc": "GGA variant",
-          "status": "SubmissionStatus.COMPLETE",
-          "public": "0.403"
-        }
-      ]
-    },
-    {
-      "utc": "2026-12-10T19:48:17Z",
-      "step": "submit",
-      "ok": false,
-      "rc": 1,
-      "version": null,
-      "tail": "Code competition submissions require both the kernel name and the version number\n"
-    },
-    {
-      "utc": "2026-12-10T19:48:23Z",
-      "step": "run_log",
-      "rc": 0,
-      "chars": 9913,
-      "marks": [
-        ",{\"stream_name\":\"stdout\",\"time\":103.968438674,\"data\":\"$ /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\\\"'\\\"'sglang'\\\"'\\\"', sglang.__version__, '\\\"'\\\"'| torch'\\\"'\\\"', torch.__version__); assert torch.cuda.is_available(), '\\\"'\\\"'CUDA unavailable'\\\"'\\\"'; print('\\\"'\\\"'GPU:'\\\"'\\\"', torch.cuda.get_device_name(0), '\\\"'\\\"'capability:'\\\"'\\\"', torch.cuda.get_device_capability(0))'\\n\"}",
-        ",{\"stream_name\":\"stdout\",\"time\":737.864369157,\"data\":\"Flash-Next ready at notebook 731s\\n\"}",
-        ",{\"stream_name\":\"stdout\",\"time\":737.864389967,\"data\":\"serving at 732s, model=ready\\n\"}",
-        ",{\"stream_name\":\"stdout\",\"time\":737.864392377,\"data\":\"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0} | v5: {'reflect': 0, 'ctl_resume': 0, 'ctl_scene_stop': 0, 'fields_rescued': 0, 'stall_act': 0, 'stall_frame': 0, 'turn_handoff': 0}\\n\"}"
-      ]
     }
   ],
   "push_attempts": [],
-  "result": {},
+  "result": {
+    "submitted": {
+      "ref": "sonnguyen10/gga-agent-v6-complete",
+      "version": 2,
+      "message": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+      "at": "2026-12-10T20:38:13Z"
+    },
+    "submissions": [
+      {
+        "ref": "59670604",
+        "date": "2026-12-10 20:38:11.173000",
+        "desc": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+        "status": "SubmissionStatus.PENDING",
+        "public": ""
+      },
+      {
+        "ref": "59657905",
+        "date": "2026-12-10 14:46:11.463000",
+        "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
+        "status": "SubmissionStatus.PENDING",
+        "public": ""
+      },
+      {
+        "ref": "59656882",
+        "date": "2026-12-10 14:16:06.890000",
+        "desc": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
+        "status": "SubmissionStatus.COMPLETE",
+        "public": "0.362"
+      }
+    ],
+    "best_public": 0.403
+  },
   "mode": "submit",
   "notebook": "submissions/v6-complete/gga-agent-v6-complete.ipynb",
   "kernel_ref": "sonnguyen10/gga-agent-v6-complete",
-  "rc": 5
+  "rc": 0
 }

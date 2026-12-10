@@ -1,6 +1,7 @@
 ref,fileName,date,description,status,publicScore,privateScore
+59670604,submission.parquet,2026-12-10 20:38:11.173000,v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588),SubmissionStatus.PENDING,,
 59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.PENDING,,
-59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
+59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.COMPLETE,0.362,
 59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
 59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
 59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,

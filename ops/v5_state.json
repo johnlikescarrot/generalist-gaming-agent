@@ -1,19 +1,19 @@
 {
-  "utc_start": "2026-12-10T19:47:48Z",
+  "utc_start": "2026-12-10T19:57:24Z",
   "steps": [
     {
-      "utc": "2026-12-10T19:47:55Z",
+      "utc": "2026-12-10T19:57:30Z",
       "step": "whoami",
       "user": "sonnguyen10",
       "ref": "sonnguyen10/gga-agent-v6-complete"
     },
     {
-      "utc": "2026-12-10T19:48:06Z",
+      "utc": "2026-12-10T19:57:36Z",
       "step": "version",
-      "using": null
+      "using": 2
     },
     {
-      "utc": "2026-12-10T19:48:12Z",
+      "utc": "2026-12-10T19:57:41Z",
       "step": "quota",
       "today": 2,
       "pending": 2,
@@ -42,15 +42,39 @@
       ]
     },
     {
-      "utc": "2026-12-10T19:48:17Z",
-      "step": "submit",
-      "ok": false,
-      "rc": 1,
-      "version": null,
-      "tail": "Code competition submissions require both the kernel name and the version number\n"
+      "utc": "2026-12-10T19:57:47Z",
+      "step": "submit_retry",
+      "attempt": 1,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
     },
     {
-      "utc": "2026-12-10T19:48:23Z",
+      "utc": "2026-12-10T20:07:53Z",
+      "step": "submit_retry",
+      "attempt": 2,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
+    },
+    {
+      "utc": "2026-12-10T20:17:59Z",
+      "step": "submit_retry",
+      "attempt": 3,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
+    },
+    {
+      "utc": "2026-12-10T20:28:05Z",
+      "step": "submit_retry",
+      "attempt": 4,
+      "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n"
+    },
+    {
+      "utc": "2026-12-10T20:38:13Z",
+      "step": "submit",
+      "ok": true,
+      "rc": 0,
+      "version": 2,
+      "tail": "Submission ref: 59670604\n2 submissions remaining today.\n"
+    },
+    {
+      "utc": "2026-12-10T20:38:25Z",
       "step": "run_log",
       "rc": 0,
       "chars": 9913,
@@ -63,9 +87,40 @@
     }
   ],
   "push_attempts": [],
-  "result": {},
+  "result": {
+    "submitted": {
+      "ref": "sonnguyen10/gga-agent-v6-complete",
+      "version": 2,
+      "message": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+      "at": "2026-12-10T20:38:13Z"
+    },
+    "submissions": [
+      {
+        "ref": "59670604",
+        "date": "2026-12-10 20:38:11.173000",
+        "desc": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+        "status": "SubmissionStatus.PENDING",
+        "public": ""
+      },
+      {
+        "ref": "59657905",
+        "date": "2026-12-10 14:46:11.463000",
+        "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
+        "status": "SubmissionStatus.PENDING",
+        "public": ""
+      },
+      {
+        "ref": "59656882",
+        "date": "2026-12-10 14:16:06.890000",
+        "desc": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
+        "status": "SubmissionStatus.COMPLETE",
+        "public": "0.362"
+      }
+    ],
+    "best_public": 0.403
+  },
   "mode": "submit",
   "notebook": "submissions/v6-complete/gga-agent-v6-complete.ipynb",
   "kernel_ref": "sonnguyen10/gga-agent-v6-complete",
-  "rc": 5
+  "rc": 0
 }
