@@ -315,7 +315,11 @@ def task_output(ref: str, version: int | None) -> int:
 
 # ---------------------------------------------------------------------------- full
 def task_full(notebook: str, slug: str, message: str, wait_min: int, timeout_min: int) -> int:
-    code = task_push(notebook, slug, wait=False, timeout_min=timeout_min)
+    # execute=True: a competition submission needs a version whose *real* run
+    # wrote the outputs.  A --no-run save is marked COMPLETE in ~50 s without
+    # them and CreateCodeSubmission answers 400 (observed 2026-12-10, c2 and
+    # v6-union version 1), so the notebook must run on the GPU here.
+    code = task_push(notebook, slug, wait=False, timeout_min=timeout_min, execute=True)
     if code != 0:
         return code
     last = json.loads((OPS / "last_push.json").read_text())
