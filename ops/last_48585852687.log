@@ -1,0 +1,10 @@
+::add-mask::<token len 37>
+[16:29:32] credentials written (username=sonnguyen10)
+Traceback (most recent call last):
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/ops_task.py", line 605, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/scripts/ops_task.py", line 595, in main
+    return task_full(a.notebook, a.slug or "gga-agent", a.message, a.wait_min,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: task_full() got an unexpected keyword argument 'execute'
