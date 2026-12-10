@@ -1,52 +1,50 @@
 #!/usr/bin/env bash
-# Op: list top kernels with versions (v2 CLI), then submit calib A (entry04) and B (entry02).
+# Op: harvest -- full kernel list, source pulls of promising entries, API version discovery.
 set -uo pipefail
-mkdir -p .gga/out
+mkdir -p .gga/out/pull
 C=generalist-gaming-agent
 
-echo "=== kernels (score desc) ==="
-kaggle kernels list --competition "$C" --sort-by scoreDescending --page-size 50 --format json \
-  > .gga/out/kernels_sorted.json 2>.gga/out/kernels_err.txt
-head -c 300 .gga/out/kernels_sorted.json; echo
-cat .gga/out/kernels_err.txt | head -5
-
-python3 - <<'PY' | tee .gga/out/kernels_table.txt
-import json
-try:
-    d=json.load(open('.gga/out/kernels_sorted.json'))
-except Exception as e:
-    print('parse error',e); raise SystemExit
+echo "=== 1. full kernel list (200) ==="
+kaggle kernels list --competition "$C" --sort-by scoreDescending --page-size 200 --format json \
+  > .gga/out/kernels_all.json 2>/dev/null || true
+python3 - <<'PY' | tee .gga/out/kernels_table_all.txt
+import json,re
+d=json.load(open('.gga/out/kernels_all.json'))
 ks = d if isinstance(d,list) else d.get('kernels',[])
 print('n=',len(ks))
-for k in ks[:30]:
-    print(k.get('ref'), '| v', k.get('currentVersionNumber'), '| votes', k.get('totalVotes'),
-          '|', str(k.get('title'))[:60], '|', str(k.get('lastRunTime'))[:19])
+for k in ks:
+    t=str(k.get('title'))
+    print(f"{k.get('ref')} | votes {k.get('totalVotes')} | {t[:90]} | {str(k.get('lastRunTime'))[:10]}")
+print()
+print('=== titles mentioning numbers (score claims / per-game raws) ===')
+for k in ks:
+    t=str(k.get('title'))
+    if re.search(r'0\.\d\d|→|->|\b\d{2,6}\b', t):
+        print(k.get('ref'), '::', t[:110])
 PY
 
-echo "=== submit calib A/B ==="
-python3 - <<'PY'
-import json, subprocess, time
-C='generalist-gaming-agent'
-d=json.load(open('.gga/out/kernels_sorted.json'))
-ks = d if isinstance(d,list) else d.get('kernels',[])
-byref={k.get('ref'):k for k in ks}
-targets=[('dosjannazirbayev/notebook47bfca4f36','calib-A: entry04 v34 generality (public 0.401)'),
-         ('kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode','calib-B: entry02 turn mode (public 0.415)')]
-for ref,msg in targets:
-    k=byref.get(ref)
-    if not k:
-        print('MISSING', ref); continue
-    v=k.get('currentVersionNumber')
-    if not v:
-        print('NO VERSION for', ref); continue
-    print('--- submitting', ref, 'v', v)
-    p=subprocess.run(['kaggle','competitions','submit','-c',C,'-k',ref,'-v',str(int(v)),'-m',msg],
-                     capture_output=True,text=True,timeout=300)
-    print('rc',p.returncode); print((p.stdout or '')[-500:]); print((p.stderr or '')[-800:])
-    time.sleep(6)
-PY
+echo "=== 2. bearer-auth internal API (versions) ==="
+curl -s -m 60 -H "Authorization: Bearer ${KAGGLE_KEY}" \
+  "https://www.kaggle.com/api/v1/kernels/list?competition=${C}&sortBy=scoreDescending&pageSize=5" \
+  -o .gga/out/api_bearer.json; head -c 500 .gga/out/api_bearer.json; echo
 
-echo "=== after ==="
-kaggle competitions submissions -c "$C" --format csv 2>&1 | head -8 | tee .gga/out/submissions_after.txt
-kaggle competitions submission-limits -c "$C" 2>&1 | tee .gga/out/limits_after.txt
+ echo "=== 3. pull sources ==="
+for ref in \
+  zhitaozou/gga-bfix3-0-429-v22-path-5-coach-fixes \
+  zhitaozou/gga-bfix5f \
+  evgendvorkin/gga-cat-out-40-300-stay-off-the-line-11932 \
+  alexchilton/gga-0-369-failure-notes-two-frames-measured \
+  areebbb/gga-0-387-when-should-an-agent-ignore-its-coach \
+  lopure/gga-agent-research ; do
+  d=".gga/out/pull/$(echo "$ref" | tr '/' '_')"
+  mkdir -p "$d"
+  echo "--- $ref"
+  kaggle kernels pull "$ref" -p "$d" -m 2>&1 | tail -2
+  sleep 3
+done
+find .gga/out/pull -name "*.ipynb" -printf "%p %s\n" | head -20
+
+echo "=== 4. metadata of pulls ==="
+for f in $(find .gga/out/pull -name "kernel-metadata.json"); do echo "## $f"; head -30 "$f"; done
+
 echo "=== done $(date -u +%FT%TZ) ==="
