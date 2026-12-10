@@ -20,6 +20,10 @@ on:
         description: "Force one candidate name from research/candidates.json (empty = highest priority)"
         type: string
         default: ""
+      allow_pending:
+        description: "Submit even while 2 submissions are pending (Kaggle's real limit is 5 per 24h)"
+        type: boolean
+        default: false
   schedule:
     - cron: "17,47 * * * *" # twice an hour
 
@@ -67,6 +71,7 @@ jobs:
           ARGS="--wait-min 240"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.candidate }}" ]; then ARGS="$ARGS --force-candidate '${{ inputs.candidate }}'"; fi
+          if [ "${{ inputs.allow_pending }}" = "true" ]; then ARGS="$ARGS --allow-pending"; fi
           eval "python -u scripts/auto_next.py $ARGS"
 
       - name: Commit records on a PR branch and open it

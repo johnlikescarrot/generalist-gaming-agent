@@ -295,6 +295,11 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="report state, submit nothing")
     parser.add_argument("--force-candidate", default="", help="candidate name from research/candidates.json")
     parser.add_argument("--wait-min", type=int, default=180, help="budget for GPU slots + the kernel run")
+    parser.add_argument(
+        "--allow-pending",
+        action="store_true",
+        help="submit even with 2 pending (Kaggle's own limit is the 5/24h quota; 2-pending is a repo policy)",
+    )
     args = parser.parse_args()
 
     rows = submissions()
@@ -306,14 +311,14 @@ def main() -> int:
     log(json.dumps({k: state[k] for k in ("pending", "used_today", "best_public")}))
     write_scores(rows)
 
-    if pending >= MAX_PENDING:
+    if pending >= MAX_PENDING and not args.allow_pending:
         write_state_only(
             state,
             f"[score: {best:.3f}] queue full: {pending} submissions pending, nothing new sent",
             "Two submissions are still pending (Kaggle allows 2 concurrent), so this run only "
             "recorded state. The queue frees itself when Kaggle finishes scoring.\n",
         )
-    if pending >= MAX_PENDING or used >= MAX_PER_DAY:
+    if (pending >= MAX_PENDING and not args.allow_pending) or used >= MAX_PER_DAY:
         (OPS / "auto_next.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         if used >= MAX_PER_DAY and pending < MAX_PENDING:
             write_state_only(
@@ -378,7 +383,8 @@ def main() -> int:
                 f"* kernel: `{ref}` version **{result['version']}** (ran on the GPU, then submitted)",
                 f"* submission exit: `{result.get('exit')}`",
                 f"* GPU push attempts: {result['attempts']}",
-                f"* previous best public score: **{best:.3f}**, pending before this run: {pending}",
+                f"* previous best public score: **{best:.3f}**, pending before this run: {pending}"
+            + (" (**--allow-pending** used: submitted above the repo's 2-pending policy)" if pending >= MAX_PENDING else ""),
                 "",
                 "```",
                 (result.get("tail") or "").strip()[-1200:],
