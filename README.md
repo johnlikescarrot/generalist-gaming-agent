@@ -8,12 +8,12 @@ The repository includes an experimental exploration-first policy in `notebook/ag
 
 | workflow | trigger | what it does |
 |---|---|---|
-| `submit.yml` | every 2h + manual | Collects scores for **all** pending submissions (any session's), then — when quota allows and nothing is pending — builds `notebook/` from cells, pushes the kernel, waits for the run, submits it, and opens a PR **titled with the resulting score** (`scores/`, `registry.md`) |
+| `submit.yml` | manual | Safe dispatcher to `submit-candidate.yml`; the delegated runner validates candidates, enforces the daily quota/idempotency guard, submits only with the repository `KAGGLE_API_TOKEN` secret, and records a PR-ready ledger. No recurring submit schedule. |
 | `refresh-top10.yml` | weekly + manual | Re-pulls the top-10 code entries (source/outputs/logs) **plus the two official starter notebooks** and harness source; PR under `downloads/` |
 | `dev-run.yml` | manual | Push + run the kernel for debugging **without** consuming a submission; archives logs under `devlogs/` via PR |
 | `probe.yml` | manual | workflow_dispatch input-visibility diagnostic (fake value only) |
 
-PRs are merged automatically per operator instruction and organized by the score of the notebook they delivered (see `registry.md`; `SUBMISSIONS.md` keeps the cross-session ledger).
+The submission workflow records each exact notebook hash, kernel version, submission reference, and returned score in a ledger; it opens a PR for reviewable state changes. A PR merge is a separate GitHub operation and does not itself change Kaggle submission status or scores.
 
 ## GitHub Actions (collection & research, from main)
 
