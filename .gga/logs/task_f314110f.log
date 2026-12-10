@@ -1,70 +1,648 @@
-=== 1. submissions (scores + quota) ===
+=== pre-state ===
 fileName,date,description,status,publicScore,privateScore
 submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
 submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
 submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
 submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
-=== 2. leaderboard top-15 ===
-teamId,teamName,submissionDate,score
-17457080,Daniel Franzen,2026-12-10 04:30:41.933000,0.588
-17451568,Majkel,2026-12-06 08:44:10.776000,0.505
-17459481,Elias T.-H. Shieh,2026-12-03 03:03:38.930000,0.494
-17471660,Android,2026-12-06 12:20:58.330000,0.490
-17523007,Naoism,2026-12-10 05:32:48.040000,0.484
-17431655,Zero,2026-12-10 04:58:44.993000,0.478
-17431467,Keith Tyser,2026-12-07 16:46:26.993000,0.477
-17481541,root,2026-12-10 06:19:04.226000,0.473
-17430219,Emre Cirak,2026-12-09 19:37:27.273000,0.446
-17523811,amashigure,2026-12-10 06:24:18.873000,0.445
-17430967,Dries,2026-12-08 11:34:13.100000,0.444
-17443123,Lebxgue.,2026-12-06 14:12:01.310000,0.441
-17460671,Kagozi Alex,2026-12-10 04:06:06.316000,0.439
-17508113,Jiawei Liu159,2026-12-10 02:41:17.730000,0.436
-17474820,Mazka Buana Hidayat,2026-12-07 06:17:44.433000,0.434
-17528581,idreamer,2026-12-09 20:39:22.780000,0.434
-17460682,Mengfei Li,2026-12-09 06:17:49.440000,0.433
-17497368,maniginam,2026-12-09 16:50:08.130000,0.433
-17496151,yus-e,2026-12-09 11:36:50.453000,0.433
-=== 3. candidate kernel statuses ===
-sonnguyen10/gga-agent-v5-synthesis :: 404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-agent-v5-synthesis
-sonnguyen10/gga-agent-v5-guards :: sonnguyen10/gga-agent-v5-guards has status "KernelWorkerStatus.ERROR"
-sonnguyen10/gga-synth-v1 :: 404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-synth-v1
-sonnguyen10/gga-v6-startladder :: sonnguyen10/gga-v6-startladder has status "KernelWorkerStatus.RUNNING"
-sonnguyen10/gga-c2-hybrid-antihijack :: sonnguyen10/gga-c2-hybrid-antihijack has status "KernelWorkerStatus.COMPLETE"
-sonnguyen10/gga-improved-v1 :: sonnguyen10/gga-improved-v1 has status "KernelWorkerStatus.COMPLETE"
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns :: sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns has status "KernelWorkerStatus.COMPLETE"
-sonnguyen10/generalist-agent-solution :: sonnguyen10/generalist-agent-solution has status "KernelWorkerStatus.COMPLETE"
-=== 4. my kernels (recent) ===
-ref,title,author,lastRunTime,totalVotes
-sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns,GGA Agent v1 | 64k Replay Coach + Faster Turns,Sơn Nguyễn,2026-12-08 21:36:58.217000,7
-sonnguyen10/gga-v1-top10-synthesis,GGA V1 Top10 Synthesis,Sơn Nguyễn,2026-12-08 17:12:19.127000,1
-sonnguyen10/gga-apex,GGA APEX,Sơn Nguyễn,2026-12-08 22:26:09.517000,0
-sonnguyen10/gga-v4-fixes-plus,GGA v4 fixes plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
-sonnguyen10/gga-a65-cognita-cpu,GGA A65 Cognita CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
-sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
-sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
-sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
-sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v6-startladder,gga v6 startladder,Sơn Nguyễn,2026-12-10 14:19:54.347000,0
-sonnguyen10/gga-v6-union-cadence,GGA v6 union cadence,Sơn Nguyễn,2026-12-10 14:15:22.333000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v5-union-fixes,GGA v5 union fixes,Sơn Nguyễn,2026-12-10 14:16:37.030000,0
-sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 14:13:05.987000,0
-sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:02:19.820000,0
-sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-,[Private Notebook],,2010-04-01 00:00:00,0
-sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
-2026-12-10T14:20:47Z
+=== push_and_submit ===
+kernel-metadata.json:
+ {
+  "id": "sonnguyen10/gga-v7-synthesis",
+  "title": "GGA v7 synthesis",
+  "code_file": "gga-v7-synthesis.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaRtxPro6000",
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "kernel_sources": [],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ]
+}
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+403 Client Error: Forbidden for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v7-synthesis
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis
+
+push attempt 1 failed (rc=0, state=error, elapsed=2s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v7-synthesis
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis
+
+push attempt 2 failed (rc=0, state=error, elapsed=303s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v7-synthesis
+
+Kernel push error: Maximum batch GPU session count of 2 reached.
+
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis
+
+push attempt 3 failed (rc=0, state=error, elapsed=605s); retry in 300s
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v7-synthesis
+
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v7-synthesis
+
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.RUNNING"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels output sonnguyen10/gga-v7-synthesis -p /tmp/kout_7jpd5_ua
+
+Output file downloaded to /tmp/kout_7jpd5_ua/o1/__pycache__/o1_actions.cpython-313.pyc
+Output file downloaded to /tmp/kout_7jpd5_ua/o1/__pycache__/o1_agent.cpython-313.pyc
+Output file downloaded to /tmp/kout_7jpd5_ua/o1/__pycache__/o1_perception.cpython-313.pyc
+Output file downloaded to /tmp/kout_7jpd5_ua/o1/o1_actions.py
+Output file downloaded to /tmp/kout_7jpd5_ua/o1/o1_agent.py
+Output file downloaded to /tmp/kout_7jpd5_ua/o1/o1_perception.py
+Output file downloaded to /tmp/kout_7jpd5_ua/o1/o1_pickers.py
+Output file downloaded to /tmp/kout_7jpd5_ua/scripted_agent.py
+Output file downloaded to /tmp/kout_7jpd5_ua/serve.log
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/__init__.py
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/__pycache__/__init__.cpython-313.pyc
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/__pycache__/dispatch.cpython-313.pyc
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/asteroid_capitalist.py
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/blarglike.py
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/cavebots.py
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/dispatch.py
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/generic.py
+Output file downloaded to /tmp/kout_7jpd5_ua/solvers/off_line.py
+Kernel log downloaded to /tmp/kout_7jpd5_ua/gga-v7-synthesis.log 
+
+transient infra error ('cuda unavailable') on kernel attempt 1; re-pushing new version
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.ERROR"
+
++ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/submissions/v7-synthesis
+
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v7-synthesis
+
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
++ kaggle kernels status sonnguyen10/gga-v7-synthesis
+
+sonnguyen10/gga-v7-synthesis has status "KernelWorkerStatus.QUEUED"
+
+... kernel state=queued_or_running, waiting 60s
+KERNEL NOT COMPLETE (state=queued_or_running). Re-dispatch this workflow to poll + submit without re-pushing.
+push_and_submit exit=0
+{
+  "ref": "sonnguyen10/gga-v7-synthesis",
+  "metadata": {
+    "id": "sonnguyen10/gga-v7-synthesis",
+    "title": "GGA v7 synthesis",
+    "code_file": "gga-v7-synthesis.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": false,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaRtxPro6000",
+    "dataset_sources": [
+      "dfranzen/pennyroyal-v253"
+    ],
+    "competition_sources": [
+      "generalist-gaming-agent"
+    ],
+    "kernel_sources": [],
+    "model_sources": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ]
+  },
+  "push_attempts": [
+    {
+      "kernel_attempt": 1,
+      "attempt": 1,
+      "rc": 0,
+      "elapsed_s": 2,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 2,
+      "rc": 0,
+      "elapsed_s": 303,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 3,
+      "rc": 0,
+      "elapsed_s": 605,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "kernel_attempt": 1,
+      "attempt": 4,
+      "rc": 0,
+      "elapsed_s": 907,
+      "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v7-synthesis\n"
+    },
+    {
+      "kernel_attempt": 2,
+      "attempt": 1,
+      "rc": 0,
+      "elapsed_s": 1658,
+      "tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v7-synthesis\n"
+    }
+  ],
+  "pre_push_status_1": {
+    "rc": 1,
+    "state": "error",
+    "tail": "403 Client Error: Forbidden for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis\n"
+  },
+  "push_output_tail": "Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v7-synthesis\n",
+  "post_push_1_1_status": {
+    "rc": 1,
+    "state": "error",
+    "tail": "404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis\n"
+  },
+  "post_push_1_2_status": {
+    "rc": 1,
+    "state": "error",
+    "tail": "404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis\n"
+  },
+  "post_push_1_3_status": {
+    "rc": 1,
+    "state": "error",
+    "tail": "404 Client Error: Not Found for url: https://www.kaggle.com/api/v1/kernels/status?username=sonnguyen10&kernelslug=gga-v7-synthesis\n"
+  },
+  "no_run_clean": false,
+  "kernel_complete": false,
+  "final_state": "queued_or_running",
+  "status_tail": "sonnguyen10/gga-v7-synthesis has status \"KernelWorkerStatus.QUEUED\"\n",
+  "kernel_attempts": [
+    {
+      "kernel_attempt": 1,
+      "ok": false,
+      "final_state": "error",
+      "elapsed_s": 1591
+    },
+    {
+      "kernel_attempt": 2,
+      "ok": false,
+      "final_state": "queued_or_running",
+      "elapsed_s": 6201
+    }
+  ],
+  "error_log_tail_1": "\", line 299, in _initialize_model\n    return model_class(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1941, in __init__\n    super().__init__(config, quant_config, prefix, language_model_cls)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_vl.py\", line 1302, in __init__\n    self.model = language_model_cls(\n                 ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1898, in __init__\n    super().__init__(config=config, quant_config=quant_config, prefix=prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1813, in __init__\n    super().__init__(config, quant_config, prefix, is_nextn)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1565, in __init__\n    self.layers, self._start_layer, self._end_layer = make_layers(\n                                                      ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1475, in make_layers\n    + get_offloader().wrap_modules(\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/offloader.py\", line 40, in wrap_modules\n    return list(all_modules_generator)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/utils/common.py\", line 1477, in <genexpr>\n    layer_fn(idx=idx, prefix=add_prefix(idx, prefix))\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen3_5.py\", line 1556, in get_layer\n    return layer_class(\n           ^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1578, in __init__\n    self._init_qwen4_exp_layer_extensions(config, layer_id, quant_config, prefix)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 1357, in _init_qwen4_exp_layer_extensions\n    self.ple = Qwen4ExpPLELayer(\n               ^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 943, in __init__\n    self.ple_embedding = Qwen4ExpNGramEmbedding(\n                         ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 514, in __init__\n    Qwen4ExpPinnedHostEmbedding(ngram_embedding)\n  File \"/tmp/sgl-intel/venv/lib/python3.12/site-packages/sglang/srt/models/qwen4_exp.py\", line 857, in __init__\n    raise RuntimeError(\nRuntimeError: unable to page-lock the PLE host table (320001536, 160)/torch.bfloat16: cudaHostRegister failed: cudaError.???\n\n[2026-12-10 15:07:07] Received sigquit from a child process. It usually means the child failed.\n[2026-12-10 15:07:07] kill_process_tree called: parent_pid=732, include_parent=True, pid=732\n",
+  "last_error_signature": "cuda unavailable",
+  "pre_push_status_2": {
+    "rc": 0,
+    "state": "error",
+    "tail": "sonnguyen10/gga-v7-synthesis has status \"KernelWorkerStatus.ERROR\"\n"
+  }
+}=== post-state ===
+fileName,date,description,status,publicScore,privateScore
+submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.PENDING,,
+submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.PENDING,,
+submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+2026-12-10T16:25:18Z
 === done ===
