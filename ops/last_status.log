@@ -1,0 +1,40 @@
+      "utc": "2026-12-10T14:06:57Z",
+      "step": "status",
+      "kernel_state": "running",
+      "quota": {
+        "today": 0,
+        "pending": 0
+      },
+      "recent": [
+        {
+          "ref": "59568506",
+          "date": "2026-12-08 22:25:35.660000",
+          "desc": "GGA variant,SubmissionStatus.COMPLETE",
+          "status": "0.403",
+          "public": ""
+        },
+        {
+          "ref": "59556479",
+          "date": "2026-12-08 16:35:18.197000",
+          "desc": "s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE",
+          "status": "0.321",
+          "public": ""
+        },
+        {
+          "ref": "59555397",
+          "date": "2026-12-08 16:11:14.737000",
+          "desc": "probe: can we submit a public kernel,SubmissionStatus.COMPLETE",
+          "status": "0.369",
+          "public": ""
+        }
+      ],
+      "best": null
+    }
+  ],
+  "push_attempts": [],
+  "result": {},
+  "mode": "status",
+  "notebook": "submissions/v5-guards/gga-agent-v5-guards.ipynb",
+  "kernel_ref": "sonnguyen10/gga-agent-v5-guards",
+  "rc": 0
+}
