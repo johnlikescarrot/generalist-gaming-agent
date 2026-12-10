@@ -185,7 +185,23 @@ def task_push(notebook: str, slug: str, wait: bool, timeout_min: int, execute: b
     args = ["kaggle", "kernels", "push", "-p", str(work)]
     if not execute:
         args.insert(3, "--no-run")   # the competition rerun is what executes it
-    code, out = run(args, timeout=3600)
+    # The account holds two concurrent batch GPU sessions and several other
+    # automation runs share it, so a push is refused (with exit 0) while both
+    # are busy. Wait for a slot instead of failing the task.
+    tries = int(os.environ.get("GPU_SLOT_RETRIES", "7"))
+    pause = int(os.environ.get("GPU_SLOT_SLEEP", "420"))
+    attempts: list[dict] = []
+    for attempt in range(1, tries + 1):
+        code, out = run(args, timeout=3600)
+        blocked = "Maximum batch GPU session count" in out
+        attempts.append({"attempt": attempt, "exit": code, "blocked": blocked, "tail": out[-600:]})
+        if not blocked:
+            break
+        if attempt == tries:
+            break
+        log(f"both batch GPU sessions are busy; sleeping {pause}s (attempt {attempt}/{tries})")
+        time.sleep(pause)
+    save("push_attempts.json", {"at": now(), "notebook": str(nb), "attempts": attempts})
     blocked = "Maximum batch GPU session count" in out
     version = None
     match = re.search(r"Kernel version (\d+) successfully (?:pushed|saved)", out)
