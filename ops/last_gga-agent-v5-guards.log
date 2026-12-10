@@ -1,0 +1,23 @@
+{
+  "utc_start": "2026-12-10T19:18:42Z",
+  "steps": [
+    {
+      "utc": "2026-12-10T19:18:48Z",
+      "step": "whoami",
+      "user": "sonnguyen10",
+      "ref": "sonnguyen10/gga-agent-v5-guards"
+    },
+    {
+      "utc": "2026-12-10T19:18:53Z",
+      "step": "submit",
+      "ok": false,
+      "why": "kernel is error"
+    }
+  ],
+  "push_attempts": [],
+  "result": {},
+  "mode": "submit",
+  "notebook": "submissions/v5-guards/gga-agent-v5-guards.ipynb",
+  "kernel_ref": "sonnguyen10/gga-agent-v5-guards",
+  "rc": 4
+}
