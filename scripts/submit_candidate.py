@@ -94,10 +94,15 @@ def prepare_kernel_dir(candidate: dict[str, Any], username: str, slug: str, titl
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(notebook, target / notebook.name)
     metadata = read_json(source_dir / "kernel-metadata.json", {})
+    kernel_title = " ".join(
+        part.upper() if part.lower() == "gga" else part.capitalize()
+        for part in slug.split("-")
+    )
     metadata.update(
         {
             "id": f"{username}/{slug}",
-            "title": title,
+            # Kaggle derives a kernel's slug from its title; keep both aligned.
+            "title": kernel_title,
             "code_file": notebook.name,
             "language": "python",
             "kernel_type": "notebook",
