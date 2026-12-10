@@ -1,5 +1,15 @@
 [
   {
+    "candidate": "v7",
+    "dir": "submissions/v7-synthesis",
+    "slug": "gga-v7-synthesis",
+    "title": "GGA v7 synthesis",
+    "priority": 0,
+    "message": "v7 synthesis: synth-v1 controller surface (s.lead/color/dodge/bfs) + v5 guarded top-10 set on the 0.429 backbone (target >0.588)",
+    "notebook_file": "gga-v7-synthesis.ipynb",
+    "note": "built by scripts/build_v7.py;26/27 v5 hunks applied, turn-live hunk skipped (entry-08 ships it)"
+  },
+  {
     "candidate": "v5",
     "dir": "submissions/v5-synthesis",
     "slug": "gga-agent-v5-synthesis",
@@ -28,7 +38,7 @@
     "candidate": "v1",
     "dir": "submissions/v1",
     "slug": "gga-improved-v1",
-    "title": "GGA improved v1 — top-10 synthesis",
+    "title": "GGA improved v1 \u2014 top-10 synthesis",
     "priority": 3,
     "message": "GGA v1: top-10 synthesis on the 0.429 backbone with guarded coach/controller/reload/drag fixes; target >0.588",
     "notebook_file": "gga-improved-v1.ipynb"
