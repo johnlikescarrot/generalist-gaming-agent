@@ -11,7 +11,9 @@ after a submission is created.
 | 59555397 | 2026-12-08 16:11 | probe: ozertuu public kernel submitted directly (`scriptVersionId=378721190`) | **0.369** |
 | 59556479 | 2026-12-08 16:35 | s10 v2: opener/restart guard on the 0.429 stack | **0.321** |
 | 59568506 | 2026-12-08 22:25 | "GGA variant" (previous session) | **0.403** |
-| — | 2026-12-10 | `v6-startladder` (this session; entry-04 v34 + blind start ladder) | pending |
+| 59656882 | 2026-12-10 14:16 | (parallel session on this account) v5 stack + coach every 10 s, 1400 coach tokens | pending |
+| 59657905 | 2026-12-10 14:46 | (parallel session) c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate | pending |
+| — | 2026-12-10 | `v6-startladder` (this session; entry-04 v34 + blind start ladder) | kernel COMPLETE, submission blocked — see below |
 
 Best so far: **0.403**.
 
@@ -67,3 +69,27 @@ Also observed in entry titles: public-game names *Cat Out* and *Stay Off the Lin
   their version id from the web page.
 * `kaggle competitions episodes <ref>` returns "No episodes found" for our submissions, so per-game
   scores are not exposed to us; only the aggregate public score is observable.
+
+## v6-startladder: kernel state and the submission blocker (2026-12-10 15:10 UTC)
+
+The candidate itself is done and validated:
+
+* `submissions/v6-startladder/gga-v6-startladder.ipynb` — entry-04 v34 base plus H1 blind start
+  ladder, H2 opening unstick window, H3 keys in the unstick probes; 22/22 code cells parse; the diff
+  touches two code cells only.
+* kernel `sonnguyen10/gga-v6-startladder` **ran and finished** (`KernelWorkerStatus.COMPLETE`), and its
+  output contains `submission.parquet`, `agent.py`, `o1/`, `solvers/`, `game-trace.json`, `serve.log`
+  and the run log — i.e. the stack boots, serves and plays as intended on the competition rerun path.
+
+`kaggle competitions submit -c generalist-gaming-agent -f submission.parquet -k sonnguyen10/gga-v6-startladder -v 1`
+(and `-v 2`) returns **400 Bad Request** from
+`competitions.CompetitionApiService/CreateCodeSubmission`; `-v 3` returns 403 ("don't have access"),
+which is the CLI's answer for a version that does not exist. The same command form works on this
+account for other kernels (see the two 2026-12-10 submissions above, made by parallel sessions), so the
+difference is a property of this kernel rather than the account: the most likely cause is that a newer
+version of the kernel was pushed (and was still running) while a completed older version was offered for
+submission. Two automated runs were left retrying the submit after the wait completes
+(`.gga/task3_62007895.sh`, `.gga/task_62007895.sh`), and the next step is a single re-push to
+`--no-run`, then one submit of the printed version, which removes the race entirely.
+
+Kernel log of the completed run: `kaggle kernels output sonnguyen10/gga-v6-startladder -p /tmp/ko`.
