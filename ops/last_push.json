@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-10T13:57:08Z",
+  "at": "2026-12-10T14:01:18Z",
   "blocked_gpu_slots": false,
   "exit": 0,
   "notebook": "submissions/c2-hybrid-antihijack/c2-hybrid-antihijack.ipynb",
   "ref": "sonnguyen10/gga-c2-hybrid-antihijack",
-  "tail": "Kernel version 1 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-c2-hybrid-antihijack\n",
-  "version": 1
+  "tail": "Kernel version 2 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-c2-hybrid-antihijack\n",
+  "version": 2
 }
