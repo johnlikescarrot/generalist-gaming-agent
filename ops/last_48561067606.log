@@ -1,0 +1,5 @@
+usage: ops_task.py [-h] [--notebook NOTEBOOK] [--slug SLUG]
+                   [--version VERSION] [--message MESSAGE] [--wait]
+                   [--wait-min WAIT_MIN] [--timeout-min TIMEOUT_MIN]
+                   {state,push,submit,status,output,full,score,probe}
+ops_task.py: error: argument --version: invalid int value: ''
