@@ -1,11 +1,11 @@
 ===== debug =====
-Thu Dec 10 14:16:09 UTC 2026
+Thu Dec 10 14:19:38 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-9aa65dd ops: results run=48563060829 [skip ci]
+8086ccf ops: poll submissions and quota (read channel)
 arena/5d2b8ad1-generalist-gaming-agent
 --- changed:
  M ci_debug.txt
- M ci_logs/ops_ship.txt
+ M ci_state/submissions.json
  M ci_state/task_history.jsonl
-?? ci_state/last_ship.json
-?? ci_state/token_candidates.json
+?? ci_logs/ops_poll.txt
+?? ci_state/submissions_summary.json
