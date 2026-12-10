@@ -82,3 +82,25 @@ class ScriptShapeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TransientErrorTests(unittest.TestCase):
+    LOG = (
+        "rerun=True\nserver interpreter: /usr/bin/python3.12\n"
+        "Precaching: loaded 211 files (6.70 GB) in 3.28 seconds.\n"
+        "AssertionError: CUDA unavailable\n"
+    )
+
+    def test_cuda_signature_is_recognised(self):
+        self.assertEqual(v5_submit.transient_signature(self.LOG), "cuda unavailable")
+        self.assertEqual(v5_submit.transient_signature("RuntimeError: CUDA driver invalid"), "cuda driver")
+
+    def test_a_real_code_error_is_not_transient(self):
+        self.assertEqual(v5_submit.transient_signature("NameError: name 'QwenAgent' is not defined"), "")
+
+    def test_full_mode_rerolls_the_worker_before_giving_up(self):
+        src = pathlib.Path(v5_submit.__file__).read_text(encoding="utf-8")
+        self.assertIn("re-rolling the worker with a new version", src)
+        self.assertIn("MAX_KERNEL_ATTEMPTS", src)
+        self.assertIn("not submitting a version that did not run", src)
+        self.assertIn("waiting 10 min for the pending slot", src)

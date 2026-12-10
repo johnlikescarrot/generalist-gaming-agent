@@ -14,7 +14,16 @@
     "submissions/v3-unstick (frozen-screen throttle, carried via v4)",
     "submissions/v4-synthesis (stagnation/endgame/cycle, carried forward)"
   ],
-  "built_by": "anchored patch build (ast-validated); 2026-12-10 settle restoration: TURN_SETTLE_S 1.2 -> 0.8 and TURN_SETTLE_MAX_S 4.0 -> 3.0 (verified #1 values, docs/deltas.md)",
+  "built_by": "scripts/build_v5_synthesis.py (reproduces the verified 0.8/3.0 notebook byte-for-byte)",
   "built_at_utc": "2026-12-10T00:00:00Z",
-  "settle_restored_utc": "2026-12-10T14:30:00Z"
+  "settle_restored_utc": "2026-12-10T14:30:00Z",
+  "build_script": "scripts/build_v5_synthesis.py",
+  "agent_cell_patch_manifest": "submissions/v5-synthesis/agent-cell-patch.json",
+  "patch_count": 22,
+  "base_notebook_sha256": "53a03c4d072dde641eedb79ded841bdc11aebee92d89fe678111a9c8242b6f08",
+  "base_agent_cell_sha256": "6ad7d1aea647be319e5ca1c2f97f3534b438135daeb8d876312dcb54ef3ccda6",
+  "result_agent_cell_sha256": "4e5f5436fc5dada4e9e3688e9f80d589b4d21cf7c9f05f3ca0d107f47acc97af",
+  "result_notebook_sha256": "8d7874403117ad43d7a5c30774cb82f54080603e80a8df044c9a4ced25aa14e6",
+  "notebook_sha256": "8d7874403117ad43d7a5c30774cb82f54080603e80a8df044c9a4ced25aa14e6",
+  "score_status": "unscored"
 }
