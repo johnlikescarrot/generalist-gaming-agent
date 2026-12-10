@@ -78,6 +78,8 @@ jobs:
 
       - name: Commit results
         if: always()
+        env:
+          GGA_BRANCH: arena/7e4eea19-generalist-gaming-agent
         run: |
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
