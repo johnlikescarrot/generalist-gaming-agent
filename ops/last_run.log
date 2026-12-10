@@ -1,6 +1,5 @@
 ::add-mask::<token len 37>
-[15:19:24] credentials written (username=sonnguyen10)
-[15:19:29] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/2
-[15:19:30] sonnguyen10/gga-agent-v7-lopure/2 has status "KernelWorkerStatus.COMPLETE"
-[15:19:35] $ kaggle competitions submit -c generalist-gaming-agent -f submission.parquet -k sonnguyen10/gga-agent-v7-lopure -v 2 -m v7 lopure: rank-4 code-tab entry (0.429 base + turn-abort, keyboard turns, template/projectiles/lane_center)
-[15:19:36] 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
+[15:25:07] credentials written (username=sonnguyen10)
+[15:25:12] $ kaggle kernels output sonnguyen10/gga-agent-v7-lopure/2 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure
+[15:25:12] Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log
+[15:25:12]   gga-agent-v7-lopure.log (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log)
