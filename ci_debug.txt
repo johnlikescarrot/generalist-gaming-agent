@@ -1,9 +1,11 @@
 ===== debug =====
-Thu Dec 10 14:11:50 UTC 2026
+Thu Dec 10 14:16:09 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-677b7e1 v5: build 0.429+6-fixes base + V43 live bailout, endgame urgency, stagnation cadence, restart probes, actor score trend
+9aa65dd ops: results run=48563060829 [skip ci]
 arena/5d2b8ad1-generalist-gaming-agent
 --- changed:
  M ci_debug.txt
+ M ci_logs/ops_ship.txt
  M ci_state/task_history.jsonl
-?? ci_logs/ops_ship.txt
+?? ci_state/last_ship.json
+?? ci_state/token_candidates.json

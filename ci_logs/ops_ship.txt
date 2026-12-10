@@ -1,20 +1,18 @@
-utc=2026-12-10T14:11:50Z rc=0 task=ship sha=677b7e1
+utc=2026-12-10T14:16:09Z rc=0 task=ship sha=9aa65dd
 
-== ops task: ship {"nbdir": "notebook/gga_v5", "slug": "gga-v5-union-fixes", "message": "GGA v5: 0.429 + 6 fixes + V43 live bailout + endgame/stagnation", "timeout_s": 3300, "attempts": 3} (token len=37) utc=2026-12-10T14:02:45Z
+== ops task: ship {"nbdir": "notebook/gga_v6", "slug": "gga-v6-union-cadence", "message": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens", "timeout_s": 3300, "attempts": 3} (token len=37) utc=2026-12-10T14:12:17Z
 
-=== ship attempt 1/3: push /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v5 -> sonnguyen10/gga-v5-union-fixes
-$ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v5 -> rc=0 (2s)
+=== ship attempt 1/3: push /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v6 -> sonnguyen10/gga-v6-union-cadence
+$ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v6 -> rc=0 (2s)
 Kernel push error: Maximum batch GPU session count of 2 reached.
 GPU session limit; waiting 180 s
 
-=== ship attempt 2/3: push /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v5 -> sonnguyen10/gga-v5-union-fixes
-$ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v5 -> rc=0 (2s)
-Kernel push error: Maximum batch GPU session count of 2 reached.
-GPU session limit; waiting 180 s
-
-=== ship attempt 3/3: push /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v5 -> sonnguyen10/gga-v5-union-fixes
-$ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v5 -> rc=0 (2s)
-Kernel push error: Maximum batch GPU session count of 2 reached.
-GPU session limit; waiting 180 s
-ship failed after all attempts
-== ops task ship rc=6
+=== ship attempt 2/3: push /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v6 -> sonnguyen10/gga-v6-union-cadence
+$ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/notebook/gga_v6 -> rc=0 (2s)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-v6-union-cadence
+pushed version=1
+  [2026-12-10T14:15:21Z] status=queued failure=''
+  [2026-12-10T14:16:06Z] status=complete failure=''
+SUBMIT version=1 -> 200 {"ref": 59656882}
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/last_ship.json (207 bytes)
+== ops task ship rc=0
