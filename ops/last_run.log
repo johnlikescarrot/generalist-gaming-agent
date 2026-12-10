@@ -1,8 +1,40 @@
-::add-mask::<token len 37>
-[14:01:10] credentials written (username=sonnguyen10)
-[14:01:15] $ kaggle kernels push --no-run -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c2_hybrid_antihijack
-[14:01:18] Kernel version 2 successfully saved without running.  See https://www.kaggle.com/code/sonnguyen10/gga-c2-hybrid-antihijack
-[14:01:23] $ kaggle kernels status sonnguyen10/gga-c2-hybrid-antihijack/2
-[14:01:23] sonnguyen10/gga-c2-hybrid-antihijack/2 has status "KernelWorkerStatus.RUNNING"
-[14:01:28] $ kaggle competitions submit -c generalist-gaming-agent -f submission.parquet -k sonnguyen10/gga-c2-hybrid-antihijack -v 2 -m c2 hybrid: 0.429 core + anti-hijack start step + static menu gate
-[14:01:29] 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
+      "rc": 0,
+      "ok": false,
+      "version": null,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 4,
+      "rc": 0,
+      "ok": false,
+      "version": null,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 5,
+      "rc": 0,
+      "ok": false,
+      "version": null,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 6,
+      "rc": 0,
+      "ok": false,
+      "version": null,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    },
+    {
+      "attempt": 7,
+      "rc": 0,
+      "ok": false,
+      "version": null,
+      "tail": "Kernel push error: Maximum batch GPU session count of 2 reached.\n"
+    }
+  ],
+  "result": {},
+  "mode": "full",
+  "notebook": "submissions/v6-complete/gga-agent-v6-complete.ipynb",
+  "kernel_ref": "sonnguyen10/gga-agent-v6-complete",
+  "rc": 3
+}
