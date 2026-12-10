@@ -8,7 +8,7 @@ The strongest reproducible public baseline in the archive is `ozertuu/gga-agent-
 
 ## Corpus audit
 
-Source bundle: `top10/`; machine-readable coverage: `top10/COMPLETENESS.json`; human-readable index: `top10/INDEX.md`. This tracked archive is the 2026-12-08 snapshot with ten notebooks and ten metadata files. A later GitHub Actions refresh is tracked separately in `downloads/manifest.json` (generated 2026-12-10 13:55:42 UTC): ten ranked code entries with source pulls, best-effort outputs/logs, the two official starters, and the public competition harness. Its rank changes and new entries (`lopure/gga-agent-research` at #4 and `zhitaozou/...` at #10) are analyzed in [`docs/top10-refresh-2026-12-10.md`](top10-refresh-2026-12-10.md). The table below describes only the older `top10/` snapshot:
+Source bundle: `top10/`; machine-readable coverage: `top10/COMPLETENESS.json`; human-readable index: `top10/INDEX.md`. This tracked archive is the 2026-12-08 snapshot with ten notebooks and ten metadata files. A later GitHub Actions refresh is tracked separately in `downloads/manifest.json` (generated 2026-12-10 14:00:07 UTC): ten ranked code entries with source pulls, best-effort outputs/logs, the two official starters, and the public competition harness. Its rank changes and new entries (`lopure/gga-agent-research` at #4 and `zhitaozou/...` at #10) are analyzed in [`docs/top10-refresh-2026-12-10.md`](top10-refresh-2026-12-10.md). The table below describes only the older `top10/` snapshot:
 
 | Rank | Public score | Entry |
 |---:|---:|---|
