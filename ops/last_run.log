@@ -1,107 +1,56 @@
 ::add-mask::<token len 37>
-[15:45:16] credentials written (username=sonnguyen10)
-[15:45:16] title realigned to 'Gga Agent V7 Lopure'
-[15:45:21] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
-[15:45:23] Kernel push error: Maximum batch GPU session count of 2 reached.
-[15:45:23] no free batch GPU session; retry this task later
-[15:45:28] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
-[15:45:30] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
-[15:45:30] push did not yield a version
-[15:45:30] no free batch GPU session; retrying in 120 s
-[15:47:30] title realigned to 'Gga Agent V7 Lopure'
-[15:47:35] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
-[15:47:36] Kernel push error: Maximum batch GPU session count of 2 reached.
-[15:47:36] no free batch GPU session; retry this task later
-[15:47:41] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
-[15:47:42] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
-[15:47:42] push did not yield a version
-[15:47:42] no free batch GPU session; retrying in 120 s
-[15:49:42] title realigned to 'Gga Agent V7 Lopure'
-[15:49:47] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
-[15:49:50] Kernel push error: Maximum batch GPU session count of 2 reached.
-[15:49:50] no free batch GPU session; retry this task later
-[15:49:55] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
-[15:49:56] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
-[15:49:56] push did not yield a version
-[15:49:56] no free batch GPU session; retrying in 120 s
-[15:51:56] title realigned to 'Gga Agent V7 Lopure'
-[15:52:01] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
-[15:52:03] Kernel push error: Maximum batch GPU session count of 2 reached.
-[15:52:03] no free batch GPU session; retry this task later
-[15:52:08] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
-[15:52:09] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
-[15:52:09] push did not yield a version
-[15:52:09] no free batch GPU session; retrying in 120 s
-[15:54:09] title realigned to 'Gga Agent V7 Lopure'
-[15:54:14] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
-[15:54:16] Kernel push error: Maximum batch GPU session count of 2 reached.
-[15:54:16] no free batch GPU session; retry this task later
-[15:54:21] $ kaggle kernels pull sonnguyen10/gga-agent-v7-lopure -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe -m
-[15:54:22] Source code and metadata downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/_probe
-[15:54:22] push did not yield a version
-[15:54:22] no free batch GPU session; retrying in 120 s
-[15:56:22] title realigned to 'Gga Agent V7 Lopure'
-[15:56:27] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/gga_agent_v7_lopure
-[15:56:30] Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-agent-v7-lopure
-[15:56:30] pushed sonnguyen10/gga-agent-v7-lopure/3; waiting for the run
-[15:56:35] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[15:56:35] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[15:56:35] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[15:57:25] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[15:57:26] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[15:57:26] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[15:58:16] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[15:58:17] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[15:58:17] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[15:59:07] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[15:59:07] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[15:59:07] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[15:59:57] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[15:59:58] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[15:59:58] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:00:48] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:00:49] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:00:49] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:01:39] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:01:39] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:01:39] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:02:29] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:02:30] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:02:30] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:03:20] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:03:21] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:03:21] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:04:11] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:04:11] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:04:11] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:05:01] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:05:02] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:05:02] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:05:52] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:05:52] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:05:52] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:06:42] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:06:43] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:06:43] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:07:33] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:07:34] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:07:34] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:08:24] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:08:24] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:08:24] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:09:14] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:09:15] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.QUEUED"
-[16:09:15] sonnguyen10/gga-agent-v7-lopure/3 -> queued
-[16:10:05] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:10:06] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
-[16:10:06] sonnguyen10/gga-agent-v7-lopure/3 -> running
-[16:10:56] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:10:56] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
-[16:10:56] sonnguyen10/gga-agent-v7-lopure/3 -> running
-[16:11:46] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:11:47] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.RUNNING"
-[16:11:47] sonnguyen10/gga-agent-v7-lopure/3 -> running
-[16:12:37] $ kaggle kernels status sonnguyen10/gga-agent-v7-lopure/3
-[16:12:38] sonnguyen10/gga-agent-v7-lopure/3 has status "KernelWorkerStatus.ERROR"
-[16:12:38] sonnguyen10/gga-agent-v7-lopure/3 -> error
-[16:12:38] run did not complete; not submitting
+[16:19:58] credentials written (username=sonnguyen10)
+[16:20:03] $ kaggle kernels output sonnguyen10/gga-agent-v7-lopure/3 -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure
+[16:20:04] Kernel log downloaded to /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log
+[16:20:04]   gga-agent-v7-lopure.log (/home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/output/sonnguyen10_gga_agent_v7_lopure/gga-agent-v7-lopure.log)
+[16:20:04] --- gga-agent-v7-lopure.log (9959 bytes) head ---
+[16:20:04] [{"stream_name":"stderr","time":4.279121258,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.279148098,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.279149938,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.279151208,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":4.583929243,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.583950583,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.583952393,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.583953633,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":6.272673353,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":6.272694433,"data":"wheelhouse=/kaggle/input/datasets/dfranzen/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":6.272696123,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":6.272697363,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":8.382730742,"data":"common setup done at 3s\n"}
+,{"stream_name":"stdout","time":8.594905905,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":8.594927035,"data":"Precaching: Started...\n"}
+,{"stream_name":"stdout","time":12.016465948,"data":"Precaching: loaded 211 files (6.70 GB) in 3.28 seconds.\n"}
+,{"stream_name":"stdout","time":12.016480868,"data":"\n"}
+,{"stream_name":"stdout","time":12.016482548,"data":"=== extracting prebuilt SGLang + SM120 cache from /kaggle/input/notebooks/ozertuu/gga-sglang-cache-builder/sgl-intel-prebuilt.tar.gz ===\n"}
+,{"stream_name":"stdout","time":93.773701766,"data":"=== extracted in 81.7s ===\n"}
+,{"stream_name":"stdout","time":93.773722906,"data":"Matching offline bundle already installed at /tmp/sgl-intel/venv\n"}
+,{"stream_name":"stdout","time":93.773725366,"data":"$ /tmp/sgl-intel/venv/lib/python3.12/site-packages/nvidia
+[16:20:04] --- gga-agent-v7-lopure.log tail ---
+[16:20:04] tderr","time":100.060902487,"data":"    498     threading.Thread(target=precache, args=(str(FLASH_MODEL_DIR), str(FLASH_DRAFT_DIR or FLASH_MODEL_DIR)),\n"}
+,{"stream_name":"stderr","time":100.060903257,"data":"    499                      kwargs={\"threads\": 3}, daemon=True).start()\n"}
+,{"stream_name":"stderr","time":100.060904087,"data":"\n"}
+,{"stream_name":"stderr","time":100.060904807,"data":"/tmp/ipykernel_64/2489828208.py in _prepare_flashnext(MODEL_DIR, DRAFT_MODEL_DIR, WHEELHOUSE_DIR)\n"}
+,{"stream_name":"stderr","time":100.060905597,"data":"    392     print(\"Host compiler:\", CXX)\n"}
+,{"stream_name":"stderr","time":100.060906397,"data":"    393     # Report the optional later caching patch. This cell does not modify wheel code.\n"}
+,{"stream_name":"stderr","time":100.060907167,"data":"--\u003e 394     run([PYTHON, \"-c\", \"import sglang, torch; \"\n"}
+,{"stream_name":"stderr","time":100.060907997,"data":"    395          \"print('sglang', sglang.__version__, '| torch', torch.__version__); \"\n"}
+,{"stream_name":"stderr","time":100.060913567,"data":"    396          \"assert torch.cuda.is_available(), 'CUDA unavailable'; \"\n"}
+,{"stream_name":"stderr","time":100.060914577,"data":"\n"}
+,{"stream_name":"stderr","time":100.060915657,"data":"/tmp/ipykernel_64/2489828208.py in run(cmd, check, env)\n"}
+,{"stream_name":"stderr","time":100.060916467,"data":"     52     if result.stderr.strip() and result.returncode: print(result.stderr.strip()[-6000:])\n"}
+,{"stream_name":"stderr","time":100.060917247,"data":"     53     if check and result.returncode:\n"}
+,{"stream_name":"stderr","time":100.060917977,"data":"---\u003e 54         raise RuntimeError(f\"Command failed ({result.returncode}): {shlex.join(cmd)}\")\n"}
+,{"stream_name":"stderr","time":100.060918857,"data":"     55     return result\n"}
+,{"stream_name":"stderr","time":100.060919617,"data":"     56 \n"}
+,{"stream_name":"stderr","time":100.060920337,"data":"\n"}
+,{"stream_name":"stderr","time":100.060921207,"data":"RuntimeError: Command failed (1): /tmp/sgl-intel/venv/bin/python -c 'import sglang, torch; print('\"'\"'sglang'\"'\"', sglang.__version__, '\"'\"'| torch'\"'\"', torch.__version__); assert torch.cuda.is_available(), '\"'\"'CUDA unavailable'\"'\"'; print('\"'\"'GPU:'\"'\"', torch.cuda.get_device_name(0), '\"'\"'capability:'\"'\"', torch.cuda.get_device_capability(0))'\n"}
+,{"stream_name":"stderr","time":100.060922667,"data":"\n"}
+,{"stream_name":"stderr","time":101.179198024,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":101.179217284,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":101.267394107,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":101.267406837,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":101.688855035,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":101.732364946,"data":"[NbConvertApp] Writing 385832 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":107.293496838,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":110.017161216,"data":"[NbConvertApp] Writing 1865502 bytes to __results__.html\n"}
+]
