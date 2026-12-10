@@ -421,6 +421,68 @@ def task_ship(args: dict) -> int:
     return 6
 
 
+def _push_with_slot_wait(nbdir: pathlib.Path, user: str, deadline: float):
+    """Push a notebook version, waiting out the account-wide GPU session cap. Returns version or None."""
+    while time.time() < deadline:
+        rc, out = sh(["kaggle", "kernels", "push", "-p", str(nbdir)], timeout=1800)
+        if "Maximum batch GPU session count" in out:
+            log(f"  GPU session cap reached; sleeping 240 s (deadline in {(deadline - time.time()) / 60:.0f} min)")
+            time.sleep(240)
+            continue
+        m = re.search(r"[Kk]ernel version\s+(\d+)", out)
+        if m:
+            return int(m.group(1))
+        log("  push produced no version; sleeping 60 s")
+        time.sleep(60)
+    return None
+
+
+def task_ship_many(args: dict) -> int:
+    """Ship several variants in one run: push (waiting for a GPU slot), wait for that version, submit."""
+    items = args.get("items") or []
+    user = whoami()
+    deadline = time.time() + int(args.get("budget_s", 16000))
+    wait_s = int(args.get("timeout_s", 2400))
+    results = []
+    for it in items:
+        nbdir = ROOT / it["nbdir"]
+        slug = it.get("slug") or json.loads((nbdir / "kernel-metadata.json").read_text())["id"].split("/")[1]
+        msg = it.get("message") or f"{slug} {now()}"
+        log(f"\n===== ship {slug} from {nbdir} (deadline in {(deadline - time.time()) / 60:.0f} min)")
+        version = _push_with_slot_wait(nbdir, user, deadline)
+        if version is None:
+            log(f"{slug}: no version (deadline hit)")
+            results.append({"slug": slug, "version": None, "submit": None})
+            continue
+        log(f"{slug}: pushed version {version}; waiting for it")
+        s, fail, raw = "", "", ""
+        dl = time.time() + wait_s
+        while time.time() < dl:
+            s, fail = _kernel_status(user, slug)
+            log(f"  [{now()}] {slug} v{version} status={s} failure={fail!r}")
+            if s and s.lower() not in ("queued", "running", ""):
+                break
+            time.sleep(40)
+        if s != "complete":
+            log(f"{slug}: version {version} ended {s} ({fail}) - not submitting")
+            results.append({"slug": slug, "version": version, "status": s, "submit": None})
+            continue
+        st, b = rest("https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+                     method="POST", data={"fileName": "submission.parquet", "competitionName": COMP,
+                                          "submissionDescription": msg, "kernelOwner": user,
+                                          "kernelSlug": slug, "kernelVersion": version}, timeout=180)
+        log(f"SUBMIT {slug} v{version} -> {st} {json.dumps(b)[:500] if not isinstance(b, str) else b[:500]}")
+        results.append({"slug": slug, "version": version, "status": s, "submit": st,
+                        "utc": now(), "message": msg})
+        hist = STATE / "ship_history.jsonl"
+        with hist.open("a") as f:
+            f.write(json.dumps(results[-1]) + "\n")
+    save("last_ship_many.json", {"utc": now(), "results": results})
+    ok = sum(1 for r in results if r.get("submit") == 200)
+    log(f"ship_many: {ok}/{len(results)} submitted")
+    return 0 if ok else 7
+
+
 def task_py(args: dict) -> int:
     src = args.get("src") or ""
     if not src:
@@ -435,7 +497,7 @@ def task_py(args: dict) -> int:
 
 TASKS = {"status": task_status, "collect": task_collect, "push": task_push,
          "wait": task_wait, "submit": task_submit, "poll": task_poll, "ship": task_ship,
-         "py": task_py}
+         "ship_many": task_ship_many, "py": task_py}
 
 
 def main() -> int:
@@ -453,7 +515,7 @@ def main() -> int:
     hist = STATE / "task_history.jsonl"
     with hist.open("a") as f:
         f.write(json.dumps({"utc": now(), "task": task, "args": args, "rc": rc}) + "\n")
-    return 0
+    return 0 if rc == 0 else 1
 
 
 if __name__ == "__main__":

@@ -1,6 +1,17 @@
 {
-  "task": "ship",
-  "args": {"nbdir": "notebook/gga_v6", "slug": "gga-v6-union-cadence", "message": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens", "timeout_s": 3300, "attempts": 3},
-  "utc": "2026-12-10T01:10:00Z",
-  "note": "queued after v5 in the same concurrency group"
+  "task": "ship_many",
+  "args": {
+    "budget_s": 16000,
+    "timeout_s": 2400,
+    "items": [
+      {"nbdir": "notebook/gga_v5", "slug": "gga-v5-union-fixes",
+       "message": "GGA v5: 0.429 + 6 fixes + V43 live bailout + endgame urgency + stagnation cadence"},
+      {"nbdir": "notebook/gga_v6", "slug": "gga-v6-union-cadence",
+       "message": "GGA v6: v5 stack + coach every 10 s and 1400 coach tokens"},
+      {"nbdir": "notebook/gga_v7", "slug": "gga-v7-controller-nudge",
+       "message": "GGA v7: v5 stack + controller-first coach prompt"}
+    ]
+  },
+  "utc": "2026-12-10T01:40:00Z",
+  "note": "one long run: wait out the account-wide 2-GPU cap, then push/wait/submit v5, v6, v7 in order"
 }
