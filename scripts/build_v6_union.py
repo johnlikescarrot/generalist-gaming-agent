@@ -3,12 +3,10 @@
 
 v6-union = v5-synthesis (0.429 base + v4 unstick/stagnation/endgame/cycle +
 coach fixes: REFLECT, fields rescue, stall frame/B7, ctl quiet/auto-resume,
-V43 turn-live handoff) PLUS three exact-match patches that close the gaps left
-between v5-synthesis and the verified 0.429 values:
+V43 turn-live handoff + the verified 0.8 s / 3.0 s settle) PLUS three
+exact-match patches that close the remaining gaps:
 
-  1. settle windows restored to the verified 0.8 s / 3.0 s (v5-synthesis had
-     regressed to 1.2 / 4.0, which the top-10 delta analysis measured as a
-     lost grid point per turn on the 0.415 set);
+  1. TURN_REPLAY_MAX const next to the verified settle windows;
   2. V34 instant-replay cap (<= 6 replays per turns session, none while the
      screen moves on its own) - the menu-hijack guard that v5-synthesis lacks;
   3. the v5-guards stuck ladder as a slim, ladder-only monkey-patch cell
@@ -49,7 +47,7 @@ sample-game solvers.
 
 | # | Change | Why |
 |---|---|---|
-| 1 | `TURN_SETTLE_S` / `TURN_SETTLE_MAX_S` restored to **0.8 / 3.0** | the verified 0.429 values; the top-10 delta analysis measured 1.2 s as a lost grid point per turn |
+| 1 | `TURN_REPLAY_MAX = 6` beside the verified `TURN_SETTLE_S` 0.8 / `TURN_SETTLE_MAX_S` 3.0 | keeps the verified settle windows pinned and gives the replay cap its constant |
 | 2 | **V34 instant-replay cap** (`TURN_REPLAY_MAX = 6`, none while the screen moves on its own) | the turns-mode replay re-sent the coach's click at every observation and hijacked live openings (flexonafft/dosjannazirbayev notes) |
 | 3 | **Stuck ladder** (guard cell): after 14 unchanged replies play a scripted probe that is not a known no-op on that screen, bounded at 14 per game | a dead screen (game over, unclicked dialog, unfocused canvas) otherwise burns the rest of the game on identical inputs |
 
@@ -67,9 +65,9 @@ kozykappa, lightningv08, huikang, dfranzen, evgendvorkin.
 # (name, find, replace, expect) - exact-match, count-asserted.
 PATCHES: list[tuple[str, str, str, int]] = [
     (
-        "settle_verified_plus_v34_const",
-        "TURN_SETTLE_S = 1.2       # turns mode: after the coach's move has played, wait this long, then for a still (v5: #2/#5)\n"
-        "TURN_SETTLE_MAX_S = 4.0   # screen (3 grid points) or this much longer, before asking the coach again (v5: #2/#5)",
+        "v34_replay_const",
+        "TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still (v5: #2/#5)\n"
+        "TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again (v5: #2/#5)",
         "TURN_REPLAY_MAX = 6       # ARENA V6/V34: at most this many instant ACT replays per turns session\n"
         "TURN_SETTLE_S = 0.8       # turns mode: after the coach's move has played, wait this long, then for a still (verified 0.429)\n"
         "TURN_SETTLE_MAX_S = 3.0   # screen (3 grid points) or this much longer, before asking the coach again (verified 0.429)",
