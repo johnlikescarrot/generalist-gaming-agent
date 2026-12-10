@@ -339,7 +339,10 @@ def build(out: Path, name: str) -> Path:
     bm = json.loads((TOP / BASE_DIR / "kernel-metadata.json").read_text())
     meta = {
         "id": f"sonnguyen10/{slug}",
-        "title": f"GGA {name.replace('-', ' ')}",
+        # Kaggle rejects a push with 409 unless the title slugifies back to the
+        # kernel id (SaveKernel aligns them): id "sonnguyen10/<slug>" needs title
+        # "<slug with spaces>", so exactly name.replace("-", " ").
+        "title": name.replace("-", " "),
         "code_file": nb_file.name,
         "language": "python",
         "kernel_type": "notebook",
