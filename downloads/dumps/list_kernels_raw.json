@@ -10,13 +10,13 @@
   <meta name="description" content="Discover what actually works in AI. Join millions of builders, researchers, and labs evaluating agents, models, and frontier technology through crowdsourced benchmarks, competitions, and hackathons." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
   <meta name="theme-color" content="#008ABC" />
-  <script nonce="nu3tyxfH2f151jqOgIX5vA==" type="text/javascript">
-    window["pageRequestStartTime"] = 1796747700620;
-    window["pageRequestEndTime"] = 1796747700623;
+  <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==" type="text/javascript">
+    window["pageRequestStartTime"] = 1796910759861;
+    window["pageRequestEndTime"] = 1796910759864;
     window["initialPageLoadStartTime"] = new Date().getTime();
   </script>
-  <script nonce="nu3tyxfH2f151jqOgIX5vA==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-  <script nonce="nu3tyxfH2f151jqOgIX5vA==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-01dc42ee72b215f4.html";</script>
+  <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==" id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
+  <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==">window.KAGGLE_JUPYTERLAB_PATH = "/static/assets/jupyterlab-v4/jupyterlab-index-3ed298e32ed38249.html";</script>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin="anonymous" /><link rel="preconnect" href="https://stats.g.doubleclick.net" /><link rel="preconnect" href="https://storage.googleapis.com" /><link rel="preconnect" href="https://apis.google.com" />
   <link href="/static/images/favicon-new.ico" rel="shortcut icon" type="image/x-icon" id="dynamic-favicon" />
   <link href="/static/images/kaggle-k-gradient-192.png" rel="apple-touch-icon" sizes="192x192" />
@@ -33,7 +33,7 @@
     rel="stylesheet" media="print" id="async-google-font-1" />
   <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:FILL,wght@0..1,200..700&display=block"
     rel="stylesheet" media="print" id="async-google-font-2" />
-  <script nonce="nu3tyxfH2f151jqOgIX5vA==" type="text/javascript">
+  <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==" type="text/javascript">
     const styleSheetIds = ["async-google-font-1", "async-google-font-2"];
     styleSheetIds.forEach(function (id) {
       document.getElementById(id).addEventListener("load", function() {
@@ -42,7 +42,7 @@
     });
   </script>
 
-    <script nonce="nu3tyxfH2f151jqOgIX5vA==" id="site-wide-recaptcha"
+    <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==" id="site-wide-recaptcha"
       src="https://www.google.com/recaptcha/enterprise.js?render=6LcVUOAUAAAAAP8nMSGuW46uJC5Zf6-PCYKN5xxv" async defer></script>
     <style>.grecaptcha-badge { visibility: hidden; }</style>
 
@@ -51,7 +51,7 @@
   
     
  
-      <script nonce="nu3tyxfH2f151jqOgIX5vA==">
+      <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==">
         try{(function(a,s,y,n,c,h,i,d,e){d=s.createElement("style");
         d.appendChild(s.createTextNode(""));s.head.appendChild(d);d=d.sheet;
         y=y.map(x => d.insertRule(x + "{ opacity: 0 !important }"));
@@ -59,7 +59,7 @@
         (a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
         })(window,document,['.site-header-react__nav'],'dataLayer',2000,{'GTM-52LNT9S':true});}catch(ex){}
     </script>
-    <script nonce="nu3tyxfH2f151jqOgIX5vA==">
+    <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==">
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
@@ -73,7 +73,7 @@
             }
         });
     </script>
-    <script nonce="nu3tyxfH2f151jqOgIX5vA==" async src="https://www.googletagmanager.com/gtag/js?id=G-T7QHS60L4Q"></script>
+    <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==" async src="https://www.googletagmanager.com/gtag/js?id=G-T7QHS60L4Q"></script>
 
 
   
@@ -95,13 +95,13 @@
 
 
 
-    <script nonce="nu3tyxfH2f151jqOgIX5vA==">window['useKaggleAnalytics'] = true;</script>
+    <script nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==">window['useKaggleAnalytics'] = true;</script>
 
-  <script id="gapi-target" nonce="nu3tyxfH2f151jqOgIX5vA==" src="https://apis.google.com/js/api.js" defer
+  <script id="gapi-target" nonce="Dq/jPiyA&#x2B;pA/mP2BOLNKJg==" src="https://apis.google.com/js/api.js" defer
     async></script>
-  <script nonce="nu3tyxfH2f151jqOgIX5vA==" src="/static/assets/runtime.js?v=8f24c63a1fb3a83e"></script>
-  <script nonce="nu3tyxfH2f151jqOgIX5vA==" src="/static/assets/vendor.js?v=1e3b17bd6c26816a"></script>
-  <script nonce="nu3tyxfH2f151jqOgIX5vA==" src="/static/assets/app.js?v=655f17a0cfb059f7"></script>
+  <script nonce="Dq/jPiyA+pA/mP2BOLNKJg==" src="/static/assets/runtime.js?v=356d0a92a2423103"></script>
+  <script nonce="Dq/jPiyA+pA/mP2BOLNKJg==" src="/static/assets/vendor.js?v=5fed7124ce0e62ca"></script>
+  <script nonce="Dq/jPiyA+pA/mP2BOLNKJg==" src="/static/assets/app.js?v=41d612e9e4dcf6e0"></script>
 </head>
 <body>
   <div id="root">
