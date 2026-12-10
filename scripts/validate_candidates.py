@@ -57,19 +57,33 @@ def compile_notebook(path: Path) -> dict[str, Any]:
     }
 
 
+def candidate_notebook(candidate: dict[str, Any], directory: Path) -> Path:
+    """Resolve one notebook, allowing an explicit filename in multi-notebook dirs."""
+    metadata: dict[str, Any] = {}
+    try:
+        metadata = json.loads((directory / "kernel-metadata.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        pass
+    selected = candidate.get("notebook_file") or candidate.get("notebook") or metadata.get("code_file")
+    if selected:
+        relative = Path(str(selected))
+        notebook = (directory / relative).resolve()
+        if relative.is_absolute() or not notebook.is_relative_to(directory):
+            raise ValueError(f"candidate notebook escapes its directory: {selected}")
+        if notebook.suffix.lower() != ".ipynb" or not notebook.is_file():
+            raise ValueError(f"candidate notebook is missing or not an .ipynb file: {selected}")
+        return notebook
+    notebooks = sorted(directory.glob("*.ipynb"))
+    if len(notebooks) != 1:
+        raise ValueError(f"expected one notebook or an explicit code_file in {directory}, found {len(notebooks)}")
+    return notebooks[0]
+
+
 def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"candidate directory escapes repository: {candidate['dir']}")
-    if candidate.get("notebook"):
-        notebook = (directory / candidate["notebook"]).resolve()
-        if not notebook.is_relative_to(directory) or notebook.suffix != ".ipynb" or not notebook.is_file():
-            raise ValueError(f"invalid notebook path for candidate: {candidate['notebook']}")
-    else:
-        notebooks = sorted(directory.glob("*.ipynb"))
-        if len(notebooks) != 1:
-            raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
-        notebook = notebooks[0]
+    notebook = candidate_notebook(candidate, directory)
     metadata_path = directory / "kernel-metadata.json"
     if not metadata_path.exists():
         raise ValueError(f"missing {metadata_path}")

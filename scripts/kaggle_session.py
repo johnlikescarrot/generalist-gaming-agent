@@ -8,8 +8,10 @@ credential is printed or written to disk.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -57,6 +59,52 @@ def probe_username(token: str | None = None, session: requests.Session | None = 
             session.close()
 
 
+def _username_from_repo_files() -> str:
+    """Read the known account name from committed, credential-free state files."""
+    for candidate in (".gga/username.txt", "research/account.txt", "intel/me.json"):
+        path = Path(candidate)
+        if not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if path.suffix == ".json":
+            try:
+                value = json.loads(text).get("username") or ""
+            except Exception:
+                value = ""
+        else:
+            match = re.search(r"(?:username|user)\s*[:=]\s*([A-Za-z0-9_.-]+)", text)
+            value = match.group(1) if match else text.strip().splitlines()[0].strip() if text.strip() else ""
+        value = (value or "").strip()
+        if re.fullmatch(r"[A-Za-z0-9_.-]+", value or ""):
+            return value
+    return ""
+
+
+def resolve_username(token: str, *, discover: bool = True) -> str:
+    """Resolve the Kaggle account name without ever printing the credential.
+
+    Order: ``KAGGLE_USERNAME`` env -> API probe -> committed state files.  A
+    kernel push needs ``owner/slug``; an empty owner produces an opaque
+    "Kernel must be specified in the form ..." error, so fail loudly instead.
+    """
+    username = os.environ.get("KAGGLE_USERNAME", "").strip()
+    if username:
+        return username
+    if discover:
+        try:
+            username = probe_username(token)
+        except Exception as exc:
+            print(f"Username probe skipped: {sanitize_error(exc, token)}", flush=True)
+    if not username:
+        username = _username_from_repo_files()
+        if username:
+            print(f"Username resolved from committed state: {username}", flush=True)
+    return (username or "").strip()
+
+
 def manual_api(username: str | None = None, token: str | None = None, *, discover_username: bool = True):
     """Return an authenticated official SDK client without calling authenticate().
 
@@ -64,13 +112,12 @@ def manual_api(username: str | None = None, token: str | None = None, *, discove
     the token, so a rate-limited public profile probe must not block them.
     """
     token = token or require_token()
-    username = username or os.environ.get("KAGGLE_USERNAME", "").strip()
-    if not username and discover_username:
-        try:
-            username = probe_username(token)
-        except Exception as exc:
-            print(f"Username probe skipped: {sanitize_error(exc, token)}", flush=True)
-            username = ""
+    username = (username or "").strip() or resolve_username(token, discover=discover_username)
+    if not username:
+        raise KaggleAuthError(
+            "Could not resolve the Kaggle username (needed for owner/slug kernel refs). "
+            "Set the KAGGLE_USERNAME repository secret or commit .gga/username.txt."
+        )
     from kaggle.api.kaggle_api_extended import KaggleApi
 
     api = KaggleApi()

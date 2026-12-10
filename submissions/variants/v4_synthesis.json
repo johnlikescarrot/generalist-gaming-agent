@@ -1,0 +1,13 @@
+{
+  "name": "v4-synthesis",
+  "slug": "gga-agent-v4-synthesis",
+  "title": "GGA Agent v4 Synthesis",
+  "base_ref": "ozertuu/gga-agent-0-429",
+  "base_dir": "research/top10/01_ozertuu__gga-agent-0-429",
+  "username": "sonnguyen10",
+  "hypothesis": "Universal levers on the 28 unseen games: (a) throttle dead-screen work to free the shared model server, (b) force a strategy change when the score stops rising for 45s, (c) in the last 60s switch from survival to peak-raising because raw_best is the max reading. All hunks additive and guarded.",
+  "expected": ">0.429, targeting >0.588",
+  "notes": "Built by v4 builder script (baseline + v3-unstick + V34 score-stagnation/endgame/drag/fast-start/cycle). See submissions/v4-synthesis/CHANGES.md. Credits all top-10 authors.",
+  "patches": [],
+  "inject": []
+}

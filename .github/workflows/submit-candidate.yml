@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       candidate:
-        description: Candidate name from research/candidates.json
+        description: Candidate name from research/candidates.json (empty = next unsubmitted)
         required: false
-        default: "v4_turn_live_bailout"
+        default: ""
       mode:
         description: submit, poll scores, or read-only doctor
         required: true
@@ -75,10 +75,11 @@ jobs:
       - name: Push, submit, or poll
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || 'sonnguyen10' }}
         run: |
           mkdir -p artifacts
           args=(--mode "${{ inputs.mode || 'submit' }}" --wait-min "${{ inputs.wait_min || '110' }}")
-          args+=(--candidate "${{ inputs.candidate || 'v4_turn_live_bailout' }}")
+          if [ -n "${{ inputs.candidate }}" ]; then args+=(--candidate "${{ inputs.candidate }}"); fi
           if [ "${{ inputs.force }}" = "true" ]; then args+=(--force); fi
           if [ "${{ inputs.no_submit }}" = "true" ]; then args+=(--no-submit); fi
           set -o pipefail
