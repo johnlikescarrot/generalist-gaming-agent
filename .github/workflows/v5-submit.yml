@@ -36,7 +36,9 @@ permissions:
   actions: read
 
 concurrency:
-  group: kaggle-api-global
+  # the long push/wait/submit job must never be cancelled by a status probe, and two
+  # writers must never race on the Kaggle quota: status runs get their own group.
+  group: kaggle-v5-${{ inputs.mode }}
   cancel-in-progress: false
 
 jobs:
