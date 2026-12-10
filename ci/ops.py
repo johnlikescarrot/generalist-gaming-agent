@@ -483,6 +483,64 @@ def task_ship_many(args: dict) -> int:
     return 0 if ok else 7
 
 
+def task_ledger(args: dict) -> int:
+    """Poll submissions, record every score, and regenerate the ledger + registry tables."""
+    st, j = rest(f"https://www.kaggle.com/api/v1/competitions/submissions/list/{COMP}")
+    if not isinstance(j, list):
+        log(f"submissions -> {st} {j}")
+        return 3
+    save("submissions.json", j)
+    rows = []
+    for s in j:
+        rows.append({"ref": s.get("ref"), "utc": s.get("date"), "status": s.get("status"),
+                     "public": s.get("publicScore") or "", "private": s.get("privateScore") or "",
+                     "description": s.get("description") or "", "url": s.get("url") or ""})
+    known = {}
+    ledger = ROOT / "scores/ledger.csv"
+    if ledger.exists():
+        import csv
+        with ledger.open() as f:
+            for r in csv.DictReader(f):
+                known[str(r["ref"])] = r
+    new_scores = []
+    for r in rows:
+        prev = known.get(str(r["ref"]))
+        if r["public"] and (prev is None or prev.get("public") != r["public"]):
+            new_scores.append(r)
+        known[str(r["ref"])] = r
+    ledger.parent.mkdir(exist_ok=True)
+    order = sorted(known.values(), key=lambda r: float(r["public"] or 0), reverse=True)
+    with ledger.open("w") as f:
+        f.write("ref,public,private,status,utc,description,kernel\n")
+        for r in order:
+            kernel = (r.get("url") or "").split("/code/")[-1].split("?")[0]
+            f.write(f'{r["ref"]},{r.get("public", "")},{r.get("private", "")},{r.get("status", "")},'
+                    f'{r.get("utc", "")},"{(r.get("description") or "").replace(chr(34), "")}",{kernel}\n')
+    log(f"ledger: {len(order)} submissions, {len(new_scores)} new score(s)")
+    for r in order[:10]:
+        log(f"  {r['public'] or 'pending':>8}  {r['ref']}  {r.get('description', '')[:70]}")
+    # registry table (PRs are organized by the score of the notebook they delivered)
+    reg = ROOT / "registry.md"
+    lines = ["# Notebook submission registry", "",
+             "PRs are organized by the public score of the notebook they delivered.",
+             "Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).", "",
+             "| public score | submission ref | kernel | submitted (UTC) | status | message |",
+             "|---|---|---|---|---|---|"]
+    for r in order:
+        kernel = (r.get("url") or "").split("/code/")[-1].split("?")[0] or "-"
+        lines.append(f'| {r["public"] or "pending"} | {r["ref"]} | `{kernel}` | {r.get("utc", "")} '
+                     f'| {r.get("status", "")} | {(r.get("description") or "")[:80]} |')
+    lines += ["", f"_last run: {now()} — `ci/ops.py ledger`_", ""]
+    reg.write_text("\n".join(lines))
+    best = order[0]["public"] if order and order[0]["public"] else "pending"
+    if new_scores:
+        title = f"scores: {best} best public ({order[0]['ref']}) - {now()}"
+        (ROOT / "scores/PR_TITLE.txt").write_text(title + "\n")
+        log("new scores -> " + title)
+    save("scores_state.json", {"utc": now(), "best": best, "new_scores": new_scores})
+    return 0
+
+
 def task_py(args: dict) -> int:
     src = args.get("src") or ""
     if not src:
@@ -497,7 +555,7 @@ def task_py(args: dict) -> int:
 
 TASKS = {"status": task_status, "collect": task_collect, "push": task_push,
          "wait": task_wait, "submit": task_submit, "poll": task_poll, "ship": task_ship,
-         "ship_many": task_ship_many, "py": task_py}
+         "ship_many": task_ship_many, "ledger": task_ledger, "py": task_py}
 
 
 def main() -> int:
