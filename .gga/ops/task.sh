@@ -1,34 +1,40 @@
 #!/usr/bin/env bash
-# Task: full state probe — who am I, quota, submissions+scores, kernels, leaderboard.
+# Ops dispatcher: reads .gga/ops/job.json and runs the named operation on this
+# GitHub runner (the only place with kaggle.com access + KAGGLE_API_TOKEN).
+#
+#   op = probe        full Kaggle state (submissions, scores, kernels)
+#   op = push_submit  verify -> kernels push -> wait for the run -> submit
+#   op = shell        run .gga/ops/cmd.sh verbatim
 set -uo pipefail
 C=generalist-gaming-agent
 mkdir -p .gga/ops/out
 echo "run=$GITHUB_RUN_ID sha=$(git rev-parse --short HEAD) at=$(date -u +%FT%TZ)"
+python3 -c "import json;d=json.load(open('.gga/ops/job.json'));print('job:',json.dumps(d))"
 
-echo "=== 0. token present ==="
-python3 -c "import os;print('KAGGLE_API_TOKEN len:',len(os.environ.get('KAGGLE_API_TOKEN') or ''))"
+DIR=$(python3 -c "import json;print(json.load(open('.gga/ops/job.json')).get('dir',''))")
+SUBMIT=$(python3 -c "import json;print('--submit' if json.load(open('.gga/ops/job.json')).get('submit') else '')")
+WAIT=$(python3 -c "import json;print(json.load(open('.gga/ops/job.json')).get('wait_min',300))")
+MSG=$(python3 -c "import json;print(json.load(open('.gga/ops/job.json')).get('message','gga synth candidate'))")
+OP=$(python3 -c "import json;print(json.load(open('.gga/ops/job.json')).get('op','probe'))")
 
-echo "=== 1. whoami ==="
-kaggle competitions list --csv 2>&1 | head -3
-
-echo "=== 2. submissions ==="
-for i in 1 2 3; do
-  out=$(kaggle competitions submissions -c "$C" --csv 2>&1)
-  if echo "$out" | grep -qi "fileName"; then echo "$out" > .gga/ops/out/submissions.csv; break; fi
-  echo "attempt $i: $(echo "$out" | head -2)"; sleep 8
-done
-cat .gga/ops/out/submissions.csv 2>/dev/null | head -20
-
-echo "=== 3. leaderboard ==="
-kaggle competitions leaderboard -c "$C" --csv --show 2>&1 | head -30
-
-echo "=== 4. my kernels ==="
-kaggle kernels list --mine --page-size 100 --csv 2>&1 | head -40
-
-echo "=== 5. top code entries (score desc) ==="
-kaggle kernels list -c "$C" -s scoreDescending --page-size 30 --csv 2>&1 | head -40
-
-echo "=== 6. competition files ==="
-kaggle competitions files -c "$C" --csv 2>&1 | head -20
-
+case "$OP" in
+  probe)
+    echo "=== submissions ==="
+    kaggle competitions submissions -c "$C" --csv 2>&1 | tee .gga/ops/out/submissions.csv
+    echo "=== kernels (mine) ==="
+    kaggle kernels list --mine --page-size 100 --csv 2>&1 | tee .gga/ops/out/kernels_mine.csv
+    ;;
+  push_submit)
+    echo "=== verify + push + wait + submit: $DIR ==="
+    python3 scripts/push_candidate.py --dir "$DIR" --wait-min "$WAIT" --message "$MSG" $SUBMIT 2>&1
+    echo "PUSH_SUBMIT_EXIT=$?"
+    echo "=== submissions after ==="
+    kaggle competitions submissions -c "$C" --csv 2>&1 | tee .gga/ops/out/submissions.csv
+    ;;
+  shell)
+    bash .gga/ops/cmd.sh 2>&1
+    ;;
+  *)
+    echo "unknown op: $OP"; exit 1 ;;
+esac
 echo "=== done ==="
