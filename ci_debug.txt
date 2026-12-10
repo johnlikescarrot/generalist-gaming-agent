@@ -1,13 +1,9 @@
 ===== debug =====
-Thu Dec 10 15:30:19 UTC 2026
+Thu Dec 10 16:14:36 UTC 2026
 /home/runner/work/generalist-gaming-agent/generalist-gaming-agent
-1353800 ops(read): ledger refresh
+653dc55 ops(read): poll after v5 submit_only step
 arena/5d2b8ad1-generalist-gaming-agent
 --- changed:
  M ci_debug.txt
+ M ci_logs/ops_poll.txt
  M ci_state/task_history.jsonl
- M registry.md
-?? ci_logs/ops_ledger.txt
-?? ci_state/scores_state.json
-?? scores/PR_TITLE.txt
-?? scores/ledger.csv
