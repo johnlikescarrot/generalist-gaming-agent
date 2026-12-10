@@ -1,0 +1,19 @@
+{
+  "base": "submissions/v5-synthesis/gga-agent-v5-synthesis.ipynb",
+  "base_lineage": [
+    "ozertuu/gga-agent-0-429 (public 0.429)",
+    "v3-unstick throttle (this repo)",
+    "v4 synthesis: score-stagnation + endgame + cycle warning (this repo)",
+    "v5 synthesis: reflection/stall-guards/ctl-resume/turn-handoff (this repo)"
+  ],
+  "builder": "scripts/build_v6.py",
+  "hunks": [
+    "V5_DRAG_FIX native drag contract + commit window + scaled segments",
+    "V5_TAP_GAP anim-safe tap spacing in turns",
+    "V5_LIVE_BAIL turn live bailout",
+    "V5_ADAPTIVE_THINK / COACH_THINK_FAST routine-turn think budget",
+    "V5_DEATH_LEARNED game-over lesson prompt"
+  ],
+  "evidence": "docs/top10-analysis-v6.md (entries 04/05/06 delta analysis; V34 flags)",
+  "competition": "generalist-gaming-agent"
+}
