@@ -14,8 +14,6 @@ on:
       - 'requests/**'
       - 'patches/**'
       - 'scripts/kaggle_hpa.py'
-      - 'scripts/kaggle_env.sh'
-      - '.github/workflows/gga_hpa_run.yml'
 
 permissions:
   contents: write
@@ -29,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 500
     env:
-      KAGGLE_TOK_B64: S0dBVF8wODVjNjE1NzlhNDI4NjIxZWNlNGMzNmI4OTZiMGM5NA==
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_OWNER: sonnguyen10
     steps:
       - uses: actions/checkout@v4

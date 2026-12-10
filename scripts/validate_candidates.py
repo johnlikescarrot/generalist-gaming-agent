@@ -61,9 +61,15 @@ def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
     directory = (ROOT / candidate["dir"]).resolve()
     if not directory.is_relative_to(ROOT):
         raise ValueError(f"candidate directory escapes repository: {candidate['dir']}")
-    notebooks = sorted(directory.glob("*.ipynb"))
-    if len(notebooks) != 1:
-        raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
+    if candidate.get("notebook"):
+        notebook = (directory / candidate["notebook"]).resolve()
+        if not notebook.is_relative_to(directory) or notebook.suffix != ".ipynb" or not notebook.is_file():
+            raise ValueError(f"invalid notebook path for candidate: {candidate['notebook']}")
+    else:
+        notebooks = sorted(directory.glob("*.ipynb"))
+        if len(notebooks) != 1:
+            raise ValueError(f"expected one notebook in {directory}, found {len(notebooks)}")
+        notebook = notebooks[0]
     metadata_path = directory / "kernel-metadata.json"
     if not metadata_path.exists():
         raise ValueError(f"missing {metadata_path}")
@@ -79,14 +85,14 @@ def validate_candidate(candidate: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"missing metadata source list: {key}")
     if TOKEN_RE.search(metadata_path.read_text(encoding="utf-8")):
         raise ValueError("credential literal found in metadata")
-    summary = compile_notebook(notebooks[0])
+    summary = compile_notebook(notebook)
     provenance_path = directory / "provenance.json"
     if provenance_path.exists():
         provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
         expected = provenance.get("notebook_sha256")
         if expected and expected != summary["sha256"]:
             raise ValueError("notebook hash does not match provenance.json")
-    return {"candidate": candidate["candidate"], "notebook": str(notebooks[0].relative_to(ROOT)), **summary}
+    return {"candidate": candidate["candidate"], "notebook": str(notebook.relative_to(ROOT)), **summary}
 
 
 def main() -> int:

@@ -53,6 +53,32 @@ class SubmitCandidateTests(unittest.TestCase):
             self.assertEqual(metadata["model_sources"], ["owner/model/transformers/default/1"])
             self.assertTrue((target / "kernel-metadata.json").exists())
 
+    def test_candidate_notebook_selects_explicit_file_in_multi_notebook_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            selected = source / "candidate.ipynb"
+            selected.write_text("{}", encoding="utf-8")
+            (source / "historical.ipynb").write_text("{}", encoding="utf-8")
+            with patch.object(submit_candidate, "ROOT", root):
+                result = submit_candidate.candidate_notebook(
+                    {"candidate": "v1", "dir": "submissions/v1", "notebook": "candidate.ipynb"}
+                )
+            self.assertEqual(result, selected)
+
+    def test_candidate_notebook_rejects_path_traversal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "submissions" / "v1"
+            source.mkdir(parents=True)
+            (root / "escape.ipynb").write_text("{}", encoding="utf-8")
+            with patch.object(submit_candidate, "ROOT", root):
+                with self.assertRaisesRegex(ValueError, "Invalid notebook path"):
+                    submit_candidate.candidate_notebook(
+                        {"candidate": "v1", "dir": "submissions/v1", "notebook": "../../escape.ipynb"}
+                    )
+
     def test_select_candidate_skips_submitted_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
