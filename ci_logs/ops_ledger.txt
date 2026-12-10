@@ -1,0 +1,13 @@
+utc=2026-12-10T15:30:19Z rc=0 task=ledger sha=1353800
+
+== ops task: ledger {} (token len=37) utc=2026-12-10T15:30:19Z
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (5837 bytes)
+ledger: 5 submissions, 3 new score(s)
+     0.403  59568506  GGA variant
+     0.369  59555397  probe: can we submit a public kernel
+     0.321  59556479  s10 v2: opener/restart guard + proven 0.429 stack
+   pending  59657905  c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu g
+   pending  59656882  GGA v6: v5 stack + coach every 10s and 1400 coach tokens
+new scores -> scores: 0.403 best public (59568506) - 2026-12-10T15:30:19Z
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/scores_state.json (943 bytes)
+== ops task ledger rc=0
