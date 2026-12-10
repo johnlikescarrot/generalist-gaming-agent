@@ -411,6 +411,101 @@ def task_ship(notebook: str, slug: str, message: str) -> int:
     return task_submit(slug, version, message, force=True)
 
 
+CANDIDATES = OPS / "candidates.json"
+PENDING_MAX = int(os.environ.get("PENDING_MAX", "2"))
+DAILY_MAX = int(os.environ.get("SUBMISSIONS_PER_DAY", "5"))
+
+
+def quota() -> tuple[int, int]:
+    """(pending, used today). Kaggle refuses a third pending submission."""
+    code, out = run(["kaggle", "competitions", "submissions", "-c", COMP, "--csv"], timeout=300)
+    if code != 0:
+        return -1, -1
+    lines = [l for l in out.splitlines() if l.strip() and not l.lower().startswith("ref")]
+    pending = sum(1 for l in lines if re.search(r"PENDING|QUEUED|RUNNING", l, re.I))
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    return pending, sum(1 for l in lines if today in l)
+
+
+def load_queue() -> dict:
+    if CANDIDATES.exists():
+        return json.loads(CANDIDATES.read_text())
+    return {"items": []}
+
+
+def task_pipeline(max_minutes: int) -> int:
+    """Drive the queued candidates as far as the account's limits allow.
+
+    One cycle: skip while two submissions are already pending (Kaggle's own cap)
+    or five are used today; otherwise push the next candidate (waiting for a
+    batch GPU session), wait for its run, and submit that exact version. Every
+    step is persisted, so the next scheduled cycle resumes where this one
+    stopped -- the branch keeps making progress after the driving session ends.
+    """
+    deadline = time.time() + max_minutes * 60
+    data = load_queue()
+    items = data.get("items") or []
+    if not items:
+        log("queue is empty")
+        return 0
+    for item in items:
+        if item.get("submitted"):
+            continue
+        if time.time() > deadline:
+            log("cycle budget spent; the next cycle continues")
+            return 0
+        pending, used = quota()
+        log(f"quota: pending={pending} used_today={used}")
+        if pending < 0:
+            log("could not read the submission list; not burning a slot blindly")
+            return 0
+        if pending >= PENDING_MAX:
+            log(f"{pending} submissions already pending (cap {PENDING_MAX}); waiting for a score")
+            return 0
+        if used >= DAILY_MAX:
+            log(f"{used}/{DAILY_MAX} submissions used today; waiting for the quota to reset")
+            return 0
+        ref, slug = item["kernel"], item["kernel"].split("/", 1)[1]
+        version = item.get("version")
+        if not version:
+            code = task_push(item["notebook"], slug, wait=False, timeout_min=60, execute=True)
+            if code != 0:
+                log("push did not produce a version; the next cycle retries")
+                return 0
+            version = int(json.loads((OPS / "last_push.json").read_text())["version"])
+            item["version"], item["pushed_at"] = version, now()
+            save("candidates.json", data)
+        state = version_state(ref, version)
+        log(f"{ref}/{version} -> {state}")
+        item["state"] = state
+        save("candidates.json", data)
+        if state in ("queued", "running", "unknown"):
+            budget = max(5, int((deadline - time.time()) / 60))
+            if wait_version(ref, version, budget) != 0:
+                log("run not finished in this cycle; the next one continues")
+                return 0
+            item["state"] = "complete"
+            save("candidates.json", data)
+        if item["state"] != "complete":
+            log(f"{ref}/{version} is {item['state']}; skipping it")
+            continue
+        rc = task_submit(ref, version, item.get("message", "gga candidate"), force=True)
+        if rc == 0:
+            item["submitted"] = True
+            item["submitted_at"] = now()
+            save("candidates.json", data)
+            log(f"submitted {ref}/{version}")
+            return 0
+        tail = json.loads((OPS / "last_submit.json").read_text()).get("tail", "")
+        if "pending submissions" in tail:
+            log("Kaggle is holding two pending submissions; the next cycle retries")
+            return 0
+        log("submission refused for another reason; leaving the entry for the next cycle")
+        return 0
+    log("every queued candidate is submitted")
+    return 0
+
+
 def task_score(limit_min: int) -> int:
     deadline = time.time() + limit_min * 60
     while True:
@@ -439,7 +534,7 @@ def task_probe() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("task", choices=["state", "push", "submit", "status", "versions", "output",
-                                     "full", "ship", "score", "probe"])
+                                     "full", "ship", "pipeline", "score", "probe"])
     ap.add_argument("--notebook", default="")
     ap.add_argument("--slug", default="")
     ap.add_argument("--version", default="")
@@ -472,6 +567,8 @@ def main() -> int:
     if a.task == "full":
         return task_full(a.notebook, a.slug or "gga-agent", a.message, a.wait_min,
                          a.timeout_min, execute=True)
+    if a.task == "pipeline":
+        return task_pipeline(a.wait_min)
     if a.task == "score":
         return task_score(a.wait_min)
     raise SystemExit("unreachable")
