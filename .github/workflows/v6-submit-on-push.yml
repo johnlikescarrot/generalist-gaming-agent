@@ -25,14 +25,14 @@ jobs:
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       KAGGLE_PACE_SECONDS: "5"
-      GPU_SLOT_WAITS: "300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300"
+      GPU_SLOT_WAITS: "90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90"
       PYTHONUNBUFFERED: "1"
       GGA_BRANCH: ${{ github.ref_name }}
       NOTEBOOK: submissions/v6-complete/gga-agent-v6-complete.ipynb
       SLUG: gga-agent-v6-complete
       MESSAGE: "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)"
       MODE: full
-      WAIT_MIN: "120"
+      WAIT_MIN: "60"
     steps:
       - uses: actions/checkout@v4
         with:
