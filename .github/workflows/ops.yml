@@ -115,18 +115,22 @@ jobs:
       - name: Commit results back to the branch
         if: always()
         run: |
-          set +e
+          set -uo pipefail
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          git add -A ci_state ci_logs ci_debug.txt 2>/dev/null
-          # keep only small text-ish files from collected bundles out of git bloat
-          find . -maxdepth 4 -path ./.git -prune -o -type f -size -2M \
-               \( -name '*.ipynb' -o -name '*.json' -o -name '*.md' -o -name '*.txt' \
-                  -o -name '*.log' -o -name '*.py' -o -name '*.csv' -o -name '*.yaml' \) -print0 2>/dev/null \
-            | xargs -0 -r git add -f 2>/dev/null
-          git status --porcelain | head -40
-          git commit -m "ops: ${TASK:-task} results [skip ci]" || echo "nothing to commit"
-          git push origin HEAD:arena/5d2b8ad1-generalist-gaming-agent 2>&1 | tail -5
+          printf '{"run":"%s","utc":"%s"}\n' "${{ github.run_id }}" "$(date -u +%FT%TZ)" > ci_state/heartbeat.json
+          git add -A ci_state ci_logs ci_debug.txt 2>/dev/null || true
+          find . -path ./.git -prune -o -type f -size -2M -print0 2>/dev/null \
+            | xargs -0 -r git add -f 2>/dev/null || true
+          echo "--- staged:"; git diff --cached --name-only | head -60
+          git commit -m "ops: results run=${{ github.run_id }} [skip ci]" || echo "nothing to commit"
+          for i in 1 2 3; do
+            if git push origin HEAD:arena/5d2b8ad1-generalist-gaming-agent; then echo "push ok"; exit 0; fi
+            git pull --rebase --autostash origin arena/5d2b8ad1-generalist-gaming-agent || true
+            sleep 5
+          done
+          echo "::error::push of results failed"
+          exit 1
 
       - uses: actions/upload-artifact@v4
         if: always()

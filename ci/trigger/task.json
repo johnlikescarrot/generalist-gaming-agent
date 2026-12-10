@@ -1,6 +1,6 @@
 {
-  "task": "collect",
-  "args": {"n": 10, "dest": "top_20261210"},
-  "utc": "2026-12-10T00:20:00Z",
-  "note": "refresh all 10 score-descending code entries: notebook + metadata + run log + outputs; plus leaderboard snapshot"
+  "task": "ship",
+  "args": {"nbdir": "notebook/gga_v5", "slug": "gga-v5-union-fixes", "message": "GGA v5: 0.429 + 6 fixes + V43 live bailout + endgame/stagnation", "timeout_s": 3300, "attempts": 3},
+  "utc": "2026-12-10T00:50:00Z",
+  "note": "push v5, wait for the version, submit it"
 }

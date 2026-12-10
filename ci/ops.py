@@ -352,6 +352,75 @@ def task_poll(_args: dict) -> int:
     return 0
 
 
+def _kernel_status(user: str, slug: str):
+    st, j = rest(f"https://www.kaggle.com/api/v1/kernels/status?userName={user}&kernelSlug={slug}")
+    if isinstance(j, dict):
+        return j.get("status"), j.get("failureMessage")
+    return str(j), str(j)
+
+
+def task_ship(args: dict) -> int:
+    """push -> wait for that version -> submit it. Survives GPU-slot waits and transient CUDA errors."""
+    nbdir = ROOT / args.get("nbdir", "notebook/gga_v5")
+    user = whoami()
+    slug = args.get("slug") or json.loads((nbdir / "kernel-metadata.json").read_text())["id"].split("/")[1]
+    msg = args.get("message") or f"{slug} {now()}"
+    wait_s = int(args.get("timeout_s", 3000))
+    attempts = int(args.get("attempts", 4))
+    version = None
+    for k in range(attempts):
+        log(f"\n=== ship attempt {k + 1}/{attempts}: push {nbdir} -> {user}/{slug}")
+        rc, out = sh(["kaggle", "kernels", "push", "-p", str(nbdir)], timeout=1800)
+        if "Maximum batch GPU session count" in out:
+            log("GPU session limit; waiting 180 s")
+            time.sleep(180)
+            continue
+        m = re.search(r"[Kk]ernel version\s+(\d+)", out)
+        version = int(m.group(1)) if m else version
+        log(f"pushed version={version}")
+        if version is None:
+            time.sleep(60)
+            continue
+        # wait for this version
+        deadline = time.time() + wait_s
+        last = None
+        while time.time() < deadline:
+            s, fail = _kernel_status(user, slug)
+            if s != last:
+                log(f"  [{now()}] status={s} failure={fail!r}")
+                last = s
+            if s and s.lower() not in ("queued", "running", ""):
+                break
+            time.sleep(45)
+        s, fail = _kernel_status(user, slug)
+        if s == "complete":
+            st, b = rest("https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+                         method="POST", data={"fileName": "submission.parquet", "competitionName": COMP,
+                                              "submissionDescription": msg, "kernelOwner": user,
+                                              "kernelSlug": slug, "kernelVersion": version}, timeout=180)
+            log(f"SUBMIT version={version} -> {st} {json.dumps(b)[:600] if not isinstance(b, str) else b[:600]}")
+            save("last_ship.json", {"utc": now(), "user": user, "slug": slug, "version": version,
+                                    "submit_status": st, "message": msg})
+            return 0 if st == 200 else 4
+        log(f"version {version} ended {s} ({fail})")
+        st, outj = rest(f"https://www.kaggle.com/api/v1/kernels/output?userName={user}&kernelSlug={slug}")
+        if isinstance(outj, dict):
+            raw = outj.get("logNullable") or ""
+            if isinstance(raw, str) and raw.startswith("["):
+                try:
+                    raw = "".join(e.get("data", "") for e in json.loads(raw) if isinstance(e, dict))
+                except Exception:  # noqa: BLE001
+                    pass
+            (STATE / "run_log.txt").write_text(raw or "")
+            log("log tail:\n" + "\n".join((raw or "").strip().splitlines()[-25:]))
+        if "CUDA" not in str(fail or "") and "CUDA" not in (raw or "")[:2000]:
+            log("not a transient CUDA failure: stopping")
+            return 5
+        time.sleep(60)
+    log("ship failed after all attempts")
+    return 6
+
+
 def task_py(args: dict) -> int:
     src = args.get("src") or ""
     if not src:
@@ -365,7 +434,8 @@ def task_py(args: dict) -> int:
 
 
 TASKS = {"status": task_status, "collect": task_collect, "push": task_push,
-         "wait": task_wait, "submit": task_submit, "poll": task_poll, "py": task_py}
+         "wait": task_wait, "submit": task_submit, "poll": task_poll, "ship": task_ship,
+         "py": task_py}
 
 
 def main() -> int:
