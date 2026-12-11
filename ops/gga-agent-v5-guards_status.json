@@ -1,34 +1,41 @@
 {
-  "utc_start": "2026-12-10T19:20:49Z",
+  "utc_start": "2026-12-11T09:14:52Z",
   "steps": [
     {
-      "utc": "2026-12-10T19:20:55Z",
+      "utc": "2026-12-11T09:14:58Z",
       "step": "whoami",
       "user": "sonnguyen10",
       "ref": "sonnguyen10/gga-agent-v5-guards"
     },
     {
-      "utc": "2026-12-10T19:21:07Z",
+      "utc": "2026-12-11T09:15:10Z",
       "step": "status",
       "kernel_state": "error",
       "quota": {
-        "today": 2,
-        "pending": 2
+        "today": 0,
+        "pending": 0
       },
       "recent": [
+        {
+          "ref": "59670604",
+          "date": "2026-12-10 20:38:11.173000",
+          "desc": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+          "status": "SubmissionStatus.COMPLETE",
+          "public": "0.387"
+        },
         {
           "ref": "59657905",
           "date": "2026-12-10 14:46:11.463000",
           "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
-          "status": "SubmissionStatus.PENDING",
-          "public": ""
+          "status": "SubmissionStatus.COMPLETE",
+          "public": "0.358"
         },
         {
           "ref": "59656882",
           "date": "2026-12-10 14:16:06.890000",
           "desc": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
-          "status": "SubmissionStatus.PENDING",
-          "public": ""
+          "status": "SubmissionStatus.COMPLETE",
+          "public": "0.362"
         },
         {
           "ref": "59568506",
@@ -43,13 +50,6 @@
           "desc": "s10 v2: opener/restart guard + proven 0.429 stack",
           "status": "SubmissionStatus.COMPLETE",
           "public": "0.321"
-        },
-        {
-          "ref": "59555397",
-          "date": "2026-12-08 16:11:14.737000",
-          "desc": "probe: can we submit a public kernel",
-          "status": "SubmissionStatus.COMPLETE",
-          "public": "0.369"
         }
       ],
       "best": 0.403
