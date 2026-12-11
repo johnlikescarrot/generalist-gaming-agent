@@ -1,11 +1,13 @@
 * candidate: **v9-union**
 * notebook: `submissions/v9-union/gga-agent-v9-union.ipynb`
-* kernel: `sonnguyen10/gga-agent-v9-union` version 1
-* GPU push attempts: 6
-* **not submitted**: None
+* kernel: `sonnguyen10/gga-agent-v9-union` version **2** (ran on the GPU, then submitted)
+* submission exit: `0`
+* GPU push attempts: 1
+* previous best public score: **0.403**, pending before this run: 0
 
 ```
-400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission
+Submission ref: 59692995
+3 submissions remaining today.
 ```
 
-The queue is unchanged; the next scheduled run tries again.
+Merging this PR records the submission. The score arrives within ~6 h.

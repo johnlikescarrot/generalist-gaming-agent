@@ -2,11 +2,11 @@
   "candidate": "v9-union",
   "notebook": "submissions/v9-union/gga-agent-v9-union.ipynb",
   "ref": "sonnguyen10/gga-agent-v9-union",
-  "started_at": "2026-12-10T16:13:36.703953+00:00",
-  "ok": false,
-  "attempts": 6,
-  "version": 1,
-  "exit": 1,
-  "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
-  "finished_at": "2026-12-10T16:49:00.231614+00:00"
+  "started_at": "2026-12-11T07:38:06.706793+00:00",
+  "ok": true,
+  "attempts": 1,
+  "version": 2,
+  "exit": 0,
+  "tail": "Submission ref: 59692995\n3 submissions remaining today.\n",
+  "finished_at": "2026-12-11T08:01:25.240665+00:00"
 }
