@@ -1,24 +1,24 @@
 {
-  "utc": "2026-12-12T01:41:20Z",
+  "utc": "2026-12-12T17:03:08Z",
   "best": "0.403",
   "new_scores": [
     {
-      "ref": 59692995,
-      "utc": "2026-12-11T08:01:23.323Z",
+      "ref": 59727231,
+      "utc": "2026-12-12T01:41:18.243Z",
       "status": "complete",
-      "public": "0.375",
+      "public": "0.356",
       "private": "",
-      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
-      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=381166622"
+      "description": "gga-v9-coach-act-relay 2026-12-12T01:41:17Z",
+      "url": "/code/sonnguyen10/gga-v9-coach-act-relay?scriptVersionId=380900056"
     },
     {
-      "ref": 59692482,
-      "utc": "2026-12-11T07:50:11.047Z",
+      "ref": 59725983,
+      "utc": "2026-12-12T01:07:38.043Z",
       "status": "complete",
-      "public": "0.371",
+      "public": "0.346",
       "private": "",
-      "description": "c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",
-      "url": "/code/sonnguyen10/gga-c1-v34-multigenre?scriptVersionId=380854254"
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=381524009"
     }
   ]
 }
