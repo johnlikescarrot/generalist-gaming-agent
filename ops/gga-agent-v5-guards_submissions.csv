@@ -1,6 +1,8 @@
 ref,fileName,date,description,status,publicScore,privateScore
-59727231,submission.parquet,2026-12-12 01:41:18.243000,gga-v9-coach-act-relay 2026-12-12T01:41:17Z,SubmissionStatus.PENDING,,
-59725983,submission.parquet,2026-12-12 01:07:38.043000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.PENDING,,
+59764972,submission.parquet,2026-12-12 17:03:06.503000,gga-v5-union-fixes 2026-12-12T17:03:06Z,SubmissionStatus.PENDING,,
+59762612,submission.parquet,2026-12-12 16:05:27.770000,"c3: kindasomethin 0.415 turn-mode backbone, verbatim",SubmissionStatus.PENDING,,
+59727231,submission.parquet,2026-12-12 01:41:18.243000,gga-v9-coach-act-relay 2026-12-12T01:41:17Z,SubmissionStatus.COMPLETE,0.356,
+59725983,submission.parquet,2026-12-12 01:07:38.043000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.346,
 59692995,submission.parquet,2026-12-11 08:01:23.323000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.375,
 59692482,submission.parquet,2026-12-11 07:50:11.047000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.371,
 59671020,submission.parquet,2026-12-10 20:54:38.597000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.386,
