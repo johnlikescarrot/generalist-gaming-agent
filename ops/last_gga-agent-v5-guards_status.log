@@ -1,5 +1,12 @@
         },
         {
+          "ref": "59670604",
+          "date": "2026-12-10 20:38:11.173000",
+          "desc": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+          "status": "SubmissionStatus.COMPLETE",
+          "public": "0.387"
+        },
+        {
           "ref": "59657905",
           "date": "2026-12-10 14:46:11.463000",
           "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
@@ -19,13 +26,6 @@
           "desc": "GGA variant",
           "status": "SubmissionStatus.COMPLETE",
           "public": "0.403"
-        },
-        {
-          "ref": "59556479",
-          "date": "2026-12-08 16:35:18.197000",
-          "desc": "s10 v2: opener/restart guard + proven 0.429 stack",
-          "status": "SubmissionStatus.COMPLETE",
-          "public": "0.321"
         }
       ],
       "best": 0.403
