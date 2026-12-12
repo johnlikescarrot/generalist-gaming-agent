@@ -1,7 +1,7 @@
 * candidate: **v9-union**
 * notebook: `submissions/v9-union/gga-agent-v9-union.ipynb`
-* kernel: `sonnguyen10/gga-agent-v9-union` version 1
-* GPU push attempts: 6
+* kernel: `sonnguyen10/gga-agent-v9-union` version 4
+* GPU push attempts: 1
 * **not submitted**: None
 
 ```
