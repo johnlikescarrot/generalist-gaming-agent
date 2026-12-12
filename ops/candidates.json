@@ -15,7 +15,10 @@
       "kernel": "sonnguyen10/gga-c3-turnmode-0415",
       "message": "c3: kindasomethin 0.415 turn-mode backbone, verbatim",
       "notebook": "submissions/c3-turnmode-0415/c3-turnmode-0415.ipynb",
-      "submitted": false
+      "pushed_at": "2026-12-12T01:30:06Z",
+      "state": "complete",
+      "submitted": false,
+      "version": 1
     },
     {
       "candidate": "c4-entry1-control",

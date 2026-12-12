@@ -1,0 +1,169 @@
+::add-mask::<token len 37>
+[01:29:46] credentials written (username=sonnguyen10)
+[01:29:54] $ kaggle competitions submissions -c generalist-gaming-agent --csv
+[01:29:55] ref,fileName,date,description,status,publicScore,privateScore
+59725983,submission.parquet,2026-12-12 01:07:38.043000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.PENDING,,
+59692995,submission.parquet,2026-12-11 08:01:23.323000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.375,
+59692482,submission.parquet,2026-12-11 07:50:11.047000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.371,
+59671020,submission.parquet,2026-12-10 20:54:38.597000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.386,
+59670604,submission.parquet,2026-12-10 20:38:11.173000,v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588),SubmissionStatus.COMPLETE,0.387,
+59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.COMPLETE,0.358,
+59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.COMPLETE,0.362,
+59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+[01:29:55] quota: pending=1 used_today=1
+[01:30:03] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c3_turnmode_0415
+[01:30:06] Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c3-turnmode-0415
+[01:30:14] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:30:14] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:30:14] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:30:22] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:30:23] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:30:23] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:31:16] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:31:16] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:31:16] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:32:09] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:32:10] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:32:10] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:33:03] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:33:03] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:33:03] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:33:56] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:33:57] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:33:57] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:34:50] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:34:51] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:34:51] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:35:44] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:35:44] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:35:44] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:36:37] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:36:38] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:36:38] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:37:31] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:37:31] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:37:31] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:38:24] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:38:25] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:38:25] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:39:18] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:39:19] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:39:19] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:40:12] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:40:12] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:40:12] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:41:05] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:41:06] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:41:06] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:41:59] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:41:59] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:41:59] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:42:52] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:42:53] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:42:53] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:43:46] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:43:46] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:43:46] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:44:39] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:44:40] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:44:40] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:45:33] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:45:33] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.QUEUED"
+[01:45:33] sonnguyen10/gga-c3-turnmode-0415/1 -> queued
+[01:46:26] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:46:27] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.RUNNING"
+[01:46:27] sonnguyen10/gga-c3-turnmode-0415/1 -> running
+[01:47:20] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:47:21] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.COMPLETE"
+[01:47:21] sonnguyen10/gga-c3-turnmode-0415/1 -> complete
+[01:47:29] $ kaggle kernels status sonnguyen10/gga-c3-turnmode-0415/1
+[01:47:29] sonnguyen10/gga-c3-turnmode-0415/1 has status "KernelWorkerStatus.COMPLETE"
+[01:47:30] HTTPError: 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission | body={"error":{"code":400,"message":"Submission not allowed:  Your team already has 2 pending submissions; please wait for one to finish scoring.","status":"FAILED_PRECONDITION"}}
+[01:47:30] SDK submission rejected
+[01:47:30] Kaggle is holding two pending submissions; the next cycle retries
+::add-mask::<token len 37>
+[01:47:30] credentials written (username=sonnguyen10)
+[01:47:38] $ kaggle competitions submissions -c generalist-gaming-agent --csv
+[01:47:39] ref,fileName,date,description,status,publicScore,privateScore
+59727231,submission.parquet,2026-12-12 01:41:18.243000,gga-v9-coach-act-relay 2026-12-12T01:41:17Z,SubmissionStatus.PENDING,,
+59725983,submission.parquet,2026-12-12 01:07:38.043000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.PENDING,,
+59692995,submission.parquet,2026-12-11 08:01:23.323000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.375,
+59692482,submission.parquet,2026-12-11 07:50:11.047000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.371,
+59671020,submission.parquet,2026-12-10 20:54:38.597000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.386,
+59670604,submission.parquet,2026-12-10 20:38:11.173000,v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588),SubmissionStatus.COMPLETE,0.387,
+59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.COMPLETE,0.358,
+59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.COMPLETE,0.362,
+59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+[01:47:47] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
+[01:47:47] Next Page Token = CfDJ8IOYr4PxUotNmf-UNhdNTTQOlwnpi3BlDgOxyRK_FO4b9Rgc6CV-RsqGQ4s-GHpY3NItLqMvjldb-M8T8UXWA-8
+teamId,teamName,submissionDate,score
+17457080,Daniel Franzen,2026-12-10 23:45:27.390000,0.588
+17451568,Majkel,2026-12-06 08:44:10.776000,0.505
+17459481,Elias T.-H. Shieh,2026-12-03 03:03:38.930000,0.494
+17471660,Android,2026-12-06 12:20:58.330000,0.490
+17523007,Naoism,2026-12-10 18:30:26.283000,0.484
+17431655,Zero,2026-12-11 10:59:33.340000,0.478
+17431467,Keith Tyser,2026-12-07 16:46:26.993000,0.477
+17481541,root,2026-12-11 16:04:17.450000,0.473
+17469135,hwlee,2026-12-11 09:14:47.270000,0.461
+17449736,Samet Coşkun,2026-12-11 18:26:18.883000,0.453
+17430219,Emre Cirak,2026-12-11 19:36:10.296000,0.446
+17430811,Salah Ibrahiemu,2026-12-11 14:12:47.080000,0.445
+17523811,amashigure,2026-12-11 12:41:05.600000,0.445
+17430967,Dries,2026-12-08 11:34:13.100000,0.444
+17435073,Kirderf,2026-12-11 14:37:31.056000,0.442
+17443123,Lebxgue.,2026-12-10 17:15:17.450000,0.441
+17460671,Kagozi Alex,2026-12-11 02:17:16.986000,0.439
+17508113,Jiawei Liu159,2026-12-10 02:41:17.730000,0.436
+17474820,Mazka Buana Hidayat,2026-12-07 06:17:44.433000,0.434
+17528581,idreamer,2026-12-09 20:39:22.780000,0.434
+[01:47:55] $ kaggle kernels list --mine --page-size 50 --csv
+[01:47:56]  V7 Lopure,Sơn Nguyễn,2026-12-10 15:10:21.300000,0
+sonnguyen10/gga-v5-union-fixes,GGA v5 union fixes,Sơn Nguyễn,2026-12-10 14:56:16.097000,0
+sonnguyen10/gga-v6-union-cadence,GGA v6 union cadence,Sơn Nguyễn,2026-12-10 14:15:22.333000,0
+sonnguyen10/gga-v6-startladder,gga v6 startladder,Sơn Nguyễn,2026-12-10 14:59:36.760000,0
+sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:33:33.450000,0
+sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
+sonnguyen10/gga-v1-top10-synthesis,GGA V1 Top10 Synthesis,Sơn Nguyễn,2026-12-08 17:12:19.127000,1
+sonnguyen10/gga-a65-cognita-cpu,GGA A65 Cognita CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
+sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
+sonnguyen10/gga-apex,GGA APEX,Sơn Nguyễn,2026-12-08 22:26:09.517000,0
+sonnguyen10/gga-v4-fixes-plus,GGA v4 fixes plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
+sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
+sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
+sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
+sonnguyen10/gga-c3-turnmode-0415,GGA C3 Turnmode 0415,Sơn Nguyễn,2026-12-12 01:46:22.260000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v7-synthesis,GGA v7 synthesis,Sơn Nguyễn,2026-12-10 17:07:55.067000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v6-apex,GGA Agent v6 Apex,Sơn Nguyễn,2026-12-10 14:46:30.473000,0
+sonnguyen10/gga-agent-v5-synthesis,GGA Agent v5 Synthesis,Sơn Nguyễn,2026-12-10 21:17:53.647000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 19:38:48.733000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+[01:47:56] {"at": "2026-12-12T01:47:56Z", "pending": 2, "used_today": 2, "best": 0.403, "n_submissions": 11, "scores": [0.375, 0.371, 0.386, 0.387, 0.358, 0.362, 0.403, 0.321, 0.369]}
