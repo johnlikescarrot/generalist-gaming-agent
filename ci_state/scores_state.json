@@ -1,24 +1,24 @@
 {
-  "utc": "2026-12-12T17:03:08Z",
+  "utc": "2026-12-13T07:38:47Z",
   "best": "0.403",
   "new_scores": [
     {
-      "ref": 59727231,
-      "utc": "2026-12-12T01:41:18.243Z",
+      "ref": 59764972,
+      "utc": "2026-12-12T17:03:06.503Z",
       "status": "complete",
-      "public": "0.356",
+      "public": "0.361",
       "private": "",
-      "description": "gga-v9-coach-act-relay 2026-12-12T01:41:17Z",
-      "url": "/code/sonnguyen10/gga-v9-coach-act-relay?scriptVersionId=380900056"
+      "description": "gga-v5-union-fixes 2026-12-12T17:03:06Z",
+      "url": "/code/sonnguyen10/gga-v5-union-fixes?scriptVersionId=380845912"
     },
     {
-      "ref": 59725983,
-      "utc": "2026-12-12T01:07:38.043Z",
+      "ref": 59762612,
+      "utc": "2026-12-12T16:05:27.77Z",
       "status": "complete",
-      "public": "0.346",
+      "public": "0.328",
       "private": "",
-      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
-      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=381524009"
+      "description": "c3: kindasomethin 0.415 turn-mode backbone, verbatim",
+      "url": "/code/sonnguyen10/gga-c3-turnmode-0415?scriptVersionId=381535120"
     }
   ]
 }
