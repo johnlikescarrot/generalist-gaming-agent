@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-12T01:30:06Z",
+  "at": "2026-12-13T06:25:27Z",
   "blocked_gpu_slots": false,
   "exit": 0,
-  "notebook": "submissions/c3-turnmode-0415/c3-turnmode-0415.ipynb",
-  "ref": "sonnguyen10/gga-c3-turnmode-0415",
-  "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c3-turnmode-0415\n",
+  "notebook": "submissions/c4-entry1-control/c4-entry1-control.ipynb",
+  "ref": "sonnguyen10/gga-c4-entry1-control",
+  "tail": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c4-entry1-control\n",
   "version": 1
 }

@@ -1,0 +1,279 @@
+::add-mask::<token len 37>
+[06:25:08] credentials written (username=sonnguyen10)
+[06:25:16] $ kaggle competitions submissions -c generalist-gaming-agent --csv
+[06:25:17] ref,fileName,date,description,status,publicScore,privateScore
+59764972,submission.parquet,2026-12-12 17:03:06.503000,gga-v5-union-fixes 2026-12-12T17:03:06Z,SubmissionStatus.COMPLETE,0.361,
+59762612,submission.parquet,2026-12-12 16:05:27.770000,"c3: kindasomethin 0.415 turn-mode backbone, verbatim",SubmissionStatus.COMPLETE,0.328,
+59727231,submission.parquet,2026-12-12 01:41:18.243000,gga-v9-coach-act-relay 2026-12-12T01:41:17Z,SubmissionStatus.COMPLETE,0.356,
+59725983,submission.parquet,2026-12-12 01:07:38.043000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.346,
+59692995,submission.parquet,2026-12-11 08:01:23.323000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.375,
+59692482,submission.parquet,2026-12-11 07:50:11.047000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.371,
+59671020,submission.parquet,2026-12-10 20:54:38.597000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.386,
+59670604,submission.parquet,2026-12-10 20:38:11.173000,v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588),SubmissionStatus.COMPLETE,0.387,
+59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.COMPLETE,0.358,
+59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.COMPLETE,0.362,
+59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+[06:25:17] quota: pending=0 used_today=0
+[06:25:25] $ kaggle kernels push -p /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ops/push/c4_entry1_control
+[06:25:27] Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/sonnguyen10/gga-c4-entry1-control
+[06:25:35] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:25:36] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:25:36] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:25:44] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:25:45] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:25:45] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:26:38] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:26:38] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:26:38] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:27:31] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:27:32] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:27:32] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:28:25] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:28:25] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:28:25] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:29:18] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:29:19] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:29:19] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:30:12] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:30:12] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:30:12] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:31:05] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:31:06] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:31:06] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:31:59] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:31:59] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:31:59] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:32:52] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:32:53] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:32:53] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:33:46] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:33:46] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:33:46] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:34:39] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:34:40] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:34:40] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:35:33] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:35:33] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:35:33] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:36:26] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:36:27] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:36:27] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:37:20] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:37:20] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:37:20] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:38:13] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:38:14] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:38:14] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:39:07] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:39:07] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:39:07] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:40:00] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:40:01] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:40:01] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:40:54] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:40:54] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:40:54] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:41:47] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:41:48] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:41:48] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:42:41] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:42:41] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:42:41] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:43:34] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:43:35] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:43:35] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:44:28] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:44:28] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:44:28] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:45:21] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:45:22] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:45:22] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:46:15] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:46:15] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:46:15] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:47:08] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:47:09] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:47:09] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:48:02] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:48:02] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:48:02] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:48:55] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:48:56] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:48:56] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:49:49] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:49:49] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:49:49] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:50:42] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:50:43] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:50:43] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:51:36] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:51:36] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:51:36] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:52:29] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:52:30] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:52:30] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:53:23] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:53:23] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:53:23] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:54:16] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:54:17] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:54:17] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:55:10] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:55:10] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:55:10] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:56:03] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:56:04] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:56:04] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:56:57] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:56:57] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:56:57] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:57:50] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:57:51] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:57:51] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:58:44] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:58:44] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:58:44] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[06:59:37] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[06:59:38] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[06:59:38] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:00:31] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:00:31] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:00:31] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:01:24] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:01:25] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:01:25] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:02:18] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:02:18] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:02:18] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:03:11] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:03:12] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:03:12] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:04:05] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:04:05] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:04:05] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:04:58] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:04:59] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:04:59] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:05:52] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:05:52] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:05:52] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:06:45] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:06:46] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:06:46] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:07:39] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:07:39] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:07:39] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:08:32] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:08:33] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:08:33] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:09:26] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:09:26] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:09:26] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:10:19] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:10:20] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:10:20] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:11:13] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:11:13] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:11:13] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:12:06] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:12:07] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:12:07] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:13:00] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:13:01] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:13:01] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:13:54] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:13:54] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:13:54] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:14:47] $ kaggle kernels status sonnguyen10/gga-c4-entry1-control/1
+[07:14:47] sonnguyen10/gga-c4-entry1-control/1 has status "KernelWorkerStatus.QUEUED"
+[07:14:47] sonnguyen10/gga-c4-entry1-control/1 -> queued
+[07:14:47] wait timed out
+[07:14:47] run not finished in this cycle; the next one continues
+::add-mask::<token len 37>
+[07:14:48] credentials written (username=sonnguyen10)
+[07:14:56] $ kaggle competitions submissions -c generalist-gaming-agent --csv
+[07:14:56] ref,fileName,date,description,status,publicScore,privateScore
+59764972,submission.parquet,2026-12-12 17:03:06.503000,gga-v5-union-fixes 2026-12-12T17:03:06Z,SubmissionStatus.COMPLETE,0.361,
+59762612,submission.parquet,2026-12-12 16:05:27.770000,"c3: kindasomethin 0.415 turn-mode backbone, verbatim",SubmissionStatus.COMPLETE,0.328,
+59727231,submission.parquet,2026-12-12 01:41:18.243000,gga-v9-coach-act-relay 2026-12-12T01:41:17Z,SubmissionStatus.COMPLETE,0.356,
+59725983,submission.parquet,2026-12-12 01:07:38.043000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.346,
+59692995,submission.parquet,2026-12-11 08:01:23.323000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.375,
+59692482,submission.parquet,2026-12-11 07:50:11.047000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.371,
+59671020,submission.parquet,2026-12-10 20:54:38.597000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.386,
+59670604,submission.parquet,2026-12-10 20:38:11.173000,v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588),SubmissionStatus.COMPLETE,0.387,
+59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.COMPLETE,0.358,
+59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.COMPLETE,0.362,
+59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+[07:15:04] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
+[07:15:05] Next Page Token = CfDJ8IOYr4PxUotNmf-UNhdNTTQtrbNCGSkVFpS7OV3ZAmJiLgNu5UEa7DZheodXdoImOwuv-4CMkEZGqg6JFBHc-VI
+teamId,teamName,submissionDate,score
+17457080,Daniel Franzen,2026-12-10 23:45:27.390000,0.588
+17451568,Majkel,2026-12-06 08:44:10.776000,0.505
+17459481,Elias T.-H. Shieh,2026-12-12 23:26:29.860000,0.494
+17471660,Android,2026-12-06 12:20:58.330000,0.490
+17523007,Naoism,2026-12-12 21:01:21.213000,0.484
+17431655,Zero,2026-12-13 00:00:18.063000,0.478
+17431467,Keith Tyser,2026-12-07 16:46:26.993000,0.477
+17481541,evil Beagle,2026-12-12 12:24:38.443000,0.473
+17469135,hwlee,2026-12-12 06:26:40.213000,0.468
+17449736,Samet Coşkun,2026-12-12 12:49:15.686000,0.453
+17495100,Reymond88,2026-12-12 15:58:36.396000,0.452
+17430219,Emre Cirak,2026-12-12 21:05:26.856000,0.446
+17430811,Salah Ibrahiemu,2026-12-12 12:57:17.160000,0.445
+17523811,amashigure,2026-12-13 00:05:54.856000,0.445
+17430967,Dries,2026-12-08 11:34:13.100000,0.444
+17431582,BobtheBot369,2026-12-13 00:23:58.720000,0.443
+17435073,Kirderf,2026-12-12 19:29:00.456000,0.442
+17443123,Lebxgue.,2026-12-10 17:15:17.450000,0.441
+17460671,Kagozi Alex,2026-12-12 21:03:38.593000,0.439
+17508113,Jiawei Liu159,2026-12-12 13:11:46.666000,0.436
+[07:15:13] $ kaggle kernels list --mine --page-size 50 --csv
+[07:15:13] 0
+sonnguyen10/gga-v5-union-fixes,GGA v5 union fixes,Sơn Nguyễn,2026-12-10 14:56:16.097000,0
+sonnguyen10/gga-v6-union-cadence,GGA v6 union cadence,Sơn Nguyễn,2026-12-10 14:15:22.333000,0
+sonnguyen10/gga-v6-startladder,gga v6 startladder,Sơn Nguyễn,2026-12-10 14:59:36.760000,0
+sonnguyen10/gga-v9-coach-act-relay,GGA v9 coach act relay,Sơn Nguyễn,2026-12-10 17:19:41.040000,0
+sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:33:33.450000,0
+sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
+sonnguyen10/gga-agent-v9-union,Gga Agent V9 Union,Sơn Nguyễn,2026-12-12 17:13:06.480000,0
+sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
+sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
+sonnguyen10/gga-a65-cognita-cpu,GGA A65 Cognita CPU,Sơn Nguyễn,2026-12-08 18:33:21.120000,0
+sonnguyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
+sonnguyen10/gga-apex,GGA APEX,Sơn Nguyễn,2026-12-08 22:26:09.517000,0
+sonnguyen10/gga-v4-fixes-plus,GGA v4 fixes plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
+sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
+sonnguyen10/gga-c4-entry1-control,GGA C4 Entry1 Control,Sơn Nguyễn,2026-12-13 06:25:27.230000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v7-synthesis,GGA v7 synthesis,Sơn Nguyễn,2026-12-10 17:07:55.067000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v6-apex,GGA Agent v6 Apex,Sơn Nguyễn,2026-12-10 14:46:30.473000,0
+sonnguyen10/gga-agent-v5-synthesis,GGA Agent v5 Synthesis,Sơn Nguyễn,2026-12-10 21:17:53.647000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 19:38:48.733000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+[07:15:13] {"at": "2026-12-13T07:15:13Z", "pending": 0, "used_today": 0, "best": 0.403, "n_submissions": 13, "scores": [0.361, 0.328, 0.356, 0.346, 0.375, 0.371, 0.386, 0.387, 0.358, 0.362, 0.403, 0.321, 0.369]}
