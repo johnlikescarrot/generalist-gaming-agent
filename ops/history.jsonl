@@ -14,3 +14,4 @@
 {"at": "2026-12-12T01:30:06Z", "exit": 0, "kind": "push", "ref": "sonnguyen10/gga-c3-turnmode-0415", "version": 1}
 {"at": "2026-12-12T01:47:30Z", "exit": 1, "kind": "submit", "ref": "sonnguyen10/gga-c3-turnmode-0415", "version": 1}
 {"at": "2026-12-12T16:05:29Z", "exit": 0, "kind": "submit", "ref": "sonnguyen10/gga-c3-turnmode-0415", "version": 1}
+{"kind": "run+submit", "at": "2026-12-13T07:57:50.300155+00:00", "ref": "sonnguyen10/gga-agent-v9-union", "version": 5, "exit": 0, "candidate": "v9-union", "reason": ""}
