@@ -1,25 +1,20 @@
-utc=2026-12-13T07:38:47Z rc=0 task=poll sha=fe6492b
+utc=2026-12-13T23:56:26Z rc=0 task=poll sha=f0ecaf4
 
-== ops task: autosubmit {} (token len=37) utc=2026-12-13T07:38:46Z
-submissions on record: 13, pending: 0
-candidate gga-v9-coach-act-relay: status=complete (200)
-  gga-v9-coach-act-relay already submitted
-candidate gga-v7-controller-nudge: status=None (404)
-  gga-v7-controller-nudge has no completed version yet; skipping this cycle
-candidate gga-v5-union-fixes: status=complete (200)
-  gga-v5-union-fixes already submitted
-wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (15948 bytes)
-ledger: 13 submissions, 2 new score(s)
+== ops task: autosubmit {} (token len=37) utc=2026-12-13T23:56:25Z
+submissions on record: 16, pending: 2
+two pending submissions; nothing to do this cycle
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (19725 bytes)
+ledger: 16 submissions, 1 new score(s)
      0.403  59568506  GGA variant
      0.387  59670604  v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive
      0.386  59671020  c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim
      0.375  59692995  v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) 
+     0.373  59796531  v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) 
      0.371  59692482  c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim
      0.369  59555397  probe: can we submit a public kernel
      0.362  59656882  GGA v6: v5 stack + coach every 10s and 1400 coach tokens
      0.361  59764972  gga-v5-union-fixes 2026-12-12T17:03:06Z
      0.358  59657905  c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu g
-     0.356  59727231  gga-v9-coach-act-relay 2026-12-12T01:41:17Z
-new scores -> scores: 0.403 best public (59568506) - 2026-12-13T07:38:47Z
-wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/scores_state.json (676 bytes)
+new scores -> scores: 0.403 best public (59568506) - 2026-12-13T23:56:25Z
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/scores_state.json (457 bytes)
 == ops task autosubmit rc=0
