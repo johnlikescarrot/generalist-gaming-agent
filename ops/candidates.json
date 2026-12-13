@@ -27,8 +27,9 @@
       "message": "c4: ozertuu 0.429 entry verbatim (control)",
       "notebook": "submissions/c4-entry1-control/c4-entry1-control.ipynb",
       "pushed_at": "2026-12-13T06:25:27Z",
-      "state": "queued",
-      "submitted": false,
+      "state": "complete",
+      "submitted": true,
+      "submitted_at": "2026-12-13T22:18:03Z",
       "version": 1
     }
   ],
