@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Brick Physics</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #111827; }
+  canvas { display: block; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="800" height="600" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 800, H = 600, DT = 1 / 20;
+
+  let state = 'menu';
+  let score = 0, bestScore = 0, lives = 3, level = 1, combo = 0, keys = {};
+  let paddle, ball, bricks, pills;
+
+  function buildBricks() {
+    bricks = [];
+    const cols = 10, rows = 5, bw = 68, bh = 24, gap = 6;
+    const ox = (W - (cols * bw + (cols - 1) * gap)) / 2;
+    const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#38bdf8'];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        bricks.push({
+          x: ox + c * (bw + gap),
+          y: 66 + r * (bh + gap),
+          w: bw, h: bh,
+          hp: r < 2 ? 2 : 1,
+          color: colors[r]
+        });
+      }
+    }
+  }
+
+  function serveBall() {
+    const ang = -Math.PI / 2 + (Math.random() - 0.5) * 0.7;
+    const sp = 320 + level * 22;
+    ball = { x: paddle.x + paddle.w / 2, y: paddle.y - 12, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 9 };
+  }
+
+  function resetGame() {
+    state = 'playing';
+    score = 0; lives = 3; level = 1; combo = 0;
+    paddle = { x: W / 2 - 58, y: H - 40, w: 116, h: 14, speed: 460 };
+    pills = [];
+    buildBricks();
+    serveBall();
+  }
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if ((k === ' ' || k === 'enter') && state !== 'playing') resetGame();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  canvas.addEventListener('mousemove', e => {
+    if (state !== 'playing') return;
+    const r = canvas.getBoundingClientRect();
+    const mx = (e.clientX - r.left) * (W / r.width);
+    paddle.x = Math.max(0, Math.min(W - paddle.w, mx - paddle.w / 2));
+  });
+  canvas.addEventListener('mousedown', () => { if (state !== 'playing') resetGame(); });
+
+  function step() {
+    if (state !== 'playing') return;
+    if (keys['arrowleft'] || keys['a']) paddle.x -= paddle.speed * DT;
+    if (keys['arrowright'] || keys['d']) paddle.x += paddle.speed * DT;
+    paddle.x = Math.max(0, Math.min(W - paddle.w, paddle.x));
+
+    // Sub-step ball physics for crisp collisions at 20 fps
+    const SUB = 3;
+    for (let s = 0; s < SUB; s++) {
+      ball.x += ball.vx * (DT / SUB);
+      ball.y += ball.vy * (DT / SUB);
+      if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); }
+      if (ball.x + ball.r > W) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx); }
+      if (ball.y - ball.r < 44) { ball.y = 44 + ball.r; ball.vy = Math.abs(ball.vy); }
+
+      if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h
+          && ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4) {
+        const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+        const ang = -Math.PI / 2 + hit * 1.05;
+        const sp = Math.min(540, Math.hypot(ball.vx, ball.vy) * 1.02);
+        ball.vx = Math.cos(ang) * sp;
+        ball.vy = Math.sin(ang) * sp;
+        ball.y = paddle.y - ball.r - 1;
+        combo = 0;
+      }
+
+      for (let i = bricks.length - 1; i >= 0; i--) {
+        const b = bricks[i];
+        if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w
+            && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+          const ox = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
+          const oy = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
+          if (ox < oy) ball.vx = -ball.vx; else ball.vy = -ball.vy;
+          b.hp--;
+          combo++;
+          score += 10 + Math.min(25, combo * 2);
+          if (b.hp <= 0) {
+            if (Math.random() < 0.22) pills.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vy: 150 });
+            bricks.splice(i, 1);
+          }
+          break;
+        }
+      }
+    }
+
+    for (let i = pills.length - 1; i >= 0; i--) {
+      const p = pills[i];
+      p.y += p.vy * DT;
+      if (p.y > H + 20) { pills.splice(i, 1); continue; }
+      if (p.y + 8 >= paddle.y && p.y - 8 <= paddle.y + paddle.h && p.x >= paddle.x && p.x <= paddle.x + paddle.w) {
+        score += 45;
+        paddle.w = Math.min(164, paddle.w + 12);
+        pills.splice(i, 1);
+      }
+    }
+
+    if (ball.y - ball.r > H) {
+      lives--;
+      if (lives <= 0) state = 'terminal';
+      else serveBall();
+    }
+    if (bricks.length === 0) {
+      level++;
+      score += 100;
+      buildBricks();
+      serveBall();
+    }
+    if (score > bestScore) bestScore = score;
+  }
+
+  function draw() {
+    ctx.fillStyle = '#111827';
+    ctx.fillRect(0, 0, W, H);
+    if (state === 'menu') {
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BRICK PHYSICS', W / 2, 200);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Move paddle with Arrows/AD or Mouse. Catch green pills!', W / 2, 255);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 105, 310, 210, 58);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('PLAY', W / 2, 348);
+      return;
+    }
+
+    for (const b of bricks) {
+      ctx.fillStyle = b.color;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      if (b.hp > 1) {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4);
+      }
+    }
+    for (const p of pills) {
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(p.x - 10, p.y - 6, 20, 12);
+    }
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`SCORE:${score}  BEST:${bestScore}  LIVES:${lives}  LVL:${level}`, 16, 30);
+
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(0,0,0,0.68)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('GAME OVER', W / 2, 260);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '24px sans-serif';
+      ctx.fillText(`Score: ${score} — Press Space or Click to Play Again`, W / 2, 315);
+    }
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({ state, value: score });
+  function loop() { step(); draw(); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+

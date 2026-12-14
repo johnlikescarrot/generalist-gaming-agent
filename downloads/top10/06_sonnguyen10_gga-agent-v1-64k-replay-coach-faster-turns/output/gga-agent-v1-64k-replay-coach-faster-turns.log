@@ -1,0 +1,41 @@
+[{"stream_name":"stderr","time":4.24101198,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.24103529,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.24103714,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.24103845,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":4.540203075,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":4.540221575,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":4.540223185,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":4.540224295,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":6.562378824,"data":"rerun=False\n"}
+,{"stream_name":"stdout","time":6.562393974,"data":"wheelhouse=/kaggle/input/pennyroyal-v253\n"}
+,{"stream_name":"stdout","time":6.562395684,"data":"flash=/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1\n"}
+,{"stream_name":"stdout","time":6.562396854,"data":"draft=/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1\n"}
+,{"stream_name":"stdout","time":9.208185672,"data":"common setup done at 4s\n"}
+,{"stream_name":"stdout","time":9.217402662,"data":"GGA variant: {'name': 'v1_coach_memory_turn_cadence', 'base': 'kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode', 'changes': ['CONVO_TRIM_AT=60000', 'CONVO_KEEP_PAIRS=4', 'TURN_SETTLE_S=0.8', 'TURN_SETTLE_MAX_S=3.0']}\n"}
+,{"stream_name":"stdout","time":9.358760994,"data":"server interpreter: /usr/bin/python3.12 (3, 12, True)\n"}
+,{"stream_name":"stdout","time":9.358775873999999,"data":"commit run (not a competition rerun): the model server starts only in the rerun\n"}
+,{"stream_name":"stdout","time":9.623227218,"data":"Writing /kaggle/working/o1/o1_perception.py\n"}
+,{"stream_name":"stdout","time":9.634743698,"data":"Writing /kaggle/working/o1/o1_actions.py\n"}
+,{"stream_name":"stdout","time":9.644517738,"data":"Writing /kaggle/working/o1/o1_pickers.py\n"}
+,{"stream_name":"stdout","time":9.655572128,"data":"Writing /kaggle/working/o1/o1_agent.py\n"}
+,{"stream_name":"stdout","time":9.698436009,"data":"Writing /kaggle/working/solvers/dispatch.py\n"}
+,{"stream_name":"stdout","time":9.707040489,"data":"Writing /kaggle/working/solvers/__init__.py\n"}
+,{"stream_name":"stdout","time":9.718594349,"data":"Writing /kaggle/working/solvers/asteroid_capitalist.py\n"}
+,{"stream_name":"stdout","time":9.730111059,"data":"Writing /kaggle/working/solvers/blarglike.py\n"}
+,{"stream_name":"stdout","time":9.741946129,"data":"Writing /kaggle/working/solvers/cavebots.py\n"}
+,{"stream_name":"stdout","time":9.75076249,"data":"Writing /kaggle/working/solvers/generic.py\n"}
+,{"stream_name":"stdout","time":9.76269649,"data":"Writing /kaggle/working/solvers/off_line.py\n"}
+,{"stream_name":"stdout","time":9.77156716,"data":"Writing /kaggle/working/scripted_agent.py\n"}
+,{"stream_name":"stdout","time":22.268456239,"data":"serving at 17s, model=starting\n"}
+,{"stream_name":"stdout","time":22.268471619,"data":"coach thinking so far: {'calls': 0, 'fallbacks': 0, 'think_chars': 0, 'seconds': 0.0, 'prompt_tokens': 0, 'cached_tokens': 0, 'trims': 0, 'errors': 0, 'think_in_content': 0}\n"}
+,{"stream_name":"stdout","time":22.268473549,"data":"[GGA InferenceServer] Loaded agent: Agent\n"}
+,{"stream_name":"stdout","time":22.268480029,"data":"[GGA InferenceServer] Not a rerun; wrote placeholder /kaggle/working/submission.parquet so this notebook version can be submitted. The scored submission is written by the gateway during the competition rerun.\n"}
+,{"stream_name":"stderr","time":25.988207912,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25.988226332,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":26.076951654,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":26.076968354,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26.417897758,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":26.461091779,"data":"[NbConvertApp] Writing 358373 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":27.590582305,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":28.286175235,"data":"[NbConvertApp] Writing 1723586 bytes to __results__.html\n"}
+]

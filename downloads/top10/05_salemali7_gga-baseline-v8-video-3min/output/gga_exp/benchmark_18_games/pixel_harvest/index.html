@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pixel Harvest</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  // Crop definitions
+  const CROPS = [
+    { id: 0, name: 'Wheat',   key: '1', cost: 10, value: 30,  growTime: 17.5, color: '#f4c842', accent: '#fff099' },
+    { id: 1, name: 'Pumpkin', key: '2', cost: 25, value: 85,  growTime: 27.5, color: '#ff7b29', accent: '#ffb84d' },
+    { id: 2, name: 'Berry',   key: '3', cost: 45, value: 165, growTime: 37.5, color: '#a259ff', accent: '#64f5ff' }
+  ];
+
+  // Grid layout: 6x4 plots centered
+  const COLS = 6, ROWS = 4;
+  const PLOT_W = 68, PLOT_H = 56, GAP_X = 8, GAP_Y = 8;
+  const GRID_W = COLS * PLOT_W + (COLS - 1) * GAP_X;
+  const GRID_X = Math.floor((W - GRID_W) / 2); // 96
+  const GRID_Y = 152;
+
+  // Season config: 6 days x 30s = 180s
+  const DAY_LENGTH = 30;
+  const TOTAL_DAYS = 6;
+  const WATER_DURATION = 15;
+  const WATER_MULT = 2.5;
+
+  // Game world state
+  let gold = 60;
+  let seeds = [4, 2, 1];
+  let selectedCrop = 0;
+  let day = 1;
+  let dayTimer = DAY_LENGTH;
+  let seasonElapsed = 0;
+  let harvestedCount = 0;
+  let comboCount = 0;
+  let comboTimer = 0;
+  let animTime = 0;
+
+  let plots = [];
+  let particles = [];
+  let floatTexts = [];
+  let flyingCoins = [];
+  let grassTufts = [];
+  let toastText = '';
+  let toastTimer = 0;
+
+  // Farmer state
+  const farmer = {
+    x: 320,
+    y: 270,
+    vx: 0,
+    vy: 0,
+    dir: 'down',
+    speed: 195,
+    walkPhase: 0,
+    actTimer: 0,
+    actType: '',
+    targetPlot: null // { col, row } for click-to-walk
+  };
+
+  // Input state
+  const keys = Object.create(null);
+  let hoverPlot = null;
+  let mouseX = -1, mouseY = -1;
+
+  // Generate static grass decoration deterministically via Math.random()
+  function initGrass() {
+    grassTufts = [];
+    for (let i = 0; i < 65; i++) {
+      const gx = Math.floor(Math.random() * (W - 20)) + 10;
+      const gy = Math.floor(Math.random() * (H - 110)) + 52;
+      // Avoid overlapping barn or grid tightly
+      if (gx > 460 && gy < 145) continue;
+      if (gx > GRID_X - 8 && gx < GRID_X + GRID_W + 8 && gy > GRID_Y - 8 && gy < GRID_Y + ROWS * (PLOT_H + GAP_Y)) continue;
+      grassTufts.push({
+        x: gx,
+        y: gy,
+        type: Math.random() < 0.25 ? 'flower' : 'blade',
+        color: Math.random() < 0.5 ? '#ffe066' : '#ff8fab'
+      });
+    }
+  }
+
+  function createPlots(withStarter) {
+    plots = [];
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        plots.push({
+          col: c,
+          row: r,
+          x: GRID_X + c * (PLOT_W + GAP_X),
+          y: GRID_Y + r * (PLOT_H + GAP_Y),
+          cropId: -1,
+          progress: 0,
+          waterTimer: 0,
+          ripePulse: 0
+        });
+      }
+    }
+    if (withStarter) {
+      // Seed a few starter plots so arena is lively and early harvest is rewarding
+      const starters = [
+        { idx: 7,  cropId: 0, progress: 0.72, waterTimer: 8 },
+        { idx: 8,  cropId: 0, progress: 0.45, waterTimer: 0 },
+        { idx: 14, cropId: 1, progress: 0.35, waterTimer: 6 },
+        { idx: 15, cropId: 0, progress: 1.0,  waterTimer: 0 }
+      ];
+      for (const s of starters) {
+        const p = plots[s.idx];
+        if (p) {
+          p.cropId = s.cropId;
+          p.progress = s.progress;
+          p.waterTimer = s.waterTimer;
+        }
+      }
+    }
+  }
+
+  function resetGame() {
+    score = 0;
+    gold = 60;
+    seeds = [4, 2, 1];
+    selectedCrop = 0;
+    day = 1;
+    dayTimer = DAY_LENGTH;
+    seasonElapsed = 0;
+    harvestedCount = 0;
+    comboCount = 0;
+    comboTimer = 0;
+    particles = [];
+    floatTexts = [];
+    flyingCoins = [];
+    toastText = '';
+    toastTimer = 0;
+    farmer.x = GRID_X + 2.5 * (PLOT_W + GAP_X);
+    farmer.y = GRID_Y + 1.5 * (PLOT_H + GAP_Y);
+    farmer.dir = 'down';
+    farmer.walkPhase = 0;
+    farmer.actTimer = 0;
+    farmer.targetPlot = null;
+    createPlots(true);
+    initGrass();
+  }
+
+  function startGame() {
+    resetGame();
+    state = 'playing';
+  }
+
+  function totalSeeds() {
+    return seeds[0] + seeds[1] + seeds[2];
+  }
+
+  function showToast(msg) {
+    toastText = msg;
+    toastTimer = 1.6;
+  }
+
+  function spawnParticles(x, y, color, count, speed) {
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = (0.4 + Math.random() * 0.8) * speed;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 25,
+        size: Math.random() < 0.5 ? 3 : 4,
+        color,
+        life: 0.35 + Math.random() * 0.35,
+        maxLife: 0.7
+      });
+    }
+  }
+
+  function spawnFloatText(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 1.0, vy: -34 });
+  }
+
+  function buySeeds(cropId, qty) {
+    const c = CROPS[cropId];
+    let bought = 0;
+    for (let i = 0; i < qty; i++) {
+      if (gold >= c.cost) {
+        gold -= c.cost;
+        seeds[cropId]++;
+        bought++;
+      }
+    }
+    if (bought > 0) {
+      showToast(`BOUGHT +${bought} ${c.name.toUpperCase()} SEEDS!`);
+      spawnFloatText(farmer.x, farmer.y - 26, `+${bought} ${c.name}`, c.accent);
+      return true;
+    } else {
+      showToast(`NEED $${c.cost} FOR ${c.name.toUpperCase()}!`);
+      return false;
+    }
+  }
+
+  function getPlotAt(px, py) {
+    for (let i = 0; i < plots.length; i++) {
+      const p = plots[i];
+      if (px >= p.x && px <= p.x + PLOT_W && py >= p.y && py <= p.y + PLOT_H) {
+        return p;
+      }
+    }
+    return null;
+  }
+
+  function getFacingPlot() {
+    let fx = farmer.x;
+    let fy = farmer.y + 8;
+    const reach = 28;
+    if (farmer.dir === 'up') fy -= reach;
+    else if (farmer.dir === 'down') fy += reach;
+    else if (farmer.dir === 'left') fx -= reach;
+    else if (farmer.dir === 'right') fx += reach;
+
+    let p = getPlotAt(fx, fy);
+    if (!p) p = getPlotAt(farmer.x, farmer.y + 8);
+    if (!p) {
+      // Nearest plot within 48px
+      let bestDist = 48;
+      for (const pl of plots) {
+        const cx = pl.x + PLOT_W / 2;
+        const cy = pl.y + PLOT_H / 2;
+        const d = Math.hypot(cx - farmer.x, cy - (farmer.y + 6));
+        if (d < bestDist) {
+          bestDist = d;
+          p = pl;
+        }
+      }
+    }
+    return p;
+  }
+
+  function interactWithPlot(p) {
+    if (!p) return;
+    const cx = p.x + PLOT_W / 2;
+    const cy = p.y + PLOT_H / 2;
+
+    // 1. Harvest if ripe
+    if (p.cropId !== -1 && p.progress >= 1) {
+      const crop = CROPS[p.cropId];
+      comboCount = comboTimer > 0 ? Math.min(10, comboCount + 1) : 1;
+      comboTimer = 4.5;
+      const comboBonus = comboCount > 1 ? Math.floor(crop.value * 0.1 * (comboCount - 1)) : 0;
+      const earned = crop.value + comboBonus;
+      gold += earned;
+      harvestedCount++;
+      addScore(earned);
+
+      p.cropId = -1;
+      p.progress = 0;
+      p.waterTimer = 0;
+
+      farmer.actTimer = 0.22;
+      farmer.actType = 'harvest';
+      spawnParticles(cx, cy, crop.color, 10, 75);
+      spawnParticles(cx, cy, '#ffe066', 6, 90);
+      const label = comboCount > 1 ? `+$${earned} x${comboCount}!` : `+$${earned}`;
+      spawnFloatText(cx, cy - 12, label, '#ffe066');
+
+      // Flying coin to shipping bin (580, 108)
+      flyingCoins.push({
+        x: cx, y: cy,
+        sx: cx, sy: cy,
+        tx: 576, ty: 108,
+        t: 0
+      });
+      return;
+    }
+
+    // 2. Plant if empty
+    if (p.cropId === -1) {
+      let useCrop = selectedCrop;
+      if (seeds[useCrop] <= 0) {
+        // Smart auto-buy or fallback so neither human nor agent gets stuck
+        if (gold >= CROPS[useCrop].cost) {
+          gold -= CROPS[useCrop].cost;
+          seeds[useCrop]++;
+        } else {
+          // Check if another seed is available
+          const alt = seeds.findIndex(n => n > 0);
+          if (alt !== -1) {
+            useCrop = alt;
+            selectedCrop = alt;
+          } else if (gold >= CROPS[0].cost) {
+            // Auto-buy wheat seed
+            gold -= CROPS[0].cost;
+            seeds[0]++;
+            useCrop = 0;
+            selectedCrop = 0;
+            showToast('AUTO-BOUGHT WHEAT SEED!');
+          } else {
+            showToast('NO SEEDS! HARVEST READY CROPS!');
+            return;
+          }
+        }
+      }
+      seeds[useCrop]--;
+      p.cropId = useCrop;
+      p.progress = 0;
+      p.waterTimer = 0;
+      farmer.actTimer = 0.2;
+      farmer.actType = 'plant';
+      spawnParticles(cx, cy, '#8d5b36', 8, 55);
+      spawnFloatText(cx, cy - 10, CROPS[useCrop].name, '#b5f59d');
+      return;
+    }
+
+    // 3. Water if planted & not freshly watered
+    if (p.cropId !== -1 && p.progress < 1) {
+      p.waterTimer = WATER_DURATION;
+      farmer.actTimer = 0.25;
+      farmer.actType = 'water';
+      spawnParticles(cx, cy, '#4cc9f0', 10, 65);
+      spawnFloatText(cx, cy - 10, '2.5x WATER!', '#64e5ff');
+    }
+  }
+
+  // Bottom HUD button rects
+  const BUTTONS = [
+    { id: 'crop0', x: 14,  y: 432, w: 146, h: 38, cropId: 0 },
+    { id: 'crop1', x: 168, y: 432, w: 154, h: 38, cropId: 1 },
+    { id: 'crop2', x: 330, y: 432, w: 146, h: 38, cropId: 2 },
+    { id: 'buy',   x: 484, y: 432, w: 142, h: 38 }
+  ];
+
+  function getMousePos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousemove', e => {
+    const m = getMousePos(e);
+    mouseX = m.x;
+    mouseY = m.y;
+    hoverPlot = getPlotAt(m.x, m.y);
+  });
+
+  canvas.addEventListener('mousedown', e => {
+    canvas.focus();
+    const m = getMousePos(e);
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+
+    // Check bottom HUD buttons
+    for (const b of BUTTONS) {
+      if (m.x >= b.x && m.x <= b.x + b.w && m.y >= b.y && m.y <= b.y + b.h) {
+        if (b.id === 'buy') {
+          buySeeds(selectedCrop, 3);
+        } else {
+          selectedCrop = b.cropId;
+          // If clicking already-selected seed with 0 count, try buying 1
+          if (seeds[selectedCrop] === 0 && gold >= CROPS[selectedCrop].cost) {
+            buySeeds(selectedCrop, 1);
+          }
+        }
+        return;
+      }
+    }
+
+    // Check shipping bin click to buy wheat or sell hint
+    const p = getPlotAt(m.x, m.y);
+    if (p) {
+      const cx = p.x + PLOT_W / 2;
+      const cy = p.y + PLOT_H / 2;
+      const dist = Math.hypot(cx - farmer.x, cy - farmer.y);
+      if (dist <= 52) {
+        // Face plot and act immediately
+        const dx = cx - farmer.x, dy = cy - farmer.y;
+        if (Math.abs(dx) > Math.abs(dy)) farmer.dir = dx > 0 ? 'right' : 'left';
+        else farmer.dir = dy > 0 ? 'down' : 'up';
+        farmer.targetPlot = null;
+        interactWithPlot(p);
+      } else {
+        farmer.targetPlot = p;
+      }
+    }
+  });
+
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
+      e.preventDefault();
+    }
+    keys[e.code] = true;
+
+    if (e.repeat) return;
+
+    if (state === 'menu') {
+      if (e.code === 'Space' || e.code === 'Enter') startGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyR') startGame();
+      return;
+    }
+
+    if (e.code === 'Digit1') selectedCrop = 0;
+    else if (e.code === 'Digit2') selectedCrop = 1;
+    else if (e.code === 'Digit3') selectedCrop = 2;
+    else if (e.code === 'KeyB') buySeeds(selectedCrop, 3);
+    else if (e.code === 'Space' || e.code === 'Enter') {
+      farmer.targetPlot = null;
+      interactWithPlot(getFacingPlot());
+    }
+  });
+
+  window.addEventListener('keyup', e => {
+    keys[e.code] = false;
+  });
+
+  function update(dt) {
+    animTime += dt;
+
+    if (state !== 'playing') {
+      // Gentle idle animation on menu
+      for (const p of plots) {
+        if (p.cropId !== -1 && p.progress >= 1) p.ripePulse += dt * 4;
+      }
+      return;
+    }
+
+    // Season & day timer
+    seasonElapsed += dt;
+    dayTimer -= dt;
+    if (dayTimer <= 0) {
+      if (day >= TOTAL_DAYS) {
+        dayTimer = 0;
+        state = 'terminal';
+        return;
+      }
+      day++;
+      dayTimer += DAY_LENGTH;
+      showToast(`DAWN OF DAY ${day}/${TOTAL_DAYS}!`);
+      // Morning dew refreshes watered plots slightly
+      for (const p of plots) {
+        if (p.cropId !== -1 && p.progress < 1) {
+          p.waterTimer = Math.max(p.waterTimer, 4);
+        }
+      }
+    }
+
+    if (comboTimer > 0) {
+      comboTimer -= dt;
+      if (comboTimer <= 0) comboCount = 0;
+    }
+    if (toastTimer > 0) toastTimer -= dt;
+    if (farmer.actTimer > 0) farmer.actTimer -= dt;
+
+    // Farmer keyboard movement
+    let mx = 0, my = 0;
+    if (keys['ArrowLeft'] || keys['KeyA']) mx -= 1;
+    if (keys['ArrowRight'] || keys['KeyD']) mx += 1;
+    if (keys['ArrowUp'] || keys['KeyW']) my -= 1;
+    if (keys['ArrowDown'] || keys['KeyS']) my += 1;
+
+    if (mx !== 0 || my !== 0) {
+      farmer.targetPlot = null;
+      const len = Math.hypot(mx, my);
+      mx /= len; my /= len;
+      farmer.x += mx * farmer.speed * dt;
+      farmer.y += my * farmer.speed * dt;
+      if (Math.abs(mx) > Math.abs(my)) farmer.dir = mx > 0 ? 'right' : 'left';
+      else farmer.dir = my > 0 ? 'down' : 'up';
+      farmer.walkPhase += dt * 12;
+    } else if (farmer.targetPlot) {
+      const tx = farmer.targetPlot.x + PLOT_W / 2;
+      const ty = farmer.targetPlot.y + PLOT_H / 2 - 4;
+      const dx = tx - farmer.x;
+      const dy = ty - farmer.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= 16) {
+        const tp = farmer.targetPlot;
+        farmer.targetPlot = null;
+        interactWithPlot(tp);
+      } else {
+        const spd = 280;
+        farmer.x += (dx / dist) * Math.min(dist, spd * dt);
+        farmer.y += (dy / dist) * Math.min(dist, spd * dt);
+        if (Math.abs(dx) > Math.abs(dy)) farmer.dir = dx > 0 ? 'right' : 'left';
+        else farmer.dir = dy > 0 ? 'down' : 'up';
+        farmer.walkPhase += dt * 15;
+      }
+    }
+
+    // Clamp farmer to farmyard
+    farmer.x = Math.max(24, Math.min(W - 24, farmer.x));
+    farmer.y = Math.max(136, Math.min(410, farmer.y));
+
+    // Update crop growth
+    for (const p of plots) {
+      if (p.cropId !== -1) {
+        if (p.progress < 1) {
+          const crop = CROPS[p.cropId];
+          let mult = 1.0;
+          if (p.waterTimer > 0) {
+            p.waterTimer = Math.max(0, p.waterTimer - dt);
+            mult = WATER_MULT;
+          }
+          p.progress = Math.min(1, p.progress + (dt * mult) / crop.growTime);
+          if (p.progress >= 1) {
+            spawnParticles(p.x + PLOT_W / 2, p.y + PLOT_H / 2, crop.accent, 6, 45);
+          }
+        } else {
+          p.ripePulse += dt * 5;
+        }
+      }
+    }
+
+    // Update particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 120 * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+
+    // Update floating texts
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.y += ft.vy * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    // Update flying coins
+    for (let i = flyingCoins.length - 1; i >= 0; i--) {
+      const fc = flyingCoins[i];
+      fc.t += dt * 2.8;
+      if (fc.t >= 1) {
+        spawnParticles(fc.tx, fc.ty, '#ffe066', 5, 50);
+        flyingCoins.splice(i, 1);
+      } else {
+        const u = fc.t;
+        fc.x = fc.sx + (fc.tx - fc.sx) * u;
+        fc.y = fc.sy + (fc.ty - fc.sy) * u - Math.sin(u * Math.PI) * 44;
+      }
+    }
+  }
+
+  // Pixel drawing helpers
+  function px(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+  }
+
+  function drawBarnAndBin() {
+    // Sky / upper strip behind fence
+    const dayRatio = 1 - (dayTimer / DAY_LENGTH);
+    const sunset = dayRatio > 0.72 ? (dayRatio - 0.72) / 0.28 : 0;
+    px(0, 42, W, 76, sunset > 0.2 ? '#232042' : '#192344');
+    // Distant hills
+    px(0, 90, 220, 30, '#1c3a32');
+    px(180, 82, 260, 38, '#19352e');
+    px(400, 88, 240, 32, '#1c3a32');
+
+    // Sun / moon arc in top strip
+    const sx = 50 + dayRatio * 340;
+    const sy = 96 - Math.sin(dayRatio * Math.PI) * 38;
+    px(sx - 6, sy - 6, 12, 12, sunset > 0.4 ? '#ff8b42' : '#ffe478');
+    px(sx - 4, sy - 4, 8, 8, '#fff7cc');
+
+    // Cozy trees left of barn
+    const treeXs = [36, 98, 396];
+    for (const tx of treeXs) {
+      px(tx + 8, 96, 8, 20, '#5a3825');
+      px(tx, 76, 24, 22, '#1f6e43');
+      px(tx + 4, 68, 16, 12, '#2d8f56');
+      px(tx + 6, 72, 6, 6, '#43b36d');
+    }
+
+    // Water well on upper-left
+    px(158, 94, 28, 22, '#5c6680');
+    px(162, 98, 20, 14, '#3a4259');
+    px(164, 100, 16, 8, '#38bdf8');
+    px(160, 74, 4, 22, '#734729');
+    px(180, 74, 4, 22, '#734729');
+    px(154, 66, 36, 10, '#8f3232');
+    px(158, 62, 28, 6, '#b84242');
+
+    // Red-roofed Pixel Barn (upper-right x: 454..548, y: 50..124)
+    // Barn wall
+    px(460, 78, 82, 46, '#a62c2c');
+    px(464, 82, 74, 38, '#bf3636');
+    // Vertical wood planks shading
+    for (let bx = 472; bx < 536; bx += 12) {
+      px(bx, 82, 2, 38, '#942525');
+    }
+    // Gambrel roof
+    px(452, 74, 98, 8, '#e8e0cc');
+    px(456, 66, 90, 10, '#5e2329');
+    px(464, 58, 74, 10, '#782c34');
+    px(476, 50, 50, 10, '#8f353f');
+    // Roof trim
+    px(474, 50, 54, 3, '#f4ebd4');
+    // Loft window
+    px(494, 64, 14, 12, '#f4ebd4');
+    px(497, 67, 8, 6, '#232842');
+    // Barn double doors with X crossbeam
+    px(484, 92, 34, 32, '#f4ebd4');
+    px(487, 95, 28, 29, '#6e2020');
+    px(500, 95, 2, 29, '#f4ebd4');
+    // White crossbeams
+    for (let k = 0; k < 12; k++) {
+      px(488 + k, 96 + k * 2, 2, 2, '#f4ebd4');
+      px(498 - k, 96 + k * 2, 2, 2, '#f4ebd4');
+      px(503 + k, 96 + k * 2, 2, 2, '#f4ebd4');
+      px(513 - k, 96 + k * 2, 2, 2, '#f4ebd4');
+    }
+
+    // Wooden Shipping Bin next to barn (x: 554..606, y: 94..124)
+    px(554, 94, 48, 30, '#59361e');
+    px(557, 97, 42, 24, '#8c5630');
+    px(552, 90, 52, 7, '#a86b3e');
+    px(554, 92, 48, 3, '#c98753');
+    // Gold emblem on shipping bin
+    px(573, 104, 10, 10, '#e6a822');
+    px(575, 106, 6, 6, '#ffe478');
+    // Bin label
+    ctx.fillStyle = '#ffe478';
+    ctx.font = 'bold 9px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('BIN', 578, 86);
+  }
+
+  function drawFence() {
+    const fy = 122;
+    // Horizontal rails
+    px(0, fy + 4, W, 4, '#8f5d38');
+    px(0, fy + 13, W, 4, '#734829');
+    // Fence posts
+    for (let x = 8; x < W; x += 28) {
+      px(x, fy, 7, 22, '#613b20');
+      px(x + 1, fy + 1, 5, 19, '#a67044');
+      px(x + 1, fy, 5, 3, '#c78c5a');
+    }
+  }
+
+  function drawPlot(p) {
+    const wet = p.waterTimer > 0;
+    const baseOuter = wet ? '#2b1911' : '#4a2e1b';
+    const baseInner = wet ? '#3d2418' : '#6e472b';
+    const ridge = wet ? '#523222' : '#855836';
+
+    // Outer tilled border
+    px(p.x, p.y, PLOT_W, PLOT_H, baseOuter);
+    px(p.x + 3, p.y + 3, PLOT_W - 6, PLOT_H - 6, baseInner);
+
+    // Soil furrows
+    for (let fy = p.y + 9; fy < p.y + PLOT_H - 8; fy += 10) {
+      px(p.x + 7, fy, PLOT_W - 14, 3, ridge);
+    }
+
+    // Subtle moist sheen if watered
+    if (wet) {
+      px(p.x + 6, p.y + 6, 8, 2, '#4cc9f0');
+      px(p.x + PLOT_W - 14, p.y + PLOT_H - 9, 8, 2, '#4cc9f0');
+    }
+
+    // Draw crop stage
+    if (p.cropId !== -1) {
+      const cx = p.x + Math.floor(PLOT_W / 2);
+      const cy = p.y + Math.floor(PLOT_H / 2) + 4;
+      const prog = p.progress;
+
+      if (prog < 0.28) {
+        // Stage 0: Seeds in soil
+        const sc = p.cropId === 0 ? '#e8c56b' : (p.cropId === 1 ? '#f29f4b' : '#b28cff');
+        px(cx - 12, cy - 6, 4, 4, sc);
+        px(cx + 6,  cy - 4, 4, 4, sc);
+        px(cx - 4,  cy + 4, 4, 4, sc);
+        px(cx + 10, cy + 6, 4, 4, sc);
+      } else if (prog < 0.62) {
+        // Stage 1: Green sprouts
+        const offsets = [[-12, -2], [10, -4], [0, 6]];
+        for (const [ox, oy] of offsets) {
+          px(cx + ox, cy + oy, 3, 7, '#2d9e49');
+          px(cx + ox - 4, cy + oy - 3, 5, 4, '#56d96c');
+          px(cx + ox + 2, cy + oy - 4, 5, 4, '#3ebd59');
+        }
+      } else if (prog < 1.0) {
+        // Stage 2: Leafy stalks
+        const offsets = [[-14, 2], [0, -2], [14, 2]];
+        for (const [ox, oy] of offsets) {
+          px(cx + ox - 1, cy + oy - 12, 4, 18, '#23823d');
+          px(cx + ox - 6, cy + oy - 8, 7, 5, '#42c45e');
+          px(cx + ox + 2, cy + oy - 11, 7, 5, '#5ae074');
+          // Small colored bud hinting crop type
+          px(cx + ox - 1, cy + oy - 15, 4, 4, CROPS[p.cropId].color);
+        }
+      } else {
+        // Stage 3: RIPE!
+        const bob = Math.round(Math.sin(p.ripePulse) * 1.5);
+        if (p.cropId === 0) {
+          // Golden Wheat sheaves
+          const cols = [-16, -6, 4, 14];
+          for (const ox of cols) {
+            px(cx + ox, cy - 12 + bob, 4, 20, '#c98d1e');
+            px(cx + ox - 2, cy - 19 + bob, 8, 12, '#f5c73d');
+            px(cx + ox, cy - 22 + bob, 4, 6, '#fff29c');
+          }
+        } else if (p.cropId === 1) {
+          // Plump Orange Pumpkin
+          px(cx - 16, cy - 4 + bob, 32, 18, '#cc4b0e');
+          px(cx - 14, cy - 10 + bob, 28, 22, '#f26a1b');
+          px(cx - 8,  cy - 12 + bob, 16, 24, '#ff8826');
+          px(cx - 3,  cy - 10 + bob, 6, 18, '#ffaa47');
+          // Stem & curled vine
+          px(cx - 3, cy - 18 + bob, 6, 7, '#2f8f46');
+          px(cx + 3, cy - 16 + bob, 8, 3, '#4ec764');
+        } else {
+          // Glowing Moonberry Bush
+          px(cx - 16, cy - 10 + bob, 32, 22, '#244b5e');
+          px(cx - 13, cy - 14 + bob, 26, 22, '#2d7a78');
+          // Glowing berries
+          const berries = [[-9, -8], [4, -10], [-2, 0], [10, 2], [-10, 4]];
+          for (const [bx, by] of berries) {
+            px(cx + bx, cy + by + bob, 7, 7, '#9b4dff');
+            px(cx + bx + 1, cy + by + 1 + bob, 4, 4, '#64f5ff');
+            px(cx + bx + 2, cy + by + 1 + bob, 2, 2, '#ffffff');
+          }
+        }
+
+        // Sparkling ripe indicator
+        if (Math.floor(animTime * 4 + p.col + p.row) % 2 === 0) {
+          px(p.x + PLOT_W - 13, p.y + 6, 6, 2, '#fff9b0');
+          px(p.x + PLOT_W - 11, p.y + 4, 2, 6, '#fff9b0');
+        }
+      }
+
+      // Growth mini-bar if still growing
+      if (prog < 1) {
+        px(p.x + 8, p.y + PLOT_H - 7, PLOT_W - 16, 4, '#1b1414');
+        px(p.x + 9, p.y + PLOT_H - 6, Math.floor((PLOT_W - 18) * prog), 2, wet ? '#4cc9f0' : '#65e070');
+      }
+    }
+  }
+
+  function drawPlotHighlight(p, color) {
+    if (!p) return;
+    const s = 9;
+    px(p.x - 1, p.y - 1, s, 3, color);
+    px(p.x - 1, p.y - 1, 3, s, color);
+    px(p.x + PLOT_W - s + 1, p.y - 1, s, 3, color);
+    px(p.x + PLOT_W - 2, p.y - 1, 3, s, color);
+    px(p.x - 1, p.y + PLOT_H - 2, s, 3, color);
+    px(p.x - 1, p.y + PLOT_H - s + 1, 3, s, color);
+    px(p.x + PLOT_W - s + 1, p.y + PLOT_H - 2, s, 3, color);
+    px(p.x + PLOT_W - 2, p.y + PLOT_H - s + 1, 3, s, color);
+  }
+
+  function drawFarmer() {
+    const x = Math.floor(farmer.x);
+    const y = Math.floor(farmer.y);
+    const step = Math.sin(farmer.walkPhase) * 2;
+    const actOff = farmer.actTimer > 0 ? 3 : 0;
+
+    // Ground shadow
+    px(x - 10, y + 10, 20, 6, 'rgba(0,0,0,0.35)');
+
+    // Boots
+    px(x - 7, y + 6 + (step > 0 ? -1 : 1), 6, 6, '#4a2c1d');
+    px(x + 1, y + 6 + (step > 0 ? 1 : -1), 6, 6, '#4a2c1d');
+
+    // Overalls & shirt
+    px(x - 8, y - 6, 16, 14, '#2d5fb8');
+    px(x - 8, y - 6, 16, 5, '#d9483b'); // red flannel collar/sleeves
+    px(x - 4, y - 3, 8, 8, '#3b73d6'); // denim bib
+    px(x - 4, y - 3, 2, 2, '#ffd447'); // overall button
+    px(x + 2, y - 3, 2, 2, '#ffd447');
+
+    // Head
+    px(x - 7, y - 18, 14, 12, '#ffcca3');
+    // Eyes
+    if (farmer.dir !== 'up') {
+      const ex = farmer.dir === 'left' ? -2 : (farmer.dir === 'right' ? 2 : 0);
+      px(x - 4 + ex, y - 13, 2, 3, '#1a1c2c');
+      px(x + 2 + ex, y - 13, 2, 3, '#1a1c2c');
+    }
+
+    // Straw Hat
+    px(x - 12, y - 20, 24, 4, '#e6b83e');
+    px(x - 8,  y - 26, 16, 7, '#f5ce5b');
+    px(x - 8,  y - 21, 16, 2, '#c93838'); // red hat band
+
+    // Watering can in hand
+    const canX = farmer.dir === 'left' ? x - 16 - actOff : x + 9 + actOff;
+    const canY = y - 2 + (farmer.actType === 'water' && farmer.actTimer > 0 ? 3 : 0);
+    px(canX, canY, 8, 7, '#4fa8d6');
+    px(canX + 1, canY + 1, 5, 4, '#79d0fc');
+    // Spout
+    px(farmer.dir === 'left' ? canX - 4 : canX + 8, canY + 1, 4, 3, '#4fa8d6');
+  }
+
+  function drawTopHUD() {
+    px(0, 0, W, 42, '#121629');
+    px(0, 40, W, 2, '#2d375c');
+
+    // Gold coin icon + Wallet
+    px(14, 13, 14, 14, '#e09f1f');
+    px(16, 15, 10, 10, '#ffe066');
+    px(19, 17, 4, 6, '#e09f1f');
+    ctx.fillStyle = '#ffe066';
+    ctx.font = 'bold 16px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`$${gold}`, 34, 26);
+
+    // Earned / Score
+    ctx.fillStyle = '#9aa8d6';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText(`EARNED:`, 124, 25);
+    ctx.fillStyle = '#5ef296';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText(`${Math.floor(score)}`, 186, 26);
+
+    // Day & Timer center
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 15px monospace';
+    ctx.fillText(`DAY ${day}/${TOTAL_DAYS}  ${Math.ceil(dayTimer)}s`, 376, 26);
+
+    // Seed icon + Total Seeds right
+    px(516, 15, 12, 12, '#2b9e4b');
+    px(519, 12, 6, 6, '#70f588');
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#70f588';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText(`SEEDS: ${totalSeeds()}`, 534, 26);
+  }
+
+  function drawBottomHUD() {
+    px(0, 424, W, 56, '#121629');
+    px(0, 424, W, 2, '#2d375c');
+
+    for (const b of BUTTONS) {
+      if (b.id === 'buy') {
+        const c = CROPS[selectedCrop];
+        const canBuy = gold >= c.cost;
+        px(b.x, b.y, b.w, b.h, canBuy ? '#2b6b45' : '#252a42');
+        px(b.x + 2, b.y + 2, b.w - 4, b.h - 4, canBuy ? '#1d4d32' : '#1b2036');
+        ctx.fillStyle = canBuy ? '#7dffad' : '#6f789c';
+        ctx.font = 'bold 12px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('[B] BUY SEEDS', b.x + b.w / 2, b.y + 17);
+        ctx.fillStyle = canBuy ? '#ffe066' : '#6f789c';
+        ctx.font = '11px monospace';
+        ctx.fillText(`+3 ${c.name} ($${c.cost})`, b.x + b.w / 2, b.y + 31);
+      } else {
+        const c = CROPS[b.cropId];
+        const active = selectedCrop === b.cropId;
+        px(b.x, b.y, b.w, b.h, active ? '#ffe066' : '#2e385c');
+        px(b.x + 2, b.y + 2, b.w - 4, b.h - 4, active ? '#263054' : '#181e36');
+
+        // Mini crop color swatch
+        px(b.x + 8, b.y + 11, 14, 14, c.color);
+        px(b.x + 11, b.y + 14, 6, 6, c.accent);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = active ? '#ffffff' : '#b7c2e6';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText(`[${c.key}] ${c.name}`, b.x + 28, b.y + 17);
+
+        ctx.fillStyle = '#ffe066';
+        ctx.font = '11px monospace';
+        ctx.fillText(`$${c.cost} -> $${c.value}`, b.x + 28, b.y + 31);
+
+        // Count badge
+        ctx.textAlign = 'right';
+        ctx.fillStyle = seeds[b.cropId] > 0 ? '#70f588' : '#ff6b6b';
+        ctx.font = 'bold 13px monospace';
+        ctx.fillText(`x${seeds[b.cropId]}`, b.x + b.w - 7, b.y + 18);
+      }
+    }
+  }
+
+  function drawOverlay(title, subtitle, sub2, btnLabel) {
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.78)';
+    ctx.fillRect(0, 0, W, H);
+
+    const bw = 420, bh = 236;
+    const bx = (W - bw) / 2, by = (H - bh) / 2;
+    px(bx - 4, by - 4, bw + 8, bh + 8, '#ffe066');
+    px(bx, by, bw, bh, '#151a30');
+    px(bx + 4, by + 4, bw - 8, bh - 8, '#1d2442');
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe066';
+    ctx.font = 'bold 34px monospace';
+    ctx.fillText(title, W / 2, by + 56);
+
+    ctx.fillStyle = '#e0e7ff';
+    ctx.font = 'bold 14px monospace';
+    ctx.fillText(subtitle, W / 2, by + 96);
+
+    ctx.fillStyle = '#9db2e6';
+    ctx.font = '13px monospace';
+    ctx.fillText(sub2, W / 2, by + 124);
+
+    // Bright PLAY button
+    const pxBtn = W / 2 - 84, pyBtn = by + 154, pw = 168, ph = 46;
+    px(pxBtn, pyBtn, pw, ph, '#2bd977');
+    px(pxBtn + 3, pyBtn + 3, pw - 6, ph - 6, '#1ca658');
+    px(pxBtn + 3, pyBtn + 3, pw - 6, 4, '#5ef29e');
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(btnLabel, W / 2, pyBtn + 30);
+
+    ctx.fillStyle = '#8d9bc9';
+    ctx.font = '12px monospace';
+    ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 220);
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+
+    // Dark-grass farmyard background
+    px(0, 0, W, H, '#1b3b2b');
+    // Subtle tiled grass check
+    for (let gy = 136; gy < 424; gy += 32) {
+      for (let gx = 0; gx < W; gx += 32) {
+        if (((gx + gy) / 32) % 2 === 0) {
+          px(gx, gy, 32, 32, '#204533');
+        }
+      }
+    }
+
+    // Grass tufts & flowers
+    for (const g of grassTufts) {
+      px(g.x, g.y, 2, 5, '#2e6b4a');
+      px(g.x + 3, g.y + 1, 2, 4, '#367d57');
+      if (g.type === 'flower') {
+        px(g.x + 1, g.y - 2, 3, 3, g.color);
+      }
+    }
+
+    drawBarnAndBin();
+    drawFence();
+
+    // Draw farm soil plots
+    for (const p of plots) drawPlot(p);
+
+    // Highlight hovered plot & facing plot
+    if (state === 'playing') {
+      if (hoverPlot) drawPlotHighlight(hoverPlot, 'rgba(255,255,255,0.45)');
+      const fp = getFacingPlot();
+      if (fp) drawPlotHighlight(fp, '#ffe066');
+    }
+
+    // Draw farmer
+    drawFarmer();
+
+    // Flying coins
+    for (const fc of flyingCoins) {
+      px(fc.x - 5, fc.y - 5, 10, 10, '#e09f1f');
+      px(fc.x - 3, fc.y - 3, 6, 6, '#fff299');
+    }
+
+    // Particles
+    for (const pt of particles) {
+      px(pt.x, pt.y, pt.size, pt.size, pt.color);
+    }
+
+    // Floating texts
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 13px monospace';
+    for (const ft of floatTexts) {
+      ctx.fillStyle = '#0d1021';
+      ctx.fillText(ft.text, Math.floor(ft.x) + 1, Math.floor(ft.y) + 1);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, Math.floor(ft.x), Math.floor(ft.y));
+    }
+
+    // Toast notification
+    if (toastTimer > 0 && state === 'playing') {
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 13px monospace';
+      const tw = ctx.measureText(toastText).width + 24;
+      px(W / 2 - tw / 2, 50, tw, 24, 'rgba(18, 22, 41, 0.9)');
+      px(W / 2 - tw / 2, 72, tw, 2, '#ffe066');
+      ctx.fillStyle = '#ffe066';
+      ctx.fillText(toastText, W / 2, 66);
+    }
+
+    // Combo indicator
+    if (comboCount > 1 && comboTimer > 0 && state === 'playing') {
+      px(14, 50, 108, 24, 'rgba(18, 22, 41, 0.88)');
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ff9f43';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText(`COMBO x${comboCount}!`, 22, 67);
+    }
+
+    drawTopHUD();
+    drawBottomHUD();
+
+    if (state === 'menu') {
+      drawOverlay(
+        'PIXEL HARVEST',
+        'WASD/ARROWS: MOVE  |  SPACE/CLICK: PLANT-WATER-HARVEST',
+        '[1-3] SELECT CROP   [B] BUY SEEDS   6 DAYS TO HARVEST!',
+        'PLAY'
+      );
+    } else if (state === 'terminal') {
+      drawOverlay(
+        'GAME OVER',
+        `HARVEST EARNED: $${Math.floor(score)}   |   CROPS: ${harvestedCount}`,
+        `BEST HARVEST: $${Math.floor(bestScore)}`,
+        'PLAY AGAIN'
+      );
+    }
+  }
+
+  // Initialize menu preview
+  resetGame();
+
+  let lastTime = null;
+  function loop(now) {
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

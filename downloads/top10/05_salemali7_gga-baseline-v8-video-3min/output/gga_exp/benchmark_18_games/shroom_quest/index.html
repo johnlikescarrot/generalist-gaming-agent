@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shroom Quest</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  // Monster Roster
+  const MONSTER_TYPES = [
+    { id: 'shroom', name: 'RED SHROOM',     baseHp: 22, baseAtk: 6,  heavyAtk: 13, color: '#e63946' },
+    { id: 'slime',  name: 'SLIME KING',     baseHp: 32, baseAtk: 8,  heavyAtk: 16, color: '#38bdf8' },
+    { id: 'golem',  name: 'CRYSTAL GOLEM',  baseHp: 44, baseAtk: 10, heavyAtk: 20, color: '#a855f7' },
+    { id: 'wyrm',   name: 'MAGMA WYRM',     baseHp: 56, baseAtk: 12, heavyAtk: 24, color: '#f97316' },
+    { id: 'dragon', name: 'SHADOW DRAGON',  baseHp: 70, baseAtk: 14, heavyAtk: 28, color: '#ec4899' }
+  ];
+
+  // Skill Buttons Layout (Bottom Left)
+  const SKILLS = [
+    { id: 0, key: '1', name: 'STRIKE', cost: 0, desc: 'DMG +3MP',   x: 12,  y: 398, w: 94, h: 72, color: '#f59e0b' },
+    { id: 1, key: '2', name: 'GUARD',  cost: 0, desc: '1/2 +1.6x',  x: 112, y: 398, w: 94, h: 72, color: '#38bdf8' },
+    { id: 2, key: '3', name: 'HEAL',   cost: 5, desc: '+18 HP',     x: 212, y: 398, w: 94, h: 72, color: '#22c55e' },
+    { id: 3, key: '4', name: 'BOLT',   cost: 6, desc: 'BIG+STUN',   x: 312, y: 398, w: 94, h: 72, color: '#c084fc' }
+  ];
+
+  // Arena Anchor Coordinates
+  const HERO_BASE  = { x: 148, y: 312 };
+  const ENEMY_BASE = { x: 468, y: 238 };
+
+  // Battle State
+  let wave = 1;
+  let defeatedCount = 0;
+  let turnPhase = 'player'; // 'player' | 'hero_act' | 'enemy_act' | 'victory'
+  let phaseTimer = 0;
+  let animTime = 0;
+  let shakeTimer = 0;
+  let shakeMag = 0;
+  let hoverSkill = -1;
+
+  const hero = {
+    hp: 45, maxHp: 45,
+    mp: 14, maxMp: 20,
+    guarding: false,
+    charged: false,
+    x: HERO_BASE.x, y: HERO_BASE.y,
+    hitFlash: 0,
+    pose: 'idle'
+  };
+
+  let enemy = null;
+  let battleLog = 'CHOOSE A SKILL! [1-4] OR CLICK';
+
+  // Visual FX
+  let stars = [];
+  let particles = [];
+  let floatTexts = [];
+  let slashFx = null; // { x, y, timer, type }
+  let boltFx = null;  // { x, y, timer, points }
+  let fireballFx = null; // { sx, sy, tx, ty, t, color }
+
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 48; i++) {
+      stars.push({
+        x: Math.floor(Math.random() * W),
+        y: Math.floor(Math.random() * 145) + 4,
+        size: Math.random() < 0.25 ? 3 : 2,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function spawnEnemy(waveNum) {
+    const tier = Math.floor((waveNum - 1) / MONSTER_TYPES.length);
+    const tpl = MONSTER_TYPES[(waveNum - 1) % MONSTER_TYPES.length];
+    const hpScale = 1 + tier * 0.55;
+    const atkScale = 1 + tier * 0.35;
+    const maxHp = Math.round(tpl.baseHp * hpScale);
+
+    enemy = {
+      type: tpl.id,
+      name: tier > 0 ? `ELITE ${tpl.name}` : tpl.name,
+      color: tpl.color,
+      hp: maxHp,
+      maxHp,
+      atk: Math.round(tpl.baseAtk * atkScale),
+      heavyAtk: Math.round(tpl.heavyAtk * atkScale),
+      intent: 'attack', // 'attack' | 'heavy' | 'stunned'
+      stunned: false,
+      turnCount: 0,
+      x: ENEMY_BASE.x,
+      y: ENEMY_BASE.y,
+      hitFlash: 0,
+      enterAnim: 1.0
+    };
+    pickNextIntent();
+  }
+
+  function pickNextIntent() {
+    if (!enemy) return;
+    if (enemy.stunned) {
+      enemy.intent = 'stunned';
+      return;
+    }
+    enemy.turnCount++;
+    // Telegraph heavy attack roughly every 3rd turn (or random chance after turn 1)
+    if (enemy.turnCount > 1 && (enemy.turnCount % 3 === 0 || Math.random() < 0.28)) {
+      enemy.intent = 'heavy';
+    } else {
+      enemy.intent = 'attack';
+    }
+  }
+
+  function resetGame() {
+    score = 0;
+    wave = 1;
+    defeatedCount = 0;
+    turnPhase = 'player';
+    phaseTimer = 0;
+    shakeTimer = 0;
+
+    hero.hp = 45; hero.maxHp = 45;
+    hero.mp = 14; hero.maxMp = 20;
+    hero.guarding = false;
+    hero.charged = false;
+    hero.x = HERO_BASE.x; hero.y = HERO_BASE.y;
+    hero.hitFlash = 0;
+    hero.pose = 'idle';
+
+    particles = [];
+    floatTexts = [];
+    slashFx = null;
+    boltFx = null;
+    fireballFx = null;
+
+    initStars();
+    spawnEnemy(1);
+    battleLog = 'A WILD RED SHROOM APPEARS!';
+  }
+
+  function startGame() {
+    resetGame();
+    state = 'playing';
+  }
+
+  function spawnParticles(x, y, color, count, speed) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = (0.3 + Math.random() * 0.9) * speed;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s - 25,
+        size: Math.random() < 0.5 ? 4 : 5,
+        color,
+        life: 0.35 + Math.random() * 0.4
+      });
+    }
+  }
+
+  function spawnFloat(x, y, text, color, big) {
+    floatTexts.push({ x, y, text, color, life: 1.05, big: !!big });
+  }
+
+  function triggerShake(mag, dur) {
+    shakeMag = mag;
+    shakeTimer = dur;
+  }
+
+  function dealDamageToEnemy(rawDmg, isBolt) {
+    const mult = hero.charged ? 1.6 : 1.0;
+    const wasCharged = hero.charged;
+    hero.charged = false;
+    const dmg = Math.max(1, Math.round(rawDmg * mult));
+    const actual = Math.min(enemy.hp, dmg);
+    enemy.hp = Math.max(0, enemy.hp - dmg);
+    enemy.hitFlash = 0.22;
+
+    // Score: +5 per damage dealt
+    addScore(actual * 5);
+
+    triggerShake(wasCharged || isBolt ? 7 : 4, 0.22);
+    spawnParticles(enemy.x, enemy.y - 10, isBolt ? '#e0aaff' : '#ffe066', 14, 120);
+    spawnParticles(enemy.x, enemy.y - 10, enemy.color, 8, 95);
+    const label = wasCharged ? `-${dmg} CRIT!` : `-${dmg}`;
+    spawnFloat(enemy.x, enemy.y - 46, label, wasCharged ? '#ffe066' : '#ff6b6b', true);
+
+    if (isBolt && enemy.hp > 0 && Math.random() < 0.48) {
+      enemy.stunned = true;
+      enemy.intent = 'stunned';
+      spawnFloat(enemy.x, enemy.y - 70, 'STUNNED!', '#64f5ff', false);
+    }
+
+    if (enemy.hp <= 0) {
+      defeatedCount++;
+      addScore(150);
+      spawnParticles(enemy.x, enemy.y, '#ffe066', 24, 150);
+      spawnFloat(enemy.x, enemy.y - 78, '+150 DEFEATED!', '#5ef296', true);
+      battleLog = `${enemy.name} DEFEATED! +150 PTS!`;
+      turnPhase = 'victory';
+      phaseTimer = 0.85;
+      return true;
+    }
+    return false;
+  }
+
+  function useSkill(skillId) {
+    if (state !== 'playing' || turnPhase !== 'player') return;
+    const sk = SKILLS[skillId];
+    if (!sk) return;
+
+    if (hero.mp < sk.cost) {
+      spawnFloat(hero.x, hero.y - 48, 'NEED MP!', '#ff6b6b', false);
+      battleLog = `NOT ENOUGH MP FOR ${sk.name}!`;
+      return;
+    }
+
+    hero.guarding = false;
+    hero.mp -= sk.cost;
+
+    if (skillId === 0) {
+      // STRIKE: reliable physical slash (0 MP, +3 MP)
+      hero.pose = 'attack';
+      hero.mp = Math.min(hero.maxMp, hero.mp + 3);
+      const dmg = 8 + Math.floor(Math.random() * 3); // 8-10
+      slashFx = { x: enemy.x, y: enemy.y - 10, timer: 0.32, color: '#fff3b0' };
+      battleLog = 'FOX HERO USES STRIKE! (+3 MP)';
+      const died = dealDamageToEnemy(dmg, false);
+      if (!died) {
+        turnPhase = 'hero_act';
+        phaseTimer = 0.42;
+      }
+    } else if (skillId === 1) {
+      // GUARD: halves incoming damage + charges next attack 1.6x + restores +5 MP
+      hero.pose = 'guard';
+      hero.guarding = true;
+      hero.charged = true;
+      hero.mp = Math.min(hero.maxMp, hero.mp + 5);
+      spawnParticles(hero.x, hero.y - 10, '#38bdf8', 12, 85);
+      spawnFloat(hero.x, hero.y - 48, 'GUARD +1.6x!', '#64f5ff', false);
+      spawnFloat(hero.x, hero.y - 68, '+5 MP', '#38bdf8', false);
+      battleLog = 'GUARD UP! NEXT HIT x1.6 & +5 MP!';
+      turnPhase = 'hero_act';
+      phaseTimer = 0.42;
+    } else if (skillId === 2) {
+      // HEAL: 5 MP, restores +18 HP
+      hero.pose = 'heal';
+      const healed = Math.min(hero.maxHp - hero.hp, 18);
+      hero.hp = Math.min(hero.maxHp, hero.hp + 18);
+      spawnParticles(hero.x, hero.y - 12, '#4ade80', 16, 90);
+      spawnFloat(hero.x, hero.y - 48, `+${healed || 18} HP`, '#5ef296', true);
+      battleLog = 'FOX HERO HEALS +18 HP!';
+      turnPhase = 'hero_act';
+      phaseTimer = 0.42;
+    } else if (skillId === 3) {
+      // LIGHTNING BOLT: 6 MP, high-damage magic burst with stun chance
+      hero.pose = 'cast';
+      const dmg = 15 + Math.floor(Math.random() * 4); // 15-18
+      // Build jagged lightning polyline from sky to enemy
+      const pts = [];
+      for (let i = 0; i <= 7; i++) {
+        pts.push({
+          x: enemy.x + (i === 0 || i === 7 ? 0 : (Math.random() - 0.5) * 34),
+          y: 20 + ((enemy.y - 20) * i) / 7
+        });
+      }
+      boltFx = { timer: 0.36, points: pts };
+      battleLog = 'LIGHTNING BOLT STRIKES THE ENEMY!';
+      const died = dealDamageToEnemy(dmg, true);
+      if (!died) {
+        turnPhase = 'hero_act';
+        phaseTimer = 0.46;
+      }
+    }
+  }
+
+  function executeEnemyTurn() {
+    if (!enemy || enemy.hp <= 0) return;
+
+    if (enemy.stunned) {
+      enemy.stunned = false;
+      spawnParticles(enemy.x, enemy.y - 20, '#64f5ff', 8, 60);
+      spawnFloat(enemy.x, enemy.y - 48, 'RECOVERING...', '#64f5ff', false);
+      battleLog = `${enemy.name} WAS STUNNED!`;
+      hero.guarding = false;
+      pickNextIntent();
+      turnPhase = 'enemy_act';
+      phaseTimer = 0.42;
+      return;
+    }
+
+    const isHeavy = enemy.intent === 'heavy';
+    let dmg = isHeavy ? enemy.heavyAtk : enemy.atk;
+    dmg += Math.floor(Math.random() * 3) - 1;
+    if (hero.guarding) {
+      dmg = Math.max(1, Math.floor(dmg * 0.5));
+    }
+
+    fireballFx = {
+      sx: enemy.x - 24, sy: enemy.y - 8,
+      tx: hero.x + 10,  ty: hero.y - 12,
+      t: 0,
+      color: isHeavy ? '#ff4d6d' : '#ff9f1c',
+      dmg,
+      isHeavy,
+      guarded: hero.guarding,
+      hitApplied: false
+    };
+
+    battleLog = isHeavy
+      ? `${enemy.name} UNLEASHES HEAVY BLAST!`
+      : `${enemy.name} ATTACKS!`;
+    turnPhase = 'enemy_act';
+    phaseTimer = 0.52;
+  }
+
+  function getMousePos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousemove', e => {
+    const m = getMousePos(e);
+    hoverSkill = -1;
+    for (const sk of SKILLS) {
+      if (m.x >= sk.x && m.x <= sk.x + sk.w && m.y >= sk.y && m.y <= sk.y + sk.h) {
+        hoverSkill = sk.id;
+        break;
+      }
+    }
+  });
+
+  canvas.addEventListener('mousedown', e => {
+    canvas.focus();
+    const m = getMousePos(e);
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+    for (const sk of SKILLS) {
+      if (m.x >= sk.x && m.x <= sk.x + sk.w && m.y >= sk.y && m.y <= sk.y + sk.h) {
+        useSkill(sk.id);
+        return;
+      }
+    }
+  });
+
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
+      e.preventDefault();
+    }
+    if (e.repeat) return;
+
+    if (state === 'menu') {
+      if (e.code === 'Space' || e.code === 'Enter') startGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyR') startGame();
+      return;
+    }
+
+    if (e.code === 'Digit1') useSkill(0);
+    else if (e.code === 'Digit2') useSkill(1);
+    else if (e.code === 'Digit3') useSkill(2);
+    else if (e.code === 'Digit4') useSkill(3);
+    else if (e.code === 'Space' || e.code === 'Enter') useSkill(0);
+  });
+
+  function update(dt) {
+    animTime += dt;
+    if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+    if (hero.hitFlash > 0) hero.hitFlash = Math.max(0, hero.hitFlash - dt);
+    if (enemy && enemy.hitFlash > 0) enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
+    if (enemy && enemy.enterAnim > 0) enemy.enterAnim = Math.max(0, enemy.enterAnim - dt * 2.5);
+
+    if (slashFx) {
+      slashFx.timer -= dt;
+      if (slashFx.timer <= 0) slashFx = null;
+    }
+    if (boltFx) {
+      boltFx.timer -= dt;
+      if (boltFx.timer <= 0) boltFx = null;
+    }
+
+    // Update enemy projectile FX
+    if (fireballFx) {
+      fireballFx.t += dt * 3.8;
+      if (fireballFx.t >= 1 && !fireballFx.hitApplied) {
+        fireballFx.hitApplied = true;
+        hero.hp = Math.max(0, hero.hp - fireballFx.dmg);
+        hero.hitFlash = 0.25;
+        triggerShake(fireballFx.isHeavy ? 8 : 5, 0.24);
+        spawnParticles(hero.x, hero.y - 12, fireballFx.color, 16, 120);
+        const tag = fireballFx.guarded ? `-${fireballFx.dmg} GUARD!` : `-${fireballFx.dmg}`;
+        spawnFloat(hero.x, hero.y - 48, tag, fireballFx.guarded ? '#64f5ff' : '#ff4d6d', true);
+        hero.guarding = false;
+        fireballFx = null;
+
+        if (hero.hp <= 0) {
+          state = 'terminal';
+          return;
+        }
+        pickNextIntent();
+      }
+    }
+
+    // Hero lunge position
+    const targetHeroX = (turnPhase === 'hero_act' && hero.pose === 'attack') ? HERO_BASE.x + 70 : HERO_BASE.x;
+    const targetHeroY = (turnPhase === 'hero_act' && hero.pose === 'attack') ? HERO_BASE.y - 24 : HERO_BASE.y;
+    hero.x += (targetHeroX - hero.x) * Math.min(1, dt * 16);
+    hero.y += (targetHeroY - hero.y) * Math.min(1, dt * 16);
+
+    if (state === 'playing') {
+      if (turnPhase === 'hero_act') {
+        phaseTimer -= dt;
+        if (phaseTimer <= 0) {
+          hero.pose = 'idle';
+          executeEnemyTurn();
+        }
+      } else if (turnPhase === 'enemy_act') {
+        phaseTimer -= dt;
+        if (phaseTimer <= 0 && !fireballFx) {
+          turnPhase = 'player';
+          hero.pose = 'idle';
+        }
+      } else if (turnPhase === 'victory') {
+        phaseTimer -= dt;
+        if (phaseTimer <= 0) {
+          // Restore +10 HP and +5 MP between waves
+          hero.hp = Math.min(hero.maxHp, hero.hp + 10);
+          hero.mp = Math.min(hero.maxMp, hero.mp + 5);
+          hero.guarding = false;
+          wave++;
+          spawnEnemy(wave);
+          spawnFloat(hero.x, hero.y - 54, '+10 HP  +5 MP', '#5ef296', false);
+          battleLog = `WAVE ${wave}: ${enemy.name} APPROACHES!`;
+          turnPhase = 'player';
+        }
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 180 * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const f = floatTexts[i];
+      f.y -= 34 * dt;
+      f.life -= dt;
+      if (f.life <= 0) floatTexts.splice(i, 1);
+    }
+  }
+
+  function px(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+  }
+
+  function drawSkyAndMountains() {
+    // Stepped starry indigo night sky bands
+    px(0, 0,   W, 55, '#0c1026');
+    px(0, 55,  W, 55, '#12183b');
+    px(0, 110, W, 55, '#1a2352');
+    px(0, 165, W, 42, '#22306b');
+
+    // Twinkling pixel stars
+    for (const s of stars) {
+      const bright = Math.sin(animTime * 3 + s.phase) > -0.2;
+      px(s.x, s.y, s.size, s.size, bright ? '#eef4ff' : '#6e7db8');
+    }
+
+    // Crescent pixel moon (upper center-right)
+    px(368, 28, 22, 22, '#fff0a6');
+    px(372, 24, 14, 30, '#fff0a6');
+    px(364, 32, 30, 14, '#fff0a6');
+    px(376, 26, 18, 20, '#0c1026'); // crescent cutout
+
+    // Far pixel mountain ridge
+    const peaksFar = [
+      [0, 160, 130], [95, 132, 165], [220, 144, 150], [340, 126, 180], [490, 140, 170]
+    ];
+    for (const [mx, my, mw] of peaksFar) {
+      const half = Math.floor(mw / 2);
+      for (let step = 0; step < 205 - my; step += 4) {
+        const w = Math.min(mw, Math.floor((step / (205 - my)) * mw) + 12);
+        px(mx + half - w / 2, my + step, w, 4, step < 14 ? '#4a5d9e' : '#1b2654');
+      }
+    }
+
+    // Near darker mountain ridge + pine tree silhouette
+    const peaksNear = [[40, 168, 120], [190, 160, 140], [390, 164, 150], [540, 158, 120]];
+    for (const [mx, my, mw] of peaksNear) {
+      const half = Math.floor(mw / 2);
+      for (let step = 0; step < 205 - my; step += 4) {
+        const w = Math.min(mw, Math.floor((step / (205 - my)) * mw) + 10);
+        px(mx + half - w / 2, my + step, w, 4, '#131d42');
+      }
+    }
+  }
+
+  function drawBattleground() {
+    // Vibrant emerald-green checkered perspective battleground (y: 204..386)
+    const startY = 204, endY = 386;
+    const rows = 9;
+    let curY = startY;
+    for (let r = 0; r < rows; r++) {
+      const t0 = r / rows;
+      const t1 = (r + 1) / rows;
+      const rowH = Math.ceil((endY - startY) * (0.06 + t0 * 0.12));
+      const y = curY;
+      curY += rowH;
+      const tileW = 28 + r * 6;
+      const numCols = Math.ceil(W / tileW) + 2;
+      const startX = Math.floor(W / 2 - (numCols / 2) * tileW);
+
+      const darkA  = r < 3 ? '#186b3a' : (r < 6 ? '#1f8548' : '#259c54');
+      const lightA = r < 3 ? '#208247' : (r < 6 ? '#2aa35a' : '#32bd68');
+
+      for (let c = 0; c < numCols; c++) {
+        const x = startX + c * tileW;
+        px(x, y, tileW + 1, rowH + 1, (r + c) % 2 === 0 ? darkA : lightA);
+      }
+    }
+    // Horizon crisp grass trim
+    px(0, startY, W, 3, '#104a29');
+  }
+
+  function drawFoxHero() {
+    const x = Math.floor(hero.x);
+    const y = Math.floor(hero.y);
+    const bob = Math.round(Math.sin(animTime * 5) * 2);
+    const flash = hero.hitFlash > 0 && Math.floor(animTime * 30) % 2 === 0;
+
+    // Ground shadow
+    px(x - 28, y + 18, 56, 12, 'rgba(0,0,0,0.35)');
+
+    // Guard / Charge Aura
+    if (hero.guarding) {
+      px(x - 36, y - 46, 72, 70, 'rgba(56, 189, 248, 0.25)');
+      px(x - 36, y - 46, 72, 4, '#64f5ff');
+      px(x - 36, y + 20, 72, 4, '#64f5ff');
+    } else if (hero.charged) {
+      const glow = Math.sin(animTime * 12) > 0 ? '#ffe066' : '#f59e0b';
+      px(x - 32, y + 14, 64, 6, glow);
+    }
+
+    const fur   = flash ? '#ffffff' : '#f57c20';
+    const furD  = flash ? '#ffffff' : '#c95612';
+    const cream = '#fff5e4';
+    const scarf = flash ? '#ffffff' : '#2b6cb0';
+
+    // Fluffy orange fox tail with white tip (behind left)
+    px(x - 36, y - 4 + bob, 20, 14, fur);
+    px(x - 42, y - 10 + bob, 14, 12, fur);
+    px(x - 44, y - 14 + bob, 10, 8, cream);
+
+    // Legs / boots
+    px(x - 14, y + 8, 10, 14, '#4a2b1d');
+    px(x + 6,  y + 8, 10, 14, '#4a2b1d');
+
+    // Body & tunic
+    px(x - 16, y - 14 + bob, 32, 24, '#2c5282');
+    px(x - 10, y - 12 + bob, 20, 18, '#3b82f6');
+    px(x - 16, y + 4 + bob, 32, 5, '#7c4a26'); // belt
+    px(x - 3,  y + 4 + bob, 6, 5, '#ffe066');  // buckle
+
+    // Flowing blue scarf
+    px(x - 24, y - 14 + bob, 12, 8, scarf);
+    px(x - 16, y - 18 + bob, 32, 7, '#60a5fa');
+
+    // Fox Head
+    px(x - 18, y - 40 + bob, 36, 24, fur);
+    // Pointy Fox Ears
+    px(x - 18, y - 52 + bob, 10, 14, fur);
+    px(x - 15, y - 48 + bob, 4, 8, '#3b1f1a');
+    px(x + 8,  y - 52 + bob, 10, 14, fur);
+    px(x + 11, y - 48 + bob, 4, 8, '#3b1f1a');
+    // White cheeks & muzzle
+    px(x - 14, y - 24 + bob, 28, 8, cream);
+    px(x + 6,  y - 28 + bob, 14, 8, cream);
+    px(x + 16, y - 28 + bob, 4, 4, '#1a1c2c'); // nose
+    // Expressive eyes
+    px(x - 4, y - 34 + bob, 5, 6, '#14182b');
+    px(x - 3, y - 33 + bob, 2, 2, '#ffffff');
+    px(x + 8, y - 34 + bob, 5, 6, '#14182b');
+    px(x + 9, y - 33 + bob, 2, 2, '#ffffff');
+
+    // Hero Pixel Sword (right hand)
+    const swAng = hero.pose === 'attack' ? -14 : 0;
+    px(x + 18, y - 12 + bob, 8, 8, furD); // paw
+    px(x + 22, y - 18 + bob + swAng, 14, 4, '#ffe066'); // crossguard
+    px(x + 26, y - 48 + bob + swAng, 6, 32, '#d8e4ff'); // blade
+    px(x + 28, y - 52 + bob + swAng, 3, 36, '#ffffff'); // edge glint
+
+    // Buckler shield when guarding
+    if (hero.guarding) {
+      px(x + 14, y - 22 + bob, 16, 26, '#38bdf8');
+      px(x + 17, y - 19 + bob, 10, 20, '#0284c7');
+      px(x + 20, y - 12 + bob, 4, 6, '#ffe066');
+    }
+  }
+
+  function drawMonster() {
+    if (!enemy || (enemy.hp <= 0 && turnPhase !== 'victory')) return;
+    if (enemy.hp <= 0 && Math.floor(animTime * 20) % 2 === 0) return; // death flicker
+
+    const enterOff = enemy.enterAnim * 140;
+    const x = Math.floor(enemy.x + enterOff);
+    const y = Math.floor(enemy.y);
+    const bob = Math.round(Math.sin(animTime * 4.2) * 3);
+    const flash = enemy.hitFlash > 0 && Math.floor(animTime * 30) % 2 === 0;
+
+    // Ground shadow
+    px(x - 42, y + 28, 84, 16, 'rgba(0,0,0,0.38)');
+
+    if (enemy.type === 'shroom') {
+      // Giant Red-Capped White-Spotted Mushroom Monster!
+      const capR = flash ? '#ffffff' : '#d62839';
+      const capL = flash ? '#ffffff' : '#ef476f';
+      const stalk = flash ? '#ffffff' : '#f4e4c1';
+      const stalkS = flash ? '#ffffff' : '#d9c298';
+
+      // Stubby feet
+      px(x - 24, y + 20, 16, 12, stalkS);
+      px(x + 8,  y + 20, 16, 12, stalkS);
+      // Plump stalk body
+      px(x - 26, y - 12 + bob, 52, 36, stalk);
+      px(x - 26, y - 12 + bob, 8, 36, stalkS);
+      // Angry cute eyes & mouth
+      px(x - 16, y + 2 + bob, 8, 10, '#14182b');
+      px(x - 14, y + 4 + bob, 3, 3, '#ffffff');
+      px(x + 6,  y + 2 + bob, 8, 10, '#14182b');
+      px(x + 8,  y + 4 + bob, 3, 3, '#ffffff');
+      // Eyebrows
+      px(x - 18, y - 2 + bob, 12, 4, '#592525');
+      px(x + 4,  y - 2 + bob, 12, 4, '#592525');
+      px(x - 5,  y + 14 + bob, 10, 4, '#8f2d38');
+
+      // Giant Mushroom Cap
+      px(x - 46, y - 34 + bob, 92, 26, capR);
+      px(x - 38, y - 50 + bob, 76, 20, capR);
+      px(x - 26, y - 60 + bob, 52, 14, capL);
+      // Cap underside gills
+      px(x - 42, y - 10 + bob, 84, 6, '#e6cca0');
+      // Crisp white spots!
+      px(x - 32, y - 32 + bob, 14, 12, '#fff8eb');
+      px(x - 4,  y - 50 + bob, 16, 14, '#fff8eb');
+      px(x + 20, y - 34 + bob, 14, 12, '#fff8eb');
+      px(x - 18, y - 48 + bob, 8, 8, '#fff8eb');
+    } else if (enemy.type === 'slime') {
+      // Slime King with Golden Crown
+      const body = flash ? '#ffffff' : '#0ea5e9';
+      const hi   = flash ? '#ffffff' : '#7dd3fc';
+      const dark = flash ? '#ffffff' : '#0369a1';
+      px(x - 44, y - 8 + bob, 88, 38, dark);
+      px(x - 40, y - 24 + bob, 80, 50, body);
+      px(x - 28, y - 36 + bob, 56, 20, body);
+      px(x - 24, y - 30 + bob, 16, 10, hi);
+      // Eyes
+      px(x - 18, y - 6 + bob, 10, 12, '#0c1026');
+      px(x - 15, y - 4 + bob, 4, 4, '#ffffff');
+      px(x + 8,  y - 6 + bob, 10, 12, '#0c1026');
+      px(x + 11, y - 4 + bob, 4, 4, '#ffffff');
+      // Golden Crown
+      px(x - 18, y - 50 + bob, 36, 16, '#f59e0b');
+      px(x - 18, y - 58 + bob, 8, 10, '#ffe066');
+      px(x - 4,  y - 60 + bob, 8, 12, '#ffe066');
+      px(x + 10, y - 58 + bob, 8, 10, '#ffe066');
+      px(x - 3,  y - 46 + bob, 6, 6, '#ef4444');
+    } else if (enemy.type === 'golem') {
+      // Crystal Golem
+      const stone = flash ? '#ffffff' : '#475569';
+      const rock  = flash ? '#ffffff' : '#64748b';
+      const crys  = flash ? '#ffffff' : '#c084fc';
+      // Legs & massive fists
+      px(x - 26, y + 12, 18, 22, stone);
+      px(x + 8,  y + 12, 18, 22, stone);
+      px(x - 48, y - 16 + bob, 18, 34, rock);
+      px(x + 30, y - 16 + bob, 18, 34, rock);
+      // Torso
+      px(x - 32, y - 36 + bob, 64, 50, rock);
+      px(x - 20, y - 54 + bob, 40, 20, stone);
+      // Glowing purple crystals & core
+      px(x - 12, y - 20 + bob, 24, 20, '#7e22ce');
+      px(x - 6,  y - 14 + bob, 12, 10, '#f0abfc');
+      px(x - 28, y - 56 + bob, 12, 18, crys);
+      px(x + 16, y - 58 + bob, 12, 20, crys);
+      // Glowing eyes
+      px(x - 12, y - 46 + bob, 8, 6, '#f0abfc');
+      px(x + 4,  y - 46 + bob, 8, 6, '#f0abfc');
+    } else if (enemy.type === 'wyrm') {
+      // Magma Wyrm
+      const red = flash ? '#ffffff' : '#dc2626';
+      const org = flash ? '#ffffff' : '#f97316';
+      const ylw = flash ? '#ffffff' : '#fde047';
+      // Coiled body & wings
+      px(x - 48, y - 38 + bob, 26, 24, '#991b1b');
+      px(x + 22, y - 38 + bob, 26, 24, '#991b1b');
+      px(x - 28, y - 24 + bob, 56, 52, red);
+      px(x - 16, y - 16 + bob, 32, 40, org);
+      px(x - 22, y - 48 + bob, 44, 26, red);
+      // Horns
+      px(x - 26, y - 62 + bob, 8, 16, ylw);
+      px(x + 18, y - 62 + bob, 8, 16, ylw);
+      // Glowing magma eyes
+      px(x - 14, y - 38 + bob, 10, 6, ylw);
+      px(x + 4,  y - 38 + bob, 10, 6, ylw);
+    } else {
+      // Shadow Dragon
+      const obs = flash ? '#ffffff' : '#1e1b4b';
+      const pur = flash ? '#ffffff' : '#581c87';
+      const mag = flash ? '#ffffff' : '#f43f5e';
+      // Wide bat wings
+      px(x - 58, y - 46 + bob, 32, 34, pur);
+      px(x + 26, y - 46 + bob, 32, 34, pur);
+      px(x - 52, y - 40 + bob, 22, 24, obs);
+      px(x + 30, y - 40 + bob, 22, 24, obs);
+      // Dragon body & head
+      px(x - 26, y - 22 + bob, 52, 52, obs);
+      px(x - 14, y - 14 + bob, 28, 36, '#3b0764');
+      px(x - 22, y - 50 + bob, 44, 28, obs);
+      // Glowing magenta eyes & horns
+      px(x - 24, y - 64 + bob, 8, 16, mag);
+      px(x + 16, y - 64 + bob, 8, 16, mag);
+      px(x - 14, y - 38 + bob, 10, 6, mag);
+      px(x + 4,  y - 38 + bob, 10, 6, mag);
+    }
+
+    // Visual Intent Badge above Monster Head
+    if (enemy.hp > 0) {
+      const iy = y - 82 + Math.round(Math.sin(animTime * 6) * 2);
+      if (enemy.intent === 'stunned') {
+        px(x - 46, iy - 14, 92, 22, 'rgba(14, 20, 42, 0.9)');
+        px(x - 46, iy + 6, 92, 2, '#64f5ff');
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#64f5ff';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText('STUNNED!', x, iy + 1);
+      } else if (enemy.intent === 'heavy') {
+        const pulse = Math.sin(animTime * 12) > 0;
+        px(x - 62, iy - 15, 124, 24, pulse ? '#591124' : '#3a0d1c');
+        px(x - 62, iy - 15, 124, 2, '#ff4d6d');
+        px(x - 62, iy + 7,  124, 2, '#ff4d6d');
+        // Pixel flame icon
+        px(x - 54, iy - 9, 8, 12, '#ff6b35');
+        px(x - 52, iy - 12, 4, 8, '#ffe066');
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffe066';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText(`CHARGING! ${enemy.heavyAtk}`, x + 6, iy + 1);
+      } else {
+        px(x - 44, iy - 14, 88, 22, 'rgba(14, 20, 42, 0.88)');
+        px(x - 44, iy + 6, 88, 2, '#ff9f1c');
+        // Mini sword pixel icon
+        px(x - 36, iy - 8, 8, 8, '#e2e8f0');
+        px(x - 38, iy - 2, 6, 3, '#f59e0b');
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffd166';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText(`ATK ${enemy.atk}`, x + 6, iy + 1);
+      }
+    }
+  }
+
+  function drawTopHUD() {
+    // Top-Left Enemy Name & HP Bar panel
+    px(12, 12, 256, 62, '#121629');
+    px(14, 14, 252, 58, '#1b2240');
+    px(12, 12, 256, 2, '#ef476f');
+
+    if (enemy) {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText(enemy.name, 22, 33);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText(`WAVE ${wave}`, 258, 33);
+
+      // Enemy HP Bar
+      const bx = 22, by = 43, bw = 166, bh = 18;
+      px(bx, by, bw, bh, '#0d1021');
+      const ratio = Math.max(0, enemy.hp / enemy.maxHp);
+      px(bx + 2, by + 2, Math.floor((bw - 4) * ratio), bh - 4, '#ef476f');
+      px(bx + 2, by + 2, Math.floor((bw - 4) * ratio), 4, '#ff85a1');
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffd6e0';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText(`${enemy.hp}/${enemy.maxHp}`, 258, 57);
+    }
+
+    // Top-Right Score & Wave Kills panel
+    px(440, 12, 188, 52, '#121629');
+    px(442, 14, 184, 48, '#1b2240');
+    px(440, 12, 188, 2, '#ffe066');
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9aa8d6';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText('SCORE:', 452, 33);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffe066';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText(`${Math.floor(score)}`, 616, 34);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9aa8d6';
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText(`SLAIN: ${defeatedCount}`, 452, 52);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#73ffba';
+    ctx.fillText(`BEST: ${Math.floor(bestScore)}`, 616, 52);
+  }
+
+  function drawSkillIcon(sk) {
+    const cx = sk.x + 47, cy = sk.y + 24;
+    if (sk.id === 0) {
+      // Pixel Sword
+      px(cx - 2, cy - 12, 5, 16, '#e2e8f0');
+      px(cx - 7, cy + 2, 15, 4, '#f59e0b');
+      px(cx - 2, cy + 6, 5, 6, '#92400e');
+    } else if (sk.id === 1) {
+      // Pixel Shield
+      px(cx - 10, cy - 11, 20, 18, '#38bdf8');
+      px(cx - 7,  cy - 8,  14, 12, '#0284c7');
+      px(cx - 6,  cy + 7,  12, 5,  '#38bdf8');
+      px(cx - 2,  cy - 5,  4,  8,  '#ffe066');
+    } else if (sk.id === 2) {
+      // Pixel Heal Cross
+      px(cx - 4,  cy - 11, 8, 22, '#4ade80');
+      px(cx - 11, cy - 4,  22, 8, '#4ade80');
+      px(cx - 2,  cy - 9,  4, 18, '#bbf7d0');
+    } else {
+      // Pixel Lightning Bolt
+      px(cx - 2, cy - 13, 10, 6, '#fde047');
+      px(cx - 7, cy - 7,  14, 6, '#facc15');
+      px(cx - 2, cy - 1,  10, 6, '#e879f9');
+      px(cx - 5, cy + 5,  8,  7, '#c084fc');
+    }
+  }
+
+  function drawBottomHUD() {
+    // Bottom battle command console
+    px(0, 386, W, 94, '#121629');
+    px(0, 386, W, 3, '#384675');
+
+    // Battle Log strip just above HUD
+    px(12, 360, W - 24, 22, 'rgba(18, 22, 41, 0.86)');
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#e0e7ff';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(battleLog, W / 2, 375);
+
+    // 4 Skill Buttons on left
+    const canAct = state === 'playing' && turnPhase === 'player';
+    for (const sk of SKILLS) {
+      const affordable = hero.mp >= sk.cost;
+      const enabled = canAct && affordable;
+      const hovered = hoverSkill === sk.id && enabled;
+
+      px(sk.x, sk.y, sk.w, sk.h, hovered ? '#ffe066' : (enabled ? sk.color : '#28304d'));
+      px(sk.x + 2, sk.y + 2, sk.w - 4, sk.h - 4, hovered ? '#28345e' : (enabled ? '#1a2240' : '#14182c'));
+
+      drawSkillIcon(sk);
+
+      // Hotkey badge top-left
+      px(sk.x + 4, sk.y + 4, 16, 15, enabled ? sk.color : '#2e3654');
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0d1021';
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText(sk.key, sk.x + 12, sk.y + 15);
+
+      // MP Cost badge top-right
+      if (sk.cost > 0) {
+        ctx.textAlign = 'right';
+        ctx.fillStyle = affordable ? '#64f5ff' : '#ff6b6b';
+        ctx.font = 'bold 10px monospace';
+        ctx.fillText(`${sk.cost}MP`, sk.x + sk.w - 5, sk.y + 14);
+      }
+
+      // Label & Effect
+      ctx.textAlign = 'center';
+      ctx.fillStyle = enabled ? '#ffffff' : '#657096';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText(sk.name, sk.x + sk.w / 2, sk.y + 52);
+
+      ctx.fillStyle = enabled ? '#b4c5f0' : '#4a5375';
+      ctx.font = '10px monospace';
+      ctx.fillText(sk.desc, sk.x + sk.w / 2, sk.y + 65);
+    }
+
+    // Right side: Hero HP & MP Bars
+    const rx = 416, ry = 396, rw = 212, rh = 76;
+    px(rx, ry, rw, rh, '#2d375c');
+    px(rx + 2, ry + 2, rw - 4, rh - 4, '#181f38');
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffb84d';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText('FOX HERO', rx + 10, ry + 18);
+
+    if (hero.charged) {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffe066';
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('CHARGED x1.6!', rx + rw - 10, ry + 18);
+    }
+
+    // Hero HP Bar
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#5ef296';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText('HP', rx + 10, ry + 39);
+
+    px(rx + 34, ry + 27, 114, 15, '#0d1021');
+    const hpRatio = Math.max(0, hero.hp / hero.maxHp);
+    const hpCol = hpRatio < 0.3 ? '#ef4444' : '#22c55e';
+    px(rx + 36, ry + 29, Math.floor(110 * hpRatio), 11, hpCol);
+    px(rx + 36, ry + 29, Math.floor(110 * hpRatio), 3, '#86efac');
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(`${hero.hp}/${hero.maxHp}`, rx + rw - 8, ry + 39);
+
+    // Hero MP Bar
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64f5ff';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText('MP', rx + 10, ry + 62);
+
+    px(rx + 34, ry + 50, 114, 15, '#0d1021');
+    const mpRatio = Math.max(0, hero.mp / hero.maxMp);
+    px(rx + 36, ry + 52, Math.floor(110 * mpRatio), 11, '#38bdf8');
+    px(rx + 36, ry + 52, Math.floor(110 * mpRatio), 3, '#bae6fd');
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(`${hero.mp}/${hero.maxMp}`, rx + rw - 8, ry + 62);
+  }
+
+  function drawFX() {
+    // Pixel slash arc
+    if (slashFx) {
+      const p = 1 - slashFx.timer / 0.32;
+      const sx = slashFx.x - 36 + p * 72;
+      const sy = slashFx.y - 36 + p * 72;
+      for (let i = -3; i <= 3; i++) {
+        px(sx + i * 7, sy + i * 7, 12, 8, '#ffffff');
+        px(sx + i * 7 + 4, sy + i * 7 - 2, 8, 6, '#ffe066');
+      }
+    }
+
+    // Lightning bolt
+    if (boltFx) {
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      boltFx.points.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // Enemy fireball/blast projectile
+    if (fireballFx) {
+      const u = Math.min(1, fireballFx.t);
+      const fx = fireballFx.sx + (fireballFx.tx - fireballFx.sx) * u;
+      const fy = fireballFx.sy + (fireballFx.ty - fireballFx.sy) * u - Math.sin(u * Math.PI) * 28;
+      const r = fireballFx.isHeavy ? 14 : 9;
+      px(fx - r, fy - r, r * 2, r * 2, fireballFx.color);
+      px(fx - r * 0.6, fy - r * 0.6, r * 1.2, r * 1.2, '#ffe066');
+      px(fx - 3, fy - 3, 6, 6, '#ffffff');
+    }
+
+    // Particles
+    for (const p of particles) {
+      px(p.x, p.y, p.size, p.size, p.color);
+    }
+
+    // Floating damage numbers
+    ctx.textAlign = 'center';
+    for (const f of floatTexts) {
+      ctx.font = f.big ? 'bold 18px monospace' : 'bold 13px monospace';
+      ctx.fillStyle = '#0d1021';
+      ctx.fillText(f.text, Math.floor(f.x) + 2, Math.floor(f.y) + 2);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, Math.floor(f.x), Math.floor(f.y));
+    }
+  }
+
+  function drawOverlay(title, line1, line2, btnLabel) {
+    ctx.fillStyle = 'rgba(12, 16, 38, 0.8)';
+    ctx.fillRect(0, 0, W, H);
+
+    const bw = 436, bh = 238;
+    const bx = (W - bw) / 2, by = (H - bh) / 2;
+    px(bx - 4, by - 4, bw + 8, bh + 8, '#ff7b29');
+    px(bx, by, bw, bh, '#121629');
+    px(bx + 4, by + 4, bw - 8, bh - 8, '#1b2240');
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe066';
+    ctx.font = 'bold 34px monospace';
+    ctx.fillText(title, W / 2, by + 56);
+
+    ctx.fillStyle = '#e0e7ff';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText(line1, W / 2, by + 96);
+
+    ctx.fillStyle = '#73ffba';
+    ctx.font = '13px monospace';
+    ctx.fillText(line2, W / 2, by + 124);
+
+    const pxBtn = W / 2 - 84, pyBtn = by + 152, pw = 168, ph = 46;
+    px(pxBtn, pyBtn, pw, ph, '#f57c20');
+    px(pxBtn + 3, pyBtn + 3, pw - 6, ph - 6, '#c95612');
+    px(pxBtn + 3, pyBtn + 3, pw - 6, 4, '#ffb84d');
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(btnLabel, W / 2, pyBtn + 30);
+
+    ctx.fillStyle = '#8d9bc9';
+    ctx.font = '12px monospace';
+    ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 220);
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.save();
+    if (shakeTimer > 0) {
+      const ox = Math.round((Math.random() - 0.5) * 2 * shakeMag);
+      const oy = Math.round((Math.random() - 0.5) * 2 * shakeMag);
+      ctx.translate(ox, oy);
+    }
+
+    drawSkyAndMountains();
+    drawBattleground();
+    drawMonster();
+    drawFoxHero();
+    drawFX();
+
+    ctx.restore();
+
+    drawTopHUD();
+    drawBottomHUD();
+
+    if (state === 'menu') {
+      drawOverlay(
+        'SHROOM QUEST',
+        '[1] STRIKE   [2] GUARD   [3] HEAL   [4] BOLT',
+        'GUARD AGAINST CHARGING ATTACKS FOR 1.6x COUNTER!',
+        'PLAY'
+      );
+    } else if (state === 'terminal') {
+      drawOverlay(
+        'GAME OVER',
+        `FINAL SCORE: ${Math.floor(score)}   |   MONSTERS SLAIN: ${defeatedCount}`,
+        `BEST SCORE: ${Math.floor(bestScore)}`,
+        'PLAY AGAIN'
+      );
+    }
+  }
+
+  resetGame();
+
+  let lastTime = null;
+  function loop(now) {
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

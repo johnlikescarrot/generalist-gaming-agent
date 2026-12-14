@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gear Danmaku</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const W = 640;
+  const H = 480;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // --- GGA Ground-Truth Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Input ---
+  const keys = Object.create(null);
+  let mouseDown = false;
+
+  window.addEventListener('keydown', (e) => {
+    const code = e.code;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+      e.preventDefault();
+    }
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') startGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') startGame();
+      return;
+    }
+    if (!keys[code] && (code === 'KeyB' || code === 'KeyX')) {
+      triggerBomb();
+    }
+    keys[code] = true;
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+  });
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    getCanvasPos(e);
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+    mouseDown = true;
+  });
+
+  window.addEventListener('mouseup', () => {
+    mouseDown = false;
+  });
+
+  // --- Starfield ---
+  let stars = [];
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 95; i++) {
+      const layer = i % 3;
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        speed: layer === 0 ? 32 : (layer === 1 ? 64 : 112),
+        size: layer === 2 ? 2 : 1,
+        color: layer === 2 ? '#e2e8f0' : (layer === 1 ? '#94a3b8' : '#475569')
+      });
+    }
+  }
+
+  // --- World State ---
+  let time = 0;
+  let shakeTimer = 0;
+  let bombWave = 0;
+
+  const player = {
+    x: W / 2,
+    y: 412,
+    hitboxR: 4,
+    grazeR: 22,
+    lives: 3,
+    bombs: 2,
+    invuln: 0,
+    fireTimer: 0,
+    grazeCount: 0
+  };
+
+  const boss = {
+    x: W / 2,
+    y: 118,
+    baseX: W / 2,
+    baseY: 118,
+    radius: 56,
+    hp: 360,
+    maxHp: 360,
+    phase: 1,
+    angle: 0,
+    innerAngle: 0,
+    fireTimer: 0,
+    subTimer: 0,
+    spiralAngle: 0,
+    hurtFlash: 0,
+    phaseBannerTimer: 0
+  };
+
+  let bullets = [];      // Enemy danmaku bullets
+  let lasers = [];       // Player vertical lasers
+  let particles = [];
+  let popups = [];
+
+  const BULLET_COLORS = {
+    cyan:    { outer: '#06b6d4', mid: '#22d3ee', core: '#ecfeff' },
+    magenta: { outer: '#c026d3', mid: '#e879f9', core: '#fdf4ff' },
+    pink:    { outer: '#db2777', mid: '#f472b6', core: '#fdf2f8' },
+    gold:    { outer: '#d97706', mid: '#facc15', core: '#fefce8' }
+  };
+
+  function spawnParticles(x, y, color, count, speed = 150) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = (0.25 + Math.random() * 0.75) * speed;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        size: Math.random() < 0.5 ? 4 : 3,
+        color,
+        life: 0.3 + Math.random() * 0.35
+      });
+    }
+  }
+
+  function addPopup(x, y, text, color) {
+    popups.push({ x, y, text, color, life: 0.85 });
+  }
+
+  function spawnBullet(x, y, vx, vy, colorName, r = 5) {
+    bullets.push({
+      x, y, vx, vy,
+      color: colorName,
+      r,
+      grazed: false
+    });
+  }
+
+  function clearBulletsToSparks(centerX = null, centerY = null, maxR = Infinity) {
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      if (centerX !== null) {
+        const d = Math.hypot(b.x - centerX, b.y - centerY);
+        if (d > maxR) continue;
+      }
+      spawnParticles(b.x, b.y, BULLET_COLORS[b.color].mid, 2, 70);
+      bullets.splice(i, 1);
+    }
+  }
+
+  function triggerBomb() {
+    if (state !== 'playing' || player.bombs <= 0) return;
+    player.bombs -= 1;
+    player.invuln = Math.max(player.invuln, 1.4);
+    bombWave = 0.01;
+    shakeTimer = 0.35;
+    clearBulletsToSparks();
+    damageBoss(45, boss.x, boss.y);
+    addPopup(player.x, player.y - 24, 'GEAR NOVA!', '#22d3ee');
+  }
+
+  function damageBoss(dmg, hitX, hitY) {
+    boss.hp -= dmg;
+    boss.hurtFlash = 0.08;
+    spawnParticles(hitX, hitY, '#22d3ee', 2, 90);
+
+    if (boss.hp <= 0) {
+      // Phase Cleared!
+      addScore(500);
+      addPopup(boss.x, boss.y, '+500 PHASE CLEAR!', '#facc15');
+      spawnParticles(boss.x, boss.y, '#facc15', 26, 230);
+      spawnParticles(boss.x, boss.y, '#f472b6', 22, 190);
+      spawnParticles(boss.x, boss.y, '#22d3ee', 20, 170);
+      clearBulletsToSparks();
+      shakeTimer = 0.45;
+
+      boss.phase += 1;
+      boss.maxHp = 360 + (boss.phase - 1) * 70;
+      boss.hp = boss.maxHp;
+      boss.fireTimer = 0.8;
+      boss.phaseBannerTimer = 1.8;
+      if (player.bombs < 3) player.bombs += 1;
+    }
+  }
+
+  function resetWorld(isDemo = false) {
+    score = 0;
+    bullets = [];
+    lasers = [];
+    particles = [];
+    popups = [];
+    shakeTimer = 0;
+    bombWave = 0;
+
+    player.x = W / 2;
+    player.y = 412;
+    player.lives = 3;
+    player.bombs = 2;
+    player.invuln = 0;
+    player.fireTimer = 0;
+    player.grazeCount = 0;
+
+    boss.x = boss.baseX;
+    boss.y = boss.baseY;
+    boss.phase = 1;
+    boss.maxHp = 360;
+    boss.hp = 360;
+    boss.angle = 0;
+    boss.innerAngle = 0;
+    boss.fireTimer = isDemo ? 0.05 : 0.4;
+    boss.subTimer = 0;
+    boss.spiralAngle = 0;
+    boss.hurtFlash = 0;
+    boss.phaseBannerTimer = isDemo ? 0 : 1.4;
+
+    if (isDemo) {
+      // Seed an immediate hypnotic rainbow spiral curtain for the menu backdrop
+      for (let ring = 0; ring < 5; ring++) {
+        const dist = 62 + ring * 44;
+        const arms = 10;
+        const palette = ['cyan', 'magenta', 'pink', 'gold'];
+        for (let i = 0; i < arms; i++) {
+          const a = (i / arms) * Math.PI * 2 + ring * 0.28;
+          const sp = 110;
+          spawnBullet(
+            boss.x + Math.cos(a) * dist,
+            boss.y + Math.sin(a) * dist,
+            Math.cos(a) * sp,
+            Math.sin(a) * sp,
+            palette[(i + ring) % 4]
+          );
+        }
+      }
+    }
+  }
+
+  function startGame() {
+    resetWorld(false);
+    state = 'playing';
+    canvas.focus();
+  }
+
+  function emitBossPattern(dt, demoOnly = false) {
+    const patternType = ((boss.phase - 1) % 4);
+    const speedBoost = 1 + Math.min(0.65, (boss.phase - 1) * 0.12);
+
+    boss.fireTimer -= dt;
+    boss.subTimer -= dt;
+
+    if (demoOnly || patternType === 0) {
+      // Pattern 1: Twin counter-rotating rainbow spiral curtains
+      if (boss.fireTimer <= 0) {
+        boss.fireTimer = demoOnly ? 0.24 : Math.max(0.11, 0.17 - (boss.phase - 1) * 0.01);
+        boss.spiralAngle += 0.24;
+        const arms = 6;
+        const cols = ['cyan', 'magenta', 'pink', 'gold'];
+        for (let i = 0; i < arms; i++) {
+          const a1 = boss.spiralAngle + (i / arms) * Math.PI * 2;
+          const sp1 = 128 * speedBoost;
+          spawnBullet(boss.x + Math.cos(a1) * 34, boss.y + Math.sin(a1) * 34, Math.cos(a1) * sp1, Math.sin(a1) * sp1, cols[i % 2 === 0 ? 0 : 1]);
+        }
+        if (!demoOnly && boss.subTimer <= 0) {
+          boss.subTimer = 0.48;
+          for (let i = 0; i < 4; i++) {
+            const a2 = -boss.spiralAngle * 1.2 + (i / 4) * Math.PI * 2;
+            const sp2 = 96 * speedBoost;
+            spawnBullet(boss.x + Math.cos(a2) * 28, boss.y + Math.sin(a2) * 28, Math.cos(a2) * sp2, Math.sin(a2) * sp2, cols[2 + (i % 2)]);
+          }
+        }
+      }
+    } else if (patternType === 1) {
+      // Pattern 2: Lotus Petals (modulated speed rings)
+      if (boss.fireTimer <= 0) {
+        boss.fireTimer = Math.max(0.32, 0.44 - (boss.phase - 1) * 0.02);
+        boss.spiralAngle += 0.35;
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+          const a = boss.spiralAngle + (i / count) * Math.PI * 2;
+          const petal = 0.72 + 0.36 * Math.sin(i * 5 * (Math.PI * 2 / count));
+          const sp = 135 * petal * speedBoost;
+          const col = (i % 3 === 0) ? 'gold' : ((i % 3 === 1) ? 'pink' : 'magenta');
+          spawnBullet(boss.x + Math.cos(a) * 34, boss.y + Math.sin(a) * 34, Math.cos(a) * sp, Math.sin(a) * sp, col);
+        }
+      }
+    } else if (patternType === 2) {
+      // Pattern 3: Aimed Gold Fan + Cyan/Magenta Side Streams
+      if (boss.fireTimer <= 0) {
+        boss.fireTimer = Math.max(0.38, 0.52 - (boss.phase - 1) * 0.02);
+        const aim = Math.atan2(player.y - boss.y, player.x - boss.x);
+        const spread = 5;
+        for (let i = -2; i <= 2; i++) {
+          const a = aim + i * 0.16;
+          const sp = 162 * speedBoost;
+          spawnBullet(boss.x, boss.y + 18, Math.cos(a) * sp, Math.sin(a) * sp, 'gold');
+        }
+      }
+      if (boss.subTimer <= 0) {
+        boss.subTimer = 0.18;
+        boss.spiralAngle += 0.31;
+        for (const side of [-1, 1]) {
+          const sx = boss.x + side * 46;
+          const a = Math.PI / 2 + Math.sin(boss.spiralAngle) * 0.95 * side;
+          const sp = 122 * speedBoost;
+          spawnBullet(sx, boss.y + 8, Math.cos(a) * sp, Math.sin(a) * sp, side < 0 ? 'cyan' : 'magenta');
+        }
+      }
+    } else {
+      // Pattern 4: Crisscrossing Rings + Sweeping Spiral
+      if (boss.fireTimer <= 0) {
+        boss.fireTimer = Math.max(0.45, 0.62 - (boss.phase - 1) * 0.02);
+        boss.spiralAngle += 0.22;
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const a = boss.spiralAngle + (i / count) * Math.PI * 2;
+          spawnBullet(boss.x, boss.y, Math.cos(a) * 145 * speedBoost, Math.sin(a) * 145 * speedBoost, i % 2 === 0 ? 'cyan' : 'pink');
+          const a2 = a + 0.14;
+          spawnBullet(boss.x, boss.y, Math.cos(a2) * 102 * speedBoost, Math.sin(a2) * 102 * speedBoost, i % 2 === 0 ? 'gold' : 'magenta');
+        }
+      }
+    }
+  }
+
+  function update(dt) {
+    time += dt;
+
+    // Scroll starfield
+    for (const s of stars) {
+      s.y += s.speed * dt;
+      if (s.y > H) {
+        s.y = -2;
+        s.x = Math.random() * W;
+      }
+    }
+
+    // Rotate Mechanical Gear Boss
+    boss.angle += dt * (0.85 + boss.phase * 0.15);
+    boss.innerAngle -= dt * (1.4 + boss.phase * 0.2);
+
+    if (state !== 'playing') {
+      emitBossPattern(dt, true);
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        const b = bullets[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        if (b.x < -20 || b.x > W + 20 || b.y < -20 || b.y > H + 20) bullets.splice(i, 1);
+      }
+      return;
+    }
+
+    if (shakeTimer > 0) shakeTimer -= dt;
+    if (boss.hurtFlash > 0) boss.hurtFlash -= dt;
+    if (boss.phaseBannerTimer > 0) boss.phaseBannerTimer -= dt;
+    if (player.invuln > 0) player.invuln -= dt;
+    if (bombWave > 0) {
+      bombWave += dt * 760;
+      if (bombWave > 520) bombWave = 0;
+    }
+
+    // Gentle Boss horizontal sway
+    boss.x = boss.baseX + Math.sin(time * (0.7 + boss.phase * 0.1)) * 78;
+    boss.y = boss.baseY + Math.cos(time * 1.1) * 10;
+
+    // Player 8-directional movement + Shift focus mode
+    let mx = 0, my = 0;
+    if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+    if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+    if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
+    if (keys['KeyS'] || keys['ArrowDown']) my += 1;
+    if (mx !== 0 && my !== 0) {
+      mx *= 0.7071;
+      my *= 0.7071;
+    }
+
+    const focus = !!(keys['ShiftLeft'] || keys['ShiftRight']);
+    const moveSpeed = focus ? 105 : 235;
+    player.x = Math.max(18, Math.min(W - 18, player.x + mx * moveSpeed * dt));
+    player.y = Math.max(190, Math.min(H - 22, player.y + my * moveSpeed * dt));
+
+    // Auto-fire vertical cyan-white lasers (hold Space/Click for Overdrive Beam!)
+    const overdrive = !!(keys['Space'] || mouseDown);
+    player.fireTimer -= dt;
+    if (player.fireTimer <= 0) {
+      player.fireTimer = overdrive ? 0.085 : 0.125;
+      lasers.push({ x: player.x - 7, y: player.y - 12, vy: -580, dmg: 4, w: 4 });
+      lasers.push({ x: player.x + 7, y: player.y - 12, vy: -580, dmg: 4, w: 4 });
+      if (overdrive) {
+        lasers.push({ x: player.x, y: player.y - 16, vy: -640, dmg: 5, w: 6 });
+      }
+    }
+
+    // Update Player Lasers & Boss Hit Detection
+    for (let i = lasers.length - 1; i >= 0; i--) {
+      const l = lasers[i];
+      l.y += l.vy * dt;
+      if (l.y < -20) {
+        lasers.splice(i, 1);
+        continue;
+      }
+      const dx = l.x - boss.x;
+      const dy = l.y - boss.y;
+      if (dx * dx + dy * dy <= (boss.radius + 4) * (boss.radius + 4)) {
+        lasers.splice(i, 1);
+        addScore(10);
+        damageBoss(l.dmg, l.x, l.y);
+      }
+    }
+
+    // Emit Boss Bullet Curtains
+    emitBossPattern(dt, false);
+
+    // Update Enemy Bullets, Graze Bonus, and Player Hitbox
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.x < -24 || b.x > W + 24 || b.y < -24 || b.y > H + 24) {
+        bullets.splice(i, 1);
+        continue;
+      }
+
+      const dx = b.x - player.x;
+      const dy = b.y - player.y;
+      const distSq = dx * dx + dy * dy;
+
+      // Hitbox check (tight fair r=4px core + bullet r=4px)
+      const hitDist = player.hitboxR + b.r - 1;
+      if (player.invuln <= 0 && distSq <= hitDist * hitDist) {
+        bullets.splice(i, 1);
+        player.lives -= 1;
+        player.invuln = 2.0;
+        shakeTimer = 0.35;
+        spawnParticles(player.x, player.y, '#ef4444', 18, 180);
+        clearBulletsToSparks(player.x, player.y, 130);
+        if (player.lives <= 0) {
+          player.lives = 0;
+          state = 'terminal';
+          return;
+        }
+        continue;
+      }
+
+      // Graze check (+5 pts once per bullet passing near ship!)
+      if (!b.grazed && distSq <= (player.grazeR + b.r) * (player.grazeR + b.r)) {
+        b.grazed = true;
+        player.grazeCount += 1;
+        addScore(5);
+        spawnParticles((player.x + b.x) / 2, (player.y + b.y) / 2, '#fef08a', 2, 70);
+      }
+    }
+
+    // Update Particles & Popups
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pp = popups[i];
+      pp.y -= 30 * dt;
+      pp.life -= dt;
+      if (pp.life <= 0) popups.splice(i, 1);
+    }
+  }
+
+  // --- Rendering ---
+  function drawGearBoss() {
+    const bx = Math.round(boss.x);
+    const by = Math.round(boss.y);
+    const hit = boss.hurtFlash > 0;
+
+    ctx.save();
+    ctx.translate(bx, by);
+
+    // Outer rotating gear teeth (12 teeth)
+    ctx.save();
+    ctx.rotate(boss.angle);
+    const teeth = 12;
+    for (let i = 0; i < teeth; i++) {
+      ctx.save();
+      ctx.rotate((i / teeth) * Math.PI * 2);
+      ctx.fillStyle = hit ? '#e2e8f0' : '#475569';
+      ctx.fillRect(-10, -64, 20, 18);
+      ctx.fillStyle = hit ? '#ffffff' : '#94a3b8';
+      ctx.fillRect(-8, -62, 16, 6);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(-10, -48, 20, 3);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Main metallic chassis disk (pixel-stepped octagon/circle)
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.arc(0, 0, 52, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = hit ? '#f1f5f9' : '#64748b';
+    ctx.beginPath();
+    ctx.arc(0, 0, 48, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = hit ? '#ffffff' : '#475569';
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Counter-rotating inner gear spokes & rivets
+    ctx.save();
+    ctx.rotate(boss.innerAngle);
+    for (let i = 0; i < 6; i++) {
+      ctx.save();
+      ctx.rotate((i / 6) * Math.PI * 2);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(-5, -38, 10, 14);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(-3, -34, 6, 4);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Central eye housing
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pulsing glowing red mechanical eye
+    const pulse = 0.82 + 0.18 * Math.sin(time * 9);
+    ctx.fillStyle = '#991b1b';
+    ctx.beginPath();
+    ctx.arc(0, 0, 17, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = hit ? '#ffffff' : '#ef4444';
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.round(13 * pulse), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fca5a5';
+    ctx.fillRect(-5, -7, 6, 6);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-4, -6, 3, 3);
+
+    ctx.restore();
+  }
+
+  function drawPlayerShip() {
+    const blinkHide = player.invuln > 0 && Math.floor(player.invuln * 16) % 2 === 0;
+    if (blinkHide) return;
+
+    const px = Math.round(player.x);
+    const py = Math.round(player.y);
+    const focus = !!(keys['ShiftLeft'] || keys['ShiftRight']);
+
+    // Thruster pixel flame
+    const flameH = 6 + ((Math.floor(time * 24) % 2) * 4);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(px - 4, py + 10, 8, flameH);
+    ctx.fillStyle = '#e0f2fe';
+    ctx.fillRect(px - 2, py + 10, 4, flameH - 2);
+
+    // Sleek tiny white pixel fighter ship
+    // Wings
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(px - 14, py + 2, 28, 8);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(px - 12, py, 24, 8);
+    // Cyan wingtip stripes
+    ctx.fillStyle = '#22d3ee';
+    ctx.fillRect(px - 13, py + 3, 4, 5);
+    ctx.fillRect(px + 9, py + 3, 4, 5);
+    // Fuselage nose
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(px - 5, py - 10, 10, 18);
+    ctx.fillRect(px - 3, py - 15, 6, 6);
+    ctx.fillRect(px - 1, py - 18, 2, 4);
+
+    // Visible crisp glowing core hitbox (r=4px)
+    if (focus) {
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(px, py, player.grazeR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#f43f5e';
+    ctx.fillRect(px - 4, py - 4, 8, 8);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(px - 2, py - 2, 4, 4);
+  }
+
+  function drawHeart(x, y, filled) {
+    ctx.fillStyle = filled ? '#ef4444' : '#334155';
+    ctx.fillRect(x + 2, y, 6, 4);
+    ctx.fillRect(x + 10, y, 6, 4);
+    ctx.fillRect(x, y + 3, 18, 6);
+    ctx.fillRect(x + 3, y + 9, 12, 4);
+    ctx.fillRect(x + 6, y + 13, 6, 3);
+    if (filled) {
+      ctx.fillStyle = '#fca5a5';
+      ctx.fillRect(x + 3, y + 2, 3, 3);
+    }
+  }
+
+  function drawHUD() {
+    // Top-left: Lives (♥♥♥), Bombs, Phase badge
+    for (let i = 0; i < 3; i++) {
+      drawHeart(14 + i * 24, 14, i < player.lives);
+    }
+
+    // Bombs indicator
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#22d3ee';
+    ctx.fillText('BOMB ' + '★'.repeat(player.bombs) + '☆'.repeat(Math.max(0, 3 - player.bombs)), 14, 38);
+
+    // Boss Phase badge
+    ctx.fillStyle = '#facc15';
+    ctx.fillText('PHASE ' + boss.phase, 14, 56);
+
+    // Top-center: Boss HP bar
+    const bw = 240;
+    const bx = W / 2 - bw / 2;
+    const by = 14;
+    ctx.fillStyle = '#090c1a';
+    ctx.fillRect(bx - 2, by - 2, bw + 4, 16);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(bx, by, bw, 12);
+    const ratio = Math.max(0, boss.hp / boss.maxHp);
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(bx, by, Math.floor(bw * ratio), 12);
+    ctx.fillStyle = '#f87171';
+    ctx.fillRect(bx, by, Math.floor(bw * ratio), 4);
+
+    // Top-right: Score counter (9100 style) + Graze
+    ctx.font = 'bold 26px monospace';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    const scoreStr = String(Math.max(0, Math.floor(score)));
+    ctx.fillStyle = '#090c1a';
+    ctx.fillText(scoreStr, W - 14 + 2, 10 + 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(scoreStr, W - 14, 10);
+
+    ctx.font = 'bold 12px monospace';
+    ctx.fillStyle = '#fde047';
+    ctx.fillText('GRAZE ' + player.grazeCount, W - 16, 40);
+
+    if (boss.phaseBannerTimer > 0 && state === 'playing') {
+      ctx.font = 'bold 24px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#facc15';
+      ctx.fillText('PHASE ' + boss.phase, W / 2, 206);
+    }
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.save();
+    if (shakeTimer > 0) {
+      const mag = Math.ceil(shakeTimer * 14);
+      ctx.translate(
+        Math.round((Math.random() - 0.5) * mag),
+        Math.round((Math.random() - 0.5) * mag)
+      );
+    }
+
+    // Deep vertical starfield
+    ctx.fillStyle = '#101324';
+    ctx.fillRect(0, 0, W, H);
+    for (const s of stars) {
+      ctx.fillStyle = s.color;
+      ctx.fillRect(Math.floor(s.x), Math.floor(s.y), s.size, s.size);
+    }
+
+    // Bomb shockwave ring
+    if (bombWave > 0) {
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, bombWave, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Player Lasers
+    for (const l of lasers) {
+      const lx = Math.floor(l.x - l.w / 2);
+      const ly = Math.floor(l.y);
+      ctx.fillStyle = '#06b6d4';
+      ctx.fillRect(lx - 1, ly, l.w + 2, 18);
+      ctx.fillStyle = '#ecfeff';
+      ctx.fillRect(lx, ly + 2, l.w, 14);
+    }
+
+    // Gear Boss
+    drawGearBoss();
+
+    // Player Fighter Ship
+    drawPlayerShip();
+
+    // Danmaku Rainbow Bullet Curtains (drawn on top for maximum readability!)
+    for (const b of bullets) {
+      const pal = BULLET_COLORS[b.color];
+      const bx = Math.floor(b.x);
+      const by = Math.floor(b.y);
+      const r = b.r;
+      ctx.fillStyle = pal.outer;
+      ctx.fillRect(bx - r - 1, by - r + 1, (r + 1) * 2, (r - 1) * 2);
+      ctx.fillRect(bx - r + 1, by - r - 1, (r - 1) * 2, (r + 1) * 2);
+      ctx.fillStyle = pal.mid;
+      ctx.fillRect(bx - r + 1, by - r + 1, (r - 1) * 2, (r - 1) * 2);
+      ctx.fillStyle = pal.core;
+      ctx.fillRect(bx - 2, by - 2, 4, 4);
+    }
+
+    // Particles & Popups
+    for (const pt of particles) {
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(Math.floor(pt.x), Math.floor(pt.y), pt.size, pt.size);
+    }
+    ctx.font = 'bold 16px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const pp of popups) {
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText(pp.text, Math.floor(pp.x) + 1, Math.floor(pp.y) + 1);
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, Math.floor(pp.x), Math.floor(pp.y));
+    }
+
+    ctx.restore();
+
+    drawHUD();
+
+    // Overlays
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.58)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 132, by = 112, bw = 376, bh = 256;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('GEAR DANMAKU', W / 2, by + 50);
+
+      ctx.font = 'bold 13px monospace';
+      ctx.fillStyle = '#22d3ee';
+      ctx.fillText('MOVE: WASD/ARROWS  •  FOCUS: SHIFT', W / 2, by + 98);
+      ctx.fillStyle = '#f472b6';
+      ctx.fillText('OVERDRIVE: SPACE  •  NOVA BOMB: B / X', W / 2, by + 122);
+
+      const px = W / 2 - 84, py = by + 156, pw = 168, ph = 50;
+      ctx.fillStyle = '#0891b2';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#22d3ee';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 26px monospace';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('PLAY', W / 2, py + 25);
+
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 230);
+    } else if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.74)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 156, by = 114, bw = 328, bh = 236;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#ef4444';
+      ctx.fillText('GAME OVER', W / 2, by + 52);
+
+      ctx.font = 'bold 22px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('SCORE: ' + Math.floor(score), W / 2, by + 104);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST:  ' + Math.floor(bestScore), W / 2, by + 136);
+
+      const px = W / 2 - 92, py = by + 166, pw = 184, ph = 46;
+      ctx.fillStyle = '#0891b2';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#22d3ee';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('PLAY AGAIN', W / 2, py + 23);
+    }
+  }
+
+  // --- Main Loop ---
+  initStars();
+  resetWorld(true);
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    const dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

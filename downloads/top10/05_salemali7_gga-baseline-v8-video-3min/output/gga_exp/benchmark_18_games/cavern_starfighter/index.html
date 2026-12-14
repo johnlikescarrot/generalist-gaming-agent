@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cavern Starfighter</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  // Ground-truth state
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // Pixel sprites
+  const SPR_SHIP = [
+    '..ww..........',
+    '..www.........',
+    '...wwww.......',
+    '.bbwwwwwww....',
+    'bBBwwwwccwww..',
+    '.bbwwwwwww....',
+    '...wwww.......',
+    '..www.........',
+    '..ww..........'
+  ];
+  const PAL_SHIP = { w: '#f8fafc', c: '#38bdf8', b: '#2563eb', B: '#60a5fa' };
+
+  const SPR_POD = [
+    '...pppp...',
+    '..pPPPPp..',
+    '.pPPwwPPp.',
+    'pPPwyywPPp',
+    'pPPwyywPPp',
+    '.pPPwwPPp.',
+    '..pPPPPp..',
+    '...pppp...'
+  ];
+  const PAL_POD = { p: '#9d174d', P: '#ec4899', w: '#fbcfe8', y: '#fde047' };
+
+  const SPR_ZIG = [
+    '.....ooo..',
+    '...ooOOo..',
+    '..oOOOOo..',
+    'ooOyyOOo..',
+    'ooOyyOOo..',
+    '..oOOOOo..',
+    '...ooOOo..',
+    '.....ooo..'
+  ];
+  const PAL_ZIG = { o: '#9a3412', O: '#f97316', y: '#fef08a' };
+
+  const SPR_ASTEROID = [
+    '...ggggg...',
+    '.ggGGGGGg..',
+    'gGGdGGGGgg.',
+    'gGdGGGGGGg.',
+    'gGGGGGdGGg.',
+    '.gGGGGGdg..',
+    '..ggGGGGg..',
+    '...ggggg...'
+  ];
+  const PAL_ASTEROID = { g: '#475569', G: '#64748b', d: '#334155' };
+
+  const SPR_HEAVY = [
+    '....mmmm....',
+    '..mmMMMMmm..',
+    '.mMMrrrrMMm.',
+    'mMMryyyyrMMm',
+    'mMMryyyyrMMm',
+    '.mMMrrrrMMm.',
+    '..mmMMMMmm..',
+    '....mmmm....'
+  ];
+  const PAL_HEAVY = { m: '#701a75', M: '#d946ef', r: '#dc2626', y: '#fde047' };
+
+  const SPR_BOSS = [
+    '......pppppp......',
+    '....ppPPPPPPpp....',
+    '...pPPmmmmmmPPp...',
+    '..pPmmrrrrrrmmPp..',
+    '.pPmrrYYYYYYrrmPp.',
+    'pPPmrYYwwwwYYrmPPp',
+    'pPPmrYYwwwwYYrmPPp',
+    '.pPmrrYYYYYYrrmPp.',
+    '..pPmmrrrrrrmmPp..',
+    '...pPPmmmmmmPPp...',
+    '....ppPPPPPPpp....',
+    '......pppppp......'
+  ];
+  const PAL_BOSS = { p: '#831843', P: '#f43f5e', m: '#581c87', r: '#ef4444', Y: '#facc15', w: '#ffffff' };
+
+  function drawSprite(grid, pal, cx, cy, scale) {
+    const h = grid.length * scale;
+    const w = grid[0].length * scale;
+    const x0 = Math.floor(cx - w / 2);
+    const y0 = Math.floor(cy - h / 2);
+    for (let r = 0; r < grid.length; r++) {
+      const row = grid[r];
+      for (let c = 0; c < row.length; c++) {
+        const ch = row[c];
+        if (ch === '.') continue;
+        ctx.fillStyle = pal[ch];
+        ctx.fillRect(x0 + c * scale, y0 + r * scale, scale, scale);
+      }
+    }
+  }
+
+  // Cavern geometry
+  const SEG_W = 16;
+  const NUM_SEGS = Math.ceil(W / SEG_W) + 4;
+  let cavernSegs = [];
+  let cavernOffset = 0;
+  let caveTopTarget = 62;
+  let caveBotTarget = H - 62;
+  let caveTopCur = 62;
+  let caveBotCur = H - 62;
+  let caveTimer = 0;
+
+  let stars = [];
+  for (let i = 0; i < 72; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      spd: 18 + Math.random() * 55,
+      size: Math.random() < 0.3 ? 2 : 1,
+      col: Math.random() < 0.35 ? '#93c5fd' : '#e2e8f0'
+    });
+  }
+
+  // Entities
+  let player = null;
+  let bullets = [];
+  let eBullets = [];
+  let enemies = [];
+  let powerups = [];
+  let particles = [];
+  let floatTexts = [];
+  let boss = null;
+
+  let wave = 1;
+  let waveKills = 0;
+  let spawnTimer = 0;
+  let survivalAcc = 0;
+  let animTime = 0;
+  let shakeTime = 0;
+  let autoFire = false;
+  let mouseDown = false;
+  const keys = {};
+
+  function initCavern() {
+    cavernSegs = [];
+    cavernOffset = 0;
+    caveTopCur = 58;
+    caveBotCur = H - 58;
+    caveTopTarget = 64;
+    caveBotTarget = H - 64;
+    for (let i = 0; i < NUM_SEGS; i++) {
+      cavernSegs.push({
+        top: 56 + Math.floor(Math.sin(i * 0.45) * 14),
+        bot: H - 56 + Math.floor(Math.cos(i * 0.4) * 14)
+      });
+    }
+  }
+
+  function nextCavernSeg() {
+    caveTimer += 0.28;
+    if (boss) {
+      caveTopTarget = 52;
+      caveBotTarget = H - 52;
+    } else if (Math.random() < 0.22) {
+      const minGap = Math.max(200, 255 - wave * 8);
+      const maxTop = Math.floor((H - minGap) * 0.58);
+      caveTopTarget = 40 + Math.floor(Math.random() * Math.max(20, maxTop - 40));
+      const remainingBot = H - (caveTopTarget + minGap);
+      caveBotTarget = H - (40 + Math.floor(Math.random() * Math.max(16, remainingBot - 40)));
+    }
+    caveTopCur += (caveTopTarget - caveTopCur) * 0.25 + (Math.random() - 0.5) * 14;
+    caveBotCur += (caveBotTarget - caveBotCur) * 0.25 + (Math.random() - 0.5) * 14;
+    caveTopCur = Math.max(36, Math.min(140, caveTopCur));
+    caveBotCur = Math.min(H - 36, Math.max(H - 140, caveBotCur));
+    if (caveBotCur - caveTopCur < 195) {
+      const mid = (caveTopCur + caveBotCur) / 2;
+      caveTopCur = mid - 98;
+      caveBotCur = mid + 98;
+    }
+    return { top: Math.floor(caveTopCur), bot: Math.floor(caveBotCur) };
+  }
+
+  function cavernBoundsAt(px) {
+    const idx = Math.floor((px + cavernOffset) / SEG_W);
+    const i0 = Math.max(0, Math.min(cavernSegs.length - 2, idx));
+    const t = Math.max(0, Math.min(1, ((px + cavernOffset) / SEG_W) - i0));
+    const s0 = cavernSegs[i0];
+    const s1 = cavernSegs[i0 + 1];
+    return {
+      top: s0.top + (s1.top - s0.top) * t,
+      bot: s0.bot + (s1.bot - s0.bot) * t
+    };
+  }
+
+  function resetGame() {
+    score = 0;
+    wave = 1;
+    waveKills = 0;
+    spawnTimer = 0.6;
+    survivalAcc = 0;
+    shakeTime = 0;
+    bullets = [];
+    eBullets = [];
+    enemies = [];
+    powerups = [];
+    particles = [];
+    floatTexts = [];
+    boss = null;
+    initCavern();
+    player = {
+      x: 112, y: H / 2,
+      vx: 0, vy: 0,
+      lives: 3,
+      shield: 1,
+      weapon: 1,
+      fireCd: 0,
+      invuln: 1.4
+    };
+    state = 'playing';
+  }
+
+  function initMenuDemo() {
+    initCavern();
+    player = { x: 120, y: H / 2, lives: 3, shield: 1, weapon: 2, fireCd: 0, invuln: 0 };
+    enemies = [
+      { kind: 'pod', x: 430, y: 185, vx: -70, vy: 0, hp: 1, maxHp: 1, phase: 0, pts: 100, fireCd: 2 },
+      { kind: 'zig', x: 520, y: 295, vx: -95, vy: 60, hp: 2, maxHp: 2, phase: 1.5, pts: 200, fireCd: 2 },
+      { kind: 'asteroid', x: 370, y: 255, vx: -60, vy: 0, hp: 3, maxHp: 3, phase: 0, pts: 150, fireCd: 99 }
+    ];
+    bullets = [
+      { x: 210, y: H / 2, vx: 520, vy: 0 },
+      { x: 290, y: H / 2, vx: 520, vy: 0 }
+    ];
+  }
+
+  function spawnExplosion(x, y, colors, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 35 + Math.random() * 170;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        life: 0.22 + Math.random() * 0.35,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 2 + Math.floor(Math.random() * 4)
+      });
+    }
+  }
+
+  function addFloat(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 0.8 });
+  }
+
+  function firePlayerWeapon() {
+    if (player.fireCd > 0) return;
+    player.fireCd = player.weapon >= 3 ? 0.125 : 0.135;
+    const x = player.x + 18;
+    const y = player.y;
+    if (player.weapon === 1) {
+      bullets.push({ x, y, vx: 560, vy: 0, dmg: 1 });
+    } else if (player.weapon === 2) {
+      bullets.push({ x, y: y - 6, vx: 570, vy: 0, dmg: 1 });
+      bullets.push({ x, y: y + 6, vx: 570, vy: 0, dmg: 1 });
+    } else {
+      bullets.push({ x: x + 2, y, vx: 590, vy: 0, dmg: 1 });
+      bullets.push({ x, y: y - 7, vx: 560, vy: -65, dmg: 1 });
+      bullets.push({ x, y: y + 7, vx: 560, vy: 65, dmg: 1 });
+    }
+  }
+
+  function spawnEnemy() {
+    const b = cavernBoundsAt(W - 8);
+    const margin = 36;
+    const ey = b.top + margin + Math.random() * Math.max(24, (b.bot - b.top) - margin * 2);
+    const roll = Math.random();
+    const spdScale = 1 + (wave - 1) * 0.08;
+
+    if (roll < 0.38) {
+      // Pink circular pod (sometimes pair)
+      const count = Math.random() < 0.45 ? 2 : 1;
+      for (let i = 0; i < count; i++) {
+        enemies.push({
+          kind: 'pod', x: W + 24 + i * 38, y: ey, baseY: ey,
+          vx: -115 * spdScale, vy: 0, hp: 1 + (wave >= 4 ? 1 : 0), maxHp: 1,
+          phase: Math.random() * 6.28, pts: 100, fireCd: 1.1 + Math.random() * 1.1, r: 12
+        });
+      }
+    } else if (roll < 0.66) {
+      enemies.push({
+        kind: 'zig', x: W + 24, y: ey, baseY: ey,
+        vx: -145 * spdScale, vy: (Math.random() < 0.5 ? 1 : -1) * 115,
+        hp: 2, maxHp: 2, phase: 0, pts: 200, fireCd: 0.9 + Math.random() * 0.9, r: 13
+      });
+    } else if (roll < 0.85) {
+      enemies.push({
+        kind: 'asteroid', x: W + 24, y: ey, baseY: ey,
+        vx: -85 * spdScale, vy: (Math.random() - 0.5) * 28,
+        hp: 3, maxHp: 3, phase: 0, pts: 150, fireCd: 99, r: 15
+      });
+    } else {
+      enemies.push({
+        kind: 'heavy', x: W + 28, y: ey, baseY: ey,
+        vx: -90 * spdScale, vy: 0,
+        hp: 4 + Math.floor(wave / 2), maxHp: 4 + Math.floor(wave / 2),
+        phase: Math.random() * 6.28, pts: 350, fireCd: 1.0, r: 16
+      });
+    }
+  }
+
+  function spawnBoss() {
+    const hp = 36 + wave * 14;
+    boss = {
+      x: W + 70, targetX: W - 105, y: H / 2,
+      vy: 75 + wave * 8,
+      hp, maxHp: hp,
+      fireCd: 1.2, pattern: 0, r: 34
+    };
+    addFloat(W / 2, 110, 'WARNING: CAVERN BOSS!', '#f43f5e');
+  }
+
+  function hurtPlayer() {
+    if (player.invuln > 0) return;
+    shakeTime = 0.24;
+    if (player.shield > 0) {
+      player.shield--;
+      player.invuln = 1.2;
+      spawnExplosion(player.x, player.y, ['#38bdf8', '#e0f2fe', '#60a5fa'], 16);
+      addFloat(player.x, player.y - 18, 'SHIELD!', '#38bdf8');
+      return;
+    }
+    player.lives--;
+    player.weapon = Math.max(1, player.weapon - 1);
+    spawnExplosion(player.x, player.y, ['#fde047', '#f97316', '#ef4444', '#ffffff'], 26);
+    if (player.lives <= 0) {
+      state = 'terminal';
+      return;
+    }
+    player.invuln = 2.0;
+    const b = cavernBoundsAt(player.x);
+    player.y = (b.top + b.bot) / 2;
+  }
+
+  function maybeDropPowerup(x, y, force) {
+    if (!force && Math.random() > 0.16) return;
+    const kind = Math.random() < 0.62 ? 'weapon' : 'shield';
+    powerups.push({ x, y, vx: -68, kind, life: 10 });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
+      e.preventDefault();
+    }
+    keys[e.code] = true;
+    keys[e.key] = true;
+
+    if (state === 'menu') {
+      if (e.key === ' ' || e.key === 'Enter') resetGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'r' || e.key === 'R') resetGame();
+      return;
+    }
+    if (e.key === 'f' || e.key === 'F') autoFire = !autoFire;
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+    keys[e.key] = false;
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    mouseDown = true;
+    if (state === 'menu' || state === 'terminal') {
+      resetGame();
+    }
+  });
+  window.addEventListener('mouseup', () => { mouseDown = false; });
+
+  function update(dt) {
+    animTime += dt;
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    // Scroll stars
+    for (let i = 0; i < stars.length; i++) {
+      stars[i].x -= stars[i].spd * dt;
+      if (stars[i].x < 0) {
+        stars[i].x = W + 2;
+        stars[i].y = Math.random() * H;
+      }
+    }
+
+    // Scroll cavern
+    const scrollSpd = state === 'playing' ? (115 + wave * 10) : 85;
+    cavernOffset += scrollSpd * dt;
+    while (cavernOffset >= SEG_W) {
+      cavernOffset -= SEG_W;
+      cavernSegs.shift();
+      cavernSegs.push(nextCavernSeg());
+    }
+
+    // Menu live animation
+    if (state === 'menu') {
+      player.y = H / 2 + Math.sin(animTime * 2.2) * 48;
+      if (Math.floor(animTime * 4) !== Math.floor((animTime - dt) * 4)) {
+        bullets.push({ x: player.x + 18, y: player.y, vx: 520, vy: 0 });
+      }
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        bullets[i].x += bullets[i].vx * dt;
+        if (bullets[i].x > W + 20) bullets.splice(i, 1);
+      }
+      for (let i = 0; i < enemies.length; i++) {
+        const en = enemies[i];
+        en.x += en.vx * dt;
+        en.y += Math.sin(animTime * 3 + en.phase) * 30 * dt;
+        if (en.x < -30) en.x = W + 30;
+      }
+      return;
+    }
+
+    // Particles & floating texts always update
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const f = floatTexts[i];
+      f.y -= 26 * dt;
+      f.life -= dt;
+      if (f.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    if (state !== 'playing') return;
+
+    // Survival score (+10/sec)
+    survivalAcc += dt;
+    while (survivalAcc >= 0.1) {
+      survivalAcc -= 0.1;
+      addScore(1);
+    }
+
+    // Player movement
+    let dx = 0, dy = 0;
+    if (keys['ArrowLeft'] || keys['KeyA']) dx -= 1;
+    if (keys['ArrowRight'] || keys['KeyD']) dx += 1;
+    if (keys['ArrowUp'] || keys['KeyW']) dy -= 1;
+    if (keys['ArrowDown'] || keys['KeyS']) dy += 1;
+    if (dx !== 0 && dy !== 0) { dx *= 0.7071; dy *= 0.7071; }
+
+    const pSpd = 245;
+    player.x = Math.max(24, Math.min(W - 40, player.x + dx * pSpd * dt));
+    player.y = Math.max(24, Math.min(H - 24, player.y + dy * pSpd * dt));
+
+    if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
+    if (player.fireCd > 0) player.fireCd = Math.max(0, player.fireCd - dt);
+
+    // Firing
+    if (autoFire || mouseDown || keys['Space'] || keys['KeyZ'] || keys['KeyJ']) {
+      firePlayerWeapon();
+    }
+
+    // Cavern wall collision
+    const bounds = cavernBoundsAt(player.x);
+    if (player.y - 9 < bounds.top || player.y + 9 > bounds.bot) {
+      // Gently push inside and hurt
+      if (player.y - 9 < bounds.top) player.y = bounds.top + 11;
+      if (player.y + 9 > bounds.bot) player.y = bounds.bot - 11;
+      hurtPlayer();
+      if (state !== 'playing') return;
+    }
+
+    // Spawn waves or boss
+    if (!boss) {
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnEnemy();
+        spawnTimer = Math.max(0.45, 1.15 - wave * 0.08) + Math.random() * 0.35;
+      }
+      if (waveKills >= 12 + wave * 4) {
+        spawnBoss();
+      }
+    }
+
+    // Update player bullets
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.x > W + 20 || b.y < 0 || b.y > H) {
+        bullets.splice(i, 1);
+        continue;
+      }
+      const cb = cavernBoundsAt(b.x);
+      if (b.y < cb.top || b.y > cb.bot) {
+        spawnExplosion(b.x, b.y, ['#fde047', '#94a3b8'], 3);
+        bullets.splice(i, 1);
+      }
+    }
+
+    // Update enemies
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const en = enemies[i];
+      en.x += en.vx * dt;
+      if (en.kind === 'pod') {
+        en.phase += dt * 4.2;
+        en.y += Math.sin(en.phase) * 70 * dt;
+      } else if (en.kind === 'zig') {
+        en.y += en.vy * dt;
+      } else if (en.kind === 'heavy') {
+        en.phase += dt * 2.2;
+        en.y += Math.sin(en.phase) * 40 * dt;
+      } else {
+        en.y += en.vy * dt;
+      }
+
+      // Keep enemies inside cavern
+      const eb = cavernBoundsAt(Math.max(0, Math.min(W - 4, en.x)));
+      if (en.y - en.r < eb.top + 4) {
+        en.y = eb.top + en.r + 4;
+        if (en.vy < 0) en.vy = -en.vy;
+      }
+      if (en.y + en.r > eb.bot - 4) {
+        en.y = eb.bot - en.r - 4;
+        if (en.vy > 0) en.vy = -en.vy;
+      }
+
+      // Enemy firing
+      en.fireCd -= dt;
+      if (en.fireCd <= 0 && en.x < W - 24 && en.x > player.x + 40) {
+        const ang = Math.atan2(player.y - en.y, player.x - en.x);
+        const spd = 210 + wave * 12;
+        if (en.kind === 'heavy') {
+          eBullets.push({ x: en.x - 10, y: en.y, vx: Math.cos(ang - 0.18) * spd, vy: Math.sin(ang - 0.18) * spd });
+          eBullets.push({ x: en.x - 10, y: en.y, vx: Math.cos(ang + 0.18) * spd, vy: Math.sin(ang + 0.18) * spd });
+          en.fireCd = 1.6;
+        } else if (en.kind === 'pod' || en.kind === 'zig') {
+          eBullets.push({ x: en.x - 10, y: en.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd });
+          en.fireCd = 1.7 + Math.random() * 0.9;
+        }
+      }
+
+      // Bullet vs enemy
+      let dead = false;
+      for (let j = bullets.length - 1; j >= 0; j--) {
+        const bl = bullets[j];
+        if (Math.abs(bl.x - en.x) < en.r + 8 && Math.abs(bl.y - en.y) < en.r + 5) {
+          bullets.splice(j, 1);
+          en.hp -= bl.dmg;
+          spawnExplosion(bl.x, bl.y, ['#fde047', '#ffffff'], 4);
+          if (en.hp <= 0) {
+            dead = true;
+            addScore(en.pts);
+            waveKills++;
+            spawnExplosion(en.x, en.y, ['#ec4899', '#f97316', '#fde047', '#ffffff'], 14);
+            addFloat(en.x, en.y, '+' + en.pts, '#fde047');
+            maybeDropPowerup(en.x, en.y, en.kind === 'heavy');
+            break;
+          }
+        }
+      }
+      if (dead || en.x < -40) {
+        enemies.splice(i, 1);
+        continue;
+      }
+
+      // Player vs enemy collision
+      if (Math.hypot(en.x - player.x, en.y - player.y) < en.r + 10) {
+        spawnExplosion(en.x, en.y, ['#f97316', '#fde047'], 12);
+        enemies.splice(i, 1);
+        hurtPlayer();
+        if (state !== 'playing') return;
+      }
+    }
+
+    // Update Boss
+    if (boss) {
+      if (boss.x > boss.targetX) {
+        boss.x -= 95 * dt;
+      } else {
+        boss.y += boss.vy * dt;
+        const bb = cavernBoundsAt(boss.x);
+        if (boss.y - boss.r < bb.top + 12) { boss.y = bb.top + boss.r + 12; boss.vy = Math.abs(boss.vy); }
+        if (boss.y + boss.r > bb.bot - 12) { boss.y = bb.bot - boss.r - 12; boss.vy = -Math.abs(boss.vy); }
+
+        boss.fireCd -= dt;
+        if (boss.fireCd <= 0) {
+          boss.pattern = (boss.pattern + 1) % 3;
+          const baseAng = Math.atan2(player.y - boss.y, player.x - boss.x);
+          const shots = boss.pattern === 0 ? [-0.32, 0, 0.32] : [-0.45, -0.15, 0.15, 0.45];
+          const spd = 215 + wave * 10;
+          for (let s = 0; s < shots.length; s++) {
+            eBullets.push({
+              x: boss.x - 28, y: boss.y,
+              vx: Math.cos(baseAng + shots[s]) * spd,
+              vy: Math.sin(baseAng + shots[s]) * spd
+            });
+          }
+          boss.fireCd = Math.max(0.7, 1.35 - wave * 0.08);
+        }
+      }
+
+      // Bullets vs Boss
+      for (let j = bullets.length - 1; j >= 0; j--) {
+        const bl = bullets[j];
+        if (Math.abs(bl.x - boss.x) < boss.r + 6 && Math.abs(bl.y - boss.y) < boss.r + 4) {
+          bullets.splice(j, 1);
+          boss.hp -= bl.dmg;
+          spawnExplosion(bl.x, bl.y, ['#fde047', '#f43f5e'], 4);
+          if (boss.hp <= 0) {
+            addScore(1500);
+            shakeTime = 0.4;
+            spawnExplosion(boss.x, boss.y, ['#f43f5e', '#facc15', '#ec4899', '#ffffff'], 42);
+            addFloat(boss.x, boss.y, 'BOSS KO! +1500', '#4ade80');
+            maybeDropPowerup(boss.x, boss.y - 14, true);
+            maybeDropPowerup(boss.x, boss.y + 14, true);
+            boss = null;
+            wave++;
+            waveKills = 0;
+            spawnTimer = 1.6;
+            break;
+          }
+        }
+      }
+
+      if (boss && Math.hypot(boss.x - player.x, boss.y - player.y) < boss.r + 12) {
+        hurtPlayer();
+        if (state !== 'playing') return;
+      }
+    }
+
+    // Update enemy bullets
+    for (let i = eBullets.length - 1; i >= 0; i--) {
+      const eb = eBullets[i];
+      eb.x += eb.vx * dt;
+      eb.y += eb.vy * dt;
+      if (eb.x < -12 || eb.x > W + 12 || eb.y < 0 || eb.y > H) {
+        eBullets.splice(i, 1);
+        continue;
+      }
+      const cb = cavernBoundsAt(Math.max(0, Math.min(W - 4, eb.x)));
+      if (eb.y < cb.top || eb.y > cb.bot) {
+        eBullets.splice(i, 1);
+        continue;
+      }
+      if (Math.hypot(eb.x - player.x, eb.y - player.y) < 11) {
+        eBullets.splice(i, 1);
+        hurtPlayer();
+        if (state !== 'playing') return;
+      }
+    }
+
+    // Update powerups
+    for (let i = powerups.length - 1; i >= 0; i--) {
+      const pw = powerups[i];
+      pw.x += pw.vx * dt;
+      pw.life -= dt;
+      if (pw.x < -20 || pw.life <= 0) {
+        powerups.splice(i, 1);
+        continue;
+      }
+      if (Math.hypot(pw.x - player.x, pw.y - player.y) < 20) {
+        if (pw.kind === 'weapon') {
+          if (player.weapon < 3) {
+            player.weapon++;
+            addFloat(pw.x, pw.y, 'BEAM LV.' + player.weapon, '#38bdf8');
+          } else {
+            addScore(250);
+            addFloat(pw.x, pw.y, 'MAX +250', '#38bdf8');
+          }
+        } else {
+          if (player.shield < 2) {
+            player.shield++;
+            addFloat(pw.x, pw.y, 'SHIELD UP!', '#fde047');
+          } else {
+            addScore(250);
+            addFloat(pw.x, pw.y, 'SHIELD +250', '#fde047');
+          }
+        }
+        spawnExplosion(pw.x, pw.y, ['#38bdf8', '#fde047'], 10);
+        powerups.splice(i, 1);
+      }
+    }
+  }
+
+  function drawCavern() {
+    // Deep space background
+    ctx.fillStyle = '#0c0f24';
+    ctx.fillRect(0, 0, W, H);
+
+    // Parallax stars
+    for (let i = 0; i < stars.length; i++) {
+      ctx.fillStyle = stars[i].col;
+      ctx.fillRect(Math.floor(stars[i].x), Math.floor(stars[i].y), stars[i].size, stars[i].size);
+    }
+
+    // Draw jagged pixel rock columns for ceiling & floor
+    for (let i = 0; i < cavernSegs.length - 1; i++) {
+      const x = Math.floor(i * SEG_W - cavernOffset);
+      const topH = cavernSegs[i].top;
+      const botY = cavernSegs[i].bot;
+
+      // Ceiling rock
+      ctx.fillStyle = '#1b203d';
+      ctx.fillRect(x, 0, SEG_W + 1, topH);
+      ctx.fillStyle = '#2c3561';
+      ctx.fillRect(x, Math.max(0, topH - 18), SEG_W + 1, 18);
+      ctx.fillStyle = '#475691';
+      ctx.fillRect(x, Math.max(0, topH - 6), SEG_W + 1, 6);
+      // Pixel stalactite notch
+      if ((i % 3) === 0) {
+        ctx.fillStyle = '#2c3561';
+        ctx.fillRect(x + 4, topH, 8, 5);
+      }
+
+      // Floor rock
+      ctx.fillStyle = '#1b203d';
+      ctx.fillRect(x, botY, SEG_W + 1, H - botY);
+      ctx.fillStyle = '#2c3561';
+      ctx.fillRect(x, botY, SEG_W + 1, 18);
+      ctx.fillStyle = '#475691';
+      ctx.fillRect(x, botY, SEG_W + 1, 6);
+      if ((i % 4) === 1) {
+        ctx.fillStyle = '#2c3561';
+        ctx.fillRect(x + 3, botY - 5, 9, 5);
+      }
+    }
+  }
+
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.save();
+    if (shakeTime > 0) {
+      const mag = Math.ceil(shakeTime * 18);
+      ctx.translate(Math.floor((Math.random() - 0.5) * mag), Math.floor((Math.random() - 0.5) * mag));
+    }
+
+    drawCavern();
+
+    // Powerups
+    for (let i = 0; i < powerups.length; i++) {
+      const pw = powerups[i];
+      const px = Math.floor(pw.x), py = Math.floor(pw.y);
+      ctx.fillStyle = pw.kind === 'weapon' ? '#0284c7' : '#ca8a04';
+      ctx.fillRect(px - 9, py - 9, 18, 18);
+      ctx.strokeStyle = pw.kind === 'weapon' ? '#7dd3fc' : '#fef08a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(px - 9, py - 9, 18, 18);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pw.kind === 'weapon' ? 'P' : 'S', px, py + 1);
+    }
+
+    // Player laser bolts (bright yellow)
+    for (let i = 0; i < bullets.length; i++) {
+      const b = bullets[i];
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(Math.floor(b.x - 8), Math.floor(b.y - 2), 16, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(Math.floor(b.x - 4), Math.floor(b.y - 1), 10, 2);
+    }
+
+    // Enemy plasma shots (red/orange glow)
+    for (let i = 0; i < eBullets.length; i++) {
+      const eb = eBullets[i];
+      const ex = Math.floor(eb.x), ey = Math.floor(eb.y);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(ex - 4, ey - 4, 8, 8);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(ex - 2, ey - 2, 4, 4);
+    }
+
+    // Enemies
+    for (let i = 0; i < enemies.length; i++) {
+      const en = enemies[i];
+      if (en.kind === 'pod') drawSprite(SPR_POD, PAL_POD, en.x, en.y, 3);
+      else if (en.kind === 'zig') drawSprite(SPR_ZIG, PAL_ZIG, en.x, en.y, 3);
+      else if (en.kind === 'asteroid') drawSprite(SPR_ASTEROID, PAL_ASTEROID, en.x, en.y, 3);
+      else drawSprite(SPR_HEAVY, PAL_HEAVY, en.x, en.y, 3);
+    }
+
+    // Boss
+    if (boss) {
+      drawSprite(SPR_BOSS, PAL_BOSS, boss.x, boss.y, 4);
+      // Boss HP bar
+      const bw = 220, bx = W / 2 - bw / 2, by = 46;
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(bx, by, bw, 10);
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillRect(bx + 2, by + 2, Math.max(0, Math.floor((bw - 4) * (boss.hp / boss.maxHp))), 6);
+      ctx.strokeStyle = '#fda4af';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, 9);
+    }
+
+    // Player Starfighter
+    if (player && state !== 'terminal') {
+      const blink = player.invuln > 0 && Math.floor(animTime * 16) % 2 === 0;
+      if (!blink) {
+        // Blue glowing thruster flame
+        const fl = 6 + (Math.floor(animTime * 28) % 3) * 4;
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(Math.floor(player.x - 16 - fl), Math.floor(player.y - 4), fl + 4, 8);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillRect(Math.floor(player.x - 14 - Math.floor(fl * 0.6)), Math.floor(player.y - 2), Math.floor(fl * 0.6) + 3, 4);
+
+        drawSprite(SPR_SHIP, PAL_SHIP, player.x, player.y, 2);
+
+        // Shield halo
+        if (player.shield > 0) {
+          ctx.strokeStyle = player.shield >= 2 ? '#fde047' : '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(Math.floor(player.x - 17), Math.floor(player.y - 13), 34, 26);
+        }
+      }
+    }
+
+    // Particles & floating texts
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+    }
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < floatTexts.length; i++) {
+      const f = floatTexts[i];
+      ctx.fillStyle = '#090b16';
+      ctx.fillText(f.text, Math.floor(f.x) + 1, Math.floor(f.y) + 1);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, Math.floor(f.x), Math.floor(f.y));
+    }
+
+    ctx.restore();
+
+    // Top HUD overlay
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.78)';
+    ctx.fillRect(0, 0, W, 34);
+    ctx.fillStyle = '#2d375c';
+    ctx.fillRect(0, 34, W, 2);
+
+    // Top-left crisp score counter
+    ctx.font = 'bold 18px monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fde047';
+    ctx.fillText(String(Math.floor(score)).padStart(6, '0'), 14, 18);
+
+    // Weapon & Auto-fire status
+    ctx.font = 'bold 12px monospace';
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText('BEAM LV.' + (player ? player.weapon : 1), 104, 18);
+    ctx.fillStyle = autoFire ? '#4ade80' : '#94a3b8';
+    ctx.fillText(autoFire ? '[F] AUTO:ON' : '[F] AUTO:OFF', 194, 18);
+
+    // Top-right Wave badge, Shields, Lives
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#c084fc';
+    ctx.font = 'bold 14px monospace';
+    ctx.fillText('WAVE ' + wave, W - 188, 18);
+
+    // Shield pips
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText('SHD:', W - 134, 18);
+    for (let s = 0; s < 2; s++) {
+      ctx.fillStyle = (player && s < player.shield) ? '#38bdf8' : '#1e293b';
+      ctx.fillRect(W - 128 + s * 14, 12, 10, 10);
+    }
+
+    // Lives mini-ships
+    for (let l = 0; l < (player ? player.lives : 3); l++) {
+      const lx = W - 78 + l * 22;
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(lx, 14, 12, 6);
+      ctx.fillRect(lx + 12, 16, 4, 2);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(lx + 6, 15, 4, 4);
+    }
+
+    // Menu Overlay
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(10, 14, 30, 0.72)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#181d38';
+      ctx.fillRect(105, 108, 430, 264);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(105, 108, 430, 264);
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 30px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('CAVERN STARFIGHTER', W / 2, 158);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('WASD / ARROWS: FLY THROUGH THE ROCK CAVERN', W / 2, 202);
+      ctx.fillText('SPACE / Z / CLICK: FIRE LASERS   [F]: AUTO-FIRE', W / 2, 224);
+      ctx.fillText('GRAB [P] BEAM & [S] SHIELD PODS. DEFEAT BOSSES!', W / 2, 246);
+
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 84, 282, 168, 44);
+      ctx.strokeStyle = '#bbf7d0';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W / 2 - 84, 282, 168, 44);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText('PLAY', W / 2, 305);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px monospace';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, 348);
+    }
+
+    // Terminal Overlay
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(10, 14, 30, 0.82)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#181d38';
+      ctx.fillRect(130, 128, 380, 224);
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(130, 128, 380, 224);
+
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 34px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GAME OVER', W / 2, 174);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('FINAL SCORE: ' + Math.floor(score), W / 2, 222);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST SCORE:  ' + Math.floor(bestScore), W / 2, 250);
+
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(W / 2 - 90, 280, 180, 42);
+      ctx.strokeStyle = '#bfdbfe';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W / 2 - 90, 280, 180, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('PLAY AGAIN', W / 2, 302);
+    }
+  }
+
+  initMenuDemo();
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

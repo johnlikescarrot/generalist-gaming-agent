@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sokoban Vault</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #1a1b26; }
+  canvas { display: block; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="720" height="560" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 720, H = 560;
+
+  const LEVELS = [
+    ["#######","#.. ..#","#  $  #","# $@$ #","#     #","#######"],
+    ["########","#  .   #","#  $   #","# @$ . #","#  $   #","#  .   #","########"],
+    ["########","#.    .#","#  $$  #","#  @@  #","#  $   #","#   .  #","########"],
+    ["#########","#   .   #","# #$#$# #","# . @ . #","# #$#$# #","#   .   #","#########"],
+    ["#########","#.  #  .#","# $ # $ #","#  $@$  #","#   #   #","# .   . #","#########"],
+    ["##########","#  .  .  #","#  $  $  #","# ###@## #","#  $  $  #","#  .  .  #","##########"],
+    ["##########","#. .  . .#","# $$  $$ #","#   @@   #","#   ##   #","#        #","##########"]
+  ];
+
+  let state = 'menu';
+  let lvlIdx = 0, cleared = 0, score = 0, moves = 0;
+  let grid = [], targets = new Set(), boxes = new Set(), player = {x:1, y:1}, history = [];
+
+  function key(x, y) { return `${x},${y}`; }
+
+  function loadLevel(idx) {
+    lvlIdx = idx % LEVELS.length;
+    const raw = LEVELS[lvlIdx];
+    grid = []; targets = new Set(); boxes = new Set(); history = [];
+    let foundP = false;
+    for (let y = 0; y < raw.length; y++) {
+      const row = [];
+      for (let x = 0; x < raw[y].length; x++) {
+        const ch = raw[y][x];
+        row.push(ch === '#' ? '#' : ' ');
+        if (ch === '.') targets.add(key(x, y));
+        if (ch === '$') boxes.add(key(x, y));
+        if (ch === '@' && !foundP) { player = {x, y}; foundP = true; }
+      }
+      grid.push(row);
+    }
+    updateScore();
+  }
+
+  function cratesOnTargets() {
+    let n = 0;
+    for (const b of boxes) if (targets.has(b)) n++;
+    return n;
+  }
+
+  function updateScore() {
+    const cur = cleared * 100 + cratesOnTargets() * 25;
+    if (cur > score) score = cur;
+  }
+
+  function startGame() {
+    state = 'playing';
+    cleared = 0; score = 0; moves = 0;
+    loadLevel(0);
+  }
+
+  function tryMove(dx, dy) {
+    if (state !== 'playing') return;
+    const nx = player.x + dx, ny = player.y + dy;
+    if (ny < 0 || ny >= grid.length || nx < 0 || nx >= grid[ny].length || grid[ny][nx] === '#') return;
+    const nk = key(nx, ny);
+    if (boxes.has(nk)) {
+      const bx = nx + dx, by = ny + dy;
+      const bk = key(bx, by);
+      if (by < 0 || by >= grid.length || bx < 0 || bx >= grid[by].length || grid[by][bx] === '#' || boxes.has(bk)) return;
+      history.push({ px: player.x, py: player.y, boxes: new Set(boxes) });
+      boxes.delete(nk);
+      boxes.add(bk);
+    } else {
+      history.push({ px: player.x, py: player.y, boxes: new Set(boxes) });
+    }
+    player = { x: nx, y: ny };
+    moves++;
+    updateScore();
+    if (cratesOnTargets() === boxes.size && boxes.size > 0) {
+      cleared++;
+      updateScore();
+      loadLevel(lvlIdx + 1);
+    }
+  }
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (state !== 'playing') {
+      if (k === ' ' || k === 'enter') startGame();
+      return;
+    }
+    if (k === 'arrowup' || k === 'w') tryMove(0, -1);
+    else if (k === 'arrowdown' || k === 's') tryMove(0, 1);
+    else if (k === 'arrowleft' || k === 'a') tryMove(-1, 0);
+    else if (k === 'arrowright' || k === 'd') tryMove(1, 0);
+    else if (k === 'r') loadLevel(lvlIdx);
+    else if (k === 'u' && history.length > 0) {
+      const prev = history.pop();
+      player = { x: prev.px, y: prev.py };
+      boxes = prev.boxes;
+    }
+  });
+
+  canvas.addEventListener('mousedown', () => {
+    if (state !== 'playing') startGame();
+  });
+
+  function draw() {
+    ctx.fillStyle = '#1a1b26';
+    ctx.fillRect(0, 0, W, H);
+    if (state === 'menu') {
+      ctx.fillStyle = '#c0caf5';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SOKOBAN VAULT', W / 2, 170);
+      ctx.fillStyle = '#9aa5ce';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Push brown crates onto green pads. Arrows: Move | R: Reset | U: Undo', W / 2, 230);
+      ctx.fillStyle = '#9ece6a';
+      ctx.fillRect(W / 2 - 100, 285, 200, 56);
+      ctx.fillStyle = '#1a1b26';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('PLAY', W / 2, 323);
+      return;
+    }
+
+    const rows = grid.length, cols = grid[0].length;
+    const tile = Math.min(56, Math.floor(Math.min((W - 80) / cols, (H - 110) / rows)));
+    const ox = Math.floor((W - cols * tile) / 2);
+    const oy = Math.floor((H - rows * tile) / 2) + 24;
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const px = ox + x * tile, py = oy + y * tile;
+        if (grid[y][x] === '#') {
+          ctx.fillStyle = '#414868';
+          ctx.fillRect(px + 1, py + 1, tile - 2, tile - 2);
+        } else {
+          ctx.fillStyle = '#24283b';
+          ctx.fillRect(px + 1, py + 1, tile - 2, tile - 2);
+        }
+        if (targets.has(key(x, y))) {
+          ctx.fillStyle = '#22c55e';
+          ctx.beginPath();
+          ctx.arc(px + tile / 2, py + tile / 2, tile * 0.26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (boxes.has(key(x, y))) {
+          const onT = targets.has(key(x, y));
+          ctx.fillStyle = onT ? '#eab308' : '#b45309';
+          ctx.fillRect(px + 6, py + 6, tile - 12, tile - 12);
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(px + 6, py + 6, tile - 12, tile - 12);
+        }
+      }
+    }
+
+    const cx = ox + player.x * tile + tile / 2;
+    const cy = oy + player.y * tile + tile / 2;
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(cx, cy, tile * 0.34, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#c0caf5';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`ROOM: ${lvlIdx + 1}  CLEARED: ${cleared}  SCORE: ${score}  MOVES: ${moves}  (R:Reset U:Undo)`, 18, 34);
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({ state, value: score });
+  function loop() { draw(); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+

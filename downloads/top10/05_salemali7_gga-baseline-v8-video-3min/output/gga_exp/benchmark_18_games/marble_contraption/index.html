@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marble Contraption</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  // --- GGA Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+  function addScore(pts) {
+    if (!Number.isFinite(pts)) return;
+    score = Math.max(0, score + pts);
+    if (score > bestScore) bestScore = score;
+  }
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Constants & Palette ---
+  const HUD_H = 44;
+  const PLAY_MIN_X = 20, PLAY_MAX_X = 620, PLAY_MIN_Y = HUD_H + 8, PLAY_MAX_Y = H - 16;
+  const MARBLE_R = 9;
+  const MAX_ATTEMPTS = 5;
+
+  // UI buttons in HUD
+  const BTN_LAUNCH = { x: 468, y: 8, w: 78, h: 28 };
+  const BTN_RESET  = { x: 554, y: 8, w: 74, h: 28 };
+
+  // --- Level Definitions (8 handcrafted levels, loop with variants after 8) ---
+  function getLevelConfig(lvlNum) {
+    const baseIdx = (lvlNum - 1) % 8;
+    const cycle = Math.floor((lvlNum - 1) / 8);
+    const scaleW = Math.max(0.75, 1 - cycle * 0.08);
+    const grav = 520 + cycle * 45;
+
+    const defs = [
+      // Level 1: First Drop - intuitive 1-plank deflection
+      {
+        name: 'FIRST DROP',
+        pipe: { x: 86, y: 82, vx: 18, vy: 10 },
+        pot: { x: 538, y: 422 },
+        ramps: [
+          { x1: 42, y1: 162, x2: 205, y2: 215 }
+        ],
+        bumpers: [],
+        stars: [
+          { x: 145, y: 170 },
+          { x: 315, y: 268 },
+          { x: 455, y: 342 }
+        ],
+        planks: [
+          { x: 295, y: 318, len: 120, angle: 0.34, style: 'wood' }
+        ]
+      },
+      // Level 2: Spring Vault - bounce off spring bumper over central divider
+      {
+        name: 'SPRING VAULT',
+        pipe: { x: 84, y: 82, vx: 15, vy: 10 },
+        pot: { x: 548, y: 422 },
+        ramps: [
+          { x1: 332, y1: 278, x2: 332, y2: 464 },
+          { x1: 432, y1: 342, x2: 505, y2: 382 }
+        ],
+        bumpers: [
+          { x: 266, y: 325, r: 19 }
+        ],
+        stars: [
+          { x: 165, y: 245 },
+          { x: 332, y: 210 },
+          { x: 468, y: 328 }
+        ],
+        planks: [
+          { x: 138, y: 265, len: 112, angle: 0.42, style: 'wood' },
+          { x: 412, y: 220, len: 96, angle: 0.55, style: 'steel' }
+        ]
+      },
+      // Level 3: Twin Planks - classic two-step bounce
+      {
+        name: 'TWIN PLANKS',
+        pipe: { x: 92, y: 82, vx: 10, vy: 10 },
+        pot: { x: 540, y: 422 },
+        ramps: [
+          { x1: 228, y1: 330, x2: 228, y2: 464 },
+          { x1: 412, y1: 110, x2: 412, y2: 235 }
+        ],
+        bumpers: [
+          { x: 320, y: 395, r: 17 }
+        ],
+        stars: [
+          { x: 175, y: 265 },
+          { x: 320, y: 292 },
+          { x: 472, y: 345 }
+        ],
+        planks: [
+          { x: 122, y: 275, len: 108, angle: 0.44, style: 'wood' },
+          { x: 425, y: 312, len: 112, angle: 0.36, style: 'wood' }
+        ]
+      },
+      // Level 4: Pinball Alley - bumpers & rebound
+      {
+        name: 'PINBALL ALLEY',
+        pipe: { x: 86, y: 82, vx: 22, vy: 10 },
+        pot: { x: 546, y: 422 },
+        ramps: [
+          { x1: 40, y1: 158, x2: 170, y2: 196 },
+          { x1: 486, y1: 260, x2: 598, y2: 225 }
+        ],
+        bumpers: [
+          { x: 258, y: 242, r: 18 },
+          { x: 372, y: 288, r: 18 },
+          { x: 285, y: 378, r: 18 }
+        ],
+        stars: [
+          { x: 200, y: 185 },
+          { x: 316, y: 224 },
+          { x: 455, y: 332 }
+        ],
+        planks: [
+          { x: 210, y: 318, len: 104, angle: 0.32, style: 'steel' },
+          { x: 432, y: 368, len: 110, angle: 0.30, style: 'wood' }
+        ]
+      },
+      // Level 5: The Overpass - launch up and over high wall
+      {
+        name: 'THE OVERPASS',
+        pipe: { x: 84, y: 82, vx: 15, vy: 10 },
+        pot: { x: 538, y: 422 },
+        ramps: [
+          { x1: 44, y1: 165, x2: 196, y2: 208 },
+          { x1: 356, y1: 225, x2: 356, y2: 464 }
+        ],
+        bumpers: [
+          { x: 274, y: 382, r: 21 },
+          { x: 440, y: 260, r: 16 }
+        ],
+        stars: [
+          { x: 245, y: 270 },
+          { x: 356, y: 166 },
+          { x: 495, y: 332 }
+        ],
+        planks: [
+          { x: 228, y: 325, len: 106, angle: 0.50, style: 'wood' },
+          { x: 455, y: 342, len: 104, angle: 0.36, style: 'steel' }
+        ]
+      },
+      // Level 6: Zig-Zag Shaft - reverse bounce through chute
+      {
+        name: 'ZIG-ZAG SHAFT',
+        pipe: { x: 100, y: 82, vx: 20, vy: 10 },
+        pot: { x: 544, y: 422 },
+        ramps: [
+          { x1: 46, y1: 164, x2: 265, y2: 210 },
+          { x1: 482, y1: 240, x2: 236, y2: 300 }
+        ],
+        bumpers: [
+          { x: 398, y: 192, r: 16 }
+        ],
+        stars: [
+          { x: 335, y: 220 },
+          { x: 172, y: 340 },
+          { x: 418, y: 396 }
+        ],
+        planks: [
+          { x: 375, y: 240, len: 96, angle: -0.45, style: 'wood' },
+          { x: 155, y: 392, len: 112, angle: 0.38, style: 'wood' },
+          { x: 365, y: 412, len: 110, angle: 0.16, style: 'steel' }
+        ]
+      },
+      // Level 7: Sky Shelf - elevated terracotta pot!
+      {
+        name: 'SKY SHELF',
+        pipe: { x: 86, y: 82, vx: 12, vy: 10 },
+        pot: { x: 542, y: 274 },
+        ramps: [
+          { x1: 472, y1: 306, x2: 612, y2: 306 },
+          { x1: 250, y1: 110, x2: 250, y2: 215 }
+        ],
+        bumpers: [
+          { x: 245, y: 390, r: 22 },
+          { x: 382, y: 356, r: 22 }
+        ],
+        stars: [
+          { x: 162, y: 295 },
+          { x: 315, y: 280 },
+          { x: 455, y: 225 }
+        ],
+        planks: [
+          { x: 126, y: 320, len: 108, angle: 0.45, style: 'wood' },
+          { x: 318, y: 418, len: 108, angle: -0.25, style: 'steel' }
+        ]
+      },
+      // Level 8: Grand Contraption
+      {
+        name: 'GRAND CONTRAPTION',
+        pipe: { x: 84, y: 82, vx: 18, vy: 10 },
+        pot: { x: 546, y: 422 },
+        ramps: [
+          { x1: 40, y1: 156, x2: 165, y2: 192 },
+          { x1: 275, y1: 160, x2: 275, y2: 280 },
+          { x1: 430, y1: 270, x2: 430, y2: 464 }
+        ],
+        bumpers: [
+          { x: 205, y: 345, r: 18 },
+          { x: 355, y: 380, r: 20 },
+          { x: 492, y: 245, r: 17 }
+        ],
+        stars: [
+          { x: 182, y: 245 },
+          { x: 355, y: 245 },
+          { x: 430, y: 210 },
+          { x: 525, y: 335 }
+        ],
+        planks: [
+          { x: 138, y: 310, len: 100, angle: 0.42, style: 'wood' },
+          { x: 342, y: 305, len: 100, angle: 0.30, style: 'steel' },
+          { x: 506, y: 316, len: 96, angle: 0.45, style: 'wood' }
+        ]
+      }
+    ];
+
+    const d = defs[baseIdx];
+    return {
+      level: lvlNum,
+      name: cycle > 0 ? `${d.name} +${cycle}` : d.name,
+      grav,
+      pipe: { ...d.pipe },
+      pot: { x: d.pot.x, y: d.pot.y, w: 58, h: 42 },
+      ramps: d.ramps.map(r => ({ ...r })),
+      bumpers: d.bumpers.map(b => ({ ...b, hitTimer: 0 })),
+      stars: d.stars.map(s => ({ x: s.x, y: s.y, r: 11, collected: false, scoredOnce: false })),
+      planks: d.planks.map((p, i) => ({
+        id: i,
+        x: p.x,
+        y: p.y,
+        origX: p.x,
+        origY: p.y,
+        len: Math.round(p.len * scaleW),
+        angle: p.angle,
+        origAngle: p.angle,
+        style: p.style,
+        hitTimer: 0
+      }))
+    };
+  }
+
+  // --- Game State ---
+  let levelNum = 1;
+  let lvl = getLevelConfig(1);
+  let phase = 'build'; // 'build' | 'sim' | 'clear'
+  let attempts = MAX_ATTEMPTS;
+  let selectedIdx = 0;
+  let totalStarsCollected = 0;
+  let clearTimer = 0;
+  let failFlash = 0;
+  let animTime = 0;
+  let stuckTimer = 0;
+  let simTimer = 0;
+
+  let marble = { x: 0, y: 0, vx: 0, vy: 0, active: false, trail: [] };
+  let particles = [];
+  let floatTexts = [];
+
+  // Input state
+  const keys = {};
+  let mouse = { x: W / 2, y: H / 2, down: false };
+  let dragMode = null; // null | 'move' | 'rotL' | 'rotR'
+  let dragOffset = { x: 0, y: 0 };
+
+  function loadLevel(n) {
+    levelNum = n;
+    lvl = getLevelConfig(n);
+    phase = 'build';
+    attempts = MAX_ATTEMPTS;
+    selectedIdx = 0;
+    stuckTimer = 0;
+    simTimer = 0;
+    clearTimer = 0;
+    marble.active = false;
+    marble.trail = [];
+    dragMode = null;
+  }
+
+  function startNewGame() {
+    score = 0;
+    totalStarsCollected = 0;
+    particles = [];
+    floatTexts = [];
+    loadLevel(1);
+    state = 'playing';
+  }
+
+  function resetPlanksToDefault() {
+    for (const p of lvl.planks) {
+      p.x = p.origX;
+      p.y = p.origY;
+      p.angle = p.origAngle;
+    }
+  }
+
+  function launchMarble() {
+    if (state !== 'playing' || phase !== 'build') return;
+    phase = 'sim';
+    stuckTimer = 0;
+    simTimer = 0;
+    dragMode = null;
+    marble.x = lvl.pipe.x;
+    marble.y = lvl.pipe.y + 18;
+    marble.vx = lvl.pipe.vx;
+    marble.vy = lvl.pipe.vy;
+    marble.active = true;
+    marble.trail = [];
+    spawnParticles(marble.x, marble.y, '#8ef552', 10, 90);
+  }
+
+  function failAttempt(msg) {
+    if (phase !== 'sim') return;
+    marble.active = false;
+    attempts -= 1;
+    failFlash = 0.45;
+    addFloatText(W / 2, 130, msg || 'MISSED!', '#ff6b6b');
+    if (attempts <= 0) {
+      state = 'terminal';
+      phase = 'build';
+    } else {
+      phase = 'build';
+      // Keep already scored stars collected so players see progress
+    }
+  }
+
+  function spawnParticles(x, y, color, count, speed) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = (0.3 + Math.random() * 0.7) * speed;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 0.35 + Math.random() * 0.35,
+        maxLife: 0.7,
+        size: 2 + Math.floor(Math.random() * 3),
+        color
+      });
+    }
+  }
+
+  function addFloatText(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 1.1 });
+  }
+
+  // --- Geometry Helpers ---
+  function getPlankEndpoints(p) {
+    const hw = p.len * 0.5;
+    const c = Math.cos(p.angle), s = Math.sin(p.angle);
+    return {
+      x1: p.x - c * hw,
+      y1: p.y - s * hw,
+      x2: p.x + c * hw,
+      y2: p.y + s * hw
+    };
+  }
+
+  function distPointToSeg(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len2 = dx * dx + dy * dy;
+    let t = len2 > 0 ? ((px - x1) * dx + (py - y1) * dy) / len2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    const cx = x1 + t * dx, cy = y1 + t * dy;
+    return { dist: Math.hypot(px - cx, py - cy), cx, cy, t };
+  }
+
+  function clampPlank(p) {
+    p.x = Math.max(PLAY_MIN_X + 26, Math.min(PLAY_MAX_X - 26, p.x));
+    p.y = Math.max(PLAY_MIN_Y + 34, Math.min(PLAY_MAX_Y - 18, p.y));
+    // Keep away from pipe nozzle & pot mouth directly
+    const dp = Math.hypot(p.x - lvl.pipe.x, p.y - (lvl.pipe.y + 18));
+    if (dp < 46) {
+      const a = Math.atan2(p.y - (lvl.pipe.y + 18), p.x - lvl.pipe.x);
+      p.x = lvl.pipe.x + Math.cos(a) * 46;
+      p.y = lvl.pipe.y + 18 + Math.sin(a) * 46;
+    }
+    while (p.angle > Math.PI * 0.48) p.angle = Math.PI * 0.48;
+    while (p.angle < -Math.PI * 0.48) p.angle = -Math.PI * 0.48;
+  }
+
+  // --- Physics Collision ---
+  function collideCircleSegment(m, x1, y1, x2, y2, thickness, restitution, minBounce) {
+    const res = distPointToSeg(m.x, m.y, x1, y1, x2, y2);
+    const minDist = MARBLE_R + thickness;
+    if (res.dist < minDist) {
+      let nx = m.x - res.cx;
+      let ny = m.y - res.cy;
+      const d = Math.hypot(nx, ny);
+      if (d < 0.0001) {
+        const sdx = x2 - x1, sdy = y2 - y1;
+        const sl = Math.hypot(sdx, sdy) || 1;
+        nx = -sdy / sl;
+        ny = sdx / sl;
+      } else {
+        nx /= d;
+        ny /= d;
+      }
+      // Push out
+      m.x = res.cx + nx * minDist;
+      m.y = res.cy + ny * minDist;
+      const vn = m.vx * nx + m.vy * ny;
+      if (vn < 0) {
+        const bounce = Math.max(-vn * restitution, minBounce || 0);
+        m.vx += nx * (-vn + bounce);
+        m.vy += ny * (-vn + bounce);
+        // Gentle tangential damping
+        const tx = -ny, ty = nx;
+        const vt = m.vx * tx + m.vy * ty;
+        m.vx -= tx * vt * 0.03;
+        m.vy -= ty * vt * 0.03;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function stepMarblePhysics(dt, m, isPreview) {
+    const subSteps = isPreview ? 2 : 6;
+    const sdt = dt / subSteps;
+    for (let s = 0; s < subSteps; s++) {
+      m.vy += lvl.grav * sdt;
+      m.x += m.vx * sdt;
+      m.y += m.vy * sdt;
+
+      // Arena side & top walls
+      if (m.x - MARBLE_R < PLAY_MIN_X) {
+        m.x = PLAY_MIN_X + MARBLE_R;
+        m.vx = Math.abs(m.vx) * 0.72;
+      } else if (m.x + MARBLE_R > PLAY_MAX_X) {
+        m.x = PLAY_MAX_X - MARBLE_R;
+        m.vx = -Math.abs(m.vx) * 0.72;
+      }
+      if (m.y - MARBLE_R < PLAY_MIN_Y) {
+        m.y = PLAY_MIN_Y + MARBLE_R;
+        m.vy = Math.abs(m.vy) * 0.72;
+      }
+
+      // Fixed steel ramps
+      for (const r of lvl.ramps) {
+        collideCircleSegment(m, r.x1, r.y1, r.x2, r.y2, 5, 0.74, 0);
+      }
+
+      // Adjustable planks
+      for (const p of lvl.planks) {
+        const ep = getPlankEndpoints(p);
+        const rest = p.style === 'steel' ? 0.92 : 0.84;
+        const hit = collideCircleSegment(m, ep.x1, ep.y1, ep.x2, ep.y2, 5, rest, 30);
+        if (hit && !isPreview) {
+          p.hitTimer = 0.16;
+          spawnParticles(m.x, m.y, p.style === 'steel' ? '#70e1ff' : '#ffd25a', 4, 70);
+        }
+      }
+
+      // Spring bumpers
+      for (const b of lvl.bumpers) {
+        const dx = m.x - b.x, dy = m.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        const minD = MARBLE_R + b.r;
+        if (dist < minD && dist > 0.001) {
+          const nx = dx / dist, ny = dy / dist;
+          m.x = b.x + nx * minD;
+          m.y = b.y + ny * minD;
+          const sp = Math.min(620, Math.max(Math.hypot(m.vx, m.vy) * 1.28, 360));
+          m.vx = nx * sp;
+          m.vy = ny * sp - 35;
+          if (!isPreview) {
+            b.hitTimer = 0.22;
+            spawnParticles(b.x + nx * b.r, b.y + ny * b.r, '#ff6b6b', 10, 140);
+          }
+        }
+      }
+
+      // Pot side rims (solid exterior walls so marble lands inside cleanly)
+      const pot = lvl.pot;
+      const rimL = pot.x - pot.w * 0.5;
+      const rimR = pot.x + pot.w * 0.5;
+      const rimTop = pot.y - pot.h * 0.5;
+      const rimBot = pot.y + pot.h * 0.5;
+      collideCircleSegment(m, rimL, rimTop, rimL + 6, rimBot, 3, 0.4, 0);
+      collideCircleSegment(m, rimR, rimTop, rimR - 6, rimBot, 3, 0.4, 0);
+      collideCircleSegment(m, rimL + 6, rimBot, rimR - 6, rimBot, 3, 0.3, 0);
+
+      // Speed cap
+      const curSp = Math.hypot(m.vx, m.vy);
+      if (curSp > 720) {
+        m.vx = (m.vx / curSp) * 720;
+        m.vy = (m.vy / curSp) * 720;
+      }
+
+      if (!isPreview) {
+        // Collectible stars
+        for (const st of lvl.stars) {
+          if (!st.collected && Math.hypot(m.x - st.x, m.y - st.y) < MARBLE_R + st.r) {
+            st.collected = true;
+            if (!st.scoredOnce) {
+              st.scoredOnce = true;
+              totalStarsCollected += 1;
+              addScore(40);
+              addFloatText(st.x, st.y - 10, '+40 ★', '#ffe047');
+            }
+            spawnParticles(st.x, st.y, '#ffe047', 14, 130);
+          }
+        }
+
+        // Check pot goal capture
+        if (m.x > rimL + 7 && m.x < rimR - 7 && m.y > rimTop + 6 && m.y < rimBot) {
+          phase = 'clear';
+          clearTimer = 1.05;
+          const bonus = Math.max(0, (attempts - 1) * 25);
+          addScore(150 + bonus);
+          addFloatText(pot.x, pot.y - 34, `+150 CLEAR!`, '#8ef552');
+          if (bonus > 0) {
+            addFloatText(pot.x, pot.y - 54, `+${bonus} BONUS`, '#70e1ff');
+          }
+          spawnParticles(pot.x, pot.y - 10, '#8ef552', 22, 180);
+          spawnParticles(pot.x, pot.y - 10, '#ffe047', 16, 150);
+          return;
+        }
+      }
+    }
+  }
+
+  // --- Input Handling ---
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  function hitRect(px, py, rect) {
+    return px >= rect.x && px <= rect.x + rect.w && py >= rect.y && py <= rect.y + rect.h;
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    const pos = getCanvasPos(e);
+    mouse.x = pos.x;
+    mouse.y = pos.y;
+    mouse.down = true;
+
+    if (state === 'menu') {
+      startNewGame();
+      return;
+    }
+    if (state === 'terminal') {
+      startNewGame();
+      return;
+    }
+
+    // HUD buttons
+    if (hitRect(pos.x, pos.y, BTN_LAUNCH)) {
+      if (phase === 'build') launchMarble();
+      return;
+    }
+    if (hitRect(pos.x, pos.y, BTN_RESET)) {
+      if (phase === 'sim') {
+        failAttempt('RECALLED');
+      } else if (phase === 'build') {
+        resetPlanksToDefault();
+      }
+      return;
+    }
+
+    if (phase !== 'build') return;
+
+    // Check rotation handles on currently selected plank first
+    if (lvl.planks[selectedIdx]) {
+      const sp = lvl.planks[selectedIdx];
+      const ep = getPlankEndpoints(sp);
+      if (Math.hypot(pos.x - ep.x1, pos.y - ep.y1) < 16) {
+        dragMode = 'rotL';
+        return;
+      }
+      if (Math.hypot(pos.x - ep.x2, pos.y - ep.y2) < 16) {
+        dragMode = 'rotR';
+        return;
+      }
+    }
+
+    // Check clicking any plank to select & drag
+    let bestI = -1, bestD = 26;
+    for (let i = 0; i < lvl.planks.length; i++) {
+      const p = lvl.planks[i];
+      const ep = getPlankEndpoints(p);
+      const res = distPointToSeg(pos.x, pos.y, ep.x1, ep.y1, ep.x2, ep.y2);
+      if (res.dist < bestD) {
+        bestD = res.dist;
+        bestI = i;
+      }
+    }
+    if (bestI >= 0) {
+      selectedIdx = bestI;
+      const p = lvl.planks[selectedIdx];
+      const ep = getPlankEndpoints(p);
+      if (Math.hypot(pos.x - ep.x1, pos.y - ep.y1) < 15) {
+        dragMode = 'rotL';
+      } else if (Math.hypot(pos.x - ep.x2, pos.y - ep.y2) < 15) {
+        dragMode = 'rotR';
+      } else {
+        dragMode = 'move';
+        dragOffset.x = p.x - pos.x;
+        dragOffset.y = p.y - pos.y;
+      }
+    }
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    const pos = getCanvasPos(e);
+    mouse.x = pos.x;
+    mouse.y = pos.y;
+    if (state === 'playing' && phase === 'build' && dragMode && lvl.planks[selectedIdx]) {
+      const p = lvl.planks[selectedIdx];
+      if (dragMode === 'move') {
+        p.x = pos.x + dragOffset.x;
+        p.y = pos.y + dragOffset.y;
+        clampPlank(p);
+      } else if (dragMode === 'rotR') {
+        p.angle = Math.atan2(pos.y - p.y, pos.x - p.x);
+        clampPlank(p);
+      } else if (dragMode === 'rotL') {
+        p.angle = Math.atan2(p.y - pos.y, p.x - pos.x);
+        clampPlank(p);
+      }
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    mouse.down = false;
+    dragMode = null;
+  });
+
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (state === 'playing' && phase === 'build' && lvl.planks[selectedIdx]) {
+      lvl.planks[selectedIdx].angle += (e.deltaY > 0 ? 0.08 : -0.08);
+      clampPlank(lvl.planks[selectedIdx]);
+    }
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' ', 'Tab'].includes(e.key) || e.code === 'Space') {
+      e.preventDefault();
+    }
+    const code = e.code;
+    keys[code] = true;
+
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') startNewGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') startNewGame();
+      return;
+    }
+
+    if (code === 'Tab' && phase === 'build' && lvl.planks.length > 0) {
+      selectedIdx = (selectedIdx + 1) % lvl.planks.length;
+    } else if (code === 'Space' || code === 'Enter') {
+      if (phase === 'build') launchMarble();
+    } else if (code === 'KeyR') {
+      if (phase === 'sim') failAttempt('RECALLED');
+      else if (phase === 'build') resetPlanksToDefault();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+  });
+
+  // --- Update Loop ---
+  function update(dt) {
+    animTime += dt;
+    if (failFlash > 0) failFlash = Math.max(0, failFlash - dt);
+
+    // Update particles & floating texts
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 220 * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.y -= 28 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    for (const b of lvl.bumpers) {
+      if (b.hitTimer > 0) b.hitTimer = Math.max(0, b.hitTimer - dt);
+    }
+    for (const p of lvl.planks) {
+      if (p.hitTimer > 0) p.hitTimer = Math.max(0, p.hitTimer - dt);
+    }
+
+    if (state !== 'playing') return;
+
+    if (phase === 'build') {
+      const p = lvl.planks[selectedIdx];
+      if (p) {
+        const moveSpd = 175;
+        const rotSpd = 1.65;
+        let moved = false;
+        if (keys['ArrowLeft'] || keys['KeyA'])  { p.x -= moveSpd * dt; moved = true; }
+        if (keys['ArrowRight'] || keys['KeyD']) { p.x += moveSpd * dt; moved = true; }
+        if (keys['ArrowUp'] || keys['KeyW'])    { p.y -= moveSpd * dt; moved = true; }
+        if (keys['ArrowDown'] || keys['KeyS'])  { p.y += moveSpd * dt; moved = true; }
+        if (keys['KeyQ'] || keys['BracketLeft'])  { p.angle -= rotSpd * dt; moved = true; }
+        if (keys['KeyE'] || keys['BracketRight']) { p.angle += rotSpd * dt; moved = true; }
+        if (moved) clampPlank(p);
+      }
+    } else if (phase === 'sim') {
+      simTimer += dt;
+      stepMarblePhysics(dt, marble, false);
+      if (phase === 'sim') {
+        marble.trail.push({ x: marble.x, y: marble.y });
+        if (marble.trail.length > 18) marble.trail.shift();
+
+        // Check out of bounds
+        if (marble.y > H + 20) {
+          failAttempt('FELL OUT!');
+          return;
+        }
+        // Check stuck
+        const sp = Math.hypot(marble.vx, marble.vy);
+        if (sp < 18) stuckTimer += dt;
+        else stuckTimer = 0;
+
+        if (stuckTimer > 1.7 || simTimer > 11.0) {
+          failAttempt('STUCK!');
+        }
+      }
+    } else if (phase === 'clear') {
+      clearTimer -= dt;
+      if (clearTimer <= 0) {
+        loadLevel(levelNum + 1);
+      }
+    }
+  }
+
+  // --- Pixel Drawing Helpers ---
+  function drawPixelStar(cx, cy, r, collected) {
+    const x = Math.round(cx), y = Math.round(cy);
+    const pulse = Math.sin(animTime * 5 + cx * 0.1) * 1.5;
+    if (collected) {
+      ctx.fillStyle = 'rgba(255, 224, 71, 0.22)';
+      ctx.fillRect(x - 3, y - 3, 6, 6);
+      return;
+    }
+    // Crisp 9x9 pixel star sprite scaled 2x
+    const pat = [
+      '....1....',
+      '....1....',
+      '...121...',
+      '111222111',
+      '.1223221.',
+      '..12221..',
+      '..12.21..',
+      '.11...11.',
+      '.1.....1.'
+    ];
+    const s = 2;
+    const ox = x - 9;
+    const oy = Math.round(y - 9 + pulse);
+    for (let row = 0; row < pat.length; row++) {
+      for (let col = 0; col < pat[row].length; col++) {
+        const ch = pat[row][col];
+        if (ch === '.') continue;
+        ctx.fillStyle = ch === '1' ? '#d98a16' : (ch === '2' ? '#ffe047' : '#fffbe0');
+        ctx.fillRect(ox + col * s, oy + row * s, s, s);
+      }
+    }
+  }
+
+  function drawBlueprintBg() {
+    ctx.fillStyle = '#14192d';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle minor grid (16px)
+    ctx.fillStyle = '#1b223c';
+    for (let x = 16; x < W; x += 16) ctx.fillRect(x, HUD_H, 1, H - HUD_H);
+    for (let y = HUD_H + 16; y < H; y += 16) ctx.fillRect(0, y, W, 1);
+
+    // Major blueprint grid (64px)
+    ctx.fillStyle = '#232d50';
+    for (let x = 64; x < W; x += 64) ctx.fillRect(x, HUD_H, 1, H - HUD_H);
+    for (let y = HUD_H + 64; y < H; y += 64) ctx.fillRect(0, y, W, 1);
+
+    // Workshop frame walls
+    ctx.fillStyle = '#2a3352';
+    ctx.fillRect(0, HUD_H, W, 8);
+    ctx.fillRect(0, HUD_H, 16, H - HUD_H);
+    ctx.fillRect(W - 16, HUD_H, 16, H - HUD_H);
+    ctx.fillStyle = '#3d4a75';
+    ctx.fillRect(14, HUD_H + 6, 2, H - HUD_H);
+    ctx.fillRect(W - 16, HUD_H + 6, 2, H - HUD_H);
+    ctx.fillRect(14, HUD_H + 6, W - 28, 2);
+
+    // Hazard bottom rail stripes
+    for (let x = 16; x < W - 16; x += 16) {
+      ctx.fillStyle = ((x / 16) % 2 === 0) ? '#321c2c' : '#1b1426';
+      ctx.fillRect(x, H - 10, 16, 10);
+    }
+  }
+
+  function drawPipe() {
+    const px = Math.round(lvl.pipe.x);
+    const py = Math.round(lvl.pipe.y);
+    // Horizontal pipe entering from left wall
+    ctx.fillStyle = '#4e5d82';
+    ctx.fillRect(16, py - 18, px - 16, 22);
+    ctx.fillStyle = '#7385b0';
+    ctx.fillRect(16, py - 15, px - 16, 5);
+    ctx.fillStyle = '#2c3552';
+    ctx.fillRect(16, py - 2, px - 16, 6);
+
+    // Elbow & vertical nozzle
+    ctx.fillStyle = '#5c6d96';
+    ctx.fillRect(px - 15, py - 20, 30, 32);
+    ctx.fillStyle = '#8598c4';
+    ctx.fillRect(px - 12, py - 18, 6, 28);
+    ctx.fillStyle = '#2c3552';
+    ctx.fillRect(px + 9, py - 18, 6, 28);
+
+    // Riveted flange mouth
+    ctx.fillStyle = '#9aaed6';
+    ctx.fillRect(px - 19, py + 8, 38, 7);
+    ctx.fillStyle = '#3b4668';
+    ctx.fillRect(px - 19, py + 13, 38, 2);
+    // Indicator LED
+    ctx.fillStyle = phase === 'build' ? '#8ef552' : '#ffd24c';
+    ctx.fillRect(px - 4, py - 10, 8, 5);
+
+    // Marble peeking in build phase
+    if (phase === 'build') {
+      drawMarbleAt(px, py + 18);
+    }
+  }
+
+  function drawRamp(r) {
+    const dx = r.x2 - r.x1, dy = r.y2 - r.y1;
+    const len = Math.hypot(dx, dy);
+    const ang = Math.atan2(dy, dx);
+    ctx.save();
+    ctx.translate(Math.round(r.x1), Math.round(r.y1));
+    ctx.rotate(ang);
+    ctx.fillStyle = '#2c3552';
+    ctx.fillRect(0, -5, Math.round(len), 10);
+    ctx.fillStyle = '#6879a6';
+    ctx.fillRect(0, -5, Math.round(len), 4);
+    ctx.fillStyle = '#a3b6e0';
+    ctx.fillRect(0, -5, Math.round(len), 2);
+    // Rivets
+    ctx.fillStyle = '#1b2136';
+    for (let x = 8; x < len - 6; x += 18) {
+      ctx.fillRect(Math.round(x), -1, 3, 3);
+    }
+    ctx.restore();
+  }
+
+  function drawBumper(b) {
+    const x = Math.round(b.x), y = Math.round(b.y);
+    const expand = b.hitTimer > 0 ? 4 : 0;
+    const r = b.r + expand;
+    // Pixel octagon bumper
+    ctx.fillStyle = b.hitTimer > 0 ? '#fff2a6' : '#c9384e';
+    ctx.fillRect(x - r + 4, y - r, (r - 4) * 2, r * 2);
+    ctx.fillRect(x - r, y - r + 4, r * 2, (r - 4) * 2);
+    // Inner gold ring
+    const r2 = r - 4;
+    ctx.fillStyle = b.hitTimer > 0 ? '#ff6b6b' : '#ffb833';
+    ctx.fillRect(x - r2 + 3, y - r2, (r2 - 3) * 2, r2 * 2);
+    ctx.fillRect(x - r2, y - r2 + 3, r2 * 2, (r2 - 3) * 2);
+    // Core
+    ctx.fillStyle = '#2c1e3d';
+    ctx.fillRect(x - 6, y - 6, 12, 12);
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillRect(x - 3, y - 3, 6, 6);
+  }
+
+  function drawPlank(p, isSelected) {
+    const ep = getPlankEndpoints(p);
+    // Crisp bright yellow selection bounding box around selected adjustable plank
+    if (isSelected && phase === 'build') {
+      const minX = Math.floor(Math.min(ep.x1, ep.x2) - 14);
+      const maxX = Math.ceil(Math.max(ep.x1, ep.x2) + 14);
+      const minY = Math.floor(Math.min(ep.y1, ep.y2) - 14);
+      const maxY = Math.ceil(Math.max(ep.y1, ep.y2) + 14);
+      const bw = maxX - minX, bh = maxY - minY;
+
+      ctx.strokeStyle = '#ffe047';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(minX + 1, minY + 1, bw - 2, bh - 2);
+      ctx.setLineDash([]);
+
+      // Solid yellow corner brackets
+      ctx.fillStyle = '#ffe047';
+      const cs = 7;
+      ctx.fillRect(minX, minY, cs, 2); ctx.fillRect(minX, minY, 2, cs);
+      ctx.fillRect(maxX - cs, minY, cs, 2); ctx.fillRect(maxX - 2, minY, 2, cs);
+      ctx.fillRect(minX, maxY - 2, cs, 2); ctx.fillRect(minX, maxY - cs, 2, cs);
+      ctx.fillRect(maxX - cs, maxY - 2, cs, 2); ctx.fillRect(maxX - 2, maxY - cs, 2, cs);
+    }
+
+    // Draw plank body
+    ctx.save();
+    ctx.translate(Math.round(p.x), Math.round(p.y));
+    ctx.rotate(p.angle);
+    const hw = Math.round(p.len * 0.5);
+    if (p.style === 'steel') {
+      ctx.fillStyle = p.hitTimer > 0 ? '#b8f4ff' : '#2a80a8';
+      ctx.fillRect(-hw, -5, p.len, 10);
+      ctx.fillStyle = '#6ce2ff';
+      ctx.fillRect(-hw, -5, p.len, 3);
+      ctx.fillStyle = '#194966';
+      ctx.fillRect(-hw, 2, p.len, 3);
+    } else {
+      ctx.fillStyle = p.hitTimer > 0 ? '#fff0a8' : '#b56e2d';
+      ctx.fillRect(-hw, -5, p.len, 10);
+      ctx.fillStyle = '#e8a254';
+      ctx.fillRect(-hw, -5, p.len, 3);
+      ctx.fillStyle = '#6e3d17';
+      ctx.fillRect(-hw, 2, p.len, 3);
+    }
+    // Pivot bolt
+    ctx.fillStyle = '#ffe047';
+    ctx.fillRect(-3, -3, 6, 6);
+    ctx.fillStyle = '#2c221a';
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+
+    // Rotation handles on ends if selected
+    if (isSelected && phase === 'build') {
+      for (const pt of [{ x: ep.x1, y: ep.y1 }, { x: ep.x2, y: ep.y2 }]) {
+        ctx.fillStyle = '#14192d';
+        ctx.fillRect(Math.round(pt.x) - 5, Math.round(pt.y) - 5, 10, 10);
+        ctx.fillStyle = '#ffe047';
+        ctx.fillRect(Math.round(pt.x) - 3, Math.round(pt.y) - 3, 6, 6);
+      }
+    }
+  }
+
+  function drawPot() {
+    const pot = lvl.pot;
+    const x = Math.round(pot.x), y = Math.round(pot.y);
+    const w = pot.w, h = pot.h;
+    const left = x - Math.round(w / 2);
+    const top = y - Math.round(h / 2);
+
+    // Subtle capture beacon glow
+    const glow = 0.25 + 0.15 * Math.sin(animTime * 4);
+    ctx.fillStyle = `rgba(142, 245, 82, ${glow.toFixed(2)})`;
+    ctx.fillRect(left + 6, top - 10, w - 12, 10);
+
+    // Dark interior hollow
+    ctx.fillStyle = '#331414';
+    ctx.fillRect(left + 5, top + 4, w - 10, h - 8);
+
+    // Terracotta pot body (tapered pixel rows)
+    ctx.fillStyle = '#c84b31';
+    ctx.fillRect(left + 4, top + 8, w - 8, h - 8);
+    ctx.fillStyle = '#e06445';
+    ctx.fillRect(left + 8, top + 10, 10, h - 12);
+    ctx.fillStyle = '#8f2d1d';
+    ctx.fillRect(left + w - 14, top + 10, 8, h - 12);
+
+    // Top wide terracotta rim
+    ctx.fillStyle = '#df5b3c';
+    ctx.fillRect(left - 3, top, w + 6, 9);
+    ctx.fillStyle = '#f58464';
+    ctx.fillRect(left - 2, top, w + 4, 3);
+    ctx.fillStyle = '#7a2518';
+    ctx.fillRect(left - 2, top + 8, w + 4, 2);
+
+    // Small checkered target badge on pot front
+    ctx.fillStyle = '#fff5d6';
+    ctx.fillRect(x - 10, y + 2, 20, 10);
+    ctx.fillStyle = '#8f2d1d';
+    ctx.fillRect(x - 8, y + 4, 4, 3);
+    ctx.fillRect(x, y + 4, 4, 3);
+    ctx.fillRect(x - 4, y + 7, 4, 3);
+    ctx.fillRect(x + 4, y + 7, 4, 3);
+  }
+
+  function drawMarbleAt(mx, my) {
+    const x = Math.round(mx), y = Math.round(my);
+    // Crisp lime-green pixel circle
+    ctx.fillStyle = '#2d8a22';
+    ctx.fillRect(x - 7, y - 9, 14, 18);
+    ctx.fillRect(x - 9, y - 7, 18, 14);
+    ctx.fillStyle = '#6be63e';
+    ctx.fillRect(x - 6, y - 7, 12, 14);
+    ctx.fillRect(x - 7, y - 6, 14, 12);
+    ctx.fillStyle = '#a8ff6b';
+    ctx.fillRect(x - 5, y - 6, 7, 6);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x - 4, y - 5, 3, 3);
+  }
+
+  function drawTrajectoryPreview() {
+    if (phase !== 'build') return;
+    const sim = { x: lvl.pipe.x, y: lvl.pipe.y + 18, vx: lvl.pipe.vx, vy: lvl.pipe.vy };
+    ctx.fillStyle = 'rgba(142, 245, 82, 0.45)';
+    for (let i = 0; i < 36; i++) {
+      stepMarblePhysics(1 / 30, sim, true);
+      if (i % 2 === 0) {
+        ctx.fillRect(Math.round(sim.x) - 1, Math.round(sim.y) - 1, 3, 3);
+      }
+      if (sim.y > H) break;
+    }
+  }
+
+  function drawHUD() {
+    ctx.fillStyle = '#0e1224';
+    ctx.fillRect(0, 0, W, HUD_H);
+    ctx.fillStyle = '#2d3961';
+    ctx.fillRect(0, HUD_H - 2, W, 2);
+
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 14px monospace';
+
+    // Level & Name
+    ctx.fillStyle = '#70e1ff';
+    ctx.textAlign = 'left';
+    ctx.fillText(`LVL ${levelNum}`, 14, 15);
+    ctx.fillStyle = '#9aaed6';
+    ctx.font = '11px monospace';
+    ctx.fillText(lvl.name, 14, 32);
+
+    // Stars collected
+    ctx.font = 'bold 15px monospace';
+    ctx.fillStyle = '#ffe047';
+    ctx.fillText(`★${totalStarsCollected}`, 158, 22);
+
+    // Attempts pips
+    ctx.fillStyle = '#9aaed6';
+    ctx.font = '11px monospace';
+    ctx.fillText('BALLS', 222, 14);
+    for (let i = 0; i < MAX_ATTEMPTS; i++) {
+      ctx.fillStyle = i < attempts ? '#8ef552' : '#2a3352';
+      ctx.fillRect(222 + i * 13, 24, 9, 9);
+      if (i < attempts) {
+        ctx.fillStyle = '#d9ffb3';
+        ctx.fillRect(224 + i * 13, 26, 3, 3);
+      }
+    }
+
+    // Score
+    ctx.font = 'bold 14px monospace';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`SCORE ${Math.floor(score)}`, 312, 22);
+
+    // LAUNCH button
+    const canLaunch = phase === 'build';
+    ctx.fillStyle = canLaunch ? '#2e8f38' : '#25304a';
+    ctx.fillRect(BTN_LAUNCH.x, BTN_LAUNCH.y, BTN_LAUNCH.w, BTN_LAUNCH.h);
+    ctx.fillStyle = canLaunch ? '#45c74e' : '#323f5e';
+    ctx.fillRect(BTN_LAUNCH.x + 2, BTN_LAUNCH.y + 2, BTN_LAUNCH.w - 4, BTN_LAUNCH.h - 6);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('LAUNCH', BTN_LAUNCH.x + BTN_LAUNCH.w / 2, BTN_LAUNCH.y + 15);
+
+    // RESET button
+    ctx.fillStyle = '#8a3428';
+    ctx.fillRect(BTN_RESET.x, BTN_RESET.y, BTN_RESET.w, BTN_RESET.h);
+    ctx.fillStyle = '#cc4c39';
+    ctx.fillRect(BTN_RESET.x + 2, BTN_RESET.y + 2, BTN_RESET.w - 4, BTN_RESET.h - 6);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('RESET', BTN_RESET.x + BTN_RESET.w / 2, BTN_RESET.y + 15);
+    ctx.textAlign = 'left';
+  }
+
+  function drawOverlay(title, subtitle, btnLabel) {
+    ctx.fillStyle = 'rgba(10, 13, 28, 0.78)';
+    ctx.fillRect(0, 0, W, H);
+
+    const bw = 420, bh = 230;
+    const bx = (W - bw) / 2, by = (H - bh) / 2;
+    ctx.fillStyle = '#181f38';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = '#ffe047';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 28px monospace';
+    ctx.fillStyle = '#ffe047';
+    ctx.fillText(title, W / 2, by + 46);
+
+    ctx.font = '13px monospace';
+    ctx.fillStyle = '#c8d6f5';
+    subtitle.forEach((line, idx) => {
+      ctx.fillText(line, W / 2, by + 88 + idx * 21);
+    });
+
+    // Bright PLAY / RETRY button
+    const pbw = 180, pbh = 42;
+    const pbx = (W - pbw) / 2, pby = by + bh - 62;
+    ctx.fillStyle = '#2e8f38';
+    ctx.fillRect(pbx, pby, pbw, pbh);
+    ctx.fillStyle = '#53db5c';
+    ctx.fillRect(pbx + 3, pby + 3, pbw - 6, pbh - 9);
+    ctx.fillStyle = '#0d1526';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText(btnLabel, W / 2, pby + 22);
+    ctx.textAlign = 'left';
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    drawBlueprintBg();
+    drawTrajectoryPreview();
+
+    for (const r of lvl.ramps) drawRamp(r);
+    for (const b of lvl.bumpers) drawBumper(b);
+    for (const st of lvl.stars) drawPixelStar(st.x, st.y, st.r, st.collected);
+    for (let i = 0; i < lvl.planks.length; i++) {
+      drawPlank(lvl.planks[i], i === selectedIdx);
+    }
+
+    drawPot();
+    drawPipe();
+
+    // Marble & trail
+    if (marble.active) {
+      for (let i = 0; i < marble.trail.length; i++) {
+        const t = marble.trail[i];
+        const a = (i / marble.trail.length) * 0.45;
+        ctx.fillStyle = `rgba(142, 245, 82, ${a.toFixed(2)})`;
+        ctx.fillRect(Math.round(t.x) - 3, Math.round(t.y) - 3, 6, 6);
+      }
+      drawMarbleAt(marble.x, marble.y);
+    }
+
+    // Particles
+    for (const pt of particles) {
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size);
+    }
+
+    // Floating texts
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 14px monospace';
+    for (const ft of floatTexts) {
+      ctx.fillStyle = '#0c1020';
+      ctx.fillText(ft.text, Math.round(ft.x) + 1, Math.round(ft.y) + 1);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
+    }
+    ctx.textAlign = 'left';
+
+    // Subtle fail red flash
+    if (failFlash > 0) {
+      ctx.fillStyle = `rgba(255, 70, 70, ${(failFlash * 0.35).toFixed(2)})`;
+      ctx.fillRect(0, HUD_H, W, H - HUD_H);
+    }
+
+    // Bottom build hint bar
+    if (state === 'playing' && phase === 'build') {
+      ctx.fillStyle = 'rgba(14, 18, 36, 0.85)';
+      ctx.fillRect(20, H - 28, 600, 18);
+      ctx.fillStyle = '#9aaed6';
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('DRAG PLANK OR [WASD/ARROWS] MOVE  •  [Q/E] ROTATE  •  [TAB] SWITCH  •  [SPACE] LAUNCH', W / 2, H - 19);
+      ctx.textAlign = 'left';
+    }
+
+    drawHUD();
+
+    if (state === 'menu') {
+      drawOverlay(
+        'MARBLE CONTRAPTION',
+        [
+          'Guide the marble through stars into the red pot!',
+          'Drag planks (or WASD/Arrows + Q/E to rotate, Tab to switch)',
+          'Press SPACE or click LAUNCH to drop the marble'
+        ],
+        'PLAY'
+      );
+    } else if (state === 'terminal') {
+      drawOverlay(
+        'GAME OVER',
+        [
+          `Reached Level ${levelNum}  •  Stars: ★${totalStarsCollected}`,
+          `FINAL SCORE: ${Math.floor(score)}`,
+          `BEST SCORE:  ${Math.floor(bestScore)}`
+        ],
+        'PLAY AGAIN'
+      );
+    }
+  }
+
+  // --- Exact GGA Lockstep Loop ---
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
