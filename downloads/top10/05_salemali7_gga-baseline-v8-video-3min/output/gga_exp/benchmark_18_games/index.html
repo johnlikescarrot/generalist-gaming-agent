@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 Benchmark Games — Pixel Arcade Suite</title>
+<style>
+  :root {
+    --bg: #0c0f1d;
+    --panel: #151a30;
+    --border: #283258;
+    --accent: #7ee787;
+    --accent2: #58a6ff;
+    --text: #e6edf3;
+    --muted: #8b95b3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  header {
+    max-width: 1280px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .sub { color: var(--muted); font-size: 13px; }
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  @media (min-width: 1180px) {
+    .grid { grid-template-columns: repeat(6, 1fr); }
+  }
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+  .card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(126, 231, 135, 0.35);
+  }
+  .badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .genre {
+    background: #1f2747;
+    color: var(--accent2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin: 2px 0;
+  }
+  .desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .play-btn {
+    margin-top: 4px;
+    text-align: center;
+    background: #1d3b2a;
+    color: var(--accent);
+    border: 1px solid #2e6b46;
+    border-radius: 5px;
+    padding: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .card:hover .play-btn {
+    background: var(--accent);
+    color: #0b1912;
+  }
+  #modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 16, 0.9);
+    z-index: 100;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #modal.open { display: flex; }
+  .modal-bar {
+    width: 680px;
+    max-width: 96vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+  .modal-title { font-size: 16px; font-weight: 700; color: #fff; }
+  .modal-actions { display: flex; gap: 8px; }
+  .btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  #gameFrame {
+    width: 644px;
+    height: 484px;
+    max-width: 96vw;
+    max-height: 75vh;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: #0d1021;
+  }
+  #modalControls {
+    width: 680px;
+    max-width: 96vw;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>18 Benchmark Games Suite</h1>
+    <div class="sub">Self-contained offline pixel-art games matching the 2&times;9 GGA benchmark diagram &middot; 640&times;480 &middot; 20 FPS lockstep ready</div>
+  </div>
+  <div class="sub">CLI: <code>.venv/bin/python -m dev_tools.eval_local --suite benchmark18</code></div>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<div id="modal">
+  <div class="modal-bar">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-actions">
+      <a class="btn" id="openTab" target="_blank" rel="noopener">Open Full Tab</a>
+      <button class="btn" id="reloadBtn">Reload</button>
+      <button class="btn" id="closeBtn">Close (Esc)</button>
+    </div>
+  </div>
+  <iframe id="gameFrame" title="Game Viewport"></iframe>
+  <div id="modalControls"></div>
+</div>
+
+<script>
+const GAMES = [
+  { pos: "R1C1", id: "grid_tactics", title: "Grid Tactics", genre: "Tactics", desc: "Turn-based squad tactics across a forested river grid.", controls: "Click blue unit -> click highlighted tile or red enemy. Press E / END TURN." },
+  { pos: "R1C2", id: "cavern_starfighter", title: "Cavern Starfighter", genre: "Shooter", desc: "Horizontal cavern shoot-'em-up with waves, power pods & bosses.", controls: "WASD / Arrows to fly. Hold Space, Z, or Click to shoot. F toggles autofire." },
+  { pos: "R1C3", id: "pixel_solitaire", title: "Pixel Solitaire", genre: "Card", desc: "Klondike solitaire on emerald felt with pixel cards.", controls: "Click/drag cards, click stock pile to draw, H for hint, R to redeal." },
+  { pos: "R1C4", id: "solar_slingshot", title: "Solar Slingshot", genre: "Physics", desc: "Orbital gravity slingshot arcade around a glowing sun.", controls: "Left/Right steer, Up/Space thrust (or Click toward target). Chain planet slingshots." },
+  { pos: "R1C5", id: "smash_platforms", title: "Smash Platforms", genre: "Fighter", desc: "4-fighter platform brawler with % damage knockback.", controls: "A/D move, W/Space double-jump, J/Click quick strike, K/Right-Click heavy smash." },
+  { pos: "R1C6", id: "marble_contraption", title: "Marble Contraption", genre: "Physics Puzzle", desc: "Adjust ramps & deflectors to guide the green marble to the pot.", controls: "Click/drag planks (or Tab + Arrows + Q/E rotate). Space / LAUNCH drops marble." },
+  { pos: "R1C7", id: "midnight_escape", title: "Midnight Escape", genre: "Adventure", desc: "Moonlit point-and-click study escape with inventory puzzles.", controls: "Click objects & inventory slots (1-6), or Arrows/Tab + Space." },
+  { pos: "R1C8", id: "grapple_arena", title: "Grapple Arena", genre: "Action", desc: "Top-down dungeon survival with grapple-dash tether slams.", controls: "WASD/Arrows move, Mouse aim + Left-Click shoot, Right-Click/Space grapple-dash." },
+  { pos: "R1C9", id: "micro_metro", title: "Micro Metro", genre: "Simulation", desc: "Top-down pixel city builder with zoning, power & traffic.", controls: "Select zone (1-5) and click lots to build or upgrade. 6 bulldozes." },
+  { pos: "R2C1", id: "moonlight_runner", title: "Moonlight Runner", genre: "Platformer", featured: true, desc: "Featured night-moon platformer: collect coins & stomp red slimes!", controls: "A/D or Left/Right run, hold Space/Up/W to jump (double-jump). Stomp slimes." },
+  { pos: "R2C2", id: "castle_clash", title: "Castle Clash", genre: "Strategy", desc: "Lane siege card strategy between blue and red stone castles.", controls: "Click bottom cards or press 1-4 when mana is ready to deploy troops/fireball." },
+  { pos: "R2C3", id: "hex_dominion", title: "Hex Dominion", genre: "Strategy", desc: "Hexagonal territory war with numbered armies & reinforcements.", controls: "Click blue hex (>1) -> click adjacent hex to attack. E / END TURN reinforces." },
+  { pos: "R2C4", id: "slime_crypt_3d", title: "Slime Crypt 3D", genre: "Dungeon Crawler", desc: "First-person 1-point perspective pixel dungeon crawler.", controls: "W/Up forward, S/Down back, A/D turn 90 deg, Space/Click attack/open, Q potion." },
+  { pos: "R2C5", id: "gear_danmaku", title: "Gear Danmaku", genre: "Bullet Hell", desc: "Vertical bullet-hell duel against a giant mechanical gear boss.", controls: "WASD/Arrows weave (Shift slow focus), auto-fire + Space overdrive, B/X bomb." },
+  { pos: "R2C6", id: "pixel_harvest", title: "Pixel Harvest", genre: "Farming Sim", desc: "Plant, water & harvest wheat, pumpkins, and moonberries.", controls: "WASD/Arrows + Space or Click soil plots directly. 1-3 seed type, B buy seeds." },
+  { pos: "R2C7", id: "vault_prism", title: "Vault Prism", genre: "Puzzle", desc: "Push glowing emerald prisms onto switches & collect diamonds.", controls: "Arrow keys / WASD step, U undo, R reset room." },
+  { pos: "R2C8", id: "shroom_quest", title: "Shroom Quest", genre: "RPG", desc: "Turn-based JRPG battles: orange fox hero vs giant mushroom.", controls: "Click skills or press 1 Strike, 2 Guard, 3 Heal, 4 Lightning Bolt." },
+  { pos: "R2C9", id: "radar_bastion", title: "Radar Bastion", genre: "Tower Defense", desc: "Circular radar defense with active core lasers & ring turrets.", controls: "Mouse aim + Click/Space fire core lasers. Click green ring nodes to build/upgrade (1/2). E=EMP." }
+];
+
+const grid = document.getElementById("grid");
+const modal = document.getElementById("modal");
+const frame = document.getElementById("gameFrame");
+const modalTitle = document.getElementById("modalTitle");
+const modalControls = document.getElementById("modalControls");
+const openTab = document.getElementById("openTab");
+let activeUrl = "";
+
+GAMES.forEach((g, idx) => {
+  const card = document.createElement("div");
+  card.className = "card" + (g.featured ? " featured" : "");
+  card.innerHTML = `
+    <div class="badge-row"><span>#${String(idx + 1).padStart(2, "0")} &middot; ${g.pos}</span><span class="genre">${g.genre}</span></div>
+    <div class="title">${g.title}</div>
+    <div class="desc">${g.desc}</div>
+    <div class="play-btn">PLAY</div>
+  `;
+  card.addEventListener("click", () => launch(g));
+  grid.appendChild(card);
+});
+
+function launch(g) {
+  activeUrl = `${g.id}/index.html`;
+  modalTitle.textContent = `${g.pos} · ${g.title} (${g.genre})`;
+  modalControls.textContent = `Controls: ${g.controls}`;
+  openTab.href = activeUrl;
+  frame.src = activeUrl;
+  modal.classList.add("open");
+  setTimeout(() => { try { frame.contentWindow.focus(); } catch (e) {} }, 120);
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  frame.src = "about:blank";
+}
+
+document.getElementById("closeBtn").addEventListener("click", closeModal);
+document.getElementById("reloadBtn").addEventListener("click", () => {
+  if (activeUrl) frame.src = activeUrl;
+});
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+window.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+</script>
+</body>
+</html>
+

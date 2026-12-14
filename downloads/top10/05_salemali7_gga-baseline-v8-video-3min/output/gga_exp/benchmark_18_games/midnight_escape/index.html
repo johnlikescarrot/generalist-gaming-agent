@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Midnight Escape</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  // --- GGA Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+  function addScore(pts) {
+    if (!Number.isFinite(pts)) return;
+    score = Math.max(0, score + pts);
+    if (score > bestScore) bestScore = score;
+  }
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Room Themes ---
+  const THEMES = [
+    {
+      name: 'MIDNIGHT STUDY',
+      wallDark: '#171c36',
+      wallStripe: '#1d2342',
+      wainscot: '#382524',
+      wainscotHi: '#4f3532',
+      floorA: '#2a1c1b',
+      floorB: '#221616',
+      rugOuter: '#78222d',
+      rugInner: '#a83440',
+      skyTop: '#0b1029',
+      skyBot: '#1d2a5c',
+      accent: '#ffb940'
+    },
+    {
+      name: 'ALCHEMY LIBRARY',
+      wallDark: '#122629',
+      wallStripe: '#183236',
+      wainscot: '#292238',
+      wainscotHi: '#3d3354',
+      floorA: '#1f1d2b',
+      floorB: '#181621',
+      rugOuter: '#275c48',
+      rugInner: '#368064',
+      skyTop: '#091b24',
+      skyBot: '#16454a',
+      accent: '#52e6a8'
+    },
+    {
+      name: 'OBSERVATORY VAULT',
+      wallDark: '#191433',
+      wallStripe: '#221c45',
+      wainscot: '#262b4a',
+      wainscotHi: '#3a426e',
+      floorA: '#181b30',
+      floorB: '#121526',
+      rugOuter: '#35327a',
+      rugInner: '#4e4aad',
+      skyTop: '#08081f',
+      skyBot: '#211c59',
+      accent: '#70d6ff'
+    }
+  ];
+
+  const BOOK_COLORS = [
+    { id: 'RED',   hex: '#d94545', hi: '#ff7373', label: 'RED' },
+    { id: 'BLUE',  hex: '#3b7dd8', hi: '#6ba8ff', label: 'BLUE' },
+    { id: 'GREEN', hex: '#38a85c', hi: '#68db8d', label: 'GREEN' },
+    { id: 'GOLD',  hex: '#d9a426', hi: '#ffe066', label: 'GOLD' }
+  ];
+
+  // --- Hotspots in the room ---
+  const HOTSPOTS = [
+    { id: 'window',    label: 'MOONLIT WINDOW', x: 24,  y: 108, w: 96,  h: 158 },
+    { id: 'lamp',      label: 'DESK LAMP',      x: 132, y: 204, w: 48,  h: 64  },
+    { id: 'safe',      label: 'IRON SAFE',      x: 190, y: 214, w: 66,  h: 54  },
+    { id: 'drawer',    label: 'DESK DRAWER',    x: 130, y: 274, w: 126, h: 74  },
+    { id: 'painting',  label: 'FRAMED PAINTING',x: 278, y: 118, w: 98,  h: 90  },
+    { id: 'bookshelf', label: 'BOOKSHELF',      x: 394, y: 108, w: 112, h: 232 },
+    { id: 'door',      label: 'EXIT DOOR',      x: 526, y: 116, w: 92,  h: 226 }
+  ];
+
+  // Inventory bar layout (6 slots)
+  const INV_Y = 406;
+  const SLOT_W = 94, SLOT_H = 62, SLOT_GAP = 8, INV_X0 = 18;
+
+  // --- Game State ---
+  let roomNum = 1;
+  let roomsEscaped = 0;
+  let timeLeft = 180;
+  let animTime = 0;
+
+  let focusIdx = 0;
+  let hoverIdx = -1;
+  let selectedSlot = -1;
+  let inventory = []; // array of { id, name, icon, desc }
+  let dialogue = '';
+  let dialogueFlash = 0;
+  let modal = null; // null | 'bookshelf' | 'safe'
+  let roomClearTimer = 0;
+
+  // Room puzzle flags
+  let pz = {};
+  let bookInput = [];
+  let safeDials = [0, 0, 0];
+  let safeCursor = 0;
+  let bookCursor = 0;
+  let floatTexts = [];
+  let sparkles = [];
+
+  function randInt(n) {
+    return Math.floor(Math.random() * n);
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = randInt(i + 1);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function setupRoom(num) {
+    roomNum = num;
+    timeLeft = 180;
+    inventory = [];
+    selectedSlot = -1;
+    modal = null;
+    roomClearTimer = 0;
+    focusIdx = 0;
+    bookInput = [];
+    safeDials = [0, 0, 0];
+    safeCursor = 0;
+    bookCursor = 0;
+
+    const seq = shuffle(['RED', 'BLUE', 'GREEN', 'GOLD']).slice(0, 3);
+    const code = [1 + randInt(9), 1 + randInt(9), 1 + randInt(9)];
+
+    pz = {
+      hasBrassKey: false,
+      drawerOpen: false,
+      lampLit: false,
+      paintingInspected: false,
+      paintingHiddenFound: false,
+      booksSolved: false,
+      safeOpen: false,
+      doorOpen: false,
+      bookSeq: seq,
+      safeCode: code
+    };
+
+    const theme = THEMES[(roomNum - 1) % THEMES.length];
+    setDialogue(`ROOM ${roomNum}: ${theme.name}. Inspect objects to find clues & unlock the Exit Door!`);
+  }
+
+  function startNewGame() {
+    score = 0;
+    roomsEscaped = 0;
+    floatTexts = [];
+    sparkles = [];
+    setupRoom(1);
+    state = 'playing';
+  }
+
+  function setDialogue(txt) {
+    dialogue = txt;
+    dialogueFlash = 0.4;
+  }
+
+  function addItem(item) {
+    if (inventory.some(it => it.id === item.id)) return;
+    if (inventory.length < 6) {
+      inventory.push(item);
+    }
+  }
+
+  function removeItem(id) {
+    const idx = inventory.findIndex(it => it.id === id);
+    if (idx >= 0) {
+      inventory.splice(idx, 1);
+      if (selectedSlot === idx) selectedSlot = -1;
+      else if (selectedSlot > idx) selectedSlot--;
+    }
+  }
+
+  function hasItem(id) {
+    return inventory.some(it => it.id === id);
+  }
+
+  function getSelectedItem() {
+    return selectedSlot >= 0 && selectedSlot < inventory.length ? inventory[selectedSlot] : null;
+  }
+
+  function getItemSlotNum(id) {
+    const idx = inventory.findIndex(it => it.id === id);
+    return idx >= 0 ? idx + 1 : -1;
+  }
+
+  function spawnSparkles(x, y, color, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 30 + Math.random() * 75;
+      sparkles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 0.4 + Math.random() * 0.4,
+        color,
+        size: 2 + randInt(3)
+      });
+    }
+  }
+
+  function addFloatText(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 1.2 });
+  }
+
+  function updateCodeNoteDesc() {
+    const note = inventory.find(it => it.id === 'code_note');
+    if (note) {
+      const c = pz.safeCode;
+      note.name = pz.booksSolved ? `CODE ${c[0]}-${c[1]}-${c[2]}` : `CODE ${c[0]}-${c[1]}-?`;
+    }
+  }
+
+  // --- Hotspot Interactions ---
+  function interactHotspot(id) {
+    if (state !== 'playing' || roomClearTimer > 0) return;
+    const hs = HOTSPOTS.find(h => h.id === id);
+    const cx = hs ? hs.x + hs.w / 2 : W / 2;
+    const cy = hs ? hs.y + hs.h / 2 : H / 2;
+    const sel = getSelectedItem();
+
+    if (id === 'window') {
+      if (!pz.hasBrassKey) {
+        pz.hasBrassKey = true;
+        addItem({ id: 'brass_key', name: 'BRASS KEY', icon: 'brass_key' });
+        addScore(30);
+        addFloatText(cx, cy, '+30 KEY!', '#ffe047');
+        spawnSparkles(cx, cy + 40, '#ffe047', 12);
+        setDialogue('Found a gleaming BRASS KEY on the moonlit windowsill! Try it on the Desk Drawer.');
+      } else if (sel && sel.id === 'mag_glass' && !pz.paintingHiddenFound) {
+        pz.paintingHiddenFound = true;
+        addScore(30);
+        addFloatText(cx, cy, '+30 CLUE!', '#70d6ff');
+        spawnSparkles(cx, cy, '#70d6ff', 12);
+        setDialogue(`Through the Magnifying Glass, frost on the glass hints: Safe ends in [${pz.safeCode[2]}]!`);
+      } else {
+        setDialogue('A crisp crescent moon shines through the dark windowpanes.');
+      }
+      return;
+    }
+
+    if (id === 'drawer') {
+      if (!pz.drawerOpen) {
+        if (sel && sel.id === 'brass_key') {
+          pz.drawerOpen = true;
+          removeItem('brass_key');
+          addScore(80);
+          addItem({ id: 'battery', name: 'BATTERY', icon: 'battery' });
+          addScore(30);
+          addItem({ id: 'mag_glass', name: 'MAGNIFIER', icon: 'mag_glass' });
+          addScore(30);
+          addFloatText(cx, cy - 10, '+80 UNLOCKED!', '#8ef552');
+          addFloatText(cx, cy + 12, '+60 ITEMS', '#ffe047');
+          spawnSparkles(cx, cy, '#ffe047', 16);
+          setDialogue('Unlocked the Desk Drawer! Found a BATTERY (for the Lamp) and a MAGNIFIER!');
+        } else {
+          const s = getItemSlotNum('brass_key');
+          if (s > 0) setDialogue(`The Desk Drawer is locked. Select [${s}] BRASS KEY and click it!`);
+          else setDialogue('The Desk Drawer is locked tightly. A small brass keyhole glints in the dark.');
+        }
+      } else {
+        setDialogue('The Desk Drawer is open and empty.');
+      }
+      return;
+    }
+
+    if (id === 'lamp') {
+      if (!pz.lampLit) {
+        if (sel && sel.id === 'battery') {
+          pz.lampLit = true;
+          removeItem('battery');
+          addScore(80);
+          const c = pz.safeCode;
+          addItem({
+            id: 'code_note',
+            name: pz.booksSolved ? `CODE ${c[0]}-${c[1]}-${c[2]}` : `CODE ${c[0]}-${c[1]}-?`,
+            icon: 'code_note'
+          });
+          addScore(30);
+          addFloatText(cx, cy - 10, '+80 LAMP ON!', '#ffb940');
+          addFloatText(cx, cy + 10, '+30 CODE NOTE', '#ffe047');
+          spawnSparkles(cx, cy, '#ffb940', 18);
+          setDialogue(`The Desk Lamp glows warm amber! A hidden CODE NOTE reads: ${c[0]} - ${c[1]} - ${pz.booksSolved ? c[2] : '?'}!`);
+        } else {
+          const s = getItemSlotNum('battery');
+          if (s > 0) setDialogue(`The Desk Lamp is dead. Select [${s}] BATTERY to power it on!`);
+          else setDialogue('A brass Desk Lamp. Its bulb is dark—it looks like it needs a fresh Battery.');
+        }
+      } else {
+        const c = pz.safeCode;
+        setDialogue(`Warm amber light illuminates the desk. Safe Code Note: ${c[0]} - ${c[1]} - ${pz.booksSolved ? c[2] : '?'}.`);
+      }
+      return;
+    }
+
+    if (id === 'painting') {
+      if (!pz.paintingInspected) {
+        pz.paintingInspected = true;
+        addScore(30);
+        addItem({ id: 'color_clue', name: `${pz.bookSeq[0][0]}-${pz.bookSeq[1][0]}-${pz.bookSeq[2][0]} CLUE`, icon: 'color_clue' });
+        addFloatText(cx, cy, '+30 CLUE!', '#ffe047');
+        spawnSparkles(cx, cy, '#ffe047', 12);
+        setDialogue(`Tilted the Painting! A hidden inscription reads: Bookshelf order = ${pz.bookSeq.join(' -> ')}!`);
+      } else if (sel && sel.id === 'mag_glass' && !pz.paintingHiddenFound) {
+        pz.paintingHiddenFound = true;
+        addScore(30);
+        addFloatText(cx, cy, '+30 SECRET!', '#70d6ff');
+        spawnSparkles(cx, cy, '#70d6ff', 12);
+        setDialogue(`Magnifier reveals tiny brushstrokes: Safe ends in [${pz.safeCode[2]}]! Books: ${pz.bookSeq.join(' -> ')}.`);
+      } else {
+        setDialogue(`Painting inscription shows the Bookshelf order: ${pz.bookSeq.join(' -> ')}.`);
+      }
+      return;
+    }
+
+    if (id === 'bookshelf') {
+      if (pz.booksSolved) {
+        setDialogue(`Secret compartment open! The final Safe digit is [${pz.safeCode[2]}].`);
+      } else {
+        modal = 'bookshelf';
+        bookInput = [];
+        bookCursor = 0;
+        const hint = pz.paintingInspected
+          ? `Press 3 colored books in order: ${pz.bookSeq.join(' -> ')}`
+          : 'Inspect the Painting first to learn the 3-book color order!';
+        setDialogue(hint);
+      }
+      return;
+    }
+
+    if (id === 'safe') {
+      if (pz.safeOpen) {
+        setDialogue('The Iron Safe stands wide open. You already took the Moon Exit Key!');
+      } else {
+        modal = 'safe';
+        safeCursor = 0;
+        const c = pz.safeCode;
+        const codeHint = pz.lampLit
+          ? `Code Note: ${c[0]} - ${c[1]} - ${pz.booksSolved ? c[2] : '?'}`
+          : 'Power the Desk Lamp & solve the Bookshelf to learn the 3-digit code!';
+        setDialogue(`IRON SAFE LOCK — ${codeHint}`);
+      }
+      return;
+    }
+
+    if (id === 'door') {
+      if (sel && sel.id === 'moon_key') {
+        pz.doorOpen = true;
+        removeItem('moon_key');
+        roomsEscaped += 1;
+        addScore(200);
+        addFloatText(cx, cy - 20, '+200 ESCAPED!', '#8ef552');
+        spawnSparkles(cx, cy, '#8ef552', 26);
+        setDialogue(`DOOR UNLOCKED! Escaped Room ${roomNum}! Entering next chamber...`);
+        roomClearTimer = 1.35;
+      } else {
+        const s = getItemSlotNum('moon_key');
+        if (s > 0) setDialogue(`The Exit Door has a moon keyhole. Select [${s}] MOON KEY to escape!`);
+        else setDialogue('The heavy Exit Door is sealed by a crescent-moon lock. Find the Moon Key!');
+      }
+    }
+  }
+
+  // --- Modal Logic ---
+  function pressBookColor(colorId) {
+    if (modal !== 'bookshelf' || pz.booksSolved) return;
+    bookInput.push(colorId);
+    if (bookInput.length >= 3) {
+      const ok = bookInput.every((c, i) => c === pz.bookSeq[i]);
+      if (ok) {
+        pz.booksSolved = true;
+        modal = null;
+        addScore(80);
+        addScore(30); // secret slip discovered
+        updateCodeNoteDesc();
+        addFloatText(450, 200, '+80 SOLVED!', '#8ef552');
+        addFloatText(450, 224, '+30 DIGIT!', '#ffe047');
+        spawnSparkles(450, 220, '#8ef552', 20);
+        const c = pz.safeCode;
+        setDialogue(`CLICK! Secret book compartment popped open! Final Safe Digit is [${c[2]}]${pz.lampLit ? ` (Full Code: ${c[0]}-${c[1]}-${c[2]})` : ''}!`);
+      } else {
+        bookInput = [];
+        setDialogue('Wrong book sequence! The books slide back in. Check the Painting clue and try again.');
+      }
+    } else {
+      setDialogue(`Pulled: ${bookInput.join(' -> ')} ... (${3 - bookInput.length} more)`);
+    }
+  }
+
+  function checkSafeCode() {
+    if (modal !== 'safe' || pz.safeOpen) return;
+    const ok = safeDials.every((v, i) => v === pz.safeCode[i]);
+    if (ok) {
+      pz.safeOpen = true;
+      modal = null;
+      addScore(80);
+      addItem({ id: 'moon_key', name: 'MOON KEY', icon: 'moon_key' });
+      addScore(30);
+      addFloatText(223, 220, '+80 SAFE OPEN!', '#8ef552');
+      addFloatText(223, 242, '+30 MOON KEY!', '#70d6ff');
+      spawnSparkles(223, 240, '#70d6ff', 22);
+      setDialogue('CLANK! The Iron Safe opens! You obtained the MOON KEY! Use it on the Exit Door!');
+    } else {
+      setDialogue(`Combination ${safeDials.join('-')} failed! Check your Code Note & Bookshelf clue.`);
+    }
+  }
+
+  // --- Modal Layout Rects ---
+  const MODAL_RECT = { x: 140, y: 112, w: 360, h: 256 };
+  const MODAL_CLOSE = { x: 468, y: 120, w: 24, h: 24 };
+
+  function hitRect(px, py, r) {
+    return px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
+  }
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const pos = getCanvasPos(e);
+    if (state !== 'playing' || modal) {
+      hoverIdx = -1;
+      return;
+    }
+    hoverIdx = -1;
+    for (let i = 0; i < HOTSPOTS.length; i++) {
+      if (hitRect(pos.x, pos.y, HOTSPOTS[i])) {
+        hoverIdx = i;
+        focusIdx = i;
+        break;
+      }
+    }
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    const pos = getCanvasPos(e);
+
+    if (state === 'menu' || state === 'terminal') {
+      startNewGame();
+      return;
+    }
+    if (roomClearTimer > 0) return;
+
+    // Inventory clicks always active
+    for (let i = 0; i < 6; i++) {
+      const sx = INV_X0 + i * (SLOT_W + SLOT_GAP);
+      if (hitRect(pos.x, pos.y, { x: sx, y: INV_Y, w: SLOT_W, h: SLOT_H })) {
+        if (i < inventory.length) {
+          selectedSlot = (selectedSlot === i) ? -1 : i;
+          const it = getSelectedItem();
+          if (it) setDialogue(`Equipped [${i + 1}] ${it.name}. Click an object in the room to use it!`);
+          else setDialogue('Unequipped item.');
+        }
+        return;
+      }
+    }
+
+    // Modal interactions
+    if (modal) {
+      if (hitRect(pos.x, pos.y, MODAL_CLOSE) || !hitRect(pos.x, pos.y, MODAL_RECT)) {
+        modal = null;
+        return;
+      }
+      if (modal === 'bookshelf') {
+        for (let i = 0; i < 4; i++) {
+          const bx = MODAL_RECT.x + 36 + i * 76;
+          const by = MODAL_RECT.y + 82;
+          if (hitRect(pos.x, pos.y, { x: bx, y: by, w: 58, h: 118 })) {
+            bookCursor = i;
+            pressBookColor(BOOK_COLORS[i].id);
+            return;
+          }
+        }
+      } else if (modal === 'safe') {
+        for (let i = 0; i < 3; i++) {
+          const dx = MODAL_RECT.x + 62 + i * 86;
+          // Up button
+          if (hitRect(pos.x, pos.y, { x: dx, y: MODAL_RECT.y + 72, w: 62, h: 28 })) {
+            safeCursor = i;
+            safeDials[i] = (safeDials[i] + 1) % 10;
+            return;
+          }
+          // Down button
+          if (hitRect(pos.x, pos.y, { x: dx, y: MODAL_RECT.y + 158, w: 62, h: 28 })) {
+            safeCursor = i;
+            safeDials[i] = (safeDials[i] + 9) % 10;
+            return;
+          }
+          // Clicking dial body increments
+          if (hitRect(pos.x, pos.y, { x: dx, y: MODAL_RECT.y + 104, w: 62, h: 50 })) {
+            safeCursor = i;
+            safeDials[i] = (safeDials[i] + 1) % 10;
+            return;
+          }
+        }
+        // Unlock button
+        if (hitRect(pos.x, pos.y, { x: MODAL_RECT.x + 110, y: MODAL_RECT.y + 202, w: 140, h: 36 })) {
+          checkSafeCode();
+          return;
+        }
+      }
+      return;
+    }
+
+    // Room hotspot clicks
+    for (let i = 0; i < HOTSPOTS.length; i++) {
+      if (hitRect(pos.x, pos.y, HOTSPOTS[i])) {
+        focusIdx = i;
+        interactHotspot(HOTSPOTS[i].id);
+        return;
+      }
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' ', 'Tab'].includes(e.key) || e.code === 'Space') {
+      e.preventDefault();
+    }
+    const code = e.code;
+
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') startNewGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') startNewGame();
+      return;
+    }
+    if (roomClearTimer > 0) return;
+
+    // Number keys 1..6 for inventory
+    if (code >= 'Digit1' && code <= 'Digit6') {
+      const idx = parseInt(code.slice(5), 10) - 1;
+      if (idx < inventory.length) {
+        selectedSlot = (selectedSlot === idx) ? -1 : idx;
+        const it = getSelectedItem();
+        if (it) setDialogue(`Equipped [${idx + 1}] ${it.name}.`);
+      }
+      return;
+    }
+
+    if (modal) {
+      if (code === 'Escape') { modal = null; return; }
+      if (modal === 'bookshelf') {
+        if (code === 'ArrowLeft' || code === 'KeyA') bookCursor = (bookCursor + 3) % 4;
+        else if (code === 'ArrowRight' || code === 'KeyD') bookCursor = (bookCursor + 1) % 4;
+        else if (code === 'Space' || code === 'Enter') pressBookColor(BOOK_COLORS[bookCursor].id);
+      } else if (modal === 'safe') {
+        if (code === 'ArrowLeft' || code === 'KeyA') safeCursor = (safeCursor + 2) % 3;
+        else if (code === 'ArrowRight' || code === 'KeyD') safeCursor = (safeCursor + 1) % 3;
+        else if (code === 'ArrowUp' || code === 'KeyW') safeDials[safeCursor] = (safeDials[safeCursor] + 1) % 10;
+        else if (code === 'ArrowDown' || code === 'KeyS') safeDials[safeCursor] = (safeDials[safeCursor] + 9) % 10;
+        else if (code === 'Space' || code === 'Enter') checkSafeCode();
+      }
+      return;
+    }
+
+    if (code === 'Tab' || code === 'ArrowRight' || code === 'KeyD') {
+      focusIdx = (focusIdx + 1) % HOTSPOTS.length;
+    } else if (code === 'ArrowLeft' || code === 'KeyA') {
+      focusIdx = (focusIdx + HOTSPOTS.length - 1) % HOTSPOTS.length;
+    } else if (code === 'ArrowUp' || code === 'KeyW') {
+      focusIdx = (focusIdx + HOTSPOTS.length - 1) % HOTSPOTS.length;
+    } else if (code === 'ArrowDown' || code === 'KeyS') {
+      focusIdx = (focusIdx + 1) % HOTSPOTS.length;
+    } else if (code === 'Space' || code === 'Enter') {
+      interactHotspot(HOTSPOTS[focusIdx].id);
+    }
+  });
+
+  // --- Update ---
+  function update(dt) {
+    animTime += dt;
+    if (dialogueFlash > 0) dialogueFlash = Math.max(0, dialogueFlash - dt);
+
+    for (let i = sparkles.length - 1; i >= 0; i--) {
+      const s = sparkles[i];
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.life -= dt;
+      if (s.life <= 0) sparkles.splice(i, 1);
+    }
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.y -= 24 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    if (state !== 'playing') return;
+
+    if (roomClearTimer > 0) {
+      roomClearTimer -= dt;
+      if (roomClearTimer <= 0) {
+        setupRoom(roomNum + 1);
+      }
+      return;
+    }
+
+    timeLeft -= dt;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      modal = null;
+      state = 'terminal';
+    }
+  }
+
+  // --- Pixel Art Drawing ---
+  function drawRoom() {
+    const th = THEMES[(roomNum - 1) % THEMES.length];
+
+    // Upper wallpaper (y: 80..275)
+    ctx.fillStyle = th.wallDark;
+    ctx.fillRect(0, 80, W, 195);
+    ctx.fillStyle = th.wallStripe;
+    for (let x = 0; x < W; x += 24) {
+      ctx.fillRect(x, 80, 8, 195);
+    }
+
+    // Wainscoting wood paneling (y: 268..342)
+    ctx.fillStyle = th.wainscot;
+    ctx.fillRect(0, 268, W, 74);
+    ctx.fillStyle = th.wainscotHi;
+    ctx.fillRect(0, 268, W, 5);
+    for (let x = 12; x < W; x += 48) {
+      ctx.fillStyle = '#1e1416';
+      ctx.fillRect(x, 280, 38, 52);
+      ctx.fillStyle = th.wainscot;
+      ctx.fillRect(x + 2, 282, 34, 48);
+    }
+
+    // Hardwood floor (y: 342..398)
+    for (let row = 0; row < 4; row++) {
+      ctx.fillStyle = row % 2 === 0 ? th.floorA : th.floorB;
+      ctx.fillRect(0, 342 + row * 14, W, 14);
+      ctx.fillStyle = '#120d10';
+      ctx.fillRect(0, 342 + row * 14, W, 1);
+    }
+
+    // Cozy woven rug
+    ctx.fillStyle = th.rugOuter;
+    ctx.fillRect(148, 354, 344, 34);
+    ctx.fillStyle = th.rugInner;
+    ctx.fillRect(156, 358, 328, 26);
+    ctx.fillStyle = '#d9b04c';
+    ctx.fillRect(158, 360, 324, 2);
+    ctx.fillRect(158, 380, 324, 2);
+
+    // 1) MOONLIT WINDOW (left)
+    const wx = 26, wy = 110, ww = 92, wh = 152;
+    // Moonlight floor spill
+    ctx.fillStyle = 'rgba(130, 175, 255, 0.08)';
+    ctx.fillRect(24, 342, 118, 48);
+
+    ctx.fillStyle = '#3d2c28';
+    ctx.fillRect(wx - 4, wy - 4, ww + 8, wh + 10);
+    ctx.fillStyle = th.skyTop;
+    ctx.fillRect(wx, wy, ww, wh);
+    ctx.fillStyle = th.skyBot;
+    ctx.fillRect(wx, wy + 70, ww, wh - 70);
+
+    // Twinkling pixel stars
+    const starPts = [[18, 20], [66, 18], [40, 44], [76, 52], [22, 74], [58, 92]];
+    for (let i = 0; i < starPts.length; i++) {
+      const tw = Math.sin(animTime * 3 + i * 1.7) > -0.2;
+      ctx.fillStyle = tw ? '#fff9d6' : '#6e84b8';
+      ctx.fillRect(wx + starPts[i][0], wy + starPts[i][1], 3, 3);
+    }
+    // Crescent moon
+    ctx.fillStyle = '#fff5b8';
+    ctx.fillRect(wx + 50, wy + 24, 18, 18);
+    ctx.fillRect(wx + 48, wy + 27, 22, 12);
+    ctx.fillStyle = th.skyTop;
+    ctx.fillRect(wx + 56, wy + 22, 14, 16);
+
+    // Window muntins (cross bars)
+    ctx.fillStyle = '#4a3530';
+    ctx.fillRect(wx + ww / 2 - 3, wy, 6, wh);
+    ctx.fillRect(wx, wy + wh / 2 - 3, ww, 6);
+    // Windowsill
+    ctx.fillStyle = '#5c4139';
+    ctx.fillRect(wx - 8, wy + wh + 2, ww + 16, 10);
+    // Gleaming Brass Key on sill if not collected
+    if (!pz.hasBrassKey) {
+      const shimmer = Math.sin(animTime * 6) > 0 ? '#fff5a8' : '#e6a82e';
+      ctx.fillStyle = shimmer;
+      ctx.fillRect(wx + 24, wy + wh - 2, 16, 4);
+      ctx.fillRect(wx + 22, wy + wh - 4, 6, 8);
+      ctx.fillRect(wx + 36, wy + wh, 4, 4);
+    }
+
+    // 2) WOODEN DESK & DRAWERS
+    const dx = 128, dy = 264, dw = 132, dh = 86;
+    ctx.fillStyle = '#4f2f21';
+    ctx.fillRect(dx, dy, dw, dh);
+    // Desk top overhang
+    ctx.fillStyle = '#734632';
+    ctx.fillRect(dx - 6, dy, dw + 12, 10);
+    ctx.fillStyle = '#915c43';
+    ctx.fillRect(dx - 6, dy, dw + 12, 3);
+    // Left drawer & Right drawer
+    ctx.fillStyle = pz.drawerOpen ? '#24140e' : '#5e3928';
+    ctx.fillRect(dx + 8, dy + 16, 54, 28);
+    ctx.fillRect(dx + 8, dy + 48, 54, 28);
+    ctx.fillStyle = '#5e3928';
+    ctx.fillRect(dx + 68, dy + 16, 54, 60);
+    // Brass handles / keyhole
+    ctx.fillStyle = '#e6b43c';
+    ctx.fillRect(dx + 28, dy + 28, 14, 4);
+    ctx.fillRect(dx + 28, dy + 60, 14, 4);
+    ctx.fillRect(dx + 90, dy + 42, 10, 5);
+    // Desk lamp warm glow cone if lit!
+    if (pz.lampLit) {
+      ctx.fillStyle = 'rgba(255, 192, 66, 0.20)';
+      ctx.fillRect(122, 224, 88, 52);
+      ctx.fillStyle = 'rgba(255, 220, 110, 0.14)';
+      ctx.fillRect(130, 240, 72, 28);
+    }
+
+    // 3) DESK LAMP
+    const lx = 142, ly = 212;
+    ctx.fillStyle = '#a37b36';
+    ctx.fillRect(lx + 6, ly + 46, 22, 6);
+    ctx.fillRect(lx + 14, ly + 22, 6, 24);
+    // Shade
+    ctx.fillStyle = pz.lampLit ? '#ffca4f' : '#4a556e';
+    ctx.fillRect(lx + 2, ly + 6, 30, 16);
+    ctx.fillStyle = pz.lampLit ? '#fff4b8' : '#657391';
+    ctx.fillRect(lx + 6, ly + 8, 22, 6);
+    if (pz.lampLit) {
+      ctx.fillStyle = '#ffe985';
+      ctx.fillRect(lx + 11, ly + 22, 12, 4);
+    }
+
+    // 4) IRON SAFE BOX (on right side of desk)
+    const sx = 194, sy = 218, sw = 58, sh = 46;
+    ctx.fillStyle = '#2d354a';
+    ctx.fillRect(sx, sy, sw, sh);
+    ctx.fillStyle = '#475370';
+    ctx.fillRect(sx + 3, sy + 3, sw - 6, sh - 6);
+    if (pz.safeOpen) {
+      ctx.fillStyle = '#121624';
+      ctx.fillRect(sx + 8, sy + 8, sw - 16, sh - 16);
+      ctx.fillStyle = '#627296';
+      ctx.fillRect(sx + sw - 6, sy + 6, 12, sh - 12);
+    } else {
+      // Safe dial & digital code strip
+      ctx.fillStyle = '#1a2033';
+      ctx.fillRect(sx + 10, sy + 10, 38, 12);
+      ctx.fillStyle = '#70e1ff';
+      ctx.font = 'bold 9px monospace';
+      ctx.fillText('LOCK', sx + 16, sy + 19);
+      ctx.fillStyle = '#9aaed6';
+      ctx.fillRect(sx + 22, sy + 26, 14, 14);
+      ctx.fillStyle = '#20283d';
+      ctx.fillRect(sx + 26, sy + 30, 6, 6);
+    }
+
+    // 5) FRAMED PAINTING (center wall)
+    const px = 282, py = 122, pw = 90, ph = 82;
+    if (pz.paintingInspected) {
+      // Secret wall recess behind tilted painting showing 3 color gems!
+      ctx.fillStyle = '#101426';
+      ctx.fillRect(px + 10, py + 12, pw - 20, ph - 24);
+      for (let i = 0; i < 3; i++) {
+        const bc = BOOK_COLORS.find(b => b.id === pz.bookSeq[i]);
+        ctx.fillStyle = bc.hex;
+        ctx.fillRect(px + 18 + i * 20, py + 32, 14, 18);
+        ctx.fillStyle = bc.hi;
+        ctx.fillRect(px + 20 + i * 20, py + 34, 6, 6);
+      }
+    }
+    ctx.save();
+    if (pz.paintingInspected) {
+      ctx.translate(px + pw, py);
+      ctx.rotate(0.28);
+      ctx.translate(-(px + pw), -py);
+    }
+    ctx.fillStyle = '#a87d28';
+    ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = '#e0b34c';
+    ctx.fillRect(px + 3, py + 3, pw - 6, ph - 6);
+    // Canvas art inside frame
+    ctx.fillStyle = '#18244a';
+    ctx.fillRect(px + 8, py + 8, pw - 16, ph - 16);
+    ctx.fillStyle = '#2d4778';
+    ctx.fillRect(px + 8, py + 44, pw - 16, 30);
+    // Silhouetted pixel mountains & moon
+    ctx.fillStyle = '#101830';
+    ctx.fillRect(px + 16, py + 38, 26, 20);
+    ctx.fillRect(px + 42, py + 32, 32, 26);
+    ctx.fillStyle = '#ffe585';
+    ctx.fillRect(px + 22, py + 16, 12, 12);
+    ctx.restore();
+
+    // 6) TALL WOODEN BOOKSHELF (right-center)
+    const bx = 398, by = 112, bw = 104, bh = 228;
+    ctx.fillStyle = '#472a1d';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = '#69402d';
+    ctx.fillRect(bx - 4, by, bw + 8, 8);
+    ctx.fillRect(bx, by, 6, bh);
+    ctx.fillRect(bx + bw - 6, by, 6, bh);
+
+    // 5 shelves of colorful pixel books
+    const palette = ['#d94545', '#3b7dd8', '#38a85c', '#d9a426', '#9b52c9', '#d97a36', '#45b8b8'];
+    for (let shIdx = 0; shIdx < 5; shIdx++) {
+      const syRow = by + 12 + shIdx * 42;
+      ctx.fillStyle = '#24140e';
+      ctx.fillRect(bx + 6, syRow, bw - 12, 36);
+      ctx.fillStyle = '#69402d';
+      ctx.fillRect(bx + 6, syRow + 36, bw - 12, 6);
+
+      if (shIdx === 2 && pz.booksSolved) {
+        // Open secret compartment showing glowing digit!
+        ctx.fillStyle = '#12182b';
+        ctx.fillRect(bx + 18, syRow + 4, 68, 30);
+        ctx.fillStyle = '#8ef552';
+        ctx.font = 'bold 16px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`# ${pz.safeCode[2]}`, bx + bw / 2, syRow + 24);
+        ctx.textAlign = 'left';
+      } else {
+        let curX = bx + 8;
+        let bi = 0;
+        while (curX < bx + bw - 16) {
+          const bW = 8 + ((shIdx * 5 + bi * 3) % 5);
+          const bH = 26 + ((shIdx * 3 + bi * 7) % 9);
+          const col = palette[(shIdx * 4 + bi) % palette.length];
+          ctx.fillStyle = col;
+          ctx.fillRect(curX, syRow + 36 - bH, bW, bH);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fillRect(curX + 1, syRow + 36 - bH + 4, bW - 2, 3);
+          curX += bW + 2;
+          bi++;
+        }
+      }
+    }
+
+    // 7) EXIT DOOR (far right)
+    const ex = 530, ey = 120, ew = 84, eh = 222;
+    ctx.fillStyle = '#5c3b28';
+    ctx.fillRect(ex - 6, ey - 6, ew + 12, eh + 6);
+    if (pz.doorOpen) {
+      // Starlit escape corridor!
+      ctx.fillStyle = '#14264f';
+      ctx.fillRect(ex, ey, ew, eh);
+      ctx.fillStyle = '#8ef552';
+      ctx.font = 'bold 14px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('FREE!', ex + ew / 2, ey + eh / 2);
+      ctx.textAlign = 'left';
+    } else {
+      ctx.fillStyle = '#3d2419';
+      ctx.fillRect(ex, ey, ew, eh);
+      ctx.fillStyle = '#4f3022';
+      ctx.fillRect(ex + 8, ey + 10, ew - 16, 86);
+      ctx.fillRect(ex + 8, ey + 112, ew - 16, 98);
+      // Moon crest emblem & brass handle
+      ctx.fillStyle = '#ffe047';
+      ctx.fillRect(ex + ew / 2 - 10, ey + 40, 20, 20);
+      ctx.fillStyle = '#4f3022';
+      ctx.fillRect(ex + ew / 2 - 4, ey + 38, 14, 16);
+      // Handle
+      ctx.fillStyle = '#e6b43c';
+      ctx.fillRect(ex + 12, ey + 118, 8, 22);
+      ctx.fillStyle = '#1a100c';
+      ctx.fillRect(ex + 14, ey + 130, 4, 6);
+    }
+
+    // Crisp yellow selection border on focused/hovered hotspot
+    if (state === 'playing' && !modal && roomClearTimer <= 0) {
+      const idx = hoverIdx >= 0 ? hoverIdx : focusIdx;
+      const hs = HOTSPOTS[idx];
+      if (hs) {
+        ctx.strokeStyle = '#ffe047';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(hs.x, hs.y, hs.w, hs.h);
+        // Corner pixel ticks
+        ctx.fillStyle = '#ffe047';
+        ctx.fillRect(hs.x - 2, hs.y - 2, 6, 6);
+        ctx.fillRect(hs.x + hs.w - 4, hs.y - 2, 6, 6);
+        ctx.fillRect(hs.x - 2, hs.y + hs.h - 4, 6, 6);
+        ctx.fillRect(hs.x + hs.w - 4, hs.y + hs.h - 4, 6, 6);
+
+        // Label badge
+        ctx.font = 'bold 11px monospace';
+        const tw = ctx.measureText(hs.label).width + 12;
+        const lxTag = Math.max(8, Math.min(W - tw - 8, Math.round(hs.x + hs.w / 2 - tw / 2)));
+        const lyTag = Math.max(84, hs.y - 22);
+        ctx.fillStyle = '#0e1326';
+        ctx.fillRect(lxTag, lyTag, tw, 18);
+        ctx.strokeStyle = '#ffe047';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lxTag, lyTag, tw, 18);
+        ctx.fillStyle = '#ffe047';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(hs.label, lxTag + tw / 2, lyTag + 9);
+        ctx.textAlign = 'left';
+      }
+    }
+  }
+
+  function drawItemIcon(icon, cx, cy) {
+    const x = Math.round(cx), y = Math.round(cy);
+    if (icon === 'brass_key') {
+      ctx.fillStyle = '#e6a82e';
+      ctx.fillRect(x - 14, y - 6, 12, 12);
+      ctx.fillStyle = '#151a30';
+      ctx.fillRect(x - 10, y - 2, 4, 4);
+      ctx.fillStyle = '#ffe066';
+      ctx.fillRect(x - 2, y - 2, 16, 4);
+      ctx.fillRect(x + 8, y + 2, 3, 5);
+      ctx.fillRect(x + 12, y + 2, 3, 4);
+    } else if (icon === 'moon_key') {
+      ctx.fillStyle = '#70d6ff';
+      ctx.fillRect(x - 14, y - 7, 14, 14);
+      ctx.fillStyle = '#151a30';
+      ctx.fillRect(x - 9, y - 5, 9, 10);
+      ctx.fillStyle = '#c4f1ff';
+      ctx.fillRect(x - 2, y - 2, 16, 4);
+      ctx.fillRect(x + 7, y + 2, 3, 6);
+      ctx.fillRect(x + 12, y + 2, 3, 5);
+    } else if (icon === 'battery') {
+      ctx.fillStyle = '#38a85c';
+      ctx.fillRect(x - 10, y - 7, 20, 14);
+      ctx.fillStyle = '#ffe047';
+      ctx.fillRect(x - 10, y - 7, 6, 14);
+      ctx.fillStyle = '#c8d6f5';
+      ctx.fillRect(x + 10, y - 3, 4, 6);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x - 2, y - 1, 6, 2);
+      ctx.fillRect(x, y - 3, 2, 6);
+    } else if (icon === 'mag_glass') {
+      ctx.fillStyle = '#9aaed6';
+      ctx.fillRect(x - 12, y - 10, 14, 14);
+      ctx.fillStyle = '#70e1ff';
+      ctx.fillRect(x - 9, y - 7, 8, 8);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x - 8, y - 6, 3, 3);
+      ctx.fillStyle = '#a86432';
+      ctx.fillRect(x + 2, y + 2, 5, 5);
+      ctx.fillRect(x + 6, y + 6, 5, 5);
+    } else if (icon === 'code_note') {
+      ctx.fillStyle = '#f2e6c2';
+      ctx.fillRect(x - 11, y - 11, 22, 22);
+      ctx.fillStyle = '#3b4a6e';
+      ctx.fillRect(x - 7, y - 6, 14, 3);
+      ctx.fillRect(x - 7, y - 1, 10, 3);
+      ctx.fillStyle = '#c9384e';
+      ctx.fillRect(x - 7, y + 4, 14, 3);
+    } else if (icon === 'color_clue') {
+      ctx.fillStyle = '#2a3352';
+      ctx.fillRect(x - 14, y - 9, 28, 18);
+      for (let i = 0; i < 3; i++) {
+        const bc = BOOK_COLORS.find(b => b.id === pz.bookSeq[i]);
+        ctx.fillStyle = bc ? bc.hex : '#ffe047';
+        ctx.fillRect(x - 11 + i * 8, y - 6, 6, 12);
+      }
+    }
+  }
+
+  function drawInventoryBar() {
+    ctx.fillStyle = '#0e1224';
+    ctx.fillRect(0, 398, W, H - 398);
+    ctx.fillStyle = '#323f66';
+    ctx.fillRect(0, 398, W, 3);
+
+    for (let i = 0; i < 6; i++) {
+      const sx = INV_X0 + i * (SLOT_W + SLOT_GAP);
+      const sy = INV_Y;
+      const isSel = i === selectedSlot;
+      ctx.fillStyle = isSel ? '#242e52' : '#151a30';
+      ctx.fillRect(sx, sy, SLOT_W, SLOT_H);
+      ctx.strokeStyle = isSel ? '#ffe047' : '#35436b';
+      ctx.lineWidth = isSel ? 2 : 1;
+      ctx.strokeRect(sx + 1, sy + 1, SLOT_W - 2, SLOT_H - 2);
+
+      // Slot number badge
+      ctx.fillStyle = isSel ? '#ffe047' : '#6c7da6';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(`${i + 1}`, sx + 5, sy + 4);
+
+      const item = inventory[i];
+      if (item) {
+        drawItemIcon(item.icon, sx + SLOT_W / 2, sy + 24);
+        ctx.fillStyle = isSel ? '#ffe047' : '#d6e2ff';
+        ctx.font = 'bold 10px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(item.name, sx + SLOT_W / 2, sy + SLOT_H - 4);
+      }
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawModal() {
+    if (!modal) return;
+    ctx.fillStyle = 'rgba(8, 10, 22, 0.72)';
+    ctx.fillRect(0, 80, W, 318);
+
+    const m = MODAL_RECT;
+    ctx.fillStyle = '#181f38';
+    ctx.fillRect(m.x, m.y, m.w, m.h);
+    ctx.strokeStyle = '#ffe047';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(m.x + 1, m.y + 1, m.w - 2, m.h - 2);
+
+    // Close button
+    ctx.fillStyle = '#b83747';
+    ctx.fillRect(MODAL_CLOSE.x, MODAL_CLOSE.y, MODAL_CLOSE.w, MODAL_CLOSE.h);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('X', MODAL_CLOSE.x + 12, MODAL_CLOSE.y + 13);
+
+    if (modal === 'bookshelf') {
+      ctx.fillStyle = '#ffe047';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('PULL 3 BOOKS IN ORDER', m.x + m.w / 2, m.y + 28);
+
+      ctx.fillStyle = '#9aaed6';
+      ctx.font = '12px monospace';
+      const seqTxt = bookInput.length ? `PULLED: ${bookInput.join(' -> ')}` : 'Click colored books (or Left/Right + Space)';
+      ctx.fillText(seqTxt, m.x + m.w / 2, m.y + 54);
+
+      for (let i = 0; i < 4; i++) {
+        const bc = BOOK_COLORS[i];
+        const bx = m.x + 36 + i * 76;
+        const by = m.y + 82;
+        const pulled = bookInput.includes(bc.id);
+        const yOff = pulled ? 10 : 0;
+
+        ctx.fillStyle = bc.hex;
+        ctx.fillRect(bx, by + yOff, 58, 118);
+        ctx.fillStyle = bc.hi;
+        ctx.fillRect(bx + 4, by + yOff + 8, 50, 10);
+        ctx.fillRect(bx + 4, by + yOff + 96, 50, 8);
+        if (i === bookCursor) {
+          ctx.strokeStyle = '#ffe047';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(bx - 3, by + yOff - 3, 64, 124);
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText(bc.label, bx + 29, by + yOff + 60);
+      }
+    } else if (modal === 'safe') {
+      ctx.fillStyle = '#ffe047';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText('IRON SAFE COMBINATION', m.x + m.w / 2, m.y + 28);
+      ctx.fillStyle = '#9aaed6';
+      ctx.font = '11px monospace';
+      ctx.fillText('Click ▲/▼ or use Arrows + Space to Unlock', m.x + m.w / 2, m.y + 50);
+
+      for (let i = 0; i < 3; i++) {
+        const dx = m.x + 62 + i * 86;
+        // Up btn
+        ctx.fillStyle = '#2d3a63';
+        ctx.fillRect(dx, m.y + 72, 62, 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText('▲', dx + 31, m.y + 87);
+
+        // Digit display
+        ctx.fillStyle = '#0d1224';
+        ctx.fillRect(dx, m.y + 104, 62, 50);
+        ctx.strokeStyle = i === safeCursor ? '#ffe047' : '#4a5a8a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(dx, m.y + 104, 62, 50);
+        ctx.fillStyle = '#70e1ff';
+        ctx.font = 'bold 28px monospace';
+        ctx.fillText(`${safeDials[i]}`, dx + 31, m.y + 131);
+
+        // Down btn
+        ctx.fillStyle = '#2d3a63';
+        ctx.fillRect(dx, m.y + 158, 62, 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText('▼', dx + 31, m.y + 173);
+      }
+
+      // Unlock button
+      ctx.fillStyle = '#2e8f38';
+      ctx.fillRect(m.x + 110, m.y + 202, 140, 36);
+      ctx.fillStyle = '#4ad158';
+      ctx.fillRect(m.x + 113, m.y + 205, 134, 28);
+      ctx.fillStyle = '#0d1526';
+      ctx.font = 'bold 15px monospace';
+      ctx.fillText('UNLOCK', m.x + 180, m.y + 220);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawTopHUDAndDialogue() {
+    // Top HUD bar (y: 0..32)
+    ctx.fillStyle = '#0d1122';
+    ctx.fillRect(0, 0, W, 32);
+    ctx.fillStyle = '#2a3559';
+    ctx.fillRect(0, 31, W, 2);
+
+    const th = THEMES[(roomNum - 1) % THEMES.length];
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillStyle = th.accent;
+    ctx.fillText(`ROOM ${roomNum}: ${th.name}`, 12, 16);
+
+    // Timer
+    const mins = Math.floor(timeLeft / 60);
+    const secs = Math.floor(timeLeft % 60);
+    const tStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    ctx.fillStyle = timeLeft < 30 ? '#ff6b6b' : '#ffe047';
+    ctx.textAlign = 'center';
+    ctx.fillText(`TIME ${tStr}`, 388, 16);
+
+    // Score
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'right';
+    ctx.fillText(`SCORE ${Math.floor(score)}`, W - 14, 16);
+    ctx.textAlign = 'left';
+
+    // Dialogue Banner (y: 33..80)
+    ctx.fillStyle = '#13182e';
+    ctx.fillRect(0, 33, W, 47);
+    ctx.strokeStyle = dialogueFlash > 0 ? '#ffe047' : '#3a4875';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(6, 37, W - 12, 38);
+
+    // Word wrap dialogue into up to 2 crisp lines
+    ctx.fillStyle = '#f2f5ff';
+    ctx.font = '12px monospace';
+    const maxChars = 76;
+    const words = dialogue.split(' ');
+    const lines = [''];
+    for (const w of words) {
+      const cur = lines[lines.length - 1];
+      if ((cur + ' ' + w).trim().length > maxChars && lines.length < 2) {
+        lines.push(w);
+      } else {
+        lines[lines.length - 1] = (cur ? cur + ' ' : '') + w;
+      }
+    }
+    ctx.textBaseline = 'middle';
+    if (lines.length === 1) {
+      ctx.fillText(lines[0], 16, 56);
+    } else {
+      ctx.fillText(lines[0], 16, 48);
+      ctx.fillText(lines[1], 16, 64);
+    }
+  }
+
+  function drawOverlay(title, lines, btnText) {
+    ctx.fillStyle = 'rgba(8, 10, 24, 0.80)';
+    ctx.fillRect(0, 0, W, H);
+    const bw = 440, bh = 236;
+    const bx = (W - bw) / 2, by = (H - bh) / 2;
+    ctx.fillStyle = '#171d36';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = '#ffe047';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 28px monospace';
+    ctx.fillStyle = '#ffe047';
+    ctx.fillText(title, W / 2, by + 46);
+
+    ctx.font = '13px monospace';
+    ctx.fillStyle = '#d4e0ff';
+    lines.forEach((l, i) => ctx.fillText(l, W / 2, by + 90 + i * 22));
+
+    const pbw = 180, pbh = 42;
+    const pbx = (W - pbw) / 2, pby = by + bh - 62;
+    ctx.fillStyle = '#2e8f38';
+    ctx.fillRect(pbx, pby, pbw, pbh);
+    ctx.fillStyle = '#53db5c';
+    ctx.fillRect(pbx + 3, pby + 3, pbw - 6, pbh - 9);
+    ctx.fillStyle = '#0d1526';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText(btnText, W / 2, pby + 22);
+    ctx.textAlign = 'left';
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    drawRoom();
+    drawInventoryBar();
+
+    // Sparkles & Floating texts
+    for (const s of sparkles) {
+      ctx.fillStyle = s.color;
+      ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+    }
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 13px monospace';
+    for (const ft of floatTexts) {
+      ctx.fillStyle = '#0b0e1f';
+      ctx.fillText(ft.text, Math.round(ft.x) + 1, Math.round(ft.y) + 1);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
+    }
+    ctx.textAlign = 'left';
+
+    drawModal();
+    drawTopHUDAndDialogue();
+
+    if (state === 'menu') {
+      drawOverlay(
+        'MIDNIGHT ESCAPE',
+        [
+          'Explore the moonlit room, collect items & solve puzzles!',
+          'Click objects (or Arrows/Tab + Space) • Keys [1-6] use items',
+          'Unlock the Moon Door before midnight runs out!'
+        ],
+        'PLAY'
+      );
+    } else if (state === 'terminal') {
+      drawOverlay(
+        'GAME OVER',
+        [
+          `Time Expired in Room ${roomNum}  •  Escaped: ${roomsEscaped}`,
+          `FINAL SCORE: ${Math.floor(score)}`,
+          `BEST SCORE:  ${Math.floor(bestScore)}`
+        ],
+        'PLAY AGAIN'
+      );
+    }
+  }
+
+  // Initialize preview room for menu screen
+  setupRoom(1);
+
+  // --- Exact GGA Lockstep Loop ---
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

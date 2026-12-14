@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Castle Clash</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const W = 640;
+  const H = 480;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // --- GGA Ground-Truth Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Cards Definition ---
+  const CARDS = [
+    { id: 'knight',   key: '1', name: 'KNIGHT',   cost: 2, color: '#3b82f6', desc: 'MELEE' },
+    { id: 'archer',   key: '2', name: 'ARCHER',   cost: 3, color: '#06b6d4', desc: 'RANGED' },
+    { id: 'paladin',  key: '3', name: 'PALADIN',  cost: 4, color: '#eab308', desc: 'TANK' },
+    { id: 'fireball', key: '4', name: 'FIREBALL', cost: 2, color: '#f97316', desc: 'SPELL' }
+  ];
+
+  // Card layout in bottom HUD (y = 376..468)
+  const CARD_W = 104;
+  const CARD_H = 84;
+  const CARD_Y = 382;
+  const CARD_START_X = 20;
+  const CARD_GAP = 12;
+
+  function getCardRect(i) {
+    return {
+      x: CARD_START_X + i * (CARD_W + CARD_GAP),
+      y: CARD_Y,
+      w: CARD_W,
+      h: CARD_H
+    };
+  }
+
+  // --- World State ---
+  let time = 0;
+  let stage = 1;
+  let mana = 6;
+  const MAX_MANA = 10;
+  const MANA_REGEN = 1.2;
+
+  const PLAYER_CASTLE_X = 20;
+  const ENEMY_CASTLE_X = 540;
+  const CASTLE_W = 80;
+  const LANE_Y = 312;
+
+  let playerCastle = { hp: 200, maxHp: 200, hurtFlash: 0 };
+  let enemyCastle = { hp: 200, maxHp: 200, hurtFlash: 0 };
+
+  let units = [];
+  let projectiles = [];
+  let fireballs = [];
+  let particles = [];
+  let popups = [];
+  let stars = [];
+  let cardFlash = [0, 0, 0, 0];
+  let hoverCard = -1;
+  let enemySpawnTimer = 1.2;
+  let enemyWaveCount = 0;
+  let bannerText = '';
+  let bannerTimer = 0;
+
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 64; i++) {
+      stars.push({
+        x: Math.floor(Math.random() * W),
+        y: Math.floor(Math.random() * 210),
+        s: Math.random() < 0.25 ? 2 : 1,
+        p: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function spawnParticles(x, y, color, count, speed = 110) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = (0.25 + Math.random() * 0.75) * speed;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 45,
+        size: Math.random() < 0.5 ? 4 : 3,
+        color,
+        life: 0.3 + Math.random() * 0.3
+      });
+    }
+  }
+
+  function addPopup(x, y, text, color) {
+    popups.push({ x, y, text, color, life: 0.85 });
+  }
+
+  function spawnUnit(team, type) {
+    const laneOffset = (Math.random() - 0.5) * 26;
+    const isPlayer = team === 'blue';
+    const sx = isPlayer ? (PLAYER_CASTLE_X + CASTLE_W + 6) : (ENEMY_CASTLE_X - 6);
+    const scale = isPlayer ? 1 : (1 + (stage - 1) * 0.14);
+
+    let stats;
+    if (type === 'knight') {
+      stats = { hp: 62, speed: 58, dmg: 14, range: 26, cd: 0.75, w: 22, h: 28 };
+    } else if (type === 'archer') {
+      stats = { hp: 40, speed: 50, dmg: 13, range: 145, cd: 1.05, w: 20, h: 26, ranged: true, proj: 'arrow' };
+    } else if (type === 'paladin') {
+      stats = { hp: 145, speed: 42, dmg: 22, range: 28, cd: 0.95, w: 26, h: 32 };
+    } else if (type === 'goblin') {
+      stats = { hp: Math.round(38 * scale), speed: 68, dmg: Math.round(9 * scale), range: 22, cd: 0.65, w: 20, h: 24 };
+    } else if (type === 'skeleton') {
+      stats = { hp: Math.round(48 * scale), speed: 48, dmg: Math.round(12 * scale), range: 118, cd: 1.15, w: 20, h: 26, ranged: true, proj: 'bone' };
+    } else { // catapult
+      stats = { hp: Math.round(115 * scale), speed: 30, dmg: Math.round(24 * scale), range: 165, cd: 1.85, w: 34, h: 28, ranged: true, proj: 'rock' };
+    }
+
+    units.push({
+      team,
+      type,
+      x: sx,
+      y: LANE_Y + laneOffset,
+      hp: stats.hp,
+      maxHp: stats.hp,
+      speed: stats.speed,
+      dmg: stats.dmg,
+      range: stats.range,
+      cd: stats.cd,
+      atkTimer: 0.2,
+      w: stats.w,
+      h: stats.h,
+      ranged: !!stats.ranged,
+      proj: stats.proj || null,
+      anim: Math.random() * 4,
+      swingTimer: 0,
+      hurtFlash: 0
+    });
+  }
+
+  function castFireball() {
+    // Target frontmost red cluster, or enemy castle if none
+    const reds = units.filter(u => u.team === 'red' && u.hp > 0);
+    let tx = ENEMY_CASTLE_X + 20;
+    let ty = LANE_Y;
+    if (reds.length > 0) {
+      // Pick cluster center around frontmost red troop
+      reds.sort((a, b) => a.x - b.x);
+      const lead = reds[0];
+      let sumX = 0, count = 0;
+      for (const r of reds) {
+        if (Math.abs(r.x - lead.x) <= 75) {
+          sumX += r.x;
+          count++;
+        }
+      }
+      tx = count > 0 ? sumX / count : lead.x;
+      ty = lead.y;
+    }
+    fireballs.push({
+      x: tx - 90,
+      y: 40,
+      tx,
+      ty,
+      progress: 0
+    });
+  }
+
+  function triggerCard(index) {
+    if (state !== 'playing') return;
+    if (index < 0 || index >= CARDS.length) return;
+    const card = CARDS[index];
+    if (mana < card.cost) return;
+
+    mana -= card.cost;
+    cardFlash[index] = 0.25;
+
+    if (card.id === 'fireball') {
+      castFireball();
+    } else {
+      spawnUnit('blue', card.id);
+    }
+  }
+
+  function damageEnemyCastle(dmg) {
+    const actual = Math.min(enemyCastle.hp, Math.max(0, Math.floor(dmg)));
+    if (actual <= 0) return;
+    enemyCastle.hp -= actual;
+    enemyCastle.hurtFlash = 0.16;
+    addScore(actual);
+    spawnParticles(ENEMY_CASTLE_X + 12, LANE_Y - 24, '#f97316', 6, 100);
+
+    if (enemyCastle.hp <= 0) {
+      // Victory! Next stage
+      addScore(300);
+      addPopup(ENEMY_CASTLE_X + 30, 175, '+300 SIEGE CLEAR!', '#fde047');
+      spawnParticles(ENEMY_CASTLE_X + 40, 240, '#facc15', 28, 220);
+      spawnParticles(ENEMY_CASTLE_X + 40, 260, '#ef4444', 22, 180);
+
+      stage += 1;
+      // Clear enemy troops & projectiles
+      units = units.filter(u => u.team === 'blue');
+      projectiles = [];
+      // Repair player castle by 50% of maxHp
+      playerCastle.hp = Math.min(playerCastle.maxHp, playerCastle.hp + Math.floor(playerCastle.maxHp * 0.5));
+      enemyCastle.maxHp = 200 + (stage - 1) * 50;
+      enemyCastle.hp = enemyCastle.maxHp;
+      enemySpawnTimer = 1.6;
+      bannerText = 'STAGE ' + stage + '!';
+      bannerTimer = 2.0;
+    }
+  }
+
+  function damagePlayerCastle(dmg) {
+    const actual = Math.min(playerCastle.hp, Math.max(0, Math.floor(dmg)));
+    if (actual <= 0) return;
+    playerCastle.hp -= actual;
+    playerCastle.hurtFlash = 0.16;
+    spawnParticles(PLAYER_CASTLE_X + CASTLE_W - 8, LANE_Y - 24, '#ef4444', 6, 100);
+
+    if (playerCastle.hp <= 0) {
+      playerCastle.hp = 0;
+      state = 'terminal';
+    }
+  }
+
+  function setupDemoBattle() {
+    units = [];
+    projectiles = [];
+    fireballs = [];
+    particles = [];
+    popups = [];
+    stage = 1;
+    mana = 6;
+    playerCastle = { hp: 200, maxHp: 200, hurtFlash: 0 };
+    enemyCastle = { hp: 200, maxHp: 200, hurtFlash: 0 };
+    bannerText = '';
+    bannerTimer = 0;
+
+    // Seed lively preview troops for menu backdrop
+    spawnUnit('blue', 'knight');
+    units[units.length - 1].x = 220;
+    spawnUnit('blue', 'archer');
+    units[units.length - 1].x = 148;
+    spawnUnit('blue', 'paladin');
+    units[units.length - 1].x = 266;
+
+    spawnUnit('red', 'goblin');
+    units[units.length - 1].x = 345;
+    spawnUnit('red', 'skeleton');
+    units[units.length - 1].x = 415;
+    spawnUnit('red', 'catapult');
+    units[units.length - 1].x = 478;
+  }
+
+  function startGame() {
+    score = 0;
+    stage = 1;
+    mana = 6;
+    playerCastle = { hp: 200, maxHp: 200, hurtFlash: 0 };
+    enemyCastle = { hp: 200, maxHp: 200, hurtFlash: 0 };
+    units = [];
+    projectiles = [];
+    fireballs = [];
+    particles = [];
+    popups = [];
+    cardFlash = [0, 0, 0, 0];
+    enemySpawnTimer = 1.0;
+    enemyWaveCount = 0;
+    bannerText = 'STAGE 1';
+    bannerTimer = 1.4;
+    state = 'playing';
+    // Start with one vanguard clash so action begins right away
+    spawnUnit('red', 'goblin');
+    canvas.focus();
+  }
+
+  // --- Input Handling ---
+  window.addEventListener('keydown', (e) => {
+    const code = e.code;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+      e.preventDefault();
+    }
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') startGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') startGame();
+      return;
+    }
+    if (code === 'Digit1' || code === 'Numpad1') triggerCard(0);
+    else if (code === 'Digit2' || code === 'Numpad2') triggerCard(1);
+    else if (code === 'Digit3' || code === 'Numpad3') triggerCard(2);
+    else if (code === 'Digit4' || code === 'Numpad4') triggerCard(3);
+  });
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const pos = getCanvasPos(e);
+    hoverCard = -1;
+    for (let i = 0; i < CARDS.length; i++) {
+      const rc = getCardRect(i);
+      if (pos.x >= rc.x && pos.x <= rc.x + rc.w && pos.y >= rc.y && pos.y <= rc.y + rc.h) {
+        hoverCard = i;
+        break;
+      }
+    }
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    const pos = getCanvasPos(e);
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+    for (let i = 0; i < CARDS.length; i++) {
+      const rc = getCardRect(i);
+      if (pos.x >= rc.x && pos.x <= rc.x + rc.w && pos.y >= rc.y && pos.y <= rc.y + rc.h) {
+        triggerCard(i);
+        return;
+      }
+    }
+  });
+
+  // --- Update Logic ---
+  function update(dt) {
+    time += dt;
+
+    if (state !== 'playing') {
+      // Animate menu preview sprites subtly
+      for (const u of units) u.anim += dt * 4;
+      return;
+    }
+
+    // Regenerate Mana
+    mana = Math.min(MAX_MANA, mana + MANA_REGEN * dt);
+
+    if (playerCastle.hurtFlash > 0) playerCastle.hurtFlash -= dt;
+    if (enemyCastle.hurtFlash > 0) enemyCastle.hurtFlash -= dt;
+    if (bannerTimer > 0) bannerTimer -= dt;
+    for (let i = 0; i < 4; i++) {
+      if (cardFlash[i] > 0) cardFlash[i] -= dt;
+    }
+
+    // Enemy Wave AI
+    enemySpawnTimer -= dt;
+    if (enemySpawnTimer <= 0) {
+      enemyWaveCount++;
+      const r = Math.random();
+      if (enemyWaveCount % 5 === 0 || (stage >= 2 && r < 0.22)) {
+        spawnUnit('red', 'catapult');
+      } else if (r < 0.56) {
+        spawnUnit('red', 'goblin');
+      } else {
+        spawnUnit('red', 'skeleton');
+      }
+      const baseInterval = Math.max(1.45, 3.05 - (stage - 1) * 0.25);
+      enemySpawnTimer = baseInterval * (0.78 + Math.random() * 0.44);
+    }
+
+    // Update Units
+    for (const u of units) {
+      if (u.hp <= 0) continue;
+      u.anim += dt * 6;
+      if (u.atkTimer > 0) u.atkTimer -= dt;
+      if (u.swingTimer > 0) u.swingTimer -= dt;
+      if (u.hurtFlash > 0) u.hurtFlash -= dt;
+
+      const dir = u.team === 'blue' ? 1 : -1;
+      // Find closest enemy unit ahead within range
+      let targetUnit = null;
+      let bestDist = Infinity;
+      for (const o of units) {
+        if (o.team === u.team || o.hp <= 0) continue;
+        const d = (o.x - u.x) * dir;
+        if (d >= -14 && d <= u.range && Math.abs(d) < bestDist) {
+          bestDist = Math.abs(d);
+          targetUnit = o;
+        }
+      }
+
+      // Check enemy castle distance
+      const castleDist = u.team === 'blue'
+        ? (ENEMY_CASTLE_X - u.x)
+        : (u.x - (PLAYER_CASTLE_X + CASTLE_W));
+      const inCastleRange = castleDist <= u.range;
+
+      if (targetUnit || inCastleRange) {
+        if (u.atkTimer <= 0) {
+          u.atkTimer = u.cd;
+          u.swingTimer = 0.22;
+          if (u.ranged) {
+            const tx = targetUnit ? targetUnit.x : (u.team === 'blue' ? ENEMY_CASTLE_X + 14 : PLAYER_CASTLE_X + CASTLE_W - 14);
+            const ty = targetUnit ? targetUnit.y - 12 : LANE_Y - 22;
+            projectiles.push({
+              team: u.team,
+              kind: u.proj,
+              x: u.x + dir * 10,
+              y: u.y - 16,
+              sx: u.x + dir * 10,
+              sy: u.y - 16,
+              tx,
+              ty,
+              t: 0,
+              dur: Math.max(0.22, Math.abs(tx - u.x) / 290),
+              dmg: u.dmg,
+              targetUnit
+            });
+          } else {
+            if (targetUnit) {
+              targetUnit.hp -= u.dmg;
+              targetUnit.hurtFlash = 0.14;
+              spawnParticles(targetUnit.x, targetUnit.y - 12, '#fde047', 4, 80);
+              if (targetUnit.hp <= 0 && targetUnit.team === 'red') {
+                addScore(15);
+                addPopup(targetUnit.x, targetUnit.y - 26, '+15', '#fde047');
+                spawnParticles(targetUnit.x, targetUnit.y - 12, '#ef4444', 10, 120);
+              }
+            } else {
+              if (u.team === 'blue') damageEnemyCastle(u.dmg);
+              else damagePlayerCastle(u.dmg);
+            }
+          }
+        }
+      } else {
+        u.x += dir * u.speed * dt;
+      }
+    }
+
+    // Remove dead units
+    units = units.filter(u => u.hp > 0);
+
+    // Update Projectiles
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.t += dt / p.dur;
+      const clamped = Math.min(1, p.t);
+      const arc = (p.kind === 'rock' ? 52 : 24) * Math.sin(clamped * Math.PI);
+      p.x = p.sx + (p.tx - p.sx) * clamped;
+      p.y = p.sy + (p.ty - p.sy) * clamped - arc;
+
+      if (p.t >= 1) {
+        if (p.targetUnit && p.targetUnit.hp > 0) {
+          p.targetUnit.hp -= p.dmg;
+          p.targetUnit.hurtFlash = 0.14;
+          spawnParticles(p.x, p.y, p.kind === 'rock' ? '#f97316' : '#f8fafc', 5, 90);
+          if (p.targetUnit.hp <= 0 && p.targetUnit.team === 'red') {
+            addScore(15);
+            addPopup(p.targetUnit.x, p.targetUnit.y - 26, '+15', '#fde047');
+            spawnParticles(p.targetUnit.x, p.targetUnit.y - 12, '#ef4444', 10, 120);
+          }
+        } else {
+          // Check castle hit if near castle
+          if (p.team === 'blue' && p.tx >= ENEMY_CASTLE_X - 10) {
+            damageEnemyCastle(p.dmg);
+          } else if (p.team === 'red' && p.tx <= PLAYER_CASTLE_X + CASTLE_W + 10) {
+            damagePlayerCastle(p.dmg);
+          }
+        }
+        projectiles.splice(i, 1);
+      }
+    }
+
+    // Update Fireball Spells
+    for (let i = fireballs.length - 1; i >= 0; i--) {
+      const fb = fireballs[i];
+      fb.progress += dt * 2.5;
+      const t = Math.min(1, fb.progress);
+      fb.x = (fb.tx - 110) + 110 * t;
+      fb.y = 20 + (fb.ty - 20) * t;
+
+      if (Math.random() < 0.7) {
+        spawnParticles(fb.x, fb.y, '#fb923c', 1, 40);
+      }
+
+      if (fb.progress >= 1) {
+        // Big fiery AoE explosion!
+        spawnParticles(fb.tx, fb.ty - 10, '#f97316', 20, 180);
+        spawnParticles(fb.tx, fb.ty - 10, '#facc15', 14, 140);
+        const radius = 82;
+        const dmg = 58;
+        let hitSomething = false;
+        for (const u of units) {
+          if (u.team === 'red' && u.hp > 0 && Math.abs(u.x - fb.tx) <= radius) {
+            u.hp -= dmg;
+            u.hurtFlash = 0.25;
+            hitSomething = true;
+            if (u.hp <= 0) {
+              addScore(15);
+              addPopup(u.x, u.y - 26, '+15', '#fde047');
+              spawnParticles(u.x, u.y - 12, '#ef4444', 8, 120);
+            }
+          }
+        }
+        if (Math.abs(fb.tx - ENEMY_CASTLE_X) <= radius || !hitSomething) {
+          if (fb.tx >= ENEMY_CASTLE_X - radius) {
+            damageEnemyCastle(32);
+          }
+        }
+        fireballs.splice(i, 1);
+      }
+    }
+
+    // Remove units killed by fireball
+    units = units.filter(u => u.hp > 0);
+
+    // Particles & Popups
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 320 * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pp = popups[i];
+      pp.y -= 32 * dt;
+      pp.life -= dt;
+      if (pp.life <= 0) popups.splice(i, 1);
+    }
+  }
+
+  // --- Rendering ---
+  function drawBackground() {
+    // Midnight starry sky
+    ctx.fillStyle = '#0f1328';
+    ctx.fillRect(0, 0, W, 120);
+    ctx.fillStyle = '#141936';
+    ctx.fillRect(0, 120, W, 140);
+
+    for (const s of stars) {
+      const tw = 0.5 + 0.5 * Math.sin(time * 2.6 + s.p);
+      ctx.fillStyle = tw > 0.7 ? '#f8fafc' : '#64748b';
+      ctx.fillRect(s.x, s.y, s.s, s.s);
+    }
+
+    // Distant dark pixel hills
+    ctx.fillStyle = '#112224';
+    for (let hx = 0; hx < W; hx += 64) {
+      const hh = 26 + ((hx * 17) % 24);
+      ctx.fillRect(hx, 260 - hh, 68, hh);
+      ctx.fillRect(hx + 10, 260 - hh - 8, 48, 8);
+    }
+
+    // Lush dark-green grassy battlefield
+    ctx.fillStyle = '#166534';
+    ctx.fillRect(0, 258, W, 16);
+    ctx.fillStyle = '#15803d';
+    ctx.fillRect(0, 274, W, 32);
+    // Battle lane dirt/stone path
+    ctx.fillStyle = '#244f2c';
+    ctx.fillRect(0, 294, W, 42);
+    ctx.fillStyle = '#14532d';
+    ctx.fillRect(0, 336, W, 34);
+
+    // Pixel grass blades & pebbles
+    for (let gx = 12; gx < W; gx += 28) {
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(gx, 264 + ((gx * 7) % 16), 4, 4);
+      ctx.fillRect(gx + 10, 344 + ((gx * 5) % 14), 4, 4);
+    }
+  }
+
+  function drawCastle(x, isBlue, castleObj) {
+    const baseY = 336;
+    const h = 152;
+    const topY = baseY - h;
+    const flash = castleObj.hurtFlash > 0;
+
+    // Main stone keep
+    ctx.fillStyle = flash ? '#fca5a5' : '#475569';
+    ctx.fillRect(x, topY + 22, CASTLE_W, h - 22);
+    ctx.fillStyle = flash ? '#fecaca' : '#64748b';
+    ctx.fillRect(x + 4, topY + 26, CASTLE_W - 8, h - 26);
+
+    // Stone brick courses
+    ctx.fillStyle = '#334155';
+    for (let by = topY + 34; by < baseY; by += 14) {
+      ctx.fillRect(x, by, CASTLE_W, 2);
+      const off = ((by / 14) | 0) % 2 ? 12 : 0;
+      for (let bx = x + off; bx < x + CASTLE_W; bx += 22) {
+        ctx.fillRect(bx, by, 2, 14);
+      }
+    }
+
+    // Battlements / Crenellations
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(x + i * 21, topY + 10, 14, 14);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(x + i * 21, topY + 10, 14, 3);
+    }
+
+    // Tall inner turret
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(x + 20, topY - 18, 40, 32);
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(x + 24, topY - 14, 32, 26);
+    // Turret window
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(x + 36, topY - 4, 8, 12);
+
+    // Wooden arched gate
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(x + 24, baseY - 44, 32, 44);
+    ctx.fillStyle = '#78350f';
+    ctx.fillRect(x + 28, baseY - 40, 24, 40);
+    ctx.fillStyle = '#451a03';
+    ctx.fillRect(x + 39, baseY - 40, 2, 40);
+    ctx.fillRect(x + 28, baseY - 24, 24, 2);
+
+    // Banner stripe
+    ctx.fillStyle = isBlue ? '#2563eb' : '#dc2626';
+    ctx.fillRect(x + 10, topY + 42, 10, 34);
+    ctx.fillRect(x + CASTLE_W - 20, topY + 42, 10, 34);
+
+    // Flagpole & waving pixel flag
+    const poleX = x + 38;
+    const poleTop = topY - 52;
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(poleX, poleTop, 4, 36);
+    const wave = Math.floor(Math.sin(time * 7 + (isBlue ? 0 : 2)) * 2);
+    const fDir = isBlue ? 1 : -1;
+    const flagCol = isBlue ? '#3b82f6' : '#ef4444';
+    const flagHi = isBlue ? '#60a5fa' : '#f87171';
+    for (let seg = 0; seg < 4; seg++) {
+      const fx = isBlue ? (poleX + 4 + seg * 7) : (poleX - 7 - seg * 7);
+      const fy = poleTop + 2 + ((seg % 2 === 1) ? wave : -wave);
+      ctx.fillStyle = flagCol;
+      ctx.fillRect(fx, fy, 7, 14);
+      ctx.fillStyle = flagHi;
+      ctx.fillRect(fx, fy, 7, 4);
+    }
+
+    // Castle HP Bar above flag
+    const barW = 76;
+    const barX = x + 2;
+    const barY = poleTop - 22;
+    const ratio = Math.max(0, castleObj.hp / castleObj.maxHp);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(barX - 2, barY - 2, barW + 4, 14);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(barX, barY, barW, 10);
+    ctx.fillStyle = isBlue ? '#3b82f6' : '#ef4444';
+    ctx.fillRect(barX, barY, Math.floor(barW * ratio), 10);
+
+    ctx.font = 'bold 11px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillText(Math.ceil(castleObj.hp) + '/' + castleObj.maxHp, x + CASTLE_W / 2, barY - 4);
+  }
+
+  function drawUnit(u) {
+    const x = Math.floor(u.x);
+    const y = Math.floor(u.y);
+    const bob = Math.floor(Math.sin(u.anim * 1.4) * 2);
+    const dir = u.team === 'blue' ? 1 : -1;
+    const hit = u.hurtFlash > 0;
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillRect(x - 10, y - 2, 20, 4);
+
+    if (u.type === 'knight') {
+      // Legs
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x - 5, y - 8 + (bob > 0 ? 0 : 1), 4, 8);
+      ctx.fillRect(x + 1, y - 8 + (bob > 0 ? 1 : 0), 4, 8);
+      // Blue tunic
+      ctx.fillStyle = hit ? '#ffffff' : '#2563eb';
+      ctx.fillRect(x - 6, y - 18 + bob, 12, 11);
+      // Steel helmet
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(x - 5, y - 26 + bob, 10, 8);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x + 1, y - 23 + bob, 4, 2);
+      // Blue plume
+      ctx.fillStyle = '#60a5fa';
+      ctx.fillRect(x - 4, y - 29 + bob, 6, 3);
+      // Sword
+      const swY = u.swingTimer > 0 ? y - 15 : y - 23;
+      const swW = u.swingTimer > 0 ? 12 : 3;
+      const swH = u.swingTimer > 0 ? 3 : 12;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(x + 6, swY + bob, swW, swH);
+    } else if (u.type === 'archer') {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x - 4, y - 8, 3, 8);
+      ctx.fillRect(x + 1, y - 8, 3, 8);
+      // Cyan-blue cloak
+      ctx.fillStyle = hit ? '#ffffff' : '#0284c7';
+      ctx.fillRect(x - 6, y - 18 + bob, 11, 11);
+      // Head + hood
+      ctx.fillStyle = '#fdba74';
+      ctx.fillRect(x - 3, y - 24 + bob, 7, 6);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(x - 5, y - 26 + bob, 9, 4);
+      // Bow
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(x + 6, y - 22 + bob, 3, 12);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(x + 5, y - 20 + bob, 1, 8);
+    } else if (u.type === 'paladin') {
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x - 6, y - 9, 5, 9);
+      ctx.fillRect(x + 2, y - 9, 5, 9);
+      // Heavy gold-blue armor
+      ctx.fillStyle = hit ? '#ffffff' : '#1d4ed8';
+      ctx.fillRect(x - 8, y - 22 + bob, 16, 14);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(x - 8, y - 22 + bob, 16, 3);
+      // Helmet
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(x - 6, y - 30 + bob, 12, 9);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(x - 3, y - 33 + bob, 6, 3);
+      // Big Heater Shield
+      ctx.fillStyle = '#60a5fa';
+      ctx.fillRect(x + 5, y - 22 + bob, 7, 14);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(x + 7, y - 19 + bob, 3, 8);
+    } else if (u.type === 'goblin') {
+      ctx.fillStyle = '#450a0a';
+      ctx.fillRect(x - 4, y - 7, 3, 7);
+      ctx.fillRect(x + 1, y - 7, 3, 7);
+      ctx.fillStyle = hit ? '#ffffff' : '#dc2626';
+      ctx.fillRect(x - 5, y - 15 + bob, 10, 9);
+      // Green goblin head
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(x - 5, y - 22 + bob, 10, 7);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(x - 4, y - 20 + bob, 2, 2);
+      // Dagger
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(x - 12, y - 14 + bob, 7, 3);
+    } else if (u.type === 'skeleton') {
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(x - 4, y - 8, 2, 8);
+      ctx.fillRect(x + 2, y - 8, 2, 8);
+      // Red cloak & ribs
+      ctx.fillStyle = hit ? '#ffffff' : '#b91c1c';
+      ctx.fillRect(x - 3, y - 18 + bob, 9, 11);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(x - 5, y - 17 + bob, 6, 8);
+      // Skull
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x - 5, y - 25 + bob, 9, 7);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x - 4, y - 23 + bob, 2, 2);
+      // Bow
+      ctx.fillStyle = '#991b1b';
+      ctx.fillRect(x - 9, y - 20 + bob, 3, 10);
+    } else {
+      // Catapult!
+      // Wooden chassis
+      ctx.fillStyle = hit ? '#ffffff' : '#78350f';
+      ctx.fillRect(x - 16, y - 12, 32, 8);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(x - 12, y - 18, 22, 6);
+      // Red banner
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(x + 10, y - 24, 6, 12);
+      // Throwing arm
+      const armUp = u.swingTimer > 0;
+      ctx.fillStyle = '#b45309';
+      if (armUp) {
+        ctx.fillRect(x - 8, y - 30, 4, 16);
+      } else {
+        ctx.fillRect(x - 4, y - 22, 16, 4);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(x + 8, y - 26, 6, 6);
+      }
+      // Wheels
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(x - 14, y - 7, 8, 8);
+      ctx.fillRect(x + 6, y - 7, 8, 8);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(x - 11, y - 4, 2, 2);
+      ctx.fillRect(x + 9, y - 4, 2, 2);
+    }
+
+    // Mini HP bar if damaged
+    if (u.hp < u.maxHp) {
+      const bw = 20;
+      const ratio = Math.max(0, u.hp / u.maxHp);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x - bw / 2, y - u.h - 10, bw, 4);
+      ctx.fillStyle = u.team === 'blue' ? '#38bdf8' : '#f87171';
+      ctx.fillRect(x - bw / 2, y - u.h - 10, Math.ceil(bw * ratio), 4);
+    }
+  }
+
+  function drawCardIcon(id, cx, cy) {
+    if (id === 'knight') {
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(cx - 8, cy - 2, 16, 12);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(cx - 7, cy - 12, 14, 10);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(cx, cy - 8, 6, 3);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(cx + 10, cy - 12, 3, 16);
+    } else if (id === 'archer') {
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(cx - 8, cy - 4, 14, 14);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(cx - 7, cy - 12, 12, 8);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(cx + 8, cy - 12, 4, 20);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(cx + 2, cy - 3, 12, 2);
+    } else if (id === 'paladin') {
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(cx - 10, cy - 4, 18, 14);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(cx - 7, cy - 13, 14, 9);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(cx - 4, cy - 16, 8, 3);
+      ctx.fillStyle = '#60a5fa';
+      ctx.fillRect(cx + 4, cy - 6, 10, 16);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(cx + 7, cy - 2, 4, 8);
+    } else {
+      // Fireball icon
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(cx - 10, cy - 10, 20, 20);
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(cx - 7, cy - 7, 14, 14);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(cx - 4, cy - 4, 8, 8);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(cx - 2, cy - 2, 4, 4);
+    }
+  }
+
+  function drawBottomHUD() {
+    // Dark stone panel
+    ctx.fillStyle = '#14182b';
+    ctx.fillRect(0, 368, W, 112);
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(0, 368, W, 4);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 372, W, 2);
+
+    // 4 Playable Cards
+    for (let i = 0; i < CARDS.length; i++) {
+      const c = CARDS[i];
+      const rc = getCardRect(i);
+      const canAfford = mana >= c.cost;
+      const isHover = hoverCard === i && state === 'playing';
+      const flash = cardFlash[i] > 0;
+
+      ctx.fillStyle = flash ? '#f8fafc' : (canAfford ? '#1e293b' : '#111626');
+      ctx.fillRect(rc.x, rc.y, rc.w, rc.h);
+
+      ctx.strokeStyle = isHover && canAfford ? '#fde047' : (canAfford ? c.color : '#334155');
+      ctx.lineWidth = isHover && canAfford ? 3 : 2;
+      ctx.strokeRect(rc.x + 1, rc.y + 1, rc.w - 2, rc.h - 2);
+
+      // Hotkey badge top-left
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(rc.x + 4, rc.y + 4, 18, 16);
+      ctx.font = 'bold 12px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(c.key, rc.x + 13, rc.y + 12);
+
+      // Mana cost badge top-right
+      ctx.fillStyle = canAfford ? '#2563eb' : '#334155';
+      ctx.fillRect(rc.x + rc.w - 24, rc.y + 4, 20, 18);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(String(c.cost), rc.x + rc.w - 14, rc.y + 13);
+
+      // Icon
+      ctx.globalAlpha = canAfford ? 1.0 : 0.45;
+      drawCardIcon(c.id, rc.x + rc.w / 2, rc.y + 38);
+      ctx.globalAlpha = 1.0;
+
+      // Label
+      ctx.font = 'bold 12px monospace';
+      ctx.fillStyle = canAfford ? '#f8fafc' : '#64748b';
+      ctx.fillText(c.name, rc.x + rc.w / 2, rc.y + 68);
+    }
+
+    // Glowing Blue Mana/Elixir Bar on Right
+    const mx = 486;
+    const my = 384;
+    const mw = 136;
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText('MANA', mx, my);
+
+    ctx.font = 'bold 26px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(String(Math.floor(mana)), mx + mw, my - 4);
+
+    // Bar frame
+    const by = my + 30;
+    const bh = 28;
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(mx, by, mw, bh);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(mx + 1, by + 1, mw - 2, bh - 2);
+
+    const fillW = Math.floor((mw - 6) * (mana / MAX_MANA));
+    ctx.fillStyle = '#2563eb';
+    ctx.fillRect(mx + 3, by + 3, fillW, bh - 6);
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillRect(mx + 3, by + 3, fillW, 6);
+
+    // Segment ticks (10 pips)
+    ctx.fillStyle = '#0f172a';
+    for (let p = 1; p < 10; p++) {
+      const tx = mx + 3 + Math.floor(((mw - 6) * p) / 10);
+      ctx.fillRect(tx, by + 2, 2, bh - 4);
+    }
+
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('KEYS [1-4] OR CLICK', mx + mw / 2, by + 38);
+  }
+
+  function drawTopHUD() {
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.72)';
+    ctx.fillRect(220, 10, 200, 34);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(220, 10, 200, 34);
+
+    ctx.font = 'bold 15px monospace';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText('STAGE ' + stage, 232, 27);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#fde047';
+    ctx.fillText('PTS ' + Math.floor(score), 408, 27);
+
+    if (bannerTimer > 0 && state === 'playing') {
+      ctx.font = 'bold 30px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText(bannerText, W / 2 + 2, 112);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(bannerText, W / 2, 110);
+    }
+  }
+
+  function drawOverlay() {
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.62)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 140, by = 94, bw = 360, bh = 248;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText('CASTLE CLASH', W / 2, by + 50);
+
+      ctx.font = 'bold 13px monospace';
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillText('DEPLOY TROOPS: CLICK CARDS OR PRESS 1-4', W / 2, by + 98);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('DESTROY THE RED CASTLE TO ADVANCE!', W / 2, by + 122);
+
+      const px = W / 2 - 84, py = by + 154, pw = 168, ph = 50;
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 26px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY', W / 2, py + 25);
+
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 226);
+    } else if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.75)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 156, by = 110, bw = 328, bh = 236;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#ef4444';
+      ctx.fillText('CASTLE FALLEN', W / 2, by + 52);
+
+      ctx.font = 'bold 22px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('SCORE: ' + Math.floor(score), W / 2, by + 104);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST:  ' + Math.floor(bestScore), W / 2, by + 136);
+
+      const px = W / 2 - 92, py = by + 166, pw = 184, ph = 46;
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY AGAIN', W / 2, py + 23);
+    }
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    drawBackground();
+    drawCastle(PLAYER_CASTLE_X, true, playerCastle);
+    drawCastle(ENEMY_CASTLE_X, false, enemyCastle);
+
+    // Depth-sort troops by Y
+    const sorted = units.slice().sort((a, b) => a.y - b.y);
+    for (const u of sorted) drawUnit(u);
+
+    // Projectiles
+    for (const p of projectiles) {
+      const px = Math.floor(p.x);
+      const py = Math.floor(p.y);
+      if (p.kind === 'arrow') {
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(px - 5, py - 1, 10, 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(px - 6, py - 2, 3, 4);
+      } else if (p.kind === 'bone') {
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(px - 4, py - 2, 8, 4);
+      } else {
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(px - 5, py - 5, 10, 10);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(px - 3, py - 3, 6, 6);
+      }
+    }
+
+    // Fireballs
+    for (const fb of fireballs) {
+      const fx = Math.floor(fb.x);
+      const fy = Math.floor(fb.y);
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(fx - 12, fy - 12, 24, 24);
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(fx - 8, fy - 8, 16, 16);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(fx - 4, fy - 4, 8, 8);
+    }
+
+    // Particles
+    for (const pt of particles) {
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(Math.floor(pt.x), Math.floor(pt.y), pt.size, pt.size);
+    }
+
+    // Popups
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const pp of popups) {
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText(pp.text, Math.floor(pp.x) + 1, Math.floor(pp.y) + 1);
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, Math.floor(pp.x), Math.floor(pp.y));
+    }
+
+    drawBottomHUD();
+    drawTopHUD();
+    drawOverlay();
+  }
+
+  // --- Main Loop ---
+  initStars();
+  setupDemoBattle();
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    const dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

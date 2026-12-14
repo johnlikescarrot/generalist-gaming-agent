@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>HTML5 Pacman</title>
+    <style type="text/css">
+      @font-face {
+        font-family: 'BDCartoonShoutRegular';
+        src: url('BD_Cartoon_Shout-webfont.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #pacman {
+        width: 456px;
+        height: 558px;
+      }
+      #shim {
+        font-family: BDCartoonShoutRegular;
+        position: absolute;
+        visibility: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="shim">shim for font face</div>
+    <div id="pacman"></div>
+    <script src="pacman.js"></script>
+    <script src="modernizr-1.5.min.js"></script>
+    <script>
+      var el = document.getElementById("pacman");
+      window.setTimeout(function () { PACMAN.init(el, "./"); }, 0);
+
+      (function () {
+        var best = 0;
+        globalThis.__ggaGroundTruthRead = function () {
+          if (typeof PACMAN === 'undefined' || typeof PACMAN.getGgaState !== 'function') {
+            return { state: 'loading', value: 0, best_value: best, best_aggregation: 'max' };
+          }
+          var s = PACMAN.getGgaState();
+          var val = Number(s.score) || 0;
+          if (val > best) best = val;
+          var st = 'playing';
+          if (!s.loaded) {
+            st = 'loading';
+          } else if (s.state === 5) { // WAITING
+            st = (s.lives === 0 && val > 0) ? 'terminal' : 'menu';
+          }
+          return {
+            state: st,
+            value: val,
+            best_value: best,
+            best_aggregation: 'max',
+          };
+        };
+      })();
+    </script>
+  </body>
+</html>

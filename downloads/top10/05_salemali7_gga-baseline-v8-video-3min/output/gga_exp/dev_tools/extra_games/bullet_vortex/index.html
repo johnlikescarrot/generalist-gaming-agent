@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Bullet Vortex</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #090d16; }
+  canvas { display: block; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="700" height="700" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 700, H = 700, DT = 1 / 20;
+
+  let state = 'menu';
+  let score = 0, bestScore = 0, ticks = 0, keys = {};
+  let player, bullets, gems, spawnCd, aimCd;
+
+  function resetGame() {
+    state = 'playing';
+    score = 0; ticks = 0;
+    player = { x: W / 2, y: H / 2, r: 12, speed: 235 };
+    bullets = [];
+    gems = [];
+    spawnCd = 0.6;
+    aimCd = 1.4;
+    for (let i = 0; i < 3; i++) spawnGem();
+  }
+
+  function spawnGem() {
+    const gold = Math.random() < 0.28;
+    gems.push({
+      x: 70 + Math.random() * (W - 140),
+      y: 70 + Math.random() * (H - 140),
+      r: gold ? 10 : 8,
+      pts: gold ? 35 : 15,
+      color: gold ? '#facc15' : '#22d3ee'
+    });
+  }
+
+  function spawnEdgeBullet(aimed) {
+    const side = Math.floor(Math.random() * 4);
+    let x = 0, y = 0;
+    if (side === 0) { x = Math.random() * W; y = -8; }
+    else if (side === 1) { x = W + 8; y = Math.random() * H; }
+    else if (side === 2) { x = Math.random() * W; y = H + 8; }
+    else { x = -8; y = Math.random() * H; }
+    const speed = 135 + Math.min(180, ticks * 0.08) + Math.random() * 45;
+    let ang;
+    if (aimed) {
+      ang = Math.atan2(player.y - y, player.x - x) + (Math.random() - 0.5) * 0.22;
+    } else {
+      ang = Math.atan2(H / 2 - y + (Math.random() - 0.5) * 320, W / 2 - x + (Math.random() - 0.5) * 320);
+    }
+    bullets.push({ x, y, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed, r: 7 });
+  }
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if ((k === ' ' || k === 'enter') && state !== 'playing') resetGame();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  canvas.addEventListener('mousedown', () => { if (state !== 'playing') resetGame(); });
+
+  function step() {
+    if (state !== 'playing') return;
+    ticks++;
+    let dx = ((keys['arrowright'] || keys['d']) ? 1 : 0) - ((keys['arrowleft'] || keys['a']) ? 1 : 0);
+    let dy = ((keys['arrowdown'] || keys['s']) ? 1 : 0) - ((keys['arrowup'] || keys['w']) ? 1 : 0);
+    const mag = Math.hypot(dx, dy) || 1;
+    player.x = Math.max(20, Math.min(W - 20, player.x + (dx / mag) * player.speed * DT));
+    player.y = Math.max(56, Math.min(H - 20, player.y + (dy / mag) * player.speed * DT));
+
+    if (ticks % 20 === 0) score += 2;
+
+    spawnCd -= DT;
+    if (spawnCd <= 0) {
+      spawnEdgeBullet(false);
+      spawnCd = Math.max(0.18, 0.55 - ticks * 0.00025);
+    }
+    aimCd -= DT;
+    if (aimCd <= 0) {
+      spawnEdgeBullet(true);
+      aimCd = Math.max(0.55, 1.35 - ticks * 0.0004);
+    }
+
+    for (let i = gems.length - 1; i >= 0; i--) {
+      const g = gems[i];
+      if (Math.hypot(player.x - g.x, player.y - g.y) < player.r + g.r + 3) {
+        score += g.pts;
+        gems.splice(i, 1);
+        spawnGem();
+      }
+    }
+
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      b.x += b.vx * DT;
+      b.y += b.vy * DT;
+      if (b.x < -30 || b.x > W + 30 || b.y < -30 || b.y > H + 30) {
+        bullets.splice(i, 1);
+        continue;
+      }
+      if (Math.hypot(player.x - b.x, player.y - b.y) < player.r + b.r - 2) {
+        state = 'terminal';
+      }
+    }
+    if (score > bestScore) bestScore = score;
+  }
+
+  function draw() {
+    ctx.fillStyle = '#090d16';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(12, 48, W - 24, H - 60);
+
+    if (state === 'menu') {
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BULLET VORTEX', W / 2, 230);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Dodge red bullets, grab cyan/gold gems. Move: WASD / Arrows', W / 2, 290);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 110, 340, 220, 60);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('START', W / 2, 380);
+      return;
+    }
+
+    for (const g of gems) {
+      ctx.fillStyle = g.color;
+      ctx.beginPath();
+      ctx.moveTo(g.x, g.y - g.r);
+      ctx.lineTo(g.x + g.r, g.y);
+      ctx.lineTo(g.x, g.y + g.r);
+      ctx.lineTo(g.x - g.r, g.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    for (const b of bullets) {
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath();
+    ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#bbf7d0';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`SCORE: ${score}   BEST: ${bestScore}`, 16, 32);
+
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(0,0,0,0.68)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('HIT!', W / 2, 300);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '24px sans-serif';
+      ctx.fillText(`Score: ${score} — Press Space or Click to Retry`, W / 2, 355);
+    }
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({ state, value: score });
+  function loop() { step(); draw(); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+

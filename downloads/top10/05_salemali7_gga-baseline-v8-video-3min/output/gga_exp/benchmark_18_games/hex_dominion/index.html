@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hex Dominion</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const W = 640;
+  const H = 480;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // --- GGA Ground-Truth Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Flat-Top Hex Geometry ---
+  const HEX_R = 34;
+  const HEX_W = HEX_R * 2;
+  const HEX_H = Math.sqrt(3) * HEX_R;
+  const ORIGIN_X = 112;
+  const ORIGIN_Y = 104;
+  const MAX_STRENGTH = 9;
+
+  // End Turn button rect (bottom-right HUD)
+  const END_BTN = { x: 486, y: 416, w: 136, h: 46 };
+
+  let time = 0;
+  let mapNum = 1;
+  let turnNum = 1;
+  let phase = 'player'; // 'player' | 'ai'
+  let aiStepTimer = 0;
+  let aiActionsLeft = 0;
+
+  let hexes = [];
+  let selectedId = -1;
+  let hoverId = -1;
+  let hoverEndBtn = false;
+
+  let lastArrow = null; // { fromId, toId, color, timer }
+  let popups = [];
+  let particles = [];
+  let toastText = '';
+  let toastTimer = 0;
+
+  function hexCenter(col, row) {
+    const x = ORIGIN_X + col * (HEX_R * 1.54);
+    const y = ORIGIN_Y + row * (HEX_H * 1.03) + (col % 2 === 1 ? HEX_H * 0.515 : 0);
+    return { x: Math.round(x), y: Math.round(y) };
+  }
+
+  function hexCorners(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i;
+      pts.push({
+        x: Math.round(cx + r * Math.cos(a)),
+        y: Math.round(cy + r * Math.sin(a))
+      });
+    }
+    return pts;
+  }
+
+  function areNeighbors(a, b) {
+    const dc = b.col - a.col;
+    const dr = b.row - a.row;
+    if (dc === 0 && Math.abs(dr) === 1) return true;
+    if (Math.abs(dc) === 1) {
+      if (a.col % 2 === 0) return dr === 0 || dr === -1;
+      else return dr === 0 || dr === 1;
+    }
+    return false;
+  }
+
+  function buildNeighbors() {
+    for (const h of hexes) {
+      h.neighbors = [];
+      for (const o of hexes) {
+        if (h.id !== o.id && areNeighbors(h, o)) {
+          h.neighbors.push(o.id);
+        }
+      }
+    }
+  }
+
+  function largestCluster(owner) {
+    const visited = new Set();
+    let best = 0;
+    for (const h of hexes) {
+      if (h.owner !== owner || visited.has(h.id)) continue;
+      let count = 0;
+      const queue = [h.id];
+      visited.add(h.id);
+      while (queue.length > 0) {
+        const cur = hexes[queue.shift()];
+        count++;
+        for (const nid of cur.neighbors) {
+          if (!visited.has(nid) && hexes[nid].owner === owner) {
+            visited.add(nid);
+            queue.push(nid);
+          }
+        }
+      }
+      if (count > best) best = count;
+    }
+    return best;
+  }
+
+  function countOwned(owner) {
+    let c = 0;
+    for (const h of hexes) if (h.owner === owner) c++;
+    return c;
+  }
+
+  function spawnParticles(x, y, color, count = 10) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 40 + Math.random() * 90;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        size: Math.random() < 0.5 ? 4 : 3,
+        color,
+        life: 0.35 + Math.random() * 0.25
+      });
+    }
+  }
+
+  function addPopup(x, y, text, color) {
+    popups.push({ x, y, text, color, life: 0.95 });
+  }
+
+  function showToast(txt) {
+    toastText = txt;
+    toastTimer = 1.6;
+  }
+
+  function generateMap() {
+    hexes = [];
+    selectedId = -1;
+    lastArrow = null;
+    phase = 'player';
+    turnNum = 1;
+
+    // 9 cols x 5 rows flat-top island shape (~29 hexes)
+    const cols = 9;
+    const rows = 5;
+    let id = 0;
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) {
+        // Trim far corners for a pleasant tactical continent silhouette
+        if ((c === 0 && (r === 0 || r === 4)) || (c === cols - 1 && (r === 0 || r === 4))) continue;
+        if (c % 2 === 1 && r === 4) continue;
+        // Skip bottom-right slot under END TURN HUD
+        if (c >= 7 && r >= 3) continue;
+
+        const pos = hexCenter(c, r);
+        hexes.push({
+          id: id++,
+          col: c,
+          row: r,
+          x: pos.x,
+          y: pos.y,
+          owner: 'neutral',
+          strength: 1 + (Math.random() < 0.45 ? 1 : 0),
+          neighbors: [],
+          flash: 0
+        });
+      }
+    }
+
+    buildNeighbors();
+
+    // Assign starting blue cluster on left and red cluster on right
+    const leftHexes = hexes.filter(h => h.col <= 2);
+    const rightHexes = hexes.filter(h => h.col >= 5);
+    const midHexes = hexes.filter(h => h.col >= 3 && h.col <= 4);
+
+    // Shuffle helper
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+    }
+
+    shuffle(leftHexes);
+    shuffle(rightHexes);
+    shuffle(midHexes);
+
+    const blueCount = Math.min(7, leftHexes.length);
+    for (let i = 0; i < blueCount; i++) {
+      leftHexes[i].owner = 'blue';
+      leftHexes[i].strength = 2 + Math.floor(Math.random() * 4);
+    }
+    // Give player one strong vanguard hex to start action immediately
+    if (leftHexes.length > 0) leftHexes[0].strength = 6;
+
+    const redCount = Math.min(7 + Math.min(3, mapNum - 1), rightHexes.length);
+    for (let i = 0; i < redCount; i++) {
+      rightHexes[i].owner = 'red';
+      rightHexes[i].strength = 2 + Math.floor(Math.random() * (3 + Math.min(2, mapNum - 1)));
+    }
+
+    // Sprinkle 1-2 contested mid hexes
+    if (midHexes.length >= 2) {
+      midHexes[0].owner = 'blue';
+      midHexes[0].strength = 3;
+      midHexes[1].owner = 'red';
+      midHexes[1].strength = 3;
+    }
+
+    // Pre-select a strong blue hex on menu preview for that iconic dashed arrow look
+    if (state === 'menu') {
+      const strong = hexes.find(h => h.owner === 'blue' && h.strength >= 3 && h.neighbors.some(n => hexes[n].owner !== 'blue'));
+      if (strong) {
+        selectedId = strong.id;
+        const tgt = strong.neighbors.find(n => hexes[n].owner !== 'blue');
+        if (tgt !== undefined) hoverId = tgt;
+      }
+    }
+  }
+
+  function rollDice(count) {
+    let sum = 0;
+    for (let i = 0; i < count; i++) {
+      sum += 1 + Math.floor(Math.random() * 6);
+    }
+    return sum;
+  }
+
+  function resolveAttack(fromId, toId) {
+    const atk = hexes[fromId];
+    const def = hexes[toId];
+    if (!atk || !def || atk.strength < 2) return false;
+    if (!atk.neighbors.includes(toId)) return false;
+    if (atk.owner === def.owner) return false;
+
+    const atkOwner = atk.owner;
+    const defOwner = def.owner;
+    const atkStr = atk.strength;
+    const defStr = def.strength;
+
+    const atkRoll = rollDice(atkStr);
+    const defRoll = rollDice(defStr);
+
+    lastArrow = {
+      fromId,
+      toId,
+      color: atkOwner === 'blue' ? '#fde047' : '#fb7185',
+      timer: 0.42
+    };
+
+    if (atkRoll > defRoll) {
+      // Attacker captures hex!
+      def.owner = atkOwner;
+      def.strength = atkStr - 1;
+      atk.strength = 1;
+      def.flash = 0.35;
+      spawnParticles(def.x, def.y, atkOwner === 'blue' ? '#60a5fa' : '#f87171', 14);
+
+      if (atkOwner === 'blue') {
+        const troopPts = defOwner === 'red' ? defStr * 5 : 5;
+        const totalPts = 20 + troopPts;
+        addScore(totalPts);
+        addPopup(def.x, def.y - 16, '+' + totalPts, '#fde047');
+        showToast('CAPTURED! (' + atkRoll + ' vs ' + defRoll + ')');
+      } else {
+        addPopup(def.x, def.y - 16, 'LOST!', '#fca5a5');
+      }
+    } else {
+      // Defender holds, but takes slight attrition if attacker had >= half strength
+      atk.strength = 1;
+      atk.flash = 0.3;
+      let elim = 0;
+      if (atkStr >= defStr && def.strength > 1) {
+        elim = 1;
+        def.strength -= 1;
+      }
+      spawnParticles(atk.x, atk.y, '#94a3b8', 8);
+
+      if (atkOwner === 'blue') {
+        if (elim > 0 && defOwner === 'red') {
+          addScore(elim * 5);
+          addPopup(def.x, def.y - 16, '+' + (elim * 5), '#93c5fd');
+        }
+        showToast('REPELLED (' + atkRoll + ' vs ' + defRoll + ')');
+      }
+    }
+
+    checkVictoryOrDefeat();
+    return true;
+  }
+
+  function distributeReinforcements(owner) {
+    const owned = hexes.filter(h => h.owner === owner);
+    if (owned.length === 0) return;
+    let pool = Math.max(1, largestCluster(owner));
+    let safety = 120;
+    while (pool > 0 && safety-- > 0) {
+      const eligible = owned.filter(h => h.strength < MAX_STRENGTH);
+      if (eligible.length === 0) break;
+      const pick = eligible[Math.floor(Math.random() * eligible.length)];
+      pick.strength += 1;
+      pick.flash = 0.25;
+      addPopup(pick.x, pick.y - 14, '+1', owner === 'blue' ? '#60a5fa' : '#fca5a5');
+      pool--;
+    }
+  }
+
+  function checkVictoryOrDefeat() {
+    if (state !== 'playing') return;
+    const blues = countOwned('blue');
+    const reds = countOwned('red');
+
+    if (reds === 0) {
+      addScore(250);
+      addPopup(W / 2, H / 2 - 20, '+250 MAP CONQUERED!', '#fde047');
+      mapNum += 1;
+      generateMap();
+      showToast('MAP ' + mapNum + ' — +250 BONUS!');
+    } else if (blues === 0) {
+      state = 'terminal';
+    }
+  }
+
+  function endPlayerTurn() {
+    if (state !== 'playing' || phase !== 'player') return;
+    selectedId = -1;
+    distributeReinforcements('blue');
+    phase = 'ai';
+    aiActionsLeft = 5 + Math.min(3, mapNum);
+    aiStepTimer = 0.35;
+    showToast('RED TURN...');
+  }
+
+  function performAIStep() {
+    if (aiActionsLeft <= 0) {
+      distributeReinforcements('red');
+      phase = 'player';
+      turnNum += 1;
+      showToast('YOUR TURN ' + turnNum);
+      return;
+    }
+
+    // Collect candidate attacks for Red
+    const candidates = [];
+    for (const h of hexes) {
+      if (h.owner !== 'red' || h.strength < 2) continue;
+      for (const nid of h.neighbors) {
+        const t = hexes[nid];
+        if (t.owner === 'red') continue;
+        // Prefer strong advantage; allow neutral expansion easily
+        const adv = h.strength - t.strength;
+        if (adv >= 0 || (h.strength >= 5 && adv >= -1)) {
+          const priority = adv * 3 + (t.owner === 'blue' ? 2 : 1) + Math.random() * 1.5;
+          candidates.push({ fromId: h.id, toId: t.id, priority });
+        }
+      }
+    }
+
+    if (candidates.length === 0) {
+      aiActionsLeft = 0;
+      aiStepTimer = 0.25;
+      return;
+    }
+
+    candidates.sort((a, b) => b.priority - a.priority);
+    const move = candidates[0];
+    resolveAttack(move.fromId, move.toId);
+    aiActionsLeft--;
+    aiStepTimer = 0.28;
+  }
+
+  function startGame() {
+    score = 0;
+    mapNum = 1;
+    popups = [];
+    particles = [];
+    state = 'playing';
+    generateMap();
+    showToast('SELECT A BLUE HEX (>1) TO ATTACK');
+    canvas.focus();
+  }
+
+  // --- Input Handling ---
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  function hitTestHex(mx, my) {
+    let best = -1;
+    let bestD = HEX_R * 0.96;
+    for (const h of hexes) {
+      const d = Math.hypot(mx - h.x, my - h.y);
+      if (d < bestD) {
+        bestD = d;
+        best = h.id;
+      }
+    }
+    return best;
+  }
+
+  function isInEndBtn(mx, my) {
+    return mx >= END_BTN.x && mx <= END_BTN.x + END_BTN.w &&
+           my >= END_BTN.y && my <= END_BTN.y + END_BTN.h;
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (state !== 'playing') return;
+    const pos = getCanvasPos(e);
+    hoverId = hitTestHex(pos.x, pos.y);
+    hoverEndBtn = isInEndBtn(pos.x, pos.y);
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    const pos = getCanvasPos(e);
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+    if (phase !== 'player') return;
+
+    if (isInEndBtn(pos.x, pos.y)) {
+      endPlayerTurn();
+      return;
+    }
+
+    const hid = hitTestHex(pos.x, pos.y);
+    if (hid === -1) {
+      selectedId = -1;
+      return;
+    }
+
+    const clicked = hexes[hid];
+
+    // If a blue hex is already selected, try attacking clicked adjacent enemy/neutral hex
+    if (selectedId !== -1) {
+      const sel = hexes[selectedId];
+      if (sel && sel.owner === 'blue' && sel.strength >= 2 &&
+          clicked.owner !== 'blue' && sel.neighbors.includes(hid)) {
+        resolveAttack(selectedId, hid);
+        // Auto-follow selection onto captured hex if it can keep attacking!
+        if (clicked.owner === 'blue' && clicked.strength >= 2) {
+          selectedId = hid;
+        } else {
+          selectedId = -1;
+        }
+        return;
+      }
+    }
+
+    // Otherwise select clicked owned blue hex if it has strength >= 2
+    if (clicked.owner === 'blue' && clicked.strength >= 2) {
+      selectedId = (selectedId === hid) ? -1 : hid;
+    } else if (clicked.owner === 'blue') {
+      showToast('NEED STRENGTH 2+ TO ATTACK');
+      selectedId = -1;
+    } else {
+      selectedId = -1;
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const code = e.code;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+      e.preventDefault();
+    }
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') startGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') startGame();
+      return;
+    }
+    if (code === 'KeyE' || code === 'Space') {
+      endPlayerTurn();
+    }
+  });
+
+  // --- Update ---
+  function update(dt) {
+    time += dt;
+    if (toastTimer > 0) toastTimer -= dt;
+    if (lastArrow) {
+      lastArrow.timer -= dt;
+      if (lastArrow.timer <= 0) lastArrow = null;
+    }
+    for (const h of hexes) {
+      if (h.flash > 0) h.flash -= dt;
+    }
+
+    if (state === 'playing' && phase === 'ai') {
+      aiStepTimer -= dt;
+      if (aiStepTimer <= 0) {
+        performAIStep();
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pp = popups[i];
+      pp.y -= 28 * dt;
+      pp.life -= dt;
+      if (pp.life <= 0) popups.splice(i, 1);
+    }
+  }
+
+  // --- Rendering ---
+  function drawHexPoly(pts, fill, stroke, lineWidth = 3) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 6; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+  }
+
+  function drawDashedArrow(x1, y1, x2, y2, color) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 8) return;
+    const ux = dx / dist;
+    const uy = dy / dist;
+    const sx = x1 + ux * 16;
+    const sy = y1 + uy * 16;
+    const ex = x2 - ux * 16;
+    const ey = y2 - uy * 16;
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
+    ctx.setLineDash([8, 6]);
+    ctx.lineDashOffset = -time * 40;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Arrowhead
+    const angle = Math.atan2(dy, dx);
+    const headLen = 13;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(ex + ux * 6, ey + uy * 6);
+    ctx.lineTo(ex - Math.cos(angle - 0.55) * headLen, ey - Math.sin(angle - 0.55) * headLen);
+    ctx.lineTo(ex - Math.cos(angle + 0.55) * headLen, ey - Math.sin(angle + 0.55) * headLen);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+
+    // Deep navy background with subtle tactical grid dots
+    ctx.fillStyle = '#121629';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#1a203b';
+    for (let gx = 16; gx < W; gx += 32) {
+      for (let gy = 52; gy < H; gy += 32) {
+        ctx.fillRect(gx, gy, 2, 2);
+      }
+    }
+
+    const selHex = selectedId !== -1 ? hexes[selectedId] : null;
+    const validTargets = new Set();
+    if (selHex && selHex.owner === 'blue' && selHex.strength >= 2) {
+      for (const nid of selHex.neighbors) {
+        if (hexes[nid].owner !== 'blue') validTargets.add(nid);
+      }
+    }
+
+    // Draw all hexes
+    for (const h of hexes) {
+      const isSelected = h.id === selectedId;
+      const isValidTarget = validTargets.has(h.id);
+      const isHover = h.id === hoverId;
+
+      let fill = '#334155';
+      let inner = '#3f4f66';
+      let border = '#1e293b';
+
+      if (h.owner === 'blue') {
+        fill = '#1d4ed8';
+        inner = '#2563eb';
+        border = '#60a5fa';
+      } else if (h.owner === 'red') {
+        fill = '#b91c1c';
+        inner = '#dc2626';
+        border = '#f87171';
+      }
+
+      if (h.flash > 0) {
+        inner = '#f8fafc';
+      }
+
+      // Drop shadow hex
+      const shadowPts = hexCorners(h.x, h.y + 4, HEX_R - 1);
+      drawHexPoly(shadowPts, '#090c1a', null);
+
+      // Outer hex body
+      const outerPts = hexCorners(h.x, h.y, HEX_R - 1);
+      drawHexPoly(outerPts, fill, border, isSelected ? 4 : 2);
+
+      // Inner glowing facet
+      const innerPts = hexCorners(h.x, h.y - 1, HEX_R - 6);
+      drawHexPoly(innerPts, inner, null);
+
+      // Highlight selected hex or valid attackable neighbor
+      if (isSelected) {
+        drawHexPoly(outerPts, null, '#fde047', 4);
+      } else if (isValidTarget) {
+        const pulse = 0.55 + 0.45 * Math.sin(time * 7);
+        drawHexPoly(outerPts, null, isHover ? '#ffffff' : (pulse > 0.7 ? '#fde047' : '#facc15'), isHover ? 4 : 3);
+      } else if (isHover && h.owner === 'blue' && h.strength >= 2 && phase === 'player') {
+        drawHexPoly(outerPts, null, '#bfdbfe', 3);
+      }
+
+      // Crisp white army-strength number
+      ctx.font = 'bold 22px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText(String(h.strength), h.x + 2, h.y + 2);
+      ctx.fillStyle = h.owner === 'neutral' ? '#cbd5e1' : '#ffffff';
+      ctx.fillText(String(h.strength), h.x, h.y);
+    }
+
+    // Draw dashed attack arrow toward hovered valid target (or recent attack)
+    if (selHex && hoverId !== -1 && validTargets.has(hoverId)) {
+      const tgt = hexes[hoverId];
+      drawDashedArrow(selHex.x, selHex.y, tgt.x, tgt.y, '#fef08a');
+    } else if (lastArrow) {
+      const a = hexes[lastArrow.fromId];
+      const b = hexes[lastArrow.toId];
+      if (a && b) drawDashedArrow(a.x, a.y, b.x, b.y, lastArrow.color);
+    }
+
+    // Particles & popups
+    for (const pt of particles) {
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(Math.floor(pt.x), Math.floor(pt.y), pt.size, pt.size);
+    }
+    ctx.font = 'bold 15px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const pp of popups) {
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText(pp.text, Math.floor(pp.x) + 1, Math.floor(pp.y) + 1);
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, Math.floor(pp.x), Math.floor(pp.y));
+    }
+
+    // --- Top HUD ---
+    ctx.fillStyle = '#0d1021';
+    ctx.fillRect(0, 0, W, 42);
+    ctx.fillStyle = '#242b4a';
+    ctx.fillRect(0, 42, W, 2);
+
+    ctx.font = 'bold 15px monospace';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText('MAP ' + mapNum + '  TURN ' + turnNum, 16, 21);
+
+    ctx.textAlign = 'center';
+    if (toastTimer > 0) {
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(toastText, W / 2, 21);
+    } else {
+      ctx.fillStyle = phase === 'player' ? '#93c5fd' : '#f87171';
+      ctx.fillText(phase === 'player' ? 'YOUR TURN' : 'RED TURN...', W / 2, 21);
+    }
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('SCORE ' + Math.floor(score), W - 16, 21);
+
+    // --- Bottom-Right HUD ---
+    const blueReinf = Math.max(1, largestCluster('blue'));
+    const blueOwned = countOwned('blue');
+    const redOwned = countOwned('red');
+
+    // Stats pill left of End Turn button
+    ctx.fillStyle = '#181e38';
+    ctx.fillRect(284, 416, 192, 46);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(285, 417, 190, 44);
+
+    ctx.font = 'bold 18px monospace';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#4ade80';
+    ctx.fillText('+' + blueReinf, 298, 439);
+
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText('★' + blueOwned, 356, 439);
+
+    ctx.fillStyle = '#f87171';
+    ctx.fillText('♦' + redOwned, 418, 439);
+
+    // END TURN Button
+    const canEnd = state === 'playing' && phase === 'player';
+    ctx.fillStyle = !canEnd ? '#1e293b' : (hoverEndBtn ? '#ca8a04' : '#b45309');
+    ctx.fillRect(END_BTN.x, END_BTN.y + 4, END_BTN.w, END_BTN.h - 4);
+    ctx.fillStyle = !canEnd ? '#334155' : (hoverEndBtn ? '#facc15' : '#eab308');
+    ctx.fillRect(END_BTN.x, END_BTN.y, END_BTN.w, END_BTN.h - 4);
+
+    ctx.font = 'bold 17px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = canEnd ? '#0f172a' : '#64748b';
+    ctx.fillText('END TURN', END_BTN.x + END_BTN.w / 2, END_BTN.y + 21);
+
+    // Hint bottom-left
+    ctx.font = '12px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.fillText('CLICK BLUE HEX -> ADJACENT HEX | [E/SPACE] END TURN', 16, 456);
+
+    // --- Overlays ---
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.62)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 136, by = 104, bw = 368, bh = 250;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#60a5fa';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('HEX DOMINION', W / 2, by + 52);
+
+      ctx.font = 'bold 13px monospace';
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillText('CLICK BLUE HEX (2+) THEN ADJACENT TARGET', W / 2, by + 100);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('CONQUER ALL RED HEXES  •  E/SPACE END TURN', W / 2, by + 124);
+
+      const px = W / 2 - 84, py = by + 156, pw = 168, ph = 50;
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 26px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY', W / 2, py + 25);
+
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 228);
+    } else if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.74)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 156, by = 114, bw = 328, bh = 236;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#ef4444';
+      ctx.fillText('GAME OVER', W / 2, by + 52);
+
+      ctx.font = 'bold 22px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('SCORE: ' + Math.floor(score), W / 2, by + 104);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST:  ' + Math.floor(bestScore), W / 2, by + 136);
+
+      const px = W / 2 - 92, py = by + 166, pw = 184, ph = 46;
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY AGAIN', W / 2, py + 23);
+    }
+  }
+
+  // --- Main Loop ---
+  generateMap();
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    const dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

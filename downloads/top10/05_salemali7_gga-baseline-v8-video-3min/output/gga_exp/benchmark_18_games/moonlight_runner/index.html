@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moonlight Runner</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const W = 640;
+  const H = 480;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // --- GGA Ground-Truth Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Input Handling ---
+  const keys = Object.create(null);
+  let jumpJustPressed = false;
+  let jumpHeld = false;
+
+  window.addEventListener('keydown', (e) => {
+    const code = e.code;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+      e.preventDefault();
+    }
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') {
+        startGame();
+      }
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') {
+        startGame();
+      }
+      return;
+    }
+    if (!keys[code]) {
+      if (code === 'Space' || code === 'KeyW' || code === 'ArrowUp') {
+        jumpJustPressed = true;
+      }
+    }
+    keys[code] = true;
+    jumpHeld = !!(keys['Space'] || keys['KeyW'] || keys['ArrowUp']);
+  });
+
+  window.addEventListener('keyup', (e) => {
+    const code = e.code;
+    keys[code] = false;
+    jumpHeld = !!(keys['Space'] || keys['KeyW'] || keys['ArrowUp']);
+  });
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    const pos = getCanvasPos(e);
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+    // Optional click-to-jump for convenience
+    if (pos.y < H) {
+      jumpJustPressed = true;
+    }
+  });
+
+  // --- Pixel-Art Sprite Helpers ---
+  function drawSprite(grid, palette, x, y, scale, flipX = false) {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const rows = grid.length;
+    const cols = grid[0].length;
+    for (let r = 0; r < rows; r++) {
+      const row = grid[r];
+      for (let c = 0; c < cols; c++) {
+        const ch = row[c];
+        if (ch === '.' || ch === ' ') continue;
+        const col = palette[ch];
+        if (!col) continue;
+        const dx = flipX ? (cols - 1 - c) : c;
+        ctx.fillStyle = col;
+        ctx.fillRect(ix + dx * scale, iy + r * scale, scale, scale);
+      }
+    }
+  }
+
+  const HEART_FULL = [
+    '.rr.rr.',
+    'rWRrrRr',
+    'rRrrrrr',
+    'rrrrrrr',
+    '.rrrrr.',
+    '..rrr..',
+    '...r...'
+  ];
+  const HEART_EMPTY = [
+    '.dd.dd.',
+    'd..d..d',
+    'd.....d',
+    'd.....d',
+    '.d...d.',
+    '..d.d..',
+    '...d...'
+  ];
+  const HEART_PAL = { r: '#ef4444', R: '#dc2626', W: '#fca5a5', d: '#334155' };
+
+  const HERO_PAL = {
+    h: '#ea580c', // bright orange-brown hair
+    H: '#9a3412', // dark hair shade
+    s: '#fdba74', // skin
+    e: '#0f172a', // eyes
+    b: '#3b82f6', // blue shirt
+    B: '#1d4ed8', // shirt shadow
+    c: '#60a5fa', // shirt highlight
+    p: '#1e293b', // dark pants
+    P: '#0f172a', // boots
+    w: '#f8fafc'  // collar/belt accent
+  };
+
+  const HERO_IDLE = [
+    '..hhhhh...',
+    '.hhhhhhh..',
+    '.Hsssssh..',
+    '.Hsesesh..',
+    '..sssss...',
+    '.Bbcbbcb..',
+    '.Bbbbbbb..',
+    '.sBbbbBs..',
+    '..ppwpp...',
+    '..pp.pp...',
+    '..pp.pp...',
+    '..PP.PP...'
+  ];
+
+  const HERO_RUN1 = [
+    '..hhhhh...',
+    '.hhhhhhh..',
+    '.Hsssssh..',
+    '.Hsesesh..',
+    '..sssss...',
+    '.Bbcbbcb..',
+    'sBbbbbbb..',
+    '..BbbbBs..',
+    '..ppwpp...',
+    '.pp...pp..',
+    '.PP....pp.',
+    '.......PP.'
+  ];
+
+  const HERO_RUN2 = [
+    '..hhhhh...',
+    '.hhhhhhh..',
+    '.Hsssssh..',
+    '.Hsesesh..',
+    '..sssss...',
+    '..Bbcbbc..',
+    '..Bbbbbbs.',
+    '.sBbbbB...',
+    '..ppwpp...',
+    '...ppp....',
+    '..pp.pp...',
+    '..PP.PP...'
+  ];
+
+  const HERO_JUMP = [
+    '..hhhhh..s',
+    '.hhhhhhhb.',
+    '.Hsssssh..',
+    '.Hsesesh..',
+    's.sssss...',
+    '.bBbcbbc..',
+    '..BbbbbB..',
+    '..ppwpp...',
+    '.pp...pp..',
+    '.PP...PP..',
+    '..........',
+    '..........'
+  ];
+
+  const SLIME_PAL = {
+    r: '#ef4444',
+    o: '#f97316',
+    d: '#b91c1c',
+    w: '#ffffff',
+    k: '#0f172a',
+    h: '#fdba74'
+  };
+
+  const SLIME_F1 = [
+    '....rrrr....',
+    '..rroohrrr..',
+    '.rroorrrrrr.',
+    '.rrwwrrwwrr.',
+    'rrrkwrrkwrrr',
+    'rrrrrrrrrrrr',
+    'drrrrrrrrrrd',
+    '.dddddddddd.'
+  ];
+
+  const SLIME_F2 = [
+    '............',
+    '...rrrrrr...',
+    '.rroohrrrrr.',
+    'rrroorrrrrrr',
+    'rrrwwrrwwrrr',
+    'rrrkwrdkwrrr',
+    'drrrrrrrrrrd',
+    'dddddddddddd'
+  ];
+
+  // --- Background Stars & Mountains ---
+  let stars = [];
+  let mountains = [];
+
+  function initBackdrop() {
+    stars = [];
+    for (let i = 0; i < 85; i++) {
+      stars.push({
+        x: Math.floor(Math.random() * W),
+        y: Math.floor(Math.random() * 290),
+        size: Math.random() < 0.2 ? 3 : (Math.random() < 0.5 ? 2 : 1),
+        phase: Math.random() * Math.PI * 2,
+        speed: 1.5 + Math.random() * 2.5,
+        cross: Math.random() < 0.16
+      });
+    }
+    mountains = [];
+    let mx = -40;
+    while (mx < W + 240) {
+      const mw = 80 + Math.floor(Math.random() * 90);
+      const mh = 60 + Math.floor(Math.random() * 80);
+      mountains.push({ x: mx, w: mw, h: mh });
+      mx += Math.floor(mw * 0.65);
+    }
+  }
+
+  // --- World State ---
+  let time = 0;
+  let cameraX = 0;
+  let nextChunkX = 0;
+  let chunkIndex = 0;
+  let maxProgressX = 0;
+  let distanceScoreAcc = 0;
+  let coinsCollected = 0;
+
+  let platforms = [];
+  let spikes = [];
+  let coins = [];
+  let slimes = [];
+  let particles = [];
+  let popups = [];
+
+  const player = {
+    x: 96,
+    y: 300,
+    w: 24,
+    h: 34,
+    vx: 0,
+    vy: 0,
+    facing: 1,
+    onGround: false,
+    coyoteTimer: 0,
+    jumpBuffer: 0,
+    jumpsLeft: 2,
+    hearts: 3,
+    invulnTimer: 0,
+    animTimer: 0,
+    lastSafeX: 96,
+    lastSafeY: 300
+  };
+
+  function addPlatform(x, y, w, h, hasVines = false) {
+    const vines = [];
+    if (hasVines) {
+      for (let vx = x + 16; vx < x + w - 16; vx += 32) {
+        if (Math.random() < 0.55) {
+          vines.push({
+            x: vx + Math.floor(Math.random() * 8),
+            len: 14 + Math.floor(Math.random() * 22)
+          });
+        }
+      }
+    }
+    platforms.push({ x: Math.floor(x), y: Math.floor(y), w: Math.floor(w), h: Math.floor(h), vines });
+  }
+
+  function addCoinArc(cx, cy, count, rx, ry) {
+    for (let i = 0; i < count; i++) {
+      const t = count === 1 ? 0.5 : i / (count - 1);
+      const angle = Math.PI + t * Math.PI;
+      coins.push({
+        x: Math.floor(cx + Math.cos(angle) * rx),
+        y: Math.floor(cy + Math.sin(angle) * ry),
+        collected: false,
+        phase: i * 0.6
+      });
+    }
+  }
+
+  function addCoinRow(startX, y, count, spacing = 30) {
+    for (let i = 0; i < count; i++) {
+      coins.push({
+        x: Math.floor(startX + i * spacing),
+        y: Math.floor(y),
+        collected: false,
+        phase: i * 0.5
+      });
+    }
+  }
+
+  function addSlime(plat, offsetRatio = 0.5) {
+    const sw = 36;
+    const sh = 24;
+    const minX = plat.x + 8;
+    const maxX = Math.max(minX + 4, plat.x + plat.w - sw - 8);
+    const sx = minX + (maxX - minX) * offsetRatio;
+    const speed = 52 + Math.min(48, chunkIndex * 2.5) + Math.random() * 18;
+    slimes.push({
+      x: sx,
+      y: plat.y - sh,
+      w: sw,
+      h: sh,
+      vx: (Math.random() < 0.5 ? 1 : -1) * speed,
+      minX,
+      maxX,
+      alive: true,
+      anim: Math.random() * 2
+    });
+  }
+
+  function addPitSpikes(x, w) {
+    if (w < 24) return;
+    spikes.push({ x: Math.floor(x), y: H - 24, w: Math.floor(w), h: 24 });
+  }
+
+  function generateOpeningScene() {
+    // Iconic opening scene matching the Moonlight Runner hero screenshot!
+    // Left ground platform
+    addPlatform(0, 384, 304, 96, false);
+    addCoinRow(150, 344, 3, 32);
+    // Floating mid brick platform with grass & hanging vines + coin arc
+    addPlatform(210, 276, 144, 36, true);
+    addCoinRow(246, 238, 3, 34);
+    // Pit with stone spikes
+    addPitSpikes(304, 88);
+    // Right ground platform with patrolling red slime
+    const pRight = { x: 392, y: 384, w: 288, h: 96 };
+    addPlatform(pRight.x, pRight.y, pRight.w, pRight.h, false);
+    addSlime(pRight, 0.55);
+    addCoinArc(348, 346, 3, 40, 42);
+    // Upper floating platform on right
+    addPlatform(476, 258, 128, 34, true);
+    addCoinRow(502, 220, 3, 32);
+
+    nextChunkX = 680;
+    chunkIndex = 1;
+  }
+
+  function generateNextChunk() {
+    const diff = Math.min(1, chunkIndex / 18);
+    const gap = Math.floor(72 + Math.random() * (44 + diff * 26));
+    const pitX = nextChunkX;
+    addPitSpikes(pitX, gap);
+    const startX = pitX + gap;
+
+    const pattern = Math.floor(Math.random() * 5);
+
+    if (pattern === 0) {
+      // Long ground stretch + patrolling slimes + elevated bridge
+      const gw = 256 + Math.floor(Math.random() * 96);
+      const gy = 384;
+      const plat = { x: startX, y: gy, w: gw, h: H - gy };
+      addPlatform(plat.x, plat.y, plat.w, plat.h, false);
+      addSlime(plat, 0.35);
+      if (gw > 300) addSlime(plat, 0.78);
+      addCoinArc(pitX + gap / 2, 342, 3, gap * 0.45, 38);
+
+      const bw = 128 + Math.floor(Math.random() * 48);
+      const bx = startX + 56;
+      const by = 272 - Math.floor(Math.random() * 24);
+      addPlatform(bx, by, bw, 32, true);
+      addCoinRow(bx + 24, by - 36, 3, 32);
+      nextChunkX = startX + gw;
+    } else if (pattern === 1) {
+      // Stepping stone pillars across a spiked chasm
+      const steps = 3;
+      let cx = startX;
+      let lastY = 368;
+      for (let i = 0; i < steps; i++) {
+        const pw = 96 + Math.floor(Math.random() * 32);
+        const py = Math.max(250, Math.min(390, lastY + (Math.random() < 0.5 ? -36 : 28)));
+        addPlatform(cx, py, pw, H - py, false);
+        addCoinRow(cx + 22, py - 38, 2, 36);
+        if (i === 1 && Math.random() < 0.75) {
+          addSlime({ x: cx, y: py, w: pw, h: H - py }, 0.5);
+        }
+        const subGap = 64 + Math.floor(Math.random() * 28);
+        if (i < steps - 1) addPitSpikes(cx + pw, subGap);
+        cx += pw + (i < steps - 1 ? subGap : 0);
+        lastY = py;
+      }
+      nextChunkX = cx;
+    } else if (pattern === 2) {
+      // High-road / low-road split
+      const gw = 320;
+      const plat = { x: startX, y: 392, w: gw, h: 88 };
+      addPlatform(plat.x, plat.y, plat.w, plat.h, false);
+      addSlime(plat, 0.25);
+      addSlime(plat, 0.72);
+      addCoinRow(startX + 40, 354, 4, 56);
+
+      // Two floating platforms above
+      addPlatform(startX + 20, 286, 112, 32, true);
+      addCoinRow(startX + 42, 248, 2, 34);
+      addPlatform(startX + 178, 230, 120, 32, true);
+      addCoinRow(startX + 200, 192, 3, 32);
+      nextChunkX = startX + gw;
+    } else if (pattern === 3) {
+      // Raised plateau with drop-down
+      const pw1 = 176;
+      const py1 = 336;
+      const p1 = { x: startX, y: py1, w: pw1, h: H - py1 };
+      addPlatform(p1.x, p1.y, p1.w, p1.h, false);
+      addSlime(p1, 0.6);
+      addCoinArc(pitX + gap / 2, 314, 3, 38, 36);
+
+      const pw2 = 160;
+      const py2 = 384;
+      const p2 = { x: startX + pw1, y: py2, w: pw2, h: H - py2 };
+      addPlatform(p2.x, p2.y, p2.w, p2.h, false);
+      addCoinRow(p2.x + 28, py2 - 40, 4, 32);
+      addPlatform(startX + 110, 224, 128, 32, true);
+      addCoinRow(startX + 138, 186, 3, 30);
+      nextChunkX = startX + pw1 + pw2;
+    } else {
+      // Mid-air bridge leap over wide spiked pit
+      const bx1 = startX;
+      addPlatform(bx1, 320, 120, 34, true);
+      addCoinRow(bx1 + 24, 282, 3, 32);
+      addPitSpikes(startX, 276);
+
+      const bx2 = startX + 166;
+      addPlatform(bx2, 268, 112, 34, true);
+      addCoinRow(bx2 + 24, 230, 2, 36);
+
+      const landX = startX + 276;
+      const landP = { x: landX, y: 384, w: 192, h: 96 };
+      addPlatform(landP.x, landP.y, landP.w, landP.h, false);
+      addSlime(landP, 0.55);
+      nextChunkX = landX + landP.w;
+    }
+
+    chunkIndex++;
+  }
+
+  function spawnParticles(x, y, color, count, speed = 120) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = (0.3 + Math.random() * 0.7) * speed;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 40,
+        size: Math.random() < 0.5 ? 4 : 3,
+        color,
+        life: 0.35 + Math.random() * 0.25,
+        maxLife: 0.6
+      });
+    }
+  }
+
+  function addPopup(x, y, text, color) {
+    popups.push({ x, y, text, color, life: 0.75 });
+  }
+
+  function resetWorld() {
+    platforms = [];
+    spikes = [];
+    coins = [];
+    slimes = [];
+    particles = [];
+    popups = [];
+    score = 0;
+    coinsCollected = 0;
+    cameraX = 0;
+    maxProgressX = 96;
+    distanceScoreAcc = 0;
+
+    player.x = 96;
+    player.y = 340;
+    player.vx = 0;
+    player.vy = 0;
+    player.facing = 1;
+    player.onGround = false;
+    player.coyoteTimer = 0;
+    player.jumpBuffer = 0;
+    player.jumpsLeft = 2;
+    player.hearts = 3;
+    player.invulnTimer = 0;
+    player.animTimer = 0;
+    player.lastSafeX = 96;
+    player.lastSafeY = 340;
+
+    generateOpeningScene();
+    while (nextChunkX < cameraX + W + 640) {
+      generateNextChunk();
+    }
+  }
+
+  function startGame() {
+    resetWorld();
+    state = 'playing';
+    jumpJustPressed = false;
+    canvas.focus();
+  }
+
+  function damagePlayer(fromPit = false) {
+    if (!fromPit && player.invulnTimer > 0) return;
+    player.hearts -= 1;
+    player.invulnTimer = 1.5;
+    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#ef4444', 12, 160);
+
+    if (player.hearts <= 0) {
+      player.hearts = 0;
+      state = 'terminal';
+      return;
+    }
+
+    if (fromPit) {
+      // Find nearest safe platform to the player's x
+      let safePlat = null;
+      let bestDist = Infinity;
+      for (const p of platforms) {
+        if (p.w >= 72) {
+          const cx = p.x + p.w / 2;
+          const d = Math.abs(cx - player.x);
+          if (d < bestDist) {
+            bestDist = d;
+            safePlat = p;
+          }
+        }
+      }
+      if (safePlat) {
+        player.x = Math.max(safePlat.x + 12, Math.min(safePlat.x + safePlat.w - player.w - 12, player.lastSafeX));
+        player.y = safePlat.y - player.h - 24;
+      } else {
+        player.x = player.lastSafeX;
+        player.y = 220;
+      }
+      player.vx = 0;
+      player.vy = -120;
+      player.jumpsLeft = 2;
+    } else {
+      player.vy = -260;
+      player.vx = -player.facing * 160;
+    }
+  }
+
+  function update(dt) {
+    time += dt;
+
+    if (state !== 'playing') {
+      // Gentle ambient animation on menu preview
+      for (const s of slimes) {
+        if (!s.alive) continue;
+        s.anim += dt * 4;
+        s.x += s.vx * dt * 0.6;
+        if (s.x <= s.minX) { s.x = s.minX; s.vx = Math.abs(s.vx); }
+        if (s.x >= s.maxX) { s.x = s.maxX; s.vx = -Math.abs(s.vx); }
+      }
+      return;
+    }
+
+    // Horizontal movement
+    const moveLeft = !!(keys['KeyA'] || keys['ArrowLeft']);
+    const moveRight = !!(keys['KeyD'] || keys['ArrowRight']);
+    const targetVx = (moveRight ? 1 : 0) - (moveLeft ? 1 : 0);
+    const maxSpeed = 235;
+    const accel = player.onGround ? 1800 : 1200;
+
+    if (targetVx !== 0) {
+      player.facing = targetVx;
+      player.vx += targetVx * accel * dt;
+      if (Math.abs(player.vx) > maxSpeed) player.vx = Math.sign(player.vx) * maxSpeed;
+    } else {
+      const friction = player.onGround ? 1600 : 500;
+      if (Math.abs(player.vx) <= friction * dt) player.vx = 0;
+      else player.vx -= Math.sign(player.vx) * friction * dt;
+    }
+
+    // Jump buffering & coyote time
+    if (jumpJustPressed) {
+      player.jumpBuffer = 0.12;
+      jumpJustPressed = false;
+    } else if (player.jumpBuffer > 0) {
+      player.jumpBuffer -= dt;
+    }
+
+    if (player.onGround) {
+      player.coyoteTimer = 0.1;
+      player.jumpsLeft = 2;
+    } else if (player.coyoteTimer > 0) {
+      player.coyoteTimer -= dt;
+    }
+
+    if (player.jumpBuffer > 0) {
+      if (player.coyoteTimer > 0) {
+        player.vy = -440;
+        player.onGround = false;
+        player.coyoteTimer = 0;
+        player.jumpBuffer = 0;
+        player.jumpsLeft = 1;
+        spawnParticles(player.x + player.w / 2, player.y + player.h, '#cbd5e1', 5, 70);
+      } else if (player.jumpsLeft > 0) {
+        player.vy = -400;
+        player.jumpsLeft -= 1;
+        player.jumpBuffer = 0;
+        spawnParticles(player.x + player.w / 2, player.y + player.h, '#93c5fd', 7, 90);
+      }
+    }
+
+    // Variable jump height (short hop when released early)
+    if (!jumpHeld && player.vy < -180) {
+      player.vy += 1200 * dt;
+    }
+
+    // Gravity
+    player.vy = Math.min(680, player.vy + 1120 * dt);
+
+    // Move X & resolve solid wall collisions
+    player.x += player.vx * dt;
+    const minLeftX = Math.max(0, cameraX - 24);
+    if (player.x < minLeftX) {
+      player.x = minLeftX;
+      if (player.vx < 0) player.vx = 0;
+    }
+
+    for (const p of platforms) {
+      if (player.x + player.w > p.x && player.x < p.x + p.w &&
+          player.y + player.h > p.y + 4 && player.y < p.y + p.h) {
+        if (player.vx > 0) {
+          player.x = p.x - player.w;
+          player.vx = 0;
+        } else if (player.vx < 0) {
+          player.x = p.x + p.w;
+          player.vx = 0;
+        }
+      }
+    }
+
+    // Move Y & resolve floor/ceiling collisions
+    const prevBottom = player.y + player.h;
+    player.y += player.vy * dt;
+    player.onGround = false;
+
+    for (const p of platforms) {
+      if (player.x + player.w > p.x + 2 && player.x < p.x + p.w - 2) {
+        if (player.vy >= 0 && prevBottom <= p.y + 12 && player.y + player.h >= p.y) {
+          player.y = p.y - player.h;
+          player.vy = 0;
+          player.onGround = true;
+          player.lastSafeX = player.x;
+          player.lastSafeY = player.y;
+        } else if (player.vy < 0 && player.y <= p.y + p.h && prevBottom > p.y + p.h) {
+          player.y = p.y + p.h;
+          player.vy = 0;
+        }
+      }
+    }
+
+    // Invulnerability timer
+    if (player.invulnTimer > 0) player.invulnTimer -= dt;
+
+    // Animation timer
+    if (player.onGround && Math.abs(player.vx) > 20) {
+      player.animTimer += dt * 10;
+    } else {
+      player.animTimer = 0;
+    }
+
+    // Progress score (+1 per 10px of rightward progress)
+    if (player.x > maxProgressX) {
+      const gainedPx = player.x - maxProgressX;
+      maxProgressX = player.x;
+      distanceScoreAcc += gainedPx;
+      const distPts = Math.floor(distanceScoreAcc / 10);
+      if (distPts > 0) {
+        distanceScoreAcc -= distPts * 10;
+        addScore(distPts);
+      }
+    }
+
+    // Smooth camera follow (mostly forward, slight lead)
+    const targetCamX = Math.max(0, player.x - 190);
+    if (targetCamX > cameraX) {
+      cameraX += (targetCamX - cameraX) * Math.min(1, dt * 8);
+    }
+
+    // Generate upcoming chunks & prune far-behind objects
+    while (nextChunkX < cameraX + W + 480) {
+      generateNextChunk();
+    }
+    const pruneX = cameraX - 240;
+    if (platforms.length > 30) {
+      platforms = platforms.filter(p => p.x + p.w > pruneX);
+      spikes = spikes.filter(s => s.x + s.w > pruneX);
+      coins = coins.filter(c => !c.collected && c.x > pruneX);
+      slimes = slimes.filter(s => s.alive && s.x + s.w > pruneX);
+    }
+
+    // Collect coins (+20 pts)
+    const pcx = player.x + player.w / 2;
+    const pcy = player.y + player.h / 2;
+    for (const c of coins) {
+      if (c.collected) continue;
+      const dx = pcx - c.x;
+      const dy = pcy - c.y;
+      if (dx * dx + dy * dy < 24 * 24) {
+        c.collected = true;
+        coinsCollected += 1;
+        addScore(20);
+        spawnParticles(c.x, c.y, '#facc15', 8, 110);
+        addPopup(c.x, c.y - 10, '+20', '#fde047');
+      }
+    }
+
+    // Update slimes & combat
+    for (const s of slimes) {
+      if (!s.alive) continue;
+      s.anim += dt * 5;
+      s.x += s.vx * dt;
+      if (s.x <= s.minX) { s.x = s.minX; s.vx = Math.abs(s.vx); }
+      if (s.x >= s.maxX) { s.x = s.maxX; s.vx = -Math.abs(s.vx); }
+
+      // AABB overlap check with forgiving player hitbox
+      if (player.x + player.w - 3 > s.x + 3 &&
+          player.x + 3 < s.x + s.w - 3 &&
+          player.y + player.h > s.y + 2 &&
+          player.y + 4 < s.y + s.h) {
+        // Check stomp (falling onto upper half of slime)
+        if (player.vy > 0 && prevBottom <= s.y + s.h * 0.65) {
+          s.alive = false;
+          player.vy = -360;
+          player.jumpsLeft = 1;
+          addScore(30);
+          spawnParticles(s.x + s.w / 2, s.y + s.h / 2, '#f97316', 12, 150);
+          addPopup(s.x + s.w / 2, s.y - 8, '+30', '#fb923c');
+        } else {
+          damagePlayer(false);
+        }
+      }
+    }
+
+    // Check pit spikes or falling off bottom
+    for (const sp of spikes) {
+      if (player.x + player.w - 4 > sp.x &&
+          player.x + 4 < sp.x + sp.w &&
+          player.y + player.h > sp.y + 8) {
+        damagePlayer(true);
+        break;
+      }
+    }
+    if (player.y > H + 20) {
+      damagePlayer(true);
+    }
+
+    // Update particles & popups
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 380 * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pp = popups[i];
+      pp.y -= 36 * dt;
+      pp.life -= dt;
+      if (pp.life <= 0) popups.splice(i, 1);
+    }
+  }
+
+  // --- Rendering ---
+  function drawSkyAndMoon() {
+    // Stepped deep indigo night sky
+    ctx.fillStyle = '#10142a';
+    ctx.fillRect(0, 0, W, 150);
+    ctx.fillStyle = '#141830';
+    ctx.fillRect(0, 150, W, 140);
+    ctx.fillStyle = '#191f3d';
+    ctx.fillRect(0, 290, W, 190);
+
+    // Twinkling pixel stars
+    for (const st of stars) {
+      const tw = 0.45 + 0.55 * Math.sin(time * st.speed + st.phase);
+      ctx.fillStyle = tw > 0.78 ? '#ffffff' : (tw > 0.55 ? '#cbd5e1' : '#64748b');
+      const sx = ((st.x - Math.floor(cameraX * 0.05)) % W + W) % W;
+      ctx.fillRect(sx, st.y, st.size, st.size);
+      if (st.cross && tw > 0.7) {
+        ctx.fillRect(sx - 2, st.y, 6, 2);
+        ctx.fillRect(sx, st.y - 2, 2, 6);
+      }
+    }
+
+    // Large crisp pixel-art full moon in upper-right sky
+    const mx = 524;
+    const my = 96;
+    const px = 4;
+    const rad = 11; // 44px radius
+
+    // Subtle pixel halo
+    ctx.fillStyle = 'rgba(226, 232, 240, 0.08)';
+    for (let dy = -rad - 2; dy <= rad + 2; dy++) {
+      for (let dx = -rad - 2; dx <= rad + 2; dx++) {
+        if (dx * dx + dy * dy <= (rad + 2) * (rad + 2)) {
+          ctx.fillRect(mx + dx * px, my + dy * px, px, px);
+        }
+      }
+    }
+
+    // Moon body
+    for (let dy = -rad; dy <= rad; dy++) {
+      for (let dx = -rad; dx <= rad; dx++) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= rad * rad) {
+          let col = '#f8fafc';
+          if (d2 > (rad - 1.4) * (rad - 1.4)) col = '#e2e8f0';
+          ctx.fillStyle = col;
+          ctx.fillRect(mx + dx * px, my + dy * px, px, px);
+        }
+      }
+    }
+
+    // Pixel craters on moon
+    const craters = [
+      { dx: -4, dy: -4, r: 2.2, c: '#cbd5e1' },
+      { dx: 3, dy: -2, r: 2.6, c: '#cbd5e1' },
+      { dx: -1, dy: 4, r: 1.9, c: '#cbd5e1' },
+      { dx: 5, dy: 4, r: 1.4, c: '#94a3b8' },
+      { dx: -5, dy: 2, r: 1.3, c: '#94a3b8' }
+    ];
+    for (const cr of craters) {
+      ctx.fillStyle = cr.c;
+      for (let dy = -3; dy <= 3; dy++) {
+        for (let dx = -3; dx <= 3; dx++) {
+          if (dx * dx + dy * dy <= cr.r * cr.r) {
+            ctx.fillRect(mx + (cr.dx + dx) * px, my + (cr.dy + dy) * px, px, px);
+          }
+        }
+      }
+    }
+
+    // Distant parallax dark indigo mountain silhouettes
+    ctx.fillStyle = '#131731';
+    const scrollM = Math.floor(cameraX * 0.16);
+    for (const m of mountains) {
+      const rx = ((m.x - scrollM) % (W + 240) + (W + 240)) % (W + 240) - 120;
+      const baseY = 420;
+      // Stepped pixel mountain silhouette
+      const steps = 10;
+      for (let s = 0; s < steps; s++) {
+        const frac = s / steps;
+        const sw = Math.floor(m.w * (1 - frac));
+        const sy = baseY - Math.floor(m.h * frac);
+        ctx.fillRect(rx + Math.floor((m.w - sw) / 2), sy, sw, Math.ceil(m.h / steps) + 2);
+      }
+    }
+  }
+
+  function drawPlatform(p) {
+    const sx = Math.floor(p.x - cameraX);
+    const sy = Math.floor(p.y);
+    if (sx + p.w < -16 || sx > W + 16) return;
+
+    // Dark stone brick body
+    ctx.fillStyle = '#2b324d';
+    ctx.fillRect(sx, sy + 10, p.w, p.h - 10);
+
+    // Crisp brick pattern
+    const bw = 24;
+    const bh = 14;
+    for (let row = 0; row * bh < p.h - 10; row++) {
+      const by = sy + 10 + row * bh;
+      const offset = (row % 2) * 12;
+      // Horizontal mortar
+      ctx.fillStyle = '#181d33';
+      ctx.fillRect(sx, by, p.w, 2);
+
+      for (let bx = -offset; bx < p.w; bx += bw) {
+        const drawX = Math.max(sx, sx + bx);
+        const rightX = Math.min(sx + p.w, sx + bx + bw);
+        const rw = rightX - drawX;
+        if (rw > 4) {
+          // Subtle brick color variation
+          const hash = ((Math.floor(p.x / 24) + row * 7 + Math.floor(bx / 24) * 13) & 3);
+          ctx.fillStyle = hash === 0 ? '#363f5e' : (hash === 1 ? '#2e3654' : '#313a58');
+          ctx.fillRect(drawX + 1, by + 2, rw - 2, Math.min(bh - 2, p.y + p.h - by - 2));
+          // Top brick bevel highlight
+          ctx.fillStyle = '#475278';
+          ctx.fillRect(drawX + 2, by + 2, Math.max(0, rw - 4), 2);
+        }
+        // Vertical mortar
+        if (sx + bx > sx && sx + bx < sx + p.w) {
+          ctx.fillStyle = '#181d33';
+          ctx.fillRect(sx + bx, by, 2, Math.min(bh, p.y + p.h - by));
+        }
+      }
+    }
+
+    // Outer dark stone outline
+    ctx.fillStyle = '#14182b';
+    ctx.fillRect(sx, sy + 10, 2, p.h - 10);
+    ctx.fillRect(sx + p.w - 2, sy + 10, 2, p.h - 10);
+
+    // Lush pixel green grass cap
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(sx, sy, p.w, 4);
+    ctx.fillStyle = '#22c55e';
+    ctx.fillRect(sx, sy + 4, p.w, 6);
+    ctx.fillStyle = '#15803d';
+    ctx.fillRect(sx, sy + 10, p.w, 2);
+
+    // Overhanging pixel grass tufts
+    for (let gx = 4; gx < p.w - 8; gx += 12) {
+      const tuftH = ((gx * 7 + Math.floor(p.x)) % 3 === 0) ? 6 : 4;
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(sx + gx, sy + 10, 6, tuftH);
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(sx + gx, sy + 10 + tuftH, 6, 2);
+    }
+
+    // Hanging vines on floating platforms
+    for (const v of p.vines) {
+      const vx = Math.floor(v.x - cameraX);
+      ctx.fillStyle = '#16a34a';
+      ctx.fillRect(vx, sy + p.h, 4, v.len);
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(vx + 4, sy + p.h + 4, 2, Math.max(4, v.len - 6));
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(vx - 2, sy + p.h + Math.floor(v.len * 0.5), 2, 4);
+    }
+  }
+
+  function drawSpikes() {
+    for (const sp of spikes) {
+      const sx = Math.floor(sp.x - cameraX);
+      if (sx + sp.w < -16 || sx > W + 16) continue;
+      // Dark stone base
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(sx, sp.y + 18, sp.w, 6);
+      const count = Math.floor(sp.w / 16);
+      for (let i = 0; i < count; i++) {
+        const tx = sx + i * 16;
+        // Stepped pixel spike triangle
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(tx + 1, sp.y + 14, 14, 4);
+        ctx.fillRect(tx + 3, sp.y + 10, 10, 4);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(tx + 5, sp.y + 6, 6, 4);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(tx + 7, sp.y + 2, 2, 4);
+      }
+    }
+  }
+
+  function drawCoin(x, y, phase, scale = 1) {
+    const spin = Math.abs(Math.cos(time * 4.5 + phase));
+    const cw = Math.max(4, Math.floor(14 * spin)) * scale;
+    const ch = 16 * scale;
+    const cx = Math.floor(x - cw / 2);
+    const cy = Math.floor(y - ch / 2 + Math.sin(time * 3.5 + phase) * 3);
+
+    // Outer gold rim
+    ctx.fillStyle = '#ca8a04';
+    ctx.fillRect(cx, cy + 2 * scale, cw, ch - 4 * scale);
+    ctx.fillRect(cx + 2 * scale, cy, Math.max(2, cw - 4 * scale), ch);
+
+    // Bright gold body
+    if (cw > 6 * scale) {
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(cx + 2 * scale, cy + 2 * scale, cw - 4 * scale, ch - 4 * scale);
+      // Inner gleam
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(cx + 3 * scale, cy + 3 * scale, Math.max(2, Math.floor((cw - 6 * scale) * 0.5)), ch - 8 * scale);
+    } else {
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(cx + 1, cy + 2 * scale, Math.max(2, cw - 2), ch - 4 * scale);
+    }
+  }
+
+  function drawHUD() {
+    // Top-left: 3 crisp pixel red hearts
+    for (let i = 0; i < 3; i++) {
+      const grid = i < player.hearts ? HEART_FULL : HEART_EMPTY;
+      drawSprite(grid, HEART_PAL, 16 + i * 32, 16, 4);
+    }
+
+    // Top-right: Gold coin icon + large crisp white score counter
+    const scoreStr = String(Math.max(0, Math.floor(score)));
+    ctx.font = 'bold 26px monospace';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    const textW = ctx.measureText(scoreStr).width;
+
+    // Coin icon beside score
+    drawCoin(W - 26 - textW - 14, 28, 0, 1.1);
+
+    // Drop shadow + crisp white score
+    ctx.fillStyle = '#090c1a';
+    ctx.fillText(scoreStr, W - 20 + 2, 15 + 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(scoreStr, W - 20, 15);
+  }
+
+  function drawOverlay() {
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.58)';
+      ctx.fillRect(0, 0, W, H);
+
+      // Retro panel
+      const bx = 136, by = 112, bw = 368, bh = 250;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText('MOONLIGHT RUNNER', W / 2 + 3, by + 56 + 3);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText('MOONLIGHT RUNNER', W / 2, by + 56);
+
+      ctx.font = 'bold 14px monospace';
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillText('RUN: A/D or ARROWS   JUMP: SPACE/W/UP', W / 2, by + 106);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('STOMP RED SLIMES  •  COLLECT GOLD COINS', W / 2, by + 130);
+
+      // Bright PLAY button
+      const px = W / 2 - 86, py = by + 162, pw = 172, ph = 52;
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(px + 4, py + 4, pw - 8, 6);
+
+      ctx.font = 'bold 26px monospace';
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText('PLAY', W / 2 + 2, py + 26 + 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY', W / 2, py + 26);
+
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 234);
+    } else if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.72)';
+      ctx.fillRect(0, 0, W, H);
+
+      const bx = 156, by = 120, bw = 328, bh = 236;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 36px monospace';
+      ctx.fillStyle = '#ef4444';
+      ctx.fillText('GAME OVER', W / 2, by + 54);
+
+      ctx.font = 'bold 22px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('SCORE: ' + Math.floor(score), W / 2, by + 106);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST:  ' + Math.floor(bestScore), W / 2, by + 138);
+
+      const px = W / 2 - 92, py = by + 168, pw = 184, ph = 46;
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY AGAIN', W / 2, py + 24);
+    }
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    drawSkyAndMoon();
+    drawSpikes();
+
+    for (const p of platforms) {
+      drawPlatform(p);
+    }
+
+    // Coins
+    for (const c of coins) {
+      if (c.collected) continue;
+      const sx = c.x - cameraX;
+      if (sx < -24 || sx > W + 24) continue;
+      drawCoin(sx, c.y, c.phase, 1);
+    }
+
+    // Red-orange pixel slimes
+    for (const s of slimes) {
+      if (!s.alive) continue;
+      const sx = s.x - cameraX;
+      if (sx + s.w < -16 || sx > W + 16) continue;
+      const frame = Math.floor(s.anim) % 2 === 0 ? SLIME_F1 : SLIME_F2;
+      drawSprite(frame, SLIME_PAL, sx, s.y, 3, s.vx < 0);
+    }
+
+    // Pixel Hero
+    const blinkHide = player.invulnTimer > 0 && Math.floor(player.invulnTimer * 14) % 2 === 0;
+    if (!blinkHide) {
+      let sprite = HERO_IDLE;
+      if (!player.onGround) {
+        sprite = HERO_JUMP;
+      } else if (Math.abs(player.vx) > 20) {
+        sprite = Math.floor(player.animTimer) % 2 === 0 ? HERO_RUN1 : HERO_RUN2;
+      }
+      drawSprite(sprite, HERO_PAL, player.x - cameraX - 3, player.y - 2, 3, player.facing < 0);
+    }
+
+    // Particles
+    for (const pt of particles) {
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(Math.floor(pt.x - cameraX), Math.floor(pt.y), pt.size, pt.size);
+    }
+
+    // Score popups
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const pp of popups) {
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText(pp.text, Math.floor(pp.x - cameraX) + 1, Math.floor(pp.y) + 1);
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, Math.floor(pp.x - cameraX), Math.floor(pp.y));
+    }
+
+    drawHUD();
+    drawOverlay();
+  }
+
+  // --- Main Loop (GGA Lockstep & Dual-Speed Timing) ---
+  initBackdrop();
+  resetWorld();
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    const dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

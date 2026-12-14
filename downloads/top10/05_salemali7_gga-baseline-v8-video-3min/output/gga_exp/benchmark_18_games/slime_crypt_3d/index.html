@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slime Crypt 3D</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.7);
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const W = 640;
+  const H = 480;
+  const VIEW_H = 408;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // --- GGA Ground-Truth Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Directions: 0=North, 1=East, 2=South, 3=West ---
+  const DX = [0, 1, 0, -1];
+  const DY = [-1, 0, 1, 0];
+
+  // Tile types: 0=floor, 1=wall, 2=exit door
+  const GRID_N = 9;
+  let grid = [];
+  let torches = new Set(); // "x,y" wall coordinates with torches
+  let slimes = [];  // { x, y, hp, maxHp, hurtFlash, attackTimer }
+  let chests = [];  // { x, y, opened }
+  let keysOnFloor = []; // { x, y, taken }
+
+  let time = 0;
+  let floorNum = 1;
+  let player = {
+    x: 1,
+    y: 7,
+    dir: 0,
+    hp: 18,
+    maxHp: 20,
+    potions: 6,
+    keys: 0
+  };
+
+  let slashTimer = 0;
+  let hurtFlash = 0;
+  let healFlash = 0;
+  let stepBob = 0;
+  let logText = 'EXPLORE THE CRYPT • FIND THE GOLD KEY';
+  let logColor = '#cbd5e1';
+  let logTimer = 0;
+  let particles = [];
+  let popups = [];
+
+  function setLog(msg, color = '#f8fafc') {
+    logText = msg;
+    logColor = color;
+    logTimer = 2.4;
+  }
+
+  function spawnParticles(x, y, color, count = 12) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 50 + Math.random() * 130;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 40,
+        size: Math.random() < 0.5 ? 5 : 4,
+        color,
+        life: 0.35 + Math.random() * 0.25
+      });
+    }
+  }
+
+  function addPopup(x, y, text, color) {
+    popups.push({ x, y, text, color, life: 0.95 });
+  }
+
+  function tileAt(x, y) {
+    if (x < 0 || y < 0 || x >= GRID_N || y >= GRID_N) return 1;
+    return grid[y][x];
+  }
+
+  function slimeAt(x, y) {
+    return slimes.find(s => s.hp > 0 && s.x === x && s.y === y) || null;
+  }
+
+  function chestAt(x, y) {
+    return chests.find(c => !c.opened && c.x === x && c.y === y) || null;
+  }
+
+  function keyAt(x, y) {
+    return keysOnFloor.find(k => !k.taken && k.x === x && k.y === y) || null;
+  }
+
+  function generateFloor() {
+    grid = Array.from({ length: GRID_N }, () => Array(GRID_N).fill(1));
+    torches = new Set();
+    slimes = [];
+    chests = [];
+    keysOnFloor = [];
+
+    // Carve an authentic dungeon maze using randomized DFS on odd cells + extra loops
+    function carve(cx, cy) {
+      grid[cy][cx] = 0;
+      const dirs = [0, 1, 2, 3];
+      for (let i = dirs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = dirs[i]; dirs[i] = dirs[j]; dirs[j] = t;
+      }
+      for (const d of dirs) {
+        const nx = cx + DX[d] * 2;
+        const ny = cy + DY[d] * 2;
+        if (nx > 0 && ny > 0 && nx < GRID_N - 1 && ny < GRID_N - 1 && grid[ny][nx] === 1) {
+          grid[cy + DY[d]][cx + DX[d]] = 0;
+          carve(nx, ny);
+        }
+      }
+    }
+
+    // Start player at (1, 7) facing North down a guaranteed straight corridor!
+    grid[7][1] = 0;
+    grid[6][1] = 0;
+    grid[5][1] = 0;
+    grid[4][1] = 0;
+    grid[3][1] = 0;
+    carve(1, 3);
+    carve(1, 7);
+
+    // Add 3 extra corridor connections so navigation feels open and fun
+    for (let k = 0; k < 4; k++) {
+      const rx = 2 + Math.floor(Math.random() * (GRID_N - 4));
+      const ry = 2 + Math.floor(Math.random() * (GRID_N - 4));
+      if (grid[ry][rx] === 1) {
+        const hOpen = grid[ry][rx - 1] === 0 && grid[ry][rx + 1] === 0;
+        const vOpen = grid[ry - 1][rx] === 0 && grid[ry + 1][rx] === 0;
+        if (hOpen || vOpen) grid[ry][rx] = 0;
+      }
+    }
+
+    // Place torches on walls adjacent to corridors
+    for (let y = 0; y < GRID_N; y++) {
+      for (let x = 0; x < GRID_N; x++) {
+        if (grid[y][x] === 1 && ((x + y) % 2 === 0)) {
+          torches.add(x + ',' + y);
+        }
+      }
+    }
+
+    player.x = 1;
+    player.y = 7;
+    player.dir = 0; // Facing North
+
+    // Collect open floor tiles sorted by BFS distance from player
+    const dist = Array.from({ length: GRID_N }, () => Array(GRID_N).fill(-1));
+    const q = [{ x: player.x, y: player.y }];
+    dist[player.y][player.x] = 0;
+    const reachable = [];
+    while (q.length > 0) {
+      const cur = q.shift();
+      reachable.push({ x: cur.x, y: cur.y, d: dist[cur.y][cur.x] });
+      for (let d = 0; d < 4; d++) {
+        const nx = cur.x + DX[d];
+        const ny = cur.y + DY[d];
+        if (nx > 0 && ny > 0 && nx < GRID_N - 1 && ny < GRID_N - 1 &&
+            grid[ny][nx] === 0 && dist[ny][nx] === -1) {
+          dist[ny][nx] = dist[cur.y][cur.x] + 1;
+          q.push({ x: nx, y: ny });
+        }
+      }
+    }
+
+    reachable.sort((a, b) => b.d - a.d);
+
+    // Place wooden Exit Door on the farthest open dead-end or far cell
+    const exitCell = reachable[0];
+    grid[exitCell.y][exitCell.x] = 2;
+
+    const used = new Set([player.x + ',' + player.y, exitCell.x + ',' + exitCell.y]);
+
+    // Iconic opening sightline: put a green slime at (1, 5) and a shiny key or chest nearby!
+    if (!used.has('1,5') && grid[5][1] === 0) {
+      const shp = 10 + (floorNum - 1) * 2;
+      slimes.push({ x: 1, y: 5, hp: shp, maxHp: shp, hurtFlash: 0, attackTimer: 1.8 });
+      used.add('1,5');
+    }
+    if (!used.has('1,4') && grid[4][1] === 0) {
+      keysOnFloor.push({ x: 1, y: 4, taken: false });
+      used.add('1,4');
+    }
+
+    // Filter remaining open cells (excluding start, exit, immediate front)
+    const pool = reachable.filter(c => !used.has(c.x + ',' + c.y) && c.d >= 2);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+
+    // Ensure at least 1 extra key if (1,4) wasn't placed, plus 1 bonus key occasionally
+    if (keysOnFloor.length === 0 && pool.length > 0) {
+      const kc = pool.pop();
+      keysOnFloor.push({ x: kc.x, y: kc.y, taken: false });
+    }
+
+    // Place 3 treasure chests
+    for (let i = 0; i < 3 && pool.length > 0; i++) {
+      const cc = pool.pop();
+      chests.push({ x: cc.x, y: cc.y, opened: false });
+    }
+
+    // Place 4-5 more green slimes
+    const extraSlimes = 4 + Math.min(3, floorNum - 1);
+    for (let i = 0; i < extraSlimes && pool.length > 0; i++) {
+      const sc = pool.pop();
+      const shp = 10 + (floorNum - 1) * 3;
+      slimes.push({ x: sc.x, y: sc.y, hp: shp, maxHp: shp, hurtFlash: 0, attackTimer: 1.5 + Math.random() });
+    }
+  }
+
+  function startGame() {
+    score = 0;
+    floorNum = 1;
+    player.hp = 18;
+    player.maxHp = 20;
+    player.potions = 6;
+    player.keys = 0;
+    slashTimer = 0;
+    hurtFlash = 0;
+    healFlash = 0;
+    particles = [];
+    popups = [];
+    state = 'playing';
+    generateFloor();
+    setLog('FLOOR 1 — SLAY SLIMES & FIND THE GOLD KEY!', '#fde047');
+    canvas.focus();
+  }
+
+  function drinkPotion() {
+    if (state !== 'playing') return;
+    if (player.potions <= 0) {
+      setLog('NO POTIONS LEFT!', '#f87171');
+      return;
+    }
+    if (player.hp >= player.maxHp) {
+      setLog('HP IS ALREADY FULL!', '#93c5fd');
+      return;
+    }
+    player.potions -= 1;
+    const healed = Math.min(player.maxHp - player.hp, 8);
+    player.hp += healed;
+    healFlash = 0.25;
+    addPopup(W / 2, VIEW_H - 60, '+' + healed + ' HP', '#38bdf8');
+    setLog('DRANK POTION (+' + healed + ' HP)', '#38bdf8');
+  }
+
+  function damagePlayer(dmg) {
+    player.hp = Math.max(0, player.hp - dmg);
+    hurtFlash = 0.28;
+    addPopup(W / 2, VIEW_H - 90, '-' + dmg + ' HP', '#ef4444');
+    if (player.hp <= 0) {
+      state = 'terminal';
+    }
+  }
+
+  function checkPickupCurrentTile() {
+    const k = keyAt(player.x, player.y);
+    if (k) {
+      k.taken = true;
+      player.keys += 1;
+      addScore(20);
+      addPopup(W / 2, VIEW_H / 2, '+20 GOLD KEY!', '#facc15');
+      spawnParticles(W / 2, VIEW_H * 0.65, '#facc15', 14);
+      setLog('FOUND GOLD KEY! (+20)', '#fde047');
+    }
+  }
+
+  function movePlayer(stepDir) {
+    if (state !== 'playing') return;
+    const nx = player.x + DX[player.dir] * stepDir;
+    const ny = player.y + DY[player.dir] * stepDir;
+    const t = tileAt(nx, ny);
+
+    if (t === 1) {
+      setLog('STONE WALL BLOCKS THE WAY', '#94a3b8');
+      return;
+    }
+    if (t === 2) {
+      if (stepDir > 0) interactFront();
+      return;
+    }
+    const sl = slimeAt(nx, ny);
+    if (sl) {
+      setLog('A GREEN SLIME BLOCKS YOU! PRESS SPACE TO STRIKE!', '#4ade80');
+      return;
+    }
+    const ch = chestAt(nx, ny);
+    if (ch) {
+      if (stepDir > 0) interactFront();
+      return;
+    }
+
+    player.x = nx;
+    player.y = ny;
+    stepBob = 1.0;
+    checkPickupCurrentTile();
+  }
+
+  function interactFront() {
+    if (state !== 'playing') return;
+
+    // First check key on current tile
+    const curKey = keyAt(player.x, player.y);
+    if (curKey) {
+      checkPickupCurrentTile();
+      return;
+    }
+
+    const fx = player.x + DX[player.dir];
+    const fy = player.y + DY[player.dir];
+
+    // 1. Attack Slime in front
+    const sl = slimeAt(fx, fy);
+    if (sl) {
+      slashTimer = 0.22;
+      const dmg = 5 + Math.floor(Math.random() * 3); // 5..7 damage
+      sl.hp -= dmg;
+      sl.hurtFlash = 0.2;
+      spawnParticles(W / 2, VIEW_H * 0.56, '#4ade80', 12);
+      addPopup(W / 2, VIEW_H * 0.42, '-' + dmg, '#f8fafc');
+
+      if (sl.hp <= 0) {
+        addScore(35);
+        addPopup(W / 2, VIEW_H * 0.32, '+35 SLIME SLAIN!', '#4ade80');
+        spawnParticles(W / 2, VIEW_H * 0.56, '#86efac', 20);
+        if (Math.random() < 0.5) {
+          player.potions += 1;
+          setLog('SLIME DEFEATED! +35 PTS & +1 POTION', '#4ade80');
+        } else {
+          setLog('SLIME DEFEATED! +35 PTS', '#4ade80');
+        }
+      } else {
+        // Slime counter-attacks!
+        const eDmg = 2 + Math.floor(Math.random() * 2);
+        damagePlayer(eDmg);
+        sl.attackTimer = 2.0;
+        setLog('STRUCK SLIME FOR ' + dmg + ' • TOOK ' + eDmg + ' DMG', '#fca5a5');
+      }
+      return;
+    }
+
+    // 2. Open Chest in front
+    const ch = chestAt(fx, fy);
+    if (ch) {
+      ch.opened = true;
+      addScore(50);
+      player.potions += 1;
+      spawnParticles(W / 2, VIEW_H * 0.6, '#facc15', 18);
+      addPopup(W / 2, VIEW_H * 0.44, '+50 TREASURE!', '#fde047');
+      setLog('OPENED CHEST! +50 PTS & +1 POTION', '#fde047');
+      return;
+    }
+
+    // 3. Pick up Key in front
+    const fk = keyAt(fx, fy);
+    if (fk) {
+      fk.taken = true;
+      player.keys += 1;
+      addScore(20);
+      spawnParticles(W / 2, VIEW_H * 0.65, '#facc15', 14);
+      addPopup(W / 2, VIEW_H * 0.48, '+20 GOLD KEY!', '#facc15');
+      setLog('PICKED UP GOLD KEY! (+20)', '#fde047');
+      return;
+    }
+
+    // 4. Open Wooden Exit Door in front
+    if (tileAt(fx, fy) === 2) {
+      if (player.keys > 0) {
+        player.keys -= 1;
+        addScore(100);
+        floorNum += 1;
+        player.hp = Math.min(player.maxHp, player.hp + 4);
+        spawnParticles(W / 2, VIEW_H * 0.5, '#facc15', 24);
+        addPopup(W / 2, VIEW_H * 0.35, '+100 FLOOR CLEAR!', '#fde047');
+        generateFloor();
+        setLog('DESCENDED TO FLOOR ' + floorNum + '! (+100 PTS, +4 HP)', '#fde047');
+      } else {
+        setLog('LOCKED DOOR — FIND A GOLD KEY FIRST!', '#fb923c');
+      }
+      return;
+    }
+
+    // Empty swing
+    slashTimer = 0.16;
+  }
+
+  // --- Input ---
+  window.addEventListener('keydown', (e) => {
+    const code = e.code;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+      e.preventDefault();
+    }
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') startGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') startGame();
+      return;
+    }
+    if (code === 'KeyW' || code === 'ArrowUp') movePlayer(1);
+    else if (code === 'KeyS' || code === 'ArrowDown') movePlayer(-1);
+    else if (code === 'KeyA' || code === 'ArrowLeft') player.dir = (player.dir + 3) % 4;
+    else if (code === 'KeyD' || code === 'ArrowRight') player.dir = (player.dir + 1) % 4;
+    else if (code === 'Space' || code === 'Enter') interactFront();
+    else if (code === 'KeyQ' || code === 'KeyH') drinkPotion();
+  });
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    const pos = getCanvasPos(e);
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+    // Click blue potion badge in HUD to heal
+    if (pos.y >= VIEW_H && pos.x >= 145 && pos.x <= 255) {
+      drinkPotion();
+      return;
+    }
+    // Click center viewport to interact/attack
+    if (pos.y < VIEW_H) {
+      interactFront();
+    }
+  });
+
+  // --- Update ---
+  function update(dt) {
+    time += dt;
+    if (slashTimer > 0) slashTimer -= dt;
+    if (hurtFlash > 0) hurtFlash -= dt;
+    if (healFlash > 0) healFlash -= dt;
+    if (stepBob > 0) stepBob = Math.max(0, stepBob - dt * 6);
+    if (logTimer > 0) logTimer -= dt;
+
+    for (const s of slimes) {
+      if (s.hurtFlash > 0) s.hurtFlash -= dt;
+    }
+
+    // If a slime is directly in front of player in combat, it periodically lunges
+    if (state === 'playing') {
+      const fx = player.x + DX[player.dir];
+      const fy = player.y + DY[player.dir];
+      const frontSlime = slimeAt(fx, fy);
+      if (frontSlime) {
+        frontSlime.attackTimer -= dt;
+        if (frontSlime.attackTimer <= 0) {
+          frontSlime.attackTimer = 2.4;
+          const eDmg = 2 + Math.floor(Math.random() * 2);
+          damagePlayer(eDmg);
+          setLog('SLIME LUNGES! -' + eDmg + ' HP', '#f87171');
+        }
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 320 * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const pp = popups[i];
+      pp.y -= 30 * dt;
+      pp.life -= dt;
+      if (pp.life <= 0) popups.splice(i, 1);
+    }
+  }
+
+  // --- Pseudo-3D 1-Point Perspective Dungeon Renderer ---
+  const DEPTH_RECTS = [
+    { x: 0,   y: 0,   w: 640, h: VIEW_H }, // d=0 (viewer plane)
+    { x: 96,  y: 54,  w: 448, h: 300 },    // d=1 (1 step ahead)
+    { x: 184, y: 104, w: 272, h: 200 },    // d=2 (2 steps ahead)
+    { x: 244, y: 140, w: 152, h: 128 },    // d=3 (3 steps ahead)
+    { x: 282, y: 164, w: 76,  h: 80  }     // d=4 (vanishing darkness)
+  ];
+
+  function shadeColor(hex, factor) {
+    const num = parseInt(hex.slice(1), 16);
+    const r = Math.min(255, Math.max(0, Math.floor(((num >> 16) & 255) * factor)));
+    const g = Math.min(255, Math.max(0, Math.floor(((num >> 8) & 255) * factor)));
+    const b = Math.min(255, Math.max(0, Math.floor((num & 255) * factor)));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function drawBrickFrontWall(x, y, w, h, depth) {
+    const shade = [1.0, 0.92, 0.68, 0.45, 0.25][depth] || 0.3;
+    ctx.fillStyle = shadeColor('#475569', shade);
+    ctx.fillRect(x, y, w, h);
+
+    const rows = Math.max(4, Math.floor(h / 24));
+    const cols = Math.max(3, Math.floor(w / 44));
+    const rh = h / rows;
+    const cw = w / cols;
+
+    ctx.fillStyle = shadeColor('#1e293b', shade);
+    for (let r = 0; r <= rows; r++) {
+      ctx.fillRect(x, Math.floor(y + r * rh), w, 2);
+      const off = (r % 2) * (cw * 0.5);
+      for (let c = 0; c <= cols; c++) {
+        const bx = Math.floor(x + c * cw + off);
+        if (bx > x && bx < x + w) {
+          ctx.fillRect(bx, Math.floor(y + r * rh), 2, Math.ceil(rh));
+        }
+      }
+    }
+
+    // Subtle stone highlight on alternating bricks
+    ctx.fillStyle = shadeColor('#64748b', shade);
+    for (let r = 0; r < rows; r++) {
+      const off = (r % 2) * (cw * 0.5);
+      for (let c = 0; c < cols; c++) {
+        if ((r + c) % 3 === 0) {
+          const bx = Math.floor(x + c * cw + off) + 3;
+          const bw = Math.min(cw - 6, x + w - bx - 2);
+          if (bw > 4) ctx.fillRect(bx, Math.floor(y + r * rh) + 3, Math.floor(bw), 3);
+        }
+      }
+    }
+  }
+
+  function drawSideWall(rNear, rFar, isLeft, depth, hasTorch) {
+    const shade = [0.95, 0.72, 0.48, 0.30][depth] || 0.25;
+    const x0 = isLeft ? rNear.x : (rNear.x + rNear.w);
+    const x1 = isLeft ? rFar.x  : (rFar.x  + rFar.w);
+    const y0t = rNear.y, y0b = rNear.y + rNear.h;
+    const y1t = rFar.y,  y1b = rFar.y  + rFar.h;
+
+    ctx.fillStyle = shadeColor('#3c485e', shade);
+    ctx.beginPath();
+    ctx.moveTo(x0, y0t);
+    ctx.lineTo(x1, y1t);
+    ctx.lineTo(x1, y1b);
+    ctx.lineTo(x0, y0b);
+    ctx.closePath();
+    ctx.fill();
+
+    // Horizontal perspective brick courses
+    ctx.strokeStyle = shadeColor('#151c2c', shade);
+    ctx.lineWidth = 2;
+    const rows = 5;
+    for (let i = 1; i < rows; i++) {
+      const f = i / rows;
+      ctx.beginPath();
+      ctx.moveTo(x0, Math.round(y0t + (y0b - y0t) * f));
+      ctx.lineTo(x1, Math.round(y1t + (y1b - y1t) * f));
+      ctx.stroke();
+    }
+
+    // Vertical mortar line at mid-trapezoid
+    const xm = Math.round((x0 + x1) / 2);
+    const ymt = Math.round((y0t + y1t) / 2);
+    const ymb = Math.round((y0b + y1b) / 2);
+    ctx.beginPath();
+    ctx.moveTo(xm, ymt);
+    ctx.lineTo(xm, ymb);
+    ctx.stroke();
+
+    // Vertical edge borders
+    ctx.beginPath();
+    ctx.moveTo(x1, y1t);
+    ctx.lineTo(x1, y1b);
+    ctx.stroke();
+
+    // Flickering wall torch!
+    if (hasTorch && depth <= 2) {
+      const tx = Math.round((x0 * 0.45 + x1 * 0.55));
+      const ty = Math.round(((y0t + y0b) * 0.45 + (y1t + y1b) * 0.55) * 0.48);
+      const sc = depth === 0 ? 1.0 : (depth === 1 ? 0.65 : 0.42);
+      const flicker = Math.sin(time * 16 + depth * 2 + (isLeft ? 0 : 1.7)) * 2 * sc;
+
+      // Warm torchlight glow patch on wall
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.16)';
+      ctx.fillRect(Math.floor(tx - 24 * sc), Math.floor(ty - 24 * sc), Math.floor(48 * sc), Math.floor(48 * sc));
+
+      // Iron bracket & handle
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(Math.floor(tx - 3 * sc), Math.floor(ty + 4 * sc), Math.max(2, Math.floor(6 * sc)), Math.max(6, Math.floor(18 * sc)));
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(Math.floor(tx - 2 * sc), Math.floor(ty - 4 * sc), Math.max(2, Math.floor(4 * sc)), Math.max(6, Math.floor(12 * sc)));
+
+      // Animated pixel flame
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(Math.floor(tx - 5 * sc), Math.floor(ty - 14 * sc + flicker), Math.max(4, Math.floor(10 * sc)), Math.max(6, Math.floor(12 * sc)));
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(Math.floor(tx - 3 * sc), Math.floor(ty - 11 * sc + flicker * 0.6), Math.max(2, Math.floor(6 * sc)), Math.max(4, Math.floor(8 * sc)));
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(Math.floor(tx - 1 * sc), Math.floor(ty - 8 * sc), Math.max(2, Math.floor(3 * sc)), Math.max(2, Math.floor(4 * sc)));
+    }
+  }
+
+  function drawWoodenDoor(rect, depth) {
+    const shade = [1.0, 0.95, 0.72, 0.48][depth] || 0.3;
+    drawBrickFrontWall(rect.x, rect.y, rect.w, rect.h, depth);
+
+    const dw = Math.floor(rect.w * 0.54);
+    const dh = Math.floor(rect.h * 0.82);
+    const dx = Math.floor(rect.x + (rect.w - dw) / 2);
+    const dy = Math.floor(rect.y + rect.h - dh);
+
+    // Stone archway frame
+    ctx.fillStyle = shadeColor('#334155', shade);
+    ctx.fillRect(dx - 8, dy - 8, dw + 16, dh + 8);
+
+    // Heavy wooden planks
+    ctx.fillStyle = shadeColor('#78350f', shade);
+    ctx.fillRect(dx, dy, dw, dh);
+    ctx.fillStyle = shadeColor('#451a03', shade);
+    for (let i = 1; i < 4; i++) {
+      ctx.fillRect(dx + Math.floor((dw * i) / 4), dy, 2, dh);
+    }
+
+    // Iron bands
+    ctx.fillStyle = shadeColor('#475569', shade);
+    ctx.fillRect(dx, dy + Math.floor(dh * 0.2), dw, Math.max(4, Math.floor(dh * 0.08)));
+    ctx.fillRect(dx, dy + Math.floor(dh * 0.72), dw, Math.max(4, Math.floor(dh * 0.08)));
+
+    // Gold lockplate / keyhole
+    const hasKey = player.keys > 0;
+    ctx.fillStyle = hasKey ? '#facc15' : '#94a3b8';
+    const lx = dx + Math.floor(dw * 0.74);
+    const ly = dy + Math.floor(dh * 0.46);
+    ctx.fillRect(lx, ly, Math.max(6, Math.floor(dw * 0.12)), Math.max(8, Math.floor(dh * 0.14)));
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(lx + 2, ly + 3, Math.max(2, Math.floor(dw * 0.05)), Math.max(4, Math.floor(dh * 0.06)));
+  }
+
+  function drawSlimeEntity(rect, depth, sl) {
+    const cx = rect.x + rect.w / 2;
+    const baseY = rect.y + rect.h - Math.floor(rect.h * 0.04);
+    const sc = depth === 1 ? 1.0 : (depth === 2 ? 0.58 : 0.34);
+    const bounce = Math.sin(time * 5.2 + sl.x) * 6 * sc;
+    const sw = Math.floor(116 * sc);
+    const sh = Math.floor((92 - bounce * 0.5) * sc);
+    const sx = Math.floor(cx - sw / 2);
+    const sy = Math.floor(baseY - sh + bounce * 0.3);
+
+    // Shadow puddle
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    ctx.fillRect(sx - 6, baseY - 4, sw + 12, Math.max(4, Math.floor(10 * sc)));
+
+    const hurt = sl.hurtFlash > 0;
+    // Outer translucent green slime body
+    ctx.fillStyle = hurt ? '#ffffff' : '#16a34a';
+    ctx.fillRect(sx + Math.floor(sw * 0.15), sy, Math.floor(sw * 0.7), sh);
+    ctx.fillRect(sx + Math.floor(sw * 0.06), sy + Math.floor(sh * 0.18), Math.floor(sw * 0.88), Math.floor(sh * 0.76));
+    ctx.fillRect(sx, sy + Math.floor(sh * 0.4), sw, Math.floor(sh * 0.6));
+
+    // Inner bright gelatin glow
+    ctx.fillStyle = hurt ? '#fef08a' : '#22c55e';
+    ctx.fillRect(sx + Math.floor(sw * 0.14), sy + Math.floor(sh * 0.16), Math.floor(sw * 0.72), Math.floor(sh * 0.7));
+    ctx.fillStyle = hurt ? '#ffffff' : '#4ade80';
+    ctx.fillRect(sx + Math.floor(sw * 0.2), sy + Math.floor(sh * 0.22), Math.floor(sw * 0.55), Math.floor(sh * 0.32));
+    // Specular pixel bubble shine
+    ctx.fillStyle = '#bbf7d0';
+    ctx.fillRect(sx + Math.floor(sw * 0.22), sy + Math.floor(sh * 0.18), Math.max(4, Math.floor(14 * sc)), Math.max(4, Math.floor(10 * sc)));
+
+    // Crisp pixel eyes
+    const ew = Math.max(4, Math.floor(16 * sc));
+    const eh = Math.max(4, Math.floor(18 * sc));
+    const ey = sy + Math.floor(sh * 0.42);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(Math.floor(cx - sw * 0.24), ey, ew, eh);
+    ctx.fillRect(Math.floor(cx + sw * 0.08), ey, ew, eh);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(Math.floor(cx - sw * 0.20), ey + Math.floor(eh * 0.3), Math.max(2, Math.floor(ew * 0.5)), Math.max(2, Math.floor(eh * 0.55)));
+    ctx.fillRect(Math.floor(cx + sw * 0.12), ey + Math.floor(eh * 0.3), Math.max(2, Math.floor(ew * 0.5)), Math.max(2, Math.floor(eh * 0.55)));
+
+    // Slime HP Bar when at depth 1 or damaged
+    if (depth === 1 || sl.hp < sl.maxHp) {
+      const bw = Math.max(36, Math.floor(88 * sc));
+      const bx = Math.floor(cx - bw / 2);
+      const by = sy - 16;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(bx - 2, by - 2, bw + 4, 10);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(bx, by, Math.floor(bw * Math.max(0, sl.hp / sl.maxHp)), 6);
+    }
+  }
+
+  function drawChestEntity(rect, depth) {
+    const cx = rect.x + rect.w / 2;
+    const baseY = rect.y + rect.h - Math.floor(rect.h * 0.04);
+    const sc = depth === 1 ? 1.0 : (depth === 2 ? 0.58 : 0.34);
+    const cw = Math.floor(96 * sc);
+    const ch = Math.floor(66 * sc);
+    const sx = Math.floor(cx - cw / 2);
+    const sy = Math.floor(baseY - ch);
+
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.fillRect(sx - 4, baseY - 3, cw + 8, Math.max(3, Math.floor(8 * sc)));
+
+    // Wooden chest body
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(sx, sy + Math.floor(ch * 0.2), cw, Math.floor(ch * 0.8));
+    ctx.fillStyle = '#b45309';
+    ctx.fillRect(sx + 4, sy, cw - 8, Math.floor(ch * 0.35));
+
+    // Iron/gold straps
+    ctx.fillStyle = '#eab308';
+    ctx.fillRect(sx, sy + Math.floor(ch * 0.35), cw, Math.max(3, Math.floor(6 * sc)));
+    ctx.fillRect(sx + Math.floor(cw * 0.16), sy, Math.max(3, Math.floor(8 * sc)), ch);
+    ctx.fillRect(sx + Math.floor(cw * 0.76), sy, Math.max(3, Math.floor(8 * sc)), ch);
+
+    // Center gold clasp
+    ctx.fillStyle = '#fef08a';
+    ctx.fillRect(Math.floor(cx - 7 * sc), sy + Math.floor(ch * 0.3), Math.max(4, Math.floor(14 * sc)), Math.max(5, Math.floor(16 * sc)));
+  }
+
+  function drawKeyEntity(rect, depth) {
+    const cx = rect.x + rect.w / 2;
+    const baseY = rect.y + rect.h - Math.floor(rect.h * 0.08);
+    const sc = depth === 1 ? 1.0 : (depth === 2 ? 0.6 : 0.38);
+    const bob = Math.floor(Math.sin(time * 4.5) * 4 * sc);
+    const ky = baseY - Math.floor(18 * sc) + bob;
+
+    // Gold key pixel shape
+    ctx.fillStyle = '#ca8a04';
+    ctx.fillRect(Math.floor(cx - 24 * sc), ky - Math.floor(9 * sc), Math.max(6, Math.floor(18 * sc)), Math.max(6, Math.floor(18 * sc)));
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(Math.floor(cx - 21 * sc), ky - Math.floor(6 * sc), Math.max(4, Math.floor(12 * sc)), Math.max(4, Math.floor(12 * sc)));
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(Math.floor(cx - 17 * sc), ky - Math.floor(2 * sc), Math.max(2, Math.floor(4 * sc)), Math.max(2, Math.floor(4 * sc)));
+    // Key shaft & teeth
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(Math.floor(cx - 8 * sc), ky - Math.floor(3 * sc), Math.max(8, Math.floor(30 * sc)), Math.max(3, Math.floor(6 * sc)));
+    ctx.fillRect(Math.floor(cx + 10 * sc), ky + Math.floor(3 * sc), Math.max(3, Math.floor(5 * sc)), Math.max(4, Math.floor(8 * sc)));
+    ctx.fillRect(Math.floor(cx + 18 * sc), ky + Math.floor(3 * sc), Math.max(3, Math.floor(5 * sc)), Math.max(4, Math.floor(10 * sc)));
+    // Sparkle
+    if (Math.sin(time * 8) > 0.3) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(Math.floor(cx - 14 * sc), ky - Math.floor(14 * sc), 4, 4);
+    }
+  }
+
+  function drawDungeonViewport() {
+    const bobY = Math.round(Math.sin(stepBob * Math.PI) * 6);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, VIEW_H);
+    ctx.clip();
+    ctx.translate(0, bobY);
+
+    // Ceiling & Floor perspective gradient bands
+    const r0 = DEPTH_RECTS[0];
+    const r4 = DEPTH_RECTS[4];
+
+    // Dark stone ceiling
+    ctx.fillStyle = '#14192b';
+    ctx.fillRect(0, -10, W, VIEW_H / 2 + 10);
+    // Dark stone floor
+    ctx.fillStyle = '#1d2438';
+    ctx.fillRect(0, VIEW_H / 2, W, VIEW_H / 2 + 10);
+
+    // Floor & ceiling perspective tiles
+    for (let d = 0; d < 4; d++) {
+      const rn = DEPTH_RECTS[d];
+      const rf = DEPTH_RECTS[d + 1];
+      const sh = [0.9, 0.65, 0.42, 0.25][d];
+
+      // Ceiling band
+      ctx.fillStyle = shadeColor('#232b42', sh);
+      ctx.beginPath();
+      ctx.moveTo(rn.x, rn.y); ctx.lineTo(rn.x + rn.w, rn.y);
+      ctx.lineTo(rf.x + rf.w, rf.y); ctx.lineTo(rf.x, rf.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Floor band
+      ctx.fillStyle = shadeColor('#2c354f', sh);
+      ctx.beginPath();
+      ctx.moveTo(rn.x, rn.y + rn.h); ctx.lineTo(rn.x + rn.w, rn.y + rn.h);
+      ctx.lineTo(rf.x + rf.w, rf.y + rf.h); ctx.lineTo(rf.x, rf.y + rf.h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Floor grid divider lines
+      ctx.strokeStyle = '#101424';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(rf.x, rf.y + rf.h);
+      ctx.lineTo(rf.x + rf.w, rf.y + rf.h);
+      ctx.stroke();
+    }
+
+    // Far darkness center
+    ctx.fillStyle = '#090c18';
+    ctx.fillRect(r4.x, r4.y, r4.w, r4.h);
+
+    const leftDir = (player.dir + 3) % 4;
+    const rightDir = (player.dir + 1) % 4;
+
+    // Determine visible depth until hitting a front wall/door (max 3)
+    let maxD = 3;
+    for (let d = 1; d <= 3; d++) {
+      const tx = player.x + DX[player.dir] * d;
+      const ty = player.y + DY[player.dir] * d;
+      if (tileAt(tx, ty) !== 0) {
+        maxD = d;
+        break;
+      }
+    }
+
+    // Painter's algorithm: draw from farthest visible depth back to depth 0!
+    for (let d = maxD; d >= 0; d--) {
+      const cx = player.x + DX[player.dir] * d;
+      const cy = player.y + DY[player.dir] * d;
+      const curTile = tileAt(cx, cy);
+      const rNear = DEPTH_RECTS[d];
+      const rFar = DEPTH_RECTS[d + 1] || DEPTH_RECTS[4];
+
+      if (d > 0 && curTile === 1) {
+        drawBrickFrontWall(rNear.x, rNear.y, rNear.w, rNear.h, d);
+        continue;
+      }
+      if (d > 0 && curTile === 2) {
+        drawWoodenDoor(rNear, d);
+        continue;
+      }
+
+      // Left & Right side walls (or dark side-corridor openings!)
+      const lx = cx + DX[leftDir], ly = cy + DY[leftDir];
+      const rx = cx + DX[rightDir], ry = cy + DY[rightDir];
+
+      if (tileAt(lx, ly) !== 0) {
+        drawSideWall(rNear, rFar, true, d, torches.has(lx + ',' + ly));
+      } else {
+        // Side passage opening
+        ctx.fillStyle = shadeColor('#141a2e', [0.85, 0.6, 0.4, 0.25][d]);
+        ctx.fillRect(rNear.x, rFar.y, rFar.x - rNear.x, rFar.h);
+        ctx.strokeStyle = '#0c1020';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rNear.x, rFar.y, rFar.x - rNear.x, rFar.h);
+      }
+
+      if (tileAt(rx, ry) !== 0) {
+        drawSideWall(rNear, rFar, false, d, torches.has(rx + ',' + ry));
+      } else {
+        ctx.fillStyle = shadeColor('#141a2e', [0.85, 0.6, 0.4, 0.25][d]);
+        ctx.fillRect(rFar.x + rFar.w, rFar.y, (rNear.x + rNear.w) - (rFar.x + rFar.w), rFar.h);
+        ctx.strokeStyle = '#0c1020';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rFar.x + rFar.w, rFar.y, (rNear.x + rNear.w) - (rFar.x + rFar.w), rFar.h);
+      }
+
+      // Draw entities standing on tile (cx, cy) at depth d >= 1
+      if (d >= 1) {
+        const k = keyAt(cx, cy);
+        if (k) drawKeyEntity(rNear, d);
+        const ch = chestAt(cx, cy);
+        if (ch) drawChestEntity(rNear, d);
+        const sl = slimeAt(cx, cy);
+        if (sl) drawSlimeEntity(rNear, d, sl);
+      }
+    }
+
+    // Sword slash arc animation
+    if (slashTimer > 0) {
+      const p = 1 - slashTimer / 0.22;
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(190 + p * 80, 90 + p * 40);
+      ctx.lineTo(440 - p * 40, 290 - p * 20);
+      ctx.stroke();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(195 + p * 80, 95 + p * 40);
+      ctx.lineTo(435 - p * 40, 285 - p * 20);
+      ctx.stroke();
+    }
+
+    // Hurt / Heal tint flash
+    if (hurtFlash > 0) {
+      ctx.fillStyle = `rgba(239, 68, 68, ${hurtFlash * 1.1})`;
+      ctx.fillRect(0, 0, W, VIEW_H);
+    }
+    if (healFlash > 0) {
+      ctx.fillStyle = `rgba(56, 189, 248, ${healFlash * 0.9})`;
+      ctx.fillRect(0, 0, W, VIEW_H);
+    }
+
+    ctx.restore();
+  }
+
+  function drawMiniMap() {
+    // Crisp 5x5 local radar in top-right corner
+    const cell = 18;
+    const size = cell * 5;
+    const ox = W - size - 14;
+    const oy = 14;
+
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.88)';
+    ctx.fillRect(ox - 4, oy - 4, size + 8, size + 8);
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(ox - 4, oy - 4, size + 8, size + 8);
+
+    for (let dy = -2; dy <= 2; dy++) {
+      for (let dx = -2; dx <= 2; dx++) {
+        const gx = player.x + dx;
+        const gy = player.y + dy;
+        const px = ox + (dx + 2) * cell;
+        const py = oy + (dy + 2) * cell;
+        const t = tileAt(gx, gy);
+
+        if (t === 1) {
+          ctx.fillStyle = '#334155';
+        } else if (t === 2) {
+          ctx.fillStyle = '#b45309'; // Exit door
+        } else {
+          ctx.fillStyle = '#111629';
+        }
+        ctx.fillRect(px + 1, py + 1, cell - 2, cell - 2);
+
+        // Entities on radar
+        if (t === 0) {
+          if (slimeAt(gx, gy)) {
+            ctx.fillStyle = '#4ade80';
+            ctx.fillRect(px + 5, py + 5, 8, 8);
+          } else if (keyAt(gx, gy)) {
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(px + 6, py + 6, 6, 6);
+          } else if (chestAt(gx, gy)) {
+            ctx.fillStyle = '#fb923c';
+            ctx.fillRect(px + 5, py + 5, 8, 8);
+          }
+        }
+      }
+    }
+
+    // Player arrow at center (2,2)
+    const pcx = ox + 2 * cell + cell / 2;
+    const pcy = oy + 2 * cell + cell / 2;
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(pcx - 3, pcy - 3, 6, 6);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(pcx + DX[player.dir] * 4 - 2, pcy + DY[player.dir] * 4 - 2, 4, 4);
+  }
+
+  function drawBottomHUD() {
+    ctx.fillStyle = '#121629';
+    ctx.fillRect(0, VIEW_H, W, H - VIEW_H);
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(0, VIEW_H, W, 3);
+
+    // Status message bar right above main HUD icons
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.82)';
+    ctx.fillRect(0, VIEW_H - 26, W, 26);
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = logColor;
+    ctx.fillText(logText, W / 2, VIEW_H - 13);
+
+    const hy = VIEW_H + 38;
+    ctx.textBaseline = 'middle';
+
+    // Crisp Red Heart HP (♥18)
+    ctx.fillStyle = '#ef4444';
+    ctx.fillRect(22, hy - 10, 8, 8);
+    ctx.fillRect(34, hy - 10, 8, 8);
+    ctx.fillRect(20, hy - 6, 24, 8);
+    ctx.fillRect(24, hy + 2, 16, 6);
+    ctx.fillRect(28, hy + 8, 8, 4);
+    ctx.fillStyle = '#fca5a5';
+    ctx.fillRect(24, hy - 8, 4, 4);
+
+    ctx.font = 'bold 24px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(String(player.hp), 52, hy + 1);
+    ctx.font = '12px monospace';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('/' + player.maxHp, 86, hy + 4);
+
+    // Blue Potion Drop (💧6) - clickable to heal
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(148, VIEW_H + 14, 102, 46);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(149, VIEW_H + 15, 100, 44);
+    // Drop icon
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(166, hy - 10, 4, 4);
+    ctx.fillRect(164, hy - 6, 8, 6);
+    ctx.fillRect(161, hy, 14, 8);
+    ctx.fillRect(164, hy + 8, 8, 4);
+    ctx.fillStyle = '#bae6fd';
+    ctx.fillRect(164, hy, 4, 4);
+
+    ctx.font = 'bold 24px monospace';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(String(player.potions), 184, hy + 1);
+    ctx.font = '11px monospace';
+    ctx.fillStyle = '#7dd3fc';
+    ctx.fillText('[Q]', 216, hy + 2);
+
+    // Gold Keys count
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(272, hy - 6, 10, 10);
+    ctx.fillStyle = '#121629';
+    ctx.fillRect(275, hy - 3, 4, 4);
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(282, hy - 2, 14, 4);
+    ctx.fillRect(290, hy + 2, 3, 5);
+
+    ctx.font = 'bold 22px monospace';
+    ctx.fillStyle = '#fde047';
+    ctx.fillText('x' + player.keys, 304, hy + 1);
+
+    // Floor Depth
+    ctx.font = 'bold 18px monospace';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('FL ' + floorNum, 376, hy + 1);
+
+    // Score
+    ctx.textAlign = 'right';
+    ctx.font = 'bold 22px monospace';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('SCORE ' + Math.floor(score), W - 18, hy + 1);
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    drawDungeonViewport();
+    drawMiniMap();
+
+    // Particles & Popups
+    for (const pt of particles) {
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(Math.floor(pt.x), Math.floor(pt.y), pt.size, pt.size);
+    }
+    ctx.font = 'bold 18px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const pp of popups) {
+      ctx.fillStyle = '#090c1a';
+      ctx.fillText(pp.text, Math.floor(pp.x) + 2, Math.floor(pp.y) + 2);
+      ctx.fillStyle = pp.color;
+      ctx.fillText(pp.text, Math.floor(pp.x), Math.floor(pp.y));
+    }
+
+    drawBottomHUD();
+
+    // Overlays
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.62)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 132, by = 98, bw = 376, bh = 256;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('SLIME CRYPT 3D', W / 2, by + 50);
+
+      ctx.font = 'bold 13px monospace';
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillText('MOVE: W/S or UP/DOWN   TURN: A/D or L/R', W / 2, by + 98);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillText('ATTACK / OPEN: SPACE / CLICK  •  HEAL: Q', W / 2, by + 122);
+
+      const px = W / 2 - 84, py = by + 156, pw = 168, ph = 50;
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 26px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY', W / 2, py + 25);
+
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 230);
+    } else if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(13, 16, 33, 0.76)';
+      ctx.fillRect(0, 0, W, H);
+      const bx = 156, by = 112, bw = 328, bh = 236;
+      ctx.fillStyle = '#141830';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillStyle = '#ef4444';
+      ctx.fillText('YOU PERISHED', W / 2, by + 52);
+
+      ctx.font = 'bold 22px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('SCORE: ' + Math.floor(score), W / 2, by + 104);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST:  ' + Math.floor(bestScore), W / 2, by + 136);
+
+      const px = W / 2 - 92, py = by + 166, pw = 184, ph = 46;
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(px, py, pw, ph - 4);
+      ctx.font = 'bold 20px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('PLAY AGAIN', W / 2, py + 23);
+    }
+  }
+
+  // --- Main Loop ---
+  generateFloor();
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    const dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

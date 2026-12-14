@@ -1,0 +1,184 @@
+{
+  "comment": "Local-only multi-genre anti-overfit benchmark suite (6 additional genres beyond the 4 official sample games).",
+  "default_viewport": [800, 600],
+  "default_minutes": 10,
+  "games": {
+    "platform_hopper": {
+      "title": "Platform Hopper",
+      "genre": "Platformer",
+      "description": "Run right across floating platforms, jump over pits and red patrolling hazards, and collect gold coins. Score is distance traveled plus coin bonus; maximize it.",
+      "controls": "Click PLAY or press Space/Enter to start or restart after falling. Hold ArrowRight/D or ArrowLeft/A to run, press Space or ArrowUp/W to jump (press again mid-air for a double jump).",
+      "split": "private",
+      "published": false,
+      "entry": "platform_hopper/index.html",
+      "viewport": [800, 500],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1500,
+        "floor": 0
+      }
+    },
+    "sokoban_vault": {
+      "title": "Sokoban Vault",
+      "genre": "Puzzle",
+      "description": "Turn-based box-pushing puzzle. Push every brown crate onto a green target pad to clear the room and advance to harder rooms. Score is 100 per cleared room plus 25 per crate on a target.",
+      "controls": "Press Space/Enter or click PLAY to start. Use Arrow keys (one tap per step) to move and push crates. Press R to reset the current room if a crate gets stuck in a corner, or U to undo the last move.",
+      "split": "private",
+      "published": false,
+      "entry": "sokoban_vault/index.html",
+      "viewport": [720, 560],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 600,
+        "floor": 0
+      }
+    },
+    "tower_grid": {
+      "title": "Tower Grid",
+      "genre": "Tower Defense",
+      "description": "Defend the blue core on the right from waves of red enemies marching along the gray path. Spend gold to build and upgrade towers on the golden build pads. Score is total enemies defeated times 10 plus wave bonus.",
+      "controls": "Click PLAY to start (and RETRY after defeat). Click any golden build pad to build a Cannon tower (50 gold) or press 2 to select Sniper tower (80 gold, press 1 for Cannon). Click an existing tower to upgrade it (60 gold).",
+      "split": "private",
+      "published": false,
+      "entry": "tower_grid/index.html",
+      "viewport": [960, 540],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 400,
+        "floor": 0
+      }
+    },
+    "bullet_vortex": {
+      "title": "Bullet Vortex",
+      "genre": "Arcade",
+      "description": "Survive inside an arena of incoming red bullets while collecting cyan and gold gems for points. Score is points from gems and survival time; maximize it.",
+      "controls": "Click START or press Space to start or restart. Move your green ship in any direction with WASD or Arrow keys.",
+      "split": "private",
+      "published": false,
+      "entry": "bullet_vortex/index.html",
+      "viewport": [700, 700],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 500,
+        "floor": 0
+      }
+    },
+    "brick_physics": {
+      "title": "Brick Physics",
+      "genre": "Physics",
+      "description": "Bounce the white ball off your paddle to shatter colored bricks and catch falling green bonus capsules without letting the ball drop below the paddle. Score is brick and combo points.",
+      "controls": "Click PLAY or press Space to start and launch the ball. Move the paddle horizontally using ArrowLeft/ArrowRight (or A/D) or by moving the mouse cursor horizontally across the playfield.",
+      "split": "private",
+      "published": false,
+      "entry": "brick_physics/index.html",
+      "viewport": [800, 600],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 800,
+        "floor": 0
+      }
+    },
+    "card_duel": {
+      "title": "Card Duel",
+      "genre": "Card",
+      "description": "Turn-based tactical card combat. Each turn you have 3 Energy to play cards against an enemy whose next action is shown above it. Defeat enemies to advance stages. Score is 100 per defeated enemy plus total damage dealt.",
+      "controls": "Click START DUEL to begin (or RETRY after defeat). Click a card at the bottom to play it (or press keys 1, 2, 3, 4), then click END TURN (or press E/Space) to finish your turn.",
+      "split": "private",
+      "published": false,
+      "entry": "card_duel/index.html",
+      "viewport": [900, 560],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 500,
+        "floor": 0
+      }
+    },
+    "cyber_blaster": {
+      "title": "Cyber Blaster",
+      "genre": "Action",
+      "description": "Side-scrolling run-and-gun action platformer (5 HP). Run right across platforms and pits, jump and double-jump, stomp or shoot red Patrol Bots, orange Jumpers, purple Hover Drones, and Stage Boss Mechs, hit '?' bonus crates for Spread-Shot (S) and Medkits (+1 HP), and collect gold coins. Maximize score.",
+      "controls": "Click PLAY or press Space/Enter to start or retry. Hold A/D or ArrowLeft/ArrowRight to run. Press W, ArrowUp, or Space to jump (press again mid-air to double-jump). Press/hold F, J, X, or Left Mouse Click to shoot your blaster (left-click aims at the cursor). Landing on top of enemies stomps them.",
+      "split": "private",
+      "published": false,
+      "entry": "cyber_blaster/index.html",
+      "viewport": [800, 500],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1500,
+        "floor": 0
+      }
+    },
+    "pocket_golf": {
+      "title": "Pocket Golf",
+      "genre": "Sports",
+      "description": "Turn-based top-down physics mini-golf across 9+ distinct holes. Wait until the white golf ball stops, then aim and putt it into the red-flagged cup in as few strokes as possible. Bank off wooden walls and red pinball bumpers, use blue speed boost pads, avoid sandy bunkers and blue water hazards, and collect gold stars (+35) along the way. Maximize score.",
+      "controls": "Click PLAY or press Space/Enter to start. When the ball is still, either drag backward from the ball (slingshot aim) to shoot forward, OR simply click anywhere on the green to putt the ball directly toward the point you clicked (distance controls power). Press R to reset the current hole.",
+      "split": "private",
+      "published": false,
+      "entry": "pocket_golf/index.html",
+      "viewport": [800, 520],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1500,
+        "floor": 0
+      }
+    },
+    "radius_raid": {
+      "title": "Radius Raid",
+      "genre": "Action",
+      "description": "Award-winning JS13k space arena shoot-'em-up (by Jack Rugile, MIT). Blast unrelenting waves across 13 distinct enemy types while dodging enemy fire and collecting 5 power-ups (Health, Slow Enemies, Unlimited Shot, Spread Shot, and Shield). Maximize score.",
+      "controls": "Click PLAY on the title menu (and PLAY AGAIN on game over). Move your ship with WASD or Arrow keys. Aim and fire with the Mouse (hold left mouse button), or press F to toggle Autofire. Press P to pause, M to mute.",
+      "split": "private",
+      "published": false,
+      "entry": "radius_raid/index.html",
+      "viewport": [820, 620],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 5000,
+        "floor": 0
+      }
+    },
+    "pacman": {
+      "title": "HTML5 Pacman",
+      "genre": "Arcade",
+      "description": "Classic HTML5 Canvas Pac-Man arcade maze game (by Dale Harvey, WTFPL). Navigate the maze to eat all white pellets (+10) and large power pills (+50) to turn ghosts blue and eat them for bonus points, while avoiding normal ghosts across 3 lives. Maximize score.",
+      "controls": "Press N to start a new game (and N again to restart after game over). Use Arrow keys (ArrowUp, ArrowDown, ArrowLeft, ArrowRight) to steer Pac-Man through the maze. Press P to pause, S to toggle sound.",
+      "split": "private",
+      "published": false,
+      "entry": "pacman/index.html",
+      "viewport": [480, 580],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 2000,
+        "floor": 0
+      }
+    },
+    "game_2048": {
+      "title": "2048",
+      "genre": "Puzzle",
+      "description": "Classic 2048 sliding-tile number merge puzzle (by Gabriele Cirulli, MIT). Slide all tiles on the 4x4 board in one of 4 directions; matching numbers merge into their sum and add to your score. Keep merging to build high tiles (512, 1024, 2048) without filling the board. Maximize score.",
+      "controls": "Tap ArrowUp, ArrowDown, ArrowLeft, or ArrowRight (or W, A, S, D) — one tap slides all tiles once. Click Try Again or New Game to restart if the board fills up.",
+      "split": "private",
+      "published": false,
+      "entry": "game_2048/index.html",
+      "viewport": [580, 820],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 4000,
+        "floor": 0
+      }
+    }
+  }
+}
+

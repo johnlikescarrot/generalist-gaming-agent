@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smash Platforms</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  // Ground-truth state
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += Math.floor(pts);
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // Pixel fighter sprite (10x12 at scale 3 => 30x36)
+  const SPR_FIGHTER = [
+    '...hhhh...',
+    '..hHHHHh..',
+    '..hwwHwh..',
+    '..hHHHHh..',
+    '...cccc...',
+    '.ccCCCCcc.',
+    '.s.CCCC.s.',
+    '...CCCC...',
+    '...c..c...',
+    '..cc..cc..',
+    '..dd..dd..',
+    '..........'
+  ];
+
+  const FIGHTER_THEMES = [
+    { name: 'P1 BLUE',   isPlayer: true,  h: '#1d4ed8', H: '#38bdf8', c: '#1e40af', C: '#3b82f6', d: '#1e293b', s: '#fde68a', w: '#ffffff', ui: '#38bdf8', bg: '#10254a' },
+    { name: 'CPU RED',   isPlayer: false, h: '#991b1b', H: '#f87171', c: '#b91c1c', C: '#ef4444', d: '#1e293b', s: '#fed7aa', w: '#fef08a', ui: '#f87171', bg: '#3f1219' },
+    { name: 'CPU GRN',   isPlayer: false, h: '#166534', H: '#4ade80', c: '#15803d', C: '#22c55e', d: '#1e293b', s: '#fde68a', w: '#ffffff', ui: '#4ade80', bg: '#113322' },
+    { name: 'CPU YLW',   isPlayer: false, h: '#a16207', H: '#fde047', c: '#ca8a04', C: '#eab308', d: '#1e293b', s: '#fef3c7', w: '#ffffff', ui: '#facc15', bg: '#382a0e' }
+  ];
+
+  function drawFighterSprite(theme, cx, cy, facing, scale, flashWhite) {
+    const gw = SPR_FIGHTER[0].length;
+    const gh = SPR_FIGHTER.length;
+    const x0 = Math.floor(cx - (gw * scale) / 2);
+    const y0 = Math.floor(cy - (gh * scale) / 2);
+    for (let r = 0; r < gh; r++) {
+      for (let c = 0; c < gw; c++) {
+        const ch = SPR_FIGHTER[r][c];
+        if (ch === '.') continue;
+        const drawC = facing >= 0 ? c : (gw - 1 - c);
+        ctx.fillStyle = flashWhite ? '#ffffff' : theme[ch];
+        ctx.fillRect(x0 + drawC * scale, y0 + r * scale, scale, scale);
+      }
+    }
+  }
+
+  // Platforms: 1 wide metallic neon-green main stage + 2 floating platforms
+  const PLATFORMS = [
+    { x: 96,  y: 326, w: 448, h: 28, solid: true },
+    { x: 126, y: 222, w: 132, h: 12, solid: false },
+    { x: 382, y: 222, w: 132, h: 12, solid: false }
+  ];
+
+  // Starry background + faint pixel constellations
+  const stars = [];
+  for (let i = 0; i < 88; i++) {
+    stars.push({
+      x: Math.floor(Math.random() * W),
+      y: Math.floor(Math.random() * 405),
+      size: Math.random() < 0.25 ? 2 : 1,
+      phase: Math.random() * 6.28
+    });
+  }
+  const CONSTELLATIONS = [
+    [[54, 62], [88, 46], [126, 70], [156, 52], [182, 86]],
+    [[448, 56], [486, 42], [522, 68], [568, 50], [590, 92]],
+    [[268, 72], [308, 48], [352, 66], [332, 102]]
+  ];
+
+  // Game entities
+  let fighters = [];
+  let particles = [];
+  let koBursts = [];
+  let floatTexts = [];
+  let playerKOs = 0;
+  let animTime = 0;
+  let shakeTime = 0;
+
+  const keys = {};
+  const justPressed = {};
+
+  function createFighter(idx) {
+    const spawns = [200, 440, 290, 350];
+    return {
+      id: idx,
+      theme: FIGHTER_THEMES[idx],
+      isPlayer: idx === 0,
+      x: spawns[idx],
+      y: idx < 2 ? 170 : 270,
+      vx: 0, vy: 0,
+      w: 24, h: 34,
+      facing: idx % 2 === 0 ? 1 : -1,
+      onGround: false,
+      jumpsLeft: 2,
+      dmg: 0,
+      stocks: idx === 0 ? 3 : 3,
+      kos: 0,
+      invuln: 1.2,
+      hitstun: 0,
+      dropTimer: 0,
+      attack: null, // { type: 'fast'|'heavy', timer, dur, dirX, dirY, hitSet }
+      attackCd: 0,
+      respawnTimer: 0,
+      lastHitBy: -1,
+      lastHitTime: 0,
+      aiThink: 0.1 + Math.random() * 0.2,
+      aiTarget: (idx + 1) % 4
+    };
+  }
+
+  function respawnFighter(f) {
+    f.x = 180 + Math.random() * 280;
+    f.y = 110;
+    f.vx = 0;
+    f.vy = 0;
+    f.dmg = 0;
+    f.jumpsLeft = 2;
+    f.invuln = 1.8;
+    f.hitstun = 0;
+    f.attack = null;
+    f.lastHitBy = -1;
+    f.respawnTimer = 0;
+    spawnBurst(f.x, f.y, [f.theme.H, '#ffffff'], 14);
+  }
+
+  function startNewGame() {
+    score = 0;
+    playerKOs = 0;
+    particles = [];
+    koBursts = [];
+    floatTexts = [];
+    shakeTime = 0;
+    fighters = [0, 1, 2, 3].map(createFighter);
+    state = 'playing';
+  }
+
+  function initMenuDemo() {
+    fighters = [0, 1, 2, 3].map(createFighter);
+    for (let i = 0; i < fighters.length; i++) fighters[i].invuln = 0;
+  }
+
+  function spawnBurst(x, y, colors, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 40 + Math.random() * 190;
+      particles.push({
+        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+        life: 0.2 + Math.random() * 0.35,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 3 + Math.floor(Math.random() * 4)
+      });
+    }
+  }
+
+  function addFloat(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 0.9 });
+  }
+
+  function triggerAttack(f, type, aimX, aimY) {
+    if (f.respawnTimer > 0 || f.hitstun > 0 || f.attack || f.attackCd > 0) return;
+    if (aimX !== 0) f.facing = aimX > 0 ? 1 : -1;
+    const isHeavy = type === 'heavy';
+    f.attack = {
+      type,
+      timer: isHeavy ? 0.24 : 0.14,
+      dur: isHeavy ? 0.24 : 0.14,
+      dirX: aimY < -0.5 ? 0 : f.facing,
+      dirY: aimY < -0.5 ? -1 : -0.28,
+      hitSet: new Set()
+    };
+    f.attackCd = isHeavy ? 0.34 : 0.18;
+    // Slight forward lunge or upward recovery kick on heavy up-smash
+    if (isHeavy && aimY < -0.5 && !f.onGround && f.vy > -120) {
+      f.vy = -270;
+    } else {
+      f.vx += f.facing * (isHeavy ? 85 : 45);
+    }
+  }
+
+  function resolveAttackHits(attacker) {
+    const atk = attacker.attack;
+    if (!atk) return;
+    const isHeavy = atk.type === 'heavy';
+    const rangeX = isHeavy ? 42 : 34;
+    const rangeY = isHeavy ? 34 : 26;
+    const hx = attacker.x + (atk.dirX === 0 ? 0 : attacker.facing * (rangeX * 0.55));
+    const hy = attacker.y + (atk.dirY < -0.5 ? -20 : -2);
+
+    for (let i = 0; i < fighters.length; i++) {
+      const target = fighters[i];
+      if (target.id === attacker.id || target.respawnTimer > 0 || target.invuln > 0) continue;
+      if (atk.hitSet.has(target.id)) continue;
+
+      if (Math.abs(target.x - hx) < rangeX * 0.65 + target.w * 0.5 &&
+          Math.abs(target.y - hy) < rangeY * 0.65 + target.h * 0.5) {
+        atk.hitSet.add(target.id);
+        const dmgAdd = isHeavy ? 16 : 7;
+        target.dmg = Math.min(999, target.dmg + dmgAdd);
+        target.lastHitBy = attacker.id;
+        target.lastHitTime = 5.0;
+
+        // Smash knockback formula: launches much farther at higher %!
+        const kbBase = isHeavy ? 205 : 105;
+        const kbScale = isHeavy ? 4.3 : 2.1;
+        const kb = kbBase + target.dmg * kbScale;
+        const dx = atk.dirX === 0 ? (target.x >= attacker.x ? 0.35 : -0.35) : atk.dirX;
+        const dy = atk.dirY < -0.5 ? -0.95 : (isHeavy ? -0.52 : -0.38);
+        const mag = Math.hypot(dx, dy) || 1;
+        target.vx = (dx / mag) * kb;
+        target.vy = (dy / mag) * kb;
+        target.hitstun = Math.min(0.62, (isHeavy ? 0.24 : 0.14) + target.dmg * 0.0022);
+        target.onGround = false;
+
+        shakeTime = Math.max(shakeTime, isHeavy ? 0.18 : 0.07);
+        spawnBurst(
+          (attacker.x + target.x) / 2,
+          (attacker.y + target.y) / 2,
+          isHeavy ? ['#fde047', '#f97316', '#ffffff', attacker.theme.H] : ['#ffffff', attacker.theme.H],
+          isHeavy ? 16 : 8
+        );
+        addFloat(target.x, target.y - 22, '+' + dmgAdd + '%', isHeavy ? '#fde047' : '#e2e8f0');
+
+        // Player scoring: +2 per % damage dealt
+        if (state === 'playing' && attacker.isPlayer) {
+          addScore(dmgAdd * 2);
+        }
+      }
+    }
+  }
+
+  function handleKO(f) {
+    // Visual KO blast beam at screen edge
+    const bx = Math.max(20, Math.min(W - 20, f.x));
+    const by = Math.max(20, Math.min(395, f.y));
+    koBursts.push({ x: bx, y: by, color: f.theme.H, timer: 0.45 });
+    spawnBurst(bx, by, [f.theme.H, '#fde047', '#ffffff'], 24);
+    shakeTime = 0.26;
+
+    // Award KO credit
+    if (f.lastHitBy >= 0 && f.lastHitTime > 0 && f.lastHitBy !== f.id) {
+      const killer = fighters[f.lastHitBy];
+      if (killer) {
+        killer.kos++;
+        if (state === 'playing' && killer.isPlayer) {
+          playerKOs++;
+          addScore(120);
+          addFloat(bx, Math.max(60, by - 20), 'KO! +120', '#4ade80');
+        }
+      }
+    }
+
+    if (state === 'playing' && f.isPlayer) {
+      f.stocks--;
+      if (f.stocks <= 0) {
+        f.respawnTimer = 999;
+        state = 'terminal';
+        return;
+      }
+    }
+    // AI rivals respawn continuously (cycle visual stocks 1..3 so panels stay lively)
+    if (!f.isPlayer) {
+      f.stocks = f.stocks > 1 ? f.stocks - 1 : 3;
+    }
+    f.respawnTimer = 1.05;
+  }
+
+  function updateAI(f, dt) {
+    f.aiThink -= dt;
+    if (f.aiThink <= 0) {
+      f.aiThink = 0.22 + Math.random() * 0.28;
+      // Pick closest living opponent (slight preference for player when close)
+      let best = -1, bestScore = 9999;
+      for (let i = 0; i < fighters.length; i++) {
+        const o = fighters[i];
+        if (o.id === f.id || o.respawnTimer > 0) continue;
+        const d = Math.hypot(o.x - f.x, o.y - f.y) - (o.isPlayer ? 35 : 0);
+        if (d < bestScore) { bestScore = d; best = i; }
+      }
+      if (best >= 0) f.aiTarget = best;
+    }
+
+    let moveX = 0;
+    let wantJump = false;
+    let wantDrop = false;
+
+    // 1. Recovery priority if off-stage!
+    const offLeft = f.x < 110;
+    const offRight = f.x > 530;
+    const low = f.y > 322;
+    if (offLeft || offRight || low) {
+      moveX = f.x < W / 2 ? 1 : -1;
+      if (f.vy > 40 && f.jumpsLeft > 0) wantJump = true;
+      else if (f.vy > 110 && f.y > 310 && !f.attack && f.attackCd <= 0) {
+        triggerAttack(f, 'heavy', moveX, -1);
+      }
+    } else {
+      const tgt = fighters[f.aiTarget];
+      if (tgt && tgt.respawnTimer <= 0) {
+        const dx = tgt.x - f.x;
+        const dy = tgt.y - f.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (Math.abs(dx) > 26) moveX = dx > 0 ? 1 : -1;
+        if (dy < -48 && (f.onGround || (f.vy > 20 && f.jumpsLeft > 0))) wantJump = true;
+        if (dy > 58 && f.onGround && f.y < 300) wantDrop = true;
+
+        // Attack when in melee range
+        if (dist < 56 && f.attackCd <= 0) {
+          const useHeavy = tgt.dmg >= 55 || Math.random() < 0.32;
+          const upAim = dy < -24 ? -1 : 0;
+          triggerAttack(f, useHeavy ? 'heavy' : 'fast', dx >= 0 ? 1 : -1, upAim);
+        }
+      }
+    }
+
+    return { moveX, wantJump, wantDrop };
+  }
+
+  function updateFighter(f, dt) {
+    if (f.respawnTimer > 0) {
+      f.respawnTimer -= dt;
+      if (f.respawnTimer <= 0 && (state !== 'terminal' || !f.isPlayer)) {
+        respawnFighter(f);
+      }
+      return;
+    }
+
+    if (f.invuln > 0) f.invuln = Math.max(0, f.invuln - dt);
+    if (f.hitstun > 0) f.hitstun = Math.max(0, f.hitstun - dt);
+    if (f.attackCd > 0) f.attackCd = Math.max(0, f.attackCd - dt);
+    if (f.dropTimer > 0) f.dropTimer = Math.max(0, f.dropTimer - dt);
+    if (f.lastHitTime > 0) f.lastHitTime = Math.max(0, f.lastHitTime - dt);
+
+    let moveX = 0, wantJump = false, wantDrop = false;
+
+    if (f.hitstun <= 0) {
+      if (f.isPlayer && state === 'playing') {
+        if (keys['ArrowLeft'] || keys['KeyA']) moveX -= 1;
+        if (keys['ArrowRight'] || keys['KeyD']) moveX += 1;
+        if (justPressed['ArrowUp'] || justPressed['KeyW'] || justPressed['Space']) wantJump = true;
+        if (keys['ArrowDown'] || keys['KeyS']) wantDrop = true;
+
+        const upAim = (keys['ArrowUp'] || keys['KeyW']) ? -1 : 0;
+        if (justPressed['KeyJ'] || justPressed['KeyZ']) {
+          triggerAttack(f, 'fast', moveX, upAim);
+        } else if (justPressed['KeyK'] || justPressed['KeyX']) {
+          triggerAttack(f, 'heavy', moveX, upAim);
+        }
+      } else {
+        const ai = updateAI(f, dt);
+        moveX = ai.moveX;
+        wantJump = ai.wantJump;
+        wantDrop = ai.wantDrop;
+      }
+
+      // Horizontal acceleration
+      const accel = f.onGround ? 1550 : 980;
+      const maxSpd = 230;
+      if (moveX !== 0) {
+        f.facing = moveX > 0 ? 1 : -1;
+        f.vx += moveX * accel * dt;
+        if (Math.abs(f.vx) > maxSpd && !f.attack) {
+          f.vx = Math.sign(f.vx) * Math.max(maxSpd, Math.abs(f.vx) - 800 * dt);
+        }
+      } else {
+        const fric = f.onGround ? 1400 : 320;
+        if (Math.abs(f.vx) <= fric * dt) f.vx = 0;
+        else f.vx -= Math.sign(f.vx) * fric * dt;
+      }
+
+      if (wantDrop && f.onGround) {
+        f.dropTimer = 0.22;
+      }
+      if (wantJump && f.jumpsLeft > 0) {
+        f.vy = f.onGround ? -415 : -375;
+        f.onGround = false;
+        f.jumpsLeft--;
+        spawnBurst(f.x, f.y + f.h / 2, ['#e2e8f0', f.theme.H], 5);
+      }
+    } else {
+      // High-speed knockback smoke trail
+      if (Math.hypot(f.vx, f.vy) > 220 && Math.random() < 0.7) {
+        particles.push({
+          x: f.x, y: f.y, vx: (Math.random() - 0.5) * 20, vy: (Math.random() - 0.5) * 20,
+          life: 0.22, color: '#cbd5e1', size: 4
+        });
+      }
+    }
+
+    // Active attack hitbox
+    if (f.attack) {
+      resolveAttackHits(f);
+      f.attack.timer -= dt;
+      if (f.attack.timer <= 0) f.attack = null;
+    }
+
+    // Gravity
+    const grav = (wantDrop && !f.onGround && f.hitstun <= 0) ? 1420 : 1020;
+    f.vy = Math.min(640, f.vy + grav * dt);
+
+    const prevBottom = f.y + f.h / 2;
+    f.x += f.vx * dt;
+    f.y += f.vy * dt;
+
+    // Platform collisions (one-way top landings for floating platforms, solid top for main stage)
+    f.onGround = false;
+    const newBottom = f.y + f.h / 2;
+    for (let i = 0; i < PLATFORMS.length; i++) {
+      const pl = PLATFORMS[i];
+      if (!pl.solid && f.dropTimer > 0) continue;
+      if (f.vy >= 0 &&
+          f.x + f.w * 0.42 > pl.x && f.x - f.w * 0.42 < pl.x + pl.w &&
+          prevBottom <= pl.y + 8 && newBottom >= pl.y) {
+        f.y = pl.y - f.h / 2;
+        f.vy = 0;
+        f.onGround = true;
+        f.jumpsLeft = 2;
+      }
+    }
+
+    // Blast Zone KO check
+    if (f.x < -34 || f.x > W + 34 || f.y < -58 || f.y > 416) {
+      handleKO(f);
+    }
+  }
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    if (state === 'menu' || state === 'terminal') {
+      startNewGame();
+      return;
+    }
+    const p = getCanvasPos(e);
+    const p1 = fighters[0];
+    if (!p1 || p1.respawnTimer > 0) return;
+    const dx = p.x - p1.x;
+    const dy = p.y - p1.y;
+    const aimX = dx >= 0 ? 1 : -1;
+    const aimY = dy < -38 ? -1 : 0;
+    if (e.button === 2) {
+      triggerAttack(p1, 'heavy', aimX, aimY);
+    } else {
+      triggerAttack(p1, 'fast', aimX, aimY);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
+      e.preventDefault();
+    }
+    if (!keys[e.code]) justPressed[e.code] = true;
+    keys[e.code] = true;
+
+    if (state === 'menu') {
+      if (e.key === ' ' || e.key === 'Enter') startNewGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'r' || e.key === 'R') startNewGame();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+  });
+
+  function update(dt) {
+    animTime += dt;
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    for (let i = 0; i < fighters.length; i++) {
+      updateFighter(fighters[i], dt);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = koBursts.length - 1; i >= 0; i--) {
+      koBursts[i].timer -= dt;
+      if (koBursts[i].timer <= 0) koBursts.splice(i, 1);
+    }
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const f = floatTexts[i];
+      f.y -= 28 * dt;
+      f.life -= dt;
+      if (f.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    // Clear one-shot key triggers
+    for (const k in justPressed) delete justPressed[k];
+  }
+
+  function drawPlatforms() {
+    for (let i = 0; i < PLATFORMS.length; i++) {
+      const pl = PLATFORMS[i];
+      if (pl.solid) {
+        // Metallic beveled main stage underside
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(pl.x + 8, pl.y + 8, pl.w - 16, pl.h - 4);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(pl.x, pl.y + 6, pl.w, 12);
+        // Pixel rivets
+        ctx.fillStyle = '#64748b';
+        for (let rx = pl.x + 16; rx < pl.x + pl.w - 12; rx += 32) {
+          ctx.fillRect(rx, pl.y + 10, 4, 4);
+        }
+        // Bright neon-green top surface
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(pl.x, pl.y, pl.w, 8);
+        ctx.fillStyle = '#4ade80';
+        ctx.fillRect(pl.x, pl.y, pl.w, 3);
+      } else {
+        // Floating neon-green platform
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(pl.x + 4, pl.y + 6, pl.w - 8, 6);
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(pl.x, pl.y, pl.w, 6);
+        ctx.fillStyle = '#4ade80';
+        ctx.fillRect(pl.x, pl.y, pl.w, 2);
+      }
+    }
+  }
+
+  function drawBottomHUD() {
+    ctx.fillStyle = '#0a0d1c';
+    ctx.fillRect(0, 408, W, 72);
+    ctx.fillStyle = '#2d375c';
+    ctx.fillRect(0, 408, W, 2);
+
+    const pw = 148, ph = 58, gap = 8, startX = 12, py = 415;
+    for (let i = 0; i < 4; i++) {
+      const f = fighters[i];
+      const th = f.theme;
+      const px = startX + i * (pw + gap);
+
+      ctx.fillStyle = th.bg;
+      ctx.fillRect(px, py, pw, ph);
+      ctx.strokeStyle = th.ui;
+      ctx.lineWidth = i === 0 ? 3 : 2;
+      ctx.strokeRect(px + 1, py + 1, pw - 2, ph - 2);
+
+      // Mini fighter icon
+      drawFighterSprite(th, px + 22, py + 29, 1, 1.8, false);
+
+      // Name label
+      ctx.fillStyle = th.ui;
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(th.name, px + 42, py + 6);
+
+      // Damage percentage (color ramps with damage!)
+      const d = Math.floor(f.dmg);
+      ctx.fillStyle = d >= 100 ? '#f43f5e' : (d >= 60 ? '#fb923c' : (d >= 30 ? '#fde047' : '#ffffff'));
+      ctx.font = 'bold 22px monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(d + '%', px + pw - 8, py + 31);
+
+      // Stock icons at bottom of panel
+      for (let s = 0; s < 3; s++) {
+        ctx.fillStyle = s < f.stocks ? th.ui : '#1e293b';
+        ctx.fillRect(px + 42 + s * 14, py + 43, 9, 9);
+      }
+    }
+  }
+
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#0e1226';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    if (shakeTime > 0) {
+      const mag = Math.ceil(shakeTime * 18);
+      ctx.translate(Math.floor((Math.random() - 0.5) * mag), Math.floor((Math.random() - 0.5) * mag));
+    }
+
+    // Faint pixel constellations
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    for (let c = 0; c < CONSTELLATIONS.length; c++) {
+      const pts = CONSTELLATIONS[c];
+      ctx.beginPath();
+      for (let p = 0; p < pts.length; p++) {
+        if (p === 0) ctx.moveTo(pts[p][0], pts[p][1]);
+        else ctx.lineTo(pts[p][0], pts[p][1]);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#93c5fd';
+      for (let p = 0; p < pts.length; p++) {
+        ctx.fillRect(pts[p][0] - 1, pts[p][1] - 1, 3, 3);
+      }
+    }
+
+    // Twinkling stars
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      if (Math.sin(animTime * 2 + s.phase) > -0.6) {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+      }
+    }
+
+    drawPlatforms();
+
+    // KO Edge Star-Bursts
+    for (let i = 0; i < koBursts.length; i++) {
+      const kb = koBursts[i];
+      const rad = Math.floor((0.45 - kb.timer) * 160 + 20);
+      ctx.strokeStyle = kb.color;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(kb.x - rad / 2, kb.y - rad / 2, rad, rad);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(kb.x - 10, kb.y - 10, 20, 20);
+    }
+
+    // Fighters
+    for (let i = 0; i < fighters.length; i++) {
+      const f = fighters[i];
+      if (f.respawnTimer > 0) continue;
+      const blink = f.invuln > 0 && Math.floor(animTime * 16) % 2 === 0;
+      if (blink) continue;
+
+      // Ground shadow
+      if (f.onGround) {
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.fillRect(Math.floor(f.x - 12), Math.floor(f.y + f.h / 2 - 2), 24, 4);
+      }
+
+      // Attack energy arc
+      if (f.attack) {
+        const isH = f.attack.type === 'heavy';
+        const ax = Math.floor(f.x + (f.attack.dirX === 0 ? 0 : f.facing * (isH ? 22 : 17)));
+        const ay = Math.floor(f.y + (f.attack.dirY < -0.5 ? -20 : -2));
+        const r = isH ? 18 : 12;
+        ctx.fillStyle = isH ? 'rgba(250, 204, 21, 0.55)' : 'rgba(255, 255, 255, 0.55)';
+        ctx.fillRect(ax - r, ay - r, r * 2, r * 2);
+        ctx.strokeStyle = isH ? '#fde047' : f.theme.H;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(ax - r, ay - r, r * 2, r * 2);
+      }
+
+      const flash = f.hitstun > 0 && Math.floor(animTime * 24) % 2 === 0;
+      drawFighterSprite(f.theme, f.x, f.y, f.facing, 3, flash);
+
+      // P1 neon indicator triangle
+      if (f.isPlayer) {
+        const tx = Math.floor(f.x);
+        const ty = Math.floor(f.y - 26 + Math.sin(animTime * 7) * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(tx - 6, ty - 6, 12, 3);
+        ctx.fillRect(tx - 3, ty - 3, 6, 3);
+        ctx.fillRect(tx - 1, ty, 2, 2);
+      }
+    }
+
+    // Particles & floating texts
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+    }
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < floatTexts.length; i++) {
+      const fl = floatTexts[i];
+      ctx.fillStyle = '#090b16';
+      ctx.fillText(fl.text, Math.floor(fl.x) + 1, Math.floor(fl.y) + 1);
+      ctx.fillStyle = fl.color;
+      ctx.fillText(fl.text, Math.floor(fl.x), Math.floor(fl.y));
+    }
+
+    ctx.restore();
+
+    // Top slim Score / KO HUD
+    ctx.fillStyle = 'rgba(10, 13, 28, 0.72)';
+    ctx.fillRect(12, 10, 186, 26);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(12, 10, 186, 26);
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 15px monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('SCORE ' + String(Math.floor(score)).padStart(5, '0'), 22, 24);
+
+    ctx.fillStyle = 'rgba(10, 13, 28, 0.72)';
+    ctx.fillRect(W - 118, 10, 106, 26);
+    ctx.strokeStyle = '#4ade80';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(W - 118, 10, 106, 26);
+    ctx.fillStyle = '#4ade80';
+    ctx.textAlign = 'center';
+    ctx.fillText('KOs: ' + playerKOs, W - 65, 24);
+
+    // Bottom 4-fighter panels
+    drawBottomHUD();
+
+    // Menu Overlay
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(10, 14, 30, 0.72)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#181d38';
+      ctx.fillRect(100, 96, 440, 272);
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(100, 96, 440, 272);
+
+      ctx.fillStyle = '#4ade80';
+      ctx.font = 'bold 34px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SMASH PLATFORMS', W / 2, 146);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('A/D OR ARROWS: RUN   W/UP/SPACE: DOUBLE JUMP', W / 2, 190);
+      ctx.fillText('J / Z / L-CLICK: FAST HIT   K / X / R-CLICK: SMASH', W / 2, 212);
+      ctx.fillText('RACK UP % DAMAGE & LAUNCH RIVALS OFF STAGE!', W / 2, 234);
+
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 84, 272, 168, 44);
+      ctx.strokeStyle = '#bbf7d0';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W / 2 - 84, 272, 168, 44);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText('PLAY', W / 2, 295);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px monospace';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, 340);
+    }
+
+    // Terminal Overlay
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(10, 14, 30, 0.82)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#181d38';
+      ctx.fillRect(130, 118, 380, 234);
+      ctx.strokeStyle = '#f87171';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(130, 118, 380, 234);
+
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 34px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GAME OVER', W / 2, 164);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('FINAL SCORE: ' + Math.floor(score), W / 2, 210);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST SCORE:  ' + Math.floor(bestScore), W / 2, 238);
+      ctx.fillStyle = '#4ade80';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText('TOTAL KOs: ' + playerKOs, W / 2, 264);
+
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(W / 2 - 90, 286, 180, 42);
+      ctx.strokeStyle = '#bfdbfe';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W / 2 - 90, 286, 180, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('PLAY AGAIN', W / 2, 308);
+    }
+  }
+
+  initMenuDemo();
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Card Duel</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #18181b; }
+  canvas { display: block; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="900" height="560" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 900, H = 560;
+
+  const CARDS = [
+    { key: '1', name: 'STRIKE',     cost: 1, desc: 'Deal 7 DMG',  color: '#dc2626', x: 60 },
+    { key: '2', name: 'GUARD',      cost: 1, desc: 'Gain 7 BLK',  color: '#2563eb', x: 240 },
+    { key: '3', name: 'HEAVY BLOW', cost: 2, desc: 'Deal 15 DMG', color: '#ea580c', x: 420 },
+    { key: '4', name: 'MEND',       cost: 1, desc: 'Heal 6 HP',   color: '#16a34a', x: 600 }
+  ];
+  const END_BTN = { x: 770, y: 405, w: 110, h: 110 };
+
+  let state = 'menu';
+  let stage = 1, kills = 0, totalDmg = 0, score = 0, bestScore = 0;
+  let playerHp = 40, playerMax = 40, playerBlk = 0, energy = 3;
+  let enemyHp = 24, enemyMax = 24, enemyBlk = 0, enemyStr = 0, intent = { type: 'attack', val: 7 };
+  let logMsg = '';
+
+  function rollIntent() {
+    const r = Math.random();
+    if (r < 0.62) intent = { type: 'attack', val: 6 + stage * 2 + enemyStr };
+    else if (r < 0.85) intent = { type: 'defend', val: 5 + stage * 2 };
+    else intent = { type: 'buff', val: 2 };
+  }
+
+  function spawnEnemy() {
+    enemyMax = 20 + stage * 10;
+    enemyHp = enemyMax;
+    enemyBlk = 0;
+    enemyStr = 0;
+    rollIntent();
+  }
+
+  function resetGame() {
+    state = 'playing';
+    stage = 1; kills = 0; totalDmg = 0; score = 0;
+    playerHp = 40; playerMax = 40; playerBlk = 0; energy = 3;
+    logMsg = 'Choose cards (1-4 or click), then End Turn (E/Space).';
+    spawnEnemy();
+  }
+
+  function updateScore() {
+    score = kills * 100 + totalDmg;
+    if (score > bestScore) bestScore = score;
+  }
+
+  function playCard(idx) {
+    if (state !== 'playing') return;
+    const c = CARDS[idx];
+    if (!c || energy < c.cost) { logMsg = 'Not enough energy! Press End Turn.'; return; }
+    energy -= c.cost;
+    if (idx === 0 || idx === 2) {
+      const raw = idx === 0 ? 7 : 15;
+      const absorbed = Math.min(enemyBlk, raw);
+      enemyBlk -= absorbed;
+      const dealt = raw - absorbed;
+      enemyHp -= dealt;
+      totalDmg += dealt;
+      logMsg = `Played ${c.name}: dealt ${dealt} damage!`;
+    } else if (idx === 1) {
+      playerBlk += 7;
+      logMsg = 'Played GUARD: +7 Block.';
+    } else if (idx === 3) {
+      const heal = Math.min(playerMax - playerHp, 6);
+      playerHp += heal;
+      logMsg = `Played MEND: healed +${heal} HP.`;
+    }
+    if (enemyHp <= 0) {
+      kills++;
+      stage++;
+      playerHp = Math.min(playerMax, playerHp + 8);
+      playerBlk = 0;
+      energy = 3;
+      logMsg = `Enemy defeated! Advancing to Stage ${stage} (+8 HP).`;
+      spawnEnemy();
+    }
+    updateScore();
+  }
+
+  function endTurn() {
+    if (state !== 'playing') return;
+    enemyBlk = 0;
+    if (intent.type === 'attack') {
+      const blocked = Math.min(playerBlk, intent.val);
+      const dmg = intent.val - blocked;
+      playerHp -= dmg;
+      logMsg = `Enemy attacked for ${intent.val} (${blocked} blocked, ${dmg} HP lost).`;
+    } else if (intent.type === 'defend') {
+      enemyBlk += intent.val;
+      logMsg = `Enemy gained +${intent.val} Block.`;
+    } else {
+      enemyStr += intent.val;
+      logMsg = `Enemy powered up (+${intent.val} Attack)!`;
+    }
+    if (playerHp <= 0) {
+      playerHp = 0;
+      state = 'terminal';
+      return;
+    }
+    playerBlk = 0;
+    energy = 3;
+    rollIntent();
+  }
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (state !== 'playing') {
+      if (k === ' ' || k === 'enter') resetGame();
+      return;
+    }
+    if (k === '1') playCard(0);
+    else if (k === '2') playCard(1);
+    else if (k === '3') playCard(2);
+    else if (k === '4') playCard(3);
+    else if (k === 'e' || k === ' ' || k === 'enter') endTurn();
+  });
+
+  canvas.addEventListener('mousedown', e => {
+    if (state !== 'playing') { resetGame(); return; }
+    const r = canvas.getBoundingClientRect();
+    const mx = (e.clientX - r.left) * (W / r.width);
+    const my = (e.clientY - r.top) * (H / r.height);
+    for (let i = 0; i < CARDS.length; i++) {
+      const c = CARDS[i];
+      if (mx >= c.x && mx <= c.x + 155 && my >= 385 && my <= 535) {
+        playCard(i); return;
+      }
+    }
+    if (mx >= END_BTN.x && mx <= END_BTN.x + END_BTN.w && my >= END_BTN.y && my <= END_BTN.y + END_BTN.h) {
+      endTurn();
+    }
+  });
+
+  function draw() {
+    ctx.fillStyle = '#18181b';
+    ctx.fillRect(0, 0, W, H);
+    if (state === 'menu') {
+      ctx.fillStyle = '#f4f4f5';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('CARD DUEL', W / 2, 180);
+      ctx.fillStyle = '#a1a1aa';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Play tactical cards (Click or 1-4), watch enemy intent, press End Turn (E/Space)', W / 2, 235);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 130, 295, 260, 62);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('START DUEL', W / 2, 336);
+      return;
+    }
+
+    // HUD
+    ctx.fillStyle = '#f4f4f5';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`STAGE:${stage}  DEFEATED:${kills}  SCORE:${score}  BEST:${bestScore}`, 20, 34);
+
+    // Player box
+    ctx.fillStyle = '#27272a';
+    ctx.fillRect(90, 120, 240, 165);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(90, 120, 240, 165);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('HERO', 210, 158);
+    ctx.fillStyle = '#f4f4f5';
+    ctx.font = 'bold 22px monospace';
+    ctx.fillText(`HP: ${playerHp} / ${playerMax}`, 210, 200);
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText(`BLOCK: ${playerBlk}`, 210, 232);
+    ctx.fillStyle = '#facc15';
+    ctx.fillText(`ENERGY: ${energy} / 3`, 210, 266);
+
+    // Enemy box + Intent banner
+    ctx.fillStyle = '#27272a';
+    ctx.fillRect(570, 120, 240, 165);
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(570, 120, 240, 165);
+    ctx.fillStyle = '#f87171';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText(`FOE (STAGE ${stage})`, 690, 158);
+    ctx.fillStyle = '#f4f4f5';
+    ctx.font = 'bold 22px monospace';
+    ctx.fillText(`HP: ${enemyHp} / ${enemyMax}`, 690, 200);
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText(`BLOCK: ${enemyBlk}`, 690, 232);
+
+    const intentColor = intent.type === 'attack' ? '#ef4444' : intent.type === 'defend' ? '#3b82f6' : '#a855f7';
+    const intentText = intent.type === 'attack' ? `INTENT: ATTACK ${intent.val}`
+                     : intent.type === 'defend' ? `INTENT: BLOCK ${intent.val}`
+                     : `INTENT: POWER +${intent.val}`;
+    ctx.fillStyle = intentColor;
+    ctx.fillRect(570, 74, 240, 36);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText(intentText, 690, 98);
+
+    // Status message
+    ctx.fillStyle = '#e4e4e7';
+    ctx.font = '18px sans-serif';
+    ctx.fillText(logMsg, W / 2, 340);
+
+    // Cards
+    for (const c of CARDS) {
+      const canPlay = energy >= c.cost;
+      ctx.fillStyle = canPlay ? c.color : '#3f3f46';
+      ctx.fillRect(c.x, 385, 155, 150);
+      ctx.strokeStyle = canPlay ? '#fafafa' : '#71717a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(c.x, 385, 155, 150);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText(`[${c.key}] ${c.name}`, c.x + 77, 422);
+      ctx.font = 'bold 16px monospace';
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(`COST: ${c.cost}E`, c.x + 77, 458);
+      ctx.fillStyle = '#f4f4f5';
+      ctx.font = '18px sans-serif';
+      ctx.fillText(c.desc, c.x + 77, 502);
+    }
+
+    // End Turn button
+    ctx.fillStyle = '#eab308';
+    ctx.fillRect(END_BTN.x, END_BTN.y, END_BTN.w, END_BTN.h);
+    ctx.fillStyle = '#18181b';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText('END', END_BTN.x + 55, END_BTN.y + 46);
+    ctx.fillText('TURN', END_BTN.x + 55, END_BTN.y + 72);
+    ctx.font = '14px monospace';
+    ctx.fillText('[E / Space]', END_BTN.x + 55, END_BTN.y + 96);
+
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(0,0,0,0.72)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.fillText('DEFEATED', W / 2, 230);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 110, 280, 220, 58);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('RETRY', W / 2, 318);
+    }
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({ state, value: score });
+  function loop() { draw(); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+

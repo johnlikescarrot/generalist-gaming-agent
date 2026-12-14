@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Solar Slingshot</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+  const CX = 320, CY = 248;
+  const SUN_R = 26;
+
+  // Ground-truth state
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += Math.floor(pts);
+    if (score > bestScore) bestScore = score;
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // Pixel heart sprite (7x6)
+  const SPR_HEART = [
+    '.11.11.',
+    '1111111',
+    '1111111',
+    '.11111.',
+    '..111..',
+    '...1...'
+  ];
+  function drawPixelHeart(x, y, scale, color) {
+    ctx.fillStyle = color;
+    for (let r = 0; r < SPR_HEART.length; r++) {
+      for (let c = 0; c < SPR_HEART[r].length; c++) {
+        if (SPR_HEART[r][c] === '1') {
+          ctx.fillRect(Math.floor(x + c * scale), Math.floor(y + r * scale), scale, scale);
+        }
+      }
+    }
+  }
+
+  // Draw crisp pixel-aligned filled circle
+  function fillPixelCircle(cx, cy, r, color) {
+    ctx.fillStyle = color;
+    const x0 = Math.round(cx), y0 = Math.round(cy);
+    const ri = Math.round(r);
+    for (let dy = -ri; dy <= ri; dy += 2) {
+      const span = Math.floor(Math.sqrt(Math.max(0, ri * ri - dy * dy)));
+      ctx.fillRect(x0 - span, y0 + dy, span * 2, 2);
+    }
+  }
+
+  // Stars
+  const stars = [];
+  for (let i = 0; i < 95; i++) {
+    stars.push({
+      x: Math.floor(Math.random() * W),
+      y: Math.floor(Math.random() * H),
+      size: Math.random() < 0.25 ? 2 : 1,
+      phase: Math.random() * 6.28,
+      col: Math.random() < 0.3 ? '#93c5fd' : (Math.random() < 0.2 ? '#fde68a' : '#cbd5e1')
+    });
+  }
+
+  // 4 Elliptical Planet Orbits
+  const ORBITS = [
+    { rx: 88,  ry: 68,  r: 8,  spd: 0.72, name: 'MARS',  c1: '#ea580c', c2: '#fb923c', c3: '#fed7aa', ring: false, moon: false, grav: 26000 },
+    { rx: 142, ry: 110, r: 11, spd: 0.48, name: 'EARTH', c1: '#2563eb', c2: '#38bdf8', c3: '#22c55e', ring: false, moon: true,  grav: 36000 },
+    { rx: 202, ry: 154, r: 14, spd: 0.31, name: 'JUP',   c1: '#059669', c2: '#34d399', c3: '#a7f3d0', ring: false, moon: false, grav: 48000 },
+    { rx: 264, ry: 198, r: 12, spd: 0.20, name: 'SAT',   c1: '#7e22ce', c2: '#a855f7', c3: '#e9d5ff', ring: true,  moon: false, grav: 40000 }
+  ];
+
+  let planets = [];
+  let beacons = [];
+  let asteroids = [];
+  let trail = [];
+  let particles = [];
+  let floatTexts = [];
+  let probe = null;
+
+  let hearts = 3;
+  let mult = 1;
+  let multTimer = 0;
+  let animTime = 0;
+  let shakeTime = 0;
+  let trailAcc = 0;
+
+  const keys = {};
+  let mouseDown = false;
+  let mousePos = { x: CX, y: CY };
+
+  function initPlanets() {
+    planets = ORBITS.map((o, idx) => ({
+      ...o,
+      angle: idx * 1.65 + 0.4,
+      x: CX + o.rx,
+      y: CY,
+      slingshotCd: 0,
+      moonAngle: 0
+    }));
+    updatePlanetPositions(0);
+  }
+
+  function updatePlanetPositions(dt) {
+    for (let i = 0; i < planets.length; i++) {
+      const p = planets[i];
+      p.angle += p.spd * dt;
+      p.x = CX + Math.cos(p.angle) * p.rx;
+      p.y = CY + Math.sin(p.angle) * p.ry;
+      p.moonAngle += 2.1 * dt;
+      if (p.slingshotCd > 0) p.slingshotCd = Math.max(0, p.slingshotCd - dt);
+    }
+  }
+
+  function spawnProbeSafe() {
+    // Place probe on orbit ring 2/3 with clean tangential velocity
+    const rx = 175, ry = 132;
+    const ang = -Math.PI * 0.75;
+    const px = CX + Math.cos(ang) * rx;
+    const py = CY + Math.sin(ang) * ry;
+    // Tangent direction (counter-clockwise)
+    const tx = -Math.sin(ang);
+    const ty = Math.cos(ang);
+    const spd = 128;
+    probe = {
+      x: px, y: py,
+      vx: tx * spd, vy: ty * spd,
+      angle: Math.atan2(ty, tx),
+      thrusting: false,
+      invuln: 2.2
+    };
+    trail = [];
+  }
+
+  function spawnBeacon(ringIdx) {
+    const o = ORBITS[ringIdx !== undefined ? ringIdx : Math.floor(Math.random() * ORBITS.length)];
+    const ang = Math.random() * Math.PI * 2;
+    beacons.push({
+      rx: o.rx + (Math.random() - 0.5) * 16,
+      ry: o.ry + (Math.random() - 0.5) * 12,
+      angle: ang,
+      spd: (0.14 + Math.random() * 0.16) * (Math.random() < 0.5 ? 1 : -1),
+      x: CX + Math.cos(ang) * o.rx,
+      y: CY + Math.sin(ang) * o.ry,
+      phase: Math.random() * 6.28
+    });
+  }
+
+  function spawnAsteroid() {
+    const ring = 0.55 + Math.random() * 0.55;
+    const rx = 110 + Math.random() * 170;
+    const ry = rx * (0.72 + Math.random() * 0.12);
+    const ang = Math.random() * Math.PI * 2;
+    const x = CX + Math.cos(ang) * rx;
+    const y = CY + Math.sin(ang) * ry;
+    // Keep away from probe at spawn
+    if (probe && Math.hypot(x - probe.x, y - probe.y) < 90) return;
+    asteroids.push({
+      rx, ry, angle: ang,
+      spd: (0.28 + Math.random() * 0.25) * (Math.random() < 0.5 ? 1 : -1) * ring,
+      x, y,
+      r: 7 + Math.floor(Math.random() * 4),
+      rot: Math.random() * 6.28
+    });
+  }
+
+  function startNewGame() {
+    score = 0;
+    hearts = 3;
+    mult = 1;
+    multTimer = 0;
+    shakeTime = 0;
+    particles = [];
+    floatTexts = [];
+    beacons = [];
+    asteroids = [];
+    initPlanets();
+    spawnProbeSafe();
+    for (let i = 0; i < 8; i++) spawnBeacon(i % 4);
+    for (let i = 0; i < 5; i++) spawnAsteroid();
+    state = 'playing';
+  }
+
+  function initMenuDemo() {
+    initPlanets();
+    spawnProbeSafe();
+    probe.invuln = 0;
+    beacons = [];
+    asteroids = [];
+    for (let i = 0; i < 8; i++) spawnBeacon(i % 4);
+    for (let i = 0; i < 4; i++) spawnAsteroid();
+  }
+
+  function spawnBurst(x, y, colors, count) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 30 + Math.random() * 140;
+      particles.push({
+        x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd,
+        life: 0.25 + Math.random() * 0.35,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: 2 + Math.floor(Math.random() * 3)
+      });
+    }
+  }
+
+  function addFloat(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 0.9 });
+  }
+
+  function damageProbe(reason) {
+    if (probe.invuln > 0) return;
+    hearts--;
+    mult = 1;
+    multTimer = 0;
+    shakeTime = 0.28;
+    spawnBurst(probe.x, probe.y, ['#ef4444', '#f97316', '#fde047', '#ffffff'], 24);
+    addFloat(probe.x, probe.y - 12, reason, '#f87171');
+    if (hearts <= 0) {
+      state = 'terminal';
+      return;
+    }
+    spawnProbeSafe();
+  }
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    mousePos = getCanvasPos(e);
+    mouseDown = true;
+    if (state === 'menu' || state === 'terminal') {
+      startNewGame();
+    }
+  });
+  window.addEventListener('mousemove', (e) => {
+    mousePos = getCanvasPos(e);
+  });
+  window.addEventListener('mouseup', () => { mouseDown = false; });
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
+      e.preventDefault();
+    }
+    keys[e.code] = true;
+    keys[e.key] = true;
+
+    if (state === 'menu') {
+      if (e.key === ' ' || e.key === 'Enter') startNewGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'r' || e.key === 'R') startNewGame();
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+    keys[e.key] = false;
+  });
+
+  function update(dt) {
+    animTime += dt;
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    updatePlanetPositions(dt);
+
+    // Update beacons
+    for (let i = 0; i < beacons.length; i++) {
+      const b = beacons[i];
+      b.angle += b.spd * dt;
+      b.phase += dt * 4.5;
+      b.x = CX + Math.cos(b.angle) * b.rx;
+      b.y = CY + Math.sin(b.angle) * b.ry;
+    }
+
+    // Update asteroids
+    for (let i = 0; i < asteroids.length; i++) {
+      const a = asteroids[i];
+      a.angle += a.spd * dt;
+      a.rot += dt * 1.8;
+      a.x = CX + Math.cos(a.angle) * a.rx;
+      a.y = CY + Math.sin(a.angle) * a.ry;
+    }
+
+    // Particles & floating texts
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const f = floatTexts[i];
+      f.y -= 24 * dt;
+      f.life -= dt;
+      if (f.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    if (state === 'menu') {
+      // Gentle orbital demo for probe
+      const ang = animTime * 0.65;
+      probe.x = CX + Math.cos(ang) * 168;
+      probe.y = CY + Math.sin(ang) * 128;
+      probe.angle = Math.atan2(Math.cos(ang) * 128, -Math.sin(ang) * 168);
+      trailAcc += dt;
+      if (trailAcc >= 0.04) {
+        trailAcc = 0;
+        trail.push({ x: probe.x, y: probe.y });
+        if (trail.length > 36) trail.shift();
+      }
+      return;
+    }
+
+    if (state !== 'playing') return;
+
+    // Multiplier decay
+    if (mult > 1) {
+      multTimer -= dt;
+      if (multTimer <= 0) {
+        mult = Math.max(1, mult - 1);
+        multTimer = mult > 1 ? 4.5 : 0;
+      }
+    }
+
+    // Probe controls
+    if (probe.invuln > 0) probe.invuln = Math.max(0, probe.invuln - dt);
+    const rotSpd = 4.4;
+    if (keys['ArrowLeft'] || keys['KeyA']) probe.angle -= rotSpd * dt;
+    if (keys['ArrowRight'] || keys['KeyD']) probe.angle += rotSpd * dt;
+
+    let thrusting = !!(keys['ArrowUp'] || keys['KeyW'] || keys['Space']);
+    if (mouseDown) {
+      const targetAng = Math.atan2(mousePos.y - probe.y, mousePos.x - probe.x);
+      let diff = targetAng - probe.angle;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      probe.angle += Math.max(-rotSpd * 1.4 * dt, Math.min(rotSpd * 1.4 * dt, diff));
+      thrusting = true;
+    }
+    probe.thrusting = thrusting;
+
+    const THRUST = 235;
+    if (thrusting) {
+      probe.vx += Math.cos(probe.angle) * THRUST * dt;
+      probe.vy += Math.sin(probe.angle) * THRUST * dt;
+      if (Math.random() < 0.7) {
+        particles.push({
+          x: probe.x - Math.cos(probe.angle) * 10,
+          y: probe.y - Math.sin(probe.angle) * 10,
+          vx: -Math.cos(probe.angle) * (60 + Math.random() * 50) + (Math.random() - 0.5) * 30,
+          vy: -Math.sin(probe.angle) * (60 + Math.random() * 50) + (Math.random() - 0.5) * 30,
+          life: 0.18, color: Math.random() < 0.5 ? '#38bdf8' : '#fde047', size: 2
+        });
+      }
+    }
+    if (keys['ArrowDown'] || keys['KeyS']) {
+      probe.vx *= Math.max(0, 1 - 1.8 * dt);
+      probe.vy *= Math.max(0, 1 - 1.8 * dt);
+    }
+
+    // Sun orbital gravity
+    const dxSun = CX - probe.x;
+    const dySun = CY - probe.y;
+    const dSunSq = dxSun * dxSun + dySun * dySun;
+    const dSun = Math.sqrt(dSunSq) || 1;
+    const sunAcc = 2400000 / (dSunSq + 2600);
+    probe.vx += (dxSun / dSun) * sunAcc * dt;
+    probe.vy += (dySun / dSun) * sunAcc * dt;
+
+    // Planet gravity & slingshot boost
+    for (let i = 0; i < planets.length; i++) {
+      const pl = planets[i];
+      const dxp = pl.x - probe.x;
+      const dyp = pl.y - probe.y;
+      const dpSq = dxp * dxp + dyp * dyp;
+      const dp = Math.sqrt(dpSq) || 1;
+      if (dp < 115) {
+        const pAcc = (pl.grav * 5) / (dpSq + 750);
+        probe.vx += (dxp / dp) * pAcc * dt;
+        probe.vy += (dyp / dp) * pAcc * dt;
+      }
+
+      // Planet slingshot pass check
+      if (dp < pl.r + 34 && pl.slingshotCd <= 0) {
+        pl.slingshotCd = 2.6;
+        mult = Math.min(10, mult + 1);
+        multTimer = 7.5;
+        addScore(50);
+        // Slingshot tangential kick
+        const spd = Math.hypot(probe.vx, probe.vy) || 1;
+        probe.vx += (probe.vx / spd) * 48;
+        probe.vy += (probe.vy / spd) * 48;
+        spawnBurst(probe.x, probe.y, ['#38bdf8', '#fde047', pl.c2], 14);
+        addFloat(pl.x, pl.y - pl.r - 10, 'SLINGSHOT +50 x' + mult, '#38bdf8');
+      }
+
+      // Gentle atmosphere bounce if brushing planet surface
+      if (dp < pl.r + 7) {
+        const nx = (probe.x - pl.x) / dp;
+        const ny = (probe.y - pl.y) / dp;
+        probe.x = pl.x + nx * (pl.r + 8);
+        probe.y = pl.y + ny * (pl.r + 8);
+        const dot = probe.vx * nx + probe.vy * ny;
+        if (dot < 0) {
+          probe.vx -= 1.6 * dot * nx;
+          probe.vy -= 1.6 * dot * ny;
+        }
+      }
+    }
+
+    // Gentle speed cap for controllability
+    const curSpd = Math.hypot(probe.vx, probe.vy);
+    const MAX_SPD = 290;
+    if (curSpd > MAX_SPD) {
+      probe.vx = (probe.vx / curSpd) * MAX_SPD;
+      probe.vy = (probe.vy / curSpd) * MAX_SPD;
+    }
+
+    probe.x += probe.vx * dt;
+    probe.y += probe.vy * dt;
+
+    // Soft outer viewport boundary tether
+    if (probe.x < 16) { probe.x = 16; probe.vx = Math.abs(probe.vx) * 0.75 + 20; }
+    if (probe.x > W - 16) { probe.x = W - 16; probe.vx = -Math.abs(probe.vx) * 0.75 - 20; }
+    if (probe.y < 38) { probe.y = 38; probe.vy = Math.abs(probe.vy) * 0.75 + 20; }
+    if (probe.y > H - 16) { probe.y = H - 16; probe.vy = -Math.abs(probe.vy) * 0.75 - 20; }
+
+    // Dotted cyan trajectory trail
+    trailAcc += dt;
+    if (trailAcc >= 0.045) {
+      trailAcc = 0;
+      trail.push({ x: probe.x, y: probe.y });
+      if (trail.length > 40) trail.shift();
+    }
+
+    // Collect golden beacons
+    for (let i = beacons.length - 1; i >= 0; i--) {
+      const b = beacons[i];
+      if (Math.hypot(b.x - probe.x, b.y - probe.y) < 19) {
+        const pts = 20 * mult;
+        addScore(pts);
+        multTimer = Math.max(multTimer, 6.5);
+        spawnBurst(b.x, b.y, ['#fde047', '#fef08a', '#ffffff'], 12);
+        addFloat(b.x, b.y - 8, '+' + pts, '#fde047');
+        beacons.splice(i, 1);
+        spawnBeacon();
+      }
+    }
+
+    // Sun collision
+    if (Math.hypot(probe.x - CX, probe.y - CY) < SUN_R + 5) {
+      damageProbe('SOLAR FLARE!');
+      return;
+    }
+
+    // Asteroid collision
+    for (let i = 0; i < asteroids.length; i++) {
+      const a = asteroids[i];
+      if (Math.hypot(probe.x - a.x, probe.y - a.y) < a.r + 7) {
+        damageProbe('DEBRIS HIT!');
+        return;
+      }
+    }
+
+    // Gently scale asteroid hazard count up to 7
+    const wantAst = Math.min(7, 5 + Math.floor(score / 800));
+    if (asteroids.length < wantAst && Math.random() < dt * 0.5) {
+      spawnAsteroid();
+    }
+  }
+
+  function drawSun() {
+    const pulse = Math.round(Math.sin(animTime * 4) * 2);
+    // Outer soft corona glow
+    fillPixelCircle(CX, CY, SUN_R + 10 + pulse, 'rgba(249, 115, 22, 0.22)');
+    fillPixelCircle(CX, CY, SUN_R + 5, 'rgba(251, 146, 60, 0.42)');
+    fillPixelCircle(CX, CY, SUN_R, '#ea580c');
+    fillPixelCircle(CX, CY, SUN_R - 4, '#f97316');
+    fillPixelCircle(CX, CY, SUN_R - 10, '#facc15');
+    fillPixelCircle(CX, CY, SUN_R - 16, '#fef08a');
+    // Pixel solar flare pixels
+    const flareAng = animTime * 1.4;
+    for (let k = 0; k < 6; k++) {
+      const a = flareAng + (k * Math.PI) / 3;
+      const fx = Math.round(CX + Math.cos(a) * (SUN_R + 3 + (k % 2) * 3));
+      const fy = Math.round(CY + Math.sin(a) * (SUN_R + 3 + (k % 2) * 3));
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(fx - 2, fy - 2, 4, 4);
+    }
+  }
+
+  function drawOrbits() {
+    ctx.save();
+    ctx.setLineDash([5, 6]);
+    ctx.lineWidth = 1;
+    for (let i = 0; i < ORBITS.length; i++) {
+      const o = ORBITS[i];
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(CX, CY, o.rx, o.ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPlanets() {
+    for (let i = 0; i < planets.length; i++) {
+      const p = planets[i];
+      const px = Math.round(p.x), py = Math.round(p.y);
+
+      // Slingshot zone subtle ring when probe is approaching
+      if (probe && Math.hypot(probe.x - px, probe.y - py) < p.r + 72) {
+        ctx.strokeStyle = p.slingshotCd > 0 ? 'rgba(148,163,184,0.22)' : 'rgba(56, 189, 248, 0.5)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r + 32, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Back half of ring for Saturn
+      if (p.ring) {
+        ctx.strokeStyle = '#d8b4fe';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(px, py, p.r + 11, p.r * 0.42, -0.35, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      fillPixelCircle(px, py, p.r, p.c1);
+      fillPixelCircle(px - 2, py - 2, Math.max(3, p.r - 3), p.c2);
+      // Pixel surface detail (continents / bands)
+      ctx.fillStyle = p.c3;
+      ctx.fillRect(px - Math.floor(p.r * 0.4), py - 3, Math.floor(p.r * 0.7), 3);
+      ctx.fillRect(px - 1, py + 2, Math.floor(p.r * 0.5), 3);
+
+      // Front half of ring
+      if (p.ring) {
+        ctx.strokeStyle = '#f3e8ff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(px, py, p.r + 11, p.r * 0.42, -0.35, 0, Math.PI);
+        ctx.stroke();
+      }
+
+      // Tiny Earth moon
+      if (p.moon) {
+        const mx = Math.round(px + Math.cos(p.moonAngle) * (p.r + 9));
+        const my = Math.round(py + Math.sin(p.moonAngle) * (p.r + 9));
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(mx - 2, my - 2, 4, 4);
+      }
+    }
+  }
+
+  function drawProbe() {
+    if (!probe || state === 'terminal') return;
+    if (probe.invuln > 0 && Math.floor(animTime * 16) % 2 === 0) return;
+
+    // Cyan dotted trajectory trail
+    for (let i = 0; i < trail.length; i++) {
+      const alpha = (i + 1) / trail.length;
+      ctx.fillStyle = `rgba(56, 189, 248, ${(alpha * 0.85).toFixed(2)})`;
+      const sz = i > trail.length - 10 ? 3 : 2;
+      ctx.fillRect(Math.floor(trail[i].x - sz / 2), Math.floor(trail[i].y - sz / 2), sz, sz);
+    }
+
+    // Crisp white triangular pixel probe
+    ctx.save();
+    ctx.translate(Math.round(probe.x), Math.round(probe.y));
+    ctx.rotate(probe.angle);
+
+    // Thruster flame
+    if (probe.thrusting) {
+      const fl = 6 + (Math.floor(animTime * 28) % 3) * 3;
+      ctx.fillStyle = '#f97316';
+      ctx.fillRect(-10 - fl, -3, fl + 4, 6);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(-8 - Math.floor(fl * 0.6), -2, Math.floor(fl * 0.6) + 2, 4);
+    }
+
+    // Crisp triangular hull
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(11, 0);
+    ctx.lineTo(-8, -7);
+    ctx.lineTo(-5, 0);
+    ctx.lineTo(-8, 7);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cyan cockpit accent
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(-1, -2, 5, 4);
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#0d1024';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    if (shakeTime > 0) {
+      const mag = Math.ceil(shakeTime * 16);
+      ctx.translate(Math.floor((Math.random() - 0.5) * mag), Math.floor((Math.random() - 0.5) * mag));
+    }
+
+    // Stars
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      if (Math.sin(animTime * 2.5 + s.phase) > -0.7) {
+        ctx.fillStyle = s.col;
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+      }
+    }
+
+    drawOrbits();
+    drawSun();
+    drawPlanets();
+
+    // Collectible golden orbital beacons
+    for (let i = 0; i < beacons.length; i++) {
+      const b = beacons[i];
+      const bx = Math.round(b.x), by = Math.round(b.y);
+      const glow = Math.sin(b.phase) > 0 ? 1 : 0;
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.3)';
+      ctx.fillRect(bx - 7 - glow, by - 7 - glow, 14 + glow * 2, 14 + glow * 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(bx - 2, by - 6, 4, 12);
+      ctx.fillRect(bx - 6, by - 2, 12, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(bx - 2, by - 2, 4, 4);
+    }
+
+    // Asteroids / debris
+    for (let i = 0; i < asteroids.length; i++) {
+      const a = asteroids[i];
+      const ax = Math.round(a.x), ay = Math.round(a.y);
+      fillPixelCircle(ax, ay, a.r, '#475569');
+      fillPixelCircle(ax - 1, ay - 1, Math.max(3, a.r - 2), '#64748b');
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(ax - 2, ay - 2, 3, 3);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(ax + 1, ay + 1, 3, 3);
+    }
+
+    drawProbe();
+
+    // Particles & floating texts
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+    }
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < floatTexts.length; i++) {
+      const f = floatTexts[i];
+      ctx.fillStyle = '#090b16';
+      ctx.fillText(f.text, Math.floor(f.x) + 1, Math.floor(f.y) + 1);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, Math.floor(f.x), Math.floor(f.y));
+    }
+
+    ctx.restore();
+
+    // Top HUD
+    // Top-left multiplier badge (×1..×10)
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.8)';
+    ctx.fillRect(12, 10, 92, 34);
+    ctx.strokeStyle = mult > 1 ? '#fde047' : '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(12, 10, 92, 34);
+    ctx.fillStyle = mult > 1 ? '#fde047' : '#cbd5e1';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('x' + mult, 58, 24);
+    // Combo decay bar
+    if (mult > 1) {
+      const pct = Math.max(0, Math.min(1, multTimer / 7.5));
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(16, 38, Math.floor(84 * pct), 3);
+    }
+
+    // Top-right Score & Hull Hearts
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.8)';
+    ctx.fillRect(W - 216, 10, 204, 34);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(W - 216, 10, 204, 34);
+
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(Math.floor(score)).padStart(4, '0'), W - 204, 27);
+
+    for (let h = 0; h < 3; h++) {
+      drawPixelHeart(W - 96 + h * 26, 20, 2.5, h < hearts ? '#ef4444' : '#334155');
+    }
+
+    // Menu Overlay
+    if (state === 'menu') {
+      ctx.fillStyle = 'rgba(10, 14, 30, 0.72)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#181d38';
+      ctx.fillRect(105, 108, 430, 264);
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(105, 108, 430, 264);
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 34px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SOLAR SLINGSHOT', W / 2, 158);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText('A/D OR LEFT/RIGHT: ROTATE   W/UP/SPACE: THRUST', W / 2, 202);
+      ctx.fillText('OR CLICK & HOLD TO THRUST TOWARD CURSOR', W / 2, 224);
+      ctx.fillText('SLINGSHOT PAST PLANETS FOR x10! AVOID SUN & DEBRIS', W / 2, 246);
+
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 84, 282, 168, 44);
+      ctx.strokeStyle = '#bbf7d0';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W / 2 - 84, 282, 168, 44);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText('PLAY', W / 2, 305);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px monospace';
+      ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, 348);
+    }
+
+    // Terminal Overlay
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(10, 14, 30, 0.82)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#181d38';
+      ctx.fillRect(130, 128, 380, 224);
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(130, 128, 380, 224);
+
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 34px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('GAME OVER', W / 2, 174);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('FINAL SCORE: ' + Math.floor(score), W / 2, 222);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('BEST SCORE:  ' + Math.floor(bestScore), W / 2, 250);
+
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(W / 2 - 90, 280, 180, 42);
+      ctx.strokeStyle = '#bfdbfe';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(W / 2 - 90, 280, 180, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText('PLAY AGAIN', W / 2, 302);
+    }
+  }
+
+  initMenuDemo();
+
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

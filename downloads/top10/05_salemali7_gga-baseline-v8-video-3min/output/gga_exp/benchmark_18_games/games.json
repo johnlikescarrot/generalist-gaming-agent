@@ -1,0 +1,296 @@
+{
+  "comment": "18-game pixel-art benchmark suite modeled after the 2x9 Generalist Gaming Agents (GGA) diagram.",
+  "default_viewport": [640, 480],
+  "default_minutes": 10,
+  "games": {
+    "grid_tactics": {
+      "title": "Grid Tactics",
+      "genre": "Tactics",
+      "description": "Turn-based tactical RPG on a forested river grid. Command numbered blue allied squads to outmaneuver and defeat numbered red enemy squads across escalating tactical maps. Score is damage dealt plus enemy defeats and stage clears.",
+      "controls": "Click PLAY or press Space/Enter to start. Click a blue unit (or use Arrows/Tab + Space) to select it, then click a highlighted tile to move or an adjacent red unit to attack. Press E or click END TURN to finish your turn.",
+      "split": "private",
+      "published": false,
+      "entry": "grid_tactics/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 600,
+        "floor": 0
+      }
+    },
+    "cavern_starfighter": {
+      "title": "Cavern Starfighter",
+      "genre": "Shooter",
+      "description": "Horizontal scrolling space-cavern shoot-'em-up. Pilot your white starfighter through jagged rock caverns, blasting alien waves, asteroids, and bosses while collecting weapon power pods. Maximize score.",
+      "controls": "Click PLAY or press Space/Enter to start. Move with WASD or Arrow keys. Hold Space, Z, or Left Mouse Button to fire lasers (press F to toggle autofire).",
+      "split": "private",
+      "published": false,
+      "entry": "cavern_starfighter/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 15000,
+        "floor": 0
+      }
+    },
+    "pixel_solitaire": {
+      "title": "Pixel Solitaire",
+      "genre": "Card",
+      "description": "Classic Klondike Solitaire rendered in crisp pixel art on an emerald felt table. Build the four suit foundations from Ace to King using alternating-color descending tableau runs. Maximize score.",
+      "controls": "Click PLAY or press Space/Enter to start. Click the stock pile to draw, click or drag cards between tableau columns and foundations, click a selected card again to auto-move, press H for a hint, or R to redeal.",
+      "split": "private",
+      "published": false,
+      "entry": "pixel_solitaire/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1200,
+        "floor": 0
+      }
+    },
+    "solar_slingshot": {
+      "title": "Solar Slingshot",
+      "genre": "Physics",
+      "description": "Orbital gravity arcade game around a glowing pixel sun and orbiting planets. Use thrust and planetary gravity slingshots to chain combo multipliers while collecting orbital beacons without crashing into the sun or debris.",
+      "controls": "Click PLAY or press Space/Enter to start. Steer with Left/Right (or A/D) and thrust with Up/W/Space, or click/hold the mouse to thrust toward the cursor.",
+      "split": "private",
+      "published": false,
+      "entry": "solar_slingshot/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1000,
+        "floor": 0
+      }
+    },
+    "smash_platforms": {
+      "title": "Smash Platforms",
+      "genre": "Fighter",
+      "description": "Four-fighter platform brawler on three floating neon-green stages. Rack up percentage damage on rival fighters and smash them past the blast zones for KOs while keeping your own stocks intact.",
+      "controls": "Click PLAY or press Space/Enter to start. Move with A/D or Left/Right, jump and double-jump with W/Up/Space, quick attack with J/Z/Left-Click, heavy smash with K/X/Right-Click.",
+      "split": "private",
+      "published": false,
+      "entry": "smash_platforms/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1200,
+        "floor": 0
+      }
+    },
+    "marble_contraption": {
+      "title": "Marble Contraption",
+      "genre": "Physics Puzzle",
+      "description": "Rube Goldberg physics puzzle workshop. Position and angle adjustable yellow-framed bounce planks to guide a green marble from the top-left dispenser pipe through golden stars and into the red target pot.",
+      "controls": "Click PLAY or press Space/Enter to start. Click/drag highlighted planks (or press Tab to select, Arrows/WASD to move, Q/E to rotate), then press Space or click LAUNCH to drop the marble.",
+      "split": "private",
+      "published": false,
+      "entry": "marble_contraption/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 800,
+        "floor": 0
+      }
+    },
+    "midnight_escape": {
+      "title": "Midnight Escape",
+      "genre": "Adventure",
+      "description": "Point-and-click pixel room escape adventure. Search moonlit rooms, collect tools and keys into your inventory bar, solve desk safes and bookshelf clues, and unlock the exit doors before time expires.",
+      "controls": "Click PLAY or press Space/Enter to start. Click objects in the room to inspect or interact, click inventory slots (or press 1-6) to equip items, or cycle hotspots with Arrows/Tab and press Space.",
+      "split": "private",
+      "published": false,
+      "entry": "midnight_escape/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 600,
+        "floor": 0
+      }
+    },
+    "grapple_arena": {
+      "title": "Grapple Arena",
+      "genre": "Action",
+      "description": "Top-down dungeon survival arena with grapple-tether combat. Dodge swarming green and purple monsters, blast them with energy bolts, and fire grapple dashes to slam foes and build flame streak multipliers.",
+      "controls": "Click PLAY or press Space/Enter to start. Move with WASD or Arrow keys, aim with the mouse, Left-Click to shoot, Right-Click or Space to grapple-dash.",
+      "split": "private",
+      "published": false,
+      "entry": "grapple_arena/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1000,
+        "floor": 0
+      }
+    },
+    "micro_metro": {
+      "title": "Micro Metro",
+      "genre": "Simulation",
+      "description": "Top-down pixel city builder. Zone Residential, Commercial, Industrial, Park, and Power blocks along a road grid to maximize population and treasury while balancing power supply and neighborhood happiness.",
+      "controls": "Click PLAY or press Space/Enter to start. Press 1-5 (or click bottom zone buttons) to select a zone type, then click empty lots to build or existing lots to upgrade (press 6 to bulldoze).",
+      "split": "private",
+      "published": false,
+      "entry": "micro_metro/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 2000,
+        "floor": 0
+      }
+    },
+    "moonlight_runner": {
+      "title": "Moonlight Runner",
+      "genre": "Platformer",
+      "description": "Starry night-moon side-scrolling platformer. Run across grass-topped brick ledges, jump over spike pits, stomp patrolling red slimes, and collect spinning gold coins across 3 hearts. Maximize score.",
+      "controls": "Click PLAY or press Space/Enter to start. Hold Left/Right (or A/D) to run, press and hold Space/Up/W for variable-height jumps (press again mid-air to double-jump). Stomp red slimes from above.",
+      "split": "private",
+      "published": false,
+      "entry": "moonlight_runner/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1000,
+        "floor": 0
+      }
+    },
+    "castle_clash": {
+      "title": "Castle Clash",
+      "genre": "Strategy",
+      "description": "Lane-based castle siege card strategy. Spend regenerating mana to deploy knights, archers, paladins, and fireball spells from your blue fortress to overwhelm the red fortress across escalating sieges.",
+      "controls": "Click PLAY or press Space/Enter to start. Click one of the 4 bottom cards or press keys 1, 2, 3, or 4 when you have enough mana to deploy troops or cast Fireball.",
+      "split": "private",
+      "published": false,
+      "entry": "castle_clash/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1200,
+        "floor": 0
+      }
+    },
+    "hex_dominion": {
+      "title": "Hex Dominion",
+      "genre": "Strategy",
+      "description": "Turn-based hexagonal territory conquest. Command numbered blue army hexes to attack adjacent neutral and red territories, earn end-of-turn reinforcements for connected clusters, and conquer maps.",
+      "controls": "Click PLAY or press Space/Enter to start. Click a blue hex with strength 2 or higher, then click an adjacent enemy or neutral hex to attack. Click END TURN or press E/Space to reinforce and pass to AI.",
+      "split": "private",
+      "published": false,
+      "entry": "hex_dominion/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 800,
+        "floor": 0
+      }
+    },
+    "slime_crypt_3d": {
+      "title": "Slime Crypt 3D",
+      "genre": "Dungeon Crawler",
+      "description": "First-person pseudo-3D pixel dungeon crawler. Explore torchlit brick corridors, slay green slimes, collect golden keys, open treasure chests, drink blue potions, and unlock wooden exit doors to descend deeper.",
+      "controls": "Click PLAY or press Space/Enter to start. Press W/Up to step forward, S/Down to step back, A/Left and D/Right to turn 90 degrees, Space or Click to attack/open/pickup, Q or H to drink a potion.",
+      "split": "private",
+      "published": false,
+      "entry": "slime_crypt_3d/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 800,
+        "floor": 0
+      }
+    },
+    "gear_danmaku": {
+      "title": "Gear Danmaku",
+      "genre": "Bullet Hell",
+      "description": "Vertical bullet-hell boss shooter. Weave your tiny starfighter through spiral rainbow bullet curtains fired by a giant rotating mechanical gear boss while unleashing vertical lasers to clear boss phases.",
+      "controls": "Click PLAY or press Space/Enter to start. Move with WASD or Arrow keys, hold Shift for slow focus movement, auto-fire is active (hold Space/Click for overdrive), press B or X for a screen-clear bomb.",
+      "split": "private",
+      "published": false,
+      "entry": "gear_danmaku/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 10000,
+        "floor": 0
+      }
+    },
+    "pixel_harvest": {
+      "title": "Pixel Harvest",
+      "genre": "Farming Sim",
+      "description": "Real-time pixel farming simulator. Plant wheat, pumpkins, and moonberries across 24 soil plots, water them for rapid growth, harvest ripe crops for gold, and maximize your seasonal earnings.",
+      "controls": "Click PLAY or press Space/Enter to start. Walk with WASD/Arrows and press Space to plant/water/harvest, or simply click any soil plot directly. Press 1-3 to pick seed type and B to buy seeds.",
+      "split": "private",
+      "published": false,
+      "entry": "pixel_harvest/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 2500,
+        "floor": 0
+      }
+    },
+    "vault_prism": {
+      "title": "Vault Prism",
+      "genre": "Puzzle",
+      "description": "Top-down dungeon crate and gem puzzle. Navigate dark brick chambers, collect glowing orange diamonds, push emerald prism blocks onto cyan pressure pads, and step through the unlocked exit portal.",
+      "controls": "Click PLAY or press Space/Enter to start. Tap Arrow keys or WASD (or click adjacent tiles) to move and push crates. Press U to undo the last move or R to reset the current room.",
+      "split": "private",
+      "published": false,
+      "entry": "vault_prism/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 900,
+        "floor": 0
+      }
+    },
+    "shroom_quest": {
+      "title": "Shroom Quest",
+      "genre": "RPG",
+      "description": "Turn-based pixel JRPG battle arena. Lead an orange fox-warrior against giant spotted mushrooms and escalating bosses by choosing tactical Strikes, Guards against charged attacks, Heals, and Lightning Bolts.",
+      "controls": "Click PLAY or press Space/Enter to start. Click the 4 bottom skill buttons or press 1 (Strike), 2 (Guard), 3 (Heal), or 4 (Lightning Bolt) on your turn.",
+      "split": "private",
+      "published": false,
+      "entry": "shroom_quest/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1000,
+        "floor": 0
+      }
+    },
+    "radar_bastion": {
+      "title": "Radar Bastion",
+      "genre": "Tower Defense",
+      "description": "Circular radar wave defense. Aim your central core's red defense lasers at incoming alien drones while building and upgrading automated turrets along the 8 neon-green perimeter ring nodes.",
+      "controls": "Click PLAY or press Space/Enter to start. Aim with the mouse and click/hold (or press Space) to fire core lasers. Click any glowing green ring node to build or upgrade turrets (1=Laser, 2=Pulse). Press E for EMP shockwave.",
+      "split": "private",
+      "published": false,
+      "entry": "radar_bastion/index.html",
+      "viewport": [640, 480],
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 1200,
+        "floor": 0
+      }
+    }
+  }
+}
+

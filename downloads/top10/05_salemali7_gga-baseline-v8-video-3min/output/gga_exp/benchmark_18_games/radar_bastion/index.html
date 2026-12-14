@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Radar Bastion</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  function addScore(pts) {
+    if (!Number.isFinite(pts) || pts <= 0) return;
+    score += pts;
+    if (score > bestScore) bestScore = score;
+  }
+
+  // Arena Geometry
+  const CX = 320, CY = 244;
+  const RADAR_R = 148;
+  const CORE_R = 24;
+  const NODE_R = 15;
+
+  // Turret Blueprints
+  const TURRET_TYPES = [
+    { id: 0, key: '1', name: 'LASER', cost: 50, range: 175, rate: 0.42, dmg: 11, color: '#38bdf8', accent: '#bae6fd' },
+    { id: 1, key: '2', name: 'PULSE', cost: 80, range: 195, rate: 1.05, dmg: 24, splash: 42, color: '#f59e0b', accent: '#fde047' }
+  ];
+  const UPGRADE_COST = 60;
+
+  // Bottom HUD clickable buttons
+  const BTN_LASER = { x: 14,  y: 444, w: 146, h: 30 };
+  const BTN_PULSE = { x: 168, y: 444, w: 146, h: 30 };
+  const BTN_EMP   = { x: 326, y: 444, w: 184, h: 30 };
+
+  // Game State
+  let coreHp = 20;
+  let maxCoreHp = 20;
+  let credits = 150;
+  let wave = 1;
+  let waveSpawnQueue = [];
+  let spawnTimer = 0;
+  let waveClearTimer = 0;
+  let selectedTurret = 0;
+
+  let empCharge = 100; // 0..100, starts ready!
+  let empWave = null;  // { r, maxR, alpha }
+
+  let radarAngle = 0;
+  let coreAimAngle = -Math.PI / 2;
+  let coreFireCooldown = 0;
+  let coreFlash = 0;
+  let coreHitFlash = 0;
+  let animTime = 0;
+  let shakeTimer = 0;
+
+  // 8 perimeter build nodes around green radar circle
+  let nodes = [];
+  let enemies = [];
+  let projectiles = [];
+  let lasers = []; // Instant visual beam lines
+  let particles = [];
+  let floatTexts = [];
+
+  // Input state
+  let mouseX = CX, mouseY = CY - 80;
+  let mouseMoved = false;
+  let mouseDown = false;
+  let hoverNode = -1;
+  const keys = Object.create(null);
+
+  let toastText = '';
+  let toastTimer = 0;
+
+  function initNodes() {
+    nodes = [];
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4 - Math.PI / 2;
+      nodes.push({
+        idx: i,
+        angle: ang,
+        x: Math.round(CX + Math.cos(ang) * RADAR_R),
+        y: Math.round(CY + Math.sin(ang) * RADAR_R),
+        turret: null // { type, level, cooldown, aimAngle }
+      });
+    }
+  }
+
+  function buildWaveQueue(w) {
+    const q = [];
+    const total = 7 + w * 3;
+    for (let i = 0; i < total; i++) {
+      const r = Math.random();
+      if (w >= 4 && i === total - 1 && w % 4 === 0) {
+        q.push('dreadnought');
+      } else if (w >= 3 && r < 0.22) {
+        q.push('cruiser');
+      } else if (w >= 2 && r < 0.52) {
+        q.push('striker');
+      } else {
+        q.push('scout');
+      }
+    }
+    return q;
+  }
+
+  function spawnEnemyFromType(type) {
+    // Spawn along 1 of 8 outer approach pathways (with small angle spread)
+    const lane = Math.floor(Math.random() * 8);
+    const ang = (lane * Math.PI) / 4 + (Math.random() - 0.5) * 0.32;
+    const dist = 345;
+    const sx = CX + Math.cos(ang) * dist;
+    const sy = CY + Math.sin(ang) * dist;
+    const waveScale = 1 + (wave - 1) * 0.14;
+
+    let hp = 18, speed = 46, radius = 9, dmg = 1, reward = 12, pts = 10, color = '#ff3b7f';
+    if (type === 'striker') {
+      hp = 34; speed = 38; radius = 11; dmg = 1; reward = 18; pts = 15; color = '#ff8c29';
+    } else if (type === 'cruiser') {
+      hp = 78; speed = 26; radius = 14; dmg = 2; reward = 30; pts = 25; color = '#c056ff';
+    } else if (type === 'dreadnought') {
+      hp = 165; speed = 20; radius = 18; dmg = 3; reward = 45; pts = 30; color = '#ff2a55';
+    }
+
+    const scaledHp = Math.round(hp * waveScale);
+    enemies.push({
+      type,
+      x: sx, y: sy,
+      hp: scaledHp,
+      maxHp: scaledHp,
+      speed,
+      radius,
+      coreDmg: dmg,
+      reward,
+      pts,
+      color,
+      hitFlash: 0,
+      stunTimer: 0
+    });
+  }
+
+  function resetGame() {
+    score = 0;
+    coreHp = 20;
+    maxCoreHp = 20;
+    credits = 150;
+    wave = 1;
+    selectedTurret = 0;
+    empCharge = 100;
+    empWave = null;
+    coreFireCooldown = 0;
+    coreFlash = 0;
+    coreHitFlash = 0;
+    shakeTimer = 0;
+    waveClearTimer = 0;
+    toastText = '';
+    toastTimer = 0;
+
+    enemies = [];
+    projectiles = [];
+    lasers = [];
+    particles = [];
+    floatTexts = [];
+    initNodes();
+
+    waveSpawnQueue = buildWaveQueue(1);
+    spawnTimer = 0.4;
+
+    // Preview drones on menu so the radar arena looks dynamic
+    if (state === 'menu') {
+      spawnEnemyFromType('scout');
+      spawnEnemyFromType('striker');
+      enemies[0].x = CX + 190; enemies[0].y = CY - 95;
+      enemies[1].x = CX - 205; enemies[1].y = CY + 80;
+    }
+  }
+
+  function startGame() {
+    state = 'playing';
+    resetGame();
+  }
+
+  function showToast(msg) {
+    toastText = msg;
+    toastTimer = 1.4;
+  }
+
+  function spawnParticles(x, y, color, count, speed) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = (0.3 + Math.random() * 0.9) * speed;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s,
+        size: Math.random() < 0.5 ? 3 : 4,
+        color,
+        life: 0.28 + Math.random() * 0.35
+      });
+    }
+  }
+
+  function spawnFloat(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 0.9 });
+  }
+
+  function damageEnemy(e, dmg) {
+    e.hp -= dmg;
+    e.hitFlash = 0.12;
+    if (e.hp <= 0) {
+      e.dead = true;
+      credits += e.reward;
+      empCharge = Math.min(100, empCharge + 4);
+      addScore(e.pts);
+      spawnParticles(e.x, e.y, e.color, 12, 105);
+      spawnParticles(e.x, e.y, '#ffe066', 5, 80);
+      spawnFloat(e.x, e.y - 10, `+${e.pts}`, '#73ffba');
+    }
+  }
+
+  function fireCoreLaser() {
+    if (coreFireCooldown > 0) return;
+    coreFireCooldown = 0.16;
+    coreFlash = 0.1;
+
+    // If keyboard Space is used without mouse movement, auto-target nearest drone
+    if (!mouseMoved && enemies.length > 0) {
+      let best = null, bestD = Infinity;
+      for (const e of enemies) {
+        const d = Math.hypot(e.x - CX, e.y - CY);
+        if (d < bestD) { bestD = d; best = e; }
+      }
+      if (best) coreAimAngle = Math.atan2(best.y - CY, best.x - CX);
+    }
+
+    // Twin red laser barrels offset perpendicular to aim angle
+    const cos = Math.cos(coreAimAngle);
+    const sin = Math.sin(coreAimAngle);
+    const pxOff = -sin * 6;
+    const pyOff =  cos * 6;
+
+    // Fire twin fast red laser bolts
+    for (const side of [-1, 1]) {
+      const sx = CX + cos * 22 + pxOff * side;
+      const sy = CY + sin * 22 + pyOff * side;
+      projectiles.push({
+        kind: 'core_laser',
+        x: sx, y: sy,
+        vx: cos * 540,
+        vy: sin * 540,
+        dmg: 9,
+        color: '#ff2e55',
+        life: 0.72
+      });
+    }
+  }
+
+  function interactNode(node) {
+    if (!node.turret) {
+      const bp = TURRET_TYPES[selectedTurret];
+      if (credits >= bp.cost) {
+        credits -= bp.cost;
+        node.turret = {
+          type: bp.id,
+          level: 1,
+          cooldown: 0.2,
+          aimAngle: node.angle
+        };
+        spawnParticles(node.x, node.y, bp.color, 14, 90);
+        spawnFloat(node.x, node.y - 14, `${bp.name} BUILT!`, bp.accent);
+      } else {
+        showToast(`NEED $${bp.cost} FOR ${bp.name}!`);
+      }
+    } else if (node.turret.level < 3) {
+      if (credits >= UPGRADE_COST) {
+        credits -= UPGRADE_COST;
+        node.turret.level++;
+        spawnParticles(node.x, node.y, '#ffe066', 16, 100);
+        spawnFloat(node.x, node.y - 14, `LV ${node.turret.level}!`, '#ffe066');
+      } else {
+        showToast(`NEED $${UPGRADE_COST} TO UPGRADE!`);
+      }
+    } else {
+      showToast('TURRET AT MAX LEVEL (LV 3)!');
+    }
+  }
+
+  function autoBuildSmartNode() {
+    // Helpful hotkey [B] for keyboard play: builds on empty node nearest an enemy, or upgrades
+    const bp = TURRET_TYPES[selectedTurret];
+    const empty = nodes.filter(n => !n.turret);
+    if (empty.length > 0 && credits >= bp.cost) {
+      let chosen = empty[0];
+      if (enemies.length > 0) {
+        let bestD = Infinity;
+        for (const n of empty) {
+          for (const e of enemies) {
+            const d = Math.hypot(e.x - n.x, e.y - n.y);
+            if (d < bestD) { bestD = d; chosen = n; }
+          }
+        }
+      }
+      interactNode(chosen);
+      return;
+    }
+    const upgradable = nodes.find(n => n.turret && n.turret.level < 3);
+    if (upgradable && credits >= UPGRADE_COST) {
+      interactNode(upgradable);
+    }
+  }
+
+  function triggerEMP() {
+    if (state !== 'playing') return;
+    if (empCharge < 100) {
+      showToast(`EMP CHARGING (${Math.floor(empCharge)}%)`);
+      return;
+    }
+    empCharge = 0;
+    empWave = { r: CORE_R, maxR: RADAR_R + 34, alpha: 1.0 };
+    shakeTimer = 0.28;
+    showToast('EMP RADAR SHOCKWAVE!');
+
+    let hits = 0;
+    for (const e of enemies) {
+      const d = Math.hypot(e.x - CX, e.y - CY);
+      if (d <= RADAR_R + 36) {
+        e.stunTimer = 1.4;
+        damageEnemy(e, 48);
+        hits++;
+      }
+    }
+    spawnParticles(CX, CY, '#22ff88', 24, 170);
+    if (hits > 0) spawnFloat(CX, CY - 34, `EMP HIT x${hits}!`, '#22ff88');
+  }
+
+  function getMousePos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  function findNodeAt(x, y) {
+    for (const n of nodes) {
+      if (Math.hypot(x - n.x, y - n.y) <= NODE_R + 6) return n;
+    }
+    return null;
+  }
+
+  canvas.addEventListener('mousemove', e => {
+    const m = getMousePos(e);
+    mouseX = m.x;
+    mouseY = m.y;
+    mouseMoved = true;
+    coreAimAngle = Math.atan2(mouseY - CY, mouseX - CX);
+    const n = findNodeAt(m.x, m.y);
+    hoverNode = n ? n.idx : -1;
+  });
+
+  canvas.addEventListener('mousedown', e => {
+    canvas.focus();
+    const m = getMousePos(e);
+    mouseX = m.x;
+    mouseY = m.y;
+    mouseMoved = true;
+
+    if (state === 'menu' || state === 'terminal') {
+      startGame();
+      return;
+    }
+
+    // Bottom HUD buttons
+    if (m.x >= BTN_LASER.x && m.x <= BTN_LASER.x + BTN_LASER.w && m.y >= BTN_LASER.y && m.y <= BTN_LASER.y + BTN_LASER.h) {
+      selectedTurret = 0;
+      return;
+    }
+    if (m.x >= BTN_PULSE.x && m.x <= BTN_PULSE.x + BTN_PULSE.w && m.y >= BTN_PULSE.y && m.y <= BTN_PULSE.y + BTN_PULSE.h) {
+      selectedTurret = 1;
+      return;
+    }
+    if (m.x >= BTN_EMP.x && m.x <= BTN_EMP.x + BTN_EMP.w && m.y >= BTN_EMP.y && m.y <= BTN_EMP.y + BTN_EMP.h) {
+      triggerEMP();
+      return;
+    }
+
+    // Check 8 perimeter build nodes
+    const node = findNodeAt(m.x, m.y);
+    if (node) {
+      interactNode(node);
+      return;
+    }
+
+    // Otherwise fire central core laser
+    coreAimAngle = Math.atan2(m.y - CY, m.x - CX);
+    mouseDown = true;
+    fireCoreLaser();
+  });
+
+  window.addEventListener('mouseup', () => {
+    mouseDown = false;
+  });
+
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key)) {
+      e.preventDefault();
+    }
+    keys[e.code] = true;
+    if (e.repeat) return;
+
+    if (state === 'menu') {
+      if (e.code === 'Space' || e.code === 'Enter') startGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyR') startGame();
+      return;
+    }
+
+    if (e.code === 'Digit1') selectedTurret = 0;
+    else if (e.code === 'Digit2') selectedTurret = 1;
+    else if (e.code === 'KeyE') triggerEMP();
+    else if (e.code === 'KeyB') autoBuildSmartNode();
+    else if (e.code === 'Space') fireCoreLaser();
+  });
+
+  window.addEventListener('keyup', e => {
+    keys[e.code] = false;
+  });
+
+  function update(dt) {
+    animTime += dt;
+    radarAngle = (radarAngle + dt * 1.45) % (Math.PI * 2);
+
+    if (state !== 'playing') return;
+
+    if (coreFireCooldown > 0) coreFireCooldown -= dt;
+    if (coreFlash > 0) coreFlash -= dt;
+    if (coreHitFlash > 0) coreHitFlash -= dt;
+    if (shakeTimer > 0) shakeTimer -= dt;
+    if (toastTimer > 0) toastTimer -= dt;
+
+    // Passive EMP recharge (~6.5%/s -> 15s full charge, faster with kills)
+    empCharge = Math.min(100, empCharge + dt * 6.5);
+
+    // Keyboard aim rotation
+    if (keys['ArrowLeft'] || keys['KeyA']) { coreAimAngle -= dt * 3.2; mouseMoved = true; }
+    if (keys['ArrowRight'] || keys['KeyD']) { coreAimAngle += dt * 3.2; mouseMoved = true; }
+
+    // Continuous core fire while holding mouse or Space
+    if (mouseDown || keys['Space']) {
+      fireCoreLaser();
+    }
+
+    // EMP expanding shockwave ring
+    if (empWave) {
+      empWave.r += dt * 360;
+      empWave.alpha = Math.max(0, 1 - (empWave.r - CORE_R) / (empWave.maxR - CORE_R));
+      if (empWave.r >= empWave.maxR) empWave = null;
+    }
+
+    // Wave spawning logic
+    if (waveSpawnQueue.length > 0) {
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        const nextType = waveSpawnQueue.shift();
+        spawnEnemyFromType(nextType);
+        spawnTimer = Math.max(0.45, 1.45 - wave * 0.08);
+      }
+    } else if (enemies.length === 0) {
+      if (waveClearTimer <= 0) {
+        // Wave cleared!
+        addScore(100);
+        credits += 45;
+        spawnFloat(CX, CY - 44, `WAVE ${wave} CLEAR! +100`, '#ffe066');
+        showToast(`WAVE ${wave} CLEARED! +100 PTS  +$45`);
+        waveClearTimer = 2.6;
+      } else {
+        waveClearTimer -= dt;
+        if (waveClearTimer <= 0) {
+          wave++;
+          waveSpawnQueue = buildWaveQueue(wave);
+          spawnTimer = 0.4;
+          showToast(`INCOMING WAVE ${wave}!`);
+        }
+      }
+    }
+
+    // Update automated perimeter turrets
+    for (const n of nodes) {
+      const t = n.turret;
+      if (!t) continue;
+      const bp = TURRET_TYPES[t.type];
+      const range = bp.range + (t.level - 1) * 20;
+      const rate = bp.rate * Math.pow(0.84, t.level - 1);
+      const dmg = Math.round(bp.dmg * (1 + (t.level - 1) * 0.45));
+
+      if (t.cooldown > 0) t.cooldown -= dt;
+
+      // Target closest enemy to core within turret range
+      let target = null, bestCoreDist = Infinity;
+      for (const e of enemies) {
+        if (e.dead) continue;
+        const dNode = Math.hypot(e.x - n.x, e.y - n.y);
+        if (dNode <= range) {
+          const dCore = Math.hypot(e.x - CX, e.y - CY);
+          if (dCore < bestCoreDist) { bestCoreDist = dCore; target = e; }
+        }
+      }
+
+      if (target) {
+        t.aimAngle = Math.atan2(target.y - n.y, target.x - n.x);
+        if (t.cooldown <= 0) {
+          t.cooldown = rate;
+          if (t.type === 0) {
+            // Instant cyan laser beam
+            lasers.push({ x1: n.x, y1: n.y, x2: target.x, y2: target.y, color: '#38bdf8', life: 0.11 });
+            damageEnemy(target, dmg);
+            spawnParticles(target.x, target.y, '#7dd3fc', 4, 60);
+          } else {
+            // Pulse Cannon orb with splash damage
+            const ang = t.aimAngle;
+            projectiles.push({
+              kind: 'pulse_orb',
+              x: n.x + Math.cos(ang) * 12,
+              y: n.y + Math.sin(ang) * 12,
+              vx: Math.cos(ang) * 290,
+              vy: Math.sin(ang) * 290,
+              dmg,
+              splash: bp.splash + (t.level - 1) * 10,
+              color: '#f59e0b',
+              life: 1.2
+            });
+          }
+        }
+      }
+    }
+
+    // Update projectiles
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+
+      let hit = false;
+      for (const e of enemies) {
+        if (e.dead) continue;
+        if (Math.hypot(p.x - e.x, p.y - e.y) <= e.radius + (p.kind === 'pulse_orb' ? 7 : 5)) {
+          hit = true;
+          if (p.kind === 'pulse_orb') {
+            spawnParticles(p.x, p.y, '#f59e0b', 12, 110);
+            for (const e2 of enemies) {
+              if (!e2.dead && Math.hypot(e2.x - p.x, e2.y - p.y) <= p.splash) {
+                damageEnemy(e2, p.dmg);
+              }
+            }
+          } else {
+            damageEnemy(e, p.dmg);
+            spawnParticles(p.x, p.y, '#ff6b8b', 4, 65);
+          }
+          break;
+        }
+      }
+
+      if (hit || p.life <= 0 || p.x < -30 || p.x > W + 30 || p.y < -30 || p.y > H + 30) {
+        projectiles.splice(i, 1);
+      }
+    }
+
+    // Update enemies converging on core
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i];
+      if (e.dead) {
+        enemies.splice(i, 1);
+        continue;
+      }
+      if (e.hitFlash > 0) e.hitFlash -= dt;
+      if (e.stunTimer > 0) {
+        e.stunTimer -= dt;
+        continue;
+      }
+
+      const dx = CX - e.x;
+      const dy = CY - e.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= CORE_R + e.radius - 2) {
+        // Reached core!
+        coreHp = Math.max(0, coreHp - e.coreDmg);
+        coreHitFlash = 0.25;
+        shakeTimer = 0.25;
+        spawnParticles(e.x, e.y, '#ff2e55', 14, 120);
+        spawnFloat(CX, CY - 26, `-${e.coreDmg} HP!`, '#ff4d6d');
+        enemies.splice(i, 1);
+        if (coreHp <= 0) {
+          state = 'terminal';
+          return;
+        }
+      } else {
+        e.x += (dx / dist) * e.speed * dt;
+        e.y += (dy / dist) * e.speed * dt;
+      }
+    }
+
+    // Update beam visuals, particles, float texts
+    for (let i = lasers.length - 1; i >= 0; i--) {
+      lasers[i].life -= dt;
+      if (lasers[i].life <= 0) lasers.splice(i, 1);
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.y -= 28 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) floatTexts.splice(i, 1);
+    }
+  }
+
+  function px(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+  }
+
+  function drawArenaBackground() {
+    // Dark cyber-space base
+    px(0, 0, W, H, '#111528');
+
+    // Tactical pixel grid
+    ctx.fillStyle = '#18203d';
+    for (let x = 0; x < W; x += 32) ctx.fillRect(x, 40, 1, H - 80);
+    for (let y = 40; y < H - 40; y += 32) ctx.fillRect(0, y, W, 1);
+
+    // 8 radial enemy approach pathways
+    ctx.strokeStyle = 'rgba(46, 242, 138, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4;
+      ctx.beginPath();
+      ctx.moveTo(CX + Math.cos(ang) * RADAR_R, CY + Math.sin(ang) * RADAR_R);
+      ctx.lineTo(CX + Math.cos(ang) * 340, CY + Math.sin(ang) * 340);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Faint inner range rings
+    ctx.strokeStyle = 'rgba(30, 255, 122, 0.16)';
+    ctx.lineWidth = 1;
+    for (const r of [64, 108]) {
+      ctx.beginPath();
+      ctx.arc(CX, CY, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Sweeping radar scan wedge
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(CX, CY);
+    ctx.arc(CX, CY, RADAR_R, radarAngle - 0.45, radarAngle);
+    ctx.closePath();
+    const grad = ctx.createRadialGradient(CX, CY, 10, CX, CY, RADAR_R);
+    grad.addColorStop(0, 'rgba(34, 255, 136, 0.04)');
+    grad.addColorStop(1, 'rgba(34, 255, 136, 0.22)');
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Crisp leading radar sweep line
+    ctx.strokeStyle = '#3dff9a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(CX, CY);
+    ctx.lineTo(CX + Math.cos(radarAngle) * RADAR_R, CY + Math.sin(radarAngle) * RADAR_R);
+    ctx.stroke();
+    ctx.restore();
+
+    // Bright Glowing Neon-Green Circular Radar Perimeter Ring
+    ctx.strokeStyle = 'rgba(34, 255, 136, 0.24)';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(CX, CY, RADAR_R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#22ff88';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(CX, CY, RADAR_R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Expanding EMP shockwave
+    if (empWave) {
+      ctx.strokeStyle = `rgba(61, 255, 154, ${empWave.alpha})`;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(CX, CY, empWave.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+  function drawNodesAndTurrets() {
+    for (const n of nodes) {
+      const hovered = hoverNode === n.idx && state === 'playing';
+
+      // Range ring preview on hover
+      if (hovered) {
+        const bp = n.turret ? TURRET_TYPES[n.turret.type] : TURRET_TYPES[selectedTurret];
+        const lv = n.turret ? n.turret.level : 1;
+        ctx.strokeStyle = 'rgba(122, 255, 184, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, bp.range + (lv - 1) * 20, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (!n.turret) {
+        // Empty glowing green circular build node
+        const pulse = 0.65 + 0.35 * Math.sin(animTime * 4 + n.idx);
+        ctx.fillStyle = '#0f1b24';
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, NODE_R, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = hovered ? '#ffe066' : (pulse > 0.7 ? '#4dff9e' : '#1fd673');
+        ctx.lineWidth = hovered ? 3 : 2;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, NODE_R, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crisp + icon
+        px(n.x - 5, n.y - 1, 10, 2, hovered ? '#ffe066' : '#4dff9e');
+        px(n.x - 1, n.y - 5, 2, 10, hovered ? '#ffe066' : '#4dff9e');
+      } else {
+        const t = n.turret;
+        const bp = TURRET_TYPES[t.type];
+
+        // Armored turret pad
+        px(n.x - 12, n.y - 12, 24, 24, '#1b2640');
+        px(n.x - 10, n.y - 10, 20, 20, '#2a3a5e');
+        px(n.x - 7,  n.y - 7,  14, 14, bp.color);
+
+        // Rotating turret barrel
+        ctx.save();
+        ctx.translate(n.x, n.y);
+        ctx.rotate(t.aimAngle);
+        if (t.type === 0) {
+          // Twin laser barrels
+          px(2, -5, 13, 3, bp.accent);
+          px(2,  2, 13, 3, bp.accent);
+        } else {
+          // Heavy pulse mortar barrel
+          px(2, -4, 14, 8, '#b45309');
+          px(6, -2, 10, 4, bp.accent);
+        }
+        ctx.restore();
+
+        // Upgrade level golden pips
+        for (let lv = 0; lv < t.level; lv++) {
+          px(n.x - 8 + lv * 6, n.y + 13, 4, 3, '#ffe066');
+        }
+      }
+    }
+  }
+
+  function drawCoreTurret() {
+    // Central Armored Core Hub
+    const hit = coreHitFlash > 0 && Math.floor(animTime * 30) % 2 === 0;
+    const baseCol = hit ? '#ff2e55' : '#233054';
+    const rimCol  = hit ? '#ff8fa3' : '#22ff88';
+
+    // Octagonal armored platform
+    px(CX - 22, CY - 16, 44, 32, baseCol);
+    px(CX - 16, CY - 22, 32, 44, baseCol);
+    px(CX - 18, CY - 18, 36, 36, '#18223d');
+
+    // Glowing core reactor crystal
+    const glow = Math.sin(animTime * 6) > 0 ? '#73ffba' : '#22ff88';
+    px(CX - 10, CY - 10, 20, 20, rimCol);
+    px(CX - 6,  CY - 6,  12, 12, glow);
+    px(CX - 3,  CY - 3,  6,  6,  '#ffffff');
+
+    // Rotating twin red laser turret barrels
+    ctx.save();
+    ctx.translate(CX, CY);
+    ctx.rotate(coreAimAngle);
+    px(-4, -9, 26, 5, '#475569');
+    px(-4,  4, 26, 5, '#475569');
+    px(16, -8, 10, 3, '#ff2e55');
+    px(16,  5, 10, 3, '#ff2e55');
+    if (coreFlash > 0) {
+      px(25, -10, 7, 7, '#ff99aa');
+      px(25,  3,  7, 7, '#ff99aa');
+    }
+    ctx.restore();
+  }
+
+  function drawEnemies() {
+    for (const e of enemies) {
+      const x = Math.floor(e.x), y = Math.floor(e.y);
+      const flash = e.hitFlash > 0;
+      const col = flash ? '#ffffff' : (e.stunTimer > 0 ? '#64f5ff' : e.color);
+
+      if (e.type === 'scout') {
+        // Pixel alien diamond drone
+        px(x - 8, y - 4, 16, 8, col);
+        px(x - 4, y - 8, 8, 16, col);
+        px(x - 3, y - 3, 6, 6, '#ffe066');
+      } else if (e.type === 'striker') {
+        // Winged alien striker
+        px(x - 11, y - 5, 22, 10, col);
+        px(x - 6,  y - 10, 12, 20, col);
+        px(x - 4,  y - 4, 8, 8, '#14182b');
+        px(x - 2,  y - 2, 4, 4, '#fff29c');
+      } else if (e.type === 'cruiser') {
+        // Armored alien cruiser
+        px(x - 14, y - 8, 28, 16, '#581c87');
+        px(x - 11, y - 11, 22, 22, col);
+        px(x - 6,  y - 5, 12, 10, '#14182b');
+        px(x - 4,  y - 3, 8, 6, '#ff94d2');
+      } else {
+        // Dreadnought boss ship
+        px(x - 18, y - 12, 36, 24, '#7f1d1d');
+        px(x - 14, y - 16, 28, 32, col);
+        px(x - 8,  y - 8, 16, 16, '#14182b');
+        px(x - 5,  y - 5, 10, 10, '#ffe066');
+      }
+
+      // Health bar if damaged
+      if (e.hp < e.maxHp) {
+        const bw = e.radius * 2 + 4;
+        px(x - bw / 2, y - e.radius - 7, bw, 4, '#0d1021');
+        px(x - bw / 2 + 1, y - e.radius - 6, Math.floor((bw - 2) * (e.hp / e.maxHp)), 2, '#5ef296');
+      }
+    }
+  }
+
+  function drawCombatFX() {
+    // Automated laser beams
+    for (const l of lasers) {
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(l.x1, l.y1);
+      ctx.lineTo(l.x2, l.y2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Projectiles
+    for (const p of projectiles) {
+      if (p.kind === 'core_laser') {
+        const ang = Math.atan2(p.vy, p.vx);
+        ctx.strokeStyle = '#ff2e55';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - Math.cos(ang) * 14, p.y - Math.sin(ang) * 14);
+        ctx.stroke();
+        px(p.x - 2, p.y - 2, 4, 4, '#ffd6e0');
+      } else {
+        px(p.x - 5, p.y - 5, 10, 10, '#f59e0b');
+        px(p.x - 3, p.y - 3, 6, 6, '#fef08a');
+      }
+    }
+
+    // Particles
+    for (const pt of particles) {
+      px(pt.x, pt.y, pt.size, pt.size, pt.color);
+    }
+
+    // Floating texts
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 12px monospace';
+    for (const ft of floatTexts) {
+      ctx.fillStyle = '#0d1021';
+      ctx.fillText(ft.text, Math.floor(ft.x) + 1, Math.floor(ft.y) + 1);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, Math.floor(ft.x), Math.floor(ft.y));
+    }
+  }
+
+  function drawTopHUD() {
+    px(0, 0, W, 40, '#0c1020');
+    px(0, 38, W, 2, '#1f6e4a');
+
+    // Core HP (top-left) with pixel heart
+    px(14, 13, 6, 6, '#ff3b6b');
+    px(22, 13, 6, 6, '#ff3b6b');
+    px(14, 17, 14, 5, '#ff3b6b');
+    px(17, 22, 8, 4, '#ff3b6b');
+    px(19, 26, 4, 2, '#ff3b6b');
+    ctx.textAlign = 'left';
+    ctx.fillStyle = coreHp <= 5 ? '#ff4d6d' : '#ffffff';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText(`${coreHp}/${maxCoreHp}`, 34, 26);
+
+    // Credits with pixel coin
+    px(116, 13, 14, 14, '#e09f1f');
+    px(118, 15, 10, 10, '#ffe066');
+    ctx.fillStyle = '#ffe066';
+    ctx.fillText(`$${credits}`, 136, 26);
+
+    // Wave progress (top-right)
+    const waveStr = wave <= 8 ? `WAVE ${wave}/8` : `WAVE ${wave} (ENDLESS)`;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#73ffba';
+    ctx.font = 'bold 14px monospace';
+    ctx.fillText(waveStr, 488, 25);
+
+    // Score (top-right)
+    ctx.fillStyle = '#ffe066';
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText(`SCORE: ${Math.floor(score)}`, W - 14, 26);
+  }
+
+  function drawBottomHUD() {
+    px(0, 438, W, 42, '#0c1020');
+    px(0, 438, W, 2, '#1f6e4a');
+
+    // [1] Laser Turret toggle
+    const lAct = selectedTurret === 0;
+    px(BTN_LASER.x, BTN_LASER.y, BTN_LASER.w, BTN_LASER.h, lAct ? '#38bdf8' : '#24304d');
+    px(BTN_LASER.x + 2, BTN_LASER.y + 2, BTN_LASER.w - 4, BTN_LASER.h - 4, lAct ? '#173854' : '#151b30');
+    ctx.textAlign = 'center';
+    ctx.fillStyle = lAct ? '#ffffff' : '#8d9bc9';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText('[1] LASER $50', BTN_LASER.x + BTN_LASER.w / 2, BTN_LASER.y + 19);
+
+    // [2] Pulse Cannon toggle
+    const pAct = selectedTurret === 1;
+    px(BTN_PULSE.x, BTN_PULSE.y, BTN_PULSE.w, BTN_PULSE.h, pAct ? '#f59e0b' : '#24304d');
+    px(BTN_PULSE.x + 2, BTN_PULSE.y + 2, BTN_PULSE.w - 4, BTN_PULSE.h - 4, pAct ? '#4a2b10' : '#151b30');
+    ctx.fillStyle = pAct ? '#ffffff' : '#8d9bc9';
+    ctx.fillText('[2] PULSE $80', BTN_PULSE.x + BTN_PULSE.w / 2, BTN_PULSE.y + 19);
+
+    // [E] EMP Charge bar button
+    const empReady = empCharge >= 100;
+    px(BTN_EMP.x, BTN_EMP.y, BTN_EMP.w, BTN_EMP.h, empReady ? '#22ff88' : '#24304d');
+    px(BTN_EMP.x + 2, BTN_EMP.y + 2, BTN_EMP.w - 4, BTN_EMP.h - 4, '#111b29');
+    const fillW = Math.floor((BTN_EMP.w - 4) * (empCharge / 100));
+    px(BTN_EMP.x + 2, BTN_EMP.y + 2, fillW, BTN_EMP.h - 4, empReady ? '#149e58' : '#1c4d3a');
+    ctx.fillStyle = empReady ? '#ffffff' : '#8de8b5';
+    ctx.fillText(empReady ? '[E] EMP READY!' : `[E] EMP ${Math.floor(empCharge)}%`, BTN_EMP.x + BTN_EMP.w / 2, BTN_EMP.y + 19);
+
+    // Quick hint right
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#8d9bc9';
+    ctx.font = '11px monospace';
+    ctx.fillText('UPGRADE: $60  [B] AUTO', W - 12, 463);
+  }
+
+  function drawOverlay(title, line1, line2, btnLabel) {
+    ctx.fillStyle = 'rgba(13, 16, 33, 0.8)';
+    ctx.fillRect(0, 0, W, H);
+
+    const bw = 446, bh = 240;
+    const bx = (W - bw) / 2, by = (H - bh) / 2;
+    px(bx - 4, by - 4, bw + 8, bh + 8, '#22ff88');
+    px(bx, by, bw, bh, '#111528');
+    px(bx + 4, by + 4, bw - 8, bh - 8, '#18213d');
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#4dff9e';
+    ctx.font = 'bold 34px monospace';
+    ctx.fillText(title, W / 2, by + 56);
+
+    ctx.fillStyle = '#e6eeff';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText(line1, W / 2, by + 96);
+
+    ctx.fillStyle = '#ffe066';
+    ctx.font = '13px monospace';
+    ctx.fillText(line2, W / 2, by + 124);
+
+    const pxBtn = W / 2 - 84, pyBtn = by + 152, pw = 168, ph = 46;
+    px(pxBtn, pyBtn, pw, ph, '#22ff88');
+    px(pxBtn + 3, pyBtn + 3, pw - 6, ph - 6, '#118f4e');
+    px(pxBtn + 3, pyBtn + 3, pw - 6, 4, '#8affbe');
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(btnLabel, W / 2, pyBtn + 30);
+
+    ctx.fillStyle = '#8d9bc9';
+    ctx.font = '12px monospace';
+    ctx.fillText('CLICK OR PRESS SPACE / ENTER', W / 2, by + 222);
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.save();
+    if (shakeTimer > 0) {
+      ctx.translate(Math.round((Math.random() - 0.5) * 8), Math.round((Math.random() - 0.5) * 8));
+    }
+
+    drawArenaBackground();
+    drawNodesAndTurrets();
+    drawCoreTurret();
+    drawEnemies();
+    drawCombatFX();
+
+    // Subtle crosshair at mouse position
+    if (state === 'playing' && mouseMoved && mouseY > 40 && mouseY < 438 && hoverNode === -1) {
+      px(mouseX - 7, mouseY - 1, 5, 2, '#ff4d6d');
+      px(mouseX + 3, mouseY - 1, 5, 2, '#ff4d6d');
+      px(mouseX - 1, mouseY - 7, 2, 5, '#ff4d6d');
+      px(mouseX - 1, mouseY + 3, 2, 5, '#ff4d6d');
+    }
+
+    ctx.restore();
+
+    // Toast banner
+    if (toastTimer > 0 && state === 'playing') {
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 12px monospace';
+      const tw = ctx.measureText(toastText).width + 26;
+      px(W / 2 - tw / 2, 48, tw, 24, 'rgba(12, 16, 32, 0.92)');
+      px(W / 2 - tw / 2, 70, tw, 2, '#22ff88');
+      ctx.fillStyle = '#73ffba';
+      ctx.fillText(toastText, W / 2, 64);
+    }
+
+    drawTopHUD();
+    drawBottomHUD();
+
+    if (state === 'menu') {
+      drawOverlay(
+        'RADAR BASTION',
+        'CLICK / SPACE: FIRE CORE LASERS   |   [E] EMP PULSE',
+        'CLICK GREEN NODES TO BUILD TURRETS ($50/$80) & UPGRADE!',
+        'PLAY'
+      );
+    } else if (state === 'terminal') {
+      drawOverlay(
+        'GAME OVER',
+        `CORE DESTROYED ON WAVE ${wave}   |   SCORE: ${Math.floor(score)}`,
+        `BEST SCORE: ${Math.floor(bestScore)}`,
+        'RETRY'
+      );
+    }
+  }
+
+  resetGame();
+
+  let lastTime = null;
+  function loop(now) {
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

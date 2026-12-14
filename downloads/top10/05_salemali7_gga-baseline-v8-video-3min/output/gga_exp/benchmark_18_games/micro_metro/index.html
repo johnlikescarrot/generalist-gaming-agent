@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Micro Metro</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #0d1021;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    image-rendering: pixelated;
+    display: block;
+    outline: none;
+    max-width: 100%;
+    max-height: 100%;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" tabindex="0"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 640, H = 480;
+
+  // --- GGA Contract ---
+  let state = 'menu'; // 'menu' | 'playing' | 'terminal'
+  let score = 0;
+  let bestScore = 0;
+  function updateScoreValue(val) {
+    if (!Number.isFinite(val)) return;
+    score = Math.max(0, Math.floor(val));
+    if (score > bestScore) bestScore = score;
+  }
+  globalThis.__ggaGroundTruthRead = () => ({
+    state,
+    value: Math.max(0, Math.floor(score)),
+    best_value: Math.max(0, Math.floor(bestScore)),
+    best_aggregation: 'max'
+  });
+
+  // --- Grid Layout (12x8 blocks with crisp roads & crosswalks) ---
+  const COLS = 12, ROWS = 8;
+  const ROAD = 10;
+  const LOT_W = 38, LOT_H = 32;
+  const STEP_X = LOT_W + ROAD; // 48
+  const STEP_Y = LOT_H + ROAD; // 42
+  const GRID_W = COLS * STEP_X + ROAD; // 586
+  const GRID_H = ROWS * STEP_Y + ROAD; // 346
+  const GRID_X = Math.floor((W - GRID_W) / 2); // 27
+  const GRID_Y = 50; // 50..396
+
+  // --- Zone Tools ---
+  const TOOLS = [
+    { id: 'RES', key: '1', label: 'RES', cost: 60,  color: '#3b82f6', hi: '#7db4ff', desc: 'Residential: Grows Population when powered (+Park/Job bonus)' },
+    { id: 'COM', key: '2', label: 'COM', cost: 80,  color: '#eab308', hi: '#ffe566', desc: 'Commercial: Earns Tax Gold (+25% per adjacent RES)' },
+    { id: 'IND', key: '3', label: 'IND', cost: 90,  color: '#f97316', hi: '#ffad5c', desc: 'Industrial: Heavy Tax Gold (Buffer smog from RES with PRK)' },
+    { id: 'PRK', key: '4', label: 'PRK', cost: 50,  color: '#22c55e', hi: '#73f09d', desc: 'Park: Boosts adjacent RES happiness & blocks IND smog' },
+    { id: 'PWR', key: '5', label: 'PWR', cost: 120, color: '#ef4444', hi: '#ff8080', desc: 'Power Plant: Supplies Power to neighbors (Radius 4-6)' },
+    { id: 'DOZE',key: '6', label: 'DOZE',cost: 10,  color: '#94a3b8', hi: '#cbd5e1', desc: 'Bulldoze: Clear a built block ($10)' }
+  ];
+
+  // --- City State ---
+  let grid = [];
+  let selectedTool = 0;
+  let cursorCol = 4, cursorRow = 3;
+  let hoverCol = -1, hoverRow = -1;
+
+  let treasury = 380;
+  let population = 0;
+  let peakPop = 0;
+  let powerSupply = 0;
+  let powerDemand = 0;
+  let happiness = 100;
+  let stability = 100;
+  let timeLeft = 180;
+  let endReason = '';
+  let tickTimer = 0;
+  let animTime = 0;
+
+  let cars = [];
+  let smokes = [];
+  let floatTexts = [];
+  let statusMsg = 'Build zones on empty lots or click matching zones to upgrade (Lv1-3)!';
+
+  function lotRect(c, r) {
+    return {
+      x: GRID_X + ROAD + c * STEP_X,
+      y: GRID_Y + ROAD + r * STEP_Y,
+      w: LOT_W,
+      h: LOT_H
+    };
+  }
+
+  function initGrid() {
+    grid = [];
+    for (let r = 0; r < ROWS; r++) {
+      const row = [];
+      for (let c = 0; c < COLS; c++) {
+        row.push({
+          type: null, // null | 'RES' | 'COM' | 'IND' | 'PRK' | 'PWR'
+          level: 0,
+          pop: 0,
+          powered: false,
+          smog: false,
+          happy: 100,
+          fixed: false
+        });
+      }
+      grid.push(row);
+    }
+    // Central courtyard park (2x2)
+    for (const [c, r] of [[5, 3], [6, 3], [5, 4], [6, 4]]) {
+      grid[r][c] = { type: 'PRK', level: 1, pop: 0, powered: true, smog: false, happy: 100, fixed: true };
+    }
+    // Starter mini-district so city is alive immediately
+    grid[3][4] = { type: 'RES', level: 1, pop: 45, powered: true, smog: false, happy: 100, fixed: false };
+    grid[4][4] = { type: 'COM', level: 1, pop: 0,  powered: true, smog: false, happy: 100, fixed: false };
+    grid[2][4] = { type: 'PWR', level: 1, pop: 0,  powered: true, smog: false, happy: 100, fixed: false };
+    grid[3][7] = { type: 'RES', level: 1, pop: 45, powered: true, smog: false, happy: 100, fixed: false };
+  }
+
+  function initCars() {
+    cars = [];
+    const carCols = ['#ff5964', '#ffe047', '#6cf2ff', '#ffffff', '#ff9f43', '#a855f7'];
+    for (let i = 0; i < 16; i++) {
+      const horiz = i % 2 === 0;
+      const roadIdx = horiz ? Math.floor(Math.random() * (ROWS + 1)) : Math.floor(Math.random() * (COLS + 1));
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      cars.push({
+        horiz,
+        roadIdx,
+        pos: Math.random() * (horiz ? GRID_W - 12 : GRID_H - 12) + 6,
+        dir,
+        speed: 32 + Math.random() * 26,
+        color: carCols[i % carCols.length]
+      });
+    }
+  }
+
+  function startNewGame() {
+    treasury = 380;
+    population = 90;
+    peakPop = 90;
+    happiness = 100;
+    stability = 100;
+    timeLeft = 180;
+    endReason = '';
+    tickTimer = 0.8;
+    selectedTool = 0;
+    smokes = [];
+    floatTexts = [];
+    initGrid();
+    initCars();
+    recomputePowerAndAdjacency();
+    updateScoreValue(peakPop + Math.floor(treasury / 4));
+    statusMsg = 'Select [1-5] & click lots to build/upgrade! Keep Power & Treasury healthy.';
+    state = 'playing';
+  }
+
+  function addFloatText(x, y, text, color) {
+    floatTexts.push({ x, y, text, color, life: 1.05 });
+  }
+
+  function getNeighbors(c, r) {
+    const out = [];
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (const [dc, dr] of dirs) {
+      const nc = c + dc, nr = r + dr;
+      if (nc >= 0 && nc < COLS && nr >= 0 && nr < ROWS) {
+        out.push({ c: nc, r: nr, cell: grid[nr][nc] });
+      }
+    }
+    return out;
+  }
+
+  function hasTypeWithin(c, r, type, dist) {
+    for (let rr = Math.max(0, r - dist); rr <= Math.min(ROWS - 1, r + dist); rr++) {
+      for (let cc = Math.max(0, c - dist); cc <= Math.min(COLS - 1, c + dist); cc++) {
+        if (Math.abs(cc - c) + Math.abs(rr - r) <= dist && grid[rr][cc].type === type) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function recomputePowerAndAdjacency() {
+    let supply = 0;
+    const plants = [];
+    const consumers = [];
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        cell.powered = false;
+        cell.smog = false;
+        if (cell.type === 'PWR') {
+          cell.powered = true;
+          supply += cell.level * 6;
+          plants.push({ c, r, rad: 3 + cell.level });
+        } else if (cell.type === 'PRK') {
+          cell.powered = true;
+        } else if (cell.type === 'RES' || cell.type === 'COM' || cell.type === 'IND') {
+          let minD = 999;
+          let inRange = false;
+          for (const pl of plants) {
+            const d = Math.abs(pl.c - c) + Math.abs(pl.r - r);
+            if (d <= pl.rad) {
+              inRange = true;
+              if (d < minD) minD = d;
+            }
+          }
+          consumers.push({ c, r, cell, inRange, minD, demand: cell.level });
+        }
+      }
+    }
+
+    // Prioritize closest buildings to power plants if capacity is tight
+    consumers.sort((a, b) => a.minD - b.minD);
+    let demand = 0;
+    let used = 0;
+    for (const item of consumers) {
+      demand += item.demand;
+      if (item.inRange && used + item.demand <= supply) {
+        item.cell.powered = true;
+        used += item.demand;
+      } else {
+        item.cell.powered = false;
+      }
+    }
+
+    powerSupply = supply;
+    powerDemand = demand;
+
+    // Happiness & smog check for RES
+    let happySum = 0, resCount = 0;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        if (cell.type === 'RES') {
+          const nbs = getNeighbors(c, r);
+          let parkAdj = 0, indAdj = 0;
+          for (const nb of nbs) {
+            if (nb.cell.type === 'PRK') parkAdj++;
+            if (nb.cell.type === 'IND') indAdj++;
+          }
+          const nearJobs = hasTypeWithin(c, r, 'COM', 2) || hasTypeWithin(c, r, 'IND', 2);
+          cell.smog = indAdj > 0 && parkAdj === 0;
+          let h = 72;
+          if (!cell.powered) h -= 45;
+          h += Math.min(28, parkAdj * 16);
+          if (nearJobs) h += 12;
+          if (cell.smog) h -= 32;
+          cell.happy = Math.max(10, Math.min(100, h));
+          happySum += cell.happy;
+          resCount++;
+        }
+      }
+    }
+    happiness = resCount > 0 ? Math.round(happySum / resCount) : 100;
+  }
+
+  function runCityTick() {
+    recomputePowerAndAdjacency();
+    let netGold = 0;
+    let totalPop = 0;
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        if (!cell.type) continue;
+        const rect = lotRect(c, r);
+        const cx = rect.x + rect.w / 2;
+        const cy = rect.y + 8;
+
+        if (cell.type === 'RES') {
+          const baseCap = cell.level === 1 ? 90 : (cell.level === 2 ? 210 : 370);
+          const target = cell.powered ? Math.round(baseCap * (0.45 + 0.75 * (cell.happy / 100))) : Math.round(cell.pop * 0.75);
+          const diff = target - cell.pop;
+          const step = Math.round(diff * 0.32);
+          if (step !== 0) {
+            cell.pop = Math.max(0, cell.pop + step);
+            if (step >= 8) addFloatText(cx, cy, `+${step}`, '#7db4ff');
+          } else if (cell.powered && cell.pop < target) {
+            cell.pop += 1;
+          }
+          totalPop += cell.pop;
+          // Small residential tax
+          if (cell.powered) netGold += Math.floor(cell.pop / 28);
+        } else if (cell.type === 'COM') {
+          if (cell.powered) {
+            const nbs = getNeighbors(c, r);
+            const resAdj = nbs.filter(n => n.cell.type === 'RES').length;
+            const indNear = hasTypeWithin(c, r, 'IND', 2) ? 1.15 : 1.0;
+            const baseInc = cell.level === 1 ? 20 : (cell.level === 2 ? 44 : 80);
+            const earned = Math.round(baseInc * (1 + resAdj * 0.25) * indNear);
+            netGold += earned;
+            addFloatText(cx, cy, `+$${earned}`, '#ffe566');
+          }
+        } else if (cell.type === 'IND') {
+          if (cell.powered) {
+            const baseInc = cell.level === 1 ? 26 : (cell.level === 2 ? 56 : 100);
+            netGold += baseInc;
+            addFloatText(cx, cy, `+$${baseInc}`, '#ffad5c');
+          }
+        } else if (cell.type === 'PRK') {
+          if (!cell.fixed) netGold -= cell.level * 2;
+        } else if (cell.type === 'PWR') {
+          netGold -= cell.level * 6;
+        }
+      }
+    }
+
+    treasury += netGold;
+    population = totalPop;
+    if (population > peakPop) peakPop = population;
+    updateScoreValue(peakPop + Math.floor(Math.max(0, treasury) / 4));
+  }
+
+  function getBuildCost(toolId, curLevel) {
+    const t = TOOLS.find(x => x.id === toolId);
+    if (!t) return 0;
+    if (curLevel === 0) return t.cost;
+    if (curLevel === 1) return Math.round(t.cost * 1.5);
+    if (curLevel === 2) return Math.round(t.cost * 2.2);
+    return 0;
+  }
+
+  function applyToolAt(c, r) {
+    if (state !== 'playing') return;
+    if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return;
+    const cell = grid[r][c];
+    const tool = TOOLS[selectedTool];
+    const rect = lotRect(c, r);
+    const cx = rect.x + rect.w / 2;
+    const cy = rect.y + rect.h / 2;
+
+    if (tool.id === 'DOZE') {
+      if (!cell.type) return;
+      if (cell.fixed) {
+        statusMsg = 'Central Courtyard Park is a protected landmark!';
+        return;
+      }
+      if (treasury < tool.cost) {
+        statusMsg = 'Not enough Gold to bulldoze!';
+        return;
+      }
+      treasury -= tool.cost;
+      cell.type = null;
+      cell.level = 0;
+      cell.pop = 0;
+      addFloatText(cx, cy, 'CLEARED', '#cbd5e1');
+      recomputePowerAndAdjacency();
+      updateScoreValue(peakPop + Math.floor(Math.max(0, treasury) / 4));
+      return;
+    }
+
+    // Build on empty lot
+    if (!cell.type) {
+      const cost = getBuildCost(tool.id, 0);
+      if (treasury < cost) {
+        statusMsg = `Need $${cost} Gold to build ${tool.label}!`;
+        addFloatText(cx, cy, `NEED $${cost}`, '#ff6b6b');
+        return;
+      }
+      treasury -= cost;
+      cell.type = tool.id;
+      cell.level = 1;
+      cell.pop = tool.id === 'RES' ? 20 : 0;
+      addFloatText(cx, cy, `-$${cost}`, tool.hi);
+      statusMsg = `Built ${tool.label} Lv1! Click again with ${tool.label} to upgrade.`;
+      recomputePowerAndAdjacency();
+      // Immediate pop count refresh
+      let tp = 0;
+      for (let rr = 0; rr < ROWS; rr++) for (let cc = 0; cc < COLS; cc++) tp += grid[rr][cc].pop;
+      population = tp;
+      if (population > peakPop) peakPop = population;
+      updateScoreValue(peakPop + Math.floor(Math.max(0, treasury) / 4));
+      return;
+    }
+
+    // Upgrade existing matching zone (or upgrade non-fixed zone if same tool)
+    if (cell.type === tool.id && !cell.fixed) {
+      if (cell.level >= 3) {
+        statusMsg = `${tool.label} is already at MAX Level 3!`;
+        return;
+      }
+      const cost = getBuildCost(tool.id, cell.level);
+      if (treasury < cost) {
+        statusMsg = `Need $${cost} Gold to upgrade ${tool.label} to Lv${cell.level + 1}!`;
+        addFloatText(cx, cy, `NEED $${cost}`, '#ff6b6b');
+        return;
+      }
+      treasury -= cost;
+      cell.level += 1;
+      addFloatText(cx, cy, `LV ${cell.level}!`, '#ffe047');
+      statusMsg = `Upgraded ${tool.label} to Level ${cell.level}!`;
+      recomputePowerAndAdjacency();
+      updateScoreValue(peakPop + Math.floor(Math.max(0, treasury) / 4));
+      return;
+    }
+
+    statusMsg = `Lot occupied by ${cell.type} Lv${cell.level}. Use [6] DOZE or select ${cell.type} to upgrade.`;
+  }
+
+  // --- Toolbar Rects ---
+  function getToolRect(idx) {
+    const bw = 98, bh = 46, gap = 6;
+    const totalW = TOOLS.length * bw + (TOOLS.length - 1) * gap;
+    const x0 = Math.floor((W - totalW) / 2);
+    return { x: x0 + idx * (bw + gap), y: 426, w: bw, h: bh };
+  }
+
+  function getCanvasPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (W / r.width),
+      y: (e.clientY - r.top) * (H / r.height)
+    };
+  }
+
+  function screenToCell(px, py) {
+    const rx = px - GRID_X - ROAD;
+    const ry = py - GRID_Y - ROAD;
+    if (rx < 0 || ry < 0) return null;
+    const c = Math.floor(rx / STEP_X);
+    const r = Math.floor(ry / STEP_Y);
+    if (c < 0 || c >= COLS || r < 0 || r >= ROWS) return null;
+    const inX = rx - c * STEP_X;
+    const inY = ry - r * STEP_Y;
+    if (inX <= LOT_W && inY <= LOT_H) return { c, r };
+    return null;
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const pos = getCanvasPos(e);
+    const cellPos = screenToCell(pos.x, pos.y);
+    if (cellPos) {
+      hoverCol = cellPos.c;
+      hoverRow = cellPos.r;
+      cursorCol = cellPos.c;
+      cursorRow = cellPos.r;
+    } else {
+      hoverCol = -1;
+      hoverRow = -1;
+    }
+  });
+
+  canvas.addEventListener('mousedown', (e) => {
+    canvas.focus();
+    const pos = getCanvasPos(e);
+
+    if (state === 'menu' || state === 'terminal') {
+      startNewGame();
+      return;
+    }
+
+    // Check toolbar click
+    for (let i = 0; i < TOOLS.length; i++) {
+      const tr = getToolRect(i);
+      if (pos.x >= tr.x && pos.x <= tr.x + tr.w && pos.y >= tr.y && pos.y <= tr.y + tr.h) {
+        selectedTool = i;
+        statusMsg = TOOLS[i].desc;
+        return;
+      }
+    }
+
+    // Check city grid click
+    const cellPos = screenToCell(pos.x, pos.y);
+    if (cellPos) {
+      cursorCol = cellPos.c;
+      cursorRow = cellPos.r;
+      applyToolAt(cellPos.c, cellPos.r);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', ' '].includes(e.key) || e.code === 'Space') {
+      e.preventDefault();
+    }
+    const code = e.code;
+
+    if (state === 'menu') {
+      if (code === 'Space' || code === 'Enter') startNewGame();
+      return;
+    }
+    if (state === 'terminal') {
+      if (code === 'Space' || code === 'Enter' || code === 'KeyR') startNewGame();
+      return;
+    }
+
+    if (code >= 'Digit1' && code <= 'Digit6') {
+      selectedTool = parseInt(code.slice(5), 10) - 1;
+      statusMsg = TOOLS[selectedTool].desc;
+      return;
+    }
+    if (code === 'ArrowLeft' || code === 'KeyA')  cursorCol = (cursorCol + COLS - 1) % COLS;
+    if (code === 'ArrowRight' || code === 'KeyD') cursorCol = (cursorCol + 1) % COLS;
+    if (code === 'ArrowUp' || code === 'KeyW')    cursorRow = (cursorRow + ROWS - 1) % ROWS;
+    if (code === 'ArrowDown' || code === 'KeyS')  cursorRow = (cursorRow + 1) % ROWS;
+    if (code === 'Space' || code === 'Enter') {
+      applyToolAt(cursorCol, cursorRow);
+    }
+  });
+
+  // --- Update Loop ---
+  function update(dt) {
+    animTime += dt;
+
+    // Animate tiny pixel cars along road grid
+    for (const car of cars) {
+      car.pos += car.dir * car.speed * dt;
+      const limit = car.horiz ? GRID_W - 6 : GRID_H - 6;
+      if (car.pos < 4) { car.pos = 4; car.dir = 1; }
+      else if (car.pos > limit) { car.pos = limit; car.dir = -1; }
+      // Chance to turn at intersections
+      const stride = car.horiz ? STEP_X : STEP_Y;
+      const rem = Math.abs((car.pos - ROAD / 2) % stride);
+      if (rem < 1.2 && Math.random() < 0.08) {
+        const interIdx = Math.round((car.pos - ROAD / 2) / stride);
+        if (car.horiz && interIdx >= 0 && interIdx <= COLS) {
+          const oldY = car.roadIdx * STEP_Y + ROAD / 2;
+          car.horiz = false;
+          car.roadIdx = interIdx;
+          car.pos = oldY;
+          car.dir = Math.random() < 0.5 ? 1 : -1;
+        } else if (!car.horiz && interIdx >= 0 && interIdx <= ROWS) {
+          const oldX = car.roadIdx * STEP_X + ROAD / 2;
+          car.horiz = true;
+          car.roadIdx = interIdx;
+          car.pos = oldX;
+          car.dir = Math.random() < 0.5 ? 1 : -1;
+        }
+      }
+    }
+
+    // Smoke puffs from industrial factories
+    if (Math.random() < dt * 8) {
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (grid[r][c].type === 'IND' && grid[r][c].powered && Math.random() < 0.16) {
+            const rect = lotRect(c, r);
+            smokes.push({
+              x: rect.x + rect.w - 10,
+              y: rect.y + 4,
+              vy: -16 - Math.random() * 8,
+              vx: 5 + Math.random() * 6,
+              life: 0.9,
+              size: 4
+            });
+          }
+        }
+      }
+    }
+    for (let i = smokes.length - 1; i >= 0; i--) {
+      const sm = smokes[i];
+      sm.x += sm.vx * dt;
+      sm.y += sm.vy * dt;
+      sm.life -= dt;
+      if (sm.life <= 0) smokes.splice(i, 1);
+    }
+
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.y -= 20 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    if (state !== 'playing') return;
+
+    // Term countdown
+    timeLeft -= dt;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      endReason = 'TERM COMPLETE!';
+      state = 'terminal';
+      return;
+    }
+
+    // City simulation ticks
+    tickTimer -= dt;
+    if (tickTimer <= 0) {
+      tickTimer = 1.8;
+      runCityTick();
+    }
+
+    // Stability / Power collapse monitor
+    let unpoweredCount = 0;
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const cell = grid[r][c];
+        if ((cell.type === 'RES' || cell.type === 'COM' || cell.type === 'IND') && !cell.powered) {
+          unpoweredCount++;
+        }
+      }
+    }
+    const powerCrisis = powerDemand > powerSupply || unpoweredCount >= 2;
+    const bankrupt = treasury < 0;
+    if (powerCrisis || bankrupt) {
+      const drain = (powerCrisis ? 6.5 : 0) + (bankrupt ? 7.5 : 0);
+      stability = Math.max(0, stability - drain * dt);
+      if (stability <= 0) {
+        endReason = bankrupt ? 'CITY BANKRUPT!' : 'POWER GRID COLLAPSE!';
+        state = 'terminal';
+      }
+    } else {
+      stability = Math.min(100, stability + 4.5 * dt);
+    }
+  }
+
+  // --- Pixel Art Drawing ---
+  function drawRoadGrid() {
+    ctx.fillStyle = '#0f1324';
+    ctx.fillRect(0, 38, W, H - 38);
+
+    // Asphalt road base
+    ctx.fillStyle = '#1b1f33';
+    ctx.fillRect(GRID_X, GRID_Y, GRID_W, GRID_H);
+
+    // Subtle yellow road center dashes
+    ctx.fillStyle = '#474238';
+    for (let r = 0; r <= ROWS; r++) {
+      const ry = GRID_Y + r * STEP_Y + Math.floor(ROAD / 2);
+      for (let x = GRID_X + ROAD; x < GRID_X + GRID_W - ROAD; x += 12) {
+        ctx.fillRect(x, ry, 5, 1);
+      }
+    }
+    for (let c = 0; c <= COLS; c++) {
+      const rx = GRID_X + c * STEP_X + Math.floor(ROAD / 2);
+      for (let y = GRID_Y + ROAD; y < GRID_Y + GRID_H - ROAD; y += 12) {
+        ctx.fillRect(rx, y, 1, 5);
+      }
+    }
+
+    // Crisp white crosswalk markings at intersections
+    ctx.fillStyle = '#8b96b8';
+    for (let r = 0; r <= ROWS; r++) {
+      const iy = GRID_Y + r * STEP_Y;
+      for (let c = 0; c <= COLS; c++) {
+        const ix = GRID_X + c * STEP_X;
+        // Horizontal crosswalk stripes on left/right of intersection
+        if (c < COLS) {
+          ctx.fillRect(ix + ROAD + 1, iy + 2, 2, 2);
+          ctx.fillRect(ix + ROAD + 1, iy + 6, 2, 2);
+        }
+        if (r < ROWS) {
+          ctx.fillRect(ix + 2, iy + ROAD + 1, 2, 2);
+          ctx.fillRect(ix + 6, iy + ROAD + 1, 2, 2);
+        }
+      }
+    }
+  }
+
+  function drawBuilding(c, r, cell) {
+    const rect = lotRect(c, r);
+    const x = rect.x, y = rect.y, w = rect.w, h = rect.h;
+
+    if (!cell.type) {
+      // Empty buildable grass/lot pad
+      ctx.fillStyle = '#141a2e';
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = '#1d2642';
+      ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+      // Tiny subtle corner lot markers
+      ctx.fillStyle = '#2c3a63';
+      ctx.fillRect(x + 4, y + 4, 2, 2);
+      ctx.fillRect(x + w - 6, y + h - 6, 2, 2);
+      return;
+    }
+
+    // Sidewalk base
+    ctx.fillStyle = '#2d3552';
+    ctx.fillRect(x, y, w, h);
+
+    const lv = cell.level;
+    const blink = Math.floor(animTime * 4) % 2 === 0;
+
+    if (cell.type === 'RES') {
+      // Blue Residential
+      ctx.fillStyle = '#1d4ed8';
+      ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+      ctx.fillStyle = lv === 1 ? '#3b82f6' : (lv === 2 ? '#2563eb' : '#60a5fa');
+      ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+      if (lv === 1) {
+        // Two cozy pixel houses
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(x + 6, y + 6, 11, 10);
+        ctx.fillRect(x + 20, y + 14, 11, 10);
+        ctx.fillStyle = cell.powered ? '#93f2ff' : '#334155';
+        ctx.fillRect(x + 9, y + 9, 4, 4);
+        ctx.fillRect(x + 23, y + 17, 4, 4);
+      } else if (lv === 2) {
+        // Mid-rise apartment block
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(x + 6, y + 5, 26, 22);
+        ctx.fillStyle = cell.powered ? '#bae6fd' : '#334155';
+        for (let wx = 9; wx <= 25; wx += 7) {
+          ctx.fillRect(x + wx, y + 8, 4, 5);
+          ctx.fillRect(x + wx, y + 17, 4, 5);
+        }
+      } else {
+        // Glowing Level 3 Blue Tower
+        ctx.fillStyle = '#1e40af';
+        ctx.fillRect(x + 5, y + 4, 28, 24);
+        ctx.fillStyle = '#93c5fd';
+        ctx.fillRect(x + 8, y + 6, 22, 20);
+        ctx.fillStyle = cell.powered ? '#e0f2fe' : '#475569';
+        for (let wx = 10; wx <= 24; wx += 6) {
+          ctx.fillRect(x + wx, y + 8, 3, 6);
+          ctx.fillRect(x + wx, y + 17, 3, 6);
+        }
+      }
+    } else if (cell.type === 'COM') {
+      // Yellow Commercial
+      ctx.fillStyle = '#a16207';
+      ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+      ctx.fillStyle = lv === 3 ? '#fde047' : '#eab308';
+      ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+      // Roof skylight & bright awnings
+      ctx.fillStyle = '#713f12';
+      ctx.fillRect(x + 7, y + 7, w - 14, h - 14);
+      ctx.fillStyle = cell.powered ? '#fffbeb' : '#52525b';
+      ctx.fillRect(x + 9, y + 9, 7, 5);
+      ctx.fillRect(x + 20, y + 9, 7, 5);
+      if (lv >= 2) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(x + 9, y + 17, 18, 5);
+      }
+      if (lv === 3) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x + 15, y + 11, 8, 8);
+      }
+    } else if (cell.type === 'IND') {
+      // Orange Industrial
+      ctx.fillStyle = '#9a3412';
+      ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+      // Sawtooth factory roof stripes
+      ctx.fillStyle = '#7c2d12';
+      ctx.fillRect(x + 6, y + 8, 16, 4);
+      ctx.fillRect(x + 6, y + 16, 16, 4);
+      // Smokestacks
+      ctx.fillStyle = '#3f3f46';
+      ctx.fillRect(x + 25, y + 6, 6, 8);
+      if (lv >= 2) ctx.fillRect(x + 25, y + 17, 6, 8);
+      ctx.fillStyle = cell.powered ? '#fed7aa' : '#27272a';
+      ctx.fillRect(x + 27, y + 8, 2, 3);
+    } else if (cell.type === 'PRK') {
+      // Lush Green Park
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(x + 3, y + 3, w - 6, h - 6);
+      // Trees & flowerbeds
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(x + 5, y + 5, 8, 8);
+      ctx.fillRect(x + 24, y + 18, 8, 8);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(x + 6, y + 6, 5, 5);
+      ctx.fillRect(x + 25, y + 19, 5, 5);
+      if (cell.fixed || lv >= 2) {
+        // Blue fountain pond
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(x + 14, y + 10, 10, 10);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(x + 17, y + 13, 4, 4);
+      } else {
+        // Flower pixels
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(x + 24, y + 8, 3, 3);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillRect(x + 10, y + 20, 3, 3);
+      }
+    } else if (cell.type === 'PWR') {
+      // Red Power Plant
+      ctx.fillStyle = '#991b1b';
+      ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+      // Glowing electric core
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x + 8, y + 7, 22, 18);
+      ctx.fillStyle = blink ? '#ffe047' : '#38bdf8';
+      ctx.fillRect(x + 14, y + 10, 10, 12);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x + 17, y + 13, 4, 6);
+    }
+
+    // Level pips on bottom-left corner of building
+    if (lv >= 2 && !cell.fixed) {
+      for (let i = 0; i < lv; i++) {
+        ctx.fillStyle = '#ffe047';
+        ctx.fillRect(x + 3 + i * 5, y + h - 5, 3, 3);
+      }
+    }
+
+    // Unpowered lightning warning!
+    if (!cell.powered && blink) {
+      ctx.fillStyle = '#0d1021';
+      ctx.fillRect(x + w - 13, y + 2, 11, 13);
+      ctx.fillStyle = '#ffe047';
+      ctx.fillRect(x + w - 9, y + 3, 4, 5);
+      ctx.fillRect(x + w - 11, y + 7, 6, 3);
+      ctx.fillRect(x + w - 8, y + 9, 4, 4);
+    } else if (cell.smog && blink) {
+      ctx.fillStyle = '#0d1021';
+      ctx.fillRect(x + 2, y + 2, 10, 10);
+      ctx.fillStyle = '#ff6b6b';
+      ctx.fillRect(x + 5, y + 4, 4, 6);
+    }
+  }
+
+  function drawPowerAuraPreview() {
+    if (state !== 'playing') return;
+    const tool = TOOLS[selectedTool];
+    const tc = hoverCol >= 0 ? hoverCol : cursorCol;
+    const tr = hoverRow >= 0 ? hoverRow : cursorRow;
+    const hoveredCell = grid[tr] && grid[tr][tc];
+    const showPwr = tool.id === 'PWR' || (hoveredCell && hoveredCell.type === 'PWR');
+    if (!showPwr) return;
+
+    const rad = (hoveredCell && hoveredCell.type === 'PWR') ? (3 + hoveredCell.level) : 4;
+    ctx.fillStyle = 'rgba(112, 225, 255, 0.14)';
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (Math.abs(c - tc) + Math.abs(r - tr) <= rad) {
+          const rect = lotRect(c, r);
+          ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+        }
+      }
+    }
+  }
+
+  function drawCars() {
+    for (const car of cars) {
+      ctx.fillStyle = car.color;
+      if (car.horiz) {
+        const x = Math.round(GRID_X + car.pos);
+        const y = Math.round(GRID_Y + car.roadIdx * STEP_Y + (car.dir > 0 ? 5 : 2));
+        ctx.fillRect(x - 3, y, 6, 3);
+        ctx.fillStyle = '#fff9c4';
+        ctx.fillRect(car.dir > 0 ? x + 2 : x - 3, y, 1, 3);
+      } else {
+        const x = Math.round(GRID_X + car.roadIdx * STEP_X + (car.dir > 0 ? 2 : 5));
+        const y = Math.round(GRID_Y + car.pos);
+        ctx.fillRect(x, y - 3, 3, 6);
+        ctx.fillStyle = '#fff9c4';
+        ctx.fillRect(x, car.dir > 0 ? y + 2 : y - 3, 3, 1);
+      }
+    }
+  }
+
+  function drawHUD() {
+    ctx.fillStyle = '#0d1122';
+    ctx.fillRect(0, 0, W, 40);
+    ctx.fillStyle = '#2d375c';
+    ctx.fillRect(0, 39, W, 2);
+
+    ctx.textBaseline = 'middle';
+
+    // Top-left: Population with green upward triangle (▲ 1240)
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(14, 15, 2, 2);
+    ctx.fillRect(12, 17, 6, 2);
+    ctx.fillRect(10, 19, 10, 3);
+    ctx.font = 'bold 15px monospace';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(`${population}`, 26, 20);
+
+    // Power indicator
+    const pwrOk = powerSupply >= powerDemand;
+    ctx.fillStyle = pwrOk ? '#70e1ff' : '#ff6b6b';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText(`⚡${powerDemand}/${powerSupply}`, 96, 20);
+
+    // Happiness
+    ctx.fillStyle = happiness >= 70 ? '#8ef552' : '#ffad5c';
+    ctx.fillText(`☺${happiness}%`, 184, 20);
+
+    // Stability mini-bar + Term Timer center
+    ctx.fillStyle = '#9aaed6';
+    ctx.font = '10px monospace';
+    ctx.fillText('GRID', 256, 12);
+    ctx.fillStyle = '#1c2440';
+    ctx.fillRect(256, 19, 68, 10);
+    ctx.fillStyle = stability > 40 ? '#4ade80' : '#ff5266';
+    ctx.fillRect(258, 21, Math.round(64 * (stability / 100)), 6);
+
+    const mins = Math.floor(timeLeft / 60);
+    const secs = Math.floor(timeLeft % 60);
+    ctx.font = 'bold 14px monospace';
+    ctx.fillStyle = timeLeft < 25 ? '#ff6b6b' : '#ffe047';
+    ctx.fillText(`${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`, 340, 20);
+
+    // Top-right: Treasury Gold with pixel coin + Score
+    const cx = 424, cy = 19;
+    ctx.fillStyle = '#d98a16';
+    ctx.fillRect(cx - 5, cy - 6, 10, 12);
+    ctx.fillRect(cx - 6, cy - 4, 12, 8);
+    ctx.fillStyle = '#ffe047';
+    ctx.fillRect(cx - 4, cy - 4, 8, 8);
+    ctx.fillStyle = '#fff9c4';
+    ctx.fillRect(cx - 2, cy - 3, 2, 4);
+
+    ctx.font = 'bold 15px monospace';
+    ctx.fillStyle = treasury < 0 ? '#ff5266' : '#ffe047';
+    ctx.fillText(`${Math.floor(treasury)}`, 436, 20);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#70e1ff';
+    ctx.font = 'bold 14px monospace';
+    ctx.fillText(`SCR ${Math.floor(score)}`, W - 12, 20);
+    ctx.textAlign = 'left';
+  }
+
+  function drawBottomToolbar() {
+    ctx.fillStyle = '#0d1122';
+    ctx.fillRect(0, 400, W, 80);
+    ctx.fillStyle = '#2d375c';
+    ctx.fillRect(0, 400, W, 2);
+
+    // Info strip (y: 404..422)
+    let infoTxt = statusMsg;
+    const hc = hoverCol >= 0 ? hoverCol : cursorCol;
+    const hr = hoverRow >= 0 ? hoverRow : cursorRow;
+    if (state === 'playing' && grid[hr] && grid[hr][hc] && grid[hr][hc].type) {
+      const cell = grid[hr][hc];
+      const upCost = (!cell.fixed && cell.level < 3) ? ` • Upgrade $${getBuildCost(cell.type, cell.level)}` : '';
+      const pwrStr = cell.powered ? 'POWERED' : 'NO POWER!';
+      const extra = cell.type === 'RES' ? ` • Pop:${cell.pop} Happy:${cell.happy}%${cell.smog ? ' (SMOG!)' : ''}` : '';
+      infoTxt = `[${cell.type} Lv${cell.level}] ${pwrStr}${extra}${upCost}`;
+    }
+    ctx.fillStyle = '#c8d6f5';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(infoTxt, W / 2, 413);
+
+    // 6 Clickable Tool Buttons
+    for (let i = 0; i < TOOLS.length; i++) {
+      const t = TOOLS[i];
+      const tr = getToolRect(i);
+      const isSel = i === selectedTool;
+      const canAfford = treasury >= t.cost;
+
+      ctx.fillStyle = isSel ? '#263259' : '#151b33';
+      ctx.fillRect(tr.x, tr.y, tr.w, tr.h);
+      ctx.strokeStyle = isSel ? '#ffe047' : t.color;
+      ctx.lineWidth = isSel ? 2 : 1;
+      ctx.strokeRect(tr.x + 1, tr.y + 1, tr.w - 2, tr.h - 2);
+
+      // Color swatch
+      ctx.fillStyle = t.color;
+      ctx.fillRect(tr.x + 6, tr.y + 8, 12, 12);
+      ctx.fillStyle = t.hi;
+      ctx.fillRect(tr.x + 8, tr.y + 10, 5, 5);
+
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(`[${t.key}] ${t.label}`, tr.x + 22, tr.y + 14);
+
+      ctx.font = 'bold 12px monospace';
+      ctx.fillStyle = canAfford ? '#ffe047' : '#ff6b6b';
+      ctx.fillText(`$${t.cost}`, tr.x + 22, tr.y + 33);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawOverlay(title, lines, btnText) {
+    ctx.fillStyle = 'rgba(8, 10, 24, 0.80)';
+    ctx.fillRect(0, 0, W, H);
+    const bw = 446, bh = 236;
+    const bx = (W - bw) / 2, by = (H - bh) / 2;
+    ctx.fillStyle = '#171d36';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = '#ffe047';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 28px monospace';
+    ctx.fillStyle = '#ffe047';
+    ctx.fillText(title, W / 2, by + 46);
+
+    ctx.font = '13px monospace';
+    ctx.fillStyle = '#d4e0ff';
+    lines.forEach((l, i) => ctx.fillText(l, W / 2, by + 90 + i * 22));
+
+    const pbw = 180, pbh = 42;
+    const pbx = (W - pbw) / 2, pby = by + bh - 62;
+    ctx.fillStyle = '#2e8f38';
+    ctx.fillRect(pbx, pby, pbw, pbh);
+    ctx.fillStyle = '#53db5c';
+    ctx.fillRect(pbx + 3, pby + 3, pbw - 6, pbh - 9);
+    ctx.fillStyle = '#0d1526';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText(btnText, W / 2, pby + 22);
+    ctx.textAlign = 'left';
+  }
+
+  function render() {
+    ctx.imageSmoothingEnabled = false;
+    drawRoadGrid();
+    drawCars();
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        drawBuilding(c, r, grid[r][c]);
+      }
+    }
+
+    drawPowerAuraPreview();
+
+    // Active tile cursor outline
+    if (state === 'playing') {
+      const cc = hoverCol >= 0 ? hoverCol : cursorCol;
+      const cr = hoverRow >= 0 ? hoverRow : cursorRow;
+      const rect = lotRect(cc, cr);
+      ctx.strokeStyle = '#ffe047';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(rect.x - 1, rect.y - 1, rect.w + 2, rect.h + 2);
+    }
+
+    // Smoke puffs
+    for (const sm of smokes) {
+      ctx.fillStyle = `rgba(180, 190, 210, ${(sm.life * 0.6).toFixed(2)})`;
+      ctx.fillRect(Math.round(sm.x), Math.round(sm.y), sm.size, sm.size);
+    }
+
+    // Floating texts
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 11px monospace';
+    for (const ft of floatTexts) {
+      ctx.fillStyle = '#0b0e1f';
+      ctx.fillText(ft.text, Math.round(ft.x) + 1, Math.round(ft.y) + 1);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
+    }
+    ctx.textAlign = 'left';
+
+    drawHUD();
+    drawBottomToolbar();
+
+    if (state === 'menu') {
+      drawOverlay(
+        'MICRO METRO',
+        [
+          'Build a thriving pixel metropolis in a 3-minute term!',
+          'Keys [1-6] or click tools • Click lots (or Arrows + Space)',
+          'Power zones with PWR, grow RES near PRK, tax with COM/IND!'
+        ],
+        'PLAY'
+      );
+    } else if (state === 'terminal') {
+      drawOverlay(
+        endReason || 'GAME OVER',
+        [
+          `Peak Population: ▲${peakPop}  •  Treasury: $${Math.floor(treasury)}`,
+          `FINAL SCORE: ${Math.floor(score)}`,
+          `BEST SCORE:  ${Math.floor(bestScore)}`
+        ],
+        'PLAY AGAIN'
+      );
+    }
+  }
+
+  // Initialize lively preview city for menu screen
+  initGrid();
+  initCars();
+  recomputePowerAndAdjacency();
+  population = 90;
+  peakPop = 90;
+
+  // --- Exact GGA Lockstep Loop ---
+  let lastTime = null;
+  function loop() {
+    const now = performance.now();
+    let dt = lastTime === null ? 1 / 20 : Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

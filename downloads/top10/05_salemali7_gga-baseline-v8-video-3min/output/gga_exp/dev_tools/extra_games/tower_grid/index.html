@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tower Grid</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0f172a; }
+  canvas { display: block; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 960, H = 540, DT = 1 / 20;
+
+  const PATH = [
+    {x: 0, y: 270}, {x: 210, y: 270}, {x: 210, y: 120},
+    {x: 520, y: 120}, {x: 520, y: 410}, {x: 760, y: 410},
+    {x: 760, y: 270}, {x: 900, y: 270}
+  ];
+  const PADS = [
+    {x: 130, y: 195}, {x: 290, y: 200}, {x: 370, y: 200}, {x: 445, y: 200},
+    {x: 370, y: 55},  {x: 600, y: 210}, {x: 600, y: 330}, {x: 685, y: 330},
+    {x: 830, y: 195}, {x: 830, y: 345}
+  ];
+
+  let state = 'menu';
+  let gold = 120, lives = 12, wave = 1, kills = 0, score = 0, selectedType = 1;
+  let towers = [], enemies = [], bullets = [], spawnTimer = 0, waveLeft = 0, tickCount = 0;
+
+  function resetGame() {
+    state = 'playing';
+    gold = 120; lives = 12; wave = 1; kills = 0; score = 0; selectedType = 1;
+    towers = []; enemies = []; bullets = [];
+    waveLeft = 8; spawnTimer = 0.8; tickCount = 0;
+  }
+
+  function handleClick(mx, my) {
+    if (state !== 'playing') { resetGame(); return; }
+    // Type selector buttons at top-right
+    if (my >= 10 && my <= 46 && mx >= 620 && mx <= 770) { selectedType = 1; return; }
+    if (my >= 10 && my <= 46 && mx >= 780 && mx <= 940) { selectedType = 2; return; }
+
+    for (let i = 0; i < PADS.length; i++) {
+      const p = PADS[i];
+      if (Math.hypot(mx - p.x, my - p.y) <= 28) {
+        const existing = towers.find(t => t.pad === i);
+        if (existing) {
+          if (gold >= 60 && existing.level < 4) {
+            gold -= 60;
+            existing.level++;
+            existing.dmg = Math.round(existing.dmg * 1.45);
+            existing.range += 18;
+          }
+        } else {
+          const cost = selectedType === 1 ? 50 : 80;
+          if (gold >= cost) {
+            gold -= cost;
+            towers.push({
+              pad: i, x: p.x, y: p.y, type: selectedType, level: 1,
+              range: selectedType === 1 ? 150 : 240,
+              dmg: selectedType === 1 ? 16 : 34,
+              rate: selectedType === 1 ? 0.55 : 1.05,
+              cd: 0
+            });
+          }
+        }
+        return;
+      }
+    }
+  }
+
+  window.addEventListener('keydown', e => {
+    if (e.key === '1') selectedType = 1;
+    if (e.key === '2') selectedType = 2;
+    if ((e.key === ' ' || e.key === 'Enter') && state !== 'playing') resetGame();
+  });
+  canvas.addEventListener('mousedown', e => {
+    const r = canvas.getBoundingClientRect();
+    handleClick((e.clientX - r.left) * (W / r.width), (e.clientY - r.top) * (H / r.height));
+  });
+
+  function step() {
+    if (state !== 'playing') return;
+    tickCount++;
+    if (waveLeft > 0) {
+      spawnTimer -= DT;
+      if (spawnTimer <= 0) {
+        const hp = 26 + wave * 14 + Math.floor(Math.random() * 10);
+        enemies.push({ x: PATH[0].x, y: PATH[0].y, seg: 0, hp, maxHp: hp, speed: 55 + wave * 5 });
+        waveLeft--;
+        spawnTimer = Math.max(0.35, 1.15 - wave * 0.06);
+      }
+    } else if (enemies.length === 0) {
+      wave++;
+      gold += 35;
+      score = Math.max(score, kills * 10 + (wave - 1) * 25);
+      waveLeft = 7 + wave * 3;
+      spawnTimer = 1.2;
+    }
+
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const en = enemies[i];
+      const tgt = PATH[en.seg + 1];
+      if (!tgt) {
+        lives--;
+        enemies.splice(i, 1);
+        if (lives <= 0) state = 'terminal';
+        continue;
+      }
+      const dx = tgt.x - en.x, dy = tgt.y - en.y;
+      const d = Math.hypot(dx, dy);
+      if (d <= en.speed * DT) {
+        en.x = tgt.x; en.y = tgt.y; en.seg++;
+      } else {
+        en.x += (dx / d) * en.speed * DT;
+        en.y += (dy / d) * en.speed * DT;
+      }
+    }
+
+    for (const tw of towers) {
+      tw.cd = Math.max(0, tw.cd - DT);
+      if (tw.cd > 0) continue;
+      let best = null, bestProg = -1;
+      for (const en of enemies) {
+        if (Math.hypot(en.x - tw.x, en.y - tw.y) <= tw.range && en.seg > bestProg) {
+          best = en; bestProg = en.seg;
+        }
+      }
+      if (best) {
+        tw.cd = tw.rate;
+        bullets.push({ x: tw.x, y: tw.y, target: best, dmg: tw.dmg, color: tw.type === 1 ? '#fbbf24' : '#38bdf8' });
+      }
+    }
+
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i];
+      if (!enemies.includes(b.target)) { bullets.splice(i, 1); continue; }
+      const dx = b.target.x - b.x, dy = b.target.y - b.y, d = Math.hypot(dx, dy);
+      if (d < 18) {
+        b.target.hp -= b.dmg;
+        if (b.target.hp <= 0) {
+          enemies.splice(enemies.indexOf(b.target), 1);
+          kills++;
+          gold += 14;
+          score = Math.max(score, kills * 10 + (wave - 1) * 25);
+        }
+        bullets.splice(i, 1);
+      } else {
+        b.x += (dx / d) * 380 * DT;
+        b.y += (dy / d) * 380 * DT;
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, W, H);
+    if (state === 'menu') {
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('TOWER GRID', W / 2, 175);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Click golden pads to build/upgrade towers. Keys 1/2 switch tower type.', W / 2, 230);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 110, 285, 220, 60);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('PLAY', W / 2, 325);
+      return;
+    }
+
+    // Path
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 42;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(PATH[0].x, PATH[0].y);
+    for (let i = 1; i < PATH.length; i++) ctx.lineTo(PATH[i].x, PATH[i].y);
+    ctx.stroke();
+
+    // Core
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillRect(880, 235, 55, 70);
+
+    // Build pads
+    for (let i = 0; i < PADS.length; i++) {
+      const p = PADS[i];
+      ctx.fillStyle = '#ca8a04';
+      ctx.fillRect(p.x - 22, p.y - 22, 44, 44);
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x - 22, p.y - 22, 44, 44);
+    }
+
+    // Towers
+    for (const tw of towers) {
+      ctx.fillStyle = tw.type === 1 ? '#f59e0b' : '#0ea5e9';
+      ctx.beginPath();
+      ctx.arc(tw.x, tw.y, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 14px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`L${tw.level}`, tw.x, tw.y + 5);
+    }
+
+    // Enemies
+    for (const en of enemies) {
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(en.x, en.y, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(en.x - 14, en.y - 20, 28 * Math.max(0, en.hp / en.maxHp), 4);
+    }
+
+    // Bullets
+    for (const b of bullets) {
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // HUD
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 20px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`GOLD:${gold}  LIVES:${lives}  WAVE:${wave}  KILLS:${kills}  SCORE:${score}`, 16, 34);
+
+    ctx.fillStyle = selectedType === 1 ? '#f59e0b' : '#334155';
+    ctx.fillRect(620, 10, 150, 36);
+    ctx.fillStyle = selectedType === 2 ? '#0ea5e9' : '#334155';
+    ctx.fillRect(780, 10, 160, 36);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 15px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('[1] CANNON 50g', 695, 33);
+    ctx.fillText('[2] SNIPER 80g', 860, 33);
+
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(0,0,0,0.68)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 44px sans-serif';
+      ctx.fillText('BASE DESTROYED', W / 2, 210);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 100, 260, 200, 54);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('RETRY', W / 2, 296);
+    }
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({ state, value: score });
+  function loop() { step(); draw(); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Platform Hopper</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #101624; }
+  canvas { display: block; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="800" height="500" tabindex="0"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const W = 800, H = 500;
+  const DT = 1 / 20;
+
+  let state = 'menu'; // menu | playing | terminal
+  let score = 0, bestScore = 0;
+  let keys = {};
+  let player, camX, platforms, coins, enemies, genX, maxDist;
+
+  function resetGame() {
+    state = 'playing';
+    score = 0;
+    maxDist = 0;
+    camX = 0;
+    player = { x: 80, y: 260, vx: 0, vy: 0, w: 28, h: 36, onGround: false, jumps: 2, alive: true };
+    platforms = [{ x: 0, y: 380, w: 320, h: 40 }];
+    coins = [];
+    enemies = [];
+    genX = 320;
+    ensureWorld();
+  }
+
+  function ensureWorld() {
+    while (genX < camX + W + 600) {
+      const gap = 65 + Math.floor(Math.random() * 75);
+      const pw = 110 + Math.floor(Math.random() * 140);
+      const py = Math.max(210, Math.min(410, platforms[platforms.length - 1].y + (Math.random() * 140 - 70)));
+      const px = genX + gap;
+      platforms.push({ x: px, y: py, w: pw, h: 24 });
+      const nCoins = 1 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < nCoins; i++) {
+        coins.push({ x: px + 24 + i * 32, y: py - 34, r: 9, got: false });
+      }
+      if (pw >= 150 && Math.random() < 0.55) {
+        enemies.push({ x: px + pw / 2, y: py - 24, w: 24, h: 24, minX: px + 6, maxX: px + pw - 30, vx: 75 });
+      }
+      genX = px + pw;
+    }
+  }
+
+  function jump() {
+    if (state !== 'playing') { resetGame(); return; }
+    if (player.jumps > 0) {
+      player.vy = -470;
+      player.onGround = false;
+      player.jumps--;
+    }
+  }
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (!keys[k] && (k === ' ' || k === 'arrowup' || k === 'w')) jump();
+    if ((k === 'enter' || k === ' ') && state !== 'playing') resetGame();
+    keys[k] = true;
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  canvas.addEventListener('mousedown', e => {
+    if (state !== 'playing') resetGame();
+    else jump();
+  });
+
+  function step() {
+    if (state !== 'playing') return;
+    const left = keys['arrowleft'] || keys['a'];
+    const right = keys['arrowright'] || keys['d'];
+    player.vx = (right ? 240 : 0) - (left ? 240 : 0);
+    player.vy = Math.min(720, player.vy + 1100 * DT);
+
+    player.x += player.vx * DT;
+    if (player.x < camX) player.x = camX;
+    const prevBottom = player.y + player.h;
+    player.y += player.vy * DT;
+    player.onGround = false;
+
+    for (const p of platforms) {
+      if (player.x + player.w > p.x && player.x < p.x + p.w) {
+        if (player.vy >= 0 && prevBottom <= p.y + 8 && player.y + player.h >= p.y) {
+          player.y = p.y - player.h;
+          player.vy = 0;
+          player.onGround = true;
+          player.jumps = 2;
+        }
+      }
+    }
+
+    for (const c of coins) {
+      if (!c.got && Math.hypot((player.x + player.w / 2) - c.x, (player.y + player.h / 2) - c.y) < 24) {
+        c.got = true;
+        score += 35;
+      }
+    }
+
+    for (const en of enemies) {
+      en.x += en.vx * DT;
+      if (en.x < en.minX) { en.x = en.minX; en.vx = Math.abs(en.vx); }
+      if (en.x > en.maxX) { en.x = en.maxX; en.vx = -Math.abs(en.vx); }
+      if (player.x < en.x + en.w && player.x + player.w > en.x && player.y < en.y + en.h && player.y + player.h > en.y) {
+        state = 'terminal';
+      }
+    }
+
+    if (player.y > H + 40) state = 'terminal';
+
+    const dist = Math.max(0, Math.floor((player.x - 80) / 5));
+    if (dist > maxDist) {
+      score += (dist - maxDist);
+      maxDist = dist;
+    }
+    if (score > bestScore) bestScore = score;
+
+    if (player.x - camX > W * 0.4) camX = player.x - W * 0.4;
+    ensureWorld();
+  }
+
+  function draw() {
+    ctx.fillStyle = '#131b2e';
+    ctx.fillRect(0, 0, W, H);
+
+    if (state === 'menu') {
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 48px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('PLATFORM HOPPER', W / 2, 160);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '20px sans-serif';
+      ctx.fillText('Arrows/AD: Move  |  Space/Up: Jump (Double Jump)', W / 2, 220);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(W / 2 - 100, 270, 200, 56);
+      ctx.fillStyle = '#052e16';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('PLAY', W / 2, 308);
+      return;
+    }
+
+    ctx.save();
+    ctx.translate(-camX, 0);
+    for (const p of platforms) {
+      if (p.x + p.w < camX - 50 || p.x > camX + W + 50) continue;
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(p.x, p.y, p.w, 6);
+    }
+    for (const c of coins) {
+      if (c.got || c.x < camX - 20 || c.x > camX + W + 20) continue;
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (const en of enemies) {
+      if (en.x < camX - 40 || en.x > camX + W + 40) continue;
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(en.x, en.y, en.w, en.h);
+    }
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(player.x, player.y, player.w, player.h);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(player.x + 16, player.y + 8, 6, 6);
+    ctx.restore();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 22px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`SCORE: ${score}   BEST: ${bestScore}`, 16, 32);
+
+    if (state === 'terminal') {
+      ctx.fillStyle = 'rgba(0,0,0,0.65)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f87171';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('GAME OVER', W / 2, 200);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '24px sans-serif';
+      ctx.fillText(`Score: ${score}  (Press Space or Click to Retry)`, W / 2, 255);
+    }
+  }
+
+  globalThis.__ggaGroundTruthRead = () => ({ state, value: score });
+
+  function loop() {
+    step();
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+
