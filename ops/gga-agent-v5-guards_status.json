@@ -1,14 +1,14 @@
 {
-  "utc_start": "2026-12-13T13:27:57Z",
+  "utc_start": "2026-12-14T07:53:03Z",
   "steps": [
     {
-      "utc": "2026-12-13T13:28:03Z",
+      "utc": "2026-12-14T07:53:09Z",
       "step": "whoami",
       "user": "sonnguyen10",
       "ref": "sonnguyen10/gga-agent-v5-guards"
     },
     {
-      "utc": "2026-12-13T13:28:14Z",
+      "utc": "2026-12-14T07:53:20Z",
       "step": "status",
       "kernel_state": "error",
       "quota": {
@@ -16,6 +16,13 @@
         "pending": 0
       },
       "recent": [
+        {
+          "ref": "59830562",
+          "date": "2026-12-13 22:18:01.817000",
+          "desc": "c4: ozertuu 0.429 entry verbatim (control)",
+          "status": "SubmissionStatus.COMPLETE",
+          "public": "0.374"
+        },
         {
           "ref": "59764972",
           "date": "2026-12-12 17:03:06.503000",
@@ -43,13 +50,6 @@
           "desc": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
           "status": "SubmissionStatus.COMPLETE",
           "public": "0.358"
-        },
-        {
-          "ref": "59656882",
-          "date": "2026-12-10 14:16:06.890000",
-          "desc": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
-          "status": "SubmissionStatus.COMPLETE",
-          "public": "0.362"
         }
       ],
       "best": 0.403
