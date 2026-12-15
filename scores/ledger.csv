@@ -10,9 +10,10 @@ ref,public,private,status,utc,description,kernel
 59555397,0.369,,complete,2026-12-08T16:11:14.737Z,"probe: can we submit a public kernel",ozertuu/gga-agent-0-429
 59656882,0.362,,complete,2026-12-10T14:16:06.89Z,"GGA v6: v5 stack + coach every 10s and 1400 coach tokens",sonnguyen10/gga-v6-union-cadence
 59764972,0.361,,complete,2026-12-12T17:03:06.503Z,"gga-v5-union-fixes 2026-12-12T17:03:06Z",sonnguyen10/gga-v5-union-fixes
+59865547,0.359,,complete,2026-12-14T12:03:44.56Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
 59657905,0.358,,complete,2026-12-10T14:46:11.463Z,"c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",sonnguyen10/gga-c2-hybrid-antihijack
 59727231,0.356,,complete,2026-12-12T01:41:18.243Z,"gga-v9-coach-act-relay 2026-12-12T01:41:17Z",sonnguyen10/gga-v9-coach-act-relay
 59725983,0.346,,complete,2026-12-12T01:07:38.043Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
 59762612,0.328,,complete,2026-12-12T16:05:27.77Z,"c3: kindasomethin 0.415 turn-mode backbone, verbatim",sonnguyen10/gga-c3-turnmode-0415
 59556479,0.321,,complete,2026-12-08T16:35:18.197Z,"s10 v2: opener/restart guard + proven 0.429 stack",ozertuu/gga-agent-0-429
-59865547,,,pending,2026-12-14T12:03:44.56Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
+59911455,,,pending,2026-12-15T09:03:40.14Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union

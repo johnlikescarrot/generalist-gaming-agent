@@ -1,24 +1,15 @@
 {
-  "utc": "2026-12-14T14:35:06Z",
+  "utc": "2026-12-15T12:52:22Z",
   "best": "0.403",
   "new_scores": [
     {
-      "ref": 59830562,
-      "utc": "2026-12-13T22:18:01.817Z",
+      "ref": 59865547,
+      "utc": "2026-12-14T12:03:44.56Z",
       "status": "complete",
-      "public": "0.374",
-      "private": "",
-      "description": "c4: ozertuu 0.429 entry verbatim (control)",
-      "url": "/code/sonnguyen10/gga-c4-entry1-control?scriptVersionId=382105712"
-    },
-    {
-      "ref": 59829582,
-      "utc": "2026-12-13T21:48:13.967Z",
-      "status": "complete",
-      "public": "0.377",
+      "public": "0.359",
       "private": "",
       "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
-      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=382442828"
+      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=382676736"
     }
   ]
 }

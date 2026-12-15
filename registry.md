@@ -16,11 +16,12 @@ Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).
 | 0.369 | 59555397 | `ozertuu/gga-agent-0-429` | 2026-12-08T16:11:14.737Z | complete | probe: can we submit a public kernel |
 | 0.362 | 59656882 | `sonnguyen10/gga-v6-union-cadence` | 2026-12-10T14:16:06.89Z | complete | GGA v6: v5 stack + coach every 10s and 1400 coach tokens |
 | 0.361 | 59764972 | `sonnguyen10/gga-v5-union-fixes` | 2026-12-12T17:03:06.503Z | complete | gga-v5-union-fixes 2026-12-12T17:03:06Z |
+| 0.359 | 59865547 | `sonnguyen10/gga-agent-v9-union` | 2026-12-14T12:03:44.56Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.358 | 59657905 | `sonnguyen10/gga-c2-hybrid-antihijack` | 2026-12-10T14:46:11.463Z | complete | c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate |
 | 0.356 | 59727231 | `sonnguyen10/gga-v9-coach-act-relay` | 2026-12-12T01:41:18.243Z | complete | gga-v9-coach-act-relay 2026-12-12T01:41:17Z |
 | 0.346 | 59725983 | `sonnguyen10/gga-agent-v9-union` | 2026-12-12T01:07:38.043Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.328 | 59762612 | `sonnguyen10/gga-c3-turnmode-0415` | 2026-12-12T16:05:27.77Z | complete | c3: kindasomethin 0.415 turn-mode backbone, verbatim |
 | 0.321 | 59556479 | `ozertuu/gga-agent-0-429` | 2026-12-08T16:35:18.197Z | complete | s10 v2: opener/restart guard + proven 0.429 stack |
-| pending | 59865547 | `sonnguyen10/gga-agent-v9-union` | 2026-12-14T12:03:44.56Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
+| pending | 59911455 | `sonnguyen10/gga-agent-v9-union` | 2026-12-15T09:03:40.14Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 
-_last run: 2026-12-14T14:35:06Z — `ci/ops.py ledger`_
+_last run: 2026-12-15T12:52:22Z — `ci/ops.py ledger`_
