@@ -1,6 +1,6 @@
 # Score poll
 
-Updated 2026-12-14 10:15 UTC by `pipeline.yml`.
+Updated 2026-12-15 07:58 UTC by `pipeline.yml`.
 
 Best public score on this account: **0.403**
 
@@ -17,6 +17,7 @@ Best public score on this account: **0.403**
 | 0.369 | `59555397` | probe: can we submit a public kernel | COMPLETE |
 | 0.362 | `59656882` | GGA v6: v5 stack + coach every 10s and 1400 coach tokens | COMPLETE |
 | 0.361 | `59764972` | gga-v5-union-fixes 2026-12-12T17:03:06Z | COMPLETE |
+| 0.359 | `59865547` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.358 | `59657905` | c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate | COMPLETE |
 | 0.356 | `59727231` | gga-v9-coach-act-relay 2026-12-12T01:41:17Z | COMPLETE |
 | 0.346 | `59725983` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
