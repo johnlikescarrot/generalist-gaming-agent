@@ -1,6 +1,6 @@
 # Score poll
 
-Updated 2026-12-16 03:43 UTC by `pipeline.yml`.
+Updated 2026-12-16 15:22 UTC by `pipeline.yml`.
 
 Best public score on this account: **0.403**
 
@@ -16,6 +16,7 @@ Best public score on this account: **0.403**
 | 0.373 | `59796531` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.371 | `59692482` | "c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B) | verbatim" |
 | 0.369 | `59555397` | probe: can we submit a public kernel | COMPLETE |
+| 0.362 | `59948781` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.362 | `59656882` | GGA v6: v5 stack + coach every 10s and 1400 coach tokens | COMPLETE |
 | 0.361 | `59764972` | gga-v5-union-fixes 2026-12-12T17:03:06Z | COMPLETE |
 | 0.359 | `59865547` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
