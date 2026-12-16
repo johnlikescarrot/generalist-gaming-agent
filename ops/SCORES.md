@@ -1,12 +1,13 @@
 # Score poll
 
-Updated 2026-12-15 07:58 UTC by `pipeline.yml`.
+Updated 2026-12-16 03:43 UTC by `pipeline.yml`.
 
 Best public score on this account: **0.403**
 
 | public | ref | description | status |
 |---:|---|---|---|
 | 0.403 | `59568506` | GGA variant | COMPLETE |
+| 0.389 | `59911455` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.387 | `59670604` | v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588) | COMPLETE |
 | 0.386 | `59671020` | "c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B) | verbatim" |
 | 0.377 | `59829582` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
