@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-17T10:33:59Z",
+  "at": "2026-12-17T16:57:11Z",
   "best": 0.403,
-  "n_submissions": 22,
-  "pending": 0,
+  "n_submissions": 23,
+  "pending": 1,
   "scores": [
     0.369,
     0.383,
@@ -27,5 +27,5 @@
     0.321,
     0.369
   ],
-  "used_today": 1
+  "used_today": 2
 }

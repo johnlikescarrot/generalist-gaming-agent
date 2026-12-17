@@ -1,6 +1,6 @@
 # Score poll
 
-Updated 2026-12-17 10:34 UTC by `pipeline.yml`.
+Updated 2026-12-17 16:57 UTC by `pipeline.yml`.
 
 Best public score on this account: **0.403**
 
@@ -28,3 +28,9 @@ Best public score on this account: **0.403**
 | 0.346 | `59725983` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.328 | `59762612` | "c3: kindasomethin 0.415 turn-mode backbone | verbatim" |
 | 0.321 | `59556479` | s10 v2: opener/restart guard + proven 0.429 stack | COMPLETE |
+
+## Awaiting a score
+
+| ref | description | status |
+|---|---|---|
+| `60008741` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
