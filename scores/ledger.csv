@@ -5,6 +5,7 @@ ref,public,private,status,utc,description,kernel
 59671020,0.386,,complete,2026-12-10T20:54:38.597Z,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",sonnguyen10/gga-c1-v34-multigenre
 59983610,0.383,,complete,2026-12-16T22:31:02.047Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
 59829582,0.377,,complete,2026-12-13T21:48:13.967Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
+60008741,0.377,,complete,2026-12-17T11:41:01.547Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
 59692995,0.375,,complete,2026-12-11T08:01:23.323Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
 59830562,0.374,,complete,2026-12-13T22:18:01.817Z,"c4: ozertuu 0.429 entry verbatim (control)",sonnguyen10/gga-c4-entry1-control
 59796531,0.373,,complete,2026-12-13T07:57:48.3Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
@@ -21,4 +22,5 @@ ref,public,private,status,utc,description,kernel
 59725983,0.346,,complete,2026-12-12T01:07:38.043Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
 59762612,0.328,,complete,2026-12-12T16:05:27.77Z,"c3: kindasomethin 0.415 turn-mode backbone, verbatim",sonnguyen10/gga-c3-turnmode-0415
 59556479,0.321,,complete,2026-12-08T16:35:18.197Z,"s10 v2: opener/restart guard + proven 0.429 stack",ozertuu/gga-agent-0-429
-60008741,,,pending,2026-12-17T11:41:01.547Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
+60027291,,,pending,2026-12-17T20:56:44.11Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
+60022898,,,pending,2026-12-17T18:24:10.457Z,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",sonnguyen10/gga-agent-v9-union
