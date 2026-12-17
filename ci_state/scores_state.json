@@ -1,15 +1,15 @@
 {
-  "utc": "2026-12-16T19:00:24Z",
+  "utc": "2026-12-17T01:28:31Z",
   "best": "0.403",
   "new_scores": [
     {
-      "ref": 59948781,
-      "utc": "2026-12-16T03:59:08.953Z",
+      "ref": 59974618,
+      "utc": "2026-12-16T16:34:26.143Z",
       "status": "complete",
-      "public": "0.362",
+      "public": "0.365",
       "private": "",
       "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
-      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=383515558"
+      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=383746839"
     }
   ]
 }
