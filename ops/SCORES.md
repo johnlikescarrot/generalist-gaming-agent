@@ -1,6 +1,6 @@
 # Score poll
 
-Updated 2026-12-17 16:57 UTC by `pipeline.yml`.
+Updated 2026-12-17 21:11 UTC by `pipeline.yml`.
 
 Best public score on this account: **0.403**
 
@@ -11,6 +11,7 @@ Best public score on this account: **0.403**
 | 0.387 | `59670604` | v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588) | COMPLETE |
 | 0.386 | `59671020` | "c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B) | verbatim" |
 | 0.383 | `59983610` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
+| 0.377 | `60008741` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.377 | `59829582` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.375 | `59692995` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.374 | `59830562` | c4: ozertuu 0.429 entry verbatim (control) | COMPLETE |
@@ -33,4 +34,5 @@ Best public score on this account: **0.403**
 
 | ref | description | status |
 |---|---|---|
-| `60008741` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
+| `60027291` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
+| `60022898` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
