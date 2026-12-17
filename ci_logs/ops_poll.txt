@@ -1,25 +1,25 @@
-utc=2026-12-17T01:28:31Z rc=0 task=poll sha=d80efb8
+utc=2026-12-17T08:38:31Z rc=0 task=poll sha=62d10dd
 
-== ops task: autosubmit {} (token len=37) utc=2026-12-17T01:28:30Z
-submissions on record: 21, pending: 1
+== ops task: autosubmit {} (token len=37) utc=2026-12-17T08:38:30Z
+submissions on record: 22, pending: 1
 candidate gga-v9-coach-act-relay: status=complete (200)
   gga-v9-coach-act-relay already submitted
 candidate gga-v7-controller-nudge: status=None (404)
   gga-v7-controller-nudge has no completed version yet; skipping this cycle
 candidate gga-v5-union-fixes: status=complete (200)
   gga-v5-union-fixes already submitted
-wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (26505 bytes)
-ledger: 21 submissions, 1 new score(s)
+wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/submissions.json (27852 bytes)
+ledger: 22 submissions, 1 new score(s)
      0.403  59568506  GGA variant
      0.389  59911455  v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) 
      0.387  59670604  v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive
      0.386  59671020  c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim
+     0.383  59983610  v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) 
      0.377  59829582  v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) 
      0.375  59692995  v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) 
      0.374  59830562  c4: ozertuu 0.429 entry verbatim (control)
      0.373  59796531  v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) 
      0.371  59692482  c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim
-     0.369  59555397  probe: can we submit a public kernel
-new scores -> scores: 0.403 best public (59568506) - 2026-12-17T01:28:31Z
+new scores -> scores: 0.403 best public (59568506) - 2026-12-17T08:38:31Z
 wrote /home/runner/work/generalist-gaming-agent/generalist-gaming-agent/ci_state/scores_state.json (459 bytes)
 == ops task autosubmit rc=0
