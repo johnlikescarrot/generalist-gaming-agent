@@ -1,15 +1,24 @@
 {
-  "utc": "2026-12-18T01:34:51Z",
+  "utc": "2026-12-18T08:30:35Z",
   "best": "0.403",
   "new_scores": [
     {
-      "ref": 60022898,
-      "utc": "2026-12-17T18:24:10.457Z",
+      "ref": 60036691,
+      "utc": "2026-12-18T01:32:52.107Z",
       "status": "complete",
-      "public": "0.398",
+      "public": "0.330",
       "private": "",
       "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
-      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=384227901"
+      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=384360287"
+    },
+    {
+      "ref": 60027291,
+      "utc": "2026-12-17T20:56:44.11Z",
+      "status": "complete",
+      "public": "0.382",
+      "private": "",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "url": "/code/sonnguyen10/gga-agent-v9-union?scriptVersionId=384304071"
     }
   ]
 }
