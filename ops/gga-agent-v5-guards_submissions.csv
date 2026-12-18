@@ -1,5 +1,7 @@
 ref,fileName,date,description,status,publicScore,privateScore
-60048065,submission.parquet,2026-12-18 06:53:43.163000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.PENDING,,
+60074868,submission.parquet,2026-12-18 18:37:37.013000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.PENDING,,
+60063753,submission.parquet,2026-12-18 13:29:13.050000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.378,
+60048065,submission.parquet,2026-12-18 06:53:43.163000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.369,
 60036691,submission.parquet,2026-12-18 01:32:52.107000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.330,
 60027291,submission.parquet,2026-12-17 20:56:44.110000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.382,
 60022898,submission.parquet,2026-12-17 18:24:10.457000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.398,
