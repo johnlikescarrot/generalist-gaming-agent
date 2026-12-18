@@ -12,6 +12,7 @@ Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).
 | 0.386 | 59671020 | `sonnguyen10/gga-c1-v34-multigenre` | 2026-12-10T20:54:38.597Z | complete | c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim |
 | 0.383 | 59983610 | `sonnguyen10/gga-agent-v9-union` | 2026-12-16T22:31:02.047Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.382 | 60027291 | `sonnguyen10/gga-agent-v9-union` | 2026-12-17T20:56:44.11Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
+| 0.378 | 60063753 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T13:29:13.05Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.377 | 59829582 | `sonnguyen10/gga-agent-v9-union` | 2026-12-13T21:48:13.967Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.377 | 60008741 | `sonnguyen10/gga-agent-v9-union` | 2026-12-17T11:41:01.547Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.375 | 59692995 | `sonnguyen10/gga-agent-v9-union` | 2026-12-11T08:01:23.323Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
@@ -32,6 +33,6 @@ Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).
 | 0.330 | 60036691 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T01:32:52.107Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.328 | 59762612 | `sonnguyen10/gga-c3-turnmode-0415` | 2026-12-12T16:05:27.77Z | complete | c3: kindasomethin 0.415 turn-mode backbone, verbatim |
 | 0.321 | 59556479 | `ozertuu/gga-agent-0-429` | 2026-12-08T16:35:18.197Z | complete | s10 v2: opener/restart guard + proven 0.429 stack |
-| pending | 60063753 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T13:29:13.05Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
+| pending | 60074868 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T18:37:37.013Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 
-_last run: 2026-12-18T16:23:39Z — `ci/ops.py ledger`_
+_last run: 2026-12-18T22:13:23Z — `ci/ops.py ledger`_
