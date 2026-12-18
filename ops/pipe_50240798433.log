@@ -1,0 +1,92 @@
+::add-mask::<token len 37>
+[06:32:43] credentials written (username=sonnguyen10)
+[06:32:43] every queued candidate is submitted
+::add-mask::<token len 37>
+[06:32:43] credentials written (username=sonnguyen10)
+[06:32:51] $ kaggle competitions submissions -c generalist-gaming-agent --csv
+[06:32:52] 9:03:40.140000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.389,
+59865547,submission.parquet,2026-12-14 12:03:44.560000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.359,
+59830562,submission.parquet,2026-12-13 22:18:01.817000,c4: ozertuu 0.429 entry verbatim (control),SubmissionStatus.COMPLETE,0.374,
+59829582,submission.parquet,2026-12-13 21:48:13.967000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.377,
+59796531,submission.parquet,2026-12-13 07:57:48.300000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.373,
+59764972,submission.parquet,2026-12-12 17:03:06.503000,gga-v5-union-fixes 2026-12-12T17:03:06Z,SubmissionStatus.COMPLETE,0.361,
+59762612,submission.parquet,2026-12-12 16:05:27.770000,"c3: kindasomethin 0.415 turn-mode backbone, verbatim",SubmissionStatus.COMPLETE,0.328,
+59727231,submission.parquet,2026-12-12 01:41:18.243000,gga-v9-coach-act-relay 2026-12-12T01:41:17Z,SubmissionStatus.COMPLETE,0.356,
+59725983,submission.parquet,2026-12-12 01:07:38.043000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.346,
+59692995,submission.parquet,2026-12-11 08:01:23.323000,"v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",SubmissionStatus.COMPLETE,0.375,
+59692482,submission.parquet,2026-12-11 07:50:11.047000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.371,
+59671020,submission.parquet,2026-12-10 20:54:38.597000,"c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",SubmissionStatus.COMPLETE,0.386,
+59670604,submission.parquet,2026-12-10 20:38:11.173000,v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588),SubmissionStatus.COMPLETE,0.387,
+59657905,submission.parquet,2026-12-10 14:46:11.463000,c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate,SubmissionStatus.COMPLETE,0.358,
+59656882,submission.parquet,2026-12-10 14:16:06.890000,GGA v6: v5 stack + coach every 10s and 1400 coach tokens,SubmissionStatus.COMPLETE,0.362,
+59568506,submission.parquet,2026-12-08 22:25:35.660000,GGA variant,SubmissionStatus.COMPLETE,0.403,
+59556479,submission.parquet,2026-12-08 16:35:18.197000,s10 v2: opener/restart guard + proven 0.429 stack,SubmissionStatus.COMPLETE,0.321,
+59555397,submission.parquet,2026-12-08 16:11:14.737000,probe: can we submit a public kernel,SubmissionStatus.COMPLETE,0.369,
+[06:33:00] $ kaggle competitions leaderboard -c generalist-gaming-agent --show --csv
+[06:33:00] Next Page Token = CfDJ8IOYr4PxUotNmf-UNhdNTTTD4nlTl8Ajgc1e4uxRdbKAyt-Vsia5Z_5TETh3UF4o493sOX1KcPXSkCJ8Ba0NiYo
+teamId,teamName,submissionDate,score
+17457080,Daniel Franzen,2026-12-17 23:11:27.906000,0.588
+17523007,Naoism,2026-12-17 20:10:38.723000,0.534
+17451568,Majkel,2026-12-06 08:44:10.776000,0.505
+17459481,Elias T.-H. Shieh,2026-12-15 22:38:00.396000,0.494
+17471660,Android,2026-12-06 12:20:58.330000,0.490
+17431655,Zero,2026-12-17 20:15:09.520000,0.478
+17481541,evil Beagle,2026-12-17 22:40:56.656000,0.478
+17431467,Keith Tyser,2026-12-18 00:05:52.713000,0.477
+17489662,Jessard,2026-12-18 00:11:05.943000,0.471
+17469135,hwlee,2026-12-17 21:03:34.736000,0.468
+17449736,Samet Coşkun,2026-12-16 21:06:38.600000,0.459
+17463192,Arihant Jain,2026-12-18 00:05:45.890000,0.458
+17505230,Adisak Sukul,2026-12-18 00:07:05.330000,0.456
+17495100,Reymond88,2026-12-17 14:25:53.236000,0.452
+17508678,Sky,2026-12-18 00:17:50.580000,0.447
+17430219,Emre Cirak,2026-12-17 19:49:55.626000,0.446
+17430811,Salah Ibrahiemu,2026-12-15 19:54:18.190000,0.445
+17533941,UniQ Qin,2026-12-17 21:24:21.860000,0.445
+17523811,amashigure,2026-12-18 00:12:53.470000,0.445
+17430967,Dries,2026-12-17 12:50:46.566000,0.444
+[06:33:08] $ kaggle kernels list --mine --page-size 50 --csv
+[06:33:09] guyen10/gga-arena-submission,GGA Arena Submission,Sơn Nguyễn,2026-12-08 15:52:39.237000,0
+sonnguyen10/gga-apex,GGA APEX,Sơn Nguyễn,2026-12-08 22:26:09.517000,0
+sonnguyen10/gga-c1-v34-multigenre,GGA C1 V34 Multigenre,Sơn Nguyễn,2026-12-10 20:44:07.563000,0
+sonnguyen10/gga-v4-fixes-plus,GGA v4 fixes plus,Sơn Nguyễn,2026-12-08 21:07:19.783000,0
+sonnguyen10/gga-generalist-agent,GGA Generalist Agent,Sơn Nguyễn,2026-12-08 18:07:42.603000,0
+sonnguyen10/gga-agent-v7-lopure,Gga Agent V7 Lopure,Sơn Nguyễn,2026-12-10 15:10:21.300000,0
+sonnguyen10/gga-agent-v6-complete,GGA Agent v6 Complete,Sơn Nguyễn,2026-12-10 18:37:50.023000,0
+sonnguyen10/gga-v5-union-fixes,GGA v5 union fixes,Sơn Nguyễn,2026-12-10 14:56:16.097000,0
+sonnguyen10/gga-v6-union-cadence,GGA v6 union cadence,Sơn Nguyễn,2026-12-10 14:15:22.333000,0
+sonnguyen10/gga-v6-startladder,gga v6 startladder,Sơn Nguyễn,2026-12-10 14:59:36.760000,0
+sonnguyen10/gga-v9-coach-act-relay,GGA v9 coach act relay,Sơn Nguyễn,2026-12-10 17:19:41.040000,0
+sonnguyen10/gga-c2-hybrid-antihijack,GGA C2 Hybrid Antihijack,Sơn Nguyễn,2026-12-10 14:33:33.450000,0
+sonnguyen10/gga-quick-save-probe-1601,GGA quick save probe 1601,Sơn Nguyễn,2026-12-08 16:54:04.860000,0
+sonnguyen10/gga-improved-v1,GGA Improved V1,Sơn Nguyễn,2026-12-10 14:05:12.743000,0
+sonnguyen10/generalist-agent-solution,Generalist Agent Solution,Sơn Nguyễn,2026-12-08 16:40:02.510000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v7-synthesis,GGA v7 synthesis,Sơn Nguyễn,2026-12-10 17:07:55.067000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v6-apex,GGA Agent v6 Apex,Sơn Nguyễn,2026-12-10 14:46:30.473000,0
+sonnguyen10/gga-agent-v5-synthesis,GGA Agent v5 Synthesis,Sơn Nguyễn,2026-12-10 21:17:53.647000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-agent-v5-guards,GGA Agent v5 Guards,Sơn Nguyễn,2026-12-10 19:38:48.733000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-hpa-v3,GGA HPA v3,Sơn Nguyễn,2026-12-08 21:13:01.390000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/a65-probe-script,a65 probe script,Sơn Nguyễn,2026-12-08 17:14:25.687000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v3-opener-guard,GGA v3 opener guard,Sơn Nguyễn,2026-12-08 21:28:06.927000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v3-adaptive,Gga V3 Adaptive,Sơn Nguyễn,2026-12-08 21:04:41.320000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+sonnguyen10/gga-v1-429-turnmode,GGA v1 429 TurnMode,Sơn Nguyễn,2026-12-08 22:30:54.413000,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+,[Private Notebook],,2010-04-01 00:00:00,0
+[06:33:09] {"at": "2026-12-18T06:33:09Z", "pending": 1, "used_today": 1, "best": 0.403, "n_submissions": 26, "scores": [0.382, 0.398, 0.377, 0.369, 0.383, 0.365, 0.362, 0.389, 0.359, 0.374, 0.377, 0.373, 0.361, 0.328, 0.356, 0.346, 0.375, 0.371, 0.386, 0.387, 0.358, 0.362, 0.403, 0.321, 0.369]}
