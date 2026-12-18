@@ -6,6 +6,7 @@ Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).
 | public score | submission ref | kernel | submitted (UTC) | status | message |
 |---|---|---|---|---|---|
 | 0.403 | 59568506 | `sonnguyen10/gga-agent-v1-64k-replay-coach-faster-turns` | 2026-12-08T22:25:35.66Z | complete | GGA variant |
+| 0.398 | 60022898 | `sonnguyen10/gga-agent-v9-union` | 2026-12-17T18:24:10.457Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.389 | 59911455 | `sonnguyen10/gga-agent-v9-union` | 2026-12-15T09:03:40.14Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.387 | 59670604 | `sonnguyen10/gga-agent-v6-complete` | 2026-12-10T20:38:11.173Z | complete | v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + d |
 | 0.386 | 59671020 | `sonnguyen10/gga-c1-v34-multigenre` | 2026-12-10T20:54:38.597Z | complete | c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim |
@@ -29,6 +30,6 @@ Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).
 | 0.328 | 59762612 | `sonnguyen10/gga-c3-turnmode-0415` | 2026-12-12T16:05:27.77Z | complete | c3: kindasomethin 0.415 turn-mode backbone, verbatim |
 | 0.321 | 59556479 | `ozertuu/gga-agent-0-429` | 2026-12-08T16:35:18.197Z | complete | s10 v2: opener/restart guard + proven 0.429 stack |
 | pending | 60027291 | `sonnguyen10/gga-agent-v9-union` | 2026-12-17T20:56:44.11Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
-| pending | 60022898 | `sonnguyen10/gga-agent-v9-union` | 2026-12-17T18:24:10.457Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
+| pending | 60036691 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T01:32:52.107Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 
-_last run: 2026-12-17T22:17:24Z — `ci/ops.py ledger`_
+_last run: 2026-12-18T01:34:51Z — `ci/ops.py ledger`_
