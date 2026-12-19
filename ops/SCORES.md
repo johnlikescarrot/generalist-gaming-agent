@@ -1,6 +1,6 @@
 # Score poll
 
-Updated 2026-12-19 13:13 UTC by `pipeline.yml`.
+Updated 2026-12-19 17:55 UTC by `pipeline.yml`.
 
 Best public score on this account: **0.403**
 
@@ -32,6 +32,7 @@ Best public score on this account: **0.403**
 | 0.358 | `59657905` | c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate | COMPLETE |
 | 0.356 | `59727231` | gga-v9-coach-act-relay 2026-12-12T01:41:17Z | COMPLETE |
 | 0.351 | `60080635` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
+| 0.349 | `60105344` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.346 | `59725983` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.343 | `60074868` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.33 | `60036691` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
@@ -42,4 +43,4 @@ Best public score on this account: **0.403**
 
 | ref | description | status |
 |---|---|---|
-| `60105344` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
+| `60121146` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
