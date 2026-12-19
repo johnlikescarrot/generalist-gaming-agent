@@ -1,12 +1,314 @@
 {
-  "candidate": "v9-union",
-  "notebook": "submissions/v9-union/gga-agent-v9-union.ipynb",
-  "ref": "sonnguyen10/gga-agent-v9-union",
-  "started_at": "2026-12-10T16:13:36.703953+00:00",
-  "ok": false,
-  "attempts": 6,
-  "version": 1,
-  "exit": 1,
-  "tail": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission\n",
-  "finished_at": "2026-12-10T16:49:00.231614+00:00"
+  "at": "2026-12-19T20:33:05.954216+00:00",
+  "pending": 2,
+  "used_today": 4,
+  "best_public": 0.403,
+  "submissions": [
+    {
+      "ref": "60129866",
+      "fileName": "submission.parquet",
+      "date": "2026-12-19 19:52:48.040000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "60121146",
+      "fileName": "submission.parquet",
+      "date": "2026-12-19 15:35:56.360000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "60105344",
+      "fileName": "submission.parquet",
+      "date": "2026-12-19 09:32:02.287000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.349",
+      "privateScore": ""
+    },
+    {
+      "ref": "60088881",
+      "fileName": "submission.parquet",
+      "date": "2026-12-19 02:14:46.887000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.365",
+      "privateScore": ""
+    },
+    {
+      "ref": "60080635",
+      "fileName": "submission.parquet",
+      "date": "2026-12-18 22:13:37.247000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.351",
+      "privateScore": ""
+    },
+    {
+      "ref": "60074868",
+      "fileName": "submission.parquet",
+      "date": "2026-12-18 18:37:37.013000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.343",
+      "privateScore": ""
+    },
+    {
+      "ref": "60063753",
+      "fileName": "submission.parquet",
+      "date": "2026-12-18 13:29:13.050000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.378",
+      "privateScore": ""
+    },
+    {
+      "ref": "60048065",
+      "fileName": "submission.parquet",
+      "date": "2026-12-18 06:53:43.163000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.369",
+      "privateScore": ""
+    },
+    {
+      "ref": "60036691",
+      "fileName": "submission.parquet",
+      "date": "2026-12-18 01:32:52.107000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.330",
+      "privateScore": ""
+    },
+    {
+      "ref": "60027291",
+      "fileName": "submission.parquet",
+      "date": "2026-12-17 20:56:44.110000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.382",
+      "privateScore": ""
+    },
+    {
+      "ref": "60022898",
+      "fileName": "submission.parquet",
+      "date": "2026-12-17 18:24:10.457000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.398",
+      "privateScore": ""
+    },
+    {
+      "ref": "60008741",
+      "fileName": "submission.parquet",
+      "date": "2026-12-17 11:41:01.547000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.377",
+      "privateScore": ""
+    },
+    {
+      "ref": "59992571",
+      "fileName": "submission.parquet",
+      "date": "2026-12-17 04:09:07.173000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.369",
+      "privateScore": ""
+    },
+    {
+      "ref": "59983610",
+      "fileName": "submission.parquet",
+      "date": "2026-12-16 22:31:02.047000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.383",
+      "privateScore": ""
+    },
+    {
+      "ref": "59974618",
+      "fileName": "submission.parquet",
+      "date": "2026-12-16 16:34:26.143000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.365",
+      "privateScore": ""
+    },
+    {
+      "ref": "59948781",
+      "fileName": "submission.parquet",
+      "date": "2026-12-16 03:59:08.953000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.362",
+      "privateScore": ""
+    },
+    {
+      "ref": "59911455",
+      "fileName": "submission.parquet",
+      "date": "2026-12-15 09:03:40.140000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.389",
+      "privateScore": ""
+    },
+    {
+      "ref": "59865547",
+      "fileName": "submission.parquet",
+      "date": "2026-12-14 12:03:44.560000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.359",
+      "privateScore": ""
+    },
+    {
+      "ref": "59830562",
+      "fileName": "submission.parquet",
+      "date": "2026-12-13 22:18:01.817000",
+      "description": "c4: ozertuu 0.429 entry verbatim (control)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.374",
+      "privateScore": ""
+    },
+    {
+      "ref": "59829582",
+      "fileName": "submission.parquet",
+      "date": "2026-12-13 21:48:13.967000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.377",
+      "privateScore": ""
+    },
+    {
+      "ref": "59796531",
+      "fileName": "submission.parquet",
+      "date": "2026-12-13 07:57:48.300000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.373",
+      "privateScore": ""
+    },
+    {
+      "ref": "59764972",
+      "fileName": "submission.parquet",
+      "date": "2026-12-12 17:03:06.503000",
+      "description": "gga-v5-union-fixes 2026-12-12T17:03:06Z",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.361",
+      "privateScore": ""
+    },
+    {
+      "ref": "59762612",
+      "fileName": "submission.parquet",
+      "date": "2026-12-12 16:05:27.770000",
+      "description": "c3: kindasomethin 0.415 turn-mode backbone, verbatim",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.328",
+      "privateScore": ""
+    },
+    {
+      "ref": "59727231",
+      "fileName": "submission.parquet",
+      "date": "2026-12-12 01:41:18.243000",
+      "description": "gga-v9-coach-act-relay 2026-12-12T01:41:17Z",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.356",
+      "privateScore": ""
+    },
+    {
+      "ref": "59725983",
+      "fileName": "submission.parquet",
+      "date": "2026-12-12 01:07:38.043000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.346",
+      "privateScore": ""
+    },
+    {
+      "ref": "59692995",
+      "fileName": "submission.parquet",
+      "date": "2026-12-11 08:01:23.323000",
+      "description": "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap, adaptive think, death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.375",
+      "privateScore": ""
+    },
+    {
+      "ref": "59692482",
+      "fileName": "submission.parquet",
+      "date": "2026-12-11 07:50:11.047000",
+      "description": "c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.371",
+      "privateScore": ""
+    },
+    {
+      "ref": "59671020",
+      "fileName": "submission.parquet",
+      "date": "2026-12-10 20:54:38.597000",
+      "description": "c1: dosjannazirbayev v34 multi-genre upgrade (11-genre A/B), verbatim",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.386",
+      "privateScore": ""
+    },
+    {
+      "ref": "59670604",
+      "fileName": "submission.parquet",
+      "date": "2026-12-10 20:38:11.173000",
+      "description": "v6 complete: v5 synthesis + drag contract fix + turn timing + adaptive think + death-learned (target >0.588)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.387",
+      "privateScore": ""
+    },
+    {
+      "ref": "59657905",
+      "fileName": "submission.parquet",
+      "date": "2026-12-10 14:46:11.463000",
+      "description": "c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.358",
+      "privateScore": ""
+    },
+    {
+      "ref": "59656882",
+      "fileName": "submission.parquet",
+      "date": "2026-12-10 14:16:06.890000",
+      "description": "GGA v6: v5 stack + coach every 10s and 1400 coach tokens",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.362",
+      "privateScore": ""
+    },
+    {
+      "ref": "59568506",
+      "fileName": "submission.parquet",
+      "date": "2026-12-08 22:25:35.660000",
+      "description": "GGA variant",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.403",
+      "privateScore": ""
+    },
+    {
+      "ref": "59556479",
+      "fileName": "submission.parquet",
+      "date": "2026-12-08 16:35:18.197000",
+      "description": "s10 v2: opener/restart guard + proven 0.429 stack",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.321",
+      "privateScore": ""
+    },
+    {
+      "ref": "59555397",
+      "fileName": "submission.parquet",
+      "date": "2026-12-08 16:11:14.737000",
+      "description": "probe: can we submit a public kernel",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.369",
+      "privateScore": ""
+    }
+  ]
 }
