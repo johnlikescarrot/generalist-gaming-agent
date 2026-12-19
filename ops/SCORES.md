@@ -1,6 +1,6 @@
 # Score poll
 
-Updated 2026-12-19 07:00 UTC by `pipeline.yml`.
+Updated 2026-12-19 13:13 UTC by `pipeline.yml`.
 
 Best public score on this account: **0.403**
 
@@ -23,6 +23,7 @@ Best public score on this account: **0.403**
 | 0.369 | `60048065` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.369 | `59992571` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.369 | `59555397` | probe: can we submit a public kernel | COMPLETE |
+| 0.365 | `60088881` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.365 | `59974618` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.362 | `59948781` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
 | 0.362 | `59656882` | GGA v6: v5 stack + coach every 10s and 1400 coach tokens | COMPLETE |
@@ -41,4 +42,4 @@ Best public score on this account: **0.403**
 
 | ref | description | status |
 |---|---|---|
-| `60088881` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
+| `60105344` | "v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap gap | adaptive think |
