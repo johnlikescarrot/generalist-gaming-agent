@@ -31,11 +31,13 @@ Best-scoring notebook lives in `notebook/` (what the submit workflow pushes).
 | 0.358 | 59657905 | `sonnguyen10/gga-c2-hybrid-antihijack` | 2026-12-10T14:46:11.463Z | complete | c2 hybrid: ozertuu 0.429 core + anti-hijack start step + static menu gate |
 | 0.356 | 59727231 | `sonnguyen10/gga-v9-coach-act-relay` | 2026-12-12T01:41:18.243Z | complete | gga-v9-coach-act-relay 2026-12-12T01:41:17Z |
 | 0.351 | 60080635 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T22:13:37.247Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
+| 0.349 | 60105344 | `sonnguyen10/gga-agent-v9-union` | 2026-12-19T09:32:02.287Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.346 | 59725983 | `sonnguyen10/gga-agent-v9-union` | 2026-12-12T01:07:38.043Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.343 | 60074868 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T18:37:37.013Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.330 | 60036691 | `sonnguyen10/gga-agent-v9-union` | 2026-12-18T01:32:52.107Z | complete | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 | 0.328 | 59762612 | `sonnguyen10/gga-c3-turnmode-0415` | 2026-12-12T16:05:27.77Z | complete | c3: kindasomethin 0.415 turn-mode backbone, verbatim |
 | 0.321 | 59556479 | `ozertuu/gga-agent-0-429` | 2026-12-08T16:35:18.197Z | complete | s10 v2: opener/restart guard + proven 0.429 stack |
-| pending | 60105344 | `sonnguyen10/gga-agent-v9-union` | 2026-12-19T09:32:02.287Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
+| pending | 60129866 | `sonnguyen10/gga-agent-v9-union` | 2026-12-19T19:52:48.04Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
+| pending | 60121146 | `sonnguyen10/gga-agent-v9-union` | 2026-12-19T15:35:56.36Z | pending | v9 union: v7 synthesis (synth-v1 controller surface + 27/27 v5 hunks) + v6 tap g |
 
-_last run: 2026-12-19T14:23:43Z — `ci/ops.py ledger`_
+_last run: 2026-12-19T19:54:12Z — `ci/ops.py ledger`_
